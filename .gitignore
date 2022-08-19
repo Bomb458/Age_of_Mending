@@ -1,1 +1,4 @@
-mods/CORE/controls/.github/
+*.github/
+mods/CORE/i3/.github/
+*.luacheckrc
+mods/CORE/i3/.editorconfig
