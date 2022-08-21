@@ -6,7 +6,7 @@ function pmb_wood.register_planks(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_planks', {
     description = name .. ' planks',
-    groups = { oddly_breakable_by_hand = 3, wood = 1, ["block_"..name.."_planks"] = 1, planks = 1, flamable = 1 },
+    groups = { oddly_breakable_by_hand = 3, wood = 1, ["item_"..name.."_planks"] = 1, planks = 1, flamable = 1 },
     tiles = tiles,
     sounds = pmb_sounds_library.default_wood(),
   })
@@ -22,7 +22,7 @@ function pmb_wood.register_log(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_log', {
     description = name .. ' log',
-    groups = { oddly_breakable_by_hand = 3, wood = 1, ["block_"..name.."_log"] = 1, wood_log = 1, flamable = 1 },
+    groups = { oddly_breakable_by_hand = 3, wood = 1, ["item_"..name.."_log"] = 1, wood_log = 1, flamable = 1 },
     tiles = tiles,
     sounds = pmb_sounds_library.default_wood(),
   })
@@ -37,7 +37,7 @@ function pmb_wood.register_leaves(name, tiles, tiles_simple)
     tiles = tiles,
     special_tiles = tiles_simple,
     paramtype = "light",
-    groups = { oddly_breakable_by_hand = 3, leaves = 1, ["block_"..name.."_leaves"] = 1, flamable = 1 },
+    groups = { oddly_breakable_by_hand = 3, leaves = 1, ["item_"..name.."_leaves"] = 1, flamable = 1 },
     is_ground_content = false,
     drop = {
       max_items = 1,
