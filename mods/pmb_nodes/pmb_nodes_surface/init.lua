@@ -1,11 +1,5 @@
 pmb_nodes_surface = {}
 
-minetest.register_node('pmb_nodes_surface:stone', {
-  description = 'Stone',
-  groups = { oddly_breakable_by_hand = 3 },
-  tiles = { 'pmb_surface_stone.png' },
-})
-
 minetest.register_node('pmb_nodes_surface:water_source', {
   description = 'Water Source',
   groups = { oddly_breakable_by_hand = 3 },
@@ -37,6 +31,11 @@ minetest.register_node('pmb_nodes_surface:dirt', {
   groups = { oddly_breakable_by_hand = 3 },
   tiles = { 'pmb_surface_dirt.png' },
 })
+-- minetest.register_node('pmb_nodes_surface:stone', {
+--   description = 'Stone',
+--   groups = { oddly_breakable_by_hand = 3 },
+--   tiles = { 'pmb_surface_stone.png' },
+-- })
 
 minetest.register_node('pmb_nodes_surface:dirt_with_grass', {
   description = 'Dirt with Grass',
@@ -44,7 +43,7 @@ minetest.register_node('pmb_nodes_surface:dirt_with_grass', {
   tiles = {
     'pmb_surface_grass.png',
     'pmb_surface_dirt.png',
-    'pmb_surface_grass.png',
+    'pmb_surface_grass_side.png',
   },
 })
 
