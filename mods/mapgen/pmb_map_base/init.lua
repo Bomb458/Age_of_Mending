@@ -21,7 +21,7 @@ minetest.register_biome {
   humidity_point = 70,
 }
 
-minetest.register_biome{
+minetest.register_biome {
   name = 'grasslands',
 
   node_top = 'pmb_nodes_surface:dirt_with_grass',
