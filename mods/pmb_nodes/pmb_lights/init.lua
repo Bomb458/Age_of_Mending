@@ -15,5 +15,5 @@ minetest.register_node("pmb_lights:torch", {
         -torch.width/2, -0.5, -torch.width/2,
         torch.width/2, -0.5 + torch.height, torch.width/2,},
 		},
-    groups = { oddly_breakable_by_hand = 3 },
+    groups = { oddly_breakable_by_hand = 1 },
 })
