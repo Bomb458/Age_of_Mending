@@ -2,7 +2,7 @@ pmb_nodes_surface = {}
 
 minetest.register_node('pmb_nodes_surface:water_source', {
   description = 'Water Source',
-  groups = { oddly_breakable_by_hand = 3 },
+  groups = { oddly_breakable_by_hand = 3, liquid = 1, water = 1, flowing = 0 },
 
   tiles = { {
       name = 'pmb_surface_water.png',
