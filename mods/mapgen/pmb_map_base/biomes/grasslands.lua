@@ -6,13 +6,13 @@
 minetest.register_biome {
   name = 'grasslands',
 
-  node_top = 'pmb_nodes_surface:dirt_with_grass',
+  node_top = 'pmb_soil:dirt_with_grass',
   depth_top = 1,
 
-  node_filler = 'pmb_nodes_surface:dirt',
+  node_filler = 'pmb_soil:dirt',
   depth_filler = 5,
 
-  node_riverbed = 'pmb_nodes_surface:sand',
+  node_riverbed = 'pmb_soil:sand',
   depth_riverbed = 3,
 
   -- TODO: more calculated mapgen, less magic numbers

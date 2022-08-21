@@ -6,13 +6,13 @@
 minetest.register_biome {
   name = 'ocean',
 
-  node_top = 'pmb_nodes_surface:sand',
+  node_top = 'pmb_soil:sand',
   depth_top = 1,
 
-  node_filler = 'pmb_nodes_surface:sand',
+  node_filler = 'pmb_soil:sand',
   depth_filler = 2,
 
-  node_riverbed = 'pmb_nodes_surface:sand',
+  node_riverbed = 'pmb_soil:sand',
   depth_riverbed = 3,
 
   y_max = 1,
