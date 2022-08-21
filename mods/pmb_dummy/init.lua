@@ -1,0 +1,1 @@
+-- This is a dummy mod that can be copied easily
