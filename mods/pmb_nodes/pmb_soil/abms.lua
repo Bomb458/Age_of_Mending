@@ -13,7 +13,7 @@ minetest.register_abm({
   interval = 10.0 * tmult,
   chance = 50,
   action = function(pos, node, active_object_count, active_object_count_wider)
-    if not minetest.get_node(vector.offset(pos, 0, 1, 0)).walkable then
+    if minetest.get_item_group(minetest.get_node(vector.offset(pos, 0, 1, 0)).name, 'solid') == 0 then
       minetest.set_node(pos, {name = n.grass})
     end
   end
