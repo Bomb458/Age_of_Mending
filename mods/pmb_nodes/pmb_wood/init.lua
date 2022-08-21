@@ -43,11 +43,11 @@ function pmb_wood.register_leaves(name, tiles, tiles_simple)
       max_items = 1,
       items = {
         {
-        	items = {'pmb_wood:' .. name .. '_leaves'}, -- #TODO add saplings
+        	items = {'pmb_wood:' .. node_name .. '_leaves'}, -- #TODO add saplings
         	rarity = 30,
         },
         {
-          items = {'pmb_wood:' .. name .. '_leaves'},
+          items = {'pmb_wood:' .. node_name .. '_leaves'},
         },
       },
     },
