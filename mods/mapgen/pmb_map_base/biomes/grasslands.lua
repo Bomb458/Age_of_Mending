@@ -27,3 +27,49 @@ minetest.register_biome {
 -------------------------------
 --------- DECORATIONS ---------
 -------------------------------
+
+local sch = pmb_trees.get_schematic_path
+
+-- minetest.place_schematic(pos, schematic_path, "random", nil, false)
+
+-- sparse trees
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  noise_params = {
+    offset = 0.00055,
+    scale = 0.0010,
+    spread = {x = 250, y = 250, z = 250},
+    seed = 3 + 5,
+    octaves = 3,
+    persist = 0.66
+  },
+  biomes = {"grasslands"},
+  y_min = 0,
+  y_max = 200,
+  schematic = sch("oak_0"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+
+-- sparse trees
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  noise_params = {
+    offset = -0.002,
+    scale = 0.01,
+    spread = {x = 200, y = 200, z = 200},
+    seed = 364,
+    octaves = 2,
+    persist = 0.6
+  },
+  biomes = {"grasslands", "oak_forest"},
+  y_min = 0,
+  y_max = 200,
+  schematic = sch("oak_2"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
