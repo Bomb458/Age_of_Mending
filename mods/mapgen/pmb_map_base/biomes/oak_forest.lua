@@ -30,8 +30,6 @@ minetest.register_biome {
 
 local sch = pmb_trees.get_schematic_path
 
--- minetest.place_schematic(pos, schematic_path, "random", nil, false)
-
 
 -- lots of bunched up trees
 minetest.register_decoration({
