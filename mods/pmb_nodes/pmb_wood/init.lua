@@ -37,7 +37,7 @@ function pmb_wood.register_leaves(name, tiles, tiles_simple)
     tiles = tiles,
     special_tiles = tiles_simple,
     paramtype = "light",
-    groups = { oddly_breakable_by_hand = 3, solid = 1, leaves = 1, ["item_"..name.."_leaves"] = 1, flammable = 1 },
+    groups = { oddly_breakable_by_hand = 3, solid = 1, leaves = 1, leaf_decay = 1, ["item_"..name.."_leaves"] = 1, flammable = 1 },
     is_ground_content = false,
     drop = {
       max_items = 1,
@@ -46,9 +46,9 @@ function pmb_wood.register_leaves(name, tiles, tiles_simple)
         	items = {'pmb_wood:' .. node_name .. '_leaves'}, -- #TODO add saplings
         	rarity = 30,
         },
-        {
-          items = {'pmb_wood:' .. node_name .. '_leaves'},
-        },
+        -- {
+        --   items = {'pmb_wood:' .. node_name .. '_leaves'},
+        -- },
       },
     },
     sounds = pmb_sounds_library.default(), -- #TODO add leaf sounds

@@ -9,3 +9,4 @@ end
 
 
 dofile(mod_path .. DIR_DELIM .. "saplings.lua")
+dofile(mod_path .. DIR_DELIM .. "abms.lua")
