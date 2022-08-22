@@ -1,13 +1,16 @@
 
 
 function pmb_cooking.activate_fire_pit(pos, node, clicker, itemstack, pointed_thing)
-  if node.name == "pmb_cooking:fire_pit" and minetest.get_item_group(clicker:get_wielded_item():get_name(), "wood") ~= 0 then
+  local wielditem = clicker:get_wielded_item():get_name()
+  if node.name == "pmb_cooking:fire_pit"
+  and (minetest.get_item_group(wielditem, "wood") ~= 0
+  or minetest.get_item_group(wielditem, "starts_fires") ~= 0) then
     node.name = "pmb_cooking:fire_pit_active"
     minetest.set_node(pos, node)
     itemstack:take_item()
     pmb_cooking.stop_fire_sound(pos, node)
     pmb_cooking.do_fire_sound(pos, node)
-  elseif node.name == "pmb_cooking:fire_pit_active" then
+  elseif wielditem == "" and node.name == "pmb_cooking:fire_pit_active" then
     node.name = "pmb_cooking:fire_pit"
     minetest.set_node(pos, node)
     pmb_cooking.stop_fire_sound(pos, node)
