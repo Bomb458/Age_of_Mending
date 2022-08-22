@@ -11,9 +11,9 @@ function pmb_wood.register_planks(name, tiles)
     sounds = pmb_sounds_library.default_wood(),
   })
   minetest.register_craft({
-    output = 'pmb_wood:' .. name .. '_planks ' .. planks_per_log,
+    output = 'pmb_wood:' .. node_name .. '_planks ' .. planks_per_log,
     recipe = {
-      {'pmb_wood:' .. name .. '_log'},
+      {'pmb_wood:' .. node_name .. '_log'},
     },
   })
 end
