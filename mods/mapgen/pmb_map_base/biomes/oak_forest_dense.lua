@@ -51,26 +51,6 @@ minetest.register_decoration({
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
--- lots of bunched up trees
--- minetest.register_decoration({
---   deco_type = "schematic",
---   place_on = {"group:soil"},
---   sidelen = 80,
---   noise_params = {
---     offset = 0.04,
---     scale = 0.02,
---     spread = {x = 150, y = 150, z = 150},
---     seed = 896,
---     octaves = 2,
---     persist = 0.1
---   },
---   biomes = {"oak_forest_dense"},
---   y_min = 0,
---   y_max = 200,
---   schematic = sch("oak_1"),
---   flags = "place_center_x, place_center_z",
---   rotation = "random",
--- })
 -- GIANT oaks
 minetest.register_decoration({
   deco_type = "schematic",
@@ -159,4 +139,27 @@ minetest.register_ore({
     flags = "defaults",
   },
   biomes = { "oak_forest_dense" },
+})
+
+
+-- lots of bunched up trees
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  noise_params = {
+    offset = 0,
+    scale = 0.0015,
+    spread = {x = 500, y = 200, z = 500},
+    seed = 354,
+    octaves = 2,
+    persistence = 0.7,
+    lacunarity = 2.0,
+  },
+  biomes = {"oak_forest_dense"},
+  y_min = 0,
+  y_max = 200,
+  schematic = sch("ash_1"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
 })

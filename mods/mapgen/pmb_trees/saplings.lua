@@ -50,9 +50,14 @@ function pmb_trees.register_tree_schematic(kind, name)
   pmb_trees.schematics[kind][#pmb_trees.schematics[kind]+1] = sch(name)
 end
 
+-- OAK
 pmb_trees.register_tree_schematic("oak", "oak_0")
 pmb_trees.register_tree_schematic("oak", "oak_1")
 pmb_trees.register_tree_schematic("oak", "oak_2")
+
+-- ASH
+pmb_trees.register_tree_schematic("ash", "ash_0")
+pmb_trees.register_tree_schematic("ash", "ash_1")
 
 function pmb_trees.grow_tree.oak(pos, node)
   local variant = math.random(0, #pmb_trees.schematics.oak)
