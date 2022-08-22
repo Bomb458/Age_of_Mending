@@ -20,7 +20,7 @@ local fire_pit_size = {
 
 minetest.register_node('pmb_cooking:fire_pit', {
   description = 'A pit for fires.',
-  groups = { item_fire_pit = 1, solid = 1, oddly_breakable_by_hand = 3, stone = 1, cooker = 1, },
+  groups = { item_fire_pit = 1, solid = 1, oddly_breakable_by_hand = 3, stone = 1, },
 	drawtype = "mesh",
 	tiles = {"pmb_fire_pit.png",},
 	mesh = "pmb_fire_pit.b3d",
@@ -32,12 +32,12 @@ minetest.register_node('pmb_cooking:fire_pit', {
 
 minetest.register_node('pmb_cooking:fire_pit_active', {
   description = 'A pit for fires. Wait how are you carrying around a burning fireplace in your pocket?',
-  groups = { item_fire_pit = 1, solid = 1, oddly_breakable_by_hand = 3, stone = 1, cooker = 1, },
+  groups = { item_fire_pit = 1, solid = 1, oddly_breakable_by_hand = 3, stone = 1, cooker = 1, cooker_roast = 1, },
 	drawtype = "mesh",
 	tiles = {
     "pmb_fire_pit.png^[colorize:#222222:40", -- make the base not as glowy
     {
-			name = "pmb_fire.png",
+			name = "pmb_fire.png", -- this is the flame texture
 			animation = {
 				type = "vertical_frames",
 				aspect_w = 16,
@@ -45,7 +45,7 @@ minetest.register_node('pmb_cooking:fire_pit_active', {
 				length = 0.5,
 			},
 		},
-    "pmb_fire_pit.png",},
+    "pmb_fire_pit.png",}, -- this is the wood texture
   drop = "pmb_cooking:fire_pit",
 	mesh = "pmb_fire_pit_active.b3d",
   light_source = 12,

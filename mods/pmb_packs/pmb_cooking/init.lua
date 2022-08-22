@@ -6,3 +6,4 @@ pmb_cooking = {}
 dofile(mod_path .. DIR_DELIM .. "sounds.lua")
 dofile(mod_path .. DIR_DELIM .. "items.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes.lua")
+dofile(mod_path .. DIR_DELIM .. "cooking.lua")
