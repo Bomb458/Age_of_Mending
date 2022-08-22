@@ -3,7 +3,7 @@
 ------------ BIOME ------------
 -------------------------------
 
-minetest.register_biome {
+pmb_biomes.register_biome({
   name = 'ash_forest',
 
   node_top = 'pmb_soil:dirt_with_grass',
@@ -22,7 +22,7 @@ minetest.register_biome {
 
   heat_point = 31,
   humidity_point = 50,
-}
+}, {"forest", "ash", "overworld"})
 
 -------------------------------
 --------- DECORATIONS ---------

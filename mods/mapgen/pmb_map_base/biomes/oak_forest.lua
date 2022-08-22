@@ -3,7 +3,7 @@
 ------------ BIOME ------------
 -------------------------------
 
-minetest.register_biome {
+pmb_biomes.register_biome({
   name = 'oak_forest',
 
   node_top = 'pmb_soil:dirt_with_grass',
@@ -22,7 +22,7 @@ minetest.register_biome {
 
   heat_point = 45,
   humidity_point = 60,
-}
+}, {"forest", "oak", "overworld"})
 
 -------------------------------
 --------- DECORATIONS ---------
@@ -38,7 +38,7 @@ minetest.register_decoration({
   sidelen = 80,
   noise_params = {
     offset = 0.01,
-    scale = 0.02,
+    scale = 0.01,
     spread = {x = 150, y = 150, z = 150},
     seed = 96,
     octaves = 2,
@@ -48,6 +48,26 @@ minetest.register_decoration({
   y_min = 0,
   y_max = 200,
   schematic = sch("oak_2"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+-- lots of bunched up trees
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  noise_params = {
+    offset = 0.01,
+    scale = 0.01,
+    spread = {x = 150, y = 150, z = 150},
+    seed = 7,
+    octaves = 2,
+    persist = 0.1
+  },
+  biomes = {"oak_forest"},
+  y_min = 0,
+  y_max = 200,
+  schematic = sch("oak_1"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })

@@ -3,7 +3,7 @@
 ------------ BIOME ------------
 -------------------------------
 
-minetest.register_biome {
+pmb_biomes.register_biome({
   name = 'oak_forest_dense',
 
   node_top = 'pmb_soil:forest_dirt',
@@ -22,7 +22,7 @@ minetest.register_biome {
 
   heat_point = 48,
   humidity_point = 65,
-}
+}, {"forest", "oak", "overworld"})
 
 -------------------------------
 --------- DECORATIONS ---------

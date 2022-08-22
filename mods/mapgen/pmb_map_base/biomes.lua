@@ -1,9 +1,29 @@
-
 local mod_name = minetest.get_current_modname()
 local mod_path = minetest.get_modpath(mod_name)
+
+
+pmb_biomes = {}
+
+
+function pmb_biomes.register_biome(biome, groups)
+  pmb_biomes[biome.name] = groups
+  minetest.register_biome(biome)
+  for _, group in pairs(groups) do
+    if not pmb_biomes[group] then
+      pmb_biomes[group] = {}
+    end
+    pmb_biomes[group][biome.name] = 1
+  end
+end
+
+
+
+
 
 dofile(mod_path .. DIR_DELIM .. "biomes" .. DIR_DELIM .. "grasslands.lua")
 dofile(mod_path .. DIR_DELIM .. "biomes" .. DIR_DELIM .. "oak_forest.lua")
 dofile(mod_path .. DIR_DELIM .. "biomes" .. DIR_DELIM .. "ash_forest.lua")
 dofile(mod_path .. DIR_DELIM .. "biomes" .. DIR_DELIM .. "oak_forest_dense.lua")
 dofile(mod_path .. DIR_DELIM .. "biomes" .. DIR_DELIM .. "ocean.lua")
+
+

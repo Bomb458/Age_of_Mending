@@ -3,7 +3,7 @@
 ------------ BIOME ------------
 -------------------------------
 
-minetest.register_biome {
+pmb_biomes.register_biome({
   name = 'ocean',
 
   node_top = 'pmb_soil:sand',
@@ -20,7 +20,7 @@ minetest.register_biome {
 
   heat_point = 50,
   humidity_point = 70,
-}
+}, {"forest", "oak", "overworld"})
 
 
 
