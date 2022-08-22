@@ -13,6 +13,11 @@ minetest.register_node('pmb_cooking:pot', {
 	collision_box = pot_size,
 	selection_box = pot_size,
   on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
-    return pmb_cooking.cook(itemstack, "cooker_boil")
+    local below = minetest.get_node(vector.offset(pos, 0, -1, 0))
+    if minetest.get_item_group(below.name, "fire") ~= 0 then
+      return pmb_cooking.cook(itemstack, "cooker_boil")
+    else
+      return itemstack
+    end
   end,
 })
