@@ -11,7 +11,7 @@ end
 
 local sch = pmb_structures.get_schematic_path
 
--- lots of bunched up trees
+-- house
 minetest.register_decoration({
   deco_type = "schematic",
   place_on = {"group:soil"},
@@ -34,3 +34,76 @@ minetest.register_decoration({
   rotation = "random",
   place_offset_y = -6
 })
+
+
+
+
+-- ruins
+local ruins_chance_mult = 0.1
+if true then
+  minetest.register_decoration({
+    deco_type = "schematic",
+    place_on = {"group:soil"},
+    sidelen = 80,
+    noise_params = {
+      offset = 0,
+      scale = 0.0008 * ruins_chance_mult,
+      spread = {x = 1, y = 1, z = 1},
+      seed = 87,
+      octaves = 2,
+      persist = 0,
+      lacunarity = 1,
+    },
+    biomes = pmb_biomes.ruin,
+    y_min = 0,
+    y_max = 200,
+    schematic = sch("ruin_bridge_0"),
+    flags = "place_center_x, place_center_z",
+    rotation = "random",
+    place_offset_y = -6
+  })
+  -- ruins
+  minetest.register_decoration({
+    deco_type = "schematic",
+    place_on = {"group:soil"},
+    sidelen = 80,
+    noise_params = {
+      offset = 0,
+      scale = 0.0008 * ruins_chance_mult,
+      spread = {x = 1, y = 1, z = 1},
+      seed = 67,
+      octaves = 2,
+      persist = 0,
+      lacunarity = 1,
+    },
+    biomes = pmb_biomes.ruin,
+    y_min = 0,
+    y_max = 200,
+    schematic = sch("ruin_overgrown_bridge_0"),
+    flags = "place_center_x, place_center_z",
+    rotation = "random",
+    place_offset_y = -6
+  })
+  -- ruins
+  minetest.register_decoration({
+    deco_type = "schematic",
+    place_on = {"group:soil"},
+    sidelen = 80,
+    noise_params = {
+      offset = 0,
+      scale = 0.0008 * ruins_chance_mult,
+      spread = {x = 1, y = 1, z = 1},
+      seed = 99,
+      octaves = 2,
+      persist = 0,
+      lacunarity = 1,
+    },
+    biomes = pmb_biomes.ruin,
+    y_min = 0,
+    y_max = 200,
+    schematic = sch("ruin_house_0"),
+    flags = "place_center_x, place_center_z",
+    rotation = "random",
+    place_offset_y = -6
+  })
+end
