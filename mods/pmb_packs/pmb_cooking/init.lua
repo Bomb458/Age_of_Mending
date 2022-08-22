@@ -3,5 +3,6 @@ local mod_path = minetest.get_modpath(mod_name)
 
 pmb_cooking = {}
 
+dofile(mod_path .. DIR_DELIM .. "sounds.lua")
 dofile(mod_path .. DIR_DELIM .. "items.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes.lua")
