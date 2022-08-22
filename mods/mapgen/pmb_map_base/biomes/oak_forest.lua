@@ -66,7 +66,7 @@ minetest.register_decoration({
     octaves = 3,
     persist = 0.6
   },
-  biomes = {"grasslands"},
+  biomes = {"grasslands", "oak_forest"},
   y_min = 0,
   y_max = 200,
   schematic = sch("oak_bush_0"),

@@ -3,24 +3,55 @@
 minetest.register_node('pmb_soil:sand', {
   description = 'Dirt',
   groups = { item_sand = 1, solid = 1, oddly_breakable_by_hand = 3, falling_block = 1, },
-  tiles = { 'pmb_surface_sand.png' },
+  tiles = { 'pmb_sand.png' },
   sounds = pmb_sounds_library.default(),
 })
 minetest.register_node('pmb_soil:dirt', {
   description = 'Dirt',
-  groups = { item_dirt = 1, solid = 1, oddly_breakable_by_hand = 3, soil = 1, dirt = 1, grass_spreadable = 1, },
-  tiles = { 'pmb_surface_dirt.png' },
+  groups = { item_dirt = 1, solid = 1, oddly_breakable_by_hand = 3, soil = 1, dirt = 1, grass_sspreads_to_dirtpreadable = 1, },
+  tiles = { 'pmb_dirt.png' },
   sounds = pmb_sounds_library.default(),
 })
 
+---------------
+-- NORMAL GRASS
+---------------
 minetest.register_node('pmb_soil:dirt_with_grass', {
   description = 'Dirt with Grass',
   groups = { item_dirt_with_grass = 1, solid = 1,
-    oddly_breakable_by_hand = 3, soil = 1, dirt = 1, silk_touchable = 1, grass_spreader = 1, },
+    oddly_breakable_by_hand = 3, soil = 1, dirt = 1, silk_touchable = 1, spreads_to_dirt = 1, },
   tiles = {
-    'pmb_surface_grass.png',
-    'pmb_surface_dirt.png',
-    'pmb_surface_grass_side.png',
+    'pmb_grass.png',
+    'pmb_dirt.png',
+    'pmb_grass_side.png',
+  },
+  drop = 'pmb_soil:dirt',
+  sounds = pmb_sounds_library.default(),
+})
+---------------
+-- FOREST GRASS
+---------------
+minetest.register_node('pmb_soil:forest_grass', {
+  description = 'Dirt with Grass',
+  groups = { item_forest_grass = 1, solid = 1,
+    oddly_breakable_by_hand = 3, soil = 1, dirt = 1, silk_touchable = 1, },
+  tiles = {
+    'pmb_forest_grass.png',
+    'pmb_dirt.png',
+    'pmb_forest_grass_side.png',
+  },
+  drop = 'pmb_soil:dirt',
+  sounds = pmb_sounds_library.default(),
+})
+
+minetest.register_node('pmb_soil:forest_dirt', {
+  description = 'Dirt in forest.',
+  groups = { item_forest_dirt = 1, solid = 1,
+    oddly_breakable_by_hand = 3, soil = 1, dirt = 1, silk_touchable = 1, },
+  tiles = {
+    'pmb_forest_dirt.png',
+    'pmb_dirt.png',
+    'pmb_forest_dirt_side.png',
   },
   drop = 'pmb_soil:dirt',
   sounds = pmb_sounds_library.default(),
