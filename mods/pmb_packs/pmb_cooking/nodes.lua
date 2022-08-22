@@ -11,6 +11,19 @@ minetest.register_node('pmb_cooking:pot', {
 	collisionbox = {-6/16, -6/16, -6/16, 6/16, 6/16, 6/16},
 })
 
+
+function pmb_cooking.activate_fire_pit(pos, node, clicker, itemstack, pointed_thing)
+  if node.name == "pmb_cooking:fire_pit" and minetest.get_item_group(clicker:get_wielded_item():get_name(), "wood") ~= 0 then
+    node.name = "pmb_cooking:fire_pit_active"
+    minetest.set_node(pos, node)
+    itemstack:take_item()
+  elseif node.name == "pmb_cooking:fire_pit_active" then
+    node.name = "pmb_cooking:fire_pit"
+    minetest.set_node(pos, node)
+  end
+end
+
+
 minetest.register_node('pmb_cooking:fire_pit', {
   description = 'A pit for fires.',
   groups = { item_fire_pit = 1, solid = 1, oddly_breakable_by_hand = 3, stone = 1, cooker = 1, },
@@ -19,6 +32,7 @@ minetest.register_node('pmb_cooking:fire_pit', {
 	mesh = "pmb_fire_pit.b3d",
   sounds = (pmb_sounds_library.default and pmb_sounds_library.default_stone()),
 	collisionbox = {-6/16, -6/16, -6/16, 6/16, 6/16, 6/16},
+  on_rightclick = pmb_cooking.activate_fire_pit,
 })
 
 minetest.register_node('pmb_cooking:fire_pit_active', {
@@ -40,4 +54,5 @@ minetest.register_node('pmb_cooking:fire_pit_active', {
 	mesh = "pmb_fire_pit_active.b3d",
   sounds = (pmb_sounds_library.default and pmb_sounds_library.default_stone()),
 	collisionbox = {-6/16, -6/16, -6/16, 6/16, 6/16, 6/16},
+  on_rightclick = pmb_cooking.activate_fire_pit,
 })
