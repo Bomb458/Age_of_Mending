@@ -1,9 +1,15 @@
 
 
 minetest.register_node('pmb_soil:sand', {
-  description = 'Dirt',
-  groups = { item_sand = 1, solid = 1, oddly_breakable_by_hand = 3, falling_block = 1, },
+  description = 'Sand',
+  groups = { item_sand = 1, solid = 1, oddly_breakable_by_hand = 3, falling_node = 1, },
   tiles = { 'pmb_sand.png' },
+  sounds = pmb_sounds_library.default(),
+})
+minetest.register_node('pmb_soil:gravel', {
+  description = 'Gravel',
+  groups = { item_sand = 1, solid = 1, oddly_breakable_by_hand = 3, falling_node = 1, },
+  tiles = { 'pmb_gravel.png' },
   sounds = pmb_sounds_library.default(),
 })
 minetest.register_node('pmb_soil:dirt', {

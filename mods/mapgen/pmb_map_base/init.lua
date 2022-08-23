@@ -6,3 +6,4 @@ pmb_map_base = {}
 
 dofile(mod_path .. DIR_DELIM .. "aliases.lua")
 dofile(mod_path .. DIR_DELIM .. "biomes.lua")
+dofile(mod_path .. DIR_DELIM .. "ores.lua")

@@ -10,11 +10,11 @@ minetest.register_node('pmb_stone:stone', {
   drop = 'pmb_stone:cobble',
   sounds = pmb_sounds_library.default_stone(),
 })
--- minetest.register_node('pmb_stone:granite', {
---   description = 'Granite',
---   groups = { item_granite = 1, solid = 1, oddly_breakable_by_hand = 3,  stone = 1,  },
---   tiles = { 'pmb_stone_granite.png' },
--- })
+minetest.register_node('pmb_stone:granite', {
+  description = 'Granite',
+  groups = { item_granite = 1, solid = 1, oddly_breakable_by_hand = 3,  stone = 1,  },
+  tiles = { 'pmb_granite.png' },
+})
 minetest.register_node('pmb_stone:cobble', {
   description = 'Cobbled Stone',
   groups = { item_cobble = 1, solid = 1, oddly_breakable_by_hand = 3,  stone = 1,  },

@@ -3,10 +3,11 @@ local mod_path = minetest.get_modpath(mod_name)
 
 
 pmb_biomes = {}
-
+pmb_biomes.registered = {}
 
 function pmb_biomes.register_biome(biome, groups)
   pmb_biomes[biome.name] = groups
+  pmb_biomes.registered[biome.name] = 1
   minetest.register_biome(biome)
   for _, group in pairs(groups) do
     if not pmb_biomes[group] then
