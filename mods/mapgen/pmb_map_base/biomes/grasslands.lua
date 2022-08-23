@@ -39,7 +39,7 @@ minetest.register_decoration({
   sidelen = 80,
   noise_params = {
     offset = 0.00055,
-    scale = 0.0010,
+    scale = 0.001,
     spread = {x = 250, y = 250, z = 250},
     seed = 3 + 5,
     octaves = 3,
@@ -60,16 +60,56 @@ minetest.register_decoration({
   sidelen = 80,
   noise_params = {
     offset = -0.002,
-    scale = 0.01,
+    scale = 0.002,
     spread = {x = 200, y = 200, z = 200},
     seed = 364,
     octaves = 2,
     persist = 0.6
   },
-  biomes = {"grasslands", "oak_forest"},
+  biomes = {"grasslands"},
   y_min = 0,
   y_max = 200,
   schematic = sch("oak_2"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+-- bushes in large sparse clumps
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  noise_params = {
+    offset = -0.001,
+    scale = 0.01,
+    spread = {x = 250, y = 250, z = 250},
+    seed = 39,
+    octaves = 3,
+    persist = 0.6
+  },
+  biomes = {"grasslands"},
+  y_min = 0,
+  y_max = 200,
+  schematic = sch("oak_bush_0"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+-- bushes in large sparse clumps
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  noise_params = {
+    offset = -0.001,
+    scale = 0.002,
+    spread = {x = 2, y = 20, z = 2},
+    seed = 367,
+    octaves = 3,
+    persist = 0.6
+  },
+  biomes = {"grasslands"},
+  y_min = 0,
+  y_max = 200,
+  schematic = sch("oak_huge_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })

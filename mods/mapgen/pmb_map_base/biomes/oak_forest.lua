@@ -37,9 +37,9 @@ minetest.register_decoration({
   place_on = {"group:soil"},
   sidelen = 80,
   noise_params = {
-    offset = 0.01,
-    scale = 0.01,
-    spread = {x = 150, y = 150, z = 150},
+    offset = -0.001,
+    scale = 0.05,
+    spread = {x = 150, y = 10, z = 150},
     seed = 96,
     octaves = 2,
     persist = 0.1
@@ -47,19 +47,20 @@ minetest.register_decoration({
   biomes = {"oak_forest"},
   y_min = 0,
   y_max = 200,
-  schematic = sch("oak_2"),
+  schematic = sch("oak_huge_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
+
 -- lots of bunched up trees
 minetest.register_decoration({
   deco_type = "schematic",
   place_on = {"group:soil"},
   sidelen = 80,
   noise_params = {
-    offset = 0.01,
-    scale = 0.01,
-    spread = {x = 150, y = 150, z = 150},
+    offset = -0.05,
+    scale = 0.1,
+    spread = {x = 50, y = 1000, z = 50},
     seed = 7,
     octaves = 2,
     persist = 0.1
@@ -73,23 +74,45 @@ minetest.register_decoration({
 })
 
 
--- bushes in large sparse clumps
+-- lots of bunched up trees
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  noise_params = {
+    offset = -0.0,
+    scale = 0.01,
+    spread = {x = 200, y = 1000, z = 200},
+    seed = 564,
+    octaves = 2,
+    persist = 0.1
+  },
+  biomes = {"oak_forest"},
+  y_min = 0,
+  y_max = 200,
+  schematic = sch("oak_bush_0"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+
+-- ash
 minetest.register_decoration({
   deco_type = "schematic",
   place_on = {"group:soil"},
   sidelen = 80,
   noise_params = {
     offset = -0.001,
-    scale = 0.02,
-    spread = {x = 250, y = 250, z = 250},
-    seed = 3,
-    octaves = 3,
-    persist = 0.6
+    scale = 0.0025,
+    spread = {x = 1, y = 1, z = 1},
+    seed = 28,
+    octaves = 8,
+    persistence = 0.7,
+    lacunarity = 2.0,
   },
-  biomes = {"grasslands", "oak_forest"},
+  biomes = {"ash_forest"},
   y_min = 0,
   y_max = 200,
-  schematic = sch("oak_bush_0"),
+  schematic = sch("ash_1"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })

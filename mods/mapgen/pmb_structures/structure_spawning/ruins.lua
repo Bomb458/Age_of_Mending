@@ -4,7 +4,7 @@ local sch = pmb_structures.get_schematic_path
 local ruins_max_alt = 10
 -- ruins
 local ruins_chance_mult = 0.1
-if pmb_biomes["ruin"] then
+if #pmb_biomes.ruin >= 0 then
   minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},

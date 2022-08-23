@@ -38,18 +38,18 @@ minetest.register_decoration({
   place_on = {"group:soil"},
   sidelen = 80,
   noise_params = {
-    offset = 0,
+    offset = -0,
     scale = 0.0095,
-    spread = {x = 500, y = 200, z = 500},
+    spread = {x = 50, y = 200, z = 50},
     seed = 354,
-    octaves = 8,
+    octaves = 3,
     persistence = 0.7,
     lacunarity = 2.0,
   },
-  biomes = {"oak_forest_dense"},
+  biomes = {"ash_forest"},
   y_min = 0,
   y_max = 200,
-  schematic = sch("ash_1"),
+  schematic = sch("oak_bush_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
@@ -61,14 +61,14 @@ minetest.register_decoration({
   sidelen = 80,
   noise_params = {
     offset = -0.001,
-    scale = 0.0055,
+    scale = 0.0185,
     spread = {x = 100, y = 100, z = 100},
-    seed = 28,
-    octaves = 8,
-    persistence = 0.7,
+    seed = 64758,
+    octaves = 3,
+    persistence = 0.2,
     lacunarity = 2.0,
   },
-  biomes = {"oak_forest_dense"},
+  biomes = {"ash_forest"},
   y_min = 0,
   y_max = 200,
   schematic = sch("ash_0"),
@@ -77,21 +77,22 @@ minetest.register_decoration({
 })
 
 
--- ash
+-- ash 2
 minetest.register_decoration({
   deco_type = "schematic",
   place_on = {"group:soil"},
   sidelen = 80,
+  -- fill_ratio = 0.001,
   noise_params = {
     offset = -0.004,
     scale = 0.0075,
-    spread = {x = 100, y = 100, z = 100},
+    spread = {x = 10, y = 1000, z = 10},
     seed = 71,
-    octaves = 8,
-    persistence = 0.7,
-    lacunarity = 2.0,
+    octaves = 2,
+    persistence = 0.2,
+    lacunarity = 1.0,
   },
-  biomes = {"oak_forest_dense"},
+  biomes = {"ash_forest"},
   y_min = 0,
   y_max = 200,
   schematic = sch("ash_2"),
@@ -99,4 +100,25 @@ minetest.register_decoration({
   rotation = "random",
 })
 
-
+-- ash
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.0016,
+  -- noise_params = {
+  --   offset = -0.004,
+  --   scale = 0.0175,
+  --   spread = {x = 10, y = 10, z = 10},
+  --   seed = 6,
+  --   octaves = 8,
+  --   persistence = 0.7,
+  --   lacunarity = 2.0,
+  -- },
+  biomes = {"ash_forest"},
+  y_min = 0,
+  y_max = 200,
+  schematic = sch("ash_1"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})

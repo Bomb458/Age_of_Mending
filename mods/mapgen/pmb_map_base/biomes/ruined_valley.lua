@@ -6,7 +6,7 @@
 pmb_biomes.register_biome({
   name = 'ruined_valley',
 
-  node_top = 'pmb_soil:dirt_with_grass',
+  node_top = 'pmb_soil:forest_dirt',--_with_grass',
   depth_top = 1,
 
   node_filler = 'pmb_soil:dirt',
@@ -16,7 +16,7 @@ pmb_biomes.register_biome({
   depth_riverbed = 3,
 
   -- TODO: more calculated mapgen, less magic numbers
-  y_max = 10,
+  y_max = 30,
   y_min = 0,
   vertical_blend = 9,
 
@@ -44,9 +44,9 @@ if true then
       scale = 0.0065,
       spread = {x = 50, y = 200, z = 50},
       seed = 77,
-      octaves = 8,
-      persistence = 0.7,
-      lacunarity = 2.0,
+      octaves = 3,
+      persistence = 0.2,
+      lacunarity = 1.0,
     },
     biomes = {"ruined_valley"},
     y_min = 0,
@@ -65,9 +65,9 @@ if true then
       scale = 0.0095,
       spread = {x = 500, y = 200, z = 500},
       seed = 354,
-      octaves = 8,
-      persistence = 0.7,
-      lacunarity = 2.0,
+      octaves = 2,
+      persistence = 0.2,
+      lacunarity = 1.0,
     },
     biomes = {"ruined_valley"},
     y_min = 0,
@@ -84,12 +84,12 @@ if true then
     sidelen = 80,
     noise_params = {
       offset = -0.001,
-      scale = 0.0055,
-      spread = {x = 100, y = 100, z = 100},
-      seed = 28,
-      octaves = 8,
-      persistence = 0.7,
-      lacunarity = 2.0,
+      scale = 0.0185,
+      spread = {x = 50, y = 100, z = 50},
+      seed = 3224352,
+      octaves = 4,
+      persistence = 0.2,
+      lacunarity = 1.0,
     },
     biomes = {"ruined_valley"},
     y_min = 0,
@@ -110,7 +110,7 @@ if true then
       scale = 0.0075,
       spread = {x = 100, y = 100, z = 100},
       seed = 71,
-      octaves = 8,
+      octaves = 3,
       persistence = 0.7,
       lacunarity = 2.0,
     },
@@ -122,3 +122,99 @@ if true then
     rotation = "random",
   })
 end
+
+
+
+-- ORES
+
+
+
+
+
+minetest.register_ore({
+  ore_type	= "blob",
+  ore		    = "pmb_stone:cobble",
+  wherein		= {"group:soil"},
+  clust_scarcity	= 350,
+  clust_num_ores	= 40,
+  clust_size	= 5,
+  y_min		= -100,
+  y_max		= 3000,
+  noise_params = {
+    offset  = 0.01,
+    scale   = 1,
+    spread  = {x=250, y=250, z=250},
+    seed    = 12345,
+    octaves = 3,
+    persist = 0.6,
+    lacunarity = 2,
+    flags = "defaults",
+  },
+  biomes = { "ruined_valley" },
+})
+minetest.register_ore({
+  ore_type	= "scatter",
+  ore		    = "pmb_stone:cobble",
+  wherein		= {"group:soil"},
+  clust_scarcity	= 350,
+  clust_num_ores	= 40,
+  clust_size	= 5,
+  y_min		= -100,
+  y_max		= 3000,
+  biomes = { "ruined_valley" },
+})
+minetest.register_ore({
+  ore_type	= "blob",
+  ore		    = "pmb_stone:stone",
+  wherein		= {"group:soil"},
+  clust_scarcity	= 350,
+  clust_num_ores	= 40,
+  clust_size	= 5,
+  y_min		= -100,
+  y_max		= 3000,
+  noise_params = {
+    offset  = 0.01,
+    scale   = 1,
+    spread  = {x=20, y=250, z=20},
+    seed    = 67576,
+    octaves = 3,
+    persist = 0.6,
+    lacunarity = 2,
+    flags = "defaults",
+  },
+  biomes = { "ruined_valley" },
+})
+
+
+minetest.register_ore({
+  ore_type	= "blob",
+  ore		    = "pmb_soil:forest_grass",
+  wherein		= {"pmb_soil:forest_dirt"},
+  clust_scarcity	= 350,
+  clust_num_ores	= 40,
+  clust_size	= 5,
+  y_min		= -100,
+  y_max		= 3000,
+  noise_params = {
+    offset  = 0.01,
+    scale   = 1,
+    spread  = {x=20, y=250, z=20},
+    seed    = 453,
+    octaves = 3,
+    persist = 0.6,
+    lacunarity = 2,
+    flags = "defaults",
+  },
+  biomes = { "ruined_valley" },
+})
+minetest.register_ore({
+  ore_type	= "scatter",
+  ore		    = "pmb_soil:forest_grass",
+  wherein		= {"pmb_soil:forest_dirt"},
+  clust_scarcity	= 350,
+  clust_num_ores	= 40,
+  clust_size	= 5,
+  y_min		= -100,
+  y_max		= 3000,
+  biomes = { "ruined_valley" },
+})
