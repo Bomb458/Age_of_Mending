@@ -26,7 +26,7 @@ minetest.register_decoration({
   --   persist = 0,
   --   lacunarity = 1,
   -- },
-  biomes = pmb_biomes.overworld,
+  biomes = pmb_biomes.clearing,
   y_min = 0,
   y_max = 200,
   schematic = sch("house_oak_overgrown_0"),
