@@ -89,7 +89,7 @@ minetest.register_node('pmb_soil:snow', {
   tiles = {
     'pmb_snow.png',
   },
-  drop = 'pmb_soil:dirt',
+  drop = 'pmb_soil:snow',
   sounds = pmb_sounds_library.default(),
 })
 
