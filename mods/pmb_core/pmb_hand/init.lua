@@ -7,7 +7,7 @@ minetest.override_item("", {
 		max_drop_level = 0,
 		groupcaps = {
 			oddly_breakable_by_hand = {
-        times = {3, 1, 0.50},
+        times = {3, 1, 0.30},
         uses = 0,
       },
 		},

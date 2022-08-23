@@ -18,6 +18,95 @@ function pmb_wood.register_planks(name, tiles)
   })
 end
 
+
+function pmb_wood.on_place_plank(pos, placer, itemstack, pointed_thing)
+  if placer:is_player() and player_info[placer:get_player_name()] and player_info[placer:get_player_name()].ctrl.sneak then
+    pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false})
+  else
+    pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = true})
+  end
+end
+
+local plank_box = {
+  -8/16,  4/16, -8/16,
+  8/16,   8/16,  8/16
+}
+-- local plank_box = {
+--   -0.5, -0.5,  4/16,
+--   0.5,   0.5,  8/16,
+-- }
+local plank_per_planks = 2
+function pmb_wood.register_plank(name, tiles)
+  local node_name = string.lower(name)
+  minetest.register_node('pmb_wood:' .. node_name .. '_plank', {
+    description = "A single " .. name .. ' plank',
+    groups = { oddly_breakable_by_hand = 3, solid = 1, wood = 1, ["item_"..name.."_plank"] = 1, planks = 1, flammable = 1 },
+    drawtype = "nodebox",
+    paramtype = "light",
+    sunlight_propagates = false,
+    paramtype2 = "facedir",
+    node_box = {
+      type = "fixed",
+      fixed = plank_box,
+    },
+    tiles = tiles,
+    sounds = pmb_sounds_library.default_wood(),
+    after_place_node = pmb_wood.on_place_plank,
+  })
+  minetest.register_craft({
+    output = 'pmb_wood:' .. node_name .. '_plank ' .. plank_per_planks,
+    recipe = {
+      {'pmb_wood:' .. node_name .. '_planks'},
+    },
+  })
+end
+
+
+
+
+
+function pmb_wood.on_place_post(pos, placer, itemstack, pointed_thing)
+  pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing, {offset = 2, copy_same_node = true})
+end
+
+local post_box = {
+  -8/16,  -8/16, -8/16,
+  -2/16,   8/16,  -2/16
+}
+local post_per_plank = 1
+function pmb_wood.register_post(name, tiles)
+  local node_name = string.lower(name)
+  minetest.register_node('pmb_wood:' .. node_name .. '_post', {
+    description = "A single " .. name .. ' post',
+    groups = { oddly_breakable_by_hand = 3, solid = 1, wood = 1, ["item_"..name.."_post"] = 1, planks = 1, flammable = 1 },
+    drawtype = "nodebox",
+    paramtype = "light",
+    paramtype2 = "facedir",
+    node_box = {
+      type = "fixed",
+      fixed = post_box,
+    },
+    tiles = tiles,
+    sounds = pmb_sounds_library.default_wood(),
+    after_place_node = pmb_wood.on_place_post,
+  })
+  minetest.register_craft({
+    output = 'pmb_wood:' .. node_name .. '_post ' .. post_per_plank,
+    recipe = {
+      {'pmb_wood:' .. node_name .. '_plank', 'pmb_wood:' .. node_name .. '_plank'},
+    },
+  })
+end
+
+
+
+
+
+
+function pmb_wood.on_place_log(pos, placer, itemstack, pointed_thing)
+  pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0})
+end
+
 function pmb_wood.register_log(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_log', {
@@ -25,6 +114,8 @@ function pmb_wood.register_log(name, tiles)
     groups = { oddly_breakable_by_hand = 3, solid = 1, wood = 1, ["item_"..name.."_log"] = 1, wood_log = 1, flammable = 1 },
     tiles = tiles,
     sounds = pmb_sounds_library.default_wood(),
+    paramtype2 = "facedir",
+    after_place_node = pmb_wood.on_place_log,
   })
 end
 
@@ -39,6 +130,7 @@ function pmb_wood.register_leaves(name, tiles, tiles_simple)
     paramtype = "light",
     groups = { oddly_breakable_by_hand = 3, solid = 1, leaves = 1, leaf_decay = 1, ["item_"..name.."_leaves"] = 1, flammable = 1 },
     is_ground_content = false,
+    after_place_node = pmb_util.rotate_and_place_against,
     drop = {
       max_items = 1,
       items = {
@@ -57,7 +149,15 @@ end
 
 pmb_wood.register_log("Ash", {'pmb_wood_ash_log_top.png', 'pmb_wood_ash_log_top.png', 'pmb_wood_ash_log_side.png'})
 pmb_wood.register_log("Oak", {'pmb_wood_oak_log_top.png', 'pmb_wood_oak_log_top.png', 'pmb_wood_oak_log_side.png'})
+
 pmb_wood.register_leaves("Ash", {'pmb_wood_ash_leaves.png'}, {'pmb_wood_ash_leaves_opaque.png'})
 pmb_wood.register_leaves("Oak", {'pmb_wood_oak_leaves.png'}, {'pmb_wood_oak_leaves_opaque.png'})
+
 pmb_wood.register_planks("Ash", {'pmb_wood_ash_planks.png'})
 pmb_wood.register_planks("Oak", {'pmb_wood_oak_planks.png'})
+
+pmb_wood.register_plank("Oak", {'pmb_wood_oak_plank.png'})
+pmb_wood.register_plank("Ash", {'pmb_wood_ash_plank.png'})
+
+pmb_wood.register_post("Oak", {'pmb_wood_oak_planks.png'})
+pmb_wood.register_post("Ash", {'pmb_wood_ash_planks.png'})
