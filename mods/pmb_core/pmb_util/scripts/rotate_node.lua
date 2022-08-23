@@ -34,9 +34,17 @@ function pmb_util.rotate_and_place_from(position, placer, itemstack, pointed_thi
 
 	local pos = pointed_thing.above
 
-  local facedir2 = (minetest.dir_to_facedir(placer:get_look_dir()) + flags.offset) % 4
+  local facedir2 = (minetest.dir_to_facedir(placer:get_look_dir()) + flags.offset) % 24
 
-  -- minetest.log(facedir2)
+  -- if flags.vflip then
+  --   minetest.log(facedir2)
+  --   local dir = math.floor(facedir2/4)
+  --   if (dir) % 2 == 0 then
+  --     facedir2 = (facedir2 + 20) % 24
+  --   else
+  --     facedir2 = (facedir2 + 4) % 24
+  --   end
+  -- end
 
   minetest.set_node(pos, {name = wield_name, param2 = facedir2})
 end
@@ -65,11 +73,21 @@ function pmb_util.rotate_and_place_against(position, placer, itemstack, pointed_
     end
     -- if it's placed on the ground or above you then rotate horizontally
     if not flags.no_yaw and (str == 0 or str == 20) then
-      facedir2 = facedir2 + 3 - (minetest.dir_to_facedir(placer:get_look_dir()) + flags.offset) % 4
+      facedir2 = (facedir2 + 0 - (minetest.dir_to_facedir(placer:get_look_dir()) + flags.offset)) % 4
     end
-    -- minetest.log(tostring(norm))
-  end
 
+    local dir = math.floor(facedir2/4)
+    if flags.vflip and (dir == 5 or dir == 0) then
+      facedir2 = (facedir2 + 20) % 24
+    elseif true then
+      minetest.log(facedir2)
+      if (dir) % 2 == 0 then
+        facedir2 = (facedir2 + 20) % 24
+      else
+        facedir2 = (facedir2 + 4) % 24
+      end
+    end
+  end
 
   minetest.set_node(position, {name = wield_name, param2 = facedir2})
 end
