@@ -68,7 +68,7 @@ minetest.register_node('pmb_soil:forest_dirt', {
 ---------------
 minetest.register_node('pmb_soil:grass_snow', {
   description = 'Grass with snow',
-  groups = { item_dirt_with_grass = 1, solid = 1,
+  groups = { item_grass_snow = 1, solid = 1,
     oddly_breakable_by_hand = 3, soil = 1, dirt = 1, },
   tiles = {
     'pmb_snow.png',
@@ -84,8 +84,8 @@ minetest.register_node('pmb_soil:grass_snow', {
 ---------------
 minetest.register_node('pmb_soil:snow', {
   description = 'Dirt with Grass',
-  groups = { item_dirt_with_grass = 1, solid = 1,
-    oddly_breakable_by_hand = 3, soil = 1, dirt = 1, silk_touchable = 1, spreads_to_dirt = 1, },
+  groups = { item_snow = 1, solid = 1,
+    oddly_breakable_by_hand = 3, snow = 1, cold = 1, silk_touchable = 1, },
   tiles = {
     'pmb_snow.png',
   },
