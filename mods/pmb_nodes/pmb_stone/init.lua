@@ -1,3 +1,6 @@
+local mod_name = minetest.get_current_modname()
+local mod_path = minetest.get_modpath(mod_name)
+local S = minetest.get_translator(mod_name)
 
 
 pmb_stone = {}
@@ -36,7 +39,7 @@ local slab_box = {
   -8/16,  -8/16, -8/16,
    8/16,   0,     8/16
 }
-local slab_per_planks = 6
+local slab_count = 6
 function pmb_stone.register_slab(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_stone:' .. node_name .. '_slab', {
@@ -55,7 +58,7 @@ function pmb_stone.register_slab(name, tiles)
     after_place_node = pmb_stone.on_place_slab,
   })
   minetest.register_craft({
-    output = 'pmb_stone:' .. node_name .. '_slab ' .. slab_per_planks,
+    output = 'pmb_stone:' .. node_name .. '_slab ' .. slab_count,
     recipe = {
       {'pmb_stone:' .. node_name .. '', 'pmb_stone:' .. node_name .. '', 'pmb_stone:' .. node_name .. ''},
     },
@@ -65,3 +68,108 @@ end
 pmb_stone.register_slab("Stone", {"pmb_stone_stone.png"})
 pmb_stone.register_slab("Cobble", {"pmb_stone_cobble.png"})
 pmb_stone.register_slab("Granite", {"pmb_stone_granite.png"})
+
+
+
+
+
+minetest.register_node('pmb_stone:stone_iron_ore', {
+  description = 'Iron ore',
+  groups = { item_iron_ore = 1, solid = 1, oddly_breakable_by_hand = 3, stone = 1,  silk_touchable = 1 },
+  tiles = { 'pmb_stone_stone.png^pmb_iron_overlay.png' },
+  sounds = pmb_sounds_library.default_stone(),
+  drop = {
+    max_items = 1,
+    items = {
+      {
+        items = {'pmb_items:iron_nugget'},
+      },
+    },
+  },
+})
+
+
+
+
+
+minetest.register_node('pmb_stone:stone_tin_ore', {
+  description = 'Tin ore',
+  groups = { item_tin_ore = 1, solid = 1, oddly_breakable_by_hand = 3, stone = 1,  silk_touchable = 1 },
+  tiles = { 'pmb_stone_stone.png^pmb_tin_overlay.png' },
+  sounds = pmb_sounds_library.default_stone(),
+  drop = {
+    max_items = 1,
+    items = {
+      {
+        items = {'pmb_items:tin_nugget'},
+      },
+    },
+  },
+})
+
+
+
+
+
+minetest.register_node('pmb_stone:stone_copper_ore', {
+  description = 'Copper ore',
+  groups = { item_copper_ore = 1, solid = 1, oddly_breakable_by_hand = 3, stone = 1,  silk_touchable = 1 },
+  tiles = { 'pmb_stone_stone.png^pmb_copper_overlay.png' },
+  sounds = pmb_sounds_library.default_stone(),
+  drop = {
+    max_items = 1,
+    items = {
+      {
+        items = {'pmb_items:copper_nugget'},
+      },
+    },
+  },
+})
+
+
+
+
+
+minetest.register_node('pmb_stone:stone_lapis_ore', {
+  description = 'Lapis lazuli ore',
+  groups = { item_lapis_ore = 1, solid = 1, oddly_breakable_by_hand = 3, stone = 1,  silk_touchable = 1 },
+  tiles = { 'pmb_stone_stone.png^pmb_lapis_overlay.png' },
+  sounds = pmb_sounds_library.default_stone(),
+  drop = {
+    max_items = 7,
+    items = {
+      {
+        items = {'pmb_items:lapis_lazuli 2'},
+      },
+      {
+        items = {'pmb_items:lapis_lazuli 2'},
+        rarity = 2
+      },
+      {
+        items = {'pmb_items:lapis_lazuli 3'},
+        rarity = 6
+      },
+    },
+  },
+})
+
+
+
+
+
+minetest.register_node('pmb_stone:stone_diamond_ore', {
+  description = 'Diamond ore',
+  groups = { item_diamond_ore = 1, solid = 1, oddly_breakable_by_hand = 3, stone = 1,  silk_touchable = 1 },
+  tiles = { 'pmb_stone_stone.png^pmb_diamond_overlay.png' },
+  sounds = pmb_sounds_library.default_stone(),
+  drop = {
+    max_items = 1,
+    items = {
+      {
+        items = {'pmb_items:diamond'},
+      },
+    },
+  },
+})
+
+
