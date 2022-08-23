@@ -1,5 +1,5 @@
 
-
+-- just use a lookup table because it's easier
 pmb_util.node_dirs = {
   [tostring(vector.new(1, 0, 0))] = 12 + 1,
   [tostring(vector.new(0, 0, -1))] = 8 + 2,
@@ -9,7 +9,9 @@ pmb_util.node_dirs = {
   [tostring(vector.new(0, -1, 0))] = 20,
 }
 
-function vector.get_biggest_horiz(v)
+-- returns a vector that has the binary of the best look direction
+-- if you put in (0.1, 0.9, 0.2) it will give you (0, 1, 0) because 0.9 is the biggest
+function pmb_util.get_face_dir_vector(v)
   if math.abs(v.y) > math.abs(v.x) and math.abs(v.y) > math.abs(v.z) then
     v.x = 0
     v.z = 0
@@ -23,6 +25,7 @@ function vector.get_biggest_horiz(v)
   return v
 end
 
+-- places the node so that the front of the node faces the player who placed it (use after_place_node)
 function pmb_util.rotate_and_place_from(position, placer, itemstack, pointed_thing, flags)
   flags = flags or {}
   flags.offset = flags.offset or 0
@@ -33,34 +36,38 @@ function pmb_util.rotate_and_place_from(position, placer, itemstack, pointed_thi
 
   local facedir2 = (minetest.dir_to_facedir(placer:get_look_dir()) + flags.offset) % 4
 
-  minetest.log(facedir2)
+  -- minetest.log(facedir2)
 
   minetest.set_node(pos, {name = wield_name, param2 = facedir2})
 end
 
+-- places the node so that the base of the node is attached to the face of the node you're pointing at
 function pmb_util.rotate_and_place_against(position, placer, itemstack, pointed_thing, flags)
+  -- make sure you don't index nil
   flags = flags or {}
   flags.offset = flags.offset or 0
 
+  -- get the name of the ndoe
   local wield_name = minetest.get_node_or_nil(position).name
 
   local facedir2 = 0
 
+  -- copy the node you're placing it to if the flag is set
   local place_node = minetest.get_node(pointed_thing.under)
   if flags.copy_same_node and place_node and place_node.name == wield_name then
     facedir2 = place_node.param2
-
   else
     local norm = vector.subtract(pointed_thing.under, pointed_thing.above)
-
+    -- gets a lookup value for this normal (it so happens that the above will always give whole number with only one axis as 1 or -1)
     local str = pmb_util.node_dirs[tostring(norm)]
     if str then
       facedir2 = str
     end
+    -- if it's placed on the ground or above you then rotate horizontally
     if not flags.no_yaw and (str == 0 or str == 20) then
       facedir2 = facedir2 + 3 - (minetest.dir_to_facedir(placer:get_look_dir()) + flags.offset) % 4
     end
-    minetest.log(tostring(norm))
+    -- minetest.log(tostring(norm))
   end
 
 
