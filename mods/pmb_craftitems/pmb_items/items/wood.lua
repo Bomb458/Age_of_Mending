@@ -8,3 +8,16 @@ minetest.register_craftitem("pmb_items:stick", {
 	inventory_image = "pmb_stick.png",
 	groups = { craftitem = 1, wood = 1, fuel = 3 },
 })
+minetest.register_craft({
+  output = "pmb_items:stick 4",
+  recipe = {
+    {"group:planks"},
+    {"group:planks"},
+  },
+})
+minetest.register_craft({
+  output = "pmb_items:stick 1",
+  recipe = {
+    {"group:leaves"},
+  },
+})

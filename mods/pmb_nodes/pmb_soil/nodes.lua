@@ -63,6 +63,36 @@ minetest.register_node('pmb_soil:forest_dirt', {
   sounds = pmb_sounds_library.default(),
 })
 
+---------------
+-- SNOW GRASS
+---------------
+minetest.register_node('pmb_soil:grass_snow', {
+  description = 'Grass with snow',
+  groups = { item_dirt_with_grass = 1, solid = 1,
+    oddly_breakable_by_hand = 3, soil = 1, dirt = 1, },
+  tiles = {
+    'pmb_snow.png',
+    'pmb_dirt.png',
+    'pmb_dirt.png^pmb_grass_snow_side.png',
+  },
+  drop = 'pmb_soil:dirt',
+  sounds = pmb_sounds_library.default(),
+})
+
+---------------
+-- SNOW BLOCK
+---------------
+minetest.register_node('pmb_soil:snow', {
+  description = 'Dirt with Grass',
+  groups = { item_dirt_with_grass = 1, solid = 1,
+    oddly_breakable_by_hand = 3, soil = 1, dirt = 1, silk_touchable = 1, spreads_to_dirt = 1, },
+  tiles = {
+    'pmb_snow.png',
+  },
+  drop = 'pmb_soil:dirt',
+  sounds = pmb_sounds_library.default(),
+})
+
 
 minetest.register_alias('pmb_nodes_surface:sand', 'pmb_soil:sand')
 minetest.register_alias('pmb_nodes_surface:dirt', 'pmb_soil:dirt')
