@@ -16,7 +16,7 @@ pmb_biomes.register_biome({
   depth_riverbed = 3,
 
   -- TODO: more calculated mapgen, less magic numbers
-  y_max = 50,
+  y_max = 10,
   y_min = 0,
   vertical_blend = 9,
 
