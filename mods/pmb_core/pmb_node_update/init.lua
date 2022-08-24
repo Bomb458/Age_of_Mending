@@ -20,7 +20,7 @@ end
 
 minetest.register_globalstep(reset_calls)
 
-function pmb_node_update.register_on_update(name, func)
+function pmb_node_update.register_on_node_update(name, func)
   local uf = pmb_node_update.update_functions
   uf[name] = func
 end
@@ -62,7 +62,7 @@ function pmb_node_update.update_node(pos, cause, user, count)
   local node = minetest.registered_nodes[(minetest.get_node(pos).name)]
 
   if node then
-    if node._on_update and node._on_update(pos, cause, user, count+1) then
+    if node._on_node_update and node._on_node_update(pos, cause, user, count+1) then
       updated = true
     end
     -- go through the registered update funcs and if any of them return true, propogate the update
