@@ -30,4 +30,32 @@ minetest.register_tool("pmb_tools:stone_pickaxe", {
     groups = { pickaxe = 1 },
 })
 
+minetest.register_tool("pmb_tools:wooden_axe", {
+    description = S("A wooden axe"),
+    inventory_image = "pmb_wooden_axe.png",
+    tool_capabilities = {
+        groupcaps = {
+            choppy = {
+                times = { 0.7 },
+                uses = 32,
+            },
+        },
+    },
+    groups = { axe = 1 },
+})
+
+minetest.register_tool("pmb_tools:stone_axe", {
+    description = S("A stone axe"),
+    inventory_image = "pmb_stone_axe.png",
+    tool_capabilities = {
+        groupcaps = {
+            choppy = {
+                times = { 0.4 },
+                uses = 64,
+            },
+        },
+    },
+    groups = { axe = 1 },
+})
+
 dofile(mod_path .. DIR_DELIM .. "crafting.lua")
