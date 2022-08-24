@@ -37,7 +37,9 @@ local adjacent = {
 function pmb_node_update.update_node_propogate(pos, cause, user, count)
   -- only allow a certain limit on total updates per server step
   calls = calls + 1
-  if calls > call_limit then return false end
+  if calls > call_limit then
+    minetest.log("WARNING! TOO MANY NODE UPDATES ARE HAPPENING.")
+    return false end
 
   -- only allow 15 recursions per update
   count = count or 0
