@@ -118,7 +118,7 @@ minetest.register_node('pmb_cooking:pot', {
   paramtype2 = "facedir",
 	tiles = {"pmb_cooking_pot.png"},
 	mesh = "pmb_cooking_pot.b3d",
-  sounds = (pmb_sounds.default and pmb_sounds.default()),
+  sounds = (pmb_sounds and pmb_sounds.default and pmb_sounds.default()) or {},
 	collision_box = pot_size,
 	selection_box = pot_size,
 	on_timer = pmb_cooking.pot_node_timer,

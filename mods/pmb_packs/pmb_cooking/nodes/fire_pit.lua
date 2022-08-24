@@ -27,7 +27,7 @@ minetest.register_node('pmb_cooking:fire_pit', {
 	drawtype = "mesh",
 	tiles = {"pmb_fire_pit.png",},
 	mesh = "pmb_fire_pit.b3d",
-  sounds = (pmb_sounds.default and pmb_sounds.default_stone()),
+  sounds = (pmb_sounds and pmb_sounds.default_stone and pmb_sounds.default_stone()) or {},
 	collision_box = fire_pit_size,
 	selection_box = fire_pit_size,
   on_rightclick = pmb_cooking.activate_fire_pit,
@@ -83,7 +83,7 @@ minetest.register_node('pmb_cooking:fire_pit_active', {
   drop = "pmb_cooking:fire_pit",
 	mesh = "pmb_fire_pit_active.b3d",
   light_source = 12,
-  sounds = (pmb_sounds.default and pmb_sounds.default_stone()),
+  sounds = (pmb_sounds and pmb_sounds.default_stone and pmb_sounds.default_stone()) or {},
 	collision_box = fire_pit_size,
 	selection_box = fire_pit_size,
   on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
