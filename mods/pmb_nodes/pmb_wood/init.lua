@@ -6,7 +6,7 @@ function pmb_wood.register_planks(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_planks', {
     description = name .. ' planks',
-    groups = { oddly_breakable_by_hand = 3, solid = 1, wood = 1, ["item_"..name.."_planks"] = 1, planks = 1, flammable = 1 },
+    groups = { oddly_breakable_by_hand = 3, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_planks"] = 1, planks = 1, flammable = 1 },
     tiles = tiles,
     sounds = pmb_sounds.default_wood(),
   })
@@ -40,7 +40,7 @@ function pmb_wood.register_plank(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_plank', {
     description = "A single " .. name .. ' plank',
-    groups = { oddly_breakable_by_hand = 3, solid = 1, wood = 1, ["item_"..name.."_plank"] = 1, planks = 1, flammable = 1 },
+    groups = { oddly_breakable_by_hand = 3, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_plank"] = 1, planks = 1, flammable = 1 },
     drawtype = "nodebox",
     paramtype = "light",
     sunlight_propagates = false,
@@ -82,7 +82,7 @@ function pmb_wood.register_post(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_post', {
     description = "A single " .. name .. ' post',
-    groups = { oddly_breakable_by_hand = 3, solid = 1, wood = 1, ["item_"..name.."_post"] = 1, planks = 1, flammable = 1 },
+    groups = { oddly_breakable_by_hand = 3, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_post"] = 1, planks = 1, flammable = 1 },
     drawtype = "nodebox",
     paramtype = "light",
     paramtype2 = "facedir",
@@ -122,7 +122,7 @@ function pmb_wood.register_beam(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_beam', {
     description = "A single " .. name .. ' beam',
-    groups = { oddly_breakable_by_hand = 3, solid = 1, wood = 1, ["item_"..name.."_beam"] = 1, beam = 1, flammable = 1 },
+    groups = { oddly_breakable_by_hand = 3, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_beam"] = 1, beam = 1, flammable = 1 },
     drawtype = "nodebox",
     paramtype = "light",
     paramtype2 = "facedir",
@@ -160,7 +160,7 @@ function pmb_wood.register_slab(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_slab', {
     description = "A single " .. name .. ' slab',
-    groups = { oddly_breakable_by_hand = 3, solid = 1, wood = 1, ["item_"..name.."_slab"] = 1, slab = 1, flammable = 1 },
+    groups = { oddly_breakable_by_hand = 3, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_slab"] = 1, slab = 1, flammable = 1 },
     drawtype = "nodebox",
     paramtype = "light",
     sunlight_propagates = false,
@@ -192,7 +192,7 @@ function pmb_wood.register_log(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_log', {
     description = name .. ' log',
-    groups = { oddly_breakable_by_hand = 3, solid = 1, wood = 1, ["item_"..name.."_log"] = 1, wood_log = 1, flammable = 1 },
+    groups = { oddly_breakable_by_hand = 2, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_log"] = 1, wood_log = 1, flammable = 1 },
     tiles = tiles,
     sounds = pmb_sounds.default_wood(),
     paramtype2 = "facedir",
