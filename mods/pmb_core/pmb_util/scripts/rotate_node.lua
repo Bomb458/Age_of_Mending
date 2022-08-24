@@ -52,7 +52,7 @@ end
 -- places the node so that the base of the node is attached to the face of the node you're pointing at
 function pmb_util.rotate_and_place_against(position, placer, itemstack, pointed_thing, flags)
   -- make sure you don't index nil
-  flags = flags or {}
+  if flags == nil then flags = {} end
   flags.offset = flags.offset or 0
 
   -- get the name of the ndoe
@@ -71,16 +71,16 @@ function pmb_util.rotate_and_place_against(position, placer, itemstack, pointed_
     if str then
       facedir2 = str
     end
+
     -- if it's placed on the ground or above you then rotate horizontally
     if not flags.no_yaw and (str == 0 or str == 20) then
-      facedir2 = (facedir2 + 0 - (minetest.dir_to_facedir(placer:get_look_dir()) + flags.offset)) % 4
+      facedir2 = facedir2 + (minetest.dir_to_facedir(placer:get_look_dir()) + flags.offset) % 4
     end
 
     local dir = math.floor(facedir2/4)
-    if flags.vflip and (dir == 5 or dir == 0) then
+    if flags.vflip and (dir == 0) then
       facedir2 = (facedir2 + 20) % 24
     elseif true then
-      minetest.log(facedir2)
       if (dir) % 2 == 0 then
         facedir2 = (facedir2 + 20) % 24
       else

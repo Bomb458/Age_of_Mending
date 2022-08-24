@@ -12,9 +12,9 @@ local calls = 0
 local call_limit = 200 -- per step
 
 local function reset_calls(dtime)
-  if calls ~= 0 then
-    minetest.log(calls)
-  end
+  -- if calls ~= 0 then
+  --   minetest.log(calls)
+  -- end
   calls = 0
 end
 

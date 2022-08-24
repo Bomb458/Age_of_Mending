@@ -7,10 +7,7 @@ local torch = {
 pmb_lights = {}
 
 function pmb_lights.on_place_torch(pos, placer, itemstack, pointed_thing)
-  if placer:is_player() and player_info[placer:get_player_name()] and player_info[placer:get_player_name()].ctrl.sneak then
-  else
-    pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = true, vflip = false})
-  end
+  pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = true, vflip = true, no_yaw = true})
 end
 
 
