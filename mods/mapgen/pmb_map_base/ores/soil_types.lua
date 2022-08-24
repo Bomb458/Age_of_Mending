@@ -15,7 +15,7 @@ minetest.register_ore({
   ore_type	= "blob",
   ore		    = "pmb_stone:granite",
   wherein		= {"group:stone"},
-  clust_scarcity	= 10050,
+  clust_scarcity	= 50050,
   clust_num_ores	= 40,
   clust_size	= 20,
   y_min		= -100,
