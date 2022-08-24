@@ -24,6 +24,20 @@ minetest.register_node('pmb_stone:cobble', {
   tiles = { 'pmb_stone_cobble.png' },
   sounds = pmb_sounds.default_stone(),
 })
+minetest.register_node('pmb_stone:cobble_moss_1', {
+  description = 'Cobbled Stone with some Moss',
+  groups = { item_cobble_moss_1 = 1, solid = 1, oddly_breakable_by_hand = 3,  stone = 1,  },
+  tiles = { 'pmb_stone_cobble_moss_1.png' },
+  drop = 'pmb_stone:cobble_moss_1',
+  sounds = pmb_sounds.default_stone(),
+})
+minetest.register_node('pmb_stone:cobble_moss_2', {
+  description = 'Cobbled Stone Moss',
+  groups = { item_cobble_moss_2 = 1, solid = 1, oddly_breakable_by_hand = 3,  stone = 1,  },
+  tiles = { 'pmb_stone_cobble_moss_2.png' },
+  drop = 'pmb_stone:cobble_moss_2',
+  sounds = pmb_sounds.default_stone(),
+})
 
 
 -- SLABS

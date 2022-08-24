@@ -29,6 +29,7 @@ dofile(mod_path .. DIR_DELIM .. "biomes" .. DIR_DELIM .. "oak_forest_dense.lua")
 dofile(mod_path .. DIR_DELIM .. "biomes" .. DIR_DELIM .. "ocean.lua")
 dofile(mod_path .. DIR_DELIM .. "biomes" .. DIR_DELIM .. "ruined_valley.lua")
 dofile(mod_path .. DIR_DELIM .. "biomes" .. DIR_DELIM .. "tundra.lua")
+dofile(mod_path .. DIR_DELIM .. "biomes" .. DIR_DELIM .. "boulder_valley.lua")
 -- dofile(mod_path .. DIR_DELIM .. "biomes" .. DIR_DELIM .. "beach_bridges.lua")
 
 

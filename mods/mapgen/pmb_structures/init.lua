@@ -15,6 +15,7 @@ local sch = pmb_structures.get_schematic_path
 dofile(mod_path .. DIR_DELIM .. "structure_spawning" .. DIR_DELIM .. "cabins.lua")
 dofile(mod_path .. DIR_DELIM .. "structure_spawning" .. DIR_DELIM .. "ruins.lua")
 dofile(mod_path .. DIR_DELIM .. "structure_spawning" .. DIR_DELIM .. "ruined_bridges.lua")
+dofile(mod_path .. DIR_DELIM .. "structure_spawning" .. DIR_DELIM .. "boulders.lua")
 
 
 
