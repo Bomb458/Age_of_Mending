@@ -9,7 +9,7 @@ local tmult = 0.1 -- debug
 
 minetest.register_abm({
   nodenames = {"group:spreads_to_dirt"},
-  neighbors = {n.dirt},
+  neighbors = {"group:grass_can_grow"},
   interval = 10.0 * tmult,
   chance = 50,
   action = function(pos, node, active_object_count, active_object_count_wider)
@@ -17,7 +17,7 @@ minetest.register_abm({
     local nodes = minetest.find_nodes_in_area_under_air(
       vector.offset(pos, -1, -1, -1),
       vector.offset(pos,  1,  1,  1),
-      {n.dirt})
+      {"group:grass_can_grow"})
     local spread_pos = nil
     for index, value in pairs(nodes) do
       spread_pos = value

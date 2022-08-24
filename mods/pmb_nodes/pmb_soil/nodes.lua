@@ -14,7 +14,7 @@ minetest.register_node('pmb_soil:gravel', {
 })
 minetest.register_node('pmb_soil:dirt', {
   description = 'Dirt',
-  groups = { item_dirt = 1, solid = 1, oddly_breakable_by_hand = 3, soil = 1, dirt = 1, grass_sspreads_to_dirtpreadable = 1, },
+  groups = { item_dirt = 1, solid = 1, oddly_breakable_by_hand = 3, soil = 1, dirt = 1, grass_can_grow = 1, },
   tiles = { 'pmb_dirt.png' },
   sounds = pmb_sounds.default(),
 })
@@ -24,7 +24,7 @@ minetest.register_node('pmb_soil:dirt', {
 ---------------
 minetest.register_node('pmb_soil:dirt_with_grass', {
   description = 'Dirt with Grass',
-  groups = { item_dirt_with_grass = 1, solid = 1,
+  groups = { item_dirt_with_grass = 1, solid = 1, topsoil = 1,
     oddly_breakable_by_hand = 3, soil = 1, dirt = 1, silk_touchable = 1, spreads_to_dirt = 1, },
   tiles = {
     'pmb_grass.png',
@@ -39,7 +39,7 @@ minetest.register_node('pmb_soil:dirt_with_grass', {
 ---------------
 minetest.register_node('pmb_soil:forest_grass', {
   description = 'Dirt with Grass',
-  groups = { item_forest_grass = 1, solid = 1,
+  groups = { item_forest_grass = 1, solid = 1, topsoil = 1,
     oddly_breakable_by_hand = 3, soil = 1, dirt = 1, silk_touchable = 1, },
   tiles = {
     'pmb_forest_grass.png',
@@ -52,8 +52,8 @@ minetest.register_node('pmb_soil:forest_grass', {
 
 minetest.register_node('pmb_soil:forest_dirt', {
   description = 'Dirt in forest.',
-  groups = { item_forest_dirt = 1, solid = 1,
-    oddly_breakable_by_hand = 3, soil = 1, dirt = 1, silk_touchable = 1, },
+  groups = { item_forest_dirt = 1, solid = 1, topsoil = 1,
+    oddly_breakable_by_hand = 3, soil = 1, dirt = 1, silk_touchable = 1, spreads_to_dirt = 1, },
   tiles = {
     'pmb_forest_dirt.png',
     'pmb_dirt.png',
@@ -68,7 +68,7 @@ minetest.register_node('pmb_soil:forest_dirt', {
 ---------------
 minetest.register_node('pmb_soil:grass_snow', {
   description = 'Grass with snow',
-  groups = { item_grass_snow = 1, solid = 1,
+  groups = { item_grass_snow = 1, solid = 1, topsoil = 1,
     oddly_breakable_by_hand = 3, soil = 1, dirt = 1, },
   tiles = {
     'pmb_snow.png',
