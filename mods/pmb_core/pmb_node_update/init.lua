@@ -25,14 +25,6 @@ function pmb_node_update.register_on_update(name, func)
   uf[name] = func
 end
 
-pmb_node_update.register_on_update("test", function(pos, cause, user, count)
-  local node = minetest.get_node(pos)
-  if node.name == "air" and node.param2 < 4 then
-    minetest.set_node(pos, {name="air", 4})
-    return true
-  end
-end)
-
 local adjacent = {
   [0] = vector.new(0, 1, 0),
   [1] = vector.new(0, -1, 0),
