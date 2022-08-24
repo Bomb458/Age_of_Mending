@@ -42,10 +42,9 @@ function pmb_node_update.update_node_propogate(pos, cause, user, count)
     return false end
 
   -- only allow 15 recursions per update
-  count = count or 0
   if count > 15 then return end
 
-  local offset = math.random(0, 5)
+  local offset = 2 -- math.random(0, 5)
   for i=0, #adjacent do
     local p = adjacent[(i + offset) % 6]
     local v = vector.add(pos, p)
@@ -54,7 +53,6 @@ function pmb_node_update.update_node_propogate(pos, cause, user, count)
 end
 
 function pmb_node_update.update_node(pos, cause, user, count)
-  count = count or 0
   if count > 16 then return false end
   -- minetest.log(tostring(pos) .. " was tested for update, "..count)
 
@@ -75,7 +73,7 @@ function pmb_node_update.update_node(pos, cause, user, count)
   end
 
   if updated then
-    pmb_node_update.update_node_propogate(pos, cause, user, count)
+    pmb_node_update.update_node_propogate(pos, cause, user, count+1)
     return true
   end
 end
