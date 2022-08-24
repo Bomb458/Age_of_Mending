@@ -1,6 +1,6 @@
 local hand_groupcap = {
 	oddly_breakable_by_hand = {
-		times = { 3, 1, 0.30 },
+		times = { 3, 1.4, 0.70 },
 		uses = 0,
 	}
 }
