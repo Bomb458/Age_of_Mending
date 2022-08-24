@@ -1,7 +1,115 @@
 
 local pot_size = {
   type = "fixed",
-  fixed = {-4/16, -8/16, -4/16, 4/16, 8/16, 4/16},}
+  fixed = {-4/16, -8/16, -4/16, 4/16, 8/16, 4/16},
+}
+
+function pmb_cooking.pot_give_item(pos, node, clicker, itemstack, pointed_thing)
+  minetest.get_node_timer(pos):start(1.0)
+  if not pmb_cooking.get_recipe(itemstack:get_name(), "cooker_boil") then
+    return itemstack
+  end
+
+  local meta = minetest.get_meta(pos)
+  local inv = meta:get_inventory()
+
+
+  local result = inv:add_item("input", ItemStack(itemstack:get_name()))
+  if not result then
+    return itemstack
+  else
+    itemstack:take_item()
+    return itemstack
+  end
+end
+
+function pmb_cooking.pot_take_item(pos, node, clicker, itemstack, pointed_thing)
+  local meta = minetest.get_meta(pos)
+  local inv = meta:get_inventory()
+  local output = inv:get_stack('output', 1)
+
+  if not inv:is_empty('output') then
+    -- minetest.log("has item in output called "..output:get_name().." and count "..output:get_count())
+    local clicker_inv = clicker:get_inventory()
+    output = clicker_inv:add_item('main', output)
+    -- minetest.log("item taken and leftover is "..output:get_name().." and count "..output:get_count())
+    inv:set_stack("output", 1, output)
+    return itemstack
+  end
+end
+
+function pmb_cooking.pot_node_timer(pos, elapsed)
+
+  -- minetest.log("thinking")
+  local meta = minetest.get_meta(pos)
+	local inv = meta:get_inventory()
+
+
+  -- don't cook if there's no heat
+  local below = minetest.get_node(vector.offset(pos, 0, -1, 0))
+  if  minetest.get_item_group(below.name, "fire") == 0
+  and minetest.get_item_group(below.name, "lava") == 0 then
+    return false
+  end
+
+  local has_cooked = false
+
+  local itemstack = inv:get_stack("input", 1)
+  if not itemstack then return false end
+  local cooked
+
+  local recipe = pmb_cooking.get_recipe(itemstack:get_name(), "cooker_boil")
+	local timer_elapsed = meta:get_int("timer_elapsed") or 0
+
+  if recipe then
+    meta:set_int("timer_elapsed", timer_elapsed + 1)
+  end
+
+  if (not recipe or not recipe.cook_time)
+  or (timer_elapsed < recipe.cook_time) then return true
+  else
+    meta:set_int("timer_elapsed", 0)
+  end
+
+  itemstack, cooked = pmb_cooking.cook(itemstack, "cooker_boil", 1)
+
+  if cooked and inv:room_for_item("output", cooked) then
+    has_cooked = true
+  end
+
+  if has_cooked then
+    inv:add_item("output", cooked)
+    inv:set_stack("input", 1, itemstack)
+    for x=0, 10 do
+      minetest.add_particle({
+        pos = vector.offset(pos, math.random()-0.5, math.random()-0.5, math.random()-0.5),
+        velocity = vector.new(0,math.random(),0),
+        expirationtime = math.random() * 4,
+        size = math.random() * 4,
+        collisiondetection = false,
+        vertical = false,
+        texture = "pmb_cooking_particle_finished_cooking.png^[colorize:#ffffff55:200",
+        glow = 14,
+      })
+      minetest.sound_play("pmb_cooking_finished_boil", {
+        gain = 0.05,
+        pos = pos,
+        max_hear_distance = 5,
+      })
+    end
+  end
+
+  return true
+end
+
+function pmb_cooking.pot_on_construct(pos)
+  local meta = minetest.get_meta(pos)
+  local inv = meta:get_inventory()
+  inv:set_size('input', 1)
+  inv:set_size('output', 1)
+  -- pmb_cooking.pot_node_timer(pos, 0)
+  minetest.get_node_timer(pos):start(1.0)
+end
 
 minetest.register_node('pmb_cooking:pot', {
   description = 'A cast iron cooking pot',
@@ -13,15 +121,15 @@ minetest.register_node('pmb_cooking:pot', {
   sounds = (pmb_sounds.default and pmb_sounds.default()),
 	collision_box = pot_size,
 	selection_box = pot_size,
+	on_timer = pmb_cooking.pot_node_timer,
+  on_construct = pmb_cooking.pot_on_construct,
+  on_punch = function(pos, node, clicker, itemstack, pointed_thing)
+    pmb_cooking.pot_take_item(pos, node, clicker, itemstack, pointed_thing)
+  end,
   on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
-    local below = minetest.get_node(vector.offset(pos, 0, -1, 0))
-    if minetest.get_item_group(below.name, "fire") ~= 0 then
-      return pmb_cooking.cook(itemstack, "cooker_boil")
-    else
-      return itemstack
-    end
+    return pmb_cooking.pot_give_item(pos, node, clicker, itemstack, pointed_thing)
   end,
   after_place_node = function(pos, placer, itemstack, pointed_thing)
-    pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false})
+    return pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false})
   end,
 })

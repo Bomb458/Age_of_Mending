@@ -33,6 +33,37 @@ minetest.register_node('pmb_cooking:fire_pit', {
   on_rightclick = pmb_cooking.activate_fire_pit,
 })
 
+minetest.register_abm({
+  nodenames = {'pmb_cooking:fire_pit_active'},
+  interval = 1.0,
+  chance = 1,
+  action = function(pos)
+    for i=0, 4 do
+      minetest.add_particle({
+        pos = vector.offset(pos, math.random()-0.5, math.random()-0.5, math.random()-0.5),
+        velocity = vector.new(0,math.random(),0),
+        expirationtime = math.random() * 4,
+        size = math.random() * 8,
+        collisiondetection = false,
+        vertical = false,
+        texture = "pmb_cooking_particle_finished_cooking.png^[colorize:#44444400:100",
+        glow = 14,
+      })
+      minetest.add_particle({
+        pos = vector.offset(pos, math.random()-0.5, math.random()-0.5, math.random()-0.5),
+        velocity = vector.new(0,math.random()*3,0),
+        expirationtime = math.random() * 1,
+        size = math.random()+0.1,
+        collisiondetection = false,
+        vertical = false,
+        texture = "pmb_cooking_particle_finished_cooking.png^[colorize:#ffee8855:200",
+        glow = 14,
+      })
+    end
+  end,
+})
+
+
 minetest.register_node('pmb_cooking:fire_pit_active', {
   description = 'A pit for fires. Wait how are you carrying around a burning fireplace in your pocket?',
   groups = { item_fire_pit = 1, solid = 1, oddly_breakable_by_hand = 3, stone = 1, cooker = 1, cooker_roast = 1, fire = 1 },
@@ -64,3 +95,4 @@ minetest.register_node('pmb_cooking:fire_pit_active', {
     end
   end,
 })
+
