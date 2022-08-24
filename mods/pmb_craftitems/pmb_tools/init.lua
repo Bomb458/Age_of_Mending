@@ -1,0 +1,33 @@
+local mod_name = minetest.get_current_modname()
+local mod_path = minetest.get_modpath(mod_name)
+local S = minetest.get_translator(mod_name)
+
+minetest.register_tool("pmb_tools:wooden_pickaxe", {
+    description = S("A wooden pickaxe"),
+    inventory_image = "pmb_wooden_pickaxe.png",
+    tool_capabilities = {
+        groupcaps = {
+            pickaxey = {
+                times = { 1 },
+                uses = 32,
+            },
+        },
+    },
+    groups = { pickaxe = 1 },
+})
+
+minetest.register_tool("pmb_tools:stone_pickaxe", {
+    description = S("A stone pickaxe"),
+    inventory_image = "pmb_stone_pickaxe.png",
+    tool_capabilities = {
+        groupcaps = {
+            pickaxey = {
+                times = { .7, 1 },
+                uses = 64,
+            },
+        },
+    },
+    groups = { pickaxe = 1 },
+})
+
+dofile(mod_path .. DIR_DELIM .. "crafting.lua")

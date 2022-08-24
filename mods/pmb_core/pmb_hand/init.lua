@@ -2,12 +2,16 @@ local hand_groupcap = {
 	oddly_breakable_by_hand = {
 		times = { 3, 1, 0.30 },
 		uses = 0,
-	},
+	}
 }
 if minetest.is_creative_enabled("") then
 	hand_groupcap = {
 		oddly_breakable_by_hand = {
 			times = { 0.1, 0.1, 0.1 },
+			uses = 0,
+		},
+		pickaxey = {
+			times = {0.1, 0.1, 0.1},
 			uses = 0,
 		},
 	}
