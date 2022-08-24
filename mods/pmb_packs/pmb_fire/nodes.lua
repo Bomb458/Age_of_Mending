@@ -24,7 +24,7 @@ minetest.register_node('pmb_fire:fire', {
   buildable_to = true,
 	mesh = "pmb_fire.b3d",
   light_source = 12,
-  sounds = (pmb_sounds_library.default and pmb_sounds_library.default_stone()),
+  sounds = (pmb_sounds.default and pmb_sounds.default_stone()),
 	collision_box = nil,
   on_punch = function(pos, node, clicker, itemstack, pointed_thing)
     minetest.dig_node(pos)

@@ -8,7 +8,7 @@ function pmb_wood.register_planks(name, tiles)
     description = name .. ' planks',
     groups = { oddly_breakable_by_hand = 3, solid = 1, wood = 1, ["item_"..name.."_planks"] = 1, planks = 1, flammable = 1 },
     tiles = tiles,
-    sounds = pmb_sounds_library.default_wood(),
+    sounds = pmb_sounds.default_wood(),
   })
   minetest.register_craft({
     output = 'pmb_wood:' .. node_name .. '_planks ' .. planks_per_log,
@@ -50,7 +50,7 @@ function pmb_wood.register_plank(name, tiles)
       fixed = plank_box,
     },
     tiles = tiles,
-    sounds = pmb_sounds_library.default_wood(),
+    sounds = pmb_sounds.default_wood(),
     after_place_node = pmb_wood.on_place_plank,
   })
   minetest.register_craft({
@@ -91,7 +91,7 @@ function pmb_wood.register_post(name, tiles)
       fixed = post_box,
     },
     tiles = tiles,
-    sounds = pmb_sounds_library.default_wood(),
+    sounds = pmb_sounds.default_wood(),
     after_place_node = pmb_wood.on_place_post,
   })
   minetest.register_craft({
@@ -127,7 +127,7 @@ function pmb_wood.register_beam(name, tiles)
       fixed = beam_box,
     },
     tiles = tiles,
-    sounds = pmb_sounds_library.default_wood(),
+    sounds = pmb_sounds.default_wood(),
     after_place_node = pmb_wood.on_place_beam,
   })
   minetest.register_craft({
@@ -166,7 +166,7 @@ function pmb_wood.register_slab(name, tiles)
       fixed = slab_box,
     },
     tiles = tiles,
-    sounds = pmb_sounds_library.default_wood(),
+    sounds = pmb_sounds.default_wood(),
     after_place_node = pmb_wood.on_place_slab,
   })
   minetest.register_craft({
@@ -190,7 +190,7 @@ function pmb_wood.register_log(name, tiles)
     description = name .. ' log',
     groups = { oddly_breakable_by_hand = 3, solid = 1, wood = 1, ["item_"..name.."_log"] = 1, wood_log = 1, flammable = 1 },
     tiles = tiles,
-    sounds = pmb_sounds_library.default_wood(),
+    sounds = pmb_sounds.default_wood(),
     paramtype2 = "facedir",
     after_place_node = pmb_wood.on_place_log,
   })
@@ -220,7 +220,7 @@ function pmb_wood.register_leaves(name, tiles, tiles_simple)
         -- },
       },
     },
-    sounds = pmb_sounds_library.default(), -- #TODO add leaf sounds
+    sounds = pmb_sounds.default(), -- #TODO add leaf sounds
   })
 end
 
