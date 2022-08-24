@@ -7,7 +7,7 @@ local torch = {
 pmb_lights = {}
 
 function pmb_lights.on_place_torch(pos, placer, itemstack, pointed_thing)
-  pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = true, vflip = true, no_yaw = true})
+  pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = true, vflip = false, no_yaw = true})
 end
 
 

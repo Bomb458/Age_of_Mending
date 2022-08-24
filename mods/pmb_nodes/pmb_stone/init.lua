@@ -43,9 +43,9 @@ minetest.register_node('pmb_stone:cobble_moss_2', {
 -- SLABS
 function pmb_stone.on_place_slab(pos, placer, itemstack, pointed_thing)
   if placer:is_player() and player_info[placer:get_player_name()] and player_info[placer:get_player_name()].ctrl.sneak then
-    pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false, vflip = true})
+    pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false,})
   else
-    pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = true, vflip = true})
+    pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = true,})
   end
 end
 

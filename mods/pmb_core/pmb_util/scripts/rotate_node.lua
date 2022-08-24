@@ -54,6 +54,7 @@ function pmb_util.rotate_and_place_against(position, placer, itemstack, pointed_
   -- make sure you don't index nil
   if flags == nil then flags = {} end
   flags.offset = flags.offset or 0
+  flags.force_offset = flags.force_offset or 0
 
   -- get the name of the ndoe
   local wield_name = minetest.get_node_or_nil(position).name
@@ -74,13 +75,11 @@ function pmb_util.rotate_and_place_against(position, placer, itemstack, pointed_
 
     -- if it's placed on the ground or above you then rotate horizontally
     if not flags.no_yaw and (str == 0 or str == 20) then
-      facedir2 = facedir2 + (minetest.dir_to_facedir(placer:get_look_dir()) + flags.offset) % 4
+      facedir2 = (facedir2 + (minetest.dir_to_facedir(placer:get_look_dir()) + flags.offset) % 4 + flags.force_offset) % 24
     end
 
     local dir = math.floor(facedir2/4)
-    if flags.vflip and (dir == 0) then
-      facedir2 = (facedir2 + 20) % 24
-    elseif true then
+    if not flags.vflip then
       if (dir) % 2 == 0 then
         facedir2 = (facedir2 + 20) % 24
       else

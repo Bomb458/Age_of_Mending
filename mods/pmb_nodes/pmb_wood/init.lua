@@ -21,9 +21,9 @@ end
 
 function pmb_wood.on_place_plank(pos, placer, itemstack, pointed_thing)
   if placer:is_player() and player_info[placer:get_player_name()] and player_info[placer:get_player_name()].ctrl.sneak then
-    pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false})
+    pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false, vflip = true})
   else
-    pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = true})
+    pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = true,})
   end
 end
 
@@ -67,15 +67,15 @@ end
 
 function pmb_wood.on_place_post(pos, placer, itemstack, pointed_thing)
   if placer:is_player() and player_info[placer:get_player_name()] and player_info[placer:get_player_name()].ctrl.sneak then
-    pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false, vflip = true})
+    pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false, vflip = true})
   else
-    pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 1, copy_same_node = true, vflip = true})
+    pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 1, copy_same_node = true,})
   end
 end
 
 local post_box = {
   -8/16,  -8/16, -8/16,
-  -2/16,   8/16,  -2/16
+  -0/16,   8/16,  -0/16
 }
 local post_per_plank = 1
 function pmb_wood.register_post(name, tiles)
@@ -106,7 +106,11 @@ end
 
 -- BEAMS
 function pmb_wood.on_place_beam(pos, placer, itemstack, pointed_thing)
-  pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = true,})
+  if placer:is_player() and player_info[placer:get_player_name()] and player_info[placer:get_player_name()].ctrl.sneak then
+    pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false, vflip = true})
+  else
+    pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = true,})
+  end
 end
 
 local beam_box = {
@@ -141,9 +145,9 @@ end
 -- SLABS
 function pmb_wood.on_place_slab(pos, placer, itemstack, pointed_thing)
   if placer:is_player() and player_info[placer:get_player_name()] and player_info[placer:get_player_name()].ctrl.sneak then
-    pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false, vflip = true})
+    pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = true, vflip = true,})
   else
-    pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = true, vflip = true})
+    pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = true,})
   end
 end
 
