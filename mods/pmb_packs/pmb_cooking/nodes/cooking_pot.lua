@@ -113,7 +113,7 @@ end
 
 minetest.register_node('pmb_cooking:pot', {
   description = 'A cast iron cooking pot',
-  groups = { item_cooking_pot = 1, solid = 1, oddly_breakable_by_hand = 3, iron = 1, cooker = 1, cooker_boil = 1 },
+  groups = { item_cooking_pot = 1, solid = 1, oddly_breakable_by_hand = 2, iron = 1, cooker = 1, cooker_boil = 1 },
 	drawtype = "mesh",
   paramtype2 = "facedir",
 	tiles = {"pmb_cooking_pot.png"},
