@@ -59,7 +59,7 @@ minetest.register_node('pmb_cooking:furnace', {
     passive = {
       name = "pmb_furnace_fire_cc0",
       max_hear_distance = 5,
-      gain = 0.3,
+      gain = 0.7,
     },
   },
 	collision_box = furnace_size,
@@ -125,7 +125,7 @@ minetest.register_node('pmb_cooking:furnace_active', {
     passive = {
       name = "pmb_furnace_fire_cc0",
       max_hear_distance = 5,
-      gain = 0.3,
+      gain = 0.7,
     },
   },
 	collision_box = furnace_size,
