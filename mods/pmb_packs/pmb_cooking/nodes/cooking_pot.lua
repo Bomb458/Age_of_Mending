@@ -39,6 +39,11 @@ function pmb_cooking.pot_take_item(pos, node, clicker, itemstack, pointed_thing)
 end
 
 function pmb_cooking.pot_node_timer(pos, elapsed)
+  local node = minetest.registered_nodes[minetest.get_node(pos).name]
+  local cook_group
+  if type(node._cook_group) == "function" then
+    cook_group = node._cook_group(pos)
+  end
 
   -- minetest.log("thinking")
   local meta = minetest.get_meta(pos)
@@ -46,11 +51,7 @@ function pmb_cooking.pot_node_timer(pos, elapsed)
 
 
   -- don't cook if there's no heat
-  local below = minetest.get_node(vector.offset(pos, 0, -1, 0))
-  if  minetest.get_item_group(below.name, "fire") == 0
-  and minetest.get_item_group(below.name, "lava") == 0 then
-    return false
-  end
+  if not cook_group then return end
 
   local has_cooked = false
 
@@ -58,7 +59,7 @@ function pmb_cooking.pot_node_timer(pos, elapsed)
   if not itemstack then return false end
   local cooked
 
-  local recipe = pmb_cooking.get_recipe(itemstack:get_name(), "cooker_boil")
+  local recipe = pmb_cooking.get_recipe(itemstack:get_name(), cook_group)
 	local timer_elapsed = meta:get_int("timer_elapsed") or 0
 
   if recipe then
@@ -71,7 +72,7 @@ function pmb_cooking.pot_node_timer(pos, elapsed)
     meta:set_int("timer_elapsed", 0)
   end
 
-  itemstack, cooked = pmb_cooking.cook(itemstack, "cooker_boil", 1)
+  itemstack, cooked = pmb_cooking.cook(itemstack, cook_group, 1)
 
   if cooked and inv:room_for_item("output", cooked) then
     has_cooked = true
@@ -80,23 +81,7 @@ function pmb_cooking.pot_node_timer(pos, elapsed)
   if has_cooked then
     inv:add_item("output", cooked)
     inv:set_stack("input", 1, itemstack)
-    for x=0, 10 do
-      minetest.add_particle({
-        pos = vector.offset(pos, math.random()-0.5, math.random()-0.5, math.random()-0.5),
-        velocity = vector.new(0,math.random(),0),
-        expirationtime = math.random() * 4,
-        size = math.random() * 4,
-        collisiondetection = false,
-        vertical = false,
-        texture = "pmb_cooking_particle_finished_cooking.png^[colorize:#ffffff55:200",
-        glow = 14,
-      })
-      minetest.sound_play("pmb_cooking_finished_boil", {
-        gain = 0.05,
-        pos = pos,
-        max_hear_distance = 5,
-      })
-    end
+    node._on_cook(pos, node)
   end
 
   return true
@@ -121,6 +106,39 @@ minetest.register_node('pmb_cooking:pot', {
   sounds = (pmb_sounds and pmb_sounds.default and pmb_sounds.default()) or {},
 	collision_box = pot_size,
 	selection_box = pot_size,
+  _on_node_update = function(pos, cause, user, count)
+    minetest.get_node_timer(pos):start(1.0)
+  end,
+  _on_cook = function(pos, node)
+    for x=0, 10 do
+      minetest.add_particle({
+        pos = vector.offset(pos, math.random()-0.5, math.random()-0.5, math.random()-0.5),
+        velocity = vector.new(0,math.random(),0),
+        expirationtime = math.random() * 4,
+        size = math.random() * 4,
+        collisiondetection = false,
+        vertical = false,
+        texture = "pmb_cooking_particle_finished_cooking.png^[colorize:#ffffff55:200",
+        glow = 14,
+      })
+      minetest.sound_play("pmb_cooking_finished_boil", {
+        gain = 0.05,
+        pos = pos,
+        max_hear_distance = 5,
+      })
+    end
+  end,
+  _cook_group = function(pos)
+    local below = minetest.get_node(vector.offset(pos, 0, -1, 0))
+    if  minetest.get_item_group(below.name, "fire") ~= 0 then
+      return "cooker_boil"
+    elseif minetest.get_item_group(below.name, "melter") ~= 0
+    or minetest.get_item_group(below.name, "lava") ~= 0 then
+      return "cooker_crucible"
+    else
+      return nil
+    end
+  end,
 	on_timer = pmb_cooking.pot_node_timer,
   on_construct = pmb_cooking.pot_on_construct,
   on_punch = function(pos, node, clicker, itemstack, pointed_thing)

@@ -7,8 +7,10 @@ function pmb_cooking.activate_fire_pit(pos, node, clicker, itemstack, pointed_th
   or minetest.get_item_group(wielditem, "starts_fires") ~= 0) then
     node.name = "pmb_cooking:fire_pit_active"
     minetest.set_node(pos, node)
+    pmb_node_update.update_node_propogate(pos, "interaction", clicker, 13)
 
     local fuel_time = minetest.get_item_group(wielditem, "fuel")
+    if fuel_time == 0 then fuel_time = 20 end
     minetest.get_node_timer(pos):stop()
     minetest.get_node_timer(pos):start(fuel_time or 5)
 
