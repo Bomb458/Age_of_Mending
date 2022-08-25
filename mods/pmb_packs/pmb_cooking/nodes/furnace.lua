@@ -151,3 +151,18 @@ minetest.register_node('pmb_cooking:furnace_active', {
   end
 })
 
+
+
+
+if true then
+  local s = "pmb_stone:cobble"
+  minetest.register_craft({
+    output = "pmb_cooking:furnace",
+    recipe = {
+      {s,  s, s},
+      {s, "", s},
+      {s,  s, s},
+    },
+  })
+end
+

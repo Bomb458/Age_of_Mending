@@ -152,3 +152,21 @@ minetest.register_node('pmb_cooking:pot', {
     return pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false})
   end,
 })
+
+
+
+
+-- temporary crafting recipe
+if true then
+  local s = "pmb_items:iron_nugget"
+  minetest.register_craft({
+    output = "pmb_cooking:fire_pit",
+    recipe = {
+      {s, "", s},
+      {s, "", s},
+      {s,  s, s},
+    },
+  })
+end
+
+

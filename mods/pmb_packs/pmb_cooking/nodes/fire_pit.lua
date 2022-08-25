@@ -134,3 +134,15 @@ minetest.register_node('pmb_cooking:fire_pit_active', {
   end
 })
 
+
+if true then
+  local s = "pmb_stone:cobble"
+  local w = "group:wood_log"
+  minetest.register_craft({
+    output = "pmb_cooking:fire_pit",
+    recipe = {
+      {s,  w, s},
+      {s,  s, s},
+    },
+  })
+end
