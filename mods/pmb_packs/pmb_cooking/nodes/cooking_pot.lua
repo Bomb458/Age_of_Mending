@@ -6,7 +6,8 @@ local pot_size = {
 
 function pmb_cooking.pot_give_item(pos, node, clicker, itemstack, pointed_thing)
   minetest.get_node_timer(pos):start(1.0)
-  if not pmb_cooking.get_recipe(itemstack:get_name(), "cooker_boil") then
+  local self = minetest.registered_nodes[node.name]
+  if not pmb_cooking.get_recipe(itemstack:get_name(), self._cook_group(pos)) then
     return itemstack
   end
 

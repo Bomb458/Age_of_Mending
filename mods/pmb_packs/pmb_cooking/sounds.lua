@@ -1,34 +1,41 @@
 
 
-function pmb_cooking.do_fire_sound(pos, node)
+function pmb_cooking.do_node_sound(pos, node, sound)
   local index = tostring(pos)
-  if (not fire_sounds[index]) or fire_sounds[index].timer > 10 then
-    fire_sounds[index] = {handle = 0, timer = 0}
-    fire_sounds[index].handle = minetest.sound_play('pmb_fire_cc0', {
-      pos = pos,
-      max_hear_distance = 5,
-      gain = 0.3,
-    })
+  if (not node_sounds[index]) or node_sounds[index].timer > 10 then
+    node_sounds[index] = {handle = 0, timer = 0}
+    node = minetest.registered_nodes[node.name]
+    if type(sound) ~= "table" then
+      if node._custom_sounds then
+        sound = node._custom_sounds.passive
+      else
+        sound = {}
+      end
+    end
+    local name = sound.name
+    sound.pos = pos
+
+    node_sounds[index].handle = minetest.sound_play(name, sound)
   end
 end
-function pmb_cooking.stop_fire_sound(pos, node)
+function pmb_cooking.stop_node_sound(pos)
   local index = tostring(pos)
-  if fire_sounds[index]
-  and fire_sounds[index].handle then
-    minetest.sound_stop(fire_sounds[index].handle)
+  if node_sounds[index]
+  and node_sounds[index].handle then
+    minetest.sound_stop(node_sounds[index].handle)
   end
-  fire_sounds[index] = nil
+  node_sounds[index] = nil
 end
--- ABM for playing fire sounds
+-- ABM for playing node sounds
 minetest.register_abm({
-  nodenames = {'pmb_cooking:fire_pit_active'},
+  nodenames = {'group:cooker_sound'},
   interval = 1.0,
   chance = 3,
-  action = pmb_cooking.do_fire_sound,
+  action = pmb_cooking.do_node_sound,
 })
 
-function pmb_cooking.fire_sound_step(dtime)
-  for index, sound in pairs(fire_sounds) do
+function pmb_cooking.node_sound_step(dtime)
+  for index, sound in pairs(node_sounds) do
     sound.timer = sound.timer + dtime
     if sound.timer > 10 then
       sound = nil
@@ -36,4 +43,4 @@ function pmb_cooking.fire_sound_step(dtime)
   end
 end
 
-minetest.register_globalstep(pmb_cooking.fire_sound_step)
+minetest.register_globalstep(pmb_cooking.node_sound_step)
