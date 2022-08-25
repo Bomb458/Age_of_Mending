@@ -266,6 +266,7 @@ minetest.register_node('pmb_wood:hot_coals', {
   tiles = {"pmb_hot_coals.png"},
   drop = "pmb_wood:charcoal_block",
   sounds = pmb_sounds.default_stone(),
+  light_source = 6,
 })
 
 -- cool down hot coals or heat them up
