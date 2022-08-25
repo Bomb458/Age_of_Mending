@@ -1,7 +1,7 @@
 
 local pot_size = {
   type = "fixed",
-  fixed = {-4/16, -8/16, -4/16, 4/16, 8/16, 4/16},
+  fixed = {-4/16, -8/16, -4/16, 4/16, -2/16, 4/16},
 }
 
 function pmb_cooking.pot_give_item(pos, node, clicker, itemstack, pointed_thing)
@@ -15,7 +15,7 @@ function pmb_cooking.pot_give_item(pos, node, clicker, itemstack, pointed_thing)
 
 
   local result = inv:add_item("input", ItemStack(itemstack:get_name()))
-  if not result then
+  if not result:is_empty() then
     return itemstack
   else
     itemstack:take_item()

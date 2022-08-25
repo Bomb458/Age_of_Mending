@@ -55,6 +55,6 @@ function pmb_cooking.cook(itemstack, group, count)
   output:set_count(recipe.output_count * count)
 
   itemstack:take_item(recipe.input_count * count)
-  minetest.log("cooked name is "..output:get_name())
+  -- minetest.log("cooked name is "..output:get_name())
   return itemstack, output
 end
