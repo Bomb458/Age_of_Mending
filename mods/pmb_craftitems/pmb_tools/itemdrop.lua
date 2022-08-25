@@ -1,4 +1,3 @@
-
 function minetest.handle_node_drops(pos, drops, digger)
     local node = minetest.get_node(pos)
     local node_def = minetest.registered_nodes[node.name]
