@@ -1,39 +1,5 @@
 
 
-function pmb_cooking.activate_furnace(pos, node, clicker, itemstack, pointed_thing)
-  local wielditem = clicker:get_wielded_item():get_name()
-
-  if (minetest.get_item_group(wielditem, "wood") ~= 0
-  or minetest.get_item_group(wielditem, "fuel") ~= 0) then
-    if node.name == "pmb_cooking:furnace" then
-      pmb_cooking.stop_node_sound(pos)
-      pmb_cooking.do_node_sound(pos, node)
-      node.name = "pmb_cooking:furnace_active"
-      minetest.set_node(pos, node)
-      pmb_node_update.update_node_propogate(pos, "interaction", clicker, 13)
-    end
-
-    local t = minetest.get_node_timer(pos)
-    local fuel_time = minetest.get_item_group(wielditem, "fuel")
-    if fuel_time == 0 then fuel_time = 5 end
-    fuel_time = fuel_time + (t:get_timeout() - t:get_elapsed())
-
-    t:stop()
-    t:start(fuel_time)
-
-    itemstack:take_item()
-  elseif wielditem == "" and node.name == "pmb_cooking:furnace_active" then
-    pmb_cooking.deactivate_furnace(pos, node)
-  end
-end
-
-function pmb_cooking.deactivate_furnace(pos, node)
-  node.name = "pmb_cooking:furnace"
-  minetest.set_node(pos, node)
-  pmb_cooking.stop_node_sound(pos)
-  return false
-end
-
 local furnace_size = {
   type = "fixed",
   fixed = {-8/16, -8/16, -8/16, 8/16, 8/16, 8/16},}
@@ -64,13 +30,14 @@ minetest.register_node('pmb_cooking:furnace', {
   },
 	collision_box = furnace_size,
 	selection_box = furnace_size,
-  on_rightclick = pmb_cooking.activate_furnace,
+  on_rightclick = pmb_cooking.activate_burner,
   paramtype2 = "facedir",
   after_place_node = function(pos, placer, itemstack, pointed_thing)
     return pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false})
   end,
 })
 
+-- spawn particles
 minetest.register_abm({
   nodenames = {'pmb_cooking:furnace_active'},
   interval = 1.0,
@@ -136,14 +103,14 @@ minetest.register_node('pmb_cooking:furnace_active', {
   end,
   on_timer = function (pos, elapsed)
     local node = minetest.get_node(pos)
-    return pmb_cooking.deactivate_furnace(pos, node)
+    return pmb_cooking.deactivate_burner(pos, node)
   end,
   on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
     local new_stack = pmb_cooking.cook(itemstack, "cooker_roast")
     if new_stack ~= itemstack then
       return new_stack
     else
-      pmb_cooking.activate_furnace(pos, node, clicker, itemstack, pointed_thing)
+      pmb_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thing)
     end
   end,
   on_destruct = function(pos)

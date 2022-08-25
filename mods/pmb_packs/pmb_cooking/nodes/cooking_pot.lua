@@ -24,16 +24,16 @@ function pmb_cooking.pot_give_item(pos, node, clicker, itemstack, pointed_thing)
   end
 end
 
+-- on punch
 function pmb_cooking.pot_take_item(pos, node, clicker, itemstack, pointed_thing)
   local meta = minetest.get_meta(pos)
   local inv = meta:get_inventory()
   local output = inv:get_stack('output', 1)
 
+  -- take stuff from the inv and give to player
   if not inv:is_empty('output') then
-    -- minetest.log("has item in output called "..output:get_name().." and count "..output:get_count())
     local clicker_inv = clicker:get_inventory()
     output = clicker_inv:add_item('main', output)
-    -- minetest.log("item taken and leftover is "..output:get_name().." and count "..output:get_count())
     inv:set_stack("output", 1, output)
     return itemstack
   end
