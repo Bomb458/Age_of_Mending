@@ -26,3 +26,24 @@ function pmb_sounds.default_wood()
     dug =       {name = "pmb_stone_dug", gain = 1},
     place =     {name = "pmb_stone_place", gain = 1},}
 end
+function pmb_sounds.default_glass()
+  return {
+    footstep =  {name = "pmb_stone_step", gain = 0.3},
+    dig =       {name = "pmb_stone_dig", gain = 1},
+    dug =       {name = "pmb_stone_dug", gain = 1},
+    place =     {name = "pmb_stone_place", gain = 1},}
+end
+function pmb_sounds.default_plant()
+  return {
+    footstep =  {name = "pmb_stone_step", gain = 0.3},
+    dig =       {name = "pmb_stone_dig", gain = 1},
+    dug =       {name = "pmb_stone_dug", gain = 1},
+    place =     {name = "pmb_stone_place", gain = 1},}
+end
+function pmb_sounds.default_soil()
+  return {
+    footstep =  {name = "pmb_stone_step", gain = 0.3},
+    dig =       {name = "pmb_stone_dig", gain = 1},
+    dug =       {name = "pmb_stone_dug", gain = 1},
+    place =     {name = "pmb_stone_place", gain = 1},}
+end
