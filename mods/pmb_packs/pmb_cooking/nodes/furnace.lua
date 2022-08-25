@@ -4,7 +4,7 @@ function pmb_cooking.activate_furnace(pos, node, clicker, itemstack, pointed_thi
   local wielditem = clicker:get_wielded_item():get_name()
 
   if (minetest.get_item_group(wielditem, "wood") ~= 0
-  or minetest.get_item_group(wielditem, "starts_fires") ~= 0) then
+  or minetest.get_item_group(wielditem, "fuel") ~= 0) then
     if node.name == "pmb_cooking:furnace" then
       pmb_cooking.stop_node_sound(pos)
       pmb_cooking.do_node_sound(pos, node)
@@ -110,12 +110,12 @@ minetest.register_node('pmb_cooking:furnace_active', {
     "pmb_furnace.png^[colorize:#222222:40", -- make the base not as glowy
     {
 			name = "pmb_furnace_fire_on.png", -- this is the flame texture
-			-- animation = {
-			-- 	type = "vertical_frames",
-			-- 	aspect_w = 16,
-			-- 	aspect_h = 16,
-			-- 	length = 0.5,
-			-- },
+			animation = {
+				type = "vertical_frames",
+				aspect_w = 8,
+				aspect_h = 14,
+				length = 1,
+			},
 		},},
   drop = "pmb_cooking:furnace",
 	mesh = "pmb_furnace.b3d",

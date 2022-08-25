@@ -248,3 +248,45 @@ pmb_wood.register_beam("Ash", {'pmb_wood_ash_plank.png'})
 
 pmb_wood.register_slab("Oak", {'pmb_wood_oak_planks.png'})
 pmb_wood.register_slab("Ash", {'pmb_wood_ash_planks.png'})
+
+
+
+
+-- CHARCOAL
+minetest.register_node('pmb_wood:charcoal_block', {
+  description = "Charcoal_block",
+  groups = { item_charcoal_block = 1, oddly_breakable_by_hand = 3, solid = 1, flammable = 1, fuel = 120 },
+  tiles = {"pmb_charcoal_block.png"},
+  sounds = pmb_sounds.default_stone(),
+})
+
+minetest.register_node('pmb_wood:hot_coals', {
+  description = "Hot coals. Ouch.",
+  groups = { item_hot_coals = 1, oddly_breakable_by_hand = 3, solid = 1, flammable = 1, fuel = 120 },
+  tiles = {"pmb_hot_coals.png"},
+  drop = "pmb_wood:charcoal_block",
+  sounds = pmb_sounds.default_stone(),
+})
+
+-- cool down hot coals or heat them up
+minetest.register_abm({
+  nodenames = {"pmb_wood:hot_coals"},
+  neighbours = {"air"},
+  interval = 3.0,
+  chance = 20,
+  action = function(pos, node)
+    local above = minetest.get_node(vector.offset(pos, 0, 1, 0))
+    if minetest.get_item_group(above.name, "fire") == 0 then
+      minetest.set_node(pos, {name="pmb_wood:charcoal_block"})
+    end
+  end,
+})
+minetest.register_abm({
+  nodenames = {"pmb_wood:hot_coals"},
+  neighbours = {"pmb_fire:fire"},
+  interval = 3.0,
+  chance = 10,
+  action = function(pos, node)
+    minetest.set_node(pos, {name="pmb_wood:hot_coals"})
+  end,
+})

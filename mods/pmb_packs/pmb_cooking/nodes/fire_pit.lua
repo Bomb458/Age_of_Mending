@@ -4,7 +4,7 @@ function pmb_cooking.activate_fire_pit(pos, node, clicker, itemstack, pointed_th
   local wielditem = clicker:get_wielded_item():get_name()
 
   if (minetest.get_item_group(wielditem, "wood") ~= 0
-  or minetest.get_item_group(wielditem, "starts_fires") ~= 0) then
+  or minetest.get_item_group(wielditem, "fuel") ~= 0) then
     if node.name == "pmb_cooking:fire_pit" then
       pmb_cooking.stop_node_sound(pos)
       pmb_cooking.do_node_sound(pos, node)

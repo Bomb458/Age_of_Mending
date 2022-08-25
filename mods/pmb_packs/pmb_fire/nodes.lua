@@ -9,6 +9,14 @@ minetest.register_node('pmb_fire:fire', {
   description = 'Just fire.',
   groups = { item_fire = 1, oddly_breakable_by_hand = 3, fire = 1, lights_fires = 1, spreads_fire = 1, },
 	drawtype = "mesh",
+  -- drawtype = "nodebox",
+  -- node_box = {
+  --   type = "fixed",
+  --   fixed = {
+  --     -9/16, -25/16, -9/16,
+  --     9/16, -7/16, 9/16,
+  --   },
+  -- },
 	tiles = {{
 			name = "pmb_fire.png", -- this is the flame texture
 			animation = {
@@ -33,7 +41,8 @@ minetest.register_node('pmb_fire:fire', {
 
 
 function pmb_fire.spread(pos, node)
-  if math.random() < 0.5 then -- random chance to go out
+  if math.random() < 0.1
+  or (minetest.find_node_near(pos, 0.5, {"group:fire"}) and math.random() < 0.9) then -- random chance to go out
     minetest.dig_node(pos)
     return
   end
@@ -42,9 +51,11 @@ function pmb_fire.spread(pos, node)
     vector.offset(pos,  1,  1,  1),
     {"group:flammable"})
   local spread_pos = nil
-  for index, value in pairs(nodes) do
-    spread_pos = value
-    break
+  for noderef, value in pairs(nodes) do
+    if true then
+      spread_pos = value
+      break
+    end
   end
   if not spread_pos then
     return
@@ -59,8 +70,8 @@ end
 minetest.register_abm({
   nodenames = {"group:spreads_fire"},
   neighbours = {"group:flammable"},
-  interval = 2.0,
-  chance = 30,
+  interval = 1.0,
+  chance = 10,
   action = pmb_fire.spread,
 })
 
@@ -71,12 +82,17 @@ minetest.register_abm({
   interval = 1.0,
   chance = 20,
   action = function(pos, node)
-    local is_above_flammable = (minetest.get_item_group(minetest.get_node(vector.offset(pos, 0, -1, 0)).name, "flammable") ~= 0)
+    local below = minetest.get_node(vector.offset(pos, 0, -1, 0))
+    local is_above_flammable = (minetest.get_item_group(below.name, "flammable") ~= 0)
     if not is_above_flammable then
       minetest.dig_node(pos)
-    elseif is_above_flammable and math.random() < 0.2 then
-      minetest.dig_node(pos)
-      minetest.set_node(vector.offset(pos, 0, -1, 0), {name = "pmb_fire:fire"})
+    elseif is_above_flammable then
+      if below.name == "pmb_wood:hot_coals" and math.random() < 0.6 then
+        minetest.set_node(vector.offset(pos, 0, -1, 0), {name = "pmb_fire:fire"})
+        minetest.dig_node(pos)
+      else
+        minetest.set_node(vector.offset(pos, 0, -1, 0), {name = "pmb_wood:hot_coals"}) -- pmb_wood:charcoal_block
+      end
     end
   end,
 })

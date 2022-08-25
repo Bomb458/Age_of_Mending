@@ -6,7 +6,7 @@ local S = minetest.get_translator(mod_name)
 minetest.register_craftitem("pmb_items:stick", {
 	description = S("A stick"),
 	inventory_image = "pmb_stick.png",
-	groups = { craftitem = 1, wood = 1, fuel = 3 },
+	groups = { item_stick = 1, craftitem = 1, wood = 1, fuel = 3 },
 })
 minetest.register_craft({
   output = "pmb_items:stick 4",
@@ -21,3 +21,17 @@ minetest.register_craft({
     {"group:leaves"},
   },
 })
+
+minetest.register_craftitem("pmb_items:charcoal", {
+	description = S("A piece of charcoal"),
+	inventory_image = "pmb_charcoal.png",
+	groups = { item_charcoal = 1, craftitem = 1, fuel = 30 },
+})
+minetest.register_craft({
+  output = "pmb_items:charcoal 4",
+  recipe = {
+    {"pmb_wood:charcoal_block"},
+  },
+})
+
+
