@@ -255,14 +255,14 @@ pmb_wood.register_slab("Ash", {'pmb_wood_ash_planks.png'})
 -- CHARCOAL
 minetest.register_node('pmb_wood:charcoal_block', {
   description = "Charcoal_block",
-  groups = { item_charcoal_block = 1, oddly_breakable_by_hand = 3, solid = 1, flammable = 1, fuel = 120 },
+  groups = { item_charcoal_block = 1, oddly_breakable_by_hand = 3, solid = 1, flammable = 1, fuel = 60 },
   tiles = {"pmb_charcoal_block.png"},
   sounds = pmb_sounds.default_stone(),
 })
 
 minetest.register_node('pmb_wood:hot_coals', {
   description = "Hot coals. Ouch.",
-  groups = { item_hot_coals = 1, oddly_breakable_by_hand = 3, solid = 1, flammable = 1, fuel = 120 },
+  groups = { item_hot_coals = 1, oddly_breakable_by_hand = 3, solid = 1, flammable = 1, fuel = 60 },
   tiles = {"pmb_hot_coals.png"},
   drop = "pmb_wood:charcoal_block",
   sounds = pmb_sounds.default_stone(),

@@ -29,12 +29,17 @@ function pmb_cooking.pot_take_item(pos, node, clicker, itemstack, pointed_thing)
   local meta = minetest.get_meta(pos)
   local inv = meta:get_inventory()
   local output = inv:get_stack('output', 1)
+  local input = inv:get_stack('input', 1)
 
   -- take stuff from the inv and give to player
+  local clicker_inv = clicker:get_inventory()
   if not inv:is_empty('output') then
-    local clicker_inv = clicker:get_inventory()
     output = clicker_inv:add_item('main', output)
     inv:set_stack("output", 1, output)
+    return itemstack
+  elseif not inv:is_empty('input') then
+    input = clicker_inv:add_item('main', input)
+    inv:set_stack("input", 1, input)
     return itemstack
   end
 end
@@ -161,7 +166,7 @@ minetest.register_node('pmb_cooking:pot', {
 if true then
   local s = "pmb_items:iron_nugget"
   minetest.register_craft({
-    output = "pmb_cooking:fire_pit",
+    output = "pmb_cooking:pot",
     recipe = {
       {s, "", s},
       {s, "", s},
