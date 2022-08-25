@@ -1,3 +1,4 @@
+-- TODO better place for this
 function minetest.handle_node_drops(pos, drops, digger)
     local node = minetest.get_node(pos)
     local node_def = minetest.registered_nodes[node.name]
@@ -14,6 +15,9 @@ function minetest.handle_node_drops(pos, drops, digger)
     end
 
     local inv = digger:get_inventory()
+    if not inv then
+        return
+    end
     for _, item in ipairs(drops) do
         inv:add_item("main", item)
     end

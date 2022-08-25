@@ -33,6 +33,34 @@ minetest.register_tool("pmb_tools:stone_pickaxe", {
     groups = { pickaxe = 2 },
 })
 
+minetest.register_tool("pmb_tools:iron_pickaxe", {
+    description = S("An iron pickaxe"),
+    inventory_image = "pmb_iron_pickaxe.png",
+    tool_capabilities = {
+        groupcaps = {
+            cracky = {
+                times = { .5, .7, 1 },
+                uses = 192,
+            },
+        },
+    },
+    groups = { pickaxe = 3 },
+})
+
+minetest.register_tool("pmb_tools:diamond_pickaxe", {
+    description = S("A diamond pickaxe"),
+    inventory_image = "pmb_diamond_pickaxe.png",
+    tool_capabilities = {
+        groupcaps = {
+            cracky = {
+                times = { .3, .5, .7 },
+                uses = 1024,
+            },
+        },
+    },
+    groups = { pickaxe = 4 },
+})
+
 -- Axes
 minetest.register_tool("pmb_tools:wooden_axe", {
     description = S("A wooden axe"),
@@ -59,7 +87,35 @@ minetest.register_tool("pmb_tools:stone_axe", {
             },
         },
     },
-    groups = { axe = 1 },
+    groups = { axe = 2 },
+})
+
+minetest.register_tool("pmb_tools:iron_axe", {
+    description = S("An iron axe"),
+    inventory_image = "pmb_iron_axe.png",
+    tool_capabilities = {
+        groupcaps = {
+            choppy = {
+                times = { 0.25 },
+                uses = 192,
+            },
+        },
+    },
+    groups = { axe = 3 },
+})
+
+minetest.register_tool("pmb_tools:diamond_axe", {
+    description = S("A diamond axe"),
+    inventory_image = "pmb_diamond_axe.png",
+    tool_capabilities = {
+        groupcaps = {
+            choppy = {
+                times = { 0.175 },
+                uses = 1024,
+            },
+        },
+    },
+    groups = { axe = 4 },
 })
 
 -- Shovels
@@ -89,6 +145,34 @@ minetest.register_tool("pmb_tools:stone_shovel", {
         },
     },
     groups = { shovel = 2 },
+})
+
+minetest.register_tool("pmb_tools:iron_shovel", {
+    description = S("An iron shovel"),
+    inventory_image = "pmb_iron_shovel.png",
+    tool_capabilities = {
+        groupcaps = {
+            crumbly = {
+                times = { 0.225 },
+                uses = 192,
+            },
+        },
+    },
+    groups = { shovel = 3 },
+})
+
+minetest.register_tool("pmb_tools:diamond_shovel", {
+    description = S("A diamond shovel"),
+    inventory_image = "pmb_diamond_shovel.png",
+    tool_capabilities = {
+        groupcaps = {
+            crumbly = {
+                times = { 0.125 },
+                uses = 1024,
+            },
+        },
+    },
+    groups = { shovel = 4 },
 })
 
 dofile(mod_path .. DIR_DELIM .. "crafting.lua")

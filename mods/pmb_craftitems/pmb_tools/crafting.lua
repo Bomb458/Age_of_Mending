@@ -1,71 +1,45 @@
-minetest.register_craft({
-    output = "pmb_tools:wooden_pickaxe",
-    recipe = {
-        { "group:planks", "group:planks", "group:planks" },
-        { "", "pmb_items:stick", "" },
-        { "", "pmb_items:stick", "" },
-    },
-})
+local materials = {
+    wooden = "group:planks",
+    stone = "pmb_stone:cobble",
+    iron = "pmb_items:iron_bar",
+    diamond = "pmb_items:diamond",
+}
 
-minetest.register_craft({
-    output = "pmb_tools:stone_pickaxe",
-    recipe = {
-        { "pmb_stone:cobble", "pmb_stone:cobble", "pmb_stone:cobble" },
-        { "", "pmb_items:stick", "" },
-        { "", "pmb_items:stick", "" },
-    },
-})
+-- Pickaxes
+for mat, item in pairs(materials) do
+    minetest.register_craft({
+        output = "pmb_tools:" .. mat .. "_pickaxe",
+        recipe = {
+            { item, item, item },
+            { "", "pmb_items:stick", "" },
+            { "", "pmb_items:stick", "" },
+        },
+    })
 
-minetest.register_craft({
-    output = "pmb_tools:wooden_axe",
-    recipe = {
-        { "group:planks", "group:planks" },
-        { "group:planks", "pmb_items:stick" },
-        { "", "pmb_items:stick" },
-    },
-})
+    minetest.register_craft({
+        output = "pmb_tools:" .. mat .. "_axe",
+        recipe = {
+            { item, item },
+            { item, "pmb_items:stick" },
+            { "", "pmb_items:stick" },
+        },
+    })
 
-minetest.register_craft({
-    output = "pmb_tools:stone_axe",
-    recipe = {
-        { "pmb_stone:cobble", "pmb_stone:cobble" },
-        { "pmb_stone:cobble", "pmb_items:stick"},
-        { "", "pmb_items:stick"},
-    },
-})
+    minetest.register_craft({
+        output = "pmb_tools:" .. mat .. "_axe",
+        recipe = {
+            { item, item },
+            { "pmb_items:stick", item },
+            { "pmb_items:stick", "" },
+        },
+    })
 
-minetest.register_craft({
-    output = "pmb_tools:wooden_axe",
-    recipe = {
-        { "group:planks", "group:planks" },
-        { "pmb_items:stick", "group:planks" },
-        { "pmb_items:stick", "" },
-    },
-})
-
-minetest.register_craft({
-    output = "pmb_tools:stone_axe",
-    recipe = {
-        { "pmb_stone:cobble", "pmb_stone:cobble" },
-        { "pmb_items:stick", "pmb_stone:cobble" },
-        { "pmb_items:stick", "" },
-    },
-})
-
-minetest.register_craft({
-    output = "pmb_tools:wooden_shovel",
-    recipe = {
-        { "group:planks"},
-        { "pmb_items:stick" },
-        { "pmb_items:stick"},
-    },
-})
-
-minetest.register_craft({
-    output = "pmb_tools:stone_shovel",
-    recipe = {
-        { "pmb_stone:cobble"},
-        { "pmb_items:stick"},
-        { "pmb_items:stick"},
-    },
-})
+    minetest.register_craft({
+        output = "pmb_tools:"..mat.."_shovel",
+        recipe = {
+            { item },
+            { "pmb_items:stick" },
+            { "pmb_items:stick" },
+        },
+    })
+end
