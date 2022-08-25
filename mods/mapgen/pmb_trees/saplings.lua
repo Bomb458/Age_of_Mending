@@ -36,10 +36,10 @@ function pmb_trees.register_sapling(name)
         pmb_trees.grow_tree.general(pos, node, node_name)
       end
     end,
-    on_rightclick = function (pos, node)
-      local nn = minetest.registered_nodes[node.name]._tree_type
-      pmb_trees.grow_tree.general(pos, node, nn)
-    end
+    -- on_rightclick = function (pos, node)
+    --   local nn = minetest.registered_nodes[node.name]._tree_type
+    --   pmb_trees.grow_tree.general(pos, node, nn)
+    -- end,
   })
 end
 

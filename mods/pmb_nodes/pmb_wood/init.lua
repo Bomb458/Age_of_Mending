@@ -217,7 +217,11 @@ function pmb_wood.register_leaves(name, tiles, tiles_simple)
       items = {
         {
         	items = {'pmb_trees:' .. node_name .. '_sapling'},
-        	rarity = 9,
+        	rarity = 20,
+        },
+        {
+        	items = {'pmb_items:stick'},
+        	rarity = 10,
         },
       },
     },
