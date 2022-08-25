@@ -98,12 +98,9 @@ minetest.register_node('pmb_cooking:furnace_active', {
 	collision_box = furnace_size,
 	selection_box = furnace_size,
   paramtype2 = "facedir",
+  on_timer = pmb_cooking.burner_on_timer,
   after_place_node = function(pos, placer, itemstack, pointed_thing)
     return pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false})
-  end,
-  on_timer = function (pos, elapsed)
-    local node = minetest.get_node(pos)
-    return pmb_cooking.deactivate_burner(pos, node)
   end,
   on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
     local new_stack = pmb_cooking.cook(itemstack, "cooker_roast")

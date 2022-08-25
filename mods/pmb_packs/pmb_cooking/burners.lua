@@ -3,9 +3,19 @@
 function pmb_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thing)
   local wielditem = clicker:get_wielded_item():get_name()
 
+  -- figure out if this node is active or not
+  local active_name, inactive_name
+  if string.find(node.name, "_active") then
+    active_name = node.name
+    inactive_name = string.gsub(node.name, "_active", "")
+  else
+    inactive_name = node.name
+    active_name = node.name .. "_active"
+  end
+
   if (minetest.get_item_group(wielditem, "wood") ~= 0
   or minetest.get_item_group(wielditem, "fuel") ~= 0) then
-    if node.name == "pmb_cooking:fire_pit" then
+    if node.name == inactive_name then
       pmb_cooking.stop_node_sound(pos)
       pmb_cooking.do_node_sound(pos, node)
       node.name = node.name.."_active"
@@ -15,15 +25,30 @@ function pmb_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thin
 
     local t = minetest.get_node_timer(pos)
     local fuel_time = minetest.get_item_group(wielditem, "fuel")
+    local meta = minetest.get_meta(pos)
     if fuel_time == 0 then fuel_time = 5 end
+    local timer_elapsed = meta:get_int("time_left") or 0
+    meta:set_int("time_left", timer_elapsed + fuel_time)
     fuel_time = fuel_time + (t:get_timeout() - t:get_elapsed())
 
     t:stop()
     t:start(fuel_time)
 
     itemstack:take_item()
-  elseif wielditem == "" and node.name == "pmb_cooking:fire_pit_active" then
+  elseif wielditem == "" and node.name == active_name then
     pmb_cooking.deactivate_burner(pos, node)
+  end
+end
+
+function pmb_cooking.burner_on_timer(pos, elapsed)
+  local meta = minetest.get_meta(pos)
+  local timer_elapsed = meta:get_int("time_left") or 0
+  meta:set_int("time_left", timer_elapsed - elapsed)
+  if timer_elapsed < 0 then
+    pmb_cooking.deactivate_burner(pos, minetest.get_node(pos))
+    return false
+  else
+    return true
   end
 end
 

@@ -83,10 +83,7 @@ minetest.register_node('pmb_cooking:fire_pit_active', {
   },
 	collision_box = fire_pit_size,
 	selection_box = fire_pit_size,
-  on_timer = function (pos, elapsed)
-    local node = minetest.get_node(pos)
-    return pmb_cooking.deactivate_burner(pos, node)
-  end,
+  on_timer = pmb_cooking.burner_on_timer,
   on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
     local new_stack = pmb_cooking.cook(itemstack, "cooker_roast")
     if new_stack ~= itemstack then
