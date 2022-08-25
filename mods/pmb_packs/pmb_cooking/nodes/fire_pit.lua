@@ -7,14 +7,24 @@ function pmb_cooking.activate_fire_pit(pos, node, clicker, itemstack, pointed_th
   or minetest.get_item_group(wielditem, "starts_fires") ~= 0) then
     node.name = "pmb_cooking:fire_pit_active"
     minetest.set_node(pos, node)
+
+    local fuel_time = minetest.get_item_group(wielditem, "fuel")
+    minetest.get_node_timer(pos):stop()
+    minetest.get_node_timer(pos):start(fuel_time or 5)
+
     itemstack:take_item()
     pmb_cooking.stop_fire_sound(pos, node)
     pmb_cooking.do_fire_sound(pos, node)
   elseif wielditem == "" and node.name == "pmb_cooking:fire_pit_active" then
-    node.name = "pmb_cooking:fire_pit"
-    minetest.set_node(pos, node)
-    pmb_cooking.stop_fire_sound(pos, node)
+    pmb_cooking.deactivate_fire_pit(pos, node)
   end
+end
+
+function pmb_cooking.deactivate_fire_pit(pos, node)
+  node.name = "pmb_cooking:fire_pit"
+  minetest.set_node(pos, node)
+  pmb_cooking.stop_fire_sound(pos, node)
+  return false
 end
 
 local fire_pit_size = {
@@ -86,6 +96,10 @@ minetest.register_node('pmb_cooking:fire_pit_active', {
   sounds = (pmb_sounds and pmb_sounds.default_stone and pmb_sounds.default_stone()) or {},
 	collision_box = fire_pit_size,
 	selection_box = fire_pit_size,
+  on_timer = function (pos, elapsed)
+    local node = minetest.get_node(pos)
+    return pmb_cooking.deactivate_fire_pit(pos, node)
+  end,
   on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
     local new_stack = pmb_cooking.cook(itemstack, "cooker_roast")
     if new_stack ~= itemstack then

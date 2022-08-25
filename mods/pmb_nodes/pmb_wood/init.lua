@@ -240,8 +240,8 @@ pmb_wood.register_planks("Oak", {'pmb_wood_oak_planks.png'})
 pmb_wood.register_plank("Oak", {'pmb_wood_oak_plank.png'})
 pmb_wood.register_plank("Ash", {'pmb_wood_ash_plank.png'})
 
-pmb_wood.register_post("Oak", {'pmb_wood_oak_planks.png'})
-pmb_wood.register_post("Ash", {'pmb_wood_ash_planks.png'})
+pmb_wood.register_post("Oak", {'pmb_wood_oak_plank.png'})
+pmb_wood.register_post("Ash", {'pmb_wood_ash_plank.png'})
 
 pmb_wood.register_beam("Oak", {'pmb_wood_oak_plank.png'})
 pmb_wood.register_beam("Ash", {'pmb_wood_ash_plank.png'})
