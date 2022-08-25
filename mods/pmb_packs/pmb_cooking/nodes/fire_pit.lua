@@ -6,7 +6,7 @@ local fire_pit_size = {
 
 minetest.register_node('pmb_cooking:fire_pit', {
   description = 'A pit for fires.',
-  groups = { item_fire_pit = 1, solid = 1, oddly_breakable_by_hand = 3, stone = 1, },
+  groups = { item_fire_pit = 1, solid = 1, oddly_breakable_by_hand = 2, stone = 1, },
 	drawtype = "mesh",
 	tiles = {"pmb_fire_pit.png",},
 	mesh = "pmb_fire_pit.b3d",
@@ -56,7 +56,7 @@ minetest.register_abm({
 
 minetest.register_node('pmb_cooking:fire_pit_active', {
   description = 'A pit for fires. Wait how are you carrying around a burning fireplace in your pocket?',
-  groups = { item_fire_pit = 1, solid = 1, oddly_breakable_by_hand = 3, stone = 1, cooker = 1, cooker_roast = 1, fire = 1, cooker_sound = 1, },
+  groups = { item_fire_pit = 1, solid = 1, oddly_breakable_by_hand = 2, stone = 1, cooker = 1, cooker_roast = 1, fire = 1, cooker_sound = 1, },
 	drawtype = "mesh",
 	tiles = {
     "pmb_fire_pit.png^[colorize:#222222:40", -- make the base not as glowy

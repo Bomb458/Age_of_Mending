@@ -85,7 +85,7 @@ minetest.register_node('pmb_soil:grass_snow', {
 minetest.register_node('pmb_soil:snow', {
   description = 'Snow block',
   groups = { item_snow = 1, solid = 1,
-    oddly_breakable_by_hand = 3, crumbly = 1, snow = 1, cold = 1, silk_touchable = 1, },
+    oddly_breakable_by_hand = 1, crumbly = 1, snow = 1, cold = 1, silk_touchable = 1, },
   tiles = {
     'pmb_snow.png',
   },
