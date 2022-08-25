@@ -20,7 +20,7 @@ function pmb_trees.register_sapling(name)
     sunlight_propagates = true,
     walkable = false,
     buildable_to = true,
-    groups = { oddly_breakable_by_hand = 3, instant_break = 1 },
+    groups = { ["item_"..node_name.."_sapling"] = 1, dig_immediate = 3, sapling = 1,},
     -- drop = {"pmb_trees:" .. node_name .. "_sapling"},
     -- sounds = {},
     selection_box = {
@@ -28,18 +28,24 @@ function pmb_trees.register_sapling(name)
       fixed = {-5/16, -8/16, -5/16, 5/16, 1/16, 5/16},
     },
     is_ground_content = true,
-    _tree_grow = function (pos, node)
+    _tree_type = node_name,
+    _tree_grow = function(pos, node)
       if type(pmb_trees.grow_tree[name]) == "function" then
         pmb_trees.grow_tree[name](pos, node)
+      else
+        pmb_trees.grow_tree.general(pos, node, node_name)
       end
     end,
     on_rightclick = function (pos, node)
-      pmb_trees.grow_tree[node_name](pos, node)
+      local nn = minetest.registered_nodes[node.name]._tree_type
+      pmb_trees.grow_tree.general(pos, node, nn)
     end
   })
 end
 
 pmb_trees.register_sapling("Oak")
+pmb_trees.register_sapling("Ash")
+pmb_trees.register_sapling("Spruce")
 
 
 -- schematics and growing trees
@@ -54,14 +60,24 @@ end
 pmb_trees.register_tree_schematic("oak", "oak_0")
 pmb_trees.register_tree_schematic("oak", "oak_1")
 pmb_trees.register_tree_schematic("oak", "oak_2")
+pmb_trees.register_tree_schematic("oak", "oak_huge_0")
 
 -- ASH
 pmb_trees.register_tree_schematic("ash", "ash_0")
 pmb_trees.register_tree_schematic("ash", "ash_1")
+pmb_trees.register_tree_schematic("ash", "ash_2")
 
-function pmb_trees.grow_tree.oak(pos, node)
-  local variant = math.random(0, #pmb_trees.schematics.oak)
-  variant = pmb_trees.schematics.oak[variant]
+-- SPRUCE
+pmb_trees.register_tree_schematic("spruce", "spruce_1")
+pmb_trees.register_tree_schematic("spruce", "spruce_2")
+pmb_trees.register_tree_schematic("spruce", "spruce_3")
+
+
+
+function pmb_trees.grow_tree.general(pos, node, name)
+  local variant = math.random(1, #pmb_trees.schematics[name])
+  minetest.log(variant)
+  variant = pmb_trees.schematics[name][variant]
   minetest.set_node(pos, {name = "air"})
   minetest.place_schematic(pos, variant, "random", nil, false, {place_center_x=true, place_center_z=true})
 end

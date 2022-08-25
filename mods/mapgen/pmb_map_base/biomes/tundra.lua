@@ -53,7 +53,7 @@ minetest.register_decoration({
   biomes = {"tundra"},
   y_min = 0,
   y_max = 200,
-  schematic = sch("ash_1"),
+  schematic = sch("spruce_3"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
@@ -75,7 +75,7 @@ minetest.register_decoration({
   biomes = {"tundra"},
   y_min = 0,
   y_max = 200,
-  schematic = sch("ash_0"),
+  schematic = sch("spruce_1"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
@@ -98,7 +98,7 @@ minetest.register_decoration({
   biomes = {"tundra"},
   y_min = 0,
   y_max = 200,
-  schematic = sch("ash_2"),
+  schematic = sch("spruce_2"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
@@ -143,7 +143,7 @@ minetest.register_decoration({
   biomes = {"tundra"},
   y_min = 0,
   y_max = 200,
-  schematic = sch("oak_0"),
+  schematic = sch("spruce_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })

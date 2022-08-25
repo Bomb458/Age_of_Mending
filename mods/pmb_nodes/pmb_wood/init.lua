@@ -228,26 +228,32 @@ function pmb_wood.register_leaves(name, tiles, tiles_simple)
   })
 end
 
-pmb_wood.register_log("Ash", {'pmb_wood_ash_log_top.png', 'pmb_wood_ash_log_top.png', 'pmb_wood_ash_log_side.png'})
-pmb_wood.register_log("Oak", {'pmb_wood_oak_log_top.png', 'pmb_wood_oak_log_top.png', 'pmb_wood_oak_log_side.png'})
 
-pmb_wood.register_leaves("Ash", {'pmb_wood_ash_leaves.png'}, {'pmb_wood_ash_leaves_opaque.png'})
+pmb_wood.register_log(   "Oak", {'pmb_wood_oak_log_top.png', 'pmb_wood_oak_log_top.png', 'pmb_wood_oak_log_side.png'})
 pmb_wood.register_leaves("Oak", {'pmb_wood_oak_leaves.png'}, {'pmb_wood_oak_leaves_opaque.png'})
-
-pmb_wood.register_planks("Ash", {'pmb_wood_ash_planks.png'})
 pmb_wood.register_planks("Oak", {'pmb_wood_oak_planks.png'})
+pmb_wood.register_slab(  "Oak", {'pmb_wood_oak_planks.png'})
+pmb_wood.register_beam(  "Oak", {'pmb_wood_oak_plank.png'})
+pmb_wood.register_plank( "Oak", {'pmb_wood_oak_plank.png'})
+pmb_wood.register_post(  "Oak", {'pmb_wood_oak_plank.png'})
 
-pmb_wood.register_plank("Oak", {'pmb_wood_oak_plank.png'})
-pmb_wood.register_plank("Ash", {'pmb_wood_ash_plank.png'})
 
-pmb_wood.register_post("Oak", {'pmb_wood_oak_plank.png'})
-pmb_wood.register_post("Ash", {'pmb_wood_ash_plank.png'})
+pmb_wood.register_log(   "Ash", {'pmb_wood_ash_log_top.png', 'pmb_wood_ash_log_top.png', 'pmb_wood_ash_log_side.png'})
+pmb_wood.register_leaves("Ash", {'pmb_wood_ash_leaves.png'}, {'pmb_wood_ash_leaves_opaque.png'})
+pmb_wood.register_planks("Ash", {'pmb_wood_ash_planks.png'})
+pmb_wood.register_slab(  "Ash", {'pmb_wood_ash_planks.png'})
+pmb_wood.register_plank( "Ash", {'pmb_wood_ash_plank.png'})
+pmb_wood.register_post(  "Ash", {'pmb_wood_ash_plank.png'})
+pmb_wood.register_beam(  "Ash", {'pmb_wood_ash_plank.png'})
 
-pmb_wood.register_beam("Oak", {'pmb_wood_oak_plank.png'})
-pmb_wood.register_beam("Ash", {'pmb_wood_ash_plank.png'})
 
-pmb_wood.register_slab("Oak", {'pmb_wood_oak_planks.png'})
-pmb_wood.register_slab("Ash", {'pmb_wood_ash_planks.png'})
+pmb_wood.register_log(   "Spruce", {'pmb_wood_spruce_log_top.png', 'pmb_wood_spruce_log_top.png', 'pmb_wood_spruce_log_side.png'})
+pmb_wood.register_leaves("Spruce", {'pmb_wood_spruce_leaves.png'}, {'pmb_wood_spruce_leaves_opaque.png'})
+pmb_wood.register_planks("Spruce", {'pmb_wood_spruce_planks.png'})
+pmb_wood.register_slab(  "Spruce", {'pmb_wood_spruce_planks.png'})
+pmb_wood.register_plank( "Spruce", {'pmb_wood_spruce_plank.png'})
+pmb_wood.register_post(  "Spruce", {'pmb_wood_spruce_plank.png'})
+pmb_wood.register_beam(  "Spruce", {'pmb_wood_spruce_plank.png'})
 
 
 
