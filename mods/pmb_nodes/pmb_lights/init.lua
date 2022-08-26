@@ -25,8 +25,14 @@ minetest.register_node("pmb_lights:torch", {
         torch.width/2, -0.5 + torch.height, torch.width/2,},
 		},
     groups = { dig_immediate = 3, deco_block = 1, },
-    on_punch = function (pos, node, puncher)
-      minetest.dig_node(pos)
-      minetest.add_item(pos, {node.name})
-    end,
+    sounds = pmb_sounds.default_stone(),
+    after_place_node = pmb_lights.on_place_torch,
+})
+
+minetest.register_craft({
+  output = "pmb_lights:torch 4",
+  recipe = {
+    {"pmb_items:charcoal"},
+    {"pmb_items:stick"},
+  },
 })
