@@ -71,6 +71,34 @@ minetest.register_decoration({
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
+-- GIANT oaks
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.002,
+  biomes = {"oak_forest_dense"},
+  y_min = 0,
+  y_max = 200,
+  schematic = sch("oak_huge_2"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+  place_offset_y = -3
+})
+-- really huge tree
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.002,
+  biomes = {"oak_forest_dense"},
+  y_min = -10,
+  y_max = 200,
+  schematic = sch("oak_huge_1"),
+  flags = "place_center_x, place_center_z, force_placement",
+  rotation = "random",
+  place_offset_y = -0
+})
 
 
 -- bushes in large sparse clumps

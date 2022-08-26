@@ -85,8 +85,8 @@ minetest.register_decoration({
   place_on = {"pmb_soil:forest_grass"},
   sidelen = 80,
   noise_params = {
-    offset = 0.06,
-    scale = 0.02,
+    offset = 0,
+    scale = 0.05,
     spread = {x = 150, y = 150, z = 150},
     seed = 96,
     octaves = 2,
@@ -118,6 +118,47 @@ minetest.register_decoration({
   schematic = sch("ash_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
+})
+-- lots of bunched up trees
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"pmb_soil:forest_grass"},
+  sidelen = 80,
+  noise_params = {
+    offset = 0,
+    scale = 0.03,
+    spread = {x = 150, y = 150, z = 150},
+    seed = 7,
+    octaves = 2,
+    persist = 0.1
+  },
+  biomes = {"ash_forest_dense"},
+  y_min = 0,
+  y_max = 200,
+  schematic = sch("ash_3"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+-- lots of bunched up trees
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"pmb_soil:forest_grass"},
+  sidelen = 80,
+  noise_params = {
+    offset = 0,
+    scale = 0.03,
+    spread = {x = 150, y = 150, z = 150},
+    seed = 7,
+    octaves = 2,
+    persist = 0.1
+  },
+  biomes = {"ash_forest_dense"},
+  y_min = 0,
+  y_max = 200,
+  schematic = sch("ash_3"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+  place_offset_y = -3
 })
 
 
