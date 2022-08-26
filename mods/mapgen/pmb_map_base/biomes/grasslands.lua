@@ -1,4 +1,8 @@
 
+local sealevel = pmb_vars.overworld.sea_level
+local alt_max = pmb_vars.overworld.alt_max
+local alt_min = pmb_vars.overworld.alt_min
+
 -------------------------------
 ------------ BIOME ------------
 -------------------------------
@@ -16,8 +20,8 @@ pmb_biomes.register_biome({
   depth_riverbed = 3,
 
   -- TODO: more calculated mapgen, less magic numbers
-  y_max = 1000,
-  y_min = 0,
+  y_max = alt_max,
+  y_min = sealevel,
   vertical_blend = 1,
 
   heat_point = 50,
@@ -46,8 +50,8 @@ minetest.register_decoration({
     persist = 0.66
   },
   biomes = {"grasslands"},
-  y_min = 0,
-  y_max = 200,
+  y_max = alt_max,
+  y_min = sealevel,
   schematic = sch("oak_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
@@ -67,8 +71,8 @@ minetest.register_decoration({
     persist = 0.6
   },
   biomes = {"grasslands"},
-  y_min = 0,
-  y_max = 200,
+  y_max = alt_max,
+  y_min = sealevel,
   schematic = sch("oak_2"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
@@ -87,8 +91,8 @@ minetest.register_decoration({
     persist = 0.6
   },
   biomes = {"grasslands"},
-  y_min = 0,
-  y_max = 200,
+  y_max = alt_max,
+  y_min = sealevel,
   schematic = sch("oak_bush_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
@@ -107,8 +111,8 @@ minetest.register_decoration({
     persist = 0.6
   },
   biomes = {"grasslands"},
-  y_min = 0,
-  y_max = 200,
+  y_max = alt_max,
+  y_min = sealevel,
   schematic = sch("oak_huge_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",

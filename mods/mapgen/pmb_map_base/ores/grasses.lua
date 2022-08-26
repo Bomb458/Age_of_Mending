@@ -1,4 +1,8 @@
 
+local sealevel = pmb_vars.overworld.sea_level
+local alt_max = pmb_vars.overworld.alt_max
+local alt_min = pmb_vars.overworld.alt_min
+
 
 
 local function do_grass_stuff(num, seed)
@@ -16,8 +20,8 @@ local function do_grass_stuff(num, seed)
       persist = 0.2
     },
     biomes = {},
-    y_max = 1000,
-    y_min = 1,
+    y_max = alt_max,
+    y_min = sealevel + 1,
     decoration = "pmb_flora:grass_"..num,
   })
 end

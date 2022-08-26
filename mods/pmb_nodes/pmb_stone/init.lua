@@ -188,3 +188,18 @@ minetest.register_node('pmb_stone:stone_diamond_ore', {
 })
 
 
+
+minetest.register_node('pmb_stone:bedrock', {
+  description = 'Bedrock',
+  groups = { solid = 1, },
+  tiles = { 'pmb_bedrock.png' },
+  drop = '',
+  sounds = pmb_sounds.default_stone(),
+  sunlight_propagates = true,
+  diggable = false,
+  on_dig = function(pos, node, digger)
+    local name = (digger:is_player() and digger:get_player_name()) or dump(digger)
+    minetest.log("\n\n[!!!] Bedrock was dug at " .. tostring(pos) .. " by " .. name .. "\n\n")
+  end
+})
+

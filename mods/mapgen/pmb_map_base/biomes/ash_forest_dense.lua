@@ -1,4 +1,8 @@
 
+local sealevel = pmb_vars.overworld.sea_level
+local alt_max = pmb_vars.overworld.alt_max
+local alt_min = pmb_vars.overworld.alt_min
+
 -------------------------------
 ------------ BIOME ------------
 -------------------------------
@@ -16,8 +20,8 @@ pmb_biomes.register_biome({
   depth_riverbed = 3,
 
   -- TODO: more calculated mapgen, less magic numbers
-  y_max = 1000,
-  y_min = 0,
+  y_max = alt_max,
+  y_min = sealevel,
   vertical_blend = 1,
 
   heat_point = 35,
@@ -40,8 +44,8 @@ minetest.register_ore({
   clust_scarcity	= 50,
   clust_num_ores	= 5,
   clust_size	= 9,
-  y_min		= -100,
-  y_max		= 3000,
+  y_min		= sealevel,
+  y_max		= alt_max,
   noise_params = {
     offset  = 0.01,
     scale   = 1,
@@ -62,8 +66,8 @@ minetest.register_ore({
   clust_scarcity	= 350,
   clust_num_ores	= 40,
   clust_size	= 7,
-  y_min		= -100,
-  y_max		= 3000,
+  y_min		= sealevel,
+  y_max		= alt_max,
   noise_params = {
     offset  = 0.01,
     scale   = 1,
@@ -93,8 +97,8 @@ minetest.register_decoration({
     persist = 0.1
   },
   biomes = {"ash_forest_dense"},
-  y_min = 0,
-  y_max = 200,
+  y_min		= sealevel,
+  y_max		= alt_max,
   schematic = sch("ash_2"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
@@ -113,8 +117,8 @@ minetest.register_decoration({
     persist = 0.1
   },
   biomes = {"ash_forest_dense"},
-  y_min = 0,
-  y_max = 200,
+  y_min		= sealevel,
+  y_max		= alt_max,
   schematic = sch("ash_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
@@ -133,8 +137,8 @@ minetest.register_decoration({
     persist = 0.1
   },
   biomes = {"ash_forest_dense"},
-  y_min = 0,
-  y_max = 200,
+  y_min		= sealevel,
+  y_max		= alt_max,
   schematic = sch("ash_3"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
@@ -153,8 +157,8 @@ minetest.register_decoration({
     persist = 0.1
   },
   biomes = {"ash_forest_dense"},
-  y_min = 0,
-  y_max = 200,
+  y_min		= sealevel,
+  y_max		= alt_max,
   schematic = sch("ash_3"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
@@ -176,8 +180,8 @@ minetest.register_decoration({
     persist = 0.6
   },
   biomes = {"ash_forest_dense"},
-  y_min = 0,
-  y_max = 200,
+  y_min		= sealevel,
+  y_max		= alt_max,
   schematic = sch("oak_bush_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
@@ -202,8 +206,8 @@ minetest.register_decoration({
     lacunarity = 2.0,
   },
   biomes = {"ash_forest_dense"},
-  y_min = 0,
-  y_max = 200,
+  y_min		= sealevel,
+  y_max		= alt_max,
   schematic = sch("ash_1"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
@@ -217,8 +221,8 @@ minetest.register_ore({
   clust_scarcity	= 50,
   clust_num_ores	= 40,
   clust_size	= 7,
-  y_min		= -100,
-  y_max		= 3000,
+  y_min		= sealevel,
+  y_max		= alt_max,
   noise_params = {
     offset  = 0.01,
     scale   = 1,
