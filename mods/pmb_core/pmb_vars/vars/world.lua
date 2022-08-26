@@ -14,3 +14,8 @@ pmb_vars.overworld.ore_multiplier = 1
 
 
 
+pmb_vars.underworld = {}
+
+pmb_vars.underworld.alt_min = pmb_vars.overworld.alt_min - 1000
+pmb_vars.underworld.alt_max = pmb_vars.overworld.alt_min - 1
+pmb_vars.underworld.sea_level = 0
