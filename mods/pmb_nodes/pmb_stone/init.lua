@@ -59,7 +59,7 @@ function pmb_stone.register_slab(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_stone:' .. node_name .. '_slab', {
     description = "A single " .. name .. ' slab',
-    groups = { oddly_breakable_by_hand = 3, solid = 1, wood = 1, ["item_"..name.."_slab"] = 1, slab = 1, flammable = 1 },
+    groups = { oddly_breakable_by_hand = 3, solid = 1, stone = 1, ["item_"..name.."_slab"] = 1, slab = 1, },
     drawtype = "nodebox",
     paramtype = "light",
     sunlight_propagates = false,
