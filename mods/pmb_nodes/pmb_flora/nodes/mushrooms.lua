@@ -47,3 +47,22 @@ minetest.register_node('pmb_flora:mushroom_red', {
     return pmb_util.only_place_above(itemstack, placer, pointed_thing, {"soil"})
   end,
 })
+
+minetest.register_node('pmb_flora:mushroom_white', {
+  description = "Brown mushroom",
+  drawtype = "plantlike",
+	waving = 1,
+  paramtype = "light",
+	inventory_image = "pmb_mushroom_white.png",
+	wield_image = "pmb_mushroom_white.png",
+	walkable = false,
+	is_ground_content = true,
+  sunlight_propagates = true,
+  selection_box = mushroom_box,
+  groups = { attached_node = 1, item_mushroom_red = 1, dig_immediate = 3, flora = 1, },
+  tiles = {"pmb_mushroom_white.png"},
+  sounds = pmb_sounds.default_plant(),
+  on_place = function(itemstack, placer, pointed_thing)
+    return pmb_util.only_place_above(itemstack, placer, pointed_thing, {"soil"})
+  end,
+})
