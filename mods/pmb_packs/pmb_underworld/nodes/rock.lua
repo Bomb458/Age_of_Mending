@@ -1,0 +1,17 @@
+
+minetest.register_node('pmb_underworld:lava_rock', {
+  description = "Hot.",
+  groups = { item_lava_rock = 1, oddly_breakable_by_hand = 3, solid = 1, fuel = 10 },
+  tiles = {"pmb_underworld_lava_rock.png"},
+  sounds = pmb_sounds.default_stone(),
+  light_source = 4,
+})
+
+
+minetest.register_node('pmb_underworld:workaround_node', {
+  description = "Hot coals. Ouch.",
+  groups = { solid = 0 },
+  tiles = {"pmb_underworld_glowrock.png^[colorize:#ffffff:255"},
+  sounds = pmb_sounds.default_stone(),
+  light_source = 14,
+})
