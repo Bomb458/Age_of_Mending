@@ -33,6 +33,12 @@ function pmb_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thin
     t:stop()
     t:start(1)
 
+    minetest.sound_play("pmb_burner_add_fuel", {
+      gain = 0.5,
+      pos = pos,
+      max_hear_distance = 5,
+    })
+
     itemstack:take_item()
   elseif wielditem == "" and node.name == active_name then
     pmb_cooking.deactivate_burner(pos, node)
