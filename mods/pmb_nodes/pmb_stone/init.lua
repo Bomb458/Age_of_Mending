@@ -17,6 +17,7 @@ minetest.register_node('pmb_stone:granite', {
   description = 'Granite',
   groups = { item_granite = 1, solid = 1, oddly_breakable_by_hand = 3,  stone = 1,  },
   tiles = { 'pmb_stone_granite.png' },
+  sounds = pmb_sounds.default_stone(),
 })
 minetest.register_node('pmb_stone:cobble', {
   description = 'Cobbled Stone',
@@ -68,7 +69,7 @@ function pmb_stone.register_slab(name, tiles)
       fixed = slab_box,
     },
     tiles = tiles,
-    sounds = pmb_sounds.default(),
+    sounds = pmb_sounds.default_stone(),
     after_place_node = pmb_stone.on_place_slab,
   })
   minetest.register_craft({
