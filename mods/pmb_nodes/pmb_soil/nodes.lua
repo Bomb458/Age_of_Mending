@@ -4,19 +4,19 @@ minetest.register_node('pmb_soil:sand', {
   description = 'Sand',
   groups = { item_sand = 1, solid = 1, oddly_breakable_by_hand = 3, falling_node = 1, },
   tiles = { 'pmb_sand.png' },
-  sounds = pmb_sounds.default(),
+  sounds = pmb_sounds.default_soil(),
 })
 minetest.register_node('pmb_soil:gravel', {
   description = 'Gravel',
   groups = { item_sand = 1, solid = 1, oddly_breakable_by_hand = 3, falling_node = 1, },
   tiles = { 'pmb_gravel.png' },
-  sounds = pmb_sounds.default(),
+  sounds = pmb_sounds.default_soil(),
 })
 minetest.register_node('pmb_soil:dirt', {
   description = 'Dirt',
   groups = { item_dirt = 1, solid = 1, oddly_breakable_by_hand = 3, soil = 1, dirt = 1, grass_can_grow = 1, },
   tiles = { 'pmb_dirt.png' },
-  sounds = pmb_sounds.default(),
+  sounds = pmb_sounds.default_soil(),
 })
 
 ---------------
@@ -32,7 +32,7 @@ minetest.register_node('pmb_soil:dirt_with_grass', {
     'pmb_grass_side.png',
   },
   drop = 'pmb_soil:dirt',
-  sounds = pmb_sounds.default(),
+  sounds = pmb_sounds.default_soil(),
 })
 ---------------
 -- FOREST GRASS
@@ -47,7 +47,7 @@ minetest.register_node('pmb_soil:forest_grass', {
     'pmb_forest_grass_side.png',
   },
   drop = 'pmb_soil:dirt',
-  sounds = pmb_sounds.default(),
+  sounds = pmb_sounds.default_soil(),
 })
 
 minetest.register_node('pmb_soil:forest_dirt', {
@@ -60,7 +60,7 @@ minetest.register_node('pmb_soil:forest_dirt', {
     'pmb_forest_dirt_side.png',
   },
   drop = 'pmb_soil:dirt',
-  sounds = pmb_sounds.default(),
+  sounds = pmb_sounds.default_soil(),
 })
 
 ---------------
@@ -76,7 +76,7 @@ minetest.register_node('pmb_soil:grass_snow', {
     'pmb_dirt.png^pmb_grass_snow_side.png',
   },
   drop = 'pmb_soil:dirt',
-  sounds = pmb_sounds.default(),
+  sounds = pmb_sounds.default_snow(),
 })
 
 ---------------
@@ -90,7 +90,7 @@ minetest.register_node('pmb_soil:snow', {
     'pmb_snow.png',
   },
   drop = 'pmb_soil:snow',
-  sounds = pmb_sounds.default(),
+  sounds = pmb_sounds.default_snow(),
 })
 
 

@@ -20,7 +20,7 @@ pmb_biomes.register_biome({
   y_min = 0,
   vertical_blend = 9,
 
-  heat_point = 32,
+  heat_point = 45,
   humidity_point = 50,
 }, {"light_scrub", "ash", "ruin", "overworld"})
 

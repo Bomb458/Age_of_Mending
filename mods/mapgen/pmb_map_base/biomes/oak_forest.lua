@@ -21,7 +21,7 @@ pmb_biomes.register_biome({
   vertical_blend = 1,
 
   heat_point = 45,
-  humidity_point = 60,
+  humidity_point = 55,
 }, {"forest", "oak", "overworld"})
 
 -------------------------------
@@ -37,9 +37,9 @@ minetest.register_decoration({
   place_on = {"group:soil"},
   sidelen = 80,
   noise_params = {
-    offset = -0.001,
-    scale = 0.05,
-    spread = {x = 150, y = 10, z = 150},
+    offset = -0,
+    scale = 0.003,
+    spread = {x = 10, y = 10, z = 10},
     seed = 96,
     octaves = 2,
     persist = 0.1
@@ -58,8 +58,8 @@ minetest.register_decoration({
   place_on = {"group:soil"},
   sidelen = 80,
   noise_params = {
-    offset = -0.05,
-    scale = 0.1,
+    offset = -0.01,
+    scale = 0.05,
     spread = {x = 50, y = 1000, z = 50},
     seed = 7,
     octaves = 2,
@@ -81,8 +81,8 @@ minetest.register_decoration({
   sidelen = 80,
   noise_params = {
     offset = -0.0,
-    scale = 0.01,
-    spread = {x = 200, y = 1000, z = 200},
+    scale = 0.015,
+    spread = {x = 20, y = 1000, z = 20},
     seed = 564,
     octaves = 2,
     persist = 0.1

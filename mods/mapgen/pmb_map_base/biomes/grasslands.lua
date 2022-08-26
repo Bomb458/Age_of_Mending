@@ -100,7 +100,7 @@ minetest.register_decoration({
   sidelen = 80,
   noise_params = {
     offset = -0.001,
-    scale = 0.002,
+    scale = 0.02,
     spread = {x = 2, y = 20, z = 2},
     seed = 367,
     octaves = 3,

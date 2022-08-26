@@ -15,8 +15,8 @@ pmb_biomes.register_biome({
   node_riverbed = 'pmb_soil:sand',
   depth_riverbed = 3,
 
-  node_water_top = "pmb_soil:snow",
-  depth_water_top = 1,
+  -- node_water_top = "pmb_soil:snow",
+  -- depth_water_top = 1,
 
 
   -- TODO: more calculated mapgen, less magic numbers
@@ -24,7 +24,7 @@ pmb_biomes.register_biome({
   y_min = -1,
   vertical_blend = 1,
 
-  heat_point = 20,
+  heat_point = 30,
   humidity_point = 40,
 }, {"cold", "ash", "overworld"})
 

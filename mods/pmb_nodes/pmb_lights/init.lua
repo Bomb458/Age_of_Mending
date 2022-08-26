@@ -24,10 +24,9 @@ minetest.register_node("pmb_lights:torch", {
         -torch.width/2, -0.5, -torch.width/2,
         torch.width/2, -0.5 + torch.height, torch.width/2,},
 		},
-    groups = { oddly_breakable_by_hand = 3, deco_block = 1, instant_break = 1 },
+    groups = { dig_immediate = 3, deco_block = 1, },
     on_punch = function (pos, node, puncher)
       minetest.dig_node(pos)
       minetest.add_item(pos, {node.name})
     end,
-    after_place_node = pmb_lights.on_place_torch,
 })

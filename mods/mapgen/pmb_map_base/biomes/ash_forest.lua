@@ -20,8 +20,8 @@ pmb_biomes.register_biome({
   y_min = 0,
   vertical_blend = 1,
 
-  heat_point = 31,
-  humidity_point = 50,
+  heat_point = 30,
+  humidity_point = 45,
 }, {"forest", "ash", "overworld"})
 
 -------------------------------
@@ -40,7 +40,7 @@ minetest.register_decoration({
   noise_params = {
     offset = -0,
     scale = 0.0095,
-    spread = {x = 50, y = 200, z = 50},
+    spread = {x = 5, y = 200, z = 5},
     seed = 354,
     octaves = 3,
     persistence = 0.7,

@@ -20,8 +20,8 @@ pmb_biomes.register_biome({
   y_min = 0,
   vertical_blend = 1,
 
-  heat_point = 48,
-  humidity_point = 65,
+  heat_point = 59,
+  humidity_point = 69,
 }, {"forest", "oak", "overworld"})
 
 -------------------------------
@@ -37,9 +37,9 @@ minetest.register_decoration({
   place_on = {"group:soil"},
   sidelen = 80,
   noise_params = {
-    offset = 0.06,
+    offset = 0,
     scale = 0.02,
-    spread = {x = 150, y = 150, z = 150},
+    spread = {x = 15, y = 150, z = 15},
     seed = 96,
     octaves = 2,
     persist = 0.1
@@ -51,26 +51,6 @@ minetest.register_decoration({
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
--- GIANT oaks
-minetest.register_decoration({
-  deco_type = "schematic",
-  place_on = {"group:soil"},
-  sidelen = 80,
-  noise_params = {
-    offset = 0.02,
-    scale = 0.02,
-    spread = {x = 150, y = 150, z = 150},
-    seed = 896,
-    octaves = 2,
-    persist = 0.1
-  },
-  biomes = {"oak_forest_dense"},
-  y_min = 0,
-  y_max = 200,
-  schematic = sch("oak_huge_0"),
-  flags = "place_center_x, place_center_z",
-  rotation = "random",
-})
 
 
 -- bushes in large sparse clumps
@@ -79,9 +59,9 @@ minetest.register_decoration({
   place_on = {"group:soil"},
   sidelen = 80,
   noise_params = {
-    offset = -0.01,
-    scale = 0.02,
-    spread = {x = 250, y = 250, z = 250},
+    offset = -0.001,
+    scale = 0.01,
+    spread = {x = 25, y = 250, z = 25},
     seed = 3,
     octaves = 2,
     persist = 0.6
@@ -92,6 +72,105 @@ minetest.register_decoration({
   schematic = sch("oak_bush_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
+})
+
+-- GIANT oaks
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.002,
+  biomes = {"oak_forest_dense"},
+  y_min = 0,
+  y_max = 200,
+  schematic = sch("oak_huge_0"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+-- GIANT oaks
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.002,
+  biomes = {"oak_forest_dense"},
+  y_min = 0,
+  y_max = 200,
+  schematic = sch("oak_huge_2"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+  place_offset_y = -0
+})
+-- GIANT oaks
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.002,
+  biomes = {"oak_forest_dense"},
+  y_min = 0,
+  y_max = 200,
+  schematic = sch("oak_huge_2"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+  place_offset_y = -3
+})
+-- really huge tree
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.002,
+  biomes = {"oak_forest_dense"},
+  y_min = -10,
+  y_max = 200,
+  schematic = sch("oak_huge_1"),
+  flags = "place_center_x, place_center_z, force_placement",
+  rotation = "random",
+  place_offset_y = -0
+})
+-- really huge tree
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.002,
+  biomes = {"oak_forest_dense"},
+  y_min = -10,
+  y_max = 200,
+  schematic = sch("oak_huge_1"),
+  flags = "place_center_x, place_center_z, force_placement",
+  rotation = "random",
+  place_offset_y = -5
+})
+
+-- smaller trees
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.02,
+  biomes = {"oak_forest_dense"},
+  y_min = -10,
+  y_max = 200,
+  schematic = sch("oak_0"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+  place_offset_y = 0
+})
+-- smaller trees
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.02,
+  biomes = {"oak_forest_dense"},
+  y_min = -10,
+  y_max = 200,
+  schematic = sch("oak_2"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+  place_offset_y = 0
 })
 
 
@@ -107,7 +186,7 @@ minetest.register_ore({
   y_min		= -100,
   y_max		= 3000,
   noise_params = {
-    offset  = 0.01,
+    offset  = 0,
     scale   = 1,
     spread  = {x=250, y=250, z=250},
     seed    = 12345,
@@ -129,7 +208,7 @@ minetest.register_ore({
   y_min		= -100,
   y_max		= 3000,
   noise_params = {
-    offset  = 0.01,
+    offset  = 0,
     scale   = 1,
     spread  = {x=250, y=250, z=250},
     seed    = 12345,
@@ -149,7 +228,7 @@ minetest.register_decoration({
   sidelen = 80,
   noise_params = {
     offset = 0,
-    scale = 0.0015,
+    scale = 0.015,
     spread = {x = 500, y = 200, z = 500},
     seed = 354,
     octaves = 2,
