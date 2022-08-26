@@ -41,8 +41,8 @@ minetest.register_craftitem("pmb_items:copper_bar", {
 	groups = { item_copper_bar = 1, craftitem = 1, copper = 1, copper_bar = 1, },
 })
 pmb_cooking.register_cooking({
-  raw = "pmb_items:tin_nugget",
-  cooked = "pmb_items:tin_bar",
+  raw = "pmb_items:copper_nugget",
+  cooked = "pmb_items:copper_bar",
   cook_time = bar_cook_time,
   groups = {"cooker_crucible"},
 })
