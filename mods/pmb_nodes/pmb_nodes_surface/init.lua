@@ -5,7 +5,7 @@ minetest.register_node('pmb_nodes_surface:water_source', {
   groups = { water_source = 1, oddly_breakable_by_hand = 3, liquid = 1, water = 1, flowing = 0 },
 
   tiles = { {
-      name = 'pmb_surface_water.png',
+      name = 'pmb_surface_water.png^[opacity:190',
       backface_culling = false,
   } },
   use_texture_alpha = 'blend',
@@ -31,15 +31,15 @@ minetest.register_node('pmb_nodes_surface:water_flowing', {
 
   special_tiles = {
     {
-      name = 'pmb_surface_water.png',
+      name = 'pmb_surface_water.png^[opacity:190',
       backface_culling = false,
     },
     {
-      name = 'pmb_surface_water.png',
+      name = 'pmb_surface_water.png^[opacity:190',
       backface_culling = true,
     }
   },
-  tiles = {'pmb_surface_water.png'},
+  tiles = {'pmb_surface_water.png^[opacity:190'},
   use_texture_alpha = 'blend',
 	drawtype = "flowingliquid",
 
@@ -69,7 +69,7 @@ minetest.register_node('pmb_nodes_surface:river_water_source', {
   groups = { water_source = 1, oddly_breakable_by_hand = 3, liquid = 1, water = 1, flowing = 0 },
 
   tiles = { {
-      name = 'pmb_surface_water.png^[colorize:#aaffffbb:255',
+      name = 'pmb_surface_water.png^[opacity:190',
       backface_culling = false,
   } },
   use_texture_alpha = 'blend',
@@ -93,15 +93,15 @@ minetest.register_node('pmb_nodes_surface:riverwater_flowing', {
 
   special_tiles = {
     {
-      name = 'pmb_surface_water.png^[colorize:#aaffffbb:255',
+      name = 'pmb_surface_water.png^[opacity:190',
       backface_culling = false,
     },
     {
-      name = 'pmb_surface_water.png^[colorize:#aaffffbb:255',
+      name = 'pmb_surface_water.png^[opacity:190',
       backface_culling = true,
     }
   },
-  tiles = {'pmb_surface_water.png^[colorize:#aaffffbb:255'},
+  tiles = {'pmb_surface_water.png^[opacity:190'},
   use_texture_alpha = 'blend',
 	drawtype = "flowingliquid",
 
