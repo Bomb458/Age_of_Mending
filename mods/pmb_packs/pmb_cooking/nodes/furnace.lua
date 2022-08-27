@@ -104,12 +104,7 @@ minetest.register_node('pmb_cooking:furnace_active', {
     return pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false})
   end,
   on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
-    local new_stack = pmb_cooking.cook(itemstack, "cooker_roast")
-    if new_stack ~= itemstack then
-      return new_stack
-    else
-      pmb_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thing)
-    end
+    pmb_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thing)
   end,
   on_destruct = function(pos)
     pmb_cooking.stop_node_sound(pos)

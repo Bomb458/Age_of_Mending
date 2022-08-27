@@ -4,6 +4,39 @@ local alt_max = pmb_vars.overworld.alt_max
 local alt_min = pmb_vars.overworld.alt_min
 local ore_mult = pmb_vars.overworld.ore_multiplier
 
+-- coal
+minetest.register_ore({
+  ore_type       = "scatter",
+  ore            = "pmb_stone:stone_coal_ore",
+  wherein        = {"pmb_stone:stone"},
+  clust_scarcity = 309050 / ore_mult,
+  clust_num_ores = 100,
+  clust_size     = 8,
+  y_min = alt_min,
+  y_max = sealevel - 60,
+})
+minetest.register_ore({
+  ore_type       = "scatter",
+  ore            = "pmb_stone:stone_coal_ore", --"pmb_lights:torch", -- use this for testing
+  wherein        = {"pmb_stone:stone"},
+  clust_scarcity = 109050 / ore_mult,
+  clust_num_ores = 20,
+  clust_size     = 9,
+  y_min = alt_min,
+  y_max = sealevel,
+})
+-- more coal in the mid range to help new players
+minetest.register_ore({
+  ore_type       = "scatter",
+  ore            = "pmb_stone:stone_coal_ore",
+  wherein        = {"pmb_stone:stone"},
+  clust_scarcity = 650 / ore_mult,
+  clust_num_ores = 3,
+  clust_size     = 3,
+  y_min = sealevel - 10,
+  y_max = sealevel + 100,
+})
+
 -- IRON
 minetest.register_ore({
   ore_type       = "scatter",
@@ -11,7 +44,7 @@ minetest.register_ore({
   wherein        = {"pmb_stone:stone"},
   clust_scarcity = 1050 / ore_mult,
   clust_num_ores = 8,
-  clust_size     = 4,
+  clust_size     = 3,
   y_min = alt_min,
   y_max = alt_max,
 })
@@ -22,7 +55,7 @@ minetest.register_ore({
   wherein        = {"pmb_stone:stone"},
   clust_scarcity = 2650 / ore_mult,
   clust_num_ores = 12,
-  clust_size     = 6,
+  clust_size     = 5,
   y_min = alt_min,
   y_max = sealevel - 20,
 })

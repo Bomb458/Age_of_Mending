@@ -13,8 +13,7 @@ function pmb_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thin
     active_name = node.name .. "_active"
   end
 
-  if (minetest.get_item_group(wielditem, "wood") ~= 0
-  or minetest.get_item_group(wielditem, "fuel") ~= 0) then
+  if minetest.get_item_group(wielditem, "fuel") ~= 0 then
     if node.name == inactive_name then
       pmb_cooking.stop_node_sound(pos)
       pmb_cooking.do_node_sound(pos, node)
