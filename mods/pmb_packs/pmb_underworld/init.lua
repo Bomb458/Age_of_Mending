@@ -6,8 +6,9 @@ local mod_path = minetest.get_modpath(mod_name)
 
 pmb_underworld = {}
 
-pmb_underworld.alt_min = -1000
-pmb_underworld.alt_max = -499
+
+pmb_underworld.alt_min = pmb_vars.overworld.alt_min - 1000
+pmb_underworld.alt_max = pmb_vars.overworld.alt_min
 pmb_underworld.sea_level = pmb_underworld.alt_min + 120
 
 
@@ -18,9 +19,16 @@ dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "rock.lua")
 
 
 -- mapgen
-dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "clearer.lua")
+-- dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "clearer_v2.lua")
+dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "biomes.lua")
+dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "caverns.lua")
+dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "columns.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "base_terrain.lua")
+dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "soils.lua")
+-- dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "bridges.lua")
 
+-- do this after everything else in mapgen so you know which nodes are topsoil and which are ceiling
+dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "cleaner.lua")
 
 
 
