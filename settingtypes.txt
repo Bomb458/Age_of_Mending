@@ -1,0 +1,3 @@
+
+#    Hold aux1 and sneak to chop an entire tree (or close to it)
+pmb_tree_fell (Can chop entire trees) bool false

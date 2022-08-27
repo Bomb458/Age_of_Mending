@@ -1,4 +1,22 @@
 
+local can_tree_fell = minetest.settings:get_bool("pmb_tree_fell") or false
+
+
+local function break_me(pos, cause, user, count)
+  if not can_tree_fell then return false end
+  if cause == "dig"
+  and user and user:is_player()
+  and player_info[user:get_player_name()] then
+    local ctrl = player_info[user:get_player_name()].ctrl
+    if ctrl.sneak and ctrl.aux1 then
+      minetest.dig_node(pos)
+      return true
+    end
+  end
+end
+
+
+
 pmb_wood = {}
 
 local log_fuel = 30
@@ -199,6 +217,7 @@ function pmb_wood.register_log(name, tiles)
     sounds = pmb_sounds.default_wood(),
     paramtype2 = "facedir",
     after_place_node = pmb_wood.on_place_log,
+    _on_node_update = break_me,
   })
 end
 
@@ -227,8 +246,9 @@ function pmb_wood.register_leaves(name, tiles, tiles_simple)
         },
       },
     },
-    sounds = pmb_sounds.default_plant(), -- #TODO add leaf sounds
-  })
+  sounds = pmb_sounds.default_plant(), -- #TODO add leaf sounds
+  _on_node_update = break_me,
+})
 end
 
 
