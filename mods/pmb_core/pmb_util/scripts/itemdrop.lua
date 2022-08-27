@@ -1,9 +1,15 @@
--- TODO better place for this
+local function drop(pos, items)
+    for _, item in ipairs(items) do
+        minetest.add_item(pos, item)
+    end
+end
+
 function minetest.handle_node_drops(pos, drops, digger)
     local node = minetest.get_node(pos)
     local node_def = minetest.registered_nodes[node.name]
 
     if not digger then
+        drop(pos, minetest.get_node_drops(node, ""))
         return
     end
     local tool = digger:get_wielded_item()
@@ -16,9 +22,15 @@ function minetest.handle_node_drops(pos, drops, digger)
 
     local inv = digger:get_inventory()
     if not inv then
+        drop(pos, drops)
         return
     end
-    for _, item in ipairs(drops) do
-        inv:add_item("main", item)
+
+    if minetest.settings:get_bool("drop_item") then
+        drop(pos, drops)
+    else
+        for _, item in ipairs(drops) do
+            inv:add_item("main", item)
+        end
     end
 end
