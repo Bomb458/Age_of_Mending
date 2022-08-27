@@ -31,6 +31,15 @@ minetest.register_craftitem("pmb_items:copper_nugget", {
 
 
 
+minetest.register_craftitem("pmb_items:bronze_nugget", {
+	description = S("Some bronze to be smelted"),
+	inventory_image = "pmb_bronze_nugget.png",
+	groups = { item_bronze_nugget = 1, craftitem = 1, bronze = 1, nugget = 1, bronze_nugget = 1, },
+})
+
+
+
+
 minetest.register_craftitem("pmb_items:lapis_lazuli", {
 	description = S("Some lapis lazuli"),
 	inventory_image = "pmb_lapis.png",

@@ -1,6 +1,7 @@
 local materials = {
     wooden = "group:planks",
     stone = "pmb_stone:cobble",
+    bronze = "pmb_items:bronze_bar",
     iron = "pmb_items:iron_bar",
     diamond = "pmb_items:diamond",
 }
