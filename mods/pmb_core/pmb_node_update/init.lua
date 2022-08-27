@@ -48,7 +48,11 @@ function pmb_node_update.update_node_propogate(pos, cause, user, count)
   for i=0, #adjacent do
     local p = adjacent[(i + offset) % 6]
     local v = vector.add(pos, p)
-    pmb_node_update.update_node(v, cause, user, count+1)
+    if count == 0 then
+      pmb_node_update.update_node(v, cause, user, count+1)
+    else
+      minetest.after(0.005, pmb_node_update.update_node, v, cause, user, count+1)
+    end
   end
 end
 
