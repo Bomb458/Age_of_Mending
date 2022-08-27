@@ -47,3 +47,12 @@ minetest.register_craftitem("pmb_items:diamond", {
 })
 
 
+
+
+minetest.register_craftitem("pmb_items:coal", {
+	description = S("Some coal ore"),
+	inventory_image = "pmb_coal.png",
+	groups = { item_coal = 1, craftitem = 1, fuel = 30, coal = 1 },
+})
+
+

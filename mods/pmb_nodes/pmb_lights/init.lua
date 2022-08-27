@@ -32,7 +32,7 @@ minetest.register_node("pmb_lights:torch", {
 minetest.register_craft({
   output = "pmb_lights:torch 4",
   recipe = {
-    {"pmb_items:charcoal"},
+    {"group:coal"},
     {"pmb_items:stick"},
   },
 })

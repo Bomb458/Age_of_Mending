@@ -189,6 +189,25 @@ minetest.register_node('pmb_stone:stone_diamond_ore', {
 
 
 
+minetest.register_node('pmb_stone:stone_coal_ore', {
+  description = 'Coal ore',
+  groups = { item_coal_ore = 1, solid = 1, cracky = 2, oddly_breakable_by_hand = 3, stone = 1,  silk_touchable = 1 },
+  tiles = { 'pmb_stone_stone.png^pmb_coal_overlay.png' },
+  sounds = pmb_sounds.default_stone(),
+  drop = {
+    max_items = 1,
+    items = {
+      {
+        items = {'pmb_items:coal'},
+      },
+    },
+  },
+})
+
+
+
+
+
 minetest.register_node('pmb_stone:bedrock', {
   description = 'Bedrock',
   groups = { solid = 1, },

@@ -25,7 +25,7 @@ minetest.register_craft({
 minetest.register_craftitem("pmb_items:charcoal", {
 	description = S("A piece of charcoal"),
 	inventory_image = "pmb_charcoal.png",
-	groups = { item_charcoal = 1, craftitem = 1, fuel = 30 },
+	groups = { item_charcoal = 1, craftitem = 1, fuel = 30, coal = 1 },
 })
 minetest.register_craft({
   output = "pmb_items:charcoal 4",
