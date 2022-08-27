@@ -9,7 +9,8 @@ pmb_node_update.update_functions = {}
 
 
 local calls = 0
-local call_limit = 200 -- per step
+local call_limit = 500 -- per step
+local propagate_limit = 15 -- number of nodes to propagate to
 
 local function reset_calls(dtime)
   -- if calls ~= 0 then
@@ -33,7 +34,8 @@ local adjacent = {
   [5] = vector.new(0, 0, -1),
 }
 
-function pmb_node_update.update_node_propogate(pos, cause, user, count)
+function pmb_node_update.update_node_propagate(pos, cause, user, count, delay)
+  if not delay then delay = 0.1 end
   -- only allow a certain limit on total updates per server step
   calls = calls + 1
   if calls > call_limit then
@@ -41,22 +43,22 @@ function pmb_node_update.update_node_propogate(pos, cause, user, count)
     return false end
 
   -- only allow 15 recursions per update
-  if count > 15 then return end
+  if count >= propagate_limit then return end
 
   local offset = 2 -- math.random(0, 5)
   for i=0, #adjacent do
     local p = adjacent[(i + offset) % 6]
     local v = vector.add(pos, p)
     if count == 0 then
-      pmb_node_update.update_node(v, cause, user, count+1)
+      pmb_node_update.update_node(v, cause, user, count+1, delay)
     else
-      minetest.after(0.005, pmb_node_update.update_node, v, cause, user, count+1)
+      minetest.after(delay, pmb_node_update.update_node, v, cause, user, count+1)
     end
   end
 end
 
-function pmb_node_update.update_node(pos, cause, user, count)
-  if count > 15 then return false end
+function pmb_node_update.update_node(pos, cause, user, count, delay)
+  if count > propagate_limit then return false end
 
   local node = minetest.registered_nodes[(minetest.get_node(pos).name)]
 
@@ -73,7 +75,7 @@ function pmb_node_update.update_node(pos, cause, user, count)
     end
 
     if updated then
-      pmb_node_update.update_node_propogate(pos, cause, user, count+1)
+      pmb_node_update.update_node_propagate(pos, cause, user, count+1, delay)
       return true
     end
   end
@@ -83,12 +85,12 @@ end
 
 minetest.register_on_dignode(
   function(pos, oldnode, digger)
-    pmb_node_update.update_node_propogate(pos, "dig", digger, 0)
+    pmb_node_update.update_node_propagate(pos, "dig", digger, 0)
   end
 )
 minetest.register_on_placenode(
   function(pos, oldnode, digger)
-    pmb_node_update.update_node_propogate(pos, "place", digger, 0)
+    pmb_node_update.update_node_propagate(pos, "place", digger, 0)
   end
 )
 minetest.register_on_punchnode(
