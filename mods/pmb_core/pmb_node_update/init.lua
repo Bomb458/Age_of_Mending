@@ -21,8 +21,7 @@ end
 minetest.register_globalstep(reset_calls)
 
 function pmb_node_update.register_on_node_update(name, func)
-  local uf = pmb_node_update.update_functions
-  uf[name] = func
+  pmb_node_update.update_functions[name] = func
 end
 
 local adjacent = {
@@ -57,28 +56,26 @@ function pmb_node_update.update_node_propogate(pos, cause, user, count)
 end
 
 function pmb_node_update.update_node(pos, cause, user, count)
-  if count > 16 then return false end
-  -- minetest.log(tostring(pos) .. " was tested for update, "..count)
+  if count > 15 then return false end
 
-  local updated = false
   local node = minetest.registered_nodes[(minetest.get_node(pos).name)]
 
   if node then
+    local updated = false
     if node._on_node_update and node._on_node_update(pos, cause, user, count+1) then
       updated = true
     end
     -- go through the registered update funcs and if any of them return true, propogate the update
-    local uf = pmb_node_update.update_functions
-    for key, value in pairs(uf) do
-      if value(pos, cause, user, count) then
+    for _, node_func in pairs(pmb_node_update.update_functions) do
+      if node_func(pos, cause, user, count) then
         updated = true
       end
     end
-  end
 
-  if updated then
-    pmb_node_update.update_node_propogate(pos, cause, user, count+1)
-    return true
+    if updated then
+      pmb_node_update.update_node_propogate(pos, cause, user, count+1)
+      return true
+    end
   end
 end
 
