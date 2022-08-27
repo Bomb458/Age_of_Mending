@@ -1,12 +1,14 @@
 
 pmb_wood = {}
 
+local log_fuel = 30
+
 local planks_per_log = 4
 function pmb_wood.register_planks(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_planks', {
     description = name .. ' planks',
-    groups = { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_planks"] = 1, planks = 1, flammable = 1 },
+    groups = { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_planks"] = 1, planks = 1, flammable = 1, fuel = log_fuel/2 },
     tiles = tiles,
     sounds = pmb_sounds.default_wood(),
   })
@@ -40,7 +42,7 @@ function pmb_wood.register_plank(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_plank', {
     description = "A single " .. name .. ' plank',
-    groups = { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_plank"] = 1, planks = 1, flammable = 1 },
+    groups = { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_plank"] = 1, planks = 1, flammable = 1, fuel = log_fuel/4 },
     drawtype = "nodebox",
     paramtype = "light",
     sunlight_propagates = false,
@@ -82,7 +84,7 @@ function pmb_wood.register_post(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_post', {
     description = "A single " .. name .. ' post',
-    groups = { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_post"] = 1, planks = 1, flammable = 1 },
+    groups = { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_post"] = 1, planks = 1, flammable = 1, fuel = log_fuel/8 },
     drawtype = "nodebox",
     paramtype = "light",
     paramtype2 = "facedir",
@@ -95,7 +97,7 @@ function pmb_wood.register_post(name, tiles)
     after_place_node = pmb_wood.on_place_post,
   })
   minetest.register_craft({
-    output = 'pmb_wood:' .. node_name .. '_post ' .. post_per_plank,
+    output = 'pmb_wood:' .. node_name .. '_post ' .. post_per_plank * 2,
     recipe = {
       {'pmb_wood:' .. node_name .. '_plank', 'pmb_wood:' .. node_name .. '_plank'},
     },
@@ -117,12 +119,12 @@ local beam_box = {
   -2/16, -8/16, 0,
    2/16,  8/16, 8/16,
 }
-local beam_per_post = 2
+local beam_per_post = 1
 function pmb_wood.register_beam(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_beam', {
     description = "A single " .. name .. ' beam',
-    groups = { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_beam"] = 1, beam = 1, flammable = 1 },
+    groups = { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_beam"] = 1, beam = 1, flammable = 1, fuel = log_fuel/8 },
     drawtype = "nodebox",
     paramtype = "light",
     paramtype2 = "facedir",
@@ -135,7 +137,7 @@ function pmb_wood.register_beam(name, tiles)
     after_place_node = pmb_wood.on_place_beam,
   })
   minetest.register_craft({
-    output = 'pmb_wood:' .. node_name .. '_beam ' .. beam_per_post,
+    output = 'pmb_wood:' .. node_name .. '_beam ' .. beam_per_post * 2,
     recipe = {
       {'pmb_wood:' .. node_name .. '_post', 'pmb_wood:' .. node_name .. '_post'},
     },
@@ -160,7 +162,7 @@ function pmb_wood.register_slab(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_slab', {
     description = "A single " .. name .. ' slab',
-    groups = { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_slab"] = 1, slab = 1, flammable = 1 },
+    groups = { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_slab"] = 1, slab = 1, flammable = 1, fuel = 10 },
     drawtype = "nodebox",
     paramtype = "light",
     sunlight_propagates = false,
@@ -192,7 +194,7 @@ function pmb_wood.register_log(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_log', {
     description = name .. ' log',
-    groups = { oddly_breakable_by_hand = 2, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_log"] = 1, wood_log = 1, flammable = 1 },
+    groups = { oddly_breakable_by_hand = 2, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_log"] = 1, wood_log = 1, flammable = 1, fuel = log_fuel },
     tiles = tiles,
     sounds = pmb_sounds.default_wood(),
     paramtype2 = "facedir",
