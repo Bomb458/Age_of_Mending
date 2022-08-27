@@ -4,15 +4,15 @@
 local vmax = pmb_vars.underworld.alt_max
 local vmin = pmb_vars.underworld.alt_min
 
+minetest.set_gen_notify({dungeon = false})
 
-
-
+-- replace everything with lava rock to clear caves
 minetest.register_ore({
   ore_type       = "stratum",
-  ore            = "air",
-  wherein        = {"group:solid", "group:liquid"},
-  y_min = pmb_vars.underworld.alt_max-10,
-  y_max = pmb_vars.underworld.alt_max-7,
+  ore            = "pmb_underworld:lava_rock",
+  wherein        = {"air"},
+  y_min = pmb_vars.underworld.alt_min,
+  y_max = pmb_vars.underworld.alt_max,
 })
 
 
@@ -25,37 +25,37 @@ minetest.register_ore({
 })
 
 local size = 380
-local c = 1
-local i = 1
--- for i=0, c-1 do
+local c = 10
+local thickness = 20
+local craziness = 30
+-- local i = 1
+for i=0, c do
   minetest.register_ore({
     ore_type       = "stratum",
     ore            = "air",
     wherein        = {"group:solid", "group:liquid", "group:stone"},
-    y_min = vmax - 300,
+    y_min = vmin,
     y_max = vmax,
     clust_scarcity  = 1,
     noise_params    = {
-      offset = vmax - 200,
-      scale = 1,
-      spread = {x = size * c, y = size * c, z = size * c},
+      offset = vmin + ((vmax - vmin) * i / c) + 100,
+      scale = 30,
+      spread = {x = size, y = size, z = size},
       seed = 559 + i*137,
       octaves = 5,
     },
     np_stratum_thickness = {
-      offset = 50,
-      scale = 100,
+      offset = math.abs(vmax - vmin) / c - thickness,
+      scale = craziness,
       spread = {x = 100, y = 100, z = 100},
-      seed = 19,
+      seed = 8976 + i * 276,
       octaves = 3,
       persistence = 0.7
     },
     stratum_thickness = 20,
     biomes = {},
   })
--- end
-
-
+end
 
 -- replace everything with lava rock
 minetest.register_ore({
@@ -66,32 +66,13 @@ minetest.register_ore({
   y_max = pmb_vars.underworld.alt_max,
 })
 
--- minetest.register_ore({
---   ore_type        = "stratum",
---   ore             = "pmb_underworld:glow_rock",
---   wherein         = {"group:solid", "group:liquid", "air"},
---   clust_scarcity  = 1,
---   y_min = 0,
---   y_max = 130,
---   noise_params    = {
---     offset = 45,
---     scale = 34,
---     spread = {x = 128, y = 128, z = 128},
---     seed = 90122,
---     octaves = 2,
---   },
---   stratum_thickness = 40,
---   biomes = {},
--- })
-
 minetest.register_ore({
   ore_type       = "scatter",
   ore            = "pmb_underworld:glow_rock",
   wherein        = {"group:solid", "group:liquid"},
   y_min = pmb_vars.underworld.alt_min,
   y_max = pmb_vars.underworld.alt_max,
-  clust_scarcity = 90,
+  clust_scarcity = 400,
   clust_num_ores = 4,
   clust_size     = 2,
 })
-
