@@ -1,4 +1,8 @@
 
+local sealevel = pmb_vars.overworld.sea_level
+local alt_max = pmb_vars.overworld.alt_max
+local alt_min = pmb_vars.overworld.alt_min
+
 -------------------------------
 ------------ BIOME ------------
 -------------------------------
@@ -16,11 +20,11 @@ pmb_biomes.register_biome({
   depth_riverbed = 3,
 
   -- TODO: more calculated mapgen, less magic numbers
-  y_max = 30,
-  y_min = 0,
+  y_max = alt_max,
+  y_min = sealevel,
   vertical_blend = 9,
 
-  heat_point = 32,
+  heat_point = 45,
   humidity_point = 50,
 }, {"light_scrub", "ash", "ruin", "overworld"})
 
@@ -49,8 +53,8 @@ if true then
       lacunarity = 1.0,
     },
     biomes = {"ruined_valley"},
-    y_min = 0,
-    y_max = 200,
+    y_max = alt_max,
+    y_min = sealevel,
     schematic = sch("oak_huge_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
@@ -70,8 +74,8 @@ if true then
       lacunarity = 1.0,
     },
     biomes = {"ruined_valley"},
-    y_min = 0,
-    y_max = 200,
+    y_max = alt_max,
+    y_min = sealevel,
     schematic = sch("ash_1"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
@@ -92,8 +96,8 @@ if true then
       lacunarity = 1.0,
     },
     biomes = {"ruined_valley"},
-    y_min = 0,
-    y_max = 200,
+    y_max = alt_max,
+    y_min = sealevel,
     schematic = sch("ash_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
@@ -115,8 +119,8 @@ if true then
       lacunarity = 2.0,
     },
     biomes = {"ruined_valley"},
-    y_min = 0,
-    y_max = 200,
+    y_max = alt_max,
+    y_min = sealevel,
     schematic = sch("ash_2"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
@@ -138,8 +142,8 @@ minetest.register_ore({
   clust_scarcity	= 350,
   clust_num_ores	= 40,
   clust_size	= 5,
-  y_min		= -100,
-  y_max		= 3000,
+  y_max = alt_max,
+  y_min = sealevel,
   noise_params = {
     offset  = 0.01,
     scale   = 1,
@@ -159,8 +163,8 @@ minetest.register_ore({
   clust_scarcity	= 350,
   clust_num_ores	= 40,
   clust_size	= 5,
-  y_min		= -100,
-  y_max		= 3000,
+  y_max = alt_max,
+  y_min = sealevel,
   biomes = { "ruined_valley" },
 })
 minetest.register_ore({
@@ -170,8 +174,8 @@ minetest.register_ore({
   clust_scarcity	= 350,
   clust_num_ores	= 40,
   clust_size	= 5,
-  y_min		= -100,
-  y_max		= 3000,
+  y_max = alt_max,
+  y_min = sealevel,
   noise_params = {
     offset  = 0.01,
     scale   = 1,
@@ -193,8 +197,8 @@ minetest.register_ore({
   clust_scarcity	= 350,
   clust_num_ores	= 40,
   clust_size	= 5,
-  y_min		= -100,
-  y_max		= 3000,
+  y_max = alt_max,
+  y_min = sealevel,
   noise_params = {
     offset  = 0.01,
     scale   = 1,
@@ -214,7 +218,7 @@ minetest.register_ore({
   clust_scarcity	= 350,
   clust_num_ores	= 40,
   clust_size	= 5,
-  y_min		= -100,
-  y_max		= 3000,
+  y_max = alt_max,
+  y_min = sealevel,
   biomes = { "ruined_valley" },
 })

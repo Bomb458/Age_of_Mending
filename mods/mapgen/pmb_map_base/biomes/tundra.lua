@@ -1,4 +1,8 @@
 
+local sealevel = pmb_vars.overworld.sea_level
+local alt_max = pmb_vars.overworld.alt_max
+local alt_min = pmb_vars.overworld.alt_min
+
 -------------------------------
 ------------ BIOME ------------
 -------------------------------
@@ -15,16 +19,16 @@ pmb_biomes.register_biome({
   node_riverbed = 'pmb_soil:sand',
   depth_riverbed = 3,
 
-  node_water_top = "pmb_soil:snow",
-  depth_water_top = 1,
+  -- node_water_top = "pmb_soil:snow",
+  -- depth_water_top = 1,
 
 
   -- TODO: more calculated mapgen, less magic numbers
-  y_max = 1000,
-  y_min = -1,
+  y_max = alt_max,
+  y_min = sealevel - 1,
   vertical_blend = 1,
 
-  heat_point = 20,
+  heat_point = 30,
   humidity_point = 40,
 }, {"cold", "ash", "overworld"})
 
@@ -51,8 +55,8 @@ minetest.register_decoration({
     lacunarity = 2.0,
   },
   biomes = {"tundra"},
-  y_min = 0,
-  y_max = 200,
+  y_max = alt_max,
+  y_min = sealevel,
   schematic = sch("spruce_3"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
@@ -73,8 +77,8 @@ minetest.register_decoration({
     lacunarity = 2.0,
   },
   biomes = {"tundra"},
-  y_min = 0,
-  y_max = 200,
+  y_max = alt_max,
+  y_min = sealevel,
   schematic = sch("spruce_1"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
@@ -96,8 +100,8 @@ minetest.register_decoration({
     lacunarity = 2.0,
   },
   biomes = {"tundra"},
-  y_min = 0,
-  y_max = 200,
+  y_max = alt_max,
+  y_min = sealevel,
   schematic = sch("spruce_2"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
@@ -119,8 +123,8 @@ minetest.register_decoration({
     lacunarity = 1.0,
   },
   biomes = {"tundra"},
-  y_min = 0,
-  y_max = 200,
+  y_max = alt_max,
+  y_min = sealevel,
   schematic = sch("oak_bush_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
@@ -141,8 +145,8 @@ minetest.register_decoration({
     lacunarity = 1.0,
   },
   biomes = {"tundra"},
-  y_min = 0,
-  y_max = 200,
+  y_max = alt_max,
+  y_min = sealevel,
   schematic = sch("spruce_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",

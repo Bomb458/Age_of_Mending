@@ -1,4 +1,8 @@
 
+local sealevel = pmb_vars.overworld.sea_level
+local alt_max = pmb_vars.overworld.alt_max
+local alt_min = pmb_vars.overworld.alt_min
+
 -------------------------------
 ------------ BIOME ------------
 -------------------------------
@@ -16,12 +20,12 @@ pmb_biomes.register_biome({
   depth_riverbed = 3,
 
   -- TODO: more calculated mapgen, less magic numbers
-  y_max = 1000,
-  y_min = 0,
+  y_max = alt_max,
+  y_min = sealevel,
   vertical_blend = 1,
 
-  heat_point = 48,
-  humidity_point = 65,
+  heat_point = 59,
+  humidity_point = 69,
 }, {"forest", "oak", "overworld"})
 
 -------------------------------
@@ -37,37 +41,17 @@ minetest.register_decoration({
   place_on = {"group:soil"},
   sidelen = 80,
   noise_params = {
-    offset = 0.06,
+    offset = 0,
     scale = 0.02,
-    spread = {x = 150, y = 150, z = 150},
+    spread = {x = 15, y = 150, z = 15},
     seed = 96,
     octaves = 2,
     persist = 0.1
   },
   biomes = {"oak_forest_dense"},
-  y_min = 0,
-  y_max = 200,
+  y_max = alt_max,
+  y_min = sealevel,
   schematic = sch("oak_2"),
-  flags = "place_center_x, place_center_z",
-  rotation = "random",
-})
--- GIANT oaks
-minetest.register_decoration({
-  deco_type = "schematic",
-  place_on = {"group:soil"},
-  sidelen = 80,
-  noise_params = {
-    offset = 0.02,
-    scale = 0.02,
-    spread = {x = 150, y = 150, z = 150},
-    seed = 896,
-    octaves = 2,
-    persist = 0.1
-  },
-  biomes = {"oak_forest_dense"},
-  y_min = 0,
-  y_max = 200,
-  schematic = sch("oak_huge_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
@@ -79,19 +63,118 @@ minetest.register_decoration({
   place_on = {"group:soil"},
   sidelen = 80,
   noise_params = {
-    offset = -0.01,
-    scale = 0.02,
-    spread = {x = 250, y = 250, z = 250},
+    offset = -0.001,
+    scale = 0.01,
+    spread = {x = 25, y = 250, z = 25},
     seed = 3,
     octaves = 2,
     persist = 0.6
   },
   biomes = {"oak_forest_dense"},
-  y_min = 0,
-  y_max = 200,
+  y_max = alt_max,
+  y_min = sealevel,
   schematic = sch("oak_bush_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
+})
+
+-- GIANT oaks
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.002,
+  biomes = {"oak_forest_dense"},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("oak_huge_0"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+-- GIANT oaks
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.002,
+  biomes = {"oak_forest_dense"},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("oak_huge_2"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+  place_offset_y = -0
+})
+-- GIANT oaks
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.002,
+  biomes = {"oak_forest_dense"},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("oak_huge_2"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+  place_offset_y = -3
+})
+-- really huge tree
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.002,
+  biomes = {"oak_forest_dense"},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("oak_huge_1"),
+  flags = "place_center_x, place_center_z, force_placement",
+  rotation = "random",
+  place_offset_y = -0
+})
+-- really huge tree
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.002,
+  biomes = {"oak_forest_dense"},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("oak_huge_1"),
+  flags = "place_center_x, place_center_z, force_placement",
+  rotation = "random",
+  place_offset_y = -5
+})
+
+-- smaller trees
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.02,
+  biomes = {"oak_forest_dense"},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("oak_0"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+  place_offset_y = 0
+})
+-- smaller trees
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.02,
+  biomes = {"oak_forest_dense"},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("oak_2"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+  place_offset_y = 0
 })
 
 
@@ -104,10 +187,10 @@ minetest.register_ore({
   clust_scarcity	= 150,
   clust_num_ores	= 5,
   clust_size	= 7,
-  y_min		= -100,
-  y_max		= 3000,
+  y_max = alt_max,
+  y_min = sealevel,
   noise_params = {
-    offset  = 0.01,
+    offset  = 0,
     scale   = 1,
     spread  = {x=250, y=250, z=250},
     seed    = 12345,
@@ -126,10 +209,10 @@ minetest.register_ore({
   clust_scarcity	= 350,
   clust_num_ores	= 40,
   clust_size	= 7,
-  y_min		= -100,
-  y_max		= 3000,
+  y_max = alt_max,
+  y_min = sealevel,
   noise_params = {
-    offset  = 0.01,
+    offset  = 0,
     scale   = 1,
     spread  = {x=250, y=250, z=250},
     seed    = 12345,
@@ -149,7 +232,7 @@ minetest.register_decoration({
   sidelen = 80,
   noise_params = {
     offset = 0,
-    scale = 0.0015,
+    scale = 0.015,
     spread = {x = 500, y = 200, z = 500},
     seed = 354,
     octaves = 2,
@@ -157,8 +240,8 @@ minetest.register_decoration({
     lacunarity = 2.0,
   },
   biomes = {"oak_forest_dense"},
-  y_min = 0,
-  y_max = 200,
+  y_max = alt_max,
+  y_min = sealevel,
   schematic = sch("ash_1"),
   flags = "place_center_x, place_center_z",
   rotation = "random",

@@ -6,3 +6,8 @@ dofile(mod_path .. DIR_DELIM .. "ores" .. DIR_DELIM .. "ores.lua")
 dofile(mod_path .. DIR_DELIM .. "ores" .. DIR_DELIM .. "grasses.lua")
 dofile(mod_path .. DIR_DELIM .. "ores" .. DIR_DELIM .. "mushrooms.lua")
 
+
+
+
+dofile(mod_path .. DIR_DELIM .. "ores" .. DIR_DELIM .. "bedrock.lua")
+

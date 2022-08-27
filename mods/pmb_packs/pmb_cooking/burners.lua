@@ -29,10 +29,15 @@ function pmb_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thin
     if fuel_time == 0 then fuel_time = 5 end
     local timer_elapsed = meta:get_int("time_left") or 0
     meta:set_int("time_left", timer_elapsed + fuel_time)
-    fuel_time = fuel_time + (t:get_timeout() - t:get_elapsed())
 
     t:stop()
-    t:start(fuel_time)
+    t:start(1)
+
+    minetest.sound_play("pmb_burner_add_fuel", {
+      gain = 0.5,
+      pos = pos,
+      max_hear_distance = 5,
+    })
 
     itemstack:take_item()
   elseif wielditem == "" and node.name == active_name then
@@ -43,7 +48,10 @@ end
 function pmb_cooking.burner_on_timer(pos, elapsed)
   local meta = minetest.get_meta(pos)
   local timer_elapsed = meta:get_int("time_left") or 0
-  meta:set_int("time_left", timer_elapsed - elapsed)
+  local fuel_use_mult = minetest.registered_nodes[minetest.get_node(pos).name]._fuel_use
+  if not fuel_use_mult then fuel_use_mult = 1 end
+
+  meta:set_int("time_left", timer_elapsed - fuel_use_mult)
   if timer_elapsed < 0 then
     pmb_cooking.deactivate_burner(pos, minetest.get_node(pos))
     return false

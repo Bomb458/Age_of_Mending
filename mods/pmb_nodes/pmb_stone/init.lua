@@ -17,6 +17,7 @@ minetest.register_node('pmb_stone:granite', {
   description = 'Granite',
   groups = { item_granite = 1, oddly_breakable_by_hand = 3, solid = 1, cracky = 1,  stone = 1,  },
   tiles = { 'pmb_stone_granite.png' },
+  sounds = pmb_sounds.default_stone(),
 })
 minetest.register_node('pmb_stone:cobble', {
   description = 'Cobbled Stone',
@@ -58,7 +59,7 @@ function pmb_stone.register_slab(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_stone:' .. node_name .. '_slab', {
     description = "A single " .. name .. ' slab',
-    groups = { cracky = 1, oddly_breakable_by_hand = 3, solid = 1, wood = 1, ["item_"..name.."_slab"] = 1, slab = 1, flammable = 1 },
+    groups = { cracky = 1, oddly_breakable_by_hand = 3, solid = 1, stone = 1, ["item_"..name.."_slab"] = 1, slab = 1, },
     drawtype = "nodebox",
     paramtype = "light",
     sunlight_propagates = false,
@@ -68,7 +69,7 @@ function pmb_stone.register_slab(name, tiles)
       fixed = slab_box,
     },
     tiles = tiles,
-    sounds = pmb_sounds.default(),
+    sounds = pmb_sounds.default_stone(),
     after_place_node = pmb_stone.on_place_slab,
   })
   minetest.register_craft({
@@ -186,4 +187,19 @@ minetest.register_node('pmb_stone:stone_diamond_ore', {
   },
 })
 
+
+
+minetest.register_node('pmb_stone:bedrock', {
+  description = 'Bedrock',
+  groups = { solid = 1, },
+  tiles = { 'pmb_bedrock.png' },
+  drop = '',
+  sounds = pmb_sounds.default_stone(),
+  sunlight_propagates = true,
+  diggable = false,
+  on_dig = function(pos, node, digger)
+    local name = (digger:is_player() and digger:get_player_name()) or dump(digger)
+    minetest.log("\n\n[!!!] Bedrock was dug at " .. tostring(pos) .. " by " .. name .. "\n\n")
+  end
+})
 

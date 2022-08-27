@@ -1,4 +1,9 @@
 
+local sealevel = pmb_vars.overworld.sea_level
+local alt_max = pmb_vars.overworld.alt_max
+local alt_min = pmb_vars.overworld.alt_min
+
+
 minetest.register_decoration({
   name = "pmb_flora:mushroom_red",
   deco_type = "simple",
@@ -13,8 +18,8 @@ minetest.register_decoration({
     persist = 0.2
   },
   biomes = {},
-  y_max = 1000,
-  y_min = 1,
+  y_max = alt_max,
+  y_min = sealevel + 1,
   decoration = "pmb_flora:mushroom_red",
 })
 
@@ -32,7 +37,7 @@ minetest.register_decoration({
     persist = 0.2
   },
   biomes = {},
-  y_max = 1000,
-  y_min = 1,
+  y_max = alt_max,
+  y_min = sealevel + 1,
   decoration = "pmb_flora:mushroom_brown",
 })

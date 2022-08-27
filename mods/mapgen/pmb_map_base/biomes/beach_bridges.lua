@@ -1,4 +1,8 @@
 
+local sealevel = pmb_vars.overworld.sea_level
+local alt_max = pmb_vars.overworld.alt_max
+local alt_min = pmb_vars.overworld.alt_min
+
 -------------------------------
 ------------ BIOME ------------
 -------------------------------
@@ -16,8 +20,8 @@ pmb_biomes.register_biome({
   depth_riverbed = 3,
 
   -- TODO: more calculated mapgen, less magic numbers
-  y_max = 1,
-  y_min = -4,
+  y_max = sealevel + 1,
+  y_min = sealevel - 4,
   vertical_blend = 1,
 
   heat_point = 70,
@@ -44,8 +48,8 @@ minetest.register_decoration({
     persist = 0.6
   },
   biomes = {"beach_bridges"},
-  y_min = 0,
-  y_max = 1,
+  y_max = sealevel,
+  y_min = sealevel + 1,
   schematic = sch("oak_huge_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",

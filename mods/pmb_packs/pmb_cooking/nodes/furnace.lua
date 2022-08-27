@@ -88,6 +88,7 @@ minetest.register_node('pmb_cooking:furnace_active', {
 	mesh = "pmb_furnace.b3d",
   light_source = 12,
   sounds = (pmb_sounds and pmb_sounds.default_stone and pmb_sounds.default_stone()) or {},
+  _fuel_use = 2,
   _custom_sounds = {
     passive = {
       name = "pmb_furnace_fire_cc0",

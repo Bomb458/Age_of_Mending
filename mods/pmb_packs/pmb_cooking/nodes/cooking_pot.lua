@@ -44,6 +44,8 @@ function pmb_cooking.pot_take_item(pos, node, clicker, itemstack, pointed_thing)
   end
 end
 
+
+-- happens every second
 function pmb_cooking.pot_node_timer(pos, elapsed)
   local node = minetest.registered_nodes[minetest.get_node(pos).name]
   local cook_group
@@ -87,6 +89,13 @@ function pmb_cooking.pot_node_timer(pos, elapsed)
   if has_cooked then
     inv:add_item("output", cooked)
     inv:set_stack("input", 1, itemstack)
+    if itemstack:get_count() == 0 then
+      minetest.sound_play("pmb_cooking_finished_all", {
+        gain = 0.5,
+        pos = pos,
+        max_hear_distance = 5,
+      })
+    end
     node._on_cook(pos, node)
   end
 
