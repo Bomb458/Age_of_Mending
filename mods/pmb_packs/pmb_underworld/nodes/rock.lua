@@ -4,9 +4,15 @@ minetest.register_node('pmb_underworld:lava_rock', {
   groups = { item_lava_rock = 1, oddly_breakable_by_hand = 3, solid = 1, fuel = 10 },
   tiles = {"pmb_underworld_lava_rock.png"},
   sounds = pmb_sounds.default_stone(),
-  light_source = 4,
+  light_source = 6,
 })
 
+minetest.register_node('pmb_underworld:obsidian', {
+  description = "Hot.",
+  groups = { item_obsidian = 1, oddly_breakable_by_hand = 3, solid = 1, },
+  tiles = {"pmb_underworld_obsidian.png"},
+  sounds = pmb_sounds.default_stone(),
+})
 
 minetest.register_node('pmb_underworld:workaround_node', {
   description = "Hot coals. Ouch.",

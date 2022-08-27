@@ -4,7 +4,7 @@ minetest.register_node('pmb_underworld:glow_rock', {
   groups = { item_glow_rock = 1, oddly_breakable_by_hand = 3, solid = 1, burns = 1, fuel = 600 },
   tiles = {"pmb_underworld_glowrock.png"},
   sounds = pmb_sounds.default_stone(),
-  light_source = 10,
+  light_source = 14,
 })
 
 local adjacent = {
@@ -31,7 +31,7 @@ function pmb_underworld.glow_rock_move(pos, node)
   local new_pos = vector.add(pos, adjacent[index])
   local new_node = minetest.get_node(new_pos)
   if new_node.name == "pmb_underworld:lava_rock"
-  and not has_adjacent(new_pos) then
+  and has_adjacent(new_pos) then
     minetest.set_node(new_pos, node)
     minetest.set_node(pos, new_node)
   end
@@ -42,7 +42,7 @@ minetest.register_abm({
   nodenames = {"pmb_underworld:glow_rock"},
   -- neighbours = {"air"},
   interval = 1.0,
-  chance = 1,
+  chance = 10,
   action = function(pos)
     local node = minetest.get_node(pos)
     -- minetest.set_node(pos, {name="air"})

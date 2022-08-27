@@ -21,6 +21,7 @@ dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "rock.lua")
 
 -- mapgen
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "clearer.lua")
+dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "base_terrain.lua")
 
 
 
