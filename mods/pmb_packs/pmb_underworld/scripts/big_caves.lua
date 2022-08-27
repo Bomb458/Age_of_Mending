@@ -1,8 +1,8 @@
 
 
 -- this makes huge, interconnecting caves rather than strata of hellscape
-local vmax = pmb_vars.underworld.alt_max
-local vmin = pmb_vars.underworld.alt_min
+local vmax = pmb_underworld.alt_max
+local vmin = pmb_underworld.alt_min
 
 
 -- replace everything with lava rock
@@ -10,8 +10,8 @@ minetest.register_ore({
   ore_type       = "stratum",
   ore            = "pmb_underworld:lava_rock",
   wherein        = {"air"},
-  y_min = pmb_vars.underworld.alt_min,
-  y_max = pmb_vars.underworld.alt_max,
+  y_min = pmb_underworld.alt_min,
+  y_max = pmb_underworld.alt_max,
 })
 
 
