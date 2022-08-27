@@ -15,20 +15,40 @@ local adjacent = {
   [4] = { x= 0, y= 1, z= 0 },
   [5] = { x= 0, y=-1, z= 0 },
 }
+
+local function has_adjacent(pos)
+  for key, value in pairs(adjacent) do
+    local node = minetest.get_node(vector.add(pos, value))
+    if node.name == "air" then
+      return true
+    end
+  end
+  return false
+end
+
 function pmb_underworld.glow_rock_move(pos, node)
   local index = math.random(0, #adjacent)
   local new_pos = vector.add(pos, adjacent[index])
-  local new_node = minetest.get_node(pos)
+  local new_node = minetest.get_node(new_pos)
+  if new_node.name == "pmb_underworld:lava_rock"
+  and not has_adjacent(new_pos) then
+    minetest.set_node(new_pos, node)
+    minetest.set_node(pos, new_node)
+  end
 end
 
--- -- spread
--- minetest.register_abm({
---   nodenames = {"pmb_underworld:glow_rock"},
---   neighbours = {"air"},
---   interval = 1.0,
---   chance = 5,
---   action = pmb_underworld.glow_rock_move,
--- })
+-- move
+minetest.register_abm({
+  nodenames = {"pmb_underworld:glow_rock"},
+  -- neighbours = {"air"},
+  interval = 1.0,
+  chance = 1,
+  action = function(pos)
+    local node = minetest.get_node(pos)
+    -- minetest.set_node(pos, {name="air"})
+    pmb_underworld.glow_rock_move(pos, node)
+  end,
+})
 
 
 local level = tonumber(minetest.settings:get("light_level")) or 4
