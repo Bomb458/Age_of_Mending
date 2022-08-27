@@ -1,18 +1,20 @@
 
 
 
-local vmax = pmb_vars.underworld.alt_max
-local vmin = pmb_vars.underworld.alt_min
+local vmax = pmb_underworld.alt_max
+local vmin = pmb_underworld.alt_min
 
-minetest.set_gen_notify({dungeon = false})
+
+
+-- minetest.set_mapgen_params("flags", {dungeon = false}, true)
 
 -- replace everything with lava rock to clear caves
 minetest.register_ore({
   ore_type       = "stratum",
   ore            = "pmb_underworld:lava_rock",
   wherein        = {"air"},
-  y_min = pmb_vars.underworld.alt_min,
-  y_max = pmb_vars.underworld.alt_max,
+  y_min = pmb_underworld.alt_min,
+  y_max = pmb_underworld.alt_max,
 })
 
 
@@ -62,17 +64,6 @@ minetest.register_ore({
   ore_type       = "stratum",
   ore            = "pmb_underworld:lava_rock",
   wherein        = {"group:solid", "group:liquid"},
-  y_min = pmb_vars.underworld.alt_min,
-  y_max = pmb_vars.underworld.alt_max,
-})
-
-minetest.register_ore({
-  ore_type       = "scatter",
-  ore            = "pmb_underworld:glow_rock",
-  wherein        = {"group:solid", "group:liquid"},
-  y_min = pmb_vars.underworld.alt_min,
-  y_max = pmb_vars.underworld.alt_max,
-  clust_scarcity = 400,
-  clust_num_ores = 4,
-  clust_size     = 2,
+  y_min = pmb_underworld.alt_min,
+  y_max = pmb_underworld.alt_max,
 })
