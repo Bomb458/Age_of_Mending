@@ -6,6 +6,11 @@ local mod_path = minetest.get_modpath(mod_name)
 
 pmb_underworld = {}
 
+pmb_vars.underworld = {}
+
+pmb_vars.underworld.alt_min = -1000
+pmb_vars.underworld.alt_max = -499
+pmb_vars.underworld.sea_level = 0
 
 
 -- nodes
