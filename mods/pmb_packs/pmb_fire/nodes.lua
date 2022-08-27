@@ -7,7 +7,7 @@ local fire_size = {
 
 minetest.register_node('pmb_fire:fire', {
   description = 'Just fire.',
-  groups = { item_fire = 1, oddly_breakable_by_hand = 3, fire = 1, lights_fires = 1, spreads_fire = 1, },
+  groups = { item_fire = 1, oddly_breakable_by_hand = 1, fire = 1, lights_fires = 1, spreads_fire = 1, },
 	drawtype = "mesh",
   -- drawtype = "nodebox",
   -- node_box = {
