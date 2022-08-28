@@ -24,8 +24,8 @@ pmb_biomes.register_biome({
   y_min = sealevel,
   vertical_blend = 1,
 
-  heat_point = 59,
-  humidity_point = 69,
+  heat_point = 66,
+  humidity_point = 62,
 }, {"forest", "oak", "overworld"})
 
 -------------------------------
