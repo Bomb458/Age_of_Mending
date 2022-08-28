@@ -43,7 +43,15 @@ pmb_weather.register_weather("rain",{
 			gain = 1.0,  -- default
 		}
 	},
-	sky = {}
+	sky = {
+		base_color = "#aaaaaa",
+		type = "regular",
+		--textures = {},
+		clouds = true,
+		sky_color = {
+			indoors = "#000000",
+		},
+	}
 })
 
 pmb_weather.register_weather("heavy_rain",{
@@ -91,7 +99,15 @@ pmb_weather.register_weather("heavy_rain",{
 			gain = 1.7,  -- default
 		}
 	},
-	sky = {}
+	sky = {
+		base_color = "#aaaaaa",
+		type = "regular",
+		--textures = {},
+		clouds = true,
+		sky_color = {
+			indoors = "#000000",
+		},
+	}
 })
 
 
@@ -140,5 +156,13 @@ local test_weather = {
 			gain = 1.0,  -- default
 		}
 	},
-	sky = {}
+	sky = {
+		base_color = "#aaaaaa",
+		type = "regular",
+		--textures = {},
+		clouds = true,
+		sky_color = {
+			indoors = "#000000",
+		},
+	}
 }

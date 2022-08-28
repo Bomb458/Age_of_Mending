@@ -50,6 +50,11 @@ local function send_to_player(player,weather)
 		s.to_player = name
 		sound_handles[name]["ambient"] = minetest.sound_play(s.spec,s.params)
 	end
+	if weather.sky and #weather.sky ~= 0 then
+		player:set_sky(weather.sky)
+	else
+		player:set_sky()
+	end
 	return true
 end
 
@@ -82,6 +87,28 @@ local function get_next_weather(p)
 	end
 end
 
+minetest.register_on_joinplayer(function(player)
+	player:set_lighting({ shadows = { intensity = tonumber(minetest.settings:get("mcl_default_shadow_intensity") or 0.33) } })
+	player:set_sky({
+		base_color = "#ffffff",
+		type = "regular",
+		--textures = {},
+		clouds = true,
+		sky_color = {
+			day_sky = "#aaaaff" ,
+			day_horizon = "#90d3f6",
+			dawn_sky = "#aaaaff" ,
+			dawn_horizon = "#90d3f6",
+			night_sky = "#006bff" ,
+			night_horizon = "#4090ff",
+			indoors = "#646464",
+			fog_sun_tint = "#f47d1d",
+			fog_moon_tint = "#7f99cc",
+			fog_tint_type = "default",
+		}
+	})
+end)
+
 
 local etime = 0
 minetest.register_globalstep(function(dtime)
@@ -93,6 +120,8 @@ minetest.register_globalstep(function(dtime)
 		if w then send_to_player(player,w)
 		else
 			clear_player(player:get_player_name())
+			local p = player:get_pos()
+			set_weather(p,get_next_weather(p))
 		end
 	end
 	for p,w in pairs(active_weathers) do
@@ -107,6 +136,13 @@ pmb_weather.register_weather("clear",{
 	duration_max = 800,
 	reach_min = 1500, --random interval of how far the weather zone goes
 	reach_max = 1500,
+	base_color = "#ffffff",
+	type = "regular",
+	--textures = {},
+	clouds = true,
+	sky_color = {
+		indoors = "#000000",
+	},
 })
 
 minetest.register_chatcommand("weather_test_start",{
