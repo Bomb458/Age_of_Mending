@@ -88,6 +88,7 @@ minetest.register_entity("pmb_rope:rope_coil_ENTITY", {
       or minetest.registered_nodes[minetest.get_node(self._last_pos).name].buildable_to
       or minetest.get_item_group(minetest.get_node(self._last_pos).name, "rope") ~= 0 then
         pmb_rope.coil.uncoil(self, dtime, self._last_pos)
+        self.object:remove()
       end
     end
     self._last_pos = pos
