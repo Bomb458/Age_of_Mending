@@ -52,7 +52,7 @@ function pmb_node_update.update_node_propagate(pos, cause, user, count, delay)
     if count == 0 then
       pmb_node_update.update_node(v, cause, user, count+1, delay)
     else
-      minetest.after(delay, pmb_node_update.update_node, v, cause, user, count+1)
+      minetest.after(delay, pmb_node_update.update_node, v, cause, user, count+1, delay)
     end
   end
 end
