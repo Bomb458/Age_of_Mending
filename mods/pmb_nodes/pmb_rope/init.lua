@@ -1,10 +1,13 @@
 
+local mod_name = minetest.get_current_modname()
+local mod_path = minetest.get_modpath(mod_name)
+local S = minetest.get_translator(mod_name)
 
-
+pmb_rope = {}
 
 
 -- make sure the rope isn't floating
-local function rope_update(pos, cause, user, count, payload)
+function pmb_rope.rope_update(pos, cause, user, count, payload)
   local node = minetest.get_node(pos)
   local above = minetest.get_node(vector.offset(pos, 0, 1, 0))
   if above and minetest.get_item_group(above.name, "rope") == 0
@@ -13,9 +16,9 @@ local function rope_update(pos, cause, user, count, payload)
   end
 end
 
+
 -- go down from the place position and find the first node you can place at, then place there and take an item
-local function rope_extend(itemstack, placer, pointed_thing)
-  local pos = pointed_thing.under
+function pmb_rope.rope_extend(itemstack, placer, pos)
   for i=0, 64 do
     local p = vector.offset(pos, 0, -i, 0)
     local node = minetest.get_node(p)
@@ -31,25 +34,24 @@ local function rope_extend(itemstack, placer, pointed_thing)
 end
 
 
-local function rope_place(itemstack, placer, pointed_thing)
-
+function pmb_rope.rope_place(itemstack, placer, pointed_thing)
   local above = minetest.get_node(vector.offset(pointed_thing.above, 0, 1, 0))
-
-
   local node = minetest.get_node(pointed_thing.under)
+  -- try to place more rope on the existing rope
   if minetest.get_item_group(node.name, "rope") ~= 0 then
-    return rope_extend(itemstack, placer, pointed_thing)
+    return pmb_rope.rope_extend(itemstack, placer, pointed_thing.under)
+  -- otherwise, if it can't be placed here, don't
   elseif above and minetest.get_item_group(above.name, "rope") == 0
   and minetest.get_item_group(above.name, "solid") == 0 then
     return itemstack
+  -- and then just place it if it can be placed here (see above)
   else
     return minetest.item_place(itemstack, placer, pointed_thing)
   end
-  return itemstack
 end
 
 minetest.register_node('pmb_rope:rope', {
-  description = 'Lapis lazuli ore',
+  description = S('Rope'),
   groups = { item_rope = 1, solid = 0, snappy = 3, oddly_breakable_by_hand = 1, rope = 1 },
   tiles = { 'pmb_rope.png' },
   drawtype = "plantlike",
@@ -68,8 +70,42 @@ minetest.register_node('pmb_rope:rope', {
   },
   sounds = pmb_sounds.default_snow(),
   climbable = true,
-  _on_node_update = rope_update,
-  on_place = rope_place,
+  _on_node_update = pmb_rope.rope_update,
+  on_place = pmb_rope.rope_place,
+})
+
+
+minetest.register_node('pmb_rope:rope_anchor', {
+  description = S('Rope'),
+  groups = { item_rope_anchor = 1, solid = 0, snappy = 3, oddly_breakable_by_hand = 1, rope = 1 },
+  tiles = { 'pmb_rope_anchor.png' },
+  drawtype = "nodebox",
+  node_box = {
+    type = "fixed",
+    fixed = {
+      -2/16, -8/16, -8/16, 2/16, 2/16, -4/16,
+    }
+  },
+  selection_box = {
+    type = "fixed",
+    fixed = {
+      -2/16, -8/16, -8/16, 2/16, 2/16, -4/16,
+    }
+  },
+  paramtype2 = "wallmounted",
+  place_param2 = 0,
+  collision_box = {0, 0, 0, 0, 0, 0},
+  walkable = false,
+  floodable = true,
+  sunlight_propagates = true,
+  paramtype = "light",
+  use_texture_alpha = "clip",
+  sounds = pmb_sounds.default_stone(),
+  climbable = true,
+  -- _on_node_update = pmb_rope.rope_update,
+  on_place = function(itemstack, placer, pointed_thing)
+    minetest.rotate_and_place(itemstack, placer, pointed_thing)
+  end,
 })
 
 
@@ -85,3 +121,6 @@ minetest.register_craft({
 })
 
 
+
+
+dofile(mod_path .. DIR_DELIM .. "rope_coil.lua")
