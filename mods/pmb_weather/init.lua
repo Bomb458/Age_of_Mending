@@ -145,7 +145,7 @@ pmb_weather.register_weather("clear",{
 	},
 })
 
-minetest.register_chatcommand("weather_test_start",{
+minetest.register_chatcommand("weather",{
 	privs = {debug = true},
 	func = function(n,p)
 		local pl=minetest.get_player_by_name(n)
@@ -158,7 +158,7 @@ minetest.register_chatcommand("weather_test_start",{
 	end
 })
 
-minetest.register_chatcommand("weather_test_stop",{
+minetest.register_chatcommand("weather_stop",{
 	privs = {debug = true},
 	func = function(n,p)
 		local pl=minetest.get_player_by_name(n)
