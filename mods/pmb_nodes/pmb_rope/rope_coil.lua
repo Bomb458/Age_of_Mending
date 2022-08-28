@@ -19,20 +19,24 @@ end
 function pmb_rope.coil.uncoil(self, dtime, pos)
   local itemstack = ItemStack(self._itemstack)
 
-  if pmb_util.has_adjacent(pos, "solid") == 0 then
+  local collide_node = minetest.get_node(pos)
+  local below_node = minetest.get_node(vector.offset(pos, 0, -1, 0))
+  if pmb_util.has_adjacent(pos, "solid") == 0
+  or (not minetest.registered_nodes[below_node.name].buildable_to
+  and minetest.get_item_group(below_node.name, "rope") == 0) then
     minetest.add_item(pos, itemstack)
+    minetest.log("rope coil hit the floor")
     return ItemStack()
   end
 
   -- the offset for the loop
   local i = 0
-  local collide_node = minetest.get_node(pos)
-  local above_node = minetest.get_node(pos)
+  local above_node = minetest.get_node(vector.offset(pos, 0, 1, 0))
   if not minetest.registered_nodes[above_node.name].walkable
   and minetest.get_item_group(above_node.name, "rope") == 0
-  and minetest.get_item_group(collide_node.name, "rope") == 0 then
+  and collide_node.name ~= "pmb_rope:rope" then
     minetest.set_node(pos, {name="pmb_rope:rope_anchor"})
-    pmb_util.rotate_to_any_walkable(pos)
+    -- pmb_util.rotate_to_any_walkable(pos)
     -- set the offset so it doesn't dig the anchor
     i = 1
   end
@@ -69,7 +73,7 @@ minetest.register_entity("pmb_rope:rope_coil_ENTITY", {
   _itemstack = ItemStack({name="pmb_rope:rope", count=8}),
   on_step = function(self, dtime, moveresult)
     local pos = self.object:get_pos()
-    if not self._last_pos then self._last_pos = pos return end
+    if self._last_pos == false then self._last_pos = pos return end
     local vel = self.object:get_velocity()
     vel = vector.multiply(vel, 0.99)
     vel.y = vel.y - pmb_rope.coil.gravity * dtime
