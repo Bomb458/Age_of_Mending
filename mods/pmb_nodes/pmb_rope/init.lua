@@ -92,6 +92,7 @@ minetest.register_node('pmb_rope:rope_anchor', {
       -2/16, -8/16, -8/16, 2/16, 2/16, -4/16,
     }
   },
+  drop = "",
   paramtype2 = "wallmounted",
   place_param2 = 0,
   collision_box = {0, 0, 0, 0, 0, 0},

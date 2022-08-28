@@ -24,16 +24,19 @@ function pmb_rope.coil.uncoil(self, dtime, pos)
     return ItemStack()
   end
 
+  -- the offset for the loop
+  local i = 0
   local collide_node = minetest.get_node(pos)
-  local above_node = minetest.get_node(vector.offset(pos,0,1,0))
+  local above_node = minetest.get_node(pos)
   if not minetest.registered_nodes[above_node.name].walkable
   and minetest.get_item_group(above_node.name, "rope") == 0
   and minetest.get_item_group(collide_node.name, "rope") == 0 then
-    minetest.set_node(vector.offset(pos,0,1,0), {name="pmb_rope:rope_anchor"})
-    pmb_util.rotate_to_any_walkable(vector.offset(pos,0,1,0))
+    minetest.set_node(pos, {name="pmb_rope:rope_anchor"})
+    pmb_util.rotate_to_any_walkable(pos)
+    -- set the offset so it doesn't dig the anchor
+    i = 1
   end
 
-  local i = 0
   while itemstack:get_count() > 0 do
     local p = vector.offset(pos, 0, -i, 0)
     local placenode = minetest.get_node(p)
@@ -43,6 +46,9 @@ function pmb_rope.coil.uncoil(self, dtime, pos)
     elseif placenode.name == "air"
     or minetest.registered_nodes[placenode.name].buildable_to then
       minetest.dig_node(p)
+      minetest.set_node(p, {name=itemstack:get_name()})
+      itemstack:take_item()
+    elseif placenode.name == "pmb_rope:rope_anchor" then
       minetest.set_node(p, {name=itemstack:get_name()})
       itemstack:take_item()
     end
