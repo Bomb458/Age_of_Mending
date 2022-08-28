@@ -36,12 +36,48 @@ end
 --   prev_pos = vector,
 --   cost = float,
 -- }
-local function astar(s_pos, e_pos, min_cost, max_tries, max_queue)
+local function astar(s_pos, e_pos, min_cost, max_tries, max_queue, valid_node)
     if not max_tries then
         max_tries = 500
     end
     if not max_queue then
         max_queue = 1000
+    end
+    if not valid_node then
+        function valid_node(nodepos, frompos)
+            local offset = vector.subtract(nodepos, frompos)
+            if offset.x==0 and offset.z==0 then
+                return false
+            end
+            local node = minetest.get_node(nodepos)
+            local nodedef = minetest.registered_nodes[node.name]
+            if nodedef.walkable then
+                return false
+            end
+            node = minetest.get_node(vector.offset(nodepos, 0, -1, 0))
+            nodedef = minetest.registered_nodes[node.name]
+            if not nodedef.walkable then
+                return false
+            end
+            node = minetest.get_node(vector.offset(nodepos, 0, 1, 0))
+            nodedef = minetest.registered_nodes[node.name]
+            if nodedef.walkable then
+                return false
+            end
+            if offset.x ~= 0 and offset.z ~= 0 then
+                node = minetest.get_node(vector.offset(nodepos, -offset.x, 0, 0))
+                nodedef = minetest.registered_nodes[node.name]
+                if nodedef.walkable then
+                    return false
+                end
+                node = minetest.get_node(vector.offset(nodepos, 0, 0, -offset.z))
+                nodedef = minetest.registered_nodes[node.name]
+                if nodedef.walkable then
+                    return false
+                end
+            end
+            return true
+        end
     end
     if not min_cost then
         function min_cost(pos1, pos2)
@@ -67,19 +103,10 @@ local function astar(s_pos, e_pos, min_cost, max_tries, max_queue)
         for dx = -1, 1 do
             for dy = -1, 1 do
                 for dz = -1, 1 do
-                    if dx == 0 and dz == 0 then
-                        break
-                    end
                     local nodepos = vector.offset(from.pos, dx, dy, dz)
-                    local node = minetest.get_node(nodepos)
-                    local nodedef = minetest.registered_nodes[node.name]
-                    if not nodedef.walkable then
-                        node = minetest.get_node(vector.offset(nodepos, 0, -1, 0))
-                        nodedef = minetest.registered_nodes[node.name]
-                        if nodedef.walkable then
-                            table.insert(to_add,
-                                { pos = nodepos, prev_pos = from, cost = from.cost + min_cost(from.pos, nodepos) })
-                        end
+                    if valid_node(nodepos, from.pos) then
+                        table.insert(to_add,
+                            { pos = nodepos, prev_pos = from, cost = from.cost + min_cost(from.pos, nodepos) })
                     end
                 end
             end
@@ -143,34 +170,44 @@ function pmb_entity_api.get_default_movement(callable)
         if not self._pmb_last_pos then
             self._pmb_last_pos = p
         end
+
         if not self._pmb_stuck_timer then
             self._pmb_stuck_timer = 0
         end
-        if vector.distance(self._pmb_last_pos, p) < 0.02 then
+        if min_cost_2d(self._pmb_last_pos, p) < 0.02 then
             self._pmb_stuck_timer = self._pmb_stuck_timer + 1
             --minetest.log(tostring(self._pmb_stuck_timer))
         else
             self._pmb_stuck_timer = 0
         end
-        if self._pmb_stuck_timer > 20 then
+        if self._pmb_stuck_timer > 70 then
             self._pmb_path = nil
             self._pmb_stuck_timer = 0
         end
-        if not self._pmb_path or table.maxn(self._pmb_path) == 0 then
+
+        if not self._pmb_path_timer then
+            self._pmb_path_timer = 0
+        end
+        self._pmb_path_timer = self._pmb_path_timer + 1
+
+        if (not self._pmb_path or table.maxn(self._pmb_path) == 0) and self._pmb_path_timer > 70 then
             --local ang = math.random()*6.28
-            minetest.log("new path")
             local wander_pos = self._pmb_follow:get_pos()
             self._pmb_path = astar(p, wander_pos, nil, nil)
+            self._pmb_path_timer = 0
         end
+
         local last_vel = self.object:get_velocity()
-        self.object:set_velocity(vector.offset(last_vel, 0, -12*dtime, 0))
-        if table.maxn(self._pmb_path) == 0 then
+        self.object:set_velocity(vector.offset(last_vel, 0, -12 * dtime, 0))
+
+        if not self._pmb_path or table.maxn(self._pmb_path) == 0 then
             return
         end
-        if min_cost_2d(p, self._pmb_path[1]) < 1 then
+        if min_cost_2d(p, self._pmb_path[1]) < 1.2 then
             table.remove(self._pmb_path, 1)
         end
         if table.maxn(self._pmb_path) == 0 then
+            self.object:set_velocity(vector.new(0, last_vel.y, 0))
             return
         end
         local next_pos = self._pmb_path[1]
