@@ -1,8 +1,13 @@
+local mod_name = minetest.get_current_modname()
+local mod_path = minetest.get_modpath(mod_name)
+
+dofile(mod_path .. DIR_DELIM .. "api.lua")
+
 pmb_nodes_surface = {}
 
 minetest.register_node('pmb_nodes_surface:water_source', {
   description = 'Water Source',
-  groups = { water_source = 1, oddly_breakable_by_hand = 3, liquid = 1, water = 1, flowing = 0 },
+  groups = { water_source = 1, oddly_breakable_by_hand = 3, liquid = 1, water = 1, flowing = 0, dynamic_source=1 },
 
   tiles = { {
       name = 'pmb_surface_water.png^[opacity:190',
@@ -21,13 +26,16 @@ minetest.register_node('pmb_nodes_surface:water_source', {
   buildable_to = true,
   liquidtype = "source",
   liquid_viscosity = 0,
+  liquid_renewable = false,
   liquid_range = 8,
   liquid_alternative_source = "pmb_nodes_surface:water_source",
   liquid_alternative_flowing = "pmb_nodes_surface:water_flowing",
+  --_on_node_update = pmb_fluid_api.flow_maybe(0.5)
 })
+
 minetest.register_node('pmb_nodes_surface:water_flowing', {
-  description = 'Water Source',
-  groups = { water_flowing = 1, oddly_breakable_by_hand = 3, liquid = 1, water = 1, flowing = 1 },
+  description = 'Water Flowing',
+  groups = { water_flowing = 1, oddly_breakable_by_hand = 3, liquid = 1, water = 1, flowing = 1, dynamic_flow=1 },
 
   special_tiles = {
     {
@@ -55,17 +63,17 @@ minetest.register_node('pmb_nodes_surface:water_flowing', {
   buildable_to = true,
 	liquidtype = "flowing",
   liquid_viscosity = 0,
+  liquid_renewable = false,
   -- liquid_range = 8,
   liquid_alternative_source = "pmb_nodes_surface:water_source",
   liquid_alternative_flowing = "pmb_nodes_surface:water_flowing",
 })
 
-
-
+pmb_fluid_api.register_flow("pmb_nodes_surface:water_source", "pmb_nodes_surface:water_flowing")
 
 
 minetest.register_node('pmb_nodes_surface:river_water_source', {
-  description = 'Water Source',
+  description = 'River Water Source',
   groups = { water_source = 1, oddly_breakable_by_hand = 3, liquid = 1, water = 1, flowing = 0 },
 
   tiles = { {
@@ -88,7 +96,7 @@ minetest.register_node('pmb_nodes_surface:river_water_source', {
   liquid_range = 8,
 })
 minetest.register_node('pmb_nodes_surface:riverwater_flowing', {
-  description = 'Water Source',
+  description = 'River Water Flowing',
   groups = { water_flowing = 1, oddly_breakable_by_hand = 3, liquid = 1, water = 1, flowing = 1 },
 
   special_tiles = {
@@ -156,7 +164,7 @@ minetest.register_node('pmb_nodes_surface:lava_source', {
 })
 
 minetest.register_node('pmb_nodes_surface:lava_flowing', {
-  description = 'Water Source',
+  description = 'Lava Flowing',
   groups = { lava_flowing = 1, oddly_breakable_by_hand = 3, liquid = 1, lava = 1, flowing = 1 },
 
   special_tiles = {
@@ -191,3 +199,5 @@ minetest.register_node('pmb_nodes_surface:lava_flowing', {
   liquid_alternative_source = "pmb_nodes_surface:lava_source",
   liquid_alternative_flowing = "pmb_nodes_surface:lava_flowing",
 })
+
+pmb_fluid_api.register_flow("pmb_nodes_surface:lava_source", "pmb_nodes_surface:lava_flowing")
