@@ -8,13 +8,6 @@ local grass_box = {
   }
 }
 
-local function random_rotate(pos)
-  local node = minetest.get_node(pos)
-  node.param2 = math.random(0,3)
-  minetest.set_node(pos, node)
-end
-
-
 local function register_grass(node_name, tiles)
   local name = string.lower(node_name)
   minetest.register_node('pmb_flora:' .. name, {
