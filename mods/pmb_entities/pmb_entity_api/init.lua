@@ -2,12 +2,16 @@ pmb_entity_api = {}
 
 local function push_sorted(list, val, key)
     val_key = key(val)
+    if not list[1] then
+        table.insert(list, val)
+        return list
+    end
     for ind, tval in list do
         if val_key < key(tval) then
             table.insert(list, ind, val)
-            return
+            return list
         elseif vector.equals(val.pos, tval.pos) then
-            return
+            return list
         end
     end
 end
@@ -18,7 +22,7 @@ local function smooth_path(path)
     for _, pos in ipairs(path) do
         if not last_pos then
             table.insert(ret_path, pos)
-        elseif last_pos.y ~- pos.y then
+        elseif last_pos.y ~= pos.y then
             table.insert(ret_path, last_pos)
             table.insert(ret_path, pos)
         end
@@ -32,87 +36,149 @@ end
 --   prev_pos = vector,
 --   cost = float,
 -- }
-local function astar_smooth(s_pos, e_pos, max_tries, min_cost)
+local function astar(s_pos, e_pos, min_cost, max_tries, max_queue)
     if not max_tries then
         max_tries = 500
+    end
+    if not max_queue then
+        max_queue = 1000
     end
     if not min_cost then
         function min_cost(pos1, pos2)
             return vector.distance(pos1, pos2)
         end
     end
-    local stack = {{pos = s_pos,
-                    prev_pos = nil,
-                    cost = 0,}}
-    local len = 1
+    local stack = { { pos = s_pos,
+        prev_pos = nil,
+        cost = 0, } }
 
     local function total_cost(pos)
-        return min_cost(pos.pos) + pos.dist
+        return min_cost(pos.pos, e_pos) + pos.cost
     end
 
-    while min_cost(stack[1].pos, e_pos) < 1 and len < max_tries do
+    local closest = stack[1]
+    local c_key = min_cost(stack[1].pos, e_pos)
+    local iters = 0
+
+    while stack[1] and min_cost(stack[1].pos, e_pos) > 1 and iters < max_tries do
+        -- minetest.log(dump(stack))
         local from = table.remove(stack, 1)
         local to_add = {}
-        for dx=-1,1 do
-            for dy=-1,1 do
-                for dz=-1,1 do
-                    if dx==0 and dz==0 then
+        for dx = -1, 1 do
+            for dy = -1, 1 do
+                for dz = -1, 1 do
+                    if dx == 0 and dz == 0 then
                         break
                     end
-                    local nodepos = vector.add(from.pos, dx, dy, dz)
-                    local node = minetest.get_node()
+                    local nodepos = vector.offset(from.pos, dx, dy, dz)
+                    local node = minetest.get_node(nodepos)
                     local nodedef = minetest.registered_nodes[node.name]
                     if not nodedef.walkable then
-                        node = minetest.get_node(vector.add(nodepos, 0, -1, 0))
+                        node = minetest.get_node(vector.offset(nodepos, 0, -1, 0))
                         nodedef = minetest.registered_nodes[node.name]
                         if nodedef.walkable then
-                            table.insert(to_add, {pos = nodepos, prev_pos = from, cost = from.cost + min_cost(from.pos, nodepos)})
+                            table.insert(to_add,
+                                { pos = nodepos, prev_pos = from, cost = from.cost + min_cost(from.pos, nodepos) })
                         end
                     end
                 end
             end
         end
-        len = len + table.maxn(to_add) - 1
         for _, val in ipairs(to_add) do
-            push_sorted(stack, val, total_cost)
+            local val_key = total_cost(val)
+            local val_mkey = min_cost(val.pos, e_pos)
+            if val_mkey < c_key then
+                closest = val
+                c_key = val_mkey
+            end
+            if not stack[1] then
+                table.insert(stack, val)
+            else
+                for ind, tval in ipairs(stack) do
+                    if val_key < total_cost(tval) then
+                        table.insert(stack, ind, val)
+                        break
+                    end
+                end
+            end
         end
+        for i = max_queue, table.maxn(stack) do
+            stack[i] = nil
+        end
+        iters = iters + 1
+        --minetest.log(dump(stack))
     end
 
     local path = {}
-    local last_node = stack[1]
+    local last_node = closest
     while not vector.equals(last_node.pos, s_pos) do
-        table.insert(path, last_node.pos)
+        table.insert(path, 1, last_node.pos)
         last_node = last_node.prev_pos
     end
 
-    return smooth_path(path)
+    return path
+end
+
+local function astar_smooth(s_pos, e_pos, max_tries, min_cost)
+    return smooth_path(astar(s_pos, e_pos, max_tries, min_cost))
 end
 
 local function min_cost_2d(pos1, pos2)
-    return math.sqrt(math.pow(pos1.x-pos2.x, 2)+math.pow(pos1.z-pos2.z, 2))
+    return math.sqrt(math.pow(pos1.x - pos2.x, 2) + math.pow(pos1.z - pos2.z, 2))
 end
 
--- Add _pmb_movement to override the movement algorithm
 -- Use _pmb_hostile to make the entity attack other enities
 -- If hostile, use _pmb_range to set the vision range
 -- _pmb_speed to set mob speed
 
 function pmb_entity_api.get_default_movement(callable)
     return function(self, dtime, moveresult)
-        callable(self, dtime, moveresult)
-        local p = self:get_pos()
-        if not self._pmb_path then
-            wander_pos = vector.offset(p.x+math.random(-20,20), p.y, p.z+math.random(-20,20))
-            self._pmb_path = astar_smooth(p, wander_pos, nil, min_cost_2d)
+        callable(self.object, dtime, moveresult)
+        --minetest.log(dump(self.object))
+        -- minetest.log(dump(entity))
+        if not self._pmb_follow then
+            self._pmb_follow = minetest.get_player_by_name("singleplayer")
+        end
+        local p = self.object:get_pos()
+        if not self._pmb_last_pos then
+            self._pmb_last_pos = p
+        end
+        if not self._pmb_stuck_timer then
+            self._pmb_stuck_timer = 0
+        end
+        if vector.distance(self._pmb_last_pos, p) < 0.02 then
+            self._pmb_stuck_timer = self._pmb_stuck_timer + 1
+            --minetest.log(tostring(self._pmb_stuck_timer))
+        else
+            self._pmb_stuck_timer = 0
+        end
+        if self._pmb_stuck_timer > 20 then
+            self._pmb_path = nil
+            self._pmb_stuck_timer = 0
+        end
+        if not self._pmb_path or table.maxn(self._pmb_path) == 0 then
+            --local ang = math.random()*6.28
+            minetest.log("new path")
+            local wander_pos = self._pmb_follow:get_pos()
+            self._pmb_path = astar(p, wander_pos, nil, nil)
+        end
+        local last_vel = self.object:get_velocity()
+        self.object:set_velocity(vector.offset(last_vel, 0, -12*dtime, 0))
+        if table.maxn(self._pmb_path) == 0 then
+            return
         end
         if min_cost_2d(p, self._pmb_path[1]) < 1 then
             table.remove(self._pmb_path, 1)
         end
-        if table.maxn(self._pmb_path)==0 then
+        if table.maxn(self._pmb_path) == 0 then
             return
         end
         local next_pos = self._pmb_path[1]
+        --minetest.log(dump(next_pos))
         local dir = vector.normalize(vector.subtract(next_pos, p))
-        self:move_to(vector.add(p, dir*dtime*self._pmb_movement), true)
+        local entdef = minetest.registered_entities[self.name]
+        self.object:set_velocity(vector.offset(vector.multiply(dir, entdef._pmb_speed), 0, last_vel.y, 0))
+
+        self._pmb_last_pos = p
     end
 end
