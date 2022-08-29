@@ -34,7 +34,7 @@ minetest.register_ore({
 -- add lava (not really)
 minetest.register_ore({
   ore_type       = "stratum",
-  ore            = "pmb_underworld:glow_rock",
+  ore            = "pmb_nodes_surface:lava_source",
   wherein        = {"air"},
   y_min = pmb_underworld.alt_min,
   y_max = pmb_underworld.sea_level,
@@ -43,7 +43,7 @@ minetest.register_ore({
 minetest.register_ore({
   ore_type       = "scatter",
   ore            = "pmb_underworld:glow_rock",
-  wherein        = {"group:solid", "group:liquid"},
+  wherein        = {"group:solid"},
   y_min = pmb_underworld.alt_min,
   y_max = pmb_underworld.alt_max,
   clust_scarcity = 400,

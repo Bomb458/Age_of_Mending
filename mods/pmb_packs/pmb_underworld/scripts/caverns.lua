@@ -12,7 +12,7 @@ local vmin = pmb_underworld.alt_min
 minetest.register_ore({
   ore_type       = "stratum",
   ore            = "pmb_underworld:lava_rock",
-  wherein        = {"air", "ignore", "group:solid", "group:liquid"},
+  wherein        = {"air", "group:solid", "group:liquid"},
   y_min = vmin,
   y_max = vmax,
 })
@@ -28,13 +28,13 @@ minetest.register_ore({
 
 
 local size = 1300
-local c = math.floor(math.abs(vmax - vmin)/150)
+local c = math.floor(math.abs(vmax - vmin)/120)
 local thickness = 30
 local craziness = 20
 local base_thickness = 100
 local scale = 100
 -- local i = 1
-for i=1, c-2 do
+for i=0, c-2 do
   ---------------------------------------------------------
   -- caverns
   ---------------------------------------------------------
@@ -50,10 +50,10 @@ for i=1, c-2 do
       scale = scale,
       spread = {x = size, y = size, z = size},
       seed = 559 + i*137,
-      octaves = 5,
+      octaves = 5 + (i<=1 and 2 or 0),
     },
     np_stratum_thickness = {
-      offset = thickness,
+      offset = thickness + ((i<=1 and 30) or 0),
       scale = craziness,
       spread = {x = 100, y = 100, z = 100},
       seed = 8976 + i * 276,
@@ -78,10 +78,10 @@ for i=1, c-2 do
       scale = scale,
       spread = {x = size, y = size, z = size},
       seed = 559 + i*137,
-      octaves = 5,
+      octaves = 5 + (i<=1 and 2 or 0),
     },
     np_stratum_thickness = {
-      offset = thickness,
+      offset = thickness + ((i<=1 and 30) or 0),
       scale = craziness,
       spread = {x = 100, y = 100, z = 100},
       seed = 8976 + i * 276,
@@ -106,10 +106,10 @@ for i=1, c-2 do
       scale = scale,
       spread = {x = size, y = size, z = size},
       seed = 559 + i*137,
-      octaves = 5,
+      octaves = 5 + (i<=1 and 2 or 0),
     },
     np_stratum_thickness = {
-      offset = thickness + 5,
+      offset = thickness + 5 + ((i<=1 and 30) or 0),
       scale = craziness,
       spread = {x = 100, y = 100, z = 100},
       seed = 8976 + i * 276,
