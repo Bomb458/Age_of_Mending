@@ -17,7 +17,8 @@ function pmb_rope.rope_update(pos, cause, user, count, payload)
     if  pmb_util.has_adjacent(pos,       "solid") == 0
     and pmb_util.has_adjacent(above_pos, "solid") == 0 then
       minetest.dig_node(pos)
-    elseif minetest.registered_nodes[above.name].buildable_to then
+    elseif minetest.registered_nodes[above.name].buildable_to
+    and pmb_util.has_adjacent(above_pos, "solid") ~= 0 then
       minetest.dig_node(above_pos)
       minetest.set_node(above_pos, {name="pmb_rope:rope_anchor"})
     -- look for an anchor here
