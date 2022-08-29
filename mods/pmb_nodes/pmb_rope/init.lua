@@ -9,10 +9,24 @@ pmb_rope = {}
 -- make sure the rope isn't floating
 function pmb_rope.rope_update(pos, cause, user, count, payload)
   local node = minetest.get_node(pos)
-  local above = minetest.get_node(vector.offset(pos, 0, 1, 0))
+  local above_pos = vector.offset(pos, 0, 1, 0)
+  local above = minetest.get_node(above_pos)
   if above and minetest.get_item_group(above.name, "rope") == 0
   and minetest.get_item_group(above.name, "solid") == 0 then
-    minetest.dig_node(pos)
+    -- look for an anchor above
+    if  pmb_util.has_adjacent(pos,       "solid") == 0
+    and pmb_util.has_adjacent(above_pos, "solid") == 0 then
+      minetest.dig_node(pos)
+    elseif minetest.registered_nodes[above.name].buildable_to then
+      minetest.dig_node(above_pos)
+      minetest.set_node(above_pos, {name="pmb_rope:rope_anchor"})
+    -- look for an anchor here
+    elseif pmb_util.has_adjacent(pos, "solid") ~= 0 then
+      minetest.dig_node(pos)
+      minetest.set_node(pos, {name="pmb_rope:rope_anchor"})
+    else
+      minetest.dig_node(pos)
+    end
   end
 end
 
@@ -22,8 +36,8 @@ function pmb_rope.rope_extend(itemstack, placer, pos)
   for i=0, 64 do
     local p = vector.offset(pos, 0, -i, 0)
     local node = minetest.get_node(p)
+    if minetest.registered_nodes[node.name].walkable then return itemstack end
     if node.name == "air" or minetest.registered_nodes[node.name].buildable_to then
-      minetest.log("blah "..i)
       minetest.dig_node(p)
       minetest.set_node(p, {name = itemstack:get_name()})
       itemstack:take_item()
@@ -82,13 +96,15 @@ minetest.register_node('pmb_rope:rope', {
   selection_box = {
     type = "fixed",
     fixed = {
-      -4/16, -8/16, -4/16,
-       4/16,  8/16,  4/16,
+      -1/16, -8/16, -1/16,
+       1/16,  8/16,  1/16,
     }
   },
   sounds = pmb_sounds.default_snow(),
   climbable = true,
-  _on_node_update = pmb_rope.rope_update,
+  _on_node_update = function(pos, cause, user, count, payload)
+    minetest.after(0.01, pmb_rope.rope_update, pos, cause, user, count, payload)
+  end,
   on_place = pmb_rope.rope_place,
   on_secondary_use = pmb_rope.on_use,
 })
@@ -109,6 +125,7 @@ minetest.register_node('pmb_rope:rope_anchor', {
   node_box = anchor_box,
   selection_box = anchor_box,
   drop = "",
+  buildable_to = true,
   paramtype2 = "facedir",
   -- place_param2 = 0,
   collision_box = {0, 0, 0, 0, 0, 0},
@@ -131,6 +148,14 @@ minetest.register_node('pmb_rope:rope_anchor', {
   on_place = function(itemstack, placer, pointed_thing)
     minetest.rotate_and_place(itemstack, placer, pointed_thing)
   end,
+  after_dig_node = function (pos, oldnode, oldmetadata, digger)
+    if not digger:is_player() then return end
+    local below_pos = vector.offset(pos, 0, -1, 0)
+    local below_node = minetest.get_node(below_pos)
+    if minetest.get_item_group(below_node.name, "rope") ~= 0 then
+      minetest.dig_node(below_pos)
+    end
+  end
 })
 
 
