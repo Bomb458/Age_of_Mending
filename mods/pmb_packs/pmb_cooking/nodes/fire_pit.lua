@@ -84,12 +84,35 @@ minetest.register_node('pmb_cooking:fire_pit_active', {
   },
 	collision_box = fire_pit_size,
 	selection_box = fire_pit_size,
-  on_timer = pmb_cooking.burner_on_timer,
-  on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
-    pmb_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thing)
+
+  on_timer = function(pos, elapsed)
+    -- some a chance of charcoal for each 300s of fuel
+    local meta = minetest.get_meta(pos)
+    local charcoal = meta:get_int("charcoal") or 0
+    if charcoal > 0 then
+      if math.random() < 0.2 then
+        minetest.add_item(vector.offset(pos, math.random()*0.2, 1.1, math.random()*0.2), ItemStack("pmb_items:charcoal"))
+      end
+      charcoal = math.max(charcoal - 1, 0)
+      meta:set_int("charcoal", charcoal)
+    end
+    -- run the normal func
+    return pmb_cooking.burner_on_timer(pos, elapsed)
   end,
+
+  on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
+    local meta = minetest.get_meta(pos)
+    local wielditem = clicker:get_wielded_item():get_name()
+    if minetest.get_item_group(wielditem, "wood_log") ~= 0 then
+      local charcoal = meta:get_int("charcoal")
+      meta:set_int("charcoal", charcoal + 1)
+    end
+
+    return pmb_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thing)
+  end,
+
   on_destruct = function(pos)
-    pmb_cooking.stop_node_sound(pos)
+    return pmb_cooking.stop_node_sound(pos)
   end
 })
 
