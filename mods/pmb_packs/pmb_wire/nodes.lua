@@ -51,13 +51,13 @@ end
 function pmb_wire.activate(pos, node, clicker, itemstack, pointed_thing)
   local payload = pmb_wire.get_payload()
   payload.message = "Hello from player: " .. clicker:get_player_name() .. ". This message originated from " .. tostring(pos)
-  pmb_node_update.update_node_propagate(pointed_thing.under, "wire", {}, -pmb_wire.propagate_limit, 0, payload)
+  pmb_node_update.update_node_propagate(pointed_thing.under, "wire", {}, pmb_wire.propagate_limit, 0, payload)
   local reset_payload = {
     charge = payload.charge,
     signal = 0,
     message = payload.message
   }
-  minetest.after(0.1, pmb_node_update.update_node_propagate, pointed_thing.under, "wire", {}, -pmb_wire.propagate_limit, 0, reset_payload)
+  minetest.after(0.5, pmb_node_update.update_node_propagate, pointed_thing.under, "wire", {}, pmb_wire.propagate_limit, 0, reset_payload)
 end
 
 
