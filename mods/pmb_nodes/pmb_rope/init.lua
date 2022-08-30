@@ -13,17 +13,18 @@ function pmb_rope.rope_update(pos, cause, user, count, payload)
   local above = minetest.get_node(above_pos)
   local below_node = minetest.get_node(vector.offset(pos, 0, -1, 0))
   if above and minetest.get_item_group(above.name, "rope") == 0
+  and minetest.get_item_group(above.name, "anchor") == 0
   and minetest.get_item_group(above.name, "solid") == 0 then
     -- look for an anchor above
-    if  pmb_util.has_adjacent(pos,       "solid") == 0
-    and pmb_util.has_adjacent(above_pos, "solid") == 0 then
+    if  pmb_util.has_to_side(pos,       "solid") == 0
+    and pmb_util.has_to_side(above_pos, "solid") == 0 then
       minetest.dig_node(pos)
     elseif minetest.registered_nodes[above.name].buildable_to
-    and pmb_util.has_adjacent(above_pos, "solid") ~= 0 then
+    and pmb_util.has_to_side(above_pos, "solid") ~= 0 then
       minetest.dig_node(above_pos)
       minetest.set_node(above_pos, {name="pmb_rope:rope_anchor"})
     -- look for an anchor here
-    elseif pmb_util.has_adjacent(pos, "solid") ~= 0
+    elseif pmb_util.has_to_side(pos, "solid") ~= 0
     and minetest.get_item_group(below_node.name, "rope") ~= 0 then
       minetest.dig_node(pos)
       minetest.set_node(pos, {name="pmb_rope:rope_anchor"})
@@ -52,21 +53,35 @@ end
 
 
 function pmb_rope.rope_place(itemstack, placer, pointed_thing)
-  local above = minetest.get_node(vector.offset(pointed_thing.above, 0, 1, 0))
   local node = minetest.get_node(pointed_thing.under)
+
+
   -- try to place more rope on the existing rope
   if minetest.get_item_group(node.name, "rope") ~= 0 then
     return pmb_rope.rope_extend(itemstack, placer, pointed_thing.under)
   -- otherwise, if it can't be placed here, don't
-  elseif above and minetest.get_item_group(above.name, "rope") == 0
-  and minetest.get_item_group(above.name, "solid") == 0 then
-    return itemstack
-  -- and then just place it if it can be placed here (see above)
   else
-    return minetest.item_place(itemstack, placer, pointed_thing)
+    -- gets complicated
+    local above_pos = vector.offset(pointed_thing.above, 0, 1, 0)
+    local above = minetest.get_node(above_pos)
+    local place_node = minetest.get_node(pointed_thing.above)
+    local below_pos = vector.offset(pointed_thing.above, 0, -1, 0)
+    local below_node = minetest.get_node(below_pos)
+
+    if pmb_util.has_to_side(above_pos, "solid") > 0 then
+      return minetest.item_place(itemstack, placer, pointed_thing)
+    elseif pmb_util.has_to_side(pointed_thing.above, "solid") > 0
+    and minetest.registered_nodes[below_node.name].buildable_to
+    and minetest.registered_nodes[place_node.name].buildable_to then
+      minetest.set_node(pointed_thing.above, {name="pmb_rope:rope_anchor"})
+      minetest.set_node(below_pos, {name="pmb_rope:rope"})
+      return
+    elseif above and (pmb_util.has_to_side(above_pos, "solid") == 0 and minetest.get_item_group(above.name, "rope") == 0
+    and minetest.get_item_group(above.name, "solid") == 0) then
+      return itemstack
+    end
   end
 end
-
 
 function pmb_rope.on_use(itemstack, user, pointed_thing)
   local ctrl = (user:is_player() and player_info[user:get_player_name()])
@@ -122,7 +137,7 @@ local anchor_box = {
 
 minetest.register_node('pmb_rope:rope_anchor', {
   description = S('Rope'),
-  groups = { item_rope_anchor = 1, solid = 0, snappy = 3, oddly_breakable_by_hand = 1, rope = 1 },
+  groups = { item_rope_anchor = 1, solid = 0, snappy = 3, oddly_breakable_by_hand = 1, anchor = 1, },
   tiles = { 'pmb_rope_anchor.png' },
   drawtype = "nodebox",
   node_box = anchor_box,
@@ -143,12 +158,14 @@ minetest.register_node('pmb_rope:rope_anchor', {
     pmb_util.rotate_to_any_walkable(pos)
   end,
   _on_node_update = function(pos, cause, user, count, payload)
-    if pmb_util.has_adjacent(pos, "solid") == 0
-    or pmb_util.has_adjacent(pos, "rope") == 0 then
-      minetest.dig_node(pos)
-    elseif cause == "dig" then
+    if pmb_util.has_to_side(pos, "solid") == 0
+    or minetest.get_node(vector.offset(pos, 0, -1, 0)).name ~= "pmb_rope:rope" then
+      minetest.set_node(pos, {name="air"})
+      minetest.log(cause)
+    else
       pmb_util.rotate_to_any_walkable(pos)
     end
+    return false
   end,
   on_place = function(itemstack, placer, pointed_thing)
     minetest.rotate_and_place(itemstack, placer, pointed_thing)
