@@ -146,6 +146,8 @@ minetest.register_node('pmb_rope:rope_anchor', {
     if pmb_util.has_adjacent(pos, "solid") == 0
     or pmb_util.has_adjacent(pos, "rope") == 0 then
       minetest.dig_node(pos)
+    elseif cause == "dig" then
+      pmb_util.rotate_to_any_walkable(pos)
     end
   end,
   on_place = function(itemstack, placer, pointed_thing)

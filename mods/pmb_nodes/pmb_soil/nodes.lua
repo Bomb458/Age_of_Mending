@@ -2,19 +2,19 @@
 
 minetest.register_node('pmb_soil:sand', {
   description = 'Sand',
-  groups = { item_sand = 1, solid = 1, oddly_breakable_by_hand = 2, crumbly = 1, falling_node = 1, },
+  groups = { item_sand = 1, solid = 1, suffocates = 2, oddly_breakable_by_hand = 2, crumbly = 1, falling_node = 1, },
   tiles = { 'pmb_sand.png' },
   sounds = pmb_sounds.default_soil(),
 })
 minetest.register_node('pmb_soil:gravel', {
   description = 'Gravel',
-  groups = { item_sand = 1, solid = 1, oddly_breakable_by_hand = 2, crumbly = 1, falling_node = 1, },
+  groups = { item_sand = 1, solid = 1, suffocates = 2, oddly_breakable_by_hand = 2, crumbly = 1, falling_node = 1, },
   tiles = { 'pmb_gravel.png' },
   sounds = pmb_sounds.default_soil(),
 })
 minetest.register_node('pmb_soil:dirt', {
   description = 'Dirt',
-  groups = { item_dirt = 1, solid = 1, oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, grass_can_grow = 1, },
+  groups = { item_dirt = 1, solid = 1, suffocates = 2, oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, grass_can_grow = 1, },
   tiles = { 'pmb_dirt.png' },
   sounds = pmb_sounds.default_soil(),
 })
@@ -24,7 +24,7 @@ minetest.register_node('pmb_soil:dirt', {
 ---------------
 minetest.register_node('pmb_soil:dirt_with_grass', {
   description = 'Dirt with Grass',
-  groups = { item_dirt_with_grass = 1, solid = 1, topsoil = 1,
+  groups = { item_dirt_with_grass = 1, solid = 1, suffocates = 2, topsoil = 1,
     oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, silk_touchable = 1, spreads_to_dirt = 1, },
   tiles = {
     'pmb_grass.png',
@@ -39,7 +39,7 @@ minetest.register_node('pmb_soil:dirt_with_grass', {
 ---------------
 minetest.register_node('pmb_soil:forest_grass', {
   description = 'Dirt with Grass',
-  groups = { item_forest_grass = 1, solid = 1, topsoil = 1,
+  groups = { item_forest_grass = 1, solid = 1, suffocates = 2, topsoil = 1,
     oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, silk_touchable = 1, },
   tiles = {
     'pmb_forest_grass.png',
@@ -52,7 +52,7 @@ minetest.register_node('pmb_soil:forest_grass', {
 
 minetest.register_node('pmb_soil:forest_dirt', {
   description = 'Dirt in forest.',
-  groups = { item_forest_dirt = 1, solid = 1, topsoil = 1,
+  groups = { item_forest_dirt = 1, solid = 1, suffocates = 2, topsoil = 1,
     oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, silk_touchable = 1, spreads_to_dirt = 1, },
   tiles = {
     'pmb_forest_dirt.png',
@@ -68,7 +68,7 @@ minetest.register_node('pmb_soil:forest_dirt', {
 ---------------
 minetest.register_node('pmb_soil:grass_snow', {
   description = 'Grass with snow',
-  groups = { item_grass_snow = 1, solid = 1, topsoil = 1,
+  groups = { item_grass_snow = 1, solid = 1, suffocates = 2, topsoil = 1,
     oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, },
   tiles = {
     'pmb_snow.png',
@@ -85,7 +85,7 @@ minetest.register_node('pmb_soil:grass_snow', {
 minetest.register_node('pmb_soil:snow', {
   description = 'Snow block',
   groups = { item_snow = 1, solid = 1,
-    oddly_breakable_by_hand = 1, crumbly = 1, snow = 1, cold = 1, silk_touchable = 1, },
+    oddly_breakable_by_hand = 1, crumbly = 1, snow = 1, suffocates = 2, cold = 1, silk_touchable = 1, },
   tiles = {
     'pmb_snow.png',
   },
