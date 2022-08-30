@@ -11,6 +11,7 @@ function pmb_rope.rope_update(pos, cause, user, count, payload)
   local node = minetest.get_node(pos)
   local above_pos = vector.offset(pos, 0, 1, 0)
   local above = minetest.get_node(above_pos)
+  local below_node = minetest.get_node(vector.offset(pos, 0, -1, 0))
   if above and minetest.get_item_group(above.name, "rope") == 0
   and minetest.get_item_group(above.name, "solid") == 0 then
     -- look for an anchor above
@@ -22,7 +23,8 @@ function pmb_rope.rope_update(pos, cause, user, count, payload)
       minetest.dig_node(above_pos)
       minetest.set_node(above_pos, {name="pmb_rope:rope_anchor"})
     -- look for an anchor here
-    elseif pmb_util.has_adjacent(pos, "solid") ~= 0 then
+    elseif pmb_util.has_adjacent(pos, "solid") ~= 0
+    and minetest.get_item_group(below_node.name, "rope") ~= 0 then
       minetest.dig_node(pos)
       minetest.set_node(pos, {name="pmb_rope:rope_anchor"})
     else
