@@ -19,7 +19,7 @@ function pmb_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thin
       pmb_cooking.do_node_sound(pos, node)
       node.name = node.name.."_active"
       minetest.set_node(pos, node)
-      pmb_node_update.update_node_propagate(pos, "interaction", clicker, 13)
+      pmb_node_update.update_node_propagate(pos, "interaction", clicker, 2)
     end
 
     local t = minetest.get_node_timer(pos)
