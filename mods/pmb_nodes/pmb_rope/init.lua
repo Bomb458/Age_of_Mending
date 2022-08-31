@@ -75,7 +75,8 @@ function pmb_rope.rope_place(itemstack, placer, pointed_thing)
     and minetest.registered_nodes[place_node.name].buildable_to then
       minetest.set_node(pointed_thing.above, {name="pmb_rope:rope_anchor"})
       minetest.set_node(below_pos, {name="pmb_rope:rope"})
-      return
+      itemstack:take_item()
+      return itemstack
     elseif above and (pmb_util.has_to_side(above_pos, "solid") == 0 and minetest.get_item_group(above.name, "rope") == 0
     and minetest.get_item_group(above.name, "solid") == 0) then
       return itemstack
