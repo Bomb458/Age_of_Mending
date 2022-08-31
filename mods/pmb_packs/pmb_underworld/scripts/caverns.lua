@@ -74,7 +74,7 @@ for i=0, c-2 do
     y_max = vmax,
     clust_scarcity  = 1,
     noise_params    = {
-      offset = vmin + ((vmax - vmin) * i / c) + base_thickness + 3,
+      offset = vmin + ((vmax - vmin) * i / c) + base_thickness + pmb_underworld.ceiling,
       scale = scale,
       spread = {x = size, y = size, z = size},
       seed = 559 + i*137,
@@ -102,7 +102,7 @@ for i=0, c-2 do
     y_max = vmax,
     clust_scarcity  = 1,
     noise_params    = {
-      offset = vmin + ((vmax - vmin) * i / c) + base_thickness - 5,
+      offset = vmin + ((vmax - vmin) * i / c) + base_thickness - pmb_underworld.topsoil,
       scale = scale,
       spread = {x = size, y = size, z = size},
       seed = 559 + i*137,

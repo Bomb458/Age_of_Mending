@@ -1,0 +1,105 @@
+
+
+
+local vmax = pmb_underworld.alt_max - 50
+local vmin = pmb_underworld.alt_min
+
+
+if true then
+  local size = 1000
+  local undulation_size = 100
+  local scale = 40
+  local thick_scale = 30
+  local thickness = 70
+  ---------------------------------------------------------
+  -- caverns
+  ---------------------------------------------------------
+  minetest.register_ore({
+    ore_type       = "stratum",
+    ore            = "air",
+    wherein        = {"group:solid", "group:liquid", "group:stone"},
+    y_min = vmin,
+    y_max = vmax + 200,
+    clust_scarcity  = 1,
+    noise_params    = {
+      offset = vmax,
+      scale = scale,
+      spread = {x = size, y = size, z = size},
+      seed = 559,
+      octaves = 5,
+    },
+    np_stratum_thickness = {
+      offset = thickness,
+      scale = thick_scale,
+      spread = {x = undulation_size, y = undulation_size, z = undulation_size},
+      seed = 8976 * 276,
+      octaves = 3,
+      persistence = 0.7
+    },
+    biomes = {},
+  })
+  ---------------------------------------------------------
+  -- ceiling
+  ---------------------------------------------------------
+  minetest.register_ore({
+    ore_type       = "stratum",
+    ore            = "pmb_underworld:lava_rock_ceiling",
+    wherein        = {"group:solid", "group:liquid", "group:stone"},
+    y_min = vmin,
+    y_max = vmax + 200,
+    clust_scarcity  = 1,
+    noise_params    = {
+      offset = vmax + pmb_underworld.ceiling,
+      scale = scale,
+      spread = {x = size, y = size, z = size},
+      seed = 559,
+      octaves = 5,
+    },
+    np_stratum_thickness = {
+      offset = thickness,
+      scale = thick_scale,
+      spread = {x = undulation_size, y = undulation_size, z = undulation_size},
+      seed = 8976 * 276,
+      octaves = 3,
+      persistence = 0.7
+    },
+    biomes = {},
+  })
+  minetest.register_ore({
+    ore_type       = "scatter",
+    ore            = "pmb_underworld:glow_rock",
+    wherein        = {"pmb_underworld:lava_rock_ceiling"},
+    y_min = pmb_underworld.alt_min,
+    y_max = pmb_underworld.alt_max + 200,
+    clust_scarcity = 800,
+    clust_num_ores = 4,
+    clust_size     = 2,
+  })
+  ---------------------------------------------------------
+  -- topsoil
+  ---------------------------------------------------------
+  minetest.register_ore({
+    ore_type       = "stratum",
+    ore            = "pmb_underworld:lava_rock_topsoil",
+    wherein        = {"group:solid", "group:liquid", "group:stone"},
+    y_min = vmin,
+    y_max = vmax + 200,
+    clust_scarcity  = 1,
+    noise_params    = {
+      offset = vmax - pmb_underworld.topsoil,
+      scale = scale,
+      spread = {x = size, y = size, z = size},
+      seed = 559,
+      octaves = 5,
+    },
+    np_stratum_thickness = {
+      offset = thickness,
+      scale = thick_scale,
+      spread = {x = undulation_size, y = undulation_size, z = undulation_size},
+      seed = 8976 * 276,
+      octaves = 3,
+      persistence = 0.7
+    },
+    biomes = {},
+  })
+end

@@ -11,6 +11,9 @@ pmb_underworld.alt_min = pmb_vars.overworld.alt_min - 1000
 pmb_underworld.alt_max = pmb_vars.overworld.alt_min
 pmb_underworld.sea_level = pmb_underworld.alt_min + 70
 
+pmb_underworld.topsoil = 4
+pmb_underworld.ceiling = 3
+
 
 -- nodes
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "glow_rock.lua")
@@ -23,6 +26,7 @@ dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "rock.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "biomes.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "caverns.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "columns.lua")
+dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "overworld_blend.lua")
 -- dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "hellmouth.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "base_terrain.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "soils.lua")
