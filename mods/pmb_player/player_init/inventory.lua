@@ -1,20 +1,19 @@
 
-local formspec =(
-  "size[10,8]"..
-  "image[6,1;2,1;pmb_inv_arrow.png]"..
-  "list[current_player;main;0,3.5;10,3;10]".. -- main inv
-  "list[current_player;main;0,7.25;10,1;]".. -- hotbar
-  "list[current_player;craft;3,0;3,3;]"..
-  "list[current_player;craftpreview;7,1;1,1;]"..
-  "background[0,0;10,8;pmb_inv_bg.png;true]"..
-  "listcolors[#66504f88;#f7e7da99]"
-)
+
+player_init.inventory = {
+  width = 10,
+  height = 4,
+}
+player_init.inventory.size = player_init.inventory.width * player_init.inventory.height
+
+-- set the formspec size
+pmb_inventory.player.set_size(player_init.inventory.width, player_init.inventory.height)
+
+local formspec = pmb_inventory.player.get_craft_menu()
 
 minetest.register_on_joinplayer(function(player)
   player:hud_set_hotbar_itemcount(10)
   player:set_inventory_formspec(formspec)
   local inv = player:get_inventory()
-  inv:set_width("main", 10)
-  inv:set_size("main", 10*4)
+  inv:set_size("main", player_init.inventory.size)
 end)
-

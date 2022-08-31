@@ -1,0 +1,33 @@
+
+local formspec = [[
+  size[10,4]
+  list[context;main;0,0;10,3;]
+  list[current_player;main;0,5;8,4;]
+]]
+
+
+minetest.register_node('pmb_storage:chest', {
+  description = "Storage chest",
+  groups = { oddly_breakable_by_hand = 2, choppy = 1, solid = 1, suffocates = 0, wood = 1, item_wooden_chest = 1, },
+  tiles = {"pmb_storage_chest.png"},
+  mesh = "pmb_storage_chest.b3d",
+  drawtype = "mesh",
+  sounds = pmb_sounds.default_wood(),
+  paramtype2 = "facedir",
+  after_place_node = function(pos, placer, itemstack, pointed_thing)
+    pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing)
+  end,
+  on_construct = function(pos)
+    local meta = minetest.get_meta(pos)
+    meta:set_string("formspec",
+      "size[10,8]"..
+      "list[context;main;0,0;10,3;]"..
+      pmb_inventory.player.get_formspec({x=0,y=3.5}))
+    meta:set_string("infotext", "Chest");
+    local inv = meta:get_inventory()
+    inv:set_size("main", 10*3)
+  end,
+  on_destruct = function(pos)
+    pmb_inventory.drop_contents(pos)
+  end
+})
