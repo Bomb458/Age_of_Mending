@@ -21,7 +21,7 @@ function pmb_rope.coil.uncoil(self, pos)
 
   local collide_node = minetest.get_node(pos)
   local below_node = minetest.get_node(vector.offset(pos, 0, -1, 0))
-  if pmb_util.has_to_side(pos, "solid") == 0
+  if pmb_util.has_adjacent(pos, "solid") == 0
   or (not minetest.registered_nodes[below_node.name].buildable_to
   and minetest.get_item_group(below_node.name, "rope") == 0) then
     minetest.add_item(pos, itemstack)
@@ -44,7 +44,7 @@ function pmb_rope.coil.uncoil(self, pos)
     local p = vector.offset(pos, 0, -i, 0)
     local placenode = minetest.get_node(p)
     if minetest.registered_nodes[placenode.name].walkable then
-      minetest.add_item(p, itemstack)
+      minetest.add_item(vector.offset(p, 0, 1.2, 0), itemstack)
       return ItemStack()
     elseif placenode.name == "air"
     or minetest.registered_nodes[placenode.name].buildable_to then

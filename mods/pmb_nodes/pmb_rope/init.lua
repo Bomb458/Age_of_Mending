@@ -161,7 +161,6 @@ minetest.register_node('pmb_rope:rope_anchor', {
     if pmb_util.has_to_side(pos, "solid") == 0
     or minetest.get_node(vector.offset(pos, 0, -1, 0)).name ~= "pmb_rope:rope" then
       minetest.set_node(pos, {name="air"})
-      minetest.log(cause)
     else
       pmb_util.rotate_to_any_walkable(pos)
     end
