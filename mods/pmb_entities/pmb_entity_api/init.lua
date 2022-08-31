@@ -150,24 +150,23 @@ local function astar_smooth(s_pos, e_pos, max_tries, min_cost)
     return smooth_path(astar(s_pos, e_pos, max_tries, min_cost))
 end
 
-local function min_cost_2d(pos1, pos2)
+function pmb_entity_api.min_cost_2d(pos1, pos2)
     return math.sqrt(math.pow(pos1.x - pos2.x, 2) + math.pow(pos1.z - pos2.z, 2))
 end
 
--- Use _pmb_hostile to make the entity attack other enities
--- If hostile, use _pmb_range to set the vision range
--- _pmb_speed to set mob speed
+function pmb_entity_api.min_cost(pos1, pos2)
+    return vector.distance(pos1, pos2)
+end
 
-function pmb_entity_api.get_default_movement(callable)
+function pmb_entity_api.get_default_movement(callable, cost)
+    if not cost then
+        cost = pmb_entity_api.min_cost
+    end
     return function(self, dtime, moveresult)
         callable(self, dtime, moveresult)
 
         local entdef = minetest.registered_entities[self.name]
-        --minetest.log(dump(self.object))
-        -- minetest.log(dump(entity))
-        if not self._pmb_follow then
-            self._pmb_follow = minetest.get_player_by_name("singleplayer")
-        end
+
         local p = self.object:get_pos()
         if not self._pmb_last_pos then
             self._pmb_last_pos = p
@@ -176,7 +175,7 @@ function pmb_entity_api.get_default_movement(callable)
         if not self._pmb_stuck_timer then
             self._pmb_stuck_timer = 0
         end
-        if min_cost_2d(self._pmb_last_pos, p) < 0.02 then
+        if pmb_entity_api.min_cost_2d(self._pmb_last_pos, p) < 0.02 then
             self._pmb_stuck_timer = self._pmb_stuck_timer + 1
             --minetest.log(tostring(self._pmb_stuck_timer))
         else
@@ -184,8 +183,14 @@ function pmb_entity_api.get_default_movement(callable)
         end
         if self._pmb_stuck_timer > 70 then
             self._pmb_path = nil
+            self._pmb_to_pos = nil
             self._pmb_stuck_timer = 0
         end
+
+        if not self._pmb_wander_timer then
+            self._pmb_wander_timer = 0
+        end
+        self._pmb_wander_timer = self._pmb_wander_timer + 1
 
         if not self._pmb_path_timer then
             self._pmb_path_timer = 0
@@ -196,15 +201,19 @@ function pmb_entity_api.get_default_movement(callable)
             entdef._pmb_range = 20
         end
 
-        if entdef._pmb_hostile then
+        if entdef._pmb_wander and entdef._pmb_wander <= self._pmb_wander_timer then
+            local r = math.random() * entdef._pmb_range
+            local ang = math.random() * 6.29
+            self._pmb_to_pos = vector.new(r * math.cos(ang) + p.x, p.y, r * math.sin(ang) + p.z)
+            self._pmb_wander_timer = 0
+        end
+
+        if entdef._pmb_hostile and next(entdef._pmb_hostile) ~= nil then
             if not self._pmb_target or vector.distance(self._pmb_target:get_pos(), p) > entdef._pmb_range then
                 self._pmb_target = nil
                 for _, obj in ipairs(minetest.get_objects_inside_radius(p, entdef._pmb_range)) do
-                    --minetest.log(dump(obj))
-                    --minetest.log(obj:get_luaentity())
-                    if (obj:get_luaentity() and entdef._pmb_hostile[obj:get_luaentity().name]) or
-                        (obj:is_player() and entdef._pmb_hostile["player"]) then
-                        --minetest.log("found enemy")
+                    if obj ~= self.object and ((obj:get_luaentity() and entdef._pmb_hostile[obj:get_luaentity().name]) or
+                        (obj:is_player() and entdef._pmb_hostile["player"])) then
                         self._pmb_target = obj
                         break
                     end
@@ -212,13 +221,16 @@ function pmb_entity_api.get_default_movement(callable)
             end
             if self._pmb_target then
                 self._pmb_to_pos = self._pmb_target:get_pos()
+                if self._pmb_path_timer > 70 then
+                    self._pmb_path = nil
+                end
             end
         end
 
         if (not self._pmb_path or table.maxn(self._pmb_path) == 0) and self._pmb_path_timer > 70 then
             --local ang = math.random()*6.28
             if self._pmb_to_pos then
-                self._pmb_path = astar(p, self._pmb_to_pos, nil, nil)
+                self._pmb_path = astar(p, self._pmb_to_pos, cost, nil)
                 self._pmb_path_timer = 0
             end
         end
@@ -230,7 +242,7 @@ function pmb_entity_api.get_default_movement(callable)
             self._pmb_to_pos = nil
             return
         end
-        if min_cost_2d(p, self._pmb_path[1]) < 1.2 then
+        if pmb_entity_api.min_cost_2d(p, self._pmb_path[1]) < 1.2 then
             table.remove(self._pmb_path, 1)
         end
         if table.maxn(self._pmb_path) == 0 then
@@ -264,6 +276,20 @@ function pmb_entity_api.set_my_animation(self, animation_name, overrides, from_b
 
     -- keep track of the animation
     self._animation = animation_name
+
+    if anim.mesh then
+        object:set_properties({ mesh = anim.mesh })
+    end
+    if anim.textures then
+        object:set_properties({ textures = anim.textures })
+    end
+
+    if overrides.mesh then
+        object:set_properties({ mesh = overrides.mesh })
+    end
+    if overrides.textures then
+        object:set_properties({ textures = overrides.textures })
+    end
 
     object:set_animation(
         overrides.frames or anim.frames or { x = 0, y = 0 },

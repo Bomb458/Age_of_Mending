@@ -37,7 +37,7 @@ minetest.register_entity("pmb_golem:golem", {
         end
     end),
     _pmb_speed = 4,
-    _pmb_hostile = {player=1},
+    _pmb_hostile = {["pmb_golem:golem"]=1},
     _animations = {
         idle = {frames={x=0, y=40}},
         charge = {frames={x=41, y=80}},
