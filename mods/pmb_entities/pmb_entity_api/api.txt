@@ -44,7 +44,7 @@ Functions:
 
 pmb_entity_api.get_default_movement(callable, cost)
 Set the entity's on_step to this. It will do pathfinding and other behavior.
-callable will be called with (self, dtime, moveresult) before the default code.
+callable will be called with (self, dtime, moveresult) after the default _pmb_to_pos is set but before the path is generated.
 The cost function used for A* can be overriden to allow multiple goals, as long as it is always less than or equal to the actual cost to the nearest point
 
 pmb_entity_api.min_cost(pos1, pos2)

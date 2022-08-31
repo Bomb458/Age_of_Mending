@@ -163,7 +163,6 @@ function pmb_entity_api.get_default_movement(callable, cost)
         cost = pmb_entity_api.min_cost
     end
     return function(self, dtime, moveresult)
-        callable(self, dtime, moveresult)
 
         local entdef = minetest.registered_entities[self.name]
 
@@ -201,7 +200,7 @@ function pmb_entity_api.get_default_movement(callable, cost)
             entdef._pmb_range = 20
         end
 
-        if entdef._pmb_wander and entdef._pmb_wander <= self._pmb_wander_timer then
+        if not self._pmb_to_pos and entdef._pmb_wander and entdef._pmb_wander <= self._pmb_wander_timer then
             local r = math.random() * entdef._pmb_range
             local ang = math.random() * 6.29
             self._pmb_to_pos = vector.new(r * math.cos(ang) + p.x, p.y, r * math.sin(ang) + p.z)
@@ -226,6 +225,8 @@ function pmb_entity_api.get_default_movement(callable, cost)
                 end
             end
         end
+
+        callable(self, dtime, moveresult)
 
         if (not self._pmb_path or table.maxn(self._pmb_path) == 0) and self._pmb_path_timer > 70 then
             --local ang = math.random()*6.28

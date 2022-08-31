@@ -35,9 +35,13 @@ minetest.register_entity("pmb_golem:golem", {
         else
             pmb_entity_api.set_my_animation(self, "idle", nil, {"idle"})
         end
+        self._pmb_to_pos = vector.new(0,0,0)
     end),
+    on_activate = function(self)
+        self.object:set_armor_groups({fleshy=70, cracky=100})
+    end,
     _pmb_speed = 4,
-    _pmb_hostile = {["pmb_golem:golem"]=1},
+    _pmb_hostile = {player=1},
     _animations = {
         idle = {frames={x=0, y=40}},
         charge = {frames={x=41, y=80}},
@@ -49,6 +53,5 @@ minetest.register_craftitem("pmb_golem:golem_spawn",
     description = "Golem spawn egg",
     on_place = function(itemstack, placer, pointed_thing)
         local ent = minetest.add_entity(minetest.get_pointed_thing_position(pointed_thing), "pmb_golem:golem")
-        ent:set_armor_groups({fleshy=70, cracky=100})
     end,
 })
