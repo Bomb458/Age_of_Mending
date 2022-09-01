@@ -3,10 +3,12 @@ minetest.register_entity("pmb_golem:golem", {
         visual = "mesh",
         mesh = "golem.b3d",
         textures = {"golem.png"},
+        use_texture_alpha = true,
         stepheight = 1,
         hp_max = 10,
         physical = true,
         automatic_face_movement_dir = -90.0,
+        automatic_face_movement_max_rotation_per_sec = 180,
     },
     --[[
     on_activate = function(self, staticdata, dtime)
