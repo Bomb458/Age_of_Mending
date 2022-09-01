@@ -263,38 +263,66 @@ function pmb_entity_api.get_default_movement(callable, cost)
     end
 end
 
+local function clamp(num, min, max)
+    return math.min(math.max(num, min), max)
+end
+
+function vector.clamp(v, min, max)
+    return vector.new(
+        clamp(v.x, min, max),
+        clamp(v.y, min, max),
+        clamp(v.z, min, max)
+    )
+end
+
+local function vector_add_by_clamp(v, add, min, max)
+    local axes = {"x", "y", "z"}
+    for _, axis in pairs(axes) do
+        if v[axis] < max and v[axis] > min then
+            v[axis] = clamp(v[axis] + add[axis], min, max)
+        end
+    end
+    return v
+end
+
 function pmb_entity_api.move_along_path(self, dtime)
-    local last_vel = self.object:get_velocity()
+    local vel = self.object:get_velocity()
     local p = self.object:get_pos()
     local entdef = minetest.registered_entities[self.name]
-    self.object:set_velocity(vector.offset(last_vel, 0, -12 * dtime, 0))
 
-    if (not self._pmb_path or #self._pmb_path == 0) and self._pmb_path_timer > 70 then
-        --local ang = math.random()*6.28
-        if self._pmb_to_pos then
-            self._pmb_path = astar(p, self._pmb_to_pos, cost, nil)
+    -- if there's no path, get one
+    if ((not self._pmb_path) or #self._pmb_path == 0)then
+        if self._pmb_to_pos and self._pmb_path_timer > 70 then
+            self._pmb_path = astar(p, self._pmb_to_pos, nil, nil)
             self._pmb_path_timer = 0
         end
     end
 
+    -- if the astar failed to find a path, then just stop
     if not self._pmb_path or #self._pmb_path == 0 then
-        self._pmb_to_pos = nil
-        return true
+        return
     end
+
+    -- if you're close to a point in the path, remove that point from the path
     if pmb_entity_api.min_cost_2d(p, self._pmb_path[1]) < 1.2 then
         table.remove(self._pmb_path, 1)
     end
-    if #self._pmb_path == 0 then
-        self.object:set_velocity(vector.new(0, last_vel.y, 0))
-        self._pmb_to_pos = nil
-        return true
-    end
-    local next_pos = self._pmb_path[1]
-    --minetest.log(dump(next_pos))
-    local dir = vector.normalize(vector.subtract(next_pos, p))
-    self.object:set_velocity(vector.offset(vector.multiply(dir, entdef._pmb_speed), 0, last_vel.y, 0))
 
-    self._pmb_last_pos = p
+    -- if that was the last point in the path, stop
+    if #self._pmb_path == 0 then
+        -- vel.x, vel.y = 0, 0
+        self._pmb_to_pos = nil
+    -- otherwise calculate the direction and set the velocity
+    else
+        local next_pos = self._pmb_path[1]
+        --minetest.log(dump(next_pos))
+        local dir = vector.normalize(vector.subtract(next_pos, p))
+        vel = vector_add_by_clamp(vel, vector.multiply(dir, (entdef._pmb_acceleration or 10) * dtime), -entdef._pmb_speed, entdef._pmb_speed)
+        self._pmb_last_pos = p
+    end
+    vel.x = vel.x * 0.97
+    vel.z = vel.z * 0.97
+    self.object:set_velocity(vel)
 end
 
 function pmb_entity_api.set_my_animation(self, animation_name, overrides, from_blacklist)

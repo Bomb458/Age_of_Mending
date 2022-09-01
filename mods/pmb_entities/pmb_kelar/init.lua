@@ -7,16 +7,21 @@ minetest.register_entity("pmb_kelar:kelar", {
         stepheight = 1,
         hp_max = 10,
         physical = true,
-        -- collision_box = {0, 0, 0, 0, 0, 0},
+        collisionbox = {-0.3, -0.5, -0.3, 0.3, 1, 0.3},
+        selectionbox = {-0.3, -0.5, -0.3, 0.3, 1, 0.3},
+        pointable = true,
         automatic_face_movement_dir = 90.0,
         automatic_face_movement_max_rotation_per_sec = 360,
     },
+
+
     on_step = pmb_entity_api.get_default_movement(function(self, dtime, moveresult)
         if self._pmb_attack_time > 0 then self._pmb_attack_time = self._pmb_attack_time - dtime end
-        
+
         pmb_entity_api.get_hostile_target(self, dtime, moveresult)
+
         local v = self.object:get_velocity()
-        local overall_vel = math.sqrt((v.x^2) + (v.y^2) + (v.z^2))
+        local overall_vel = math.sqrt((v.x^2) + (v.z^2))
         if self._pmb_to_pos and overall_vel > 1 then
             pmb_entity_api.set_my_animation(self, "charge", nil, {"charge"})
         else
@@ -34,10 +39,13 @@ minetest.register_entity("pmb_kelar:kelar", {
             self._pmb_attack_time = 2
         end
     end),
+
+
     on_activate = function(self)
         self.object:set_armor_groups({fleshy=70, cracky=100})
     end,
     _pmb_speed = 2,
+    _pmb_acceleration = 20,
     _pmb_gravity = 9,
     _pmb_hostile = {player=1},
     _animations = {
@@ -48,9 +56,6 @@ minetest.register_entity("pmb_kelar:kelar", {
     _pmb_range = 20,
     _pmb_state_time = 2,
     _pmb_state = pmb_entity_api.state["chase_player"],
-    _pmb_state_function = function()
-        return nil
-    end,
     _pmb_attack_time = 1,
 })
 

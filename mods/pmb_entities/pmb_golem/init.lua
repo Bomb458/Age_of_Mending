@@ -43,11 +43,17 @@ minetest.register_entity("pmb_golem:golem", {
         self.object:set_armor_groups({fleshy=70, cracky=100})
     end,
     _pmb_speed = 4,
+    _pmb_gravity = 9,
     _pmb_hostile = {player=1},
     _animations = {
         idle = {frames={x=0, y=40}},
         charge = {frames={x=41, y=80}},
-    }
+    },
+    _pmb_wander = 3,
+    _pmb_range = 20,
+    _pmb_state_time = 2,
+    _pmb_state = pmb_entity_api.state["chase_player"],
+    _pmb_attack_time = 2,
 })
 
 minetest.register_craftitem("pmb_golem:golem_spawn",
