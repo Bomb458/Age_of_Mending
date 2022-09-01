@@ -1,7 +1,7 @@
 pmb_entity_api = {}
 
 local function push_sorted(list, val, key)
-    val_key = key(val)
+    local val_key = key(val)
     if not list[1] then
         table.insert(list, val)
         return list
@@ -151,7 +151,7 @@ local function astar_smooth(s_pos, e_pos, max_tries, min_cost)
 end
 
 function pmb_entity_api.min_cost_2d(pos1, pos2)
-    return math.sqrt(math.pow(pos1.x - pos2.x, 2) + math.pow(pos1.z - pos2.z, 2))
+    return math.sqrt(((pos1.x - pos2.x) ^ 2) + ((pos1.z - pos2.z) ^ 2))
 end
 
 function pmb_entity_api.min_cost(pos1, pos2)

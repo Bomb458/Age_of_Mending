@@ -35,7 +35,7 @@ minetest.register_entity("pmb_golem:golem", {
         else
             pmb_entity_api.set_my_animation(self, "idle", nil, {"idle"})
         end
-        self._pmb_to_pos = vector.new(0,0,0)
+        -- self._pmb_to_pos = vector.new(0,0,0)
     end),
     on_activate = function(self)
         self.object:set_armor_groups({fleshy=70, cracky=100})
