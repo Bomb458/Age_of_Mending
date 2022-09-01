@@ -250,10 +250,6 @@ function pmb_entity_api.get_default_movement(callable, cost)
     end
     return function(self, dtime, moveresult)
 
-        local entdef = minetest.registered_entities[self.name]
-
-        local p = self.object:get_pos()
-
         pmb_entity_api.on_step(self, dtime, moveresult)
 
         pmb_entity_api.get_roam_target(self, dtime, moveresult)
@@ -282,7 +278,7 @@ function pmb_entity_api.move_along_path(self, dtime)
 
     if not self._pmb_path or #self._pmb_path == 0 then
         self._pmb_to_pos = nil
-        return
+        return true
     end
     if pmb_entity_api.min_cost_2d(p, self._pmb_path[1]) < 1.2 then
         table.remove(self._pmb_path, 1)
@@ -290,7 +286,7 @@ function pmb_entity_api.move_along_path(self, dtime)
     if #self._pmb_path == 0 then
         self.object:set_velocity(vector.new(0, last_vel.y, 0))
         self._pmb_to_pos = nil
-        return
+        return true
     end
     local next_pos = self._pmb_path[1]
     --minetest.log(dump(next_pos))
