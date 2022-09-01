@@ -1,5 +1,7 @@
 pmb_fluid_api = {}
 
+pmb_fluid_api.enabled = false
+
 pmb_fluid_api.box = { -0.5, -0.5, -0.5, 0.5, 0.5, 0.5 }
 
 function pmb_fluid_api.register_fluid(name, nodedef)
@@ -94,6 +96,7 @@ function pmb_fluid_api.flow_maybe(chance)
 end
 
 function pmb_fluid_api.register_flow(from_name, to_name)
+    if not pmb_fluid_api.enabled then return end
     local nodedef = minetest.registered_nodes[from_name]
 
     minetest.register_abm({
@@ -109,6 +112,7 @@ function pmb_fluid_api.register_flow(from_name, to_name)
 end
 
 function pmb_fluid_api.register_flow_down(from_name, to_name)
+    if not pmb_fluid_api.enabled then return end
     local nodedef = minetest.registered_nodes[from_name]
 
     minetest.register_abm({
