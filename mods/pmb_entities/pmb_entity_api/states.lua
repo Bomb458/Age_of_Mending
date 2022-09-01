@@ -3,8 +3,7 @@ pmb_entity_api.state["default"] = {
   name = "default",
   change_time_min = 5,
   change_time_max = 10,
-  time = 10,
-  go_to_states = {default = 1} or nil,
+  go_to_states = {default = 1},
   on_step = function(self, dtime, moveresult)
     return nil
   end,
@@ -28,6 +27,7 @@ end
 
 -- gets a new state based on your previous one, or if "state" is defined, override it with that state
 function pmb_entity_api.go_to_new_state(self, state_name)
+  if not _pmb_state_time then _pmb_state_time = 1 end
   if state_name then
     self._pmb_state = pmb_entity_api.state[state_name]
   elseif self._pmb_state then
@@ -52,13 +52,14 @@ function pmb_entity_api.get_new_state(cur_state)
   for key, value in pairs(cur_state.go_to_states) do
     total_val = total_val + value
     if total_val >= chosen_val then
-      return key
+      return pmb_entity_api.state[key]
     end
   end
-  return "default"
+  return pmb_entity_api.state["default"]
 end
 
 function pmb_entity_api.do_state_timer(self, state, dtime)
+  if not _pmb_state_time then _pmb_state_time = 1 end
   self._pmb_state_time = self._pmb_state_time - dtime
   if self._pmb_state_time <= 0 then
     return pmb_entity_api.go_to_new_state(self)
