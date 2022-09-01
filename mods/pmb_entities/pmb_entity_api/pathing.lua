@@ -284,13 +284,14 @@ local function vector_add_by_clamp(v, add, min, max)
     end
     return v
 end
-local function rotate_to(start, stop, step)
+local function rotate_to(start, stop, step) -- BROKEN FUCK THIS
     local clo = (start - stop) %(math.pi*2)
     local acl = (start - (math.pi + stop)) %(math.pi*2)
+    if step > math.abs(clo) then return start end
     if math.abs(clo) < math.abs(acl) then
-        return start + step
+        return math.min(start + step, stop) %(math.pi*2)
     else
-        return start - step
+        return math.max(start - step, stop) %(math.pi*2)
     end
 end
 
@@ -299,7 +300,7 @@ function pmb_entity_api.face_movement_dir(self, dtime, params)
     local vel = self.object:get_velocity()
     local old_yaw = self.object:get_yaw()-- + (params.offset or 0)
     local new_yaw = minetest.dir_to_yaw(vel) + (params.offset or 0)
-    new_yaw = rotate_to(old_yaw, new_yaw, dtime*3)
+    -- new_yaw = rotate_to(old_yaw, new_yaw, dtime*3) -- BROKEN FUCK THIS
     self.object:set_yaw((new_yaw))
     return true
 end
@@ -316,7 +317,7 @@ function pmb_entity_api.face_target_dir(self, dtime, params)
     local dir = vector.direction(p, t)
     local old_yaw = self.object:get_yaw()-- + (params.offset or 0)
     local new_yaw = minetest.dir_to_yaw(dir) + (params.offset or 0)
-    new_yaw = rotate_to(old_yaw, new_yaw, dtime*3)
+    -- new_yaw = rotate_to(old_yaw, new_yaw, dtime*3) -- BROKEN FUCK THIS
     self.object:set_yaw((new_yaw))
     return true
 end

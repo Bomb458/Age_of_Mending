@@ -18,15 +18,15 @@ minetest.register_entity("pmb_kelar:kelar", {
     on_step = pmb_entity_api.get_default_movement(function(self, dtime, moveresult)
         if self._pmb_attack_time > 0 then self._pmb_attack_time = self._pmb_attack_time - dtime end
 
-        if not pmb_entity_api.face_target_dir(self, dtime, {offset = 0}) then
-            pmb_entity_api.face_movement_dir(self, dtime, {offset = 0})
+        if not pmb_entity_api.face_target_dir(self, dtime, {offset = 3.14}) then
+            pmb_entity_api.face_movement_dir(self, dtime, {offset = 3.14})
         end
 
         pmb_entity_api.get_hostile_target(self, dtime, moveresult)
 
         local v = self.object:get_velocity()
         local overall_vel = math.sqrt((v.x^2) + (v.z^2))
-        if self._pmb_to_pos and overall_vel > 1 then
+        if overall_vel > 0.5 then
             pmb_entity_api.set_my_animation(self, "charge", nil, {"charge"})
         else
             pmb_entity_api.set_my_animation(self, "idle", nil, {"idle"})
