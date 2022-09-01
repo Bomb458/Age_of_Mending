@@ -2,16 +2,17 @@
 
 
 pmb_entity_api.register_state({
-  name = "roam",
-  change_time_min = 1,
-  change_time_max = 3,
-  time = 3,
-  go_to_states = {roam = 1} or nil,
-  on_step = function(self, dtime, moveresult)
-      pmb_entity_api.on_step(self, dtime, moveresult)
+    name = "chase_player",
+    change_time_min = 1,
+    change_time_max = 3,
+    go_to_states = {roam = 1},
+    on_step = function(self, dtime, moveresult)
+        pmb_entity_api.on_step(self, dtime, moveresult)
 
-      pmb_entity_api.get_roam_target(self, dtime, moveresult)
+        if not pmb_entity_api.get_hostile_target(self, dtime, moveresult) then
+            return pmb_entity_api.go_to_new_state(self)
+        end
 
-      pmb_entity_api.move_along_path(self, dtime, moveresult)
-  end,
+        pmb_entity_api.move_along_path(self, dtime, moveresult)
+    end,
 })

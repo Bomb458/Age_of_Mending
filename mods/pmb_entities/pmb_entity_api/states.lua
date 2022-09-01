@@ -32,8 +32,11 @@ function pmb_entity_api.go_to_new_state(self, state_name)
     self._pmb_state = pmb_entity_api.state[state_name]
   elseif self._pmb_state then
     self._pmb_state = pmb_entity_api.get_new_state(self._pmb_state)
+  else
+    self._pmb_state = pmb_entity_api.get_new_state(pmb_entity_api.state.default)
   end
-  self._pmb_state = pmb_entity_api.get_new_state(pmb_entity_api.state.default)
+  self._pmb_state_time = (self._pmb_state_time + math.random()
+    * (self._pmb_state.change_time_max - self._pmb_state.change_time_min) + self._pmb_state.change_time_min)
 end
 
 -- figure out from the state you already have, which state you should go to
@@ -55,11 +58,10 @@ function pmb_entity_api.get_new_state(cur_state)
   return "default"
 end
 
-function pmb_entity_api.do_state_timer(state, dtime)
-  state.state_time = state.time - dtime
-  if state.time <= 0 then
-    state.time = state.time + math.random() * (state.change_time_max - state.change_time_min) + state.change_time_min
-    return true
+function pmb_entity_api.do_state_timer(self, state, dtime)
+  self._pmb_state_time = self._pmb_state_time - dtime
+  if self._pmb_state_time <= 0 then
+    return pmb_entity_api.go_to_new_state(self)
   end
   return false
 end

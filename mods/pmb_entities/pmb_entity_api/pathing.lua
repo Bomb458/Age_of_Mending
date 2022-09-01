@@ -252,9 +252,9 @@ function pmb_entity_api.get_default_movement(callable, cost)
 
         pmb_entity_api.on_step(self, dtime, moveresult)
 
-        pmb_entity_api.get_roam_target(self, dtime, moveresult)
-
-        pmb_entity_api.get_hostile_target(self, dtime, moveresult)
+        if self._pmb_state and type(self._pmb_state.on_step) == "function" then
+            self._pmb_state.on_step(self, dtime, moveresult)
+        end
 
         callable(self, dtime, moveresult)
 

@@ -33,7 +33,7 @@ minetest.register_entity("pmb_kelar:kelar", {
     },
     _pmb_wander = 3,
     _pmb_range = 20,
-    _pmb_state = nil,
+    _pmb_state = pmb_entity_api.state["chase_player"],
     _pmb_state_function = function()
         return nil
     end,
