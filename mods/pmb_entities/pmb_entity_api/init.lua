@@ -13,5 +13,6 @@ dofile(mod_path .. DIR_DELIM .. "states.lua")
 ------
 dofile(mod_path .. DIR_DELIM .. "states" .. DIR_DELIM .. "chase_player.lua")
 dofile(mod_path .. DIR_DELIM .. "states" .. DIR_DELIM .. "roam.lua")
+dofile(mod_path .. DIR_DELIM .. "states" .. DIR_DELIM .. "lunge.lua")
 
 ---------------------------------------------

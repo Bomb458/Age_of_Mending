@@ -27,16 +27,16 @@ end
 
 -- gets a new state based on your previous one, or if "state" is defined, override it with that state
 function pmb_entity_api.go_to_new_state(self, state_name)
-  if not _pmb_state_time then _pmb_state_time = 1 end
-  if state_name then
+  if not self._pmb_state_time then self._pmb_state_time = 1 end
+  if state_name and ((not self._pmb_state) or self._pmb_state.name ~= state_name) then
     self._pmb_state = pmb_entity_api.state[state_name]
   elseif self._pmb_state then
     self._pmb_state = pmb_entity_api.get_new_state(self._pmb_state)
   else
     self._pmb_state = pmb_entity_api.get_new_state(pmb_entity_api.state.default)
   end
-  self._pmb_state_time = (self._pmb_state_time + math.random()
-    * (self._pmb_state.change_time_max - self._pmb_state.change_time_min) + self._pmb_state.change_time_min)
+  self._pmb_state_time = (self._pmb_state_time + (math.random()
+    * (self._pmb_state.change_time_max - self._pmb_state.change_time_min)) + self._pmb_state.change_time_min)
 end
 
 -- figure out from the state you already have, which state you should go to
@@ -58,8 +58,8 @@ function pmb_entity_api.get_new_state(cur_state)
   return pmb_entity_api.state["default"]
 end
 
-function pmb_entity_api.do_state_timer(self, state, dtime)
-  if not _pmb_state_time then _pmb_state_time = 1 end
+function pmb_entity_api.do_state_timer(self, dtime)
+  if not self._pmb_state_time then self._pmb_state_time = 1 end
   self._pmb_state_time = self._pmb_state_time - dtime
   if self._pmb_state_time <= 0 then
     return pmb_entity_api.go_to_new_state(self)

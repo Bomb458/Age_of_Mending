@@ -182,16 +182,14 @@ end
 function pmb_entity_api.get_hostile_target(self, dtime, moveresult)
     local entdef = minetest.registered_entities[self.name]
     local p = self.object:get_pos()
-    local found_target = false
     if entdef._pmb_hostile and next(entdef._pmb_hostile) ~= nil then
-        if not self._pmb_target or vector.distance(self._pmb_target:get_pos(), p) > entdef._pmb_range then
+        if (not self._pmb_target) or vector.distance(self._pmb_target:get_pos(), p) > entdef._pmb_range then
             self._pmb_target = nil
             if not entdef._pmb_range then entdef._pmb_range = 1 end
             for _, obj in ipairs(minetest.get_objects_inside_radius(p, entdef._pmb_range)) do
                 if obj ~= self.object and ((obj:get_luaentity() and entdef._pmb_hostile[obj:get_luaentity().name])
                 or (obj:is_player() and entdef._pmb_hostile["player"])) then
                     self._pmb_target = obj
-                    found_target = true
                     break
                 end
             end
@@ -203,7 +201,7 @@ function pmb_entity_api.get_hostile_target(self, dtime, moveresult)
             end
         end
     end
-    return found_target
+    return (self._pmb_target ~= nil)
 end
 
 function pmb_entity_api.on_step(self, dtime, moveresult)
@@ -251,14 +249,17 @@ function pmb_entity_api.get_default_movement(callable, cost)
     return function(self, dtime, moveresult)
 
         pmb_entity_api.on_step(self, dtime, moveresult)
+        pmb_entity_api.do_state_timer(self, dtime)
+
+        local v = self.object:get_velocity()
+        v.y = v.y - (self._pmb_gravity or 9) * dtime
+        self.object:set_velocity(v)
+
+        callable(self, dtime, moveresult)
 
         if self._pmb_state and type(self._pmb_state.on_step) == "function" then
             self._pmb_state.on_step(self, dtime, moveresult)
         end
-
-        callable(self, dtime, moveresult)
-
-        pmb_entity_api.move_along_path(self, dtime, moveresult)
     end
 end
 
