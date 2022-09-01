@@ -25,12 +25,14 @@ minetest.register_entity("pmb_kelar:kelar", {
     on_activate = function(self)
         self.object:set_armor_groups({fleshy=70, cracky=100})
     end,
-    _pmb_speed = 4,
+    _pmb_speed = 2,
     _pmb_hostile = {player=1},
     _animations = {
         idle = {frames={x=0, y=39}},
         charge = {frames={x=50, y=69}},
-    }
+    },
+    _pmb_wander = 3,
+    _pmb_range = 20,
 })
 
 minetest.register_craftitem("pmb_kelar:kelar_spawn",
