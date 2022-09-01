@@ -284,6 +284,49 @@ local function vector_add_by_clamp(v, add, min, max)
     end
     return v
 end
+local function rotate_to(start, stop, step)
+    local clo = (start - stop) %(math.pi*2)
+    local acl = (start - (math.pi + stop)) %(math.pi*2)
+    if math.abs(clo) < math.abs(acl) then
+        return start + step
+    else
+        return start - step
+    end
+end
+
+function pmb_entity_api.face_movement_dir(self, dtime, params)
+    if not params then params = {} end
+    local vel = self.object:get_velocity()
+    local old_yaw = self.object:get_yaw()-- + (params.offset or 0)
+    local new_yaw = minetest.dir_to_yaw(vel) + (params.offset or 0)
+    new_yaw = rotate_to(old_yaw, new_yaw, dtime*3)
+    self.object:set_yaw((new_yaw))
+    return true
+end
+
+function pmb_entity_api.face_target_dir(self, dtime, params)
+    if not params then params = {} end
+    if not self._pmb_target then return false end
+    local p = self.object:get_pos()
+    local t = self._pmb_target:get_pos()
+
+    local dist = vector.distance(p, t)
+    if dist > (params.distance or 5) then return false end
+
+    local dir = vector.direction(p, t)
+    local old_yaw = self.object:get_yaw()-- + (params.offset or 0)
+    local new_yaw = minetest.dir_to_yaw(dir) + (params.offset or 0)
+    new_yaw = rotate_to(old_yaw, new_yaw, dtime*3)
+    self.object:set_yaw((new_yaw))
+    return true
+end
+
+
+function pmb_entity_api.face_direction_automatic(self, dtime, params)
+    if not pmb_entity_api.face_target_dir(self, dtime, params) then
+        pmb_entity_api.face_movement_dir(self, dtime, params)
+    end
+end
 
 function pmb_entity_api.move_along_path(self, dtime)
     local vel = self.object:get_velocity()
@@ -320,8 +363,8 @@ function pmb_entity_api.move_along_path(self, dtime)
         vel = vector_add_by_clamp(vel, vector.multiply(dir, (entdef._pmb_acceleration or 10) * dtime), -entdef._pmb_speed, entdef._pmb_speed)
         self._pmb_last_pos = p
     end
-    vel.x = vel.x * 0.97
-    vel.z = vel.z * 0.97
+    vel.x = vel.x * 0.95
+    vel.z = vel.z * 0.95
     self.object:set_velocity(vel)
 end
 

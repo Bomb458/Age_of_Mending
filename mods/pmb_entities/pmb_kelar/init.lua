@@ -10,13 +10,17 @@ minetest.register_entity("pmb_kelar:kelar", {
         collisionbox = {-0.3, -0.5, -0.3, 0.3, 1, 0.3},
         selectionbox = {-0.3, -0.5, -0.3, 0.3, 1, 0.3},
         pointable = true,
-        automatic_face_movement_dir = 90.0,
-        automatic_face_movement_max_rotation_per_sec = 360,
+        -- automatic_face_movement_dir = 90.0,
+        -- automatic_face_movement_max_rotation_per_sec = 360,
     },
 
 
     on_step = pmb_entity_api.get_default_movement(function(self, dtime, moveresult)
         if self._pmb_attack_time > 0 then self._pmb_attack_time = self._pmb_attack_time - dtime end
+
+        if not pmb_entity_api.face_target_dir(self, dtime, {offset = 0}) then
+            pmb_entity_api.face_movement_dir(self, dtime, {offset = 0})
+        end
 
         pmb_entity_api.get_hostile_target(self, dtime, moveresult)
 
