@@ -4,7 +4,15 @@ pmb_entity_api.state["default"] = {
   change_time_min = 5,
   change_time_max = 10,
   go_to_states = {default = 1},
+  only_come_from = nil,
   on_step = function(self, dtime, moveresult)
+    pmb_entity_api.on_step(self, dtime, moveresult)
+    return nil
+  end,
+  on_state_start = function(self, dtime, moveresult)
+    return nil
+  end,
+  on_state_end = function(self, dtime, moveresult)
     return nil
   end,
 }
@@ -37,7 +45,14 @@ function pmb_entity_api.register_state(state)
   pmb_entity_api.state[state.name] = state_shallow_copy(pmb_entity_api.state.default, state)
 end
 
+function pmb_entity_api.get_state(self)
+  if self._pmb_state then return self._pmb_state.name
+  else return ""
+  end
+end
+
 function pmb_entity_api.set_state(self, state_name)
+  minetest.log("STATE SET TO "..state_name.." FROM "..self._pmb_state.name)
   pmb_entity_api.on_state_end(self)
   self._pmb_state = pmb_entity_api.state[state_name]
   pmb_entity_api.on_state_start(self)
@@ -48,12 +63,19 @@ end
 -- gets a new state based on your previous one, or if "state" is defined, override it with that state
 function pmb_entity_api.go_to_new_state(self, state_name)
   if not self._pmb_state_time then self._pmb_state_time = 1 end
+  if not self._pmb_state then self._pmb_state = pmb_entity_api.state.default end
+  local newstate = false
+
   if state_name and ((not self._pmb_state) or self._pmb_state.name ~= state_name) then
-    pmb_entity_api.set_state(self, state_name)
-  elseif self._pmb_state then
-    pmb_entity_api.set_state(self, pmb_entity_api.get_new_state(self._pmb_state))
-  else
-    pmb_entity_api.set_state(self, pmb_entity_api.get_new_state(pmb_entity_api.state.default))
+    newstate = state_name
+  elseif not state_name then
+    newstate = pmb_entity_api.get_new_state(self._pmb_state).name
+  end
+
+  if self._pmb_state.only_come_from and not self._pmb_state.only_come_from[newstate] then
+    return false
+  elseif newstate then
+    pmb_entity_api.set_state(self, newstate)
   end
 end
 
@@ -77,7 +99,7 @@ function pmb_entity_api.get_new_state(cur_state)
 end
 
 function pmb_entity_api.do_state_timer(self, dtime)
-  if not self._pmb_state_time then self._pmb_state_time = 1 end
+  if self._pmb_state_time == nil then self._pmb_state_time = 1 end
   self._pmb_state_time = self._pmb_state_time - dtime
   if self._pmb_state_time <= 0 then
     return pmb_entity_api.go_to_new_state(self)

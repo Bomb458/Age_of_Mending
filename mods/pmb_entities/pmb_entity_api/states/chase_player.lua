@@ -11,7 +11,7 @@ pmb_entity_api.register_state({
         pmb_entity_api.get_hostile_target(self, dtime, moveresult)
 
         if not self._pmb_target then
-            return pmb_entity_api.go_to_new_state(self)
+            -- return pmb_entity_api.go_to_new_state(self)
         end
 
         pmb_entity_api.move_along_path(self, dtime, moveresult)

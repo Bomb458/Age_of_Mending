@@ -35,18 +35,17 @@ minetest.register_entity("pmb_kelar:kelar", {
         local p = self.object:get_pos()
         local target_pos = self._pmb_to_pos
         if self._pmb_attack_time <= 0 and target_pos and vector.distance(p, target_pos) < 5 then
-            pmb_entity_api.go_to_new_state(self, "lunge")
-            local dir = vector.direction(p, target_pos)
-            dir.y = 0.3
-            dir = vector.multiply(dir, 7)
-            self.object:set_velocity(dir)
-            self._pmb_attack_time = 2
+            pmb_entity_api.go_to_new_state(self, "pre_lunge")
         end
     end),
 
 
     on_activate = function(self)
         self.object:set_armor_groups({fleshy=70, cracky=100})
+    end,
+    on_punch = function(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
+        minetest.log("Info\n"..self._pmb_state.name)
+        pmb_entity_api.go_to_new_state(self, "pre_lunge")
     end,
     _pmb_speed = 2,
     _pmb_acceleration = 20,
@@ -59,7 +58,7 @@ minetest.register_entity("pmb_kelar:kelar", {
     _pmb_wander = 3,
     _pmb_range = 20,
     _pmb_state_time = 2,
-    _pmb_state = pmb_entity_api.state["chase_player"],
+    _pmb_state = pmb_entity_api.state["roam"],
     _pmb_attack_time = 1,
 })
 
