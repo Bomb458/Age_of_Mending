@@ -21,22 +21,40 @@ local function state_shallow_copy(from_state, to_state)
   return ret
 end
 
+function pmb_entity_api.on_state_start(self)
+  if self._pmb_state and self._pmb_state.on_state_start then
+    self._pmb_state.on_state_start(self)
+  end
+end
+
+function pmb_entity_api.on_state_end(self)
+  if self._pmb_state and self._pmb_state.on_state_end then
+    self._pmb_state.on_state_end(self)
+  end
+end
+
 function pmb_entity_api.register_state(state)
   pmb_entity_api.state[state.name] = state_shallow_copy(pmb_entity_api.state.default, state)
+end
+
+function pmb_entity_api.set_state(self, state_name)
+  pmb_entity_api.on_state_end(self)
+  self._pmb_state = pmb_entity_api.state[state_name]
+  pmb_entity_api.on_state_start(self)
+  self._pmb_state_time = ((math.random() * (self._pmb_state.change_time_max
+  - self._pmb_state.change_time_min)) + self._pmb_state.change_time_min)
 end
 
 -- gets a new state based on your previous one, or if "state" is defined, override it with that state
 function pmb_entity_api.go_to_new_state(self, state_name)
   if not self._pmb_state_time then self._pmb_state_time = 1 end
   if state_name and ((not self._pmb_state) or self._pmb_state.name ~= state_name) then
-    self._pmb_state = pmb_entity_api.state[state_name]
+    pmb_entity_api.set_state(self, state_name)
   elseif self._pmb_state then
-    self._pmb_state = pmb_entity_api.get_new_state(self._pmb_state)
+    pmb_entity_api.set_state(self, pmb_entity_api.get_new_state(self._pmb_state))
   else
-    self._pmb_state = pmb_entity_api.get_new_state(pmb_entity_api.state.default)
+    pmb_entity_api.set_state(self, pmb_entity_api.get_new_state(pmb_entity_api.state.default))
   end
-  self._pmb_state_time = (self._pmb_state_time + (math.random()
-    * (self._pmb_state.change_time_max - self._pmb_state.change_time_min)) + self._pmb_state.change_time_min)
 end
 
 -- figure out from the state you already have, which state you should go to

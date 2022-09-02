@@ -329,23 +329,28 @@ function pmb_entity_api.face_direction_automatic(self, dtime, params)
     end
 end
 
+function pmb_entity_api.find_path(self, forced)
+    -- if there's no path, get one
+    local p = self.object:get_pos()
+    if forced or ((not self._pmb_path) or #self._pmb_path == 0)then
+        if self._pmb_to_pos then
+            self._pmb_path = astar(p, self._pmb_to_pos, nil, nil)
+            self._pmb_path_timer = 0
+        end
+    end
+    if not self._pmb_path or #self._pmb_path == 0 then
+        return false
+    else
+        return true
+    end
+end
+
 function pmb_entity_api.move_along_path(self, dtime)
     local vel = self.object:get_velocity()
     local p = self.object:get_pos()
     local entdef = minetest.registered_entities[self.name]
 
-    -- if there's no path, get one
-    if ((not self._pmb_path) or #self._pmb_path == 0)then
-        if self._pmb_to_pos and self._pmb_path_timer > 70 then
-            self._pmb_path = astar(p, self._pmb_to_pos, nil, nil)
-            self._pmb_path_timer = 0
-        end
-    end
-
-    -- if the astar failed to find a path, then just stop
-    if not self._pmb_path or #self._pmb_path == 0 then
-        return
-    end
+    if not pmb_entity_api.find_path(self, false) then return end
 
     -- if you're close to a point in the path, remove that point from the path
     if pmb_entity_api.min_cost_2d(p, self._pmb_path[1]) < 1.2 then
@@ -354,7 +359,6 @@ function pmb_entity_api.move_along_path(self, dtime)
 
     -- if that was the last point in the path, stop
     if #self._pmb_path == 0 then
-        -- vel.x, vel.y = 0, 0
         self._pmb_to_pos = nil
     -- otherwise calculate the direction and set the velocity
     else
