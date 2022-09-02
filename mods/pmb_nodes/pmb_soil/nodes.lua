@@ -18,6 +18,12 @@ minetest.register_node('pmb_soil:dirt', {
   tiles = { 'pmb_dirt.png' },
   sounds = pmb_sounds.default_soil(),
 })
+minetest.register_node('pmb_soil:clay', {
+  description = 'Clay',
+  groups = { item_clay = 1, solid = 1, suffocates = 2, oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, clay = 1, },
+  tiles = { 'pmb_clay.png' },
+  sounds = pmb_sounds.default_soil(),
+})
 
 ---------------
 -- NORMAL GRASS
