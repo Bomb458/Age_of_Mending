@@ -30,6 +30,8 @@ _pmb_wander: The number of ticks between each time it wanders
 
 _pmb_range: The range it will wander to or track an entity to
 
+_pmb_hostile: Mob types that will be used as default second argument to get_target
+
 
 LuaEntity variables
 
@@ -55,7 +57,7 @@ Does given state code, using _states
 pmb_entity_api.get_path(self, cost)
 Gets a path from current position to self._pmb_to_pos using the given cost function
 
-pmb_entity_api.do_path(self)
+pmb_entity_api.do_path(self, speed)
 Takes a step along the current self._pmb_path
 
 pmb_entity_api.get_target(self, targets)

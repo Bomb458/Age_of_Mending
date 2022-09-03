@@ -14,6 +14,7 @@ minetest.register_entity("pmb_golem:golem", {
         self.object:set_armor_groups({fleshy=70, cracky=100})
     end,
     _pmb_speed = 4,
+    _pmb_hostile = {players=1},
     _animations = {
         idle = {frames={x=0, y=40}},
         charge = {frames={x=41, y=80}},
@@ -22,7 +23,7 @@ minetest.register_entity("pmb_golem:golem", {
         idle = {
             animation = "idle",
             step = function(self, dtime, moveresult)
-                pmb_entity_api.get_target(self, {player=1})
+                pmb_entity_api.get_target(self)
                 if self._pmb_to_pos and not self._pmb_path then
                     pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
                 end

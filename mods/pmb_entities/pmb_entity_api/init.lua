@@ -162,6 +162,10 @@ function pmb_entity_api.get_target(self, targets)
     local entdef = minetest.registered_entities[self.name]
     local p = self.object:get_pos()
 
+    if not targets then
+        targets = entdef._pmb_hostile
+    end
+
     if not entdef._pmb_range then
         entdef._pmb_range = 20
     end
@@ -206,9 +210,13 @@ function pmb_entity_api.get_wander(self, freq)
     end
 end
 
-function pmb_entity_api.do_path(self)
+function pmb_entity_api.do_path(self, speed)
     local p = self.object:get_pos()
     local entdef = minetest.registered_entities[self.name]
+
+    if not speed then
+        speed = entdef._pmb_speed
+    end
 
     if not self._pmb_stuck_timer then
         self._pmb_stuck_timer = 0
@@ -251,7 +259,7 @@ function pmb_entity_api.do_path(self)
     local next_pos = self._pmb_path[1]
     --minetest.log(dump(next_pos))
     local dir = vector.normalize(vector.subtract(next_pos, p))
-    self.object:set_velocity(vector.offset(vector.multiply(dir, entdef._pmb_speed), 0, last_vel.y, 0))
+    self.object:set_velocity(vector.offset(vector.multiply(dir, speed), 0, last_vel.y, 0))
 
     self._pmb_last_pos = p
 end
@@ -279,7 +287,11 @@ function pmb_entity_api.do_states()
         local entdef = minetest.registered_entities[self.name]
 
         if not self._state then
-            self._state = entdef._default_state
+            if entdef._default_state then
+                self._state = entdef._default_state
+            else
+                self._state, _ = next(entdef._states, nil)
+            end
             pmb_entity_api.set_my_animation(self, entdef._states[self._state].animation)
         end
 
