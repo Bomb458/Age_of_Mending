@@ -46,13 +46,13 @@ minetest.register_node('pmb_cooking:clay_crucible', {
         return nil
       end
     end,
-      on_timer = pmb_cooking.pot_node_timer,
-    on_construct = pmb_cooking.pot_on_construct,
+      on_timer = pmb_cooking.cooker_node_timer,
+    on_construct = pmb_cooking.cooker_on_construct,
     on_punch = function(pos, node, clicker, itemstack, pointed_thing)
-      pmb_cooking.pot_take_item(pos, node, clicker, itemstack, pointed_thing)
+      pmb_cooking.cooker_take_item(pos, node, clicker, itemstack, pointed_thing)
     end,
     on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
-      return pmb_cooking.pot_give_item(pos, node, clicker, itemstack, pointed_thing)
+      return pmb_cooking.cooker_give_item(pos, node, clicker, itemstack, pointed_thing)
     end,
     after_place_node = function(pos, placer, itemstack, pointed_thing)
       return pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false})
