@@ -7,45 +7,43 @@ minetest.register_entity("pmb_golem:golem", {
         hp_max = 10,
         physical = true,
         automatic_face_movement_dir = -90.0,
+        automatic_face_movement_max_rotation_per_sec = 270.0,
     },
-    --[[
-    on_activate = function(self, staticdata, dtime)
-        local prevdata = minetest.deserialize(staticdata)
-        if not prevdata then return end
-        for key, data in pairs(prevdata) do
-            self[key] = data
-        end
-        minetest.log("Did init")
-        --self._animation = "idle"
-        --self._animations = {
-        --    idle = {x=10, y=49},
-        --    charge = {x=51, y=90},
-        --}
-    end,
-    get_staticdata = function(self)
-        local test = self
-        test.object = nil
-        return minetest.serialize(test)
-    end,]]
-    on_step = pmb_entity_api.get_default_movement(function(self)
-        --self.object:remove()
-        --if true then return end
-        if self._pmb_to_pos then
-            pmb_entity_api.set_my_animation(self, "charge", nil, {"charge"})
-        else
-            pmb_entity_api.set_my_animation(self, "idle", nil, {"idle"})
-        end
-        -- self._pmb_to_pos = vector.new(0,0,0)
-    end),
+    on_step = pmb_entity_api.do_states(),
     on_activate = function(self)
         self.object:set_armor_groups({fleshy=70, cracky=100})
     end,
     _pmb_speed = 4,
-    _pmb_hostile = {player=1},
     _animations = {
         idle = {frames={x=0, y=40}},
         charge = {frames={x=41, y=80}},
-    }
+    },
+    _states = {
+        idle = {
+            animation = "idle",
+            step = function(self, dtime, moveresult)
+                pmb_entity_api.get_target(self, {player=1})
+                if self._pmb_to_pos and not self._pmb_path then
+                    pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
+                end
+                if self._pmb_path and #self._pmb_path > 2 then
+                    return "charge"
+                end
+            end,
+        },
+        charge = {
+            animation = "charge",
+            step = function(self, dtime, moveresult)
+                --minetest.log("a"..tostring(not self._pmb_to_pos)..tostring(not self._pmb_path))
+                pmb_entity_api.do_path(self)
+                --minetest.log(tostring(not self._pmb_to_pos)..tostring(not self._pmb_path))
+                if not self._pmb_to_pos then
+                    return "idle"
+                end
+            end,
+        },
+    },
+    _default_state = "idle",
 })
 
 minetest.register_craftitem("pmb_golem:golem_spawn",

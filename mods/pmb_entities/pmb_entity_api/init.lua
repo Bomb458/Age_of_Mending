@@ -129,7 +129,7 @@ local function astar(s_pos, e_pos, min_cost, max_tries, max_queue, valid_node)
                 end
             end
         end
-        for i = max_queue, table.maxn(stack) do
+        for i = max_queue, #stack do
             stack[i] = nil
         end
         iters = iters + 1
@@ -158,7 +158,119 @@ function pmb_entity_api.min_cost(pos1, pos2)
     return vector.distance(pos1, pos2)
 end
 
-function pmb_entity_api.get_default_movement(callable, cost)
+function pmb_entity_api.get_target(self, targets)
+    local entdef = minetest.registered_entities[self.name]
+    local p = self.object:get_pos()
+
+    if not entdef._pmb_range then
+        entdef._pmb_range = 20
+    end
+
+    if not self._pmb_target or vector.distance(self._pmb_target:get_pos(), p) > entdef._pmb_range then
+        self._pmb_target = nil
+        for _, obj in ipairs(minetest.get_objects_inside_radius(p, entdef._pmb_range)) do
+            if obj ~= self.object and ((obj:get_luaentity() and targets[obj:get_luaentity().name]) or
+                (obj:is_player() and targets["player"])) then
+                self._pmb_target = obj
+                break
+            end
+        end
+    end
+    if self._pmb_target then
+        self._pmb_to_pos = self._pmb_target:get_pos()
+        if self._pmb_path_timer and self._pmb_path_timer > 70 then
+            self._pmb_path = nil
+        end
+    end
+end
+
+function pmb_entity_api.get_wander(self, freq)
+    if not self._pmb_wander_timer then
+        self._pmb_wander_timer = 0
+    end
+    self._pmb_wander_timer = self._pmb_wander_timer + 1
+    if freq > self._pmb_wander_timer then return end
+
+    local entdef = minetest.registered_entities[self.name]
+    local p = self.object:get_pos()
+
+    if not entdef._pmb_range then
+        entdef._pmb_range = 20
+    end
+
+    if not self._pmb_to_pos then
+        local r = math.random() * entdef._pmb_range
+        local ang = math.random() * 6.29
+        self._pmb_to_pos = vector.new(r * math.cos(ang) + p.x, p.y, r * math.sin(ang) + p.z)
+        self._pmb_wander_timer = 0
+    end
+end
+
+function pmb_entity_api.do_path(self)
+    local p = self.object:get_pos()
+    local entdef = minetest.registered_entities[self.name]
+
+    if not self._pmb_stuck_timer then
+        self._pmb_stuck_timer = 0
+    end
+
+    if not self._pmb_last_pos then
+        self._pmb_last_pos = p
+    end
+
+    if pmb_entity_api.min_cost_2d(self._pmb_last_pos, p) < 0.02 then
+        self._pmb_stuck_timer = self._pmb_stuck_timer + 1
+    else
+        self._pmb_stuck_timer = 0
+    end
+
+    if self._pmb_stuck_timer > 70 then
+        self._pmb_path = nil
+        self._pmb_to_pos = nil
+        self._pmb_stuck_timer = 0
+    end
+
+    if not self._pmb_last_pos then
+        self._pmb_last_pos = p
+    end
+
+    local last_vel = self.object:get_velocity()
+
+    if not self._pmb_path or #self._pmb_path == 0 then
+        self._pmb_to_pos = nil
+        return
+    end
+    if pmb_entity_api.min_cost_2d(p, self._pmb_path[1]) < 1.2 then
+        table.remove(self._pmb_path, 1)
+    end
+    if #self._pmb_path == 0 then
+        self.object:set_velocity(vector.new(0, last_vel.y, 0))
+        self._pmb_to_pos = nil
+        return
+    end
+    local next_pos = self._pmb_path[1]
+    --minetest.log(dump(next_pos))
+    local dir = vector.normalize(vector.subtract(next_pos, p))
+    self.object:set_velocity(vector.offset(vector.multiply(dir, entdef._pmb_speed), 0, last_vel.y, 0))
+
+    self._pmb_last_pos = p
+end
+
+function pmb_entity_api.get_path(self, cost)
+    local p = self.object:get_pos()
+    if not self._pmb_path_timer then
+        self._pmb_path_timer = 70
+    end
+
+    if (not self._pmb_path or #self._pmb_path == 0) and self._pmb_path_timer > 70 then
+        if self._pmb_to_pos then
+            self._pmb_path = astar(p, self._pmb_to_pos, cost, nil)
+            self._pmb_path_timer = 0
+        end
+    end
+end
+
+function pmb_entity_api.do_states()
     if not cost then
         cost = pmb_entity_api.min_cost
     end
@@ -166,97 +278,29 @@ function pmb_entity_api.get_default_movement(callable, cost)
 
         local entdef = minetest.registered_entities[self.name]
 
-        local p = self.object:get_pos()
-        if not self._pmb_last_pos then
-            self._pmb_last_pos = p
+        if not self._state then
+            self._state = entdef._default_state
+            pmb_entity_api.set_my_animation(self, entdef._states[self._state].animation)
         end
-
-        if not self._pmb_stuck_timer then
-            self._pmb_stuck_timer = 0
-        end
-        if pmb_entity_api.min_cost_2d(self._pmb_last_pos, p) < 0.02 then
-            self._pmb_stuck_timer = self._pmb_stuck_timer + 1
-            --minetest.log(tostring(self._pmb_stuck_timer))
-        else
-            self._pmb_stuck_timer = 0
-        end
-        if self._pmb_stuck_timer > 70 then
-            self._pmb_path = nil
-            self._pmb_to_pos = nil
-            self._pmb_stuck_timer = 0
-        end
-
-        if not self._pmb_wander_timer then
-            self._pmb_wander_timer = 0
-        end
-        self._pmb_wander_timer = self._pmb_wander_timer + 1
 
         if not self._pmb_path_timer then
             self._pmb_path_timer = 0
         end
         self._pmb_path_timer = self._pmb_path_timer + 1
 
-        if not entdef._pmb_range then
-            entdef._pmb_range = 20
+
+        local new_state
+        if entdef._states[self._state].step then
+            new_state = entdef._states[self._state].step(self, dtime, moveresult)
         end
 
-        if not self._pmb_to_pos and entdef._pmb_wander and entdef._pmb_wander <= self._pmb_wander_timer then
-            local r = math.random() * entdef._pmb_range
-            local ang = math.random() * 6.29
-            self._pmb_to_pos = vector.new(r * math.cos(ang) + p.x, p.y, r * math.sin(ang) + p.z)
-            self._pmb_wander_timer = 0
-        end
-
-        if entdef._pmb_hostile and next(entdef._pmb_hostile) ~= nil then
-            if not self._pmb_target or vector.distance(self._pmb_target:get_pos(), p) > entdef._pmb_range then
-                self._pmb_target = nil
-                for _, obj in ipairs(minetest.get_objects_inside_radius(p, entdef._pmb_range)) do
-                    if obj ~= self.object and ((obj:get_luaentity() and entdef._pmb_hostile[obj:get_luaentity().name]) or
-                        (obj:is_player() and entdef._pmb_hostile["player"])) then
-                        self._pmb_target = obj
-                        break
-                    end
-                end
-            end
-            if self._pmb_target then
-                self._pmb_to_pos = self._pmb_target:get_pos()
-                if self._pmb_path_timer > 70 then
-                    self._pmb_path = nil
-                end
-            end
-        end
-
-        callable(self, dtime, moveresult)
-
-        if (not self._pmb_path or table.maxn(self._pmb_path) == 0) and self._pmb_path_timer > 70 then
-            --local ang = math.random()*6.28
-            if self._pmb_to_pos then
-                self._pmb_path = astar(p, self._pmb_to_pos, cost, nil)
-                self._pmb_path_timer = 0
-            end
+        if new_state then
+            self._state = new_state
+            pmb_entity_api.set_my_animation(self, entdef._states[self._state].animation)
         end
 
         local last_vel = self.object:get_velocity()
         self.object:set_velocity(vector.offset(last_vel, 0, -12 * dtime, 0))
-
-        if not self._pmb_path or table.maxn(self._pmb_path) == 0 then
-            self._pmb_to_pos = nil
-            return
-        end
-        if pmb_entity_api.min_cost_2d(p, self._pmb_path[1]) < 1.2 then
-            table.remove(self._pmb_path, 1)
-        end
-        if table.maxn(self._pmb_path) == 0 then
-            self.object:set_velocity(vector.new(0, last_vel.y, 0))
-            self._pmb_to_pos = nil
-            return
-        end
-        local next_pos = self._pmb_path[1]
-        --minetest.log(dump(next_pos))
-        local dir = vector.normalize(vector.subtract(next_pos, p))
-        self.object:set_velocity(vector.offset(vector.multiply(dir, entdef._pmb_speed), 0, last_vel.y, 0))
-
-        self._pmb_last_pos = p
     end
 end
 
