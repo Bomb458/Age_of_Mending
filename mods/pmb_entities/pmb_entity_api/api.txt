@@ -19,6 +19,8 @@ A list of tables of the form:
     animation = "idle",
     step = function(step, dtime, moveresult) end
 }
+The step function should return nil if the current state should continue,
+and should return the name of another state to switch.
 
 _default_state: the initial state
 

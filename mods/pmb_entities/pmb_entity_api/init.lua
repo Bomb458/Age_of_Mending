@@ -294,7 +294,7 @@ function pmb_entity_api.do_states()
             new_state = entdef._states[self._state].step(self, dtime, moveresult)
         end
 
-        if new_state then
+        if new_state and entdef._states[new_state] then
             self._state = new_state
             pmb_entity_api.set_my_animation(self, entdef._states[self._state].animation)
         end
