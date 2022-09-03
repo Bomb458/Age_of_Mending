@@ -15,7 +15,8 @@ function pmb_rope.coil.throw(pos, direction)
   object:set_velocity(vector.multiply(direction, pmb_rope.coil.speed))
 end
 
-
+-- #TODO this should just call an appropriate function in the rope.lua instead of 
+-- implementing its own placement function
 function pmb_rope.coil.uncoil(self, pos)
   local itemstack = ItemStack(self._itemstack)
 
