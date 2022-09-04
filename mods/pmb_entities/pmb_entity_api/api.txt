@@ -31,6 +31,7 @@ _pmb_wander: The number of ticks between each time it wanders
 _pmb_range: The range it will wander to or track an entity to
 
 _pmb_hostile: Mob types that will be used as default second argument to get_target
+Use "player" to target players
 
 
 LuaEntity variables

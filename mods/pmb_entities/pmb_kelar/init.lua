@@ -10,8 +10,8 @@ minetest.register_entity("pmb_kelar:kelar", {
         collisionbox = {-0.3, -0.5, -0.3, 0.3, 1, 0.3},
         selectionbox = {-0.3, -0.5, -0.3, 0.3, 1, 0.3},
         pointable = true,
-        -- automatic_face_movement_dir = 90.0,
-        -- automatic_face_movement_max_rotation_per_sec = 360,
+        automatic_face_movement_dir = 90.0,
+        automatic_face_movement_max_rotation_per_sec = 360,
     },
 
 
@@ -60,10 +60,29 @@ minetest.register_entity("pmb_kelar:kelar", {
         lunge = {
             animation = "lunge",
             step = function(self, dtime, moveresult)
-                if not self._pmb_attack_time then self._pmb_attack_time = 1 end
+                if not self._pmb_to_pos then return "idle" end
+
+                if not self._pmb_attack_time then
+                    self._pmb_attack_time = 1
+
+                    --minetest.log(dump(self._pmb_to_pos)..dump(self.object:get_pos()))
+                    local goal_vec = vector.subtract(self._pmb_to_pos, self.object:get_pos())
+                    local x = math.sqrt(goal_vec.x^2+goal_vec.z^2)
+                    local basis = vector.normalize(vector.new(goal_vec.x, 0, goal_vec.z))
+                    local y = goal_vec.y
+                    local a = self._pmb_gravity/2
+
+                    local t = self._pmb_attack_time
+                    local xv = x/t
+                    local yv = (y+a*t*t)/t
+
+                    --minetest.log(tostring(yv)..dump(self.object:get_velocity()))
+
+                    self.object:set_velocity(vector.offset(vector.multiply(basis, xv), 0, yv, 0))
+                end
                 if self._pmb_attack_time > 0 then self._pmb_attack_time = self._pmb_attack_time - dtime end
 
-                pmb_entity_api.do_path(self, 3*self._pmb_speed)
+                --pmb_entity_api.do_path(self, 3*self._pmb_speed)
 
                 if self._pmb_attack_time <= 0 then
                     self._pmb_attack_time = nil
@@ -86,7 +105,7 @@ minetest.register_entity("pmb_kelar:kelar", {
     _animations = {
         idle = {frames={x=0, y=39}},
         charge = {frames={x=50, y=69}},
-        lunge = {frames={x=50, y=69}, speed = 72}
+        lunge = {frames={x=50, y=69}, speed = 48}
     },
     _pmb_wander = 3,
     _pmb_range = 20,

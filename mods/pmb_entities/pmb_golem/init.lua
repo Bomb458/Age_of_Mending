@@ -14,7 +14,7 @@ minetest.register_entity("pmb_golem:golem", {
         self.object:set_armor_groups({fleshy=70, cracky=100})
     end,
     _pmb_speed = 4,
-    _pmb_hostile = {players=1},
+    _pmb_hostile = {player=1},
     _animations = {
         idle = {frames={x=0, y=40}},
         charge = {frames={x=41, y=80}},
