@@ -159,20 +159,19 @@ function pmb_entity_api.min_cost(pos1, pos2)
 end
 
 function pmb_entity_api.get_target(self, targets)
-    local entdef = minetest.registered_entities[self.name]
     local p = self.object:get_pos()
 
     if not targets then
-        targets = entdef._pmb_hostile
+        targets = self._pmb_hostile
     end
 
-    if not entdef._pmb_range then
-        entdef._pmb_range = 20
+    if not self._pmb_range then
+        self._pmb_range = 20
     end
 
-    if not self._pmb_target or vector.distance(self._pmb_target:get_pos(), p) > entdef._pmb_range then
+    if not self._pmb_target or vector.distance(self._pmb_target:get_pos(), p) > self._pmb_range then
         self._pmb_target = nil
-        for _, obj in ipairs(minetest.get_objects_inside_radius(p, entdef._pmb_range)) do
+        for _, obj in ipairs(minetest.get_objects_inside_radius(p, self._pmb_range)) do
             if obj ~= self.object and ((obj:get_luaentity() and targets[obj:get_luaentity().name]) or
                 (obj:is_player() and targets["player"])) then
                 self._pmb_target = obj
@@ -195,15 +194,14 @@ function pmb_entity_api.get_wander(self, freq)
     self._pmb_wander_timer = self._pmb_wander_timer + 1
     if freq > self._pmb_wander_timer then return end
 
-    local entdef = minetest.registered_entities[self.name]
     local p = self.object:get_pos()
 
-    if not entdef._pmb_range then
-        entdef._pmb_range = 20
+    if not self._pmb_range then
+        self._pmb_range = 20
     end
 
     if not self._pmb_to_pos then
-        local r = math.random() * entdef._pmb_range
+        local r = math.random() * self._pmb_range
         local ang = math.random() * 6.29
         self._pmb_to_pos = vector.new(r * math.cos(ang) + p.x, p.y, r * math.sin(ang) + p.z)
         self._pmb_wander_timer = 0
@@ -212,10 +210,9 @@ end
 
 function pmb_entity_api.do_path(self, speed)
     local p = self.object:get_pos()
-    local entdef = minetest.registered_entities[self.name]
 
     if not speed then
-        speed = entdef._pmb_speed
+        speed = self._pmb_speed
     end
 
     if not self._pmb_stuck_timer then
@@ -284,15 +281,13 @@ function pmb_entity_api.do_states()
     end
     return function(self, dtime, moveresult)
 
-        local entdef = minetest.registered_entities[self.name]
-
         if not self._state then
-            if entdef._default_state then
-                self._state = entdef._default_state
+            if self._default_state then
+                self._state = self._default_state
             else
-                self._state, _ = next(entdef._states, nil)
+                self._state, _ = next(self._states, nil)
             end
-            pmb_entity_api.set_my_animation(self, entdef._states[self._state].animation)
+            pmb_entity_api.set_my_animation(self, self._states[self._state].animation)
         end
 
         if not self._pmb_path_timer then
@@ -302,13 +297,13 @@ function pmb_entity_api.do_states()
 
 
         local new_state
-        if entdef._states[self._state].step then
-            new_state = entdef._states[self._state].step(self, dtime, moveresult)
+        if self._states[self._state].step then
+            new_state = self._states[self._state].step(self, dtime, moveresult)
         end
 
-        if new_state and entdef._states[new_state] then
+        if new_state and self._states[new_state] then
             self._state = new_state
-            pmb_entity_api.set_my_animation(self, entdef._states[self._state].animation)
+            pmb_entity_api.set_my_animation(self, self._states[self._state].animation)
         end
 
         local last_vel = self.object:get_velocity()
@@ -318,7 +313,6 @@ end
 
 function pmb_entity_api.set_my_animation(self, animation_name, overrides, from_blacklist)
     local object = self.object
-    local entdef = minetest.registered_entities[self.name]
 
     if not overrides then overrides = {} end
 
@@ -328,7 +322,7 @@ function pmb_entity_api.set_my_animation(self, animation_name, overrides, from_b
     if type(from_blacklist) == "table" and from_blacklist[self._animation] then return false end
     -- stop if the animation isn't defined
 
-    local anim = entdef._animations[animation_name]
+    local anim = self._animations[animation_name]
     if not anim then return false end
 
     -- keep track of the animation

@@ -63,7 +63,7 @@ minetest.register_entity("pmb_kelar:kelar", {
                 if not self._pmb_attack_time then self._pmb_attack_time = 1 end
                 if self._pmb_attack_time > 0 then self._pmb_attack_time = self._pmb_attack_time - dtime end
 
-                pmb_entity_api.do_path(self, 3*minetest.registered_entities["pmb_kelar:kelar"]._pmb_speed)
+                pmb_entity_api.do_path(self, 3*self._pmb_speed)
 
                 if self._pmb_attack_time <= 0 then
                     self._pmb_attack_time = nil
