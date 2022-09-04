@@ -14,8 +14,14 @@ if true then
     pipe_box = {
         type = "connected",
         fixed = {
-            -pw, -pw, -pw,
-             pw,  pw,  pw
+            -- {
+            --     -pw*2,  pw-2/16, -pw*2,
+            --      pw*2,  pw,       pw*2
+            -- },
+            {
+                -pw, -pw, -pw,
+                 pw,  pw,  pw
+            },
         },
         connect_top = {
             -pw,  -0, -pw,
@@ -52,18 +58,20 @@ minetest.register_node('pmb_pipes:pipe', {
     sounds = pmb_sounds.default_wood(),
     paramtype2 = "facedir",
     drawtype = "nodebox",
-    node_box = pipe_box1,
+    node_box = pipe_box,
     connects_to = { "group:pipe", "group:storage", "group:chest" },
     collision_box = pipe_box1,
     selection_box = pipe_box1,
     after_place_node = function(pos, placer, itemstack, pointed_thing)
         pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing)
         -- local meta = minetest.get_meta(pos)
-        pmb_pipes.set_meta_vector(pos, pointed_thing.under)
+        local dir = vector.subtract(pos, pointed_thing.under)
+        pmb_pipes.set_meta_vector(pos, dir)
     end,
     on_timer = function(pos, elapsed)
         local meta = minetest.get_meta(pos)
-        local to_pos = pmb_pipes.get_meta_vector(pos)
+        local to_pos = vector.multiply(pmb_pipes.get_meta_vector(pos), -1)
+        to_pos = vector.add(pos, to_pos)
         pmb_pipes.move_item_to(pos, to_pos)
         return true
     end,
@@ -75,7 +83,7 @@ minetest.register_node('pmb_pipes:pipe', {
             pmb_inventory.player.get_formspec({x=0,y=3.5}))
         meta:set_string("infotext", "pipe");
         local inv = meta:get_inventory()
-        inv:set_size("main", 10*3)
+        inv:set_size("main", 1)
         minetest.get_node_timer(pos):start(1.0)
     end,
         on_destruct = function(pos)
