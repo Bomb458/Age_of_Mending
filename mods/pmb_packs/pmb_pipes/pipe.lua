@@ -1,0 +1,84 @@
+
+local pipe_box1 = nil
+local pipe_box = nil
+if true then
+    local pw = 3/16 -- width
+    local pl = 8/16 -- length
+    pipe_box1 = {
+        type = "fixed",
+        fixed = {
+            -pw, -pw, -pw,
+             pw,  pw,  pw
+        },
+    }
+    pipe_box = {
+        type = "connected",
+        fixed = {
+            -pw, -pw, -pw,
+             pw,  pw,  pw
+        },
+        connect_top = {
+            -pw,  -0, -pw,
+             pw,  pl,  pw
+        },
+        connect_bottom = {
+            -pw, -pl, -pw,
+             pw,   0,  pw
+        },
+        connect_front = {
+            -pw, -pw, -pl,
+             pw,  pw,  0
+        },
+        connect_left = {
+            -pl, -pw, -pw,
+              0,  pw,  pw
+        },
+        connect_back = {
+            -pw, -pw, -0,
+             pw,  pw,  pl
+        },
+        connect_right = {
+             -0, -pw, -pw,
+             pl,  pw,  pw
+        },
+    }
+end
+
+
+minetest.register_node('pmb_pipes:pipe', {
+    description = "Storage pipe",
+    groups = { dig_immediate = 3, choppy = 1, solid = 1, suffocates = 0, pipe = 1},
+    tiles = {"pmb_pipes_pipe.png"},
+    sounds = pmb_sounds.default_wood(),
+    paramtype2 = "facedir",
+    drawtype = "nodebox",
+    node_box = pipe_box1,
+    connects_to = { "group:pipe", "group:storage", "group:chest" },
+    collision_box = pipe_box1,
+    selection_box = pipe_box1,
+    after_place_node = function(pos, placer, itemstack, pointed_thing)
+        pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing)
+        -- local meta = minetest.get_meta(pos)
+        pmb_pipes.set_meta_vector(pos, pointed_thing.under)
+    end,
+    on_timer = function(pos, elapsed)
+        local meta = minetest.get_meta(pos)
+        local to_pos = pmb_pipes.get_meta_vector(pos)
+        pmb_pipes.move_item_to(pos, to_pos)
+        return true
+    end,
+    on_construct = function(pos)
+        local meta = minetest.get_meta(pos)
+        meta:set_string("formspec",
+            "size[10,8]"..
+            "list[context;main;0,0;1,1;]"..
+            pmb_inventory.player.get_formspec({x=0,y=3.5}))
+        meta:set_string("infotext", "pipe");
+        local inv = meta:get_inventory()
+        inv:set_size("main", 10*3)
+        minetest.get_node_timer(pos):start(1.0)
+    end,
+        on_destruct = function(pos)
+        pmb_inventory.drop_contents(pos)
+    end
+})
