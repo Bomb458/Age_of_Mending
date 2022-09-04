@@ -276,9 +276,6 @@ function pmb_entity_api.get_path(self, cost)
 end
 
 function pmb_entity_api.do_states()
-    if not cost then
-        cost = pmb_entity_api.min_cost
-    end
     return function(self, dtime, moveresult)
 
         if not self._state then
