@@ -7,7 +7,7 @@ if true then
     pipe_box1 = {
         type = "fixed",
         fixed = {
-            -pw, -pw, -pw,
+            -pw, -pl, -pw,
              pw,  pw,  pw
         },
     }
@@ -56,6 +56,8 @@ minetest.register_node('pmb_pipes:pipe', {
     groups = { dig_immediate = 3, choppy = 1, solid = 1, suffocates = 0, pipe = 1},
     tiles = {"pmb_pipes_pipe.png"},
     sounds = pmb_sounds.default_wood(),
+    paramtype = "light",
+    sunlight_propagates = true,
     paramtype2 = "facedir",
     drawtype = "nodebox",
     node_box = pipe_box,
@@ -69,7 +71,6 @@ minetest.register_node('pmb_pipes:pipe', {
         pmb_pipes.set_meta_vector(pos, dir)
     end,
     on_timer = function(pos, elapsed)
-        local meta = minetest.get_meta(pos)
         local to_pos = vector.multiply(pmb_pipes.get_meta_vector(pos), -1)
         to_pos = vector.add(pos, to_pos)
         pmb_pipes.move_item_to(pos, to_pos)
