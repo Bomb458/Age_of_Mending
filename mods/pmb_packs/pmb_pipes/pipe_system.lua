@@ -19,8 +19,14 @@ function pmb_pipes.move_item_to(from_pos, to_pos)
         return false
     end
 
-    itemstack = to_inv:add_item("main", itemstack)
-    from_inv:set_stack("main", 1, itemstack)
+    local newstack = ItemStack(itemstack)
+    from_inv:set_stack("main", 1, nil)
+    minetest.after(0.1, function ()
+        newstack = to_inv:add_item("main", newstack)
+        if newstack:get_count() ~= 0 then
+            minetest.add_item(to_pos, newstack)
+        end
+    end)
 
     -- show the items moving for debug
     minetest.add_particle({
