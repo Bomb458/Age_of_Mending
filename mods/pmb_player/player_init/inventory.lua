@@ -1,0 +1,19 @@
+
+
+player_init.inventory = {
+  width = 10,
+  height = 4,
+}
+player_init.inventory.size = player_init.inventory.width * player_init.inventory.height
+
+-- set the formspec size
+pmb_inventory.player.set_size(player_init.inventory.width, player_init.inventory.height)
+
+local formspec = pmb_inventory.player.get_craft_menu()
+
+minetest.register_on_joinplayer(function(player)
+  player:hud_set_hotbar_itemcount(10)
+  player:set_inventory_formspec(formspec)
+  local inv = player:get_inventory()
+  inv:set_size("main", player_init.inventory.size)
+end)

@@ -111,14 +111,3 @@ function pmb_util.rotate_to_any_walkable(pos)
   end
 end
 
-
-function pmb_util.has_adjacent(pos, group)
-  local count = 0
-  for i, offset in pairs(adjacent) do
-    local p = vector.add(pos, offset)
-    if minetest.get_item_group(minetest.get_node(p).name, group) ~= 0 then
-      count = count + 1
-    end
-  end
-  return count
-end

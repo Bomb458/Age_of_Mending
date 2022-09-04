@@ -15,8 +15,9 @@ function pmb_rope.coil.throw(pos, direction)
   object:set_velocity(vector.multiply(direction, pmb_rope.coil.speed))
 end
 
-
-function pmb_rope.coil.uncoil(self, dtime, pos)
+-- #TODO this should just call an appropriate function in the rope.lua instead of 
+-- implementing its own placement function
+function pmb_rope.coil.uncoil(self, pos)
   local itemstack = ItemStack(self._itemstack)
 
   local collide_node = minetest.get_node(pos)
@@ -25,7 +26,7 @@ function pmb_rope.coil.uncoil(self, dtime, pos)
   or (not minetest.registered_nodes[below_node.name].buildable_to
   and minetest.get_item_group(below_node.name, "rope") == 0) then
     minetest.add_item(pos, itemstack)
-    minetest.log("rope coil hit the floor")
+    -- minetest.log("rope coil hit the floor")
     return ItemStack()
   end
 
@@ -36,7 +37,6 @@ function pmb_rope.coil.uncoil(self, dtime, pos)
   and minetest.get_item_group(above_node.name, "rope") == 0
   and collide_node.name ~= "pmb_rope:rope" then
     minetest.set_node(pos, {name="pmb_rope:rope_anchor"})
-    -- pmb_util.rotate_to_any_walkable(pos)
     -- set the offset so it doesn't dig the anchor
     i = 1
   end
@@ -45,7 +45,7 @@ function pmb_rope.coil.uncoil(self, dtime, pos)
     local p = vector.offset(pos, 0, -i, 0)
     local placenode = minetest.get_node(p)
     if minetest.registered_nodes[placenode.name].walkable then
-      minetest.add_item(p, itemstack)
+      minetest.add_item(vector.offset(p, 0, 1.2, 0), itemstack)
       return ItemStack()
     elseif placenode.name == "air"
     or minetest.registered_nodes[placenode.name].buildable_to then
@@ -97,7 +97,7 @@ minetest.register_entity("pmb_rope:rope_coil_ENTITY", {
       if minetest.get_node(self._last_pos).name == "air"
       or minetest.registered_nodes[minetest.get_node(self._last_pos).name].buildable_to
       or minetest.get_item_group(minetest.get_node(self._last_pos).name, "rope") ~= 0 then
-        pmb_rope.coil.uncoil(self, dtime, self._last_pos)
+        pmb_rope.coil.uncoil(self, self._last_pos)
         self.object:remove()
       end
     end

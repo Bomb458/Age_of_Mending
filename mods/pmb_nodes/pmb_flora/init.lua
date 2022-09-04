@@ -9,4 +9,6 @@ pmb_flora = {}
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "mushrooms.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "grass.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "flowers.lua")
+
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "flax.lua")
+dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "potato.lua")
