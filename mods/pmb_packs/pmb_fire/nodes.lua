@@ -90,6 +90,11 @@ minetest.register_abm({
       if below.name == "pmb_wood:hot_coals" and math.random() < 0.6 then
         minetest.set_node(vector.offset(pos, 0, -1, 0), {name = "pmb_fire:fire"})
         minetest.dig_node(pos)
+      elseif minetest.get_item_group(below.name, "wood_log") == 0
+      and below.name ~= "pmb_wood:charcoal_block"
+      and math.random() < 0.7 then
+        minetest.set_node(vector.offset(pos, 0, -1, 0), {name = "pmb_fire:fire"})
+        minetest.dig_node(pos)
       else
         minetest.set_node(vector.offset(pos, 0, -1, 0), {name = "pmb_wood:hot_coals"}) -- pmb_wood:charcoal_block
       end
