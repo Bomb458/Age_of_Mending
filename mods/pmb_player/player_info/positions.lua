@@ -1,6 +1,6 @@
 
 
-local nodes_to_check = {
+player_info.nodes_to_check = {
   feet = vector.new(0,   0,    0),
   head = vector.new(0,   1.5,  0),
   below = vector.new(0, -0.05, 0),
@@ -10,7 +10,7 @@ local nodes_to_check = {
 function player_info.positions_on_step(player, dtime)
   local name = player:get_player_name()
   local pos = player:get_pos()
-  for node, vect in pairs(nodes_to_check) do
+  for node, vect in pairs(player_info.nodes_to_check) do
     player_info[name].nodes[node] = minetest.get_node(vector.add(pos, vect)).name
   end
 
