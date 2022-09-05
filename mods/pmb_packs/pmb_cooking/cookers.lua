@@ -1,24 +1,29 @@
 
 
--- on_rightclick to take items out of the cooker
-function pmb_cooking.cooker_give_item(pos, node, clicker, itemstack, pointed_thing)
+function  pmb_cooking.cooker_give_item(pos, itemstack)
     minetest.get_node_timer(pos):start(1.0)
+    local node = minetest.get_node(pos)
     local self = minetest.registered_nodes[node.name]
     if not pmb_cooking.get_recipe(itemstack:get_name(), self._cook_group(pos)) then
-    return itemstack
+        return itemstack
     end
 
     local meta = minetest.get_meta(pos)
     local inv = meta:get_inventory()
 
-
     local result = inv:add_item("input", ItemStack(itemstack:get_name()))
     if not result:is_empty() then
-    return itemstack
+        return itemstack
     else
-    itemstack:take_item()
-    return itemstack
+        itemstack:take_item()
+        return itemstack
     end
+end
+
+
+-- on_rightclick to take items out of the cooker
+function pmb_cooking.cooker_give_item(pos, node, clicker, itemstack, pointed_thing)
+    return pmb_cooking.cooker_give_item(pos, itemstack)
 end
 
 -- on_punch
