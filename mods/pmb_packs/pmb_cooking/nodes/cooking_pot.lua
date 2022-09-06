@@ -16,10 +16,18 @@ minetest.register_node('pmb_cooking:pot', {
 	collision_box = pot_size,
 	selection_box = pot_size,
   _on_node_update = function(pos, cause, user, count)
-    minetest.get_node_timer(pos):start(1.0)
+    local timer = minetest.get_node_timer(pos)
+    if not timer:is_started() then
+        timer:start(1.0)
+    end
   end,
   _on_cook = function(pos, node)
-    for x=0, 10 do
+    for x=0, 3 do
+      minetest.sound_play("pmb_cooking_finished_boil", {
+        gain = 0.05,
+        pos = pos,
+        max_hear_distance = 5,
+      })
       minetest.add_particle({
         pos = vector.offset(pos, math.random()-0.5, math.random()-0.5, math.random()-0.5),
         velocity = vector.new(0,math.random(),0),
@@ -30,16 +38,11 @@ minetest.register_node('pmb_cooking:pot', {
         texture = "pmb_cooking_particle_finished_cooking.png^[colorize:#ffffff55:200",
         glow = 14,
       })
-      minetest.sound_play("pmb_cooking_finished_boil", {
-        gain = 0.05,
-        pos = pos,
-        max_hear_distance = 5,
-      })
     end
   end,
   _cook_group = function(pos)
     local below = minetest.get_node(vector.offset(pos, 0, -1, 0))
-    if  minetest.get_item_group(below.name, "fire") ~= 0 then
+    if minetest.get_item_group(below.name, "fire") ~= 0 then
       return "cooker_boil"
     elseif minetest.get_item_group(below.name, "melter") ~= 0
     or minetest.get_item_group(below.name, "lava") ~= 0 then
