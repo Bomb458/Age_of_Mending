@@ -54,7 +54,7 @@ end
 minetest.register_node('pmb_pipes:pipe', {
     description = "Storage pipe",
     groups = { dig_immediate = 3, choppy = 1, solid = 1, suffocates = 0, pipe = 1},
-    tiles = {"pmb_pipes_pipe.png"},
+    tiles = {"pmb_pipes_siphon.png", "pmb_pipes_siphon.png", "pmb_pipes_pipe.png"},
     sounds = pmb_sounds.default_wood(),
     paramtype = "light",
     sunlight_propagates = true,
