@@ -1,0 +1,113 @@
+
+local pipe_box1 = nil
+local pipe_box = nil
+if true then
+    local pw = 3/16 -- width
+    local pl = 8/16 -- length
+    pipe_box1 = {
+        type = "fixed",
+        fixed = {
+            -pw, -pl, -pw,
+             pw,  pw,  pw
+        },
+    }
+    pipe_box = {
+        type = "connected",
+        fixed = {
+            -- {
+            --     -pw*2,  pw-2/16, -pw*2,
+            --      pw*2,  pw,       pw*2
+            -- },
+            {
+                -pw, -pw, -pw,
+                 pw,  pw,  pw
+            },
+        },
+        connect_top = {
+            -pw,  -0, -pw,
+             pw,  pl,  pw
+        },
+        connect_bottom = {
+            -pw, -pl, -pw,
+             pw,   0,  pw
+        },
+        connect_front = {
+            -pw, -pw, -pl,
+             pw,  pw,  0
+        },
+        connect_left = {
+            -pl, -pw, -pw,
+              0,  pw,  pw
+        },
+        connect_back = {
+            -pw, -pw, -0,
+             pw,  pw,  pl
+        },
+        connect_right = {
+             -0, -pw, -pw,
+             pl,  pw,  pw
+        },
+    }
+end
+
+local function fix_formspec(pos)
+    local meta = minetest.get_meta(pos)
+    meta:set_string("formspec",
+        "size[10,6.5]"..
+        "list[context;main;4.5,0.5;1,1;]"..
+        pmb_inventory.player.get_formspec({x=0,y=2}))
+    meta:set_string("infotext", "Pipe");
+    local inv = meta:get_inventory()
+    inv:set_size("main", 1)
+end
+
+minetest.register_node('pmb_pipes:pipe', {
+    description = "Item pipe",
+    groups = { dig_immediate = 3, choppy = 1, solid = 1, suffocates = 0, pipe = 1},
+    tiles = {"pmb_pipes_siphon.png", "pmb_pipes_siphon.png", "pmb_pipes_pipe.png"},
+    sounds = pmb_sounds.default_wood(),
+    paramtype = "light",
+    sunlight_propagates = true,
+    paramtype2 = "facedir",
+    drawtype = "nodebox",
+    node_box = pipe_box,
+    connects_to = { "group:pipe", "group:storage", "group:chest", "group:cooker" },
+    collision_box = pipe_box1,
+    selection_box = pipe_box1,
+    after_place_node = function(pos, placer, itemstack, pointed_thing)
+        pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing)
+        -- tell the game what node it's pointing into
+        local dir = vector.subtract(pos, pointed_thing.under)
+        pmb_pipes.set_meta_vector(pos, dir)
+    end,
+    on_timer = function(pos, elapsed)
+        local to_pos = vector.multiply(pmb_pipes.get_meta_vector(pos), -1)
+        to_pos = vector.add(pos, to_pos)
+        minetest.after(0.01, pmb_pipes.move_item_to, pos, to_pos, pmb_pipes.item_move_count)
+        return true
+    end,
+    on_construct = function(pos)
+        -- set up the formspec and stuff
+        fix_formspec(pos)
+        -- start the timer
+        minetest.get_node_timer(pos):start(1.0)
+    end,
+        on_destruct = function(pos)
+        pmb_inventory.drop_contents(pos)
+    end,
+    _on_node_update = function(pos)
+        fix_formspec(pos)
+    end,
+})
+
+if true then
+    local s = "pmb_items:copper_sheet"
+    minetest.register_craft({
+        output = "pmb_pipes:pipe 8",
+        recipe = {
+            {"", s, ""},
+            { s, "",s},
+            {"", s, ""},
+        },
+    })
+end

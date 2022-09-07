@@ -55,6 +55,9 @@ minetest.register_node('pmb_cooking:anvil', {
   after_place_node = function(pos, placer, itemstack, pointed_thing)
     return pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false})
   end,
+  _on_input_item = function(pos, itemstack)
+    return pmb_cooking.cooker_offer_item(pos, itemstack)
+  end,
 })
 
 

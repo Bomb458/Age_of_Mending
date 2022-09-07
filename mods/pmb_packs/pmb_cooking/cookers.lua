@@ -11,6 +11,7 @@ end
 
 
 function  pmb_cooking.cooker_offer_item(pos, itemstack)
+    if not itemstack then return itemstack end
     local timer = minetest.get_node_timer(pos)
     if not timer:is_started() then
         timer:start(1.0)
@@ -88,9 +89,10 @@ function pmb_cooking.cooker_node_timer(pos, elapsed)
 
     local recipe = pmb_cooking.get_recipe(itemstack:get_name(), cook_group)
     local timer_elapsed = meta:get_int("timer_elapsed") or 0
+    timer_elapsed = timer_elapsed + 1
 
     if recipe then
-        meta:set_int("timer_elapsed", timer_elapsed + 1)
+        meta:set_int("timer_elapsed", timer_elapsed)
     end
 
     if (not recipe or not recipe.cook_time)

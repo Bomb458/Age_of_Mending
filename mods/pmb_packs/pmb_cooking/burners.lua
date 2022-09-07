@@ -1,7 +1,8 @@
 
 
 function pmb_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thing)
-  local wielditem = clicker:get_wielded_item():get_name()
+  local wielditem = itemstack:get_name()
+  if not node then node = minetest.get_node(pos) end
 
   -- figure out if this node is active or not
   local active_name, inactive_name

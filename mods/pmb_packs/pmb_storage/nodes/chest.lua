@@ -8,7 +8,7 @@ local formspec = [[
 
 minetest.register_node('pmb_storage:chest', {
   description = "Storage chest",
-  groups = { oddly_breakable_by_hand = 2, choppy = 1, solid = 1, suffocates = 0, wood = 1, item_wooden_chest = 1, },
+  groups = { oddly_breakable_by_hand = 2, choppy = 1, solid = 1, suffocates = 0, wood = 1, item_wooden_chest = 1, storage = 1, chest = 1 },
   tiles = {"pmb_storage_chest.png"},
   mesh = "pmb_storage_chest.b3d",
   drawtype = "mesh",

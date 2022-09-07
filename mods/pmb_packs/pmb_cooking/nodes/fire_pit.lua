@@ -21,6 +21,9 @@ minetest.register_node('pmb_cooking:fire_pit', {
       gain = 0.3,
     },
   },
+  _on_input_item = function(pos, itemstack)
+    return pmb_cooking.activate_burner(pos, nil, nil, itemstack, nil)
+  end,
 })
 
 minetest.register_abm({
@@ -113,7 +116,10 @@ minetest.register_node('pmb_cooking:fire_pit_active', {
 
   on_destruct = function(pos)
     return pmb_cooking.stop_node_sound(pos)
-  end
+  end,
+  _on_input_item = function(pos, itemstack)
+    return pmb_cooking.activate_burner(pos, nil, nil, itemstack, nil)
+  end,
 })
 
 
