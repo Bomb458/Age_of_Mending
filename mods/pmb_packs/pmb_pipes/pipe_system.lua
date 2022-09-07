@@ -9,9 +9,9 @@ function pmb_pipes.is_in_filter(itemname, filter)
     return false
 end
 
-function pmb_pipes.get_first_stack(from_inv, filter)
-    for i=1, from_inv:get_size("main") do
-        local istack = from_inv:get_stack("main", i)
+function pmb_pipes.get_first_stack(from_inv, invname, filter)
+    for i=1, from_inv:get_size(invname) do
+        local istack = from_inv:get_stack(invname, i)
         if (not istack:is_empty())
         and ((not filter) or (filter
             and pmb_pipes.is_in_filter(istack:get_name(), filter))) then
@@ -27,13 +27,21 @@ function pmb_pipes.move_item_to(from_pos, to_pos, amount, options)
     -- node coming from
     local from_meta = minetest.get_meta(from_pos)
     local from_inv = from_meta:get_inventory()
-    if from_inv:is_empty("main") then return false end
+    local invname = "main"
+    if (not from_inv:is_empty("main")) then
+        invname = "main"
+    elseif (not from_inv:is_empty("output")) then
+        invname = "output"
+    else
+        return false
+    end
+
     if not amount then amount = 1 end
 
     -- get the first stack and it's location
-    local index = pmb_pipes.get_first_stack(from_inv, options.filter)
+    local index = pmb_pipes.get_first_stack(from_inv, invname, options.filter)
     if not index then return false end
-    local itemstack = from_inv:get_stack("main", index)
+    local itemstack = from_inv:get_stack(invname, index)
     -- going to
     local to_meta = minetest.get_meta(to_pos)
     local to_inv = to_meta:get_inventory()
@@ -47,12 +55,12 @@ function pmb_pipes.move_item_to(from_pos, to_pos, amount, options)
 
     if to_node_def._on_input_item then
         newstack = to_node_def._on_input_item(to_pos, newstack)
-        from_inv:set_stack("main", index, oldstack)
+        from_inv:set_stack(invname, index, oldstack)
         if newstack:get_count() > 0 then
-            from_inv:add_item("main", newstack)
+            from_inv:add_item(invname, newstack)
         end
     elseif to_inv:room_for_item("main", newstack) then
-        from_inv:set_stack("main", index, oldstack)
+        from_inv:set_stack(invname, index, oldstack)
         minetest.after(0.001, function ()
             newstack = to_inv:add_item("main", newstack)
             if newstack:get_count() ~= 0 then
