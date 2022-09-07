@@ -76,7 +76,7 @@ minetest.register_node('pmb_pipes:siphon', {
         local from_pos = vector.multiply(pmb_pipes.get_meta_vector(pos), 1)
         to_pos = vector.add(pos, to_pos)
         from_pos = vector.add(pos, from_pos)
-        pmb_pipes.move_item_to(from_pos, to_pos)
+        pmb_pipes.move_item_to(from_pos, to_pos, pmb_pipes.item_move_count)
         return true
     end,
     on_construct = function(pos)

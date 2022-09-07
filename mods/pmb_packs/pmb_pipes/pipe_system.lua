@@ -10,11 +10,12 @@ function pmb_pipes.get_first_stack(from_inv)
 end
 
 
-function pmb_pipes.move_item_to(from_pos, to_pos)
+function pmb_pipes.move_item_to(from_pos, to_pos, amount)
     -- node coming from
     local from_meta = minetest.get_meta(from_pos)
     local from_inv = from_meta:get_inventory()
     if from_inv:is_empty("main") then return false end
+    if not amount then amount = 1 end
 
     -- get the first stack and it's location
     local index = pmb_pipes.get_first_stack(from_inv)
@@ -25,13 +26,20 @@ function pmb_pipes.move_item_to(from_pos, to_pos)
     local to_node_def = minetest.registered_nodes[minetest.get_node(to_pos).name]
 
     local newstack = ItemStack(itemstack)
+    local oldstack = ItemStack(itemstack)
+    local take = math.min(oldstack:get_count(), amount)
+    newstack:set_count(take)
+    oldstack:set_count(oldstack:get_count() - take)
 
     if to_node_def._on_input_item then
         newstack = to_node_def._on_input_item(to_pos, newstack)
-        from_inv:set_stack("main", index, newstack)
-    elseif to_inv:room_for_item("main", itemstack) then
-        from_inv:set_stack("main", index, nil)
-        minetest.after(0.1, function ()
+        from_inv:set_stack("main", index, oldstack)
+        if newstack:get_count() > 0 then
+            from_inv:add_item("main", newstack)
+        end
+    elseif to_inv:room_for_item("main", newstack) then
+        from_inv:set_stack("main", index, oldstack)
+        minetest.after(0.001, function ()
             newstack = to_inv:add_item("main", newstack)
             if newstack:get_count() ~= 0 then
                 minetest.add_item(to_pos, newstack)

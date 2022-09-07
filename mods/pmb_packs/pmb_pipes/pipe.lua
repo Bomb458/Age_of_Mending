@@ -73,7 +73,7 @@ minetest.register_node('pmb_pipes:pipe', {
     on_timer = function(pos, elapsed)
         local to_pos = vector.multiply(pmb_pipes.get_meta_vector(pos), -1)
         to_pos = vector.add(pos, to_pos)
-        pmb_pipes.move_item_to(pos, to_pos)
+        pmb_pipes.move_item_to(pos, to_pos, pmb_pipes.item_move_count)
         return true
     end,
     on_construct = function(pos)
