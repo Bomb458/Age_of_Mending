@@ -1,16 +1,29 @@
 
 
-function pmb_pipes.get_first_stack(from_inv)
+function pmb_pipes.is_in_filter(itemname, filter)
+    for _, catch in pairs(filter) do
+        if itemname == catch or minetest.get_item_group(itemname, catch) ~= 0 then
+            return true
+        end
+    end
+    return false
+end
+
+function pmb_pipes.get_first_stack(from_inv, filter)
     for i=1, from_inv:get_size("main") do
-        if not from_inv:get_stack("main", i):is_empty() then
-            -- minetest.log("stack index "..i)
+        local istack = from_inv:get_stack("main", i)
+        if (not istack:is_empty())
+        and ((not filter) or (filter
+            and pmb_pipes.is_in_filter(istack:get_name(), filter))) then
             return i
         end
     end
+    return false
 end
 
 
-function pmb_pipes.move_item_to(from_pos, to_pos, amount)
+function pmb_pipes.move_item_to(from_pos, to_pos, amount, options)
+    options = options or {}
     -- node coming from
     local from_meta = minetest.get_meta(from_pos)
     local from_inv = from_meta:get_inventory()
@@ -18,7 +31,8 @@ function pmb_pipes.move_item_to(from_pos, to_pos, amount)
     if not amount then amount = 1 end
 
     -- get the first stack and it's location
-    local index = pmb_pipes.get_first_stack(from_inv)
+    local index = pmb_pipes.get_first_stack(from_inv, options.filter)
+    if not index then return false end
     local itemstack = from_inv:get_stack("main", index)
     -- going to
     local to_meta = minetest.get_meta(to_pos)

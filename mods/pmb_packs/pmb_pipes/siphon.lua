@@ -51,6 +51,20 @@ if true then
     }
 end
 
+local function get_filter(pos)
+    local meta = minetest.get_meta(pos)
+    local inv = meta:get_inventory()
+    local out = {}
+    local size = inv:get_size("filter")
+    for i=1, size do
+        local stack = inv:get_stack("filter", i)
+        if not stack:is_empty() then
+            out[#out+1] = stack:get_name()
+        end
+    end
+    return out
+end
+
 
 minetest.register_node('pmb_pipes:siphon', {
     description = "Storage siphon",
@@ -76,19 +90,22 @@ minetest.register_node('pmb_pipes:siphon', {
         local from_pos = vector.multiply(pmb_pipes.get_meta_vector(pos), 1)
         to_pos = vector.add(pos, to_pos)
         from_pos = vector.add(pos, from_pos)
-        pmb_pipes.move_item_to(from_pos, to_pos, pmb_pipes.item_move_count)
+        local filter = get_filter(pos)
+        if #filter == 0 then filter = nil end
+        pmb_pipes.move_item_to(from_pos, to_pos, pmb_pipes.item_move_count, {filter = filter})
         return true
     end,
     on_construct = function(pos)
         -- set up the formspec and stuff
         local meta = minetest.get_meta(pos)
-        -- meta:set_string("formspec",
-        --     "size[10,8]"..
-        --     "list[context;main;0,0;1,1;]"..
-        --     pmb_inventory.player.get_formspec({x=0,y=3.5}))
+        meta:set_string("formspec",
+            "size[10,8]"..
+            "image[0,0;2,1;pmb_pipes_text_filter.png]"..
+            "list[context;filter;0,1;5,1;]"..
+            pmb_inventory.player.get_formspec({x=0,y=3.5}))
         meta:set_string("infotext", "Siphon");
-        -- local inv = meta:get_inventory()
-        -- inv:set_size("main", 1)
+        local inv = meta:get_inventory()
+        inv:set_size("filter", 5)
         -- start the timer
         minetest.get_node_timer(pos):start(1.0)
     end,

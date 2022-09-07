@@ -94,20 +94,20 @@ minetest.register_node('pmb_pipes:distributor', {
         from_pos = vector.add(pos, from_pos)
         local outputs = get_adjacent_outputs(pos, from_pos)
         for i=1, pmb_pipes.item_move_count*5 do
-            pmb_pipes.move_item_to(from_pos, outputs[i % (#outputs)+1], 1)
+            pmb_pipes.move_item_to(pos, outputs[i % (#outputs)+1], 1)
         end
         return true
     end,
     on_construct = function(pos)
         -- set up the formspec and stuff
         local meta = minetest.get_meta(pos)
-        -- meta:set_string("formspec",
-        --     "size[10,8]"..
-        --     "list[context;main;0,0;1,1;]"..
-        --     pmb_inventory.player.get_formspec({x=0,y=3.5}))
-        meta:set_string("infotext", "Siphon");
-        -- local inv = meta:get_inventory()
-        -- inv:set_size("main", 1)
+        meta:set_string("formspec",
+            "size[10,8]"..
+            "list[context;main;0,0;5,1;]"..
+            pmb_inventory.player.get_formspec({x=0,y=3.5}))
+        meta:set_string("infotext", "Distributor");
+        local inv = meta:get_inventory()
+        inv:set_size("main", 5)
         -- start the timer
         minetest.get_node_timer(pos):start(1.0)
     end,
