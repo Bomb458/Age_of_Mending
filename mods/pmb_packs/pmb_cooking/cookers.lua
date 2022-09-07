@@ -1,24 +1,44 @@
 
 
--- on_rightclick to take items out of the cooker
-function pmb_cooking.cooker_give_item(pos, node, clicker, itemstack, pointed_thing)
-    minetest.get_node_timer(pos):start(1.0)
+local function xyz(param)
+    return true
+end
+
+local function abc(param)
+    return true
+end
+
+
+
+function  pmb_cooking.cooker_offer_item(pos, itemstack)
+    local timer = minetest.get_node_timer(pos)
+    if not timer:is_started() then
+        timer:start(1.0)
+    end
+    local node = minetest.get_node(pos)
     local self = minetest.registered_nodes[node.name]
-    if not pmb_cooking.get_recipe(itemstack:get_name(), self._cook_group(pos)) then
-    return itemstack
+    local recipe = pmb_cooking.get_recipe(itemstack:get_name(), self._cook_group(pos))
+    if not recipe then
+        return itemstack
     end
 
     local meta = minetest.get_meta(pos)
     local inv = meta:get_inventory()
 
-
     local result = inv:add_item("input", ItemStack(itemstack:get_name()))
     if not result:is_empty() then
-    return itemstack
+        return itemstack
     else
-    itemstack:take_item()
-    return itemstack
+        itemstack:take_item()
+        return itemstack
     end
+    return itemstack
+end
+
+
+-- on_rightclick to take items out of the cooker
+function pmb_cooking.cooker_give_item(pos, node, clicker, itemstack, pointed_thing)
+    return pmb_cooking.cooker_offer_item(pos, itemstack)
 end
 
 -- on_punch
@@ -31,13 +51,13 @@ function pmb_cooking.cooker_take_item(pos, node, clicker, itemstack, pointed_thi
     -- take stuff from the inv and give to player
     local clicker_inv = clicker:get_inventory()
     if not inv:is_empty('output') then
-    output = clicker_inv:add_item('main', output)
-    inv:set_stack("output", 1, output)
-    return itemstack
+        output = clicker_inv:add_item('main', output)
+        inv:set_stack("output", 1, output)
+        return itemstack
     elseif not inv:is_empty('input') then
-    input = clicker_inv:add_item('main', input)
-    inv:set_stack("input", 1, input)
-    return itemstack
+        input = clicker_inv:add_item('main', input)
+        inv:set_stack("input", 1, input)
+        return itemstack
     end
 end
 
@@ -80,7 +100,11 @@ function pmb_cooking.cooker_node_timer(pos, elapsed)
         meta:set_int("timer_elapsed", 0)
     end
 
-    itemstack, cooked = pmb_cooking.cook(itemstack, cook_group, 1)
+    if recipe.cook_time == -1 then
+        itemstack, cooked = pmb_cooking.cook(itemstack, cook_group, 999)
+    else
+        itemstack, cooked = pmb_cooking.cook(itemstack, cook_group, 1)
+    end
 
     if cooked and inv:room_for_item("output", cooked) then
         has_cooked = true
@@ -89,13 +113,13 @@ function pmb_cooking.cooker_node_timer(pos, elapsed)
     if has_cooked then
         inv:add_item("output", cooked)
         inv:set_stack("input", 1, itemstack)
-        if itemstack:get_count() == 0 then
-            minetest.sound_play("pmb_cooking_finished_all", {
-            gain = 0.5,
-            pos = pos,
-            max_hear_distance = 5,
-            })
-        end
+        -- if itemstack:get_count() == 0 then
+        --     minetest.sound_play("pmb_cooking_finished_all", {
+        --     gain = 0.5,
+        --     pos = pos,
+        --     max_hear_distance = 5,
+        --     })
+        -- end
         node._on_cook(pos, node)
     end
     return true
@@ -109,5 +133,8 @@ function pmb_cooking.cooker_on_construct(pos)
     inv:set_size('input', 1)
     inv:set_size('output', 1)
     -- pmb_cooking.cooker_node_timer(pos, 0)
-    minetest.get_node_timer(pos):start(1.0)
+    local timer = minetest.get_node_timer(pos)
+    if not timer:is_started() then
+        timer:start(1.0)
+    end
 end

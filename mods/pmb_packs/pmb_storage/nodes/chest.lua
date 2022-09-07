@@ -31,3 +31,16 @@ minetest.register_node('pmb_storage:chest', {
     pmb_inventory.drop_contents(pos)
   end
 })
+
+
+if true then
+  local w = "group:planks"
+  minetest.register_craft({
+    output = "pmb_storage:chest",
+    recipe = {
+      {w, w, w},
+      {w,"", w},
+      {w, w, w},
+    },
+  })
+end
