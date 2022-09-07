@@ -35,6 +35,9 @@ minetest.register_node('pmb_cooking:furnace', {
   after_place_node = function(pos, placer, itemstack, pointed_thing)
     return pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false})
   end,
+  _on_input_item = function(pos, itemstack)
+    return pmb_cooking.activate_burner(pos, nil, nil, itemstack, nil)
+  end,
 })
 
 -- spawn particles
@@ -108,7 +111,10 @@ minetest.register_node('pmb_cooking:furnace_active', {
   end,
   on_destruct = function(pos)
     pmb_cooking.stop_node_sound(pos)
-  end
+  end,
+  _on_input_item = function(pos, itemstack)
+    return pmb_cooking.activate_burner(pos, nil, nil, itemstack, nil)
+  end,
 })
 
 

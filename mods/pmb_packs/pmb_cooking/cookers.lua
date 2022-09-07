@@ -11,6 +11,7 @@ end
 
 
 function  pmb_cooking.cooker_offer_item(pos, itemstack)
+    if not itemstack then return itemstack end
     local timer = minetest.get_node_timer(pos)
     if not timer:is_started() then
         timer:start(1.0)

@@ -3,7 +3,7 @@
 function pmb_pipes.get_first_stack(from_inv)
     for i=1, from_inv:get_size("main") do
         if not from_inv:get_stack("main", i):is_empty() then
-            minetest.log("stack index "..i)
+            -- minetest.log("stack index "..i)
             return i
         end
     end
@@ -22,19 +22,25 @@ function pmb_pipes.move_item_to(from_pos, to_pos)
     -- going to
     local to_meta = minetest.get_meta(to_pos)
     local to_inv = to_meta:get_inventory()
+    local to_node_def = minetest.registered_nodes[minetest.get_node(to_pos).name]
 
-    if not to_inv:room_for_item("main", itemstack) then
+    local newstack = ItemStack(itemstack)
+
+    if to_node_def._on_input_item then
+        newstack = to_node_def._on_input_item(to_pos, newstack)
+        from_inv:set_stack("main", index, newstack)
+    elseif to_inv:room_for_item("main", itemstack) then
+        from_inv:set_stack("main", index, nil)
+        minetest.after(0.1, function ()
+            newstack = to_inv:add_item("main", newstack)
+            if newstack:get_count() ~= 0 then
+                minetest.add_item(to_pos, newstack)
+            end
+        end)
+    else
         return false
     end
 
-    local newstack = ItemStack(itemstack)
-    from_inv:set_stack("main", index, nil)
-    minetest.after(0.1, function ()
-        newstack = to_inv:add_item("main", newstack)
-        if newstack:get_count() ~= 0 then
-            minetest.add_item(to_pos, newstack)
-        end
-    end)
 
     -- show the items moving for debug
     minetest.add_particle({
