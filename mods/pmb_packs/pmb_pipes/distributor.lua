@@ -1,56 +1,4 @@
 
-local pipe_box1 = nil
-local pipe_box = nil
-if true then
-    local pw = 8/16 -- width
-    local pl = 8/16 -- length
-    local pa = 4/16 -- length
-    pipe_box1 = {
-        type = "fixed",
-        fixed = {
-            -pa, -pa, -pa,
-             pa,  pa,  pa
-        },
-    }
-    pipe_box = {
-        type = "connected",
-        fixed = {
-            -- {
-            --     -pw*2,  pw-2/16, -pw*2,
-            --      pw*2,  pw,       pw*2
-            -- },
-            {
-                -pa, -pa, -pa,
-                 pa,  pa,  pa
-            },
-        },
-        connect_top = {
-            -pw,  pl-4/16, -pw,
-             pw,  pl,  pw
-        },
-        connect_bottom = {
-            -pw, -pl, -pw,
-             pw, -pl+4/16,  pw
-        },
-        connect_front = {
-            -pw, -pw, -pl,
-             pw,  pw, -pl+4/16
-        },
-        connect_left = {
-            -pl, -pw, -pw,
-            -pl+4/16,  pw,  pw
-        },
-        connect_back = {
-            -pw, -pw,  pl-4/16,
-             pw,  pw,  pl
-        },
-        connect_right = {
-             pl-4/16, -pw, -pw,
-             pl,  pw,  pw
-        },
-    }
-end
-
 local adjacent = {
     [0] = vector.new( 0,-1, 0),
     [1] = vector.new( 0, 1, 0),
@@ -83,7 +31,7 @@ local function fix_formspec(pos)
 end
 
 minetest.register_node('pmb_pipes:distributor', {
-    description = "Storage distributor",
+    description = "Item distributor",
     groups = { dig_immediate = 3, choppy = 1, solid = 1, suffocates = 0, pipe = 1, distributor = 1},
     tiles = {"pmb_pipes_distributor_back.png", "pmb_pipes_distributor_front.png", "pmb_pipes_distributor.png",},
     sounds = pmb_sounds.default_wood(),
@@ -118,3 +66,16 @@ minetest.register_node('pmb_pipes:distributor', {
         fix_formspec(pos)
     end,
 })
+
+if true then
+    local s = "pmb_items:copper_sheet"
+    local p = "pmb_pipes:pipe"
+    minetest.register_craft({
+        output = "pmb_pipes:distributor 2",
+        recipe = {
+            {"", p, ""},
+            { p,"", p},
+            {"", p, ""},
+        },
+    })
+end

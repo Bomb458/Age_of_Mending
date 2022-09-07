@@ -62,7 +62,7 @@ local function fix_formspec(pos)
 end
 
 minetest.register_node('pmb_pipes:pipe', {
-    description = "Storage pipe",
+    description = "Item pipe",
     groups = { dig_immediate = 3, choppy = 1, solid = 1, suffocates = 0, pipe = 1},
     tiles = {"pmb_pipes_siphon.png", "pmb_pipes_siphon.png", "pmb_pipes_pipe.png"},
     sounds = pmb_sounds.default_wood(),
@@ -99,3 +99,15 @@ minetest.register_node('pmb_pipes:pipe', {
         fix_formspec(pos)
     end,
 })
+
+if true then
+    local s = "pmb_items:copper_sheet"
+    minetest.register_craft({
+        output = "pmb_pipes:pipe 8",
+        recipe = {
+            {"", s, ""},
+            { s, "",s},
+            {"", s, ""},
+        },
+    })
+end
