@@ -4,10 +4,11 @@ local pipe_box = nil
 if true then
     local pw = 6/16 -- width
     local pl = 8/16 -- length
+    local pa = 4/16 -- length
     pipe_box1 = {
         type = "fixed",
         fixed = {
-            -pw, -pl, -pw,
+            -pw, -pw, -pw,
              pw,  pw,  pw
         },
     }
@@ -19,32 +20,32 @@ if true then
             --      pw*2,  pw,       pw*2
             -- },
             {
-                -pw, -pw, -pw,
-                 pw,  pw,  pw
+                -pa, -pa, -pa,
+                 pa,  pa,  pa
             },
         },
         connect_top = {
-            -pw,  -0, -pw,
+            -pw,  pl-4/16, -pw,
              pw,  pl,  pw
         },
         connect_bottom = {
             -pw, -pl, -pw,
-             pw,   0,  pw
+             pw, -pl+4/16,  pw
         },
         connect_front = {
             -pw, -pw, -pl,
-             pw,  pw,  0
+             pw,  pw, -pl+4/16
         },
         connect_left = {
             -pl, -pw, -pw,
-              0,  pw,  pw
+            -pl+4/16,  pw,  pw
         },
         connect_back = {
-            -pw, -pw, -0,
+            -pw, -pw,  pl-4/16,
              pw,  pw,  pl
         },
         connect_right = {
-             -0, -pw, -pw,
+             pl-4/16, -pw, -pw,
              pl,  pw,  pw
         },
     }
@@ -61,7 +62,7 @@ minetest.register_node('pmb_pipes:siphon', {
     paramtype2 = "facedir",
     drawtype = "nodebox",
     node_box = pipe_box,
-    connects_to = { "group:pipe", "group:storage", "group:chest" },
+    connects_to = { "group:pipe", "group:storage", "group:chest", "group:cooker" },
     collision_box = pipe_box1,
     selection_box = pipe_box1,
     after_place_node = function(pos, placer, itemstack, pointed_thing)

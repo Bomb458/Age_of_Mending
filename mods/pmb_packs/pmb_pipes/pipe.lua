@@ -61,7 +61,7 @@ minetest.register_node('pmb_pipes:pipe', {
     paramtype2 = "facedir",
     drawtype = "nodebox",
     node_box = pipe_box,
-    connects_to = { "group:pipe", "group:storage", "group:chest" },
+    connects_to = { "group:pipe", "group:storage", "group:chest", "group:cooker" },
     collision_box = pipe_box1,
     selection_box = pipe_box1,
     after_place_node = function(pos, placer, itemstack, pointed_thing)
