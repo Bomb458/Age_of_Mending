@@ -1,6 +1,13 @@
 
 
-
+function pmb_pipes.get_first_stack(from_inv)
+    for i=1, from_inv:get_size("main") do
+        if not from_inv:get_stack("main", i):is_empty() then
+            minetest.log("stack index "..i)
+            return i
+        end
+    end
+end
 
 
 function pmb_pipes.move_item_to(from_pos, to_pos)
@@ -9,8 +16,9 @@ function pmb_pipes.move_item_to(from_pos, to_pos)
     local from_inv = from_meta:get_inventory()
     if from_inv:is_empty("main") then return false end
 
-
-    local itemstack = from_inv:get_stack("main", 1)
+    -- get the first stack and it's location
+    local index = pmb_pipes.get_first_stack(from_inv)
+    local itemstack = from_inv:get_stack("main", index)
     -- going to
     local to_meta = minetest.get_meta(to_pos)
     local to_inv = to_meta:get_inventory()
@@ -20,7 +28,7 @@ function pmb_pipes.move_item_to(from_pos, to_pos)
     end
 
     local newstack = ItemStack(itemstack)
-    from_inv:set_stack("main", 1, nil)
+    from_inv:set_stack("main", index, nil)
     minetest.after(0.1, function ()
         newstack = to_inv:add_item("main", newstack)
         if newstack:get_count() ~= 0 then

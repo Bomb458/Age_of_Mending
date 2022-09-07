@@ -66,7 +66,7 @@ minetest.register_node('pmb_pipes:pipe', {
     selection_box = pipe_box1,
     after_place_node = function(pos, placer, itemstack, pointed_thing)
         pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing)
-        -- local meta = minetest.get_meta(pos)
+        -- tell the game what node it's pointing into
         local dir = vector.subtract(pos, pointed_thing.under)
         pmb_pipes.set_meta_vector(pos, dir)
     end,
@@ -77,14 +77,16 @@ minetest.register_node('pmb_pipes:pipe', {
         return true
     end,
     on_construct = function(pos)
+        -- set up the formspec and stuff
         local meta = minetest.get_meta(pos)
         meta:set_string("formspec",
             "size[10,8]"..
             "list[context;main;0,0;1,1;]"..
             pmb_inventory.player.get_formspec({x=0,y=3.5}))
-        meta:set_string("infotext", "pipe");
+        meta:set_string("infotext", "Pipe");
         local inv = meta:get_inventory()
         inv:set_size("main", 1)
+        -- start the timer
         minetest.get_node_timer(pos):start(1.0)
     end,
         on_destruct = function(pos)

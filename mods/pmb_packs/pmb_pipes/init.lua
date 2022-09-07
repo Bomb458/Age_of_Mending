@@ -5,3 +5,4 @@ pmb_pipes = {}
 
 dofile(mod_path .. DIR_DELIM .. "pipe_system.lua")
 dofile(mod_path .. DIR_DELIM .. "pipe.lua")
+dofile(mod_path .. DIR_DELIM .. "siphon.lua")
