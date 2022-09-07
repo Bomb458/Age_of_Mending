@@ -8,8 +8,8 @@ if true then
     pipe_box1 = {
         type = "fixed",
         fixed = {
-            -pw, -pw, -pw,
-             pw,  pw,  pw
+            -pa, -pa, -pa,
+             pa,  pa,  pa
         },
     }
     pipe_box = {
@@ -55,7 +55,7 @@ end
 minetest.register_node('pmb_pipes:siphon', {
     description = "Storage siphon",
     groups = { dig_immediate = 3, choppy = 1, solid = 1, suffocates = 0, pipe = 1, siphon = 1},
-    tiles = {"pmb_pipes_pipe.png"},
+    tiles = {"pmb_pipes_siphon.png", "pmb_pipes_siphon.png", "pmb_pipes_siphon_top.png", "pmb_pipes_siphon_top.png",},
     sounds = pmb_sounds.default_wood(),
     paramtype = "light",
     sunlight_propagates = true,
