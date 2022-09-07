@@ -65,6 +65,18 @@ local function get_filter(pos)
     return out
 end
 
+local function fix_formspec(pos)
+    -- set up the formspec and stuff
+    local meta = minetest.get_meta(pos)
+    meta:set_string("formspec",
+        "size[10,7]"..
+        "image[4,0;2,1;pmb_pipes_text_filter.png]"..
+        "list[context;filter;2.5,1;5,1;]"..
+        pmb_inventory.player.get_formspec({x=0,y=2.5}))
+    meta:set_string("infotext", "Siphon");
+    local inv = meta:get_inventory()
+    inv:set_size("filter", 5)
+end
 
 minetest.register_node('pmb_pipes:siphon', {
     description = "Storage siphon",
@@ -96,20 +108,14 @@ minetest.register_node('pmb_pipes:siphon', {
         return true
     end,
     on_construct = function(pos)
-        -- set up the formspec and stuff
-        local meta = minetest.get_meta(pos)
-        meta:set_string("formspec",
-            "size[10,8]"..
-            "image[0,0;2,1;pmb_pipes_text_filter.png]"..
-            "list[context;filter;0,1;5,1;]"..
-            pmb_inventory.player.get_formspec({x=0,y=3.5}))
-        meta:set_string("infotext", "Siphon");
-        local inv = meta:get_inventory()
-        inv:set_size("filter", 5)
+        fix_formspec(pos)
         -- start the timer
         minetest.get_node_timer(pos):start(1.0)
     end,
         on_destruct = function(pos)
         pmb_inventory.drop_contents(pos)
-    end
+    end,
+    _on_node_update = function(pos)
+        fix_formspec(pos)
+    end,
 })

@@ -70,6 +70,18 @@ local function get_adjacent_outputs(pos, exclude)
     return out
 end
 
+local function fix_formspec(pos)
+    -- set up the formspec and stuff
+    local meta = minetest.get_meta(pos)
+    meta:set_string("formspec",
+        "size[10,6.5]"..
+        "list[context;main;2.5,0.5;5,1;]"..
+        pmb_inventory.player.get_formspec({x=0,y=2}))
+    meta:set_string("infotext", "Distributor");
+    local inv = meta:get_inventory()
+    inv:set_size("main", 5)
+end
+
 minetest.register_node('pmb_pipes:distributor', {
     description = "Storage distributor",
     groups = { dig_immediate = 3, choppy = 1, solid = 1, suffocates = 0, pipe = 1, distributor = 1},
@@ -78,11 +90,7 @@ minetest.register_node('pmb_pipes:distributor', {
     paramtype = "light",
     sunlight_propagates = true,
     paramtype2 = "facedir",
-    -- drawtype = "nodebox",
-    -- node_box = pipe_box,
     connects_to = { "group:pipe", "group:storage", "group:chest", "group:cooker" },
-    -- collision_box = pipe_box1,
-    -- selection_box = pipe_box1,
     after_place_node = function(pos, placer, itemstack, pointed_thing)
         pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing)
         -- tell the game what node it's pointing into
@@ -99,19 +107,14 @@ minetest.register_node('pmb_pipes:distributor', {
         return true
     end,
     on_construct = function(pos)
-        -- set up the formspec and stuff
-        local meta = minetest.get_meta(pos)
-        meta:set_string("formspec",
-            "size[10,8]"..
-            "list[context;main;0,0;5,1;]"..
-            pmb_inventory.player.get_formspec({x=0,y=3.5}))
-        meta:set_string("infotext", "Distributor");
-        local inv = meta:get_inventory()
-        inv:set_size("main", 5)
+        fix_formspec(pos)
         -- start the timer
         minetest.get_node_timer(pos):start(1.0)
     end,
         on_destruct = function(pos)
         pmb_inventory.drop_contents(pos)
-    end
+    end,
+    _on_node_update = function(pos)
+        fix_formspec(pos)
+    end,
 })

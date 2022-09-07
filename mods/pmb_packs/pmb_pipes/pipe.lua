@@ -50,6 +50,16 @@ if true then
     }
 end
 
+local function fix_formspec(pos)
+    local meta = minetest.get_meta(pos)
+    meta:set_string("formspec",
+        "size[10,6.5]"..
+        "list[context;main;4.5,0.5;1,1;]"..
+        pmb_inventory.player.get_formspec({x=0,y=2}))
+    meta:set_string("infotext", "Pipe");
+    local inv = meta:get_inventory()
+    inv:set_size("main", 1)
+end
 
 minetest.register_node('pmb_pipes:pipe', {
     description = "Storage pipe",
@@ -78,18 +88,14 @@ minetest.register_node('pmb_pipes:pipe', {
     end,
     on_construct = function(pos)
         -- set up the formspec and stuff
-        local meta = minetest.get_meta(pos)
-        meta:set_string("formspec",
-            "size[10,8]"..
-            "list[context;main;0,0;1,1;]"..
-            pmb_inventory.player.get_formspec({x=0,y=3.5}))
-        meta:set_string("infotext", "Pipe");
-        local inv = meta:get_inventory()
-        inv:set_size("main", 1)
+        fix_formspec(pos)
         -- start the timer
         minetest.get_node_timer(pos):start(1.0)
     end,
         on_destruct = function(pos)
         pmb_inventory.drop_contents(pos)
-    end
+    end,
+    _on_node_update = function(pos)
+        fix_formspec(pos)
+    end,
 })
