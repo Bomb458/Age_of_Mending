@@ -4,7 +4,7 @@ pmb_weather = {}
 
 pmb_weather.registered_weathers = {}
 
-pmb_weather.enabled = false
+pmb_weather.enabled = true
 
 local active_weathers = {}
 
@@ -62,6 +62,8 @@ end
 
 local function check_player(player)
 	local b = "Test"
+	-- p is the position hash
+	-- w is the weather table copy
 	for p,w in pairs(active_weathers) do
 		local wpos = minetest.get_position_from_hash(p)
 		if wpos and vector.distance(wpos,player:get_pos()) < w.reach and
@@ -84,6 +86,7 @@ end
 
 local function get_next_weather(p)
 	local b = "Test"
+	-- w is weather definition table
 	for _,w in pairs(pmb_weather.registered_weathers) do
 		if w.biomes == nil or table.indexof(w.biomes,b) > 0 then return w end
 	end
@@ -112,14 +115,16 @@ minetest.register_on_joinplayer(function(player)
 end)
 
 
-local etime = 0
+local etime = check_interval - 0.5
 minetest.register_globalstep(function(dtime)
 	if not pmb_weather.enabled then return false end
 	etime = etime + dtime
 	if etime < check_interval then return end
 	local players = minetest.get_connected_players()
 	for _,player in pairs(players) do
+		-- get w which is the weather table copy
 		local w = check_player(player)
+		-- set the weather for this player to the one you got
 		if w then send_to_player(player,w)
 		else
 			clear_player(player:get_player_name())
@@ -127,6 +132,8 @@ minetest.register_globalstep(function(dtime)
 			set_weather(p,get_next_weather(p))
 		end
 	end
+	-- p is the hashed position of the weather
+	-- w is the copy of the weather table
 	for p,w in pairs(active_weathers) do
 		if os.time() - w.time_started > w.duration then
 			active_weathers[p] = nil
@@ -151,6 +158,7 @@ pmb_weather.register_weather("clear",{
 minetest.register_chatcommand("weather",{
 	privs = {debug = true},
 	func = function(n,p)
+		-- n: name, p:param
 		local pl=minetest.get_player_by_name(n)
 		clear_player(n)
 		if pmb_weather.registered_weathers[p] then
@@ -164,11 +172,13 @@ minetest.register_chatcommand("weather",{
 minetest.register_chatcommand("weather_stop",{
 	privs = {debug = true},
 	func = function(n,p)
+		-- n: name, p:param
 		local pl=minetest.get_player_by_name(n)
 		local w,ph = check_player(pl)
 		clear_player(n)
 		if ph then
 			set_weather(minetest.get_position_from_hash(ph),pmb_weather.registered_weathers["clear"])
+			-- clear the active weather for this region
 			active_weathers[ph] = nil
 		end
 	end
