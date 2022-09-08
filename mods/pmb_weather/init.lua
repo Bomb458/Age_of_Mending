@@ -4,6 +4,8 @@ pmb_weather = {}
 
 pmb_weather.registered_weathers = {}
 
+pmb_weather.enabled = false
+
 local active_weathers = {}
 
 local spawners = {}
@@ -16,7 +18,7 @@ local check_interval = 5
 function pmb_weather.register_weather(name,w)
 	pmb_weather.registered_weathers[name] = w
 end
-dofile(modpath .. "/regs.lua")
+dofile(modpath .. DIR_DELIM .. "regs.lua")
 
 
 local function clear_player(name)
@@ -112,6 +114,7 @@ end)
 
 local etime = 0
 minetest.register_globalstep(function(dtime)
+	if not pmb_weather.enabled then return false end
 	etime = etime + dtime
 	if etime < check_interval then return end
 	local players = minetest.get_connected_players()
