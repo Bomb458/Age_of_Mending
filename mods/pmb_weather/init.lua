@@ -88,7 +88,7 @@ local function get_next_weather(p)
 end
 
 minetest.register_on_joinplayer(function(player)
-	player:set_lighting({ shadows = { intensity = tonumber(minetest.settings:get("mcl_default_shadow_intensity") or 0.33) } })
+	player:set_lighting({ shadows = { intensity = tonumber(minetest.settings:get("pmb_shadow_intensity") or 0.33) } })
 	player:set_sky({
 		base_color = "#ffffff",
 		type = "regular",
