@@ -1,4 +1,6 @@
 
+pmb_cooking.node_sounds = {}
+local node_sounds = pmb_cooking.node_sounds
 
 function pmb_cooking.do_node_sound(pos, node, sound)
   local index = tostring(pos)

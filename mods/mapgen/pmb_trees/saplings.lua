@@ -79,7 +79,7 @@ pmb_trees.register_tree_schematic("spruce", "spruce_3")
 
 function pmb_trees.grow_tree.general(pos, node, name)
   local variant = math.random(1, #pmb_trees.schematics[name])
-  minetest.log(variant)
+  -- minetest.log(variant)
   variant = pmb_trees.schematics[name][variant]
   minetest.set_node(pos, {name = "air"})
   minetest.place_schematic(pos, variant, "random", nil, false, {place_center_x=true, place_center_z=true})
