@@ -34,15 +34,15 @@ pmb_weather.register_weather("rain",{
 		}
 	},
 	random_sounds = {},
-	ambient_sound = {
-		spec = {
-			name = "pmb_weather_rain_ambient",
-		},
-		params ={
-			loop = true,
-			gain = 1.0,  -- default
-		}
-	},
+--	ambient_sound = {
+--		spec = {
+--			name = "pmb_weather_rain_ambient",
+--		},
+--		params ={
+--			loop = true,
+--			gain = 1.0,  -- default
+--		}
+--	},
 	sky = {
 		base_color = "#aaaaaa",
 		type = "regular",
@@ -90,15 +90,15 @@ pmb_weather.register_weather("heavy_rain",{
 		}
 	},
 	random_sounds = {},
-	ambient_sound = {
-		spec = {
-			name = "pmb_weather_rain_ambient",
-		},
-		params ={
-			loop = true,
-			gain = 1.7,  -- default
-		}
-	},
+--	ambient_sound = {
+--		spec = {
+--			name = "pmb_weather_rain_ambient",
+--		},
+--		params ={
+--			loop = true,
+--			gain = 1.7,  -- default
+--		}
+--	},
 	sky = {
 		base_color = "#aaaaaa",
 		type = "regular",
