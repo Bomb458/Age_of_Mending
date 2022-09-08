@@ -1,9 +1,7 @@
 # Possible Minetest Blockgame
 
 ## LICENSES and copyleft
-If a commit contains copyleft licensed material, or any licensed material that would require use to re-license this entire project under someone else's copyright, that commit will be reverted. Do not add anything that is not either: compatible with the MIT license, or able to be licensed without affecting the license of the project. Please license your major additions / modules under such a license as MIT or BSD which allows you to retain copyrights.
-
-This is extremely important, as many games for minetest are GPL which forces modifications or derivitive works to re-license their entire work under GPL, which gives copyrights to the Free Software Foundation. We want to be free to do what we want with this project, and have ownership over it, and copyleft licenses threaten that and the copyrights of all contributors.
+If a commit contains copyleft licensed material, or any licensed material that would require use to re-license this entire project under someone else's copyright, that commit will be reverted. 
 
 Free and open source. Free as in freedom, not free as in "free but you do as we tell you".
 
