@@ -4,7 +4,7 @@ pmb_weather = {}
 
 pmb_weather.registered_weathers = {}
 
-pmb_weather.enabled = true
+pmb_weather.enabled = false
 
 local active_weathers = {}
 
