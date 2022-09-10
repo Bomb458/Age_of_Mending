@@ -4,33 +4,112 @@ minetest.register_entity("pmb_kelar:kelar", {
         mesh = "kelar.b3d",
         textures = {"kelar.png"},
         use_texture_alpha = true,
-        stepheight = 0.5,
+        stepheight = 1,
         hp_max = 10,
         physical = true,
-        -- collision_box = {0, 0, 0, 0, 0, 0},
+        collisionbox = {-0.3, -0.5, -0.3, 0.3, 1, 0.3},
+        selectionbox = {-0.3, -0.5, -0.3, 0.3, 1, 0.3},
+        pointable = true,
         automatic_face_movement_dir = 90.0,
-        automatic_face_movement_max_rotation_per_sec = 180,
+        automatic_face_movement_max_rotation_per_sec = 360,
     },
-    on_step = pmb_entity_api.get_default_movement(function(self)
-        --self.object:remove()
-        --if true then return end
-        local v = self.object:get_velocity()
-        local overall_vel = math.sqrt((v.x^2) + (v.y^2) + (v.z^2))
-        if self._pmb_to_pos and overall_vel > 1 then
-            pmb_entity_api.set_my_animation(self, "charge", nil, {"charge"})
-        else
-            pmb_entity_api.set_my_animation(self, "idle", nil, {"idle"})
-        end
-    end),
+
+
+    on_step = pmb_entity_api.do_states(),
+
+    _states = {
+        idle = {
+            animation = "idle",
+            step = function(self, dtime, moveresult)
+                if not self._pmb_idle_time then self._pmb_idle_time = 0
+                else self._pmb_idle_time = self._pmb_idle_time + dtime end
+                pmb_entity_api.get_target(self)
+                if self._pmb_to_pos and self._pmb_idle_time > 1 then
+                    self._pmb_idle_time = nil
+                    return "charge"
+                end
+            end,
+        },
+        charge = {
+            animation = "charge",
+            step = function(self, dtime, moveresult)
+                if not self._pmb_attack_cooldown then self._pmb_attack_cooldown = 4 end
+                if self._pmb_attack_cooldown > 0 then self._pmb_attack_cooldown = self._pmb_attack_cooldown - dtime end
+
+                pmb_entity_api.get_target(self)
+                pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
+                pmb_entity_api.do_path(self)
+                if (not self._pmb_to_pos) and (not self._pmb_target) then return "idle" end
+
+                if self._pmb_to_pos and self._pmb_attack_cooldown <= 0 and pmb_entity_api.min_cost(self._pmb_to_pos, self.object:get_pos()) < 8 then
+                    pmb_entity_api.do_path(self, 0)
+                    self._pmb_attack_cooldown = nil
+                    return "pre_lunge"
+                end
+            end,
+        },
+        pre_lunge = {
+            animation = "idle",
+            step = function(self, dtime, moveresult)
+                if not self._pmb_target then
+                    pmb_entity_api.get_target(self)
+                end
+                if not self._pmb_path then
+                    pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
+                end
+                if not self._pmb_lunge_time then self._pmb_lunge_time = 0.5 end
+                if self._pmb_lunge_time > 0 then self._pmb_lunge_time = self._pmb_lunge_time - dtime end
+
+                if self._pmb_lunge_time <= 0 then
+                    self._pmb_lunge_time = nil
+                    return "lunge"
+                end
+            end,
+        },
+        lunge = {
+            animation = "lunge",
+            step = function(self, dtime, moveresult)
+                if not self._pmb_attack_time then self._pmb_attack_time = 1
+                else self._pmb_attack_time = self._pmb_attack_time - dtime end
+
+                if self._pmb_attack_time == 1 then
+                    if not self._pmb_target then
+                        minetest.log("uhoh: "..tostring(self._pmb_target))
+                        return "idle"
+                    end
+                    local target_pos = self._pmb_target:get_pos()
+                    local pos = self.object:get_pos()
+                    local dir = vector.direction(pos, target_pos)
+                    dir = vector.multiply(dir, 5)
+                    dir.y = 4
+                    self.object:set_velocity(dir)
+                end
+
+                if self._pmb_attack_time <= 0 then
+                    self._pmb_attack_time = nil
+                    return "charge"
+                end
+            end,
+        },
+    },
+    --_default_state = "idle",
     on_activate = function(self)
         self.object:set_armor_groups({fleshy=70, cracky=100})
     end,
-    _pmb_speed = 4,
+    on_punch = function(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
+        self._state = "pre_lunge"
+    end,
+    _pmb_speed = 2,
+    _pmb_acceleration = 20,
+    _pmb_gravity = 9,
     _pmb_hostile = {player=1},
     _animations = {
         idle = {frames={x=0, y=39}},
         charge = {frames={x=50, y=69}},
-    }
+        lunge = {frames={x=50, y=69}, speed = 48}
+    },
+    _pmb_wander = 3,
+    _pmb_range = 20,
 })
 
 minetest.register_craftitem("pmb_kelar:kelar_spawn",

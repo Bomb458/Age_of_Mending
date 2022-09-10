@@ -13,15 +13,25 @@ A list of tables of the form:
     textures = {"texture.png"},
 }
 
-_pmb_speed: The speed of the entity
+_states:
+A list of tables of the form:
+{
+    animation = "idle",
+    step = function(step, dtime, moveresult) end
+}
+The step function should return nil if the current state should continue,
+and should return the name of another state to switch.
 
-_pmb_hostile: A list of entities that the entity will follow, use "player" to track players
-Leave empty or nil for no such entities
-All entities have the same priority.
+_default_state: the initial state
+
+_pmb_speed: The speed of the entity
 
 _pmb_wander: The number of ticks between each time it wanders
 
 _pmb_range: The range it will wander to or track an entity to
+
+_pmb_hostile: Mob types that will be used as default second argument to get_target
+Use "player" to target players
 
 
 LuaEntity variables
@@ -42,10 +52,21 @@ _pmb_target: The entity that a hostile entity is currently following.
 
 Functions:
 
-pmb_entity_api.get_default_movement(callable, cost)
-Set the entity's on_step to this. It will do pathfinding and other behavior.
-callable will be called with (self, dtime, moveresult) after the default _pmb_to_pos is set but before the path is generated.
-The cost function used for A* can be overriden to allow multiple goals, as long as it is always less than or equal to the actual cost to the nearest point
+pmb_entity_api.do_states()
+Does given state code, using _states
+
+pmb_entity_api.get_path(self, cost)
+Gets a path from current position to self._pmb_to_pos using the given cost function
+
+pmb_entity_api.do_path(self, speed)
+Takes a step along the current self._pmb_path
+
+pmb_entity_api.get_target(self, targets)
+Sets self._pmb_to_pos to the position of the nearest mob of a type in targets
+use "player" to target players
+
+pmb_entity_api.get_wander(self, freq)
+Sets self._pmb_to_pos to a random position every freq calls
 
 pmb_entity_api.min_cost(pos1, pos2)
 Get vector distance between the two points
