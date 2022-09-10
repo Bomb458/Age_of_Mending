@@ -299,6 +299,7 @@ function pmb_entity_api.do_states()
         end
 
         if new_state and self._states[new_state] then
+            minetest.log(new_state)
             self._state = new_state
             pmb_entity_api.set_my_animation(self, self._states[self._state].animation)
         end
@@ -317,7 +318,7 @@ function pmb_entity_api.set_my_animation(self, animation_name, overrides, from_b
     if not self._animation then self._animation = "idle" end
 
     -- don't allow or only allow some animations
-    if type(from_blacklist) == "table" and from_blacklist[self._animation] then return false end
+    if from_blacklist and from_blacklist[self._animation] then return false end
     -- stop if the animation isn't defined
 
     local anim = self._animations[animation_name]

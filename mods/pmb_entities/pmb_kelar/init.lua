@@ -16,13 +16,16 @@ minetest.register_entity("pmb_kelar:kelar", {
 
 
     on_step = pmb_entity_api.do_states(),
-    
+
     _states = {
         idle = {
             animation = "idle",
             step = function(self, dtime, moveresult)
+                if not self._pmb_idle_time then self._pmb_idle_time = 0
+                else self._pmb_idle_time = self._pmb_idle_time + dtime end
                 pmb_entity_api.get_target(self)
-                if self._pmb_to_pos then
+                if self._pmb_to_pos and self._pmb_idle_time > 1 then
+                    self._pmb_idle_time = nil
                     return "charge"
                 end
             end,
@@ -36,9 +39,9 @@ minetest.register_entity("pmb_kelar:kelar", {
                 pmb_entity_api.get_target(self)
                 pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
                 pmb_entity_api.do_path(self)
-                if not self._pmb_path or not self._pmb_to_pos then return "idle" end
+                if (not self._pmb_to_pos) and (not self._pmb_target) then return "idle" end
 
-                if self._pmb_attack_cooldown <= 0 and pmb_entity_api.min_cost(self._pmb_to_pos, self.object:get_pos()) < 8 then
+                if self._pmb_to_pos and self._pmb_attack_cooldown <= 0 and pmb_entity_api.min_cost(self._pmb_to_pos, self.object:get_pos()) < 8 then
                     pmb_entity_api.do_path(self, 0)
                     self._pmb_attack_cooldown = nil
                     return "pre_lunge"
@@ -48,6 +51,12 @@ minetest.register_entity("pmb_kelar:kelar", {
         pre_lunge = {
             animation = "idle",
             step = function(self, dtime, moveresult)
+                if not self._pmb_target then
+                    pmb_entity_api.get_target(self)
+                end
+                if not self._pmb_path then
+                    pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
+                end
                 if not self._pmb_lunge_time then self._pmb_lunge_time = 0.5 end
                 if self._pmb_lunge_time > 0 then self._pmb_lunge_time = self._pmb_lunge_time - dtime end
 
@@ -60,29 +69,21 @@ minetest.register_entity("pmb_kelar:kelar", {
         lunge = {
             animation = "lunge",
             step = function(self, dtime, moveresult)
-                if not self._pmb_to_pos then return "idle" end
+                if not self._pmb_attack_time then self._pmb_attack_time = 1
+                else self._pmb_attack_time = self._pmb_attack_time - dtime end
 
-                if not self._pmb_attack_time then
-                    self._pmb_attack_time = 1
-
-                    --minetest.log(dump(self._pmb_to_pos)..dump(self.object:get_pos()))
-                    local goal_vec = vector.subtract(self._pmb_to_pos, self.object:get_pos())
-                    local x = math.sqrt(goal_vec.x^2+goal_vec.z^2)
-                    local basis = vector.normalize(vector.new(goal_vec.x, 0, goal_vec.z))
-                    local y = goal_vec.y
-                    local a = self._pmb_gravity/2
-
-                    local t = self._pmb_attack_time
-                    local xv = x/t
-                    local yv = (y+a*t*t)/t
-
-                    --minetest.log(tostring(yv)..dump(self.object:get_velocity()))
-
-                    self.object:set_velocity(vector.offset(vector.multiply(basis, xv), 0, yv, 0))
+                if self._pmb_attack_time == 1 then
+                    if not self._pmb_target then
+                        minetest.log("uhoh: "..tostring(self._pmb_target))
+                        return "idle"
+                    end
+                    local target_pos = self._pmb_target:get_pos()
+                    local pos = self.object:get_pos()
+                    local dir = vector.direction(pos, target_pos)
+                    dir = vector.multiply(dir, 5)
+                    dir.y = 4
+                    self.object:set_velocity(dir)
                 end
-                if self._pmb_attack_time > 0 then self._pmb_attack_time = self._pmb_attack_time - dtime end
-
-                --pmb_entity_api.do_path(self, 3*self._pmb_speed)
 
                 if self._pmb_attack_time <= 0 then
                     self._pmb_attack_time = nil
