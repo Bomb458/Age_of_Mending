@@ -16,7 +16,7 @@ function pmb_flora.register_mushroom(name)
     description = name.." mushroom",
     drawtype = "plantlike",
     walkable = false,
-    waving = 1,
+    -- waving = 1,
     paramtype = "light",
     paramtype2 = "meshoptions",
     inventory_image = "pmb_mushroom_"..node_name..".png",
@@ -24,7 +24,7 @@ function pmb_flora.register_mushroom(name)
     is_ground_content = true,
     sunlight_propagates = true,
     selection_box = mushroom_box,
-    groups = { attached_node = 1, item_mushroom_brown = 1, snappy = 3, dig_immediate = 3, flora = 1, },
+    groups = { attached_node = 1, ["item_mushroom_"..node_name] = 1, snappy = 3, dig_immediate = 3, flora = 1, mushroom = 1, },
     tiles = {"pmb_mushroom_"..node_name..".png"},
     sounds = pmb_sounds.default_plant(),
     on_place = function(itemstack, placer, pointed_thing)
@@ -41,3 +41,32 @@ end
 pmb_flora.register_mushroom("Brown")
 pmb_flora.register_mushroom("Red")
 pmb_flora.register_mushroom("White")
+
+
+-- grow mushrooms
+local mushroom_searchsize = vector.new(3,1,3)
+minetest.register_abm({
+  nodenames = {'group:mushroom'},
+  interval = 50.0,
+  chance = 15,
+  action = function(pos, node, active_object_count, active_object_count_wider)
+
+    local light = minetest.get_node_light(pos, 0.5)
+    if light > 8 then return false end
+
+    local sp1 = vector.subtract(pos, mushroom_searchsize)
+    local sp2 = vector.add(pos, mushroom_searchsize)
+
+    local mushrooms = minetest.find_nodes_in_area(sp1, sp2, node.name)
+    if #mushrooms > 10 then return end
+
+    local nodes = minetest.find_nodes_in_area_under_air(sp1, sp2, "group:soil")
+    local index = math.random(1, #nodes -1)
+    if not nodes[index] then return end
+    local place_pos = vector.offset(nodes[index], 0, 1, 0)
+    if minetest.get_node(place_pos).name == "air" then
+      minetest.set_node(place_pos, {name=node.name})
+    end
+  end,
+})
+

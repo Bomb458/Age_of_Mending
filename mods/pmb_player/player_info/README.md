@@ -22,6 +22,9 @@ player_info
     since_pressed
 ```
 
+## player_info.get(player_ref)
+Use this to get the player profile. This is the same as player_info[player_name] but you don't have to test for `is_player`.
+
 ## ctrl
 bool or nil
 

@@ -3,6 +3,7 @@ minetest.register_entity("pmb_golem:golem", {
         visual = "mesh",
         mesh = "golem.b3d",
         textures = {"golem.png"},
+        use_texture_alpha = true,
         stepheight = 1,
         hp_max = 10,
         physical = true,

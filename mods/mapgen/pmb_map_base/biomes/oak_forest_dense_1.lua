@@ -24,7 +24,7 @@ pmb_biomes.register_biome({
   y_min = sealevel,
   vertical_blend = 1,
 
-  heat_point = 57,
+  heat_point = 65,
   humidity_point = 63,
 }, {"forest", "oak", "overworld"})
 
@@ -81,7 +81,7 @@ minetest.register_decoration({
   place_on = {"group:soil"},
   sidelen = 80,
   fill_ratio = 0.002,
-  biomes = {"oak_forest_dense"},
+  biomes = {"oak_forest_dense_1"},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("oak_huge_2"),
@@ -95,7 +95,7 @@ minetest.register_decoration({
   place_on = {"group:soil"},
   sidelen = 80,
   fill_ratio = 0.002,
-  biomes = {"oak_forest_dense"},
+  biomes = {"oak_forest_dense_1"},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("oak_huge_1"),

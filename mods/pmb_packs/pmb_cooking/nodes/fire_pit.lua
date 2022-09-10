@@ -21,6 +21,9 @@ minetest.register_node('pmb_cooking:fire_pit', {
       gain = 0.3,
     },
   },
+  _on_input_item = function(pos, itemstack)
+    return pmb_cooking.activate_burner(pos, nil, nil, itemstack, nil)
+  end,
 })
 
 minetest.register_abm({
@@ -56,7 +59,7 @@ minetest.register_abm({
 
 minetest.register_node('pmb_cooking:fire_pit_active', {
   description = 'A pit for fires. Wait how are you carrying around a burning fireplace in your pocket?',
-  groups = { item_fire_pit = 1, solid = 1, oddly_breakable_by_hand = 2, stone = 1, cooker = 1, cooker_roast = 1, fire = 1, cooker_sound = 1, },
+  groups = { item_fire_pit = 1, solid = 1, oddly_breakable_by_hand = 2, cooker = 1, cooker_roast = 1, fire = 1, cooker_sound = 1, },
 	drawtype = "mesh",
 	tiles = {
     "pmb_fire_pit.png^[colorize:#222222:40", -- make the base not as glowy
@@ -84,13 +87,39 @@ minetest.register_node('pmb_cooking:fire_pit_active', {
   },
 	collision_box = fire_pit_size,
 	selection_box = fire_pit_size,
-  on_timer = pmb_cooking.burner_on_timer,
-  on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
-    pmb_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thing)
+
+  on_timer = function(pos, elapsed)
+    -- some a chance of charcoal for each 300s of fuel
+    local meta = minetest.get_meta(pos)
+    local charcoal = meta:get_int("charcoal") or 0
+    if charcoal > 0 then
+      if math.random() < 0.2 then
+        minetest.add_item(vector.offset(pos, math.random()*0.2, 1.1, math.random()*0.2), ItemStack("pmb_items:charcoal"))
+      end
+      charcoal = math.max(charcoal - 1, 0)
+      meta:set_int("charcoal", charcoal)
+    end
+    -- run the normal func
+    return pmb_cooking.burner_on_timer(pos, elapsed)
   end,
+
+  on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
+    local meta = minetest.get_meta(pos)
+    local wielditem = clicker:get_wielded_item():get_name()
+    if minetest.get_item_group(wielditem, "wood_log") ~= 0 then
+      local charcoal = meta:get_int("charcoal")
+      meta:set_int("charcoal", charcoal + 1)
+    end
+
+    return pmb_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thing)
+  end,
+
   on_destruct = function(pos)
-    pmb_cooking.stop_node_sound(pos)
-  end
+    return pmb_cooking.stop_node_sound(pos)
+  end,
+  _on_input_item = function(pos, itemstack)
+    return pmb_cooking.activate_burner(pos, nil, nil, itemstack, nil)
+  end,
 })
 
 

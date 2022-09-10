@@ -26,7 +26,7 @@ function pmb_wood.register_planks(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_planks', {
     description = name .. ' planks',
-    groups = { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_planks"] = 1, planks = 1, flammable = 1, fuel = log_fuel/2 },
+    groups = { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, suffocates = 2, wood = 1, ["item_"..name.."_planks"] = 1, planks = 1, flammable = 1, fuel = log_fuel/2 },
     tiles = tiles,
     sounds = pmb_sounds.default_wood(),
   })
@@ -212,7 +212,7 @@ function pmb_wood.register_log(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_log', {
     description = name .. ' log',
-    groups = { oddly_breakable_by_hand = 2, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_log"] = 1, wood_log = 1, flammable = 1, fuel = log_fuel },
+    groups = { oddly_breakable_by_hand = 2, choppy = 1, solid = 1, suffocates = 2, wood = 1, ["item_"..name.."_log"] = 1, wood_log = 1, flammable = 1, fuel = log_fuel },
     tiles = tiles,
     sounds = pmb_sounds.default_wood(),
     paramtype2 = "facedir",
@@ -230,7 +230,7 @@ function pmb_wood.register_leaves(name, tiles, tiles_simple)
     tiles = tiles,
     special_tiles = tiles_simple,
     paramtype = "light",
-    groups = { oddly_breakable_by_hand = 1, solid = 1, leaves = 1, leaf_decay = 1, ["item_"..name.."_leaves"] = 1, flammable = 1 },
+    groups = { oddly_breakable_by_hand = 1, solid = 1, suffocates = 0, leaves = 1, leaf_decay = 1, ["item_"..name.."_leaves"] = 1, flammable = 1 },
     is_ground_content = false,
     after_place_node = pmb_util.rotate_and_place_against,
     drop = {
@@ -284,16 +284,27 @@ pmb_wood.register_beam(  "Spruce", {'pmb_wood_spruce_plank.png'})
 -- CHARCOAL
 minetest.register_node('pmb_wood:charcoal_block', {
   description = "Charcoal_block",
-  groups = { item_charcoal_block = 1, oddly_breakable_by_hand = 3, solid = 1, flammable = 1, fuel = 60 },
+  groups = { item_charcoal_block = 1, oddly_breakable_by_hand = 3, cracky = 1, solid = 1, suffocates = 2, flammable = 1, fuel = 60 },
   tiles = {"pmb_charcoal_block.png"},
   sounds = pmb_sounds.default_stone(),
 })
 
 minetest.register_node('pmb_wood:hot_coals', {
   description = "Hot coals. Ouch.",
-  groups = { item_hot_coals = 1, oddly_breakable_by_hand = 3, solid = 1, flammable = 1, fuel = 60 },
+  groups = { item_hot_coals = 1, oddly_breakable_by_hand = 3, cracky = 1, solid = 1, suffocates = 2, flammable = 1, fuel = 60 },
   tiles = {"pmb_hot_coals.png"},
-  drop = "pmb_wood:charcoal_block",
+  drop = {
+    max_items = 4,
+    items = {
+      {
+        items = {'pmb_items:charcoal 1'},
+      },
+      {
+        items = {'pmb_items:charcoal 1'},
+        rarity = 2
+      },
+    },
+  },
   sounds = pmb_sounds.default_stone(),
   light_source = 6,
 })
@@ -303,20 +314,23 @@ minetest.register_abm({
   nodenames = {"pmb_wood:hot_coals"},
   neighbours = {"air"},
   interval = 3.0,
-  chance = 20,
+  chance = 10,
   action = function(pos, node)
     local above = minetest.get_node(vector.offset(pos, 0, 1, 0))
     if minetest.get_item_group(above.name, "fire") == 0 then
-      minetest.set_node(pos, {name="pmb_wood:charcoal_block"})
+      minetest.swap_node(pos, {name="pmb_wood:charcoal_block"})
     end
   end,
 })
+
 minetest.register_abm({
-  nodenames = {"pmb_wood:hot_coals"},
-  neighbours = {"pmb_fire:fire"},
+  nodenames = {"pmb_wood:charcoal_block"},
+  -- neighbours = {"pmb_stone:bedrock"},
   interval = 3.0,
   chance = 10,
   action = function(pos, node)
-    minetest.set_node(pos, {name="pmb_wood:hot_coals"})
+    local n = minetest.find_node_near(pos, 1, "group:spreads_fire")
+    if not n then return false end
+    minetest.swap_node(pos, {name="pmb_wood:hot_coals"})
   end,
 })

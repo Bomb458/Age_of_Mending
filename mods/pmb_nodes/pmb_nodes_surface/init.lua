@@ -93,7 +93,8 @@ minetest.register_node('pmb_nodes_surface:river_water_source', {
   buildable_to = true,
   liquidtype = "source",
   liquid_viscosity = 0,
-  liquid_range = 8,
+  liquid_renewable = false,
+  liquid_range = 4,
   liquid_alternative_source = "pmb_nodes_surface:river_water_source",
   liquid_alternative_flowing = "pmb_nodes_surface:river_water_flowing",
 })
@@ -127,7 +128,8 @@ minetest.register_node('pmb_nodes_surface:river_water_flowing', {
   buildable_to = true,
 	liquidtype = "flowing",
   liquid_viscosity = 0,
-  -- liquid_range = 2,
+  liquid_range = 4,
+  liquid_renewable = false,
   liquid_alternative_source = "pmb_nodes_surface:river_water_source",
   liquid_alternative_flowing = "pmb_nodes_surface:river_water_flowing",
 })

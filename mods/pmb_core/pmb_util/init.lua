@@ -9,3 +9,4 @@ pmb_util = {}
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "rotate_node.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "only_place_on.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "itemdrop.lua")
+dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "has_adjacent.lua")

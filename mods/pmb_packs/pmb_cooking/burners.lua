@@ -1,7 +1,8 @@
 
 
 function pmb_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thing)
-  local wielditem = clicker:get_wielded_item():get_name()
+  local wielditem = itemstack:get_name()
+  if not node then node = minetest.get_node(pos) end
 
   -- figure out if this node is active or not
   local active_name, inactive_name
@@ -19,16 +20,15 @@ function pmb_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thin
       pmb_cooking.do_node_sound(pos, node)
       node.name = node.name.."_active"
       minetest.set_node(pos, node)
-      pmb_node_update.update_node_propagate(pos, "interaction", clicker, 13)
+      pmb_node_update.update_node_propagate(pos, "interaction", clicker, 2)
     end
 
-    local t = minetest.get_node_timer(pos)
     local fuel_time = minetest.get_item_group(wielditem, "fuel")
     local meta = minetest.get_meta(pos)
-    if fuel_time == 0 then fuel_time = 5 end
     local timer_elapsed = meta:get_int("time_left") or 0
     meta:set_int("time_left", timer_elapsed + fuel_time)
 
+    local t = minetest.get_node_timer(pos)
     t:stop()
     t:start(1)
 
@@ -42,13 +42,14 @@ function pmb_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thin
   elseif wielditem == "" and node.name == active_name then
     pmb_cooking.deactivate_burner(pos, node)
   end
+  return itemstack
 end
 
 function pmb_cooking.burner_on_timer(pos, elapsed)
   local meta = minetest.get_meta(pos)
   local timer_elapsed = meta:get_int("time_left") or 0
-  local fuel_use_mult = minetest.registered_nodes[minetest.get_node(pos).name]._fuel_use
-  if not fuel_use_mult then fuel_use_mult = 1 end
+  local fuel_use_mult = minetest.registered_nodes[minetest.get_node(pos).name]._fuel_use or 1
+  fuel_use_mult = fuel_use_mult * elapsed
 
   meta:set_int("time_left", timer_elapsed - fuel_use_mult)
   if timer_elapsed < 0 then

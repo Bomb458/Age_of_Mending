@@ -41,14 +41,7 @@ minetest.register_decoration({
   deco_type = "schematic",
   place_on = {"group:soil"},
   sidelen = 80,
-  noise_params = {
-    offset = 0.00055,
-    scale = 0.001,
-    spread = {x = 250, y = 250, z = 250},
-    seed = 3 + 5,
-    octaves = 3,
-    persist = 0.66
-  },
+  fill_ratio = 0.0001,
   biomes = {"grasslands"},
   y_max = alt_max,
   y_min = sealevel,
@@ -62,14 +55,7 @@ minetest.register_decoration({
   deco_type = "schematic",
   place_on = {"group:soil"},
   sidelen = 80,
-  noise_params = {
-    offset = -0.002,
-    scale = 0.002,
-    spread = {x = 200, y = 200, z = 200},
-    seed = 364,
-    octaves = 2,
-    persist = 0.6
-  },
+  fill_ratio = 0.0004,
   biomes = {"grasslands"},
   y_max = alt_max,
   y_min = sealevel,
@@ -82,14 +68,7 @@ minetest.register_decoration({
   deco_type = "schematic",
   place_on = {"group:soil"},
   sidelen = 80,
-  noise_params = {
-    offset = -0.001,
-    scale = 0.01,
-    spread = {x = 250, y = 250, z = 250},
-    seed = 39,
-    octaves = 3,
-    persist = 0.6
-  },
+  fill_ratio = 0.002,
   biomes = {"grasslands"},
   y_max = alt_max,
   y_min = sealevel,
@@ -97,19 +76,38 @@ minetest.register_decoration({
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
--- bushes in large sparse clumps
+-- huge oak
 minetest.register_decoration({
   deco_type = "schematic",
   place_on = {"group:soil"},
   sidelen = 80,
-  noise_params = {
-    offset = -0.001,
-    scale = 0.02,
-    spread = {x = 2, y = 20, z = 2},
-    seed = 367,
-    octaves = 3,
-    persist = 0.6
-  },
+  fill_ratio = 0.0002,
+  biomes = {"grasslands"},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("oak_huge_2"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+-- huge oak
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.0002,
+  biomes = {"grasslands"},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("oak_huge_1"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+-- huge oak
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.0002,
   biomes = {"grasslands"},
   y_max = alt_max,
   y_min = sealevel,

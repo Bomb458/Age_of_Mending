@@ -6,3 +6,5 @@ pmb_items = {}
 dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "wood.lua")
 dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "ores.lua")
 dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "bars.lua")
+dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "fibre.lua")
+dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "soil.lua")

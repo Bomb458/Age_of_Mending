@@ -55,6 +55,13 @@ dofile(mod_path .. DIR_DELIM .. "controls.lua")
 dofile(mod_path .. DIR_DELIM .. "positions.lua")
 dofile(mod_path .. DIR_DELIM .. "debug.lua")
 
+function player_info.get(player_ref)
+  if player_ref.is_player and player_ref:is_player() then
+    return player_info[player_ref:get_player_name()]
+  else
+    return nil
+  end
+end
 
 function player_info.on_step(dtime)
   for _, player in pairs(minetest.get_connected_players()) do

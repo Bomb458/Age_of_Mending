@@ -6,7 +6,7 @@ local furnace_size = {
 
 minetest.register_node('pmb_cooking:furnace', {
   description = 'A pit for fires.',
-  groups = { item_furnace = 1, solid = 1, oddly_breakable_by_hand = 3, stone = 1, },
+  groups = { item_furnace = 1, solid = 1, suffocates = 1, oddly_breakable_by_hand = 3, },
 	drawtype = "mesh",
 	tiles = {
     "pmb_furnace.png^[colorize:#222222:40", -- make the base not as glowy
@@ -34,6 +34,9 @@ minetest.register_node('pmb_cooking:furnace', {
   paramtype2 = "facedir",
   after_place_node = function(pos, placer, itemstack, pointed_thing)
     return pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false})
+  end,
+  _on_input_item = function(pos, itemstack)
+    return pmb_cooking.activate_burner(pos, nil, nil, itemstack, nil)
   end,
 })
 
@@ -71,7 +74,7 @@ minetest.register_abm({
 
 minetest.register_node('pmb_cooking:furnace_active', {
   description = 'A pit for fires. Wait how are you carrying around a burning fireplace in your pocket?',
-  groups = { item_furnace = 1, solid = 1, oddly_breakable_by_hand = 3, stone = 1, melter = 1, cooker_sound = 1, },
+  groups = { item_furnace = 1, solid = 1, suffocates = 1, oddly_breakable_by_hand = 3, melter = 1, cooker_sound = 1, },
 	drawtype = "mesh",
 	tiles = {
     "pmb_furnace.png^[colorize:#222222:40", -- make the base not as glowy
@@ -108,7 +111,10 @@ minetest.register_node('pmb_cooking:furnace_active', {
   end,
   on_destruct = function(pos)
     pmb_cooking.stop_node_sound(pos)
-  end
+  end,
+  _on_input_item = function(pos, itemstack)
+    return pmb_cooking.activate_burner(pos, nil, nil, itemstack, nil)
+  end,
 })
 
 
