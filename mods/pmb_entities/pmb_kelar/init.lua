@@ -44,9 +44,9 @@ minetest.register_entity("pmb_kelar:kelar", {
                 pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
                 pmb_entity_api.do_path(self)
                 if self._pmb_path and #self._pmb_path > 2 then
-                    pmb_entity_api.rotate_to_path(self)
+                    pmb_entity_api.rotate_to_path(self, dtime*3)
                 else
-                    pmb_entity_api.rotate_to_target(self)
+                    pmb_entity_api.rotate_to_target(self, dtime*3)
                 end
                 if (not self._pmb_to_pos) and (not self._pmb_target) then return "idle" end
 
@@ -66,6 +66,7 @@ minetest.register_entity("pmb_kelar:kelar", {
                 if not self._pmb_path then
                     pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
                 end
+                pmb_entity_api.rotate_to_target(self, dtime*3)
                 if not self._pmb_lunge_time then self._pmb_lunge_time = 0.5 end
                 if self._pmb_lunge_time > 0 then self._pmb_lunge_time = self._pmb_lunge_time - dtime end
 
@@ -88,6 +89,8 @@ minetest.register_entity("pmb_kelar:kelar", {
                     local target_pos = self._pmb_target:get_pos()
                     local pos = self.object:get_pos()
                     local dir = vector.direction(pos, target_pos)
+                    local yaw = minetest.dir_to_yaw(dir)+math.pi
+                    self.object:set_yaw(yaw)
                     dir = vector.multiply(dir, 5)
                     dir.y = 4
                     self.object:set_velocity(dir)
