@@ -10,8 +10,8 @@ minetest.register_entity("pmb_kelar:kelar", {
         collisionbox = {-0.3, -0.5, -0.3, 0.3, 1, 0.3},
         selectionbox = {-0.3, -0.5, -0.3, 0.3, 1, 0.3},
         pointable = true,
-        automatic_face_movement_dir = 90.0,
-        automatic_face_movement_max_rotation_per_sec = 360,
+        -- automatic_face_movement_dir = 90.0,
+        -- automatic_face_movement_max_rotation_per_sec = 360,
     },
 
 
@@ -43,6 +43,11 @@ minetest.register_entity("pmb_kelar:kelar", {
                 pmb_entity_api.get_target(self)
                 pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
                 pmb_entity_api.do_path(self)
+                if self._pmb_path and #self._pmb_path > 2 then
+                    pmb_entity_api.rotate_to_path(self)
+                else
+                    pmb_entity_api.rotate_to_target(self)
+                end
                 if (not self._pmb_to_pos) and (not self._pmb_target) then return "idle" end
 
                 if self._pmb_to_pos and self._pmb_attack_cooldown <= 0 and pmb_entity_api.min_cost(self._pmb_to_pos, self.object:get_pos()) < 8 then
