@@ -20,7 +20,7 @@ function pmb_entity_api.rotate_to_target(self, amount)
     local tpos = self._pmb_target:get_pos()
     if not tpos then return false end
     local dir = vector.direction(pos, tpos)
-    local yaw = minetest.dir_to_yaw(dir)+3.14
+    local yaw = minetest.dir_to_yaw(dir)
     if amount ~= 1 then
         yaw = angleLerp(self.object:get_yaw(), yaw, amount)
     end
@@ -35,7 +35,7 @@ function pmb_entity_api.rotate_to_path(self, amount)
 
     local pos = self.object:get_pos()
     local dir = vector.direction(pos, tpos)
-    local yaw = minetest.dir_to_yaw(dir)+3.14
+    local yaw = minetest.dir_to_yaw(dir)
     if amount ~= 1 then
         yaw = angleLerp(self.object:get_yaw(), yaw, amount)
     end

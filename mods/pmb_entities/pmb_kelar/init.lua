@@ -89,7 +89,7 @@ minetest.register_entity("pmb_kelar:kelar", {
                     local target_pos = self._pmb_target:get_pos()
                     local pos = self.object:get_pos()
                     local dir = vector.direction(pos, target_pos)
-                    local yaw = minetest.dir_to_yaw(dir)+math.pi
+                    local yaw = minetest.dir_to_yaw(dir)
                     self.object:set_yaw(yaw)
                     dir = vector.multiply(dir, 5)
                     dir.y = 4
