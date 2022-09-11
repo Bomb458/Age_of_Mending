@@ -299,7 +299,7 @@ function pmb_entity_api.do_states()
         end
 
         if new_state and self._states[new_state] then
-            minetest.log(new_state)
+            -- minetest.log(new_state)
             self._state = new_state
             pmb_entity_api.set_my_animation(self, self._states[self._state].animation)
         end
@@ -351,3 +351,6 @@ function pmb_entity_api.set_my_animation(self, animation_name, overrides, from_b
 end
 
 
+local mod_path = minetest.get_modpath(minetest.get_current_modname())
+
+dofile(mod_path .. DIR_DELIM .. "helper_functions.lua")

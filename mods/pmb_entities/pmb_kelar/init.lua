@@ -36,6 +36,10 @@ minetest.register_entity("pmb_kelar:kelar", {
                 if not self._pmb_attack_cooldown then self._pmb_attack_cooldown = 4 end
                 if self._pmb_attack_cooldown > 0 then self._pmb_attack_cooldown = self._pmb_attack_cooldown - dtime end
 
+                if self._pmb_target and not self._pmb_to_pos then
+                    self._pmb_to_pos = self._pmb_target:get_pos()
+                    self._pmb_path = {self._pmb_to_pos}
+                end
                 pmb_entity_api.get_target(self)
                 pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
                 pmb_entity_api.do_path(self)
@@ -74,7 +78,6 @@ minetest.register_entity("pmb_kelar:kelar", {
 
                 if self._pmb_attack_time == 1 then
                     if not self._pmb_target then
-                        minetest.log("uhoh: "..tostring(self._pmb_target))
                         return "idle"
                     end
                     local target_pos = self._pmb_target:get_pos()
