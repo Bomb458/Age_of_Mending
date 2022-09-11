@@ -1,6 +1,6 @@
 pmb_entity_api = {}
 
-local function push_sorted(list, val, key)
+function pmb_entity_api.push_sorted(list, val, key)
     local val_key = key(val)
     if not list[1] then
         table.insert(list, val)
@@ -16,7 +16,7 @@ local function push_sorted(list, val, key)
     end
 end
 
-local function smooth_path(path)
+function pmb_entity_api.smooth_path(path)
     local ret_path = {}
     local last_pos = nil
     for _, pos in ipairs(path) do
@@ -36,7 +36,7 @@ end
 --   prev_pos = vector,
 --   cost = float,
 -- }
-local function astar(s_pos, e_pos, min_cost, max_tries, max_queue, valid_node)
+function pmb_entity_api.astar(s_pos, e_pos, min_cost, max_tries, max_queue, valid_node)
     if not max_tries then
         max_tries = 500
     end
@@ -146,8 +146,8 @@ local function astar(s_pos, e_pos, min_cost, max_tries, max_queue, valid_node)
     return path
 end
 
-local function astar_smooth(s_pos, e_pos, max_tries, min_cost)
-    return smooth_path(astar(s_pos, e_pos, max_tries, min_cost))
+function pmb_entity_api.astar_smooth(s_pos, e_pos, max_tries, min_cost)
+    return pmb_entity_api.smooth_path(pmb_entity_api.astar(s_pos, e_pos, max_tries, min_cost))
 end
 
 function pmb_entity_api.min_cost_2d(pos1, pos2)
@@ -269,7 +269,7 @@ function pmb_entity_api.get_path(self, cost)
 
     if (not self._pmb_path or #self._pmb_path == 0) and self._pmb_path_timer > 70 then
         if self._pmb_to_pos then
-            self._pmb_path = astar(p, self._pmb_to_pos, cost, nil)
+            self._pmb_path = pmb_entity_api.astar(p, self._pmb_to_pos, cost, nil)
             self._pmb_path_timer = 0
         end
     end
@@ -349,3 +349,5 @@ function pmb_entity_api.set_my_animation(self, animation_name, overrides, from_b
     )
     return true
 end
+
+
