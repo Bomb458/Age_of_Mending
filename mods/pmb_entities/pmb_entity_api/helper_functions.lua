@@ -52,7 +52,7 @@ end
 
 function pmb_entity_api.rotate_to_path(self, amount)
     local tpos
-    if self._pmb_path then tpos = self._pmb_path[#self._pmb_path]
+    if self._pmb_path then tpos = self._pmb_path[1]
     elseif self._pmb_to_pos then tpos = self._pmb_to_pos end
     if not tpos then return false end
 
