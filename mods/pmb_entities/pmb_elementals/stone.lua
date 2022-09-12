@@ -20,6 +20,36 @@ minetest.register_entity("pmb_elementals:stone", {
 
     on_step = pmb_entity_api.do_states(),
 
+
+    _drop = {
+        max_items = 5,
+        items = {
+            {
+                rarity = 3,
+                items = {"pmb_items:copper_nugget"},
+            },
+            {
+                rarity = 3,
+                items = {"pmb_items:iron_nugget"},
+            },
+            {
+                rarity = 3,
+                items = {"pmb_items:tin_nugget"},
+            },
+            {
+                rarity = 1,
+                items = {"pmb_stone:cobble"},
+            },
+            {
+                rarity = 2,
+                items = {"pmb_stone:cobble"},
+            },
+        }
+    },
+    on_death = function(self, killer)
+        pmb_entity_api.do_drops(self)
+    end,
+
     _states = {
         idle = {
             animation = "idle",

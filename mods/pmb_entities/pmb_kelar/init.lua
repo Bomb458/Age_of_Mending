@@ -23,6 +23,30 @@ minetest.register_entity("pmb_kelar:kelar", {
 
 
     on_step = pmb_entity_api.do_states(),
+    _drop = {
+        max_items = 2,
+        items = {
+            {
+                rarity = 4,
+                items = {"pmb_items:copper_nugget"},
+            },
+            {
+                rarity = 4,
+                items = {"pmb_items:iron_nugget"},
+            },
+            {
+                rarity = 4,
+                items = {"pmb_items:tin_nugget"},
+            },
+            {
+                rarity = 4,
+                items = {"pmb_stone:cobble"},
+            },
+        }
+    },
+    on_death = function(self, killer)
+        pmb_entity_api.do_drops(self)
+    end,
 
     _states = {
         idle = {
