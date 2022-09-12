@@ -277,6 +277,8 @@ end
 
 function pmb_entity_api.do_states()
     return function(self, dtime, moveresult)
+        if not self._age then self._age = 0 end
+        self._age = self._age + dtime
 
         if not self._state then
             if self._default_state then

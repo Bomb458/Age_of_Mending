@@ -1,8 +1,31 @@
 
+function pmb_entity_api.on_activate(self, staticdata, dtime_s)
+	local data = minetest.deserialize(staticdata)
+	if type(data) == "table" then
+		self._itemstring = data.itemstring
+        self._flags = data.flags
+        self._age = data.age
+	end
+end
+
+function pmb_entity_api.get_staticdata(self)
+	return minetest.serialize({
+		itemstring = self._itemstring,
+        flags = self._flags,
+        age = self._age,
+	})
+end
+
 
 function pmb_entity_api.move_toward_player(self)
 end
 
+function pmb_entity_api.object_is_mob(object)
+    if object == nil then return false end
+    if object.name then return object end
+    if object.get_luaentity ~= nil and object:get_luaentity() then return object:get_luaentity() end
+    return false
+end
 
 local function shortAngleDist(a0, a1)
     local max = math.pi * 2
@@ -42,4 +65,49 @@ function pmb_entity_api.rotate_to_path(self, amount)
     self.object:set_yaw(yaw)
 end
 
+function pmb_entity_api.has_mobs_in_radius(pos, radius, names, min, max)
+    local objects = minetest.get_objects_inside_radius(pos, radius)
+    local count = 0
+    for _, object in pairs(objects) do
+        local mob = pmb_entity_api.object_is_mob(object)
+        if mob then
+            local has_name = true
+
+            if names then
+                has_name = false
+                for i,name in pairs(names) do
+                    if name == mob.name then
+                        has_name = true
+                        break
+                    end
+                end
+            end
+
+            if has_name then
+                count = count + 1
+            end
+            if count > max then return false end
+        end
+    end
+    if count >= min then return true
+    else return false end
+end
+
+function pmb_entity_api.find_ground_at(pos, max_search)
+    for i=0, max_search or 20 do
+        local p = vector.offset(pos, 0, -i, 0)
+        if minetest.registered_nodes[minetest.get_node(p).name].walkable then
+            return vector.offset(pos, 0, -i + 1, 0)
+        end
+    end
+    return false
+end
+
+function pmb_entity_api.find_roam_target(self, distance)
+    local pos = self.object:get_pos()
+    local target = vector.offset(pos, math.random()*distance, 5, math.random()*distance)
+    target = pmb_entity_api.find_ground_at(target)
+    if not target then return false end
+    -- to be continued
+end
 

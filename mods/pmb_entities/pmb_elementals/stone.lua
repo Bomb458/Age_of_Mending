@@ -5,7 +5,7 @@ minetest.register_entity("pmb_elementals:stone", {
     initial_properties = {
         visual = "mesh",
         mesh = "pmb_elemental.b3d",
-        textures = {"stonetex32.png"},
+        textures = {"pmb_elemental_stone.png"},
         use_texture_alpha = true,
         stepheight = 1,
         hp_max = 10,
@@ -27,16 +27,17 @@ minetest.register_entity("pmb_elementals:stone", {
                 if not self._pmb_idle_time then self._pmb_idle_time = 0
                 else self._pmb_idle_time = self._pmb_idle_time + dtime end
                 pmb_entity_api.get_target(self)
+                pmb_entity_api.get_wander(self, 60)
                 if self._pmb_to_pos and self._pmb_idle_time > 1 then
                     self._pmb_idle_time = nil
-                    return "charge"
+                    return "follow"
                 end
             end,
         },
-        charge = {
-            animation = "charge",
+        follow = {
+            animation = "follow",
             step = function(self, dtime, moveresult)
-                if not self._pmb_attack_cooldown then self._pmb_attack_cooldown = 4 end
+                if not self._pmb_attack_cooldown then self._pmb_attack_cooldown = 1.5 end
                 if self._pmb_attack_cooldown > 0 then self._pmb_attack_cooldown = self._pmb_attack_cooldown - dtime end
 
                 if self._pmb_target and not self._pmb_to_pos then
@@ -47,16 +48,61 @@ minetest.register_entity("pmb_elementals:stone", {
                 pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
                 pmb_entity_api.do_path(self)
                 if self._pmb_path and #self._pmb_path > 2 then
-                    pmb_entity_api.rotate_to_path(self, dtime*3)
+                    pmb_entity_api.rotate_to_path(self, dtime*8)
                 else
                     pmb_entity_api.rotate_to_target(self, dtime*3)
                 end
                 if (not self._pmb_to_pos) and (not self._pmb_target) then return "idle" end
 
-                if self._pmb_to_pos and self._pmb_attack_cooldown <= 0 and pmb_entity_api.min_cost(self._pmb_to_pos, self.object:get_pos()) < 4 then
-                    pmb_entity_api.do_path(self, 0)
-                    self._pmb_attack_cooldown = nil
-                    return "smash"
+                if self._pmb_target and self._pmb_to_pos and self._pmb_attack_cooldown <= 0 then
+                    if pmb_entity_api.min_cost(self._pmb_to_pos, self.object:get_pos()) < 4 then
+                        pmb_entity_api.do_path(self, 0)
+                        self._pmb_attack_cooldown = nil
+                        return "smash"
+                    elseif math.random() < 0.1
+                    and pmb_entity_api.min_cost(self._pmb_to_pos, self.object:get_pos()) < 10 then
+                        pmb_entity_api.do_path(self, 0)
+                        self._pmb_attack_cooldown = nil
+                        return "charge"
+                    else
+                        self._pmb_attack_cooldown = 1
+                    end
+                end
+            end,
+        },
+        charge = {
+            animation = "charge",
+            step = function(self, dtime, moveresult)
+                if not self._pmb_charge_time then
+                    self._pmb_charge_time = 0
+                    pmb_entity_api.get_target(self)
+                    pmb_entity_api.rotate_to_target(self, 1)
+                    self._pmb_substate = "start"
+                end
+
+                if self._pmb_substate == "start"
+                and self._pmb_charge_time > (1/24) * 13 then
+                    self._pmb_substate = "charge"
+                    -- move toward where the player was
+                    local dir = self.object:get_yaw()
+                    dir = minetest.yaw_to_dir(dir)
+                    local vel = vector.multiply(dir, 5)
+                    self.object:set_velocity(vel)
+                end
+                if self._pmb_substate == "charge"
+                and self._pmb_charge_time > (1/24) * 51 then
+                    self._pmb_substate = nil
+                    -- stop moving
+                    local vel = self.object:get_velocity()
+                    vel.x = 0
+                    vel.z = 0
+                    self.object:set_velocity(vel)
+                end
+
+                self._pmb_charge_time = self._pmb_charge_time + dtime
+                if self._pmb_charge_time >= (1/24) * 80 then
+                    self._pmb_charge_time = nil
+                    return "follow"
                 end
             end,
         },
@@ -66,38 +112,44 @@ minetest.register_entity("pmb_elementals:stone", {
                 if not self._pmb_target then
                     pmb_entity_api.get_target(self)
                 end
-                if not self._pmb_path then
-                    pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
-                end
+                -- if not self._pmb_path then
+                --     pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
+                -- end
                 pmb_entity_api.rotate_to_target(self, dtime*2)
                 if not self._pmb_smash_time then self._pmb_smash_time = 2.4 end
                 if self._pmb_smash_time > 0 then self._pmb_smash_time = self._pmb_smash_time - dtime end
 
                 if self._pmb_smash_time <= 0 then
                     self._pmb_smash_time = nil
-                    return "charge"
+                    return "follow"
                 end
             end,
         },
     },
-    --_default_state = "idle",
-    on_activate = function(self)
-        self.object:set_armor_groups({fleshy=70, cracky=100})
-    end,
     on_punch = function(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
         -- self._state = "smash"
     end,
-    _pmb_speed = 0.7,
+    _pmb_speed = 1,
     _pmb_acceleration = 10,
     _pmb_gravity = 6,
     _pmb_hostile = {player=1},
     _animations = {
         idle = {frames={x=0, y=49}},
-        charge = {frames={x=60, y=119}},
+        follow = {frames={x=60, y=119}},
         smash = {frames={x=130, y=189}, loop = false},
+        charge = {frames={x=210, y=289}, loop = false},
     },
+    _default_state = "idle",
     _pmb_wander = 3,
     _pmb_range = 20,
+    _age = 0,
+    on_activate = function(self, staticdata, dtime_s)
+        self.object:set_armor_groups({fleshy=70, cracky=100})
+        pmb_entity_api.on_activate(self, staticdata, dtime_s)
+    end,
+    get_staticdata = function(self)
+        pmb_entity_api.get_staticdata(self)
+    end,
 })
 
 minetest.register_craftitem("pmb_elementals:stone_spawn",
