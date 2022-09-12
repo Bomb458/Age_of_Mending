@@ -94,7 +94,7 @@ minetest.register_entity("pmb_elementals:stone", {
                 if self._pmb_since_attack >= 1
                 and self._pmb_target and self._pmb_substate == "charge" then
                     local dist = pmb_entity_api.get_target_dist(self)
-                    if dist and dist < 4 then
+                    if dist and dist < 2.3 then
                         self._pmb_target:punch(self.object, 1.0, {
                             full_punch_interval = 1.0,
                             damage_groups = {fleshy = 4}
@@ -141,7 +141,7 @@ minetest.register_entity("pmb_elementals:stone", {
                     if dist and dist < 4 then
                         self._pmb_target:punch(self.object, 1.0, {
                             full_punch_interval = 1.0,
-                            damage_groups = {fleshy = 4}
+                            damage_groups = {fleshy = 6}
                         }, nil)
                     end
                     self._pmb_substate = nil
