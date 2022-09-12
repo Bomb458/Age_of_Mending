@@ -101,6 +101,14 @@ minetest.register_entity("pmb_kelar:kelar", {
                     self._pmb_attack_time = nil
                     return "charge"
                 end
+
+                local dist = pmb_entity_api.get_target_dist(self)
+                if dist and dist < 2 then
+                    self._pmb_target:punch(self.object, 1.0, {
+                        full_punch_interval = 1.0,
+                        damage_groups = {fleshy = 2}
+                    }, nil)
+                end
             end,
         },
     },

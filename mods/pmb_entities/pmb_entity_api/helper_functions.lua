@@ -111,3 +111,9 @@ function pmb_entity_api.find_roam_target(self, distance)
     -- to be continued
 end
 
+
+function pmb_entity_api.get_target_dist(self)
+    if not self._pmb_target then return nil end
+    return (vector.distance(self.object:get_pos(), self._pmb_target:get_pos()))
+end
+

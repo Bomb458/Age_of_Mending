@@ -89,6 +89,15 @@ minetest.register_entity("pmb_elementals:stone", {
                     local vel = vector.multiply(dir, 5)
                     self.object:set_velocity(vel)
                 end
+                if self._pmb_target and self._pmb_substate == "charge" then
+                    local dist = pmb_entity_api.get_target_dist(self)
+                    if dist and dist < 4 then
+                        self._pmb_target:punch(self.object, 1.0, {
+                            full_punch_interval = 1.0,
+                            damage_groups = {fleshy = 4}
+                        }, nil)
+                    end
+                end
                 if self._pmb_substate == "charge"
                 and self._pmb_charge_time > (1/24) * 51 then
                     self._pmb_substate = nil
@@ -112,14 +121,28 @@ minetest.register_entity("pmb_elementals:stone", {
                 if not self._pmb_target then
                     pmb_entity_api.get_target(self)
                 end
-                -- if not self._pmb_path then
-                --     pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
-                -- end
-                pmb_entity_api.rotate_to_target(self, dtime*2)
-                if not self._pmb_smash_time then self._pmb_smash_time = 2.4 end
-                if self._pmb_smash_time > 0 then self._pmb_smash_time = self._pmb_smash_time - dtime end
 
-                if self._pmb_smash_time <= 0 then
+                pmb_entity_api.rotate_to_target(self, dtime*2)
+                if not self._pmb_smash_time then
+                    self._pmb_substate = "windup"
+                    self._pmb_smash_time = 0 end
+                self._pmb_smash_time = self._pmb_smash_time + dtime
+
+                if self._pmb_substate == "windup"
+                and self._pmb_smash_time > (1/24) * 30 then
+                    local hitpos = vector.add(self.object:get_pos(), vector.multiply(minetest.yaw_to_dir(self.object:get_yaw()), 3))
+                    pmb_elemental.smash_smoke_puff(hitpos, 30, 1)
+                    local dist = pmb_entity_api.get_target_dist(self)
+                    if dist and dist < 4 then
+                        self._pmb_target:punch(self.object, 1.0, {
+                            full_punch_interval = 1.0,
+                            damage_groups = {fleshy = 4}
+                        }, nil)
+                    end
+                    self._pmb_substate = nil
+                end
+
+                if self._pmb_smash_time >= (1/24) * 60 then
                     self._pmb_smash_time = nil
                     return "follow"
                 end
