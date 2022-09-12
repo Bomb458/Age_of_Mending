@@ -24,6 +24,7 @@ minetest.register_entity("pmb_kelar:kelar", {
                 if not self._pmb_idle_time then self._pmb_idle_time = 0
                 else self._pmb_idle_time = self._pmb_idle_time + dtime end
                 pmb_entity_api.get_target(self)
+                pmb_entity_api.get_wander(self, 30)
                 if self._pmb_to_pos and self._pmb_idle_time > 1 then
                     self._pmb_idle_time = nil
                     return "charge"

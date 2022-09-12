@@ -14,6 +14,7 @@ function pmb_mob_spawn.register_mob(param)
     end
 end
 
+--[[
 pmb_mob_spawn.cap.pmb_kelar = {max=10, cur=0}
 pmb_mob_spawn.register_mob({
     name = "pmb_kelar:kelar",
@@ -38,6 +39,7 @@ pmb_mob_spawn.register_mob({
         return true
     end,
 })
+]]
 
 function pmb_mob_spawn.default_register_mob(name)
     pmb_mob_spawn.register_mob({
