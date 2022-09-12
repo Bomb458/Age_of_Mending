@@ -59,7 +59,7 @@ minetest.register_entity("pmb_elementals:stone", {
                         pmb_entity_api.do_path(self, 0)
                         self._pmb_attack_cooldown = nil
                         return "smash"
-                    elseif math.random() < 0.1
+                    elseif math.random() < 0.4
                     and pmb_entity_api.min_cost(self._pmb_to_pos, self.object:get_pos()) < 10 then
                         pmb_entity_api.do_path(self, 0)
                         self._pmb_attack_cooldown = nil
@@ -78,6 +78,7 @@ minetest.register_entity("pmb_elementals:stone", {
                     pmb_entity_api.get_target(self)
                     pmb_entity_api.rotate_to_target(self, 1)
                     self._pmb_substate = "start"
+                    self._pmb_since_attack = 1
                 end
 
                 if self._pmb_substate == "start"
@@ -89,15 +90,19 @@ minetest.register_entity("pmb_elementals:stone", {
                     local vel = vector.multiply(dir, 5)
                     self.object:set_velocity(vel)
                 end
-                if self._pmb_target and self._pmb_substate == "charge" then
+
+                if self._pmb_since_attack >= 1
+                and self._pmb_target and self._pmb_substate == "charge" then
                     local dist = pmb_entity_api.get_target_dist(self)
                     if dist and dist < 4 then
                         self._pmb_target:punch(self.object, 1.0, {
                             full_punch_interval = 1.0,
                             damage_groups = {fleshy = 4}
                         }, nil)
+                        self._pmb_since_attack = 0
                     end
                 end
+
                 if self._pmb_substate == "charge"
                 and self._pmb_charge_time > (1/24) * 51 then
                     self._pmb_substate = nil
@@ -166,6 +171,7 @@ minetest.register_entity("pmb_elementals:stone", {
     _pmb_wander = 3,
     _pmb_range = 20,
     _age = 0,
+    _pmb_since_attack = 0,
     on_activate = function(self, staticdata, dtime_s)
         self.object:set_armor_groups({fleshy=70, cracky=100})
         pmb_entity_api.on_activate(self, staticdata, dtime_s)

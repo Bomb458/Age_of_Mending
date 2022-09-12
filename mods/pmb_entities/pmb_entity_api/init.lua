@@ -279,6 +279,8 @@ function pmb_entity_api.do_states()
     return function(self, dtime, moveresult)
         if not self._age then self._age = 0 end
         self._age = self._age + dtime
+        if not self._pmb_since_attack then self._pmb_since_attack = 0 end
+        self._pmb_since_attack = self._pmb_since_attack + dtime
 
         if not self._state then
             if self._default_state then

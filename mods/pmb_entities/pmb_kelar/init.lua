@@ -34,7 +34,7 @@ minetest.register_entity("pmb_kelar:kelar", {
         charge = {
             animation = "charge",
             step = function(self, dtime, moveresult)
-                if not self._pmb_attack_cooldown then self._pmb_attack_cooldown = 4 end
+                if not self._pmb_attack_cooldown then self._pmb_attack_cooldown = 2 end
                 if self._pmb_attack_cooldown > 0 then self._pmb_attack_cooldown = self._pmb_attack_cooldown - dtime end
 
                 if self._pmb_target and not self._pmb_to_pos then
@@ -50,6 +50,15 @@ minetest.register_entity("pmb_kelar:kelar", {
                     pmb_entity_api.rotate_to_target(self, dtime*3)
                 end
                 if (not self._pmb_to_pos) and (not self._pmb_target) then return "idle" end
+
+                local dist = pmb_entity_api.get_target_dist(self)
+                if self._pmb_since_attack >= 1 and dist and dist < 2 then
+                    self._pmb_target:punch(self.object, 1.0, {
+                        full_punch_interval = 1.0,
+                        damage_groups = {fleshy = 2}
+                    }, nil)
+                    self._pmb_since_attack = 0
+                end
 
                 if self._pmb_to_pos and self._pmb_attack_cooldown <= 0 and pmb_entity_api.min_cost(self._pmb_to_pos, self.object:get_pos()) < 8 then
                     pmb_entity_api.do_path(self, 0)
@@ -103,11 +112,12 @@ minetest.register_entity("pmb_kelar:kelar", {
                 end
 
                 local dist = pmb_entity_api.get_target_dist(self)
-                if dist and dist < 2 then
+                if self._pmb_since_attack >= 1 and dist and dist < 2 then
                     self._pmb_target:punch(self.object, 1.0, {
                         full_punch_interval = 1.0,
                         damage_groups = {fleshy = 2}
                     }, nil)
+                    self._pmb_since_attack = 0
                 end
             end,
         },
