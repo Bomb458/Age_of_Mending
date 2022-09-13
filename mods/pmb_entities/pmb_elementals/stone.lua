@@ -13,7 +13,7 @@ minetest.register_entity("pmb_elementals:stone", {
         mesh = "pmb_elemental.b3d",
         textures = {"pmb_elemental_stone.png"},
         use_texture_alpha = true,
-        stepheight = 1,
+        stepheight = 0.5,
         hp_max = 10,
         physical = true,
         collisionbox = {-0.3, -0.5, -0.3, 0.3, 2.1, 0.3},
@@ -53,7 +53,9 @@ minetest.register_entity("pmb_elementals:stone", {
         }
     },
     on_death = function(self, killer)
-        pmb_entity_api.do_drops(self)
+        if killer then
+            pmb_entity_api.do_drops(self)
+        end
     end,
 
     _states = {
@@ -102,6 +104,7 @@ minetest.register_entity("pmb_elementals:stone", {
                 pmb_entity_api.get_target(self)
                 pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
                 pmb_entity_api.do_path(self)
+                pmb_entity_api.check_jump(self, 4)
                 if self._pmb_path and #self._pmb_path > 2 then
                     pmb_entity_api.rotate_to_path(self, dtime*8)
                 else
@@ -150,6 +153,8 @@ minetest.register_entity("pmb_elementals:stone", {
                     pmb_elemental.stone.do_sound(self, "charge")
                     pmb_elemental.stone.do_sound(self, "steps", 0.2)
                 end
+
+                pmb_entity_api.check_jump(self, 4)
 
                 if self._pmb_since_attack >= 1
                 and self._pmb_target and self._pmb_substate == "charge" then

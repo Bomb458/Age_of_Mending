@@ -256,7 +256,12 @@ function pmb_entity_api.do_path(self, speed)
     local next_pos = self._pmb_path[1]
     --minetest.log(dump(next_pos))
     local dir = vector.normalize(vector.subtract(next_pos, p))
-    self.object:set_velocity(vector.offset(vector.multiply(dir, speed), 0, last_vel.y, 0))
+    dir = vector.multiply(dir, speed)
+    dir = vector.add(vector.multiply(last_vel, 0.91), vector.multiply(dir, 0.09))
+    dir.y = last_vel.y
+    self.object:set_velocity(dir)
+    -- self.object:set_velocity(vector.offset(vector.multiply(dir, speed), 0, last_vel.y, 0))
+
 
     self._pmb_last_pos = p
 end
@@ -275,12 +280,22 @@ function pmb_entity_api.get_path(self, cost)
     end
 end
 
+function pmb_entity_api.on_step(self, dtime, moveresult)
+    -- time the jumps
+    if not self._pmb_jump_cooldown then
+        self._pmb_jump_cooldown = 0
+    elseif self._pmb_jump_cooldown > 0 then
+        self._pmb_jump_cooldown = self._pmb_jump_cooldown - 1
+    end
+end
+
 function pmb_entity_api.do_states()
     return function(self, dtime, moveresult)
         if not self._age then self._age = 0 end
         self._age = self._age + dtime
         if not self._pmb_since_attack then self._pmb_since_attack = 0 end
         self._pmb_since_attack = self._pmb_since_attack + dtime
+        pmb_entity_api.on_step(self, dtime, moveresult)
 
         if not self._state then
             if self._default_state then

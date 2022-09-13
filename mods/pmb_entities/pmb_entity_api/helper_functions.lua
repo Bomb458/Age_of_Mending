@@ -117,3 +117,26 @@ function pmb_entity_api.get_target_dist(self)
     return (vector.distance(self.object:get_pos(), self._pmb_target:get_pos()))
 end
 
+function pmb_entity_api.check_jump(self, strength)
+    if not self._pmb_jump_cooldown then
+        self._pmb_jump_cooldown = 0
+    elseif self._pmb_jump_cooldown > 0 then
+        return false
+    end
+
+    local pos = self.object:get_pos()
+    local floor = vector.offset(pos, 0, -0.6, 0)
+    if not minetest.registered_nodes[minetest.get_node(floor).name].walkable then return false end
+    local dir = vector.multiply(minetest.yaw_to_dir(self.object:get_yaw()), 0.7)
+    local in_front = vector.add(pos, dir)
+    local in_front_above = vector.add(pos, vector.offset(dir, 0, 1, 0))
+    in_front = minetest.registered_nodes[minetest.get_node(in_front).name]
+    in_front_above = minetest.registered_nodes[minetest.get_node(in_front_above).name]
+    if in_front and in_front.walkable and ((not in_front_above) or (not in_front_above.walkable)) then
+        local vel = self.object:get_velocity()
+        vel.y = strength
+        self.object:set_velocity(vel)
+        self._pmb_jump_cooldown = 1
+    end
+end
+

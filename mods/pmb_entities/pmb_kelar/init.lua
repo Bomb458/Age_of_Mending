@@ -19,7 +19,7 @@ minetest.register_entity("pmb_kelar:kelar", {
         mesh = "kelar.b3d",
         textures = {"kelar.png"},
         use_texture_alpha = true,
-        stepheight = 1,
+        stepheight = 0.5,
         hp_max = 10,
         physical = true,
         collisionbox = {-0.3, -0.5, -0.3, 0.3, 1, 0.3},
@@ -53,7 +53,9 @@ minetest.register_entity("pmb_kelar:kelar", {
         }
     },
     on_death = function(self, killer)
-        pmb_entity_api.do_drops(self)
+        if killer then
+            pmb_entity_api.do_drops(self)
+        end
     end,
 
     _states = {
@@ -83,6 +85,7 @@ minetest.register_entity("pmb_kelar:kelar", {
                 pmb_entity_api.get_target(self)
                 pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
                 pmb_entity_api.do_path(self)
+                pmb_entity_api.check_jump(self, 5)
                 if self._pmb_path and #self._pmb_path > 2 then
                     pmb_entity_api.rotate_to_path(self, dtime*3)
                 else
@@ -168,7 +171,7 @@ minetest.register_entity("pmb_kelar:kelar", {
             end,
         },
     },
-    --_default_state = "idle",
+    _default_state = "idle",
     on_activate = function(self)
         self.object:set_armor_groups({fleshy=70, cracky=100})
     end,
@@ -177,7 +180,7 @@ minetest.register_entity("pmb_kelar:kelar", {
             pmb_kelar.do_sound(self, "hurt_0", 1)
         end
     end,
-    _pmb_speed = 2,
+    _pmb_speed = 5,
     _pmb_acceleration = 20,
     _pmb_gravity = 9,
     _pmb_hostile = {player=1},

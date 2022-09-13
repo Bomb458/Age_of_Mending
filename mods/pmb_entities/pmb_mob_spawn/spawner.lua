@@ -123,8 +123,7 @@ function me.despawn_all()
         if me.can_despawn(self) then
             local name = self.name
             if self.on_death then
-                self.on_death(self)
-            else
+                self.on_death(self, nil)
                 self.object:remove()
             end
             me.take_from_cap(name)
