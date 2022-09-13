@@ -11,7 +11,8 @@ function pmb_entity_api.do_drops(self)
     for _, drop in pairs(drops) do
         if drop.chance == 1 or math.random(1, drop.rarity) == 1 then
             for i, item in pairs(drop.items) do
-                minetest.add_item(pos, ItemStack(item))
+                local p = vector.offset(pos, math.random()-0.5, math.random() * 0.3+0.2, math.random()-0.5)
+                minetest.add_item(p, ItemStack(item))
                 c = c + 1
                 if c >= max then
                     return true
