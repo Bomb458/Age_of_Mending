@@ -303,6 +303,9 @@ function pmb_entity_api.do_states()
         end
 
         if new_state and self._states[new_state] then
+            if self._states[new_state].on_state_start then
+                self._states[new_state].on_state_start(self, dtime, moveresult)
+            end
             -- minetest.log(new_state)
             self._state = new_state
             pmb_entity_api.set_my_animation(self, self._states[self._state].animation)

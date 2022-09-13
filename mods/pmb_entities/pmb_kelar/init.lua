@@ -4,6 +4,14 @@ local S = minetest.get_translator(mod_name)
 
 dofile(mod_path .. DIR_DELIM .. "spawning.lua")
 
+pmb_kelar = {}
+function pmb_kelar.do_sound(self, name, gain)
+    minetest.sound_play(("pmb_kelar_"..name), {
+        gain = gain or 1,
+        pos = self.object:get_pos(),
+        object = self.object,
+    })
+end
 
 minetest.register_entity("pmb_kelar:kelar", {
     initial_properties = {
@@ -91,9 +99,13 @@ minetest.register_entity("pmb_kelar:kelar", {
                     self._pmb_since_attack = 0
                 end
 
-                if self._pmb_to_pos and self._pmb_attack_cooldown <= 0 and pmb_entity_api.min_cost(self._pmb_to_pos, self.object:get_pos()) < 8 then
-                    pmb_entity_api.do_path(self, 0)
+                if self._pmb_to_pos and self._pmb_attack_cooldown <= 0 and dist and dist < 6 then
+                    -- pmb_entity_api.do_path(self, 0)
                     self._pmb_attack_cooldown = nil
+                    local vel = self.object:get_velocity()
+                    vel.x = 0
+                    vel.z = 0
+                    self.object:set_velocity(vel)
                     return "pre_lunge"
                 end
             end,
@@ -119,6 +131,9 @@ minetest.register_entity("pmb_kelar:kelar", {
         },
         lunge = {
             animation = "lunge",
+            on_state_start = function(self)
+                pmb_kelar.do_sound(self, "lunge_"..(math.random(0,3)), 1)
+            end,
             step = function(self, dtime, moveresult)
                 if not self._pmb_attack_time then self._pmb_attack_time = 1
                 else self._pmb_attack_time = self._pmb_attack_time - dtime end
@@ -158,7 +173,9 @@ minetest.register_entity("pmb_kelar:kelar", {
         self.object:set_armor_groups({fleshy=70, cracky=100})
     end,
     on_punch = function(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
-        self._state = "pre_lunge"
+        if damage and damage > 0 then
+            pmb_kelar.do_sound(self, "hurt_0", 1)
+        end
     end,
     _pmb_speed = 2,
     _pmb_acceleration = 20,
