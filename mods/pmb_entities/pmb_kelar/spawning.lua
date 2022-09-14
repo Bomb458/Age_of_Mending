@@ -11,9 +11,9 @@ if pmb_mob_spawn then
             and pmb_mob_spawn.has_light(pos, 0, 7) then
                 if pmb_entity_api.has_mobs_in_radius(pos, 40, {"pmb_kelar:kelar"}, 0, 5) then
                     return true
-                elseif pmb_entity_api.has_mobs_in_radius(pos, 10, {"pmb_elementals:stone"}, 1, 999) then
-                    return true
                 end
+            elseif pmb_entity_api.has_mobs_in_radius(pos, 5, {"pmb_elementals:stone"}, 1, 999) then
+                return true
             end
             return false
         end,

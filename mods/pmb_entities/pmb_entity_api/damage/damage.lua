@@ -8,29 +8,32 @@ dofile(mod_path .. DIR_DELIM .. "damage" .. DIR_DELIM .. "weapons.lua")
 local me = pmb_entity_api.damage
 
 me.knockback_mult = 3
-me.knockback__ymult = 0.5
+me.knockback_ymult = 3
 
 
 
 function pmb_entity_api.damage.do_knockback(self, puncher, time_from_last_punch, tool_capabilities, dir, damage, weapon)
-    local weapon_knockback
+    local weapon_knockback = 1
     if weapon then weapon_knockback = weapon.knockback or 1 end
     local mob_knockback = self._knockback or 1
     local v = self.object:get_velocity()
-    dir = vector.multiply(dir, (weapon_knockback * mob_knockback * me.knockback__mult))
-    dir.y = v.y + (weapon_knockback * mob_knockback * me.knockback__ymult)
+    dir = vector.multiply(dir, (weapon_knockback * mob_knockback * me.knockback_mult))
+    dir.y = v.y + (weapon_knockback * mob_knockback * me.knockback_ymult)
     v = vector.add(v, dir)
     self.object:set_velocity(v)
+    return true
 end
 
 function pmb_entity_api.damage.deal(self, puncher, time_from_last_punch, tool_capabilities, dir, damage, weapon)
     if weapon and weapon.on_damage then
         weapon.on_damage(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
     end
+    return true
 end
 
 function pmb_entity_api.damage.on_punch(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
+    if (not damage) or damage <= 0 then return false end
     local weapon = pmb_entity_api.damage.get_puncher_weapon(puncher)
-    pmb_entity_api.damage.deal(self, puncher, time_from_last_punch, tool_capabilities, dir, damage, weapon)
+    local dealt_damage = pmb_entity_api.damage.deal(self, puncher, time_from_last_punch, tool_capabilities, dir, damage, weapon)
     pmb_entity_api.damage.do_knockback(self, puncher, time_from_last_punch, tool_capabilities, dir, damage, weapon)
 end
