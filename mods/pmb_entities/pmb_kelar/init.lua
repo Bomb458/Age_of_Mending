@@ -10,6 +10,7 @@ function pmb_kelar.do_sound(self, name, gain)
         gain = gain or 1,
         pos = self.object:get_pos(),
         object = self.object,
+        pitch = (math.random()*0.2) + 0.9
     })
 end
 
