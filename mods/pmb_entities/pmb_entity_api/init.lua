@@ -289,12 +289,24 @@ function pmb_entity_api.on_step(self, dtime, moveresult)
     end
 end
 
+function pmb_entity_api.set_state(self, state)
+    self._pmb_state_time = 0
+    if self._states[state].on_state_start then
+        self._states[state].on_state_start(self)
+    end
+    -- minetest.log(new_state)
+    self._state = state
+    pmb_entity_api.set_my_animation(self, self._states[self._state].animation)
+end
+
 function pmb_entity_api.do_states()
     return function(self, dtime, moveresult)
+        if self._pmb_state_time == nil then self._pmb_state_time = 0 end
         if not self._age then self._age = 0 end
         self._age = self._age + dtime
         if not self._pmb_since_attack then self._pmb_since_attack = 0 end
-        self._pmb_since_attack = self._pmb_since_attack + dtime
+        self._pmb_since_attack = (self._pmb_since_attack or 0) + dtime
+        self._pmb_state_time = (self._pmb_state_time or 0) + dtime
         pmb_entity_api.on_step(self, dtime, moveresult)
 
         if not self._state then
@@ -318,12 +330,7 @@ function pmb_entity_api.do_states()
         end
 
         if new_state and self._states[new_state] then
-            if self._states[new_state].on_state_start then
-                self._states[new_state].on_state_start(self, dtime, moveresult)
-            end
-            -- minetest.log(new_state)
-            self._state = new_state
-            pmb_entity_api.set_my_animation(self, self._states[self._state].animation)
+            pmb_entity_api.set_state(self, new_state)
         end
 
         local last_vel = self.object:get_velocity()

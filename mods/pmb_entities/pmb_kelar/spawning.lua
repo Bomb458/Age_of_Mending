@@ -7,21 +7,22 @@ if pmb_mob_spawn then
         biomes = {},
         on_spawn = function(self, pos) end,
         can_spawn = function(pos)
-            if pmb_mob_spawn.has_head_room(pos, 2)
+            if not pmb_mob_spawn.has_head_room(pos, 2) then return false end
+            if pmb_mob_spawn.has_natural_light(pos, 0, 12)
             and pmb_mob_spawn.has_light(pos, 0, 7) then
-                if pmb_entity_api.has_mobs_in_radius(pos, 40, {"pmb_kelar:kelar"}, 0, 5) then
+                if pmb_entity_api.has_mobs_in_radius(pos, 40, {"pmb_kelar:kelar"}, 0, 3) then
                     return true
                 end
             elseif pmb_entity_api.has_mobs_in_radius(pos, 5, {"pmb_elementals:stone"}, 1, 999) then
                 return true
+            -- elseif minetest.find_node_near(pos, 1, "group:mossy_stone")
+            -- and pmb_entity_api.has_mobs_in_radius(pos, 40, {"pmb_kelar:kelar"}, 0, 1) then
+            --     return true
             end
             return false
         end,
         can_despawn = function(self)
-            local pos = self.object:get_pos()
-            if not pos then
-                return true
-            end
+            if self._age and self._age < 20 then return false end
             return true
         end,
     })

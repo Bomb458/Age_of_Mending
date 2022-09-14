@@ -98,6 +98,7 @@ end
 function me.can_despawn(self)
     local name = self.name
     local pos = self.object:get_pos()
+    if self._no_despawn == true then return false end
     -- force to despawn after a certain dist
     if pos and not pmb_mob_spawn.has_player_in_range(pos, 0, me.despawn_dist_force) then
         return true
@@ -124,8 +125,8 @@ function me.despawn_all()
             local name = self.name
             if self.on_death then
                 self.on_death(self, nil)
-                self.object:remove()
             end
+            self.object:remove()
             me.take_from_cap(name)
         end
     end

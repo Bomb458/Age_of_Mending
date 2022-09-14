@@ -5,7 +5,7 @@ local S = minetest.get_translator(mod_name)
 pmb_mob_spawn = {
                enabled = false,
             spawn_dist = {min=20, max=50}, -- spawns can happen in this range
-    despawn_dist_force = 128, -- mobs always despawn at this dist
+    despawn_dist_force = 64, -- mobs always despawn at this dist
           despawn_dist = 30, -- mobs sometimes despawn at this dist
         despawn_chance = 0.1,
                 mobcap = 200, -- hard max for all mobs of any type

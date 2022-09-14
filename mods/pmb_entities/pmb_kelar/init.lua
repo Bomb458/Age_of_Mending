@@ -25,6 +25,7 @@ minetest.register_entity("pmb_kelar:kelar", {
         collisionbox = {-0.3, -0.5, -0.3, 0.3, 1, 0.3},
         selectionbox = {-0.3, -0.5, -0.3, 0.3, 1, 0.3},
         pointable = true,
+        damage_texture_modifier = "^[colorize:#ff9999:50",
         -- automatic_face_movement_dir = 90.0,
         -- automatic_face_movement_max_rotation_per_sec = 360,
     },
@@ -179,6 +180,7 @@ minetest.register_entity("pmb_kelar:kelar", {
         if damage and damage > 0 then
             pmb_kelar.do_sound(self, "hurt_0", 1)
         end
+        return pmb_entity_api.damage.on_punch(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
     end,
     _pmb_speed = 5,
     _pmb_acceleration = 20,

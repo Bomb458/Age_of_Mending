@@ -19,6 +19,14 @@ function pmb_mob_spawn.has_light(pos, min, max)
     if light >= min and light <= max then return true
     else return false end
 end
+local get_light_at = (minetest.get_natural_light or minetest.get_node_light)
+function pmb_mob_spawn.has_natural_light(pos, min, max)
+    if not min then min = 0 end
+    if not max then max = 15 end
+    local light = get_light_at(pos, 0.5)
+    if light >= min and light <= max then return true
+    else return false end
+end
 
 function pmb_mob_spawn.has_nodes_near(pos, dist, groups, min, max)
     if not min then min = 0 end

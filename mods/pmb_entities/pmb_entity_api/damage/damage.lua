@@ -8,7 +8,7 @@ dofile(mod_path .. DIR_DELIM .. "damage" .. DIR_DELIM .. "weapons.lua")
 local me = pmb_entity_api.damage
 
 me.knockback_mult = 3
-me.knockback_ymult = 3
+me.knockback_ymult = 1.5
 
 
 

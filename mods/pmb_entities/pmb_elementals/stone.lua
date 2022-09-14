@@ -19,6 +19,7 @@ minetest.register_entity("pmb_elementals:stone", {
         collisionbox = {-0.3, -0.5, -0.3, 0.3, 2.1, 0.3},
         selectionbox = {-0.3, -0.5, -0.3, 0.3, 2.1, 0.3},
         pointable = true,
+        damage_texture_modifier = "^[colorize:#ff9999:50",
         -- automatic_face_movement_dir = 90.0,
         -- automatic_face_movement_max_rotation_per_sec = 360,
     },
@@ -66,18 +67,65 @@ minetest.register_entity("pmb_elementals:stone", {
                 else self._pmb_idle_time = self._pmb_idle_time + dtime end
                 pmb_entity_api.get_target(self)
                 pmb_entity_api.get_wander(self, 60)
+                pmb_entity_api.decelerate(self, 0.98)
                 if self._pmb_to_pos and self._pmb_idle_time > 1 then
                     self._pmb_idle_time = nil
                     return "follow"
                 end
             end,
         },
+        defend = {
+            animation = "defend",
+            fromstates = {idle=1, follow=1},
+            on_state_start = function(self)
+                self._pmb_defend_time = 0
+            end,
+            step = function(self, dtime, moveresult)
+                self._pmb_defend_time = self._pmb_defend_time + dtime
+                pmb_entity_api.get_target(self)
+                pmb_entity_api.decelerate(self, 0.98)
+                if self._pmb_defend_time > (1/24)*19 then
+                    self._pmb_defend_time = nil
+                    return "follow"
+                end
+            end,
+        },
+        shoulder_smash = {
+            animation = "shoulder_smash",
+            fromstates = {idle=1, follow=1},
+            on_state_start = function(self)
+                self._pmb_substate = "windup"
+                pmb_elemental.stone.do_sound(self, "charge_start")
+            end,
+            step = function(self, dtime, moveresult)
+                pmb_entity_api.get_target(self)
+                pmb_entity_api.decelerate(self, 0.98)
+                pmb_entity_api.rotate_to_target(self, dtime*12)
+                if self._pmb_substate == "windup"
+                and self._pmb_state_time > (1/24)*10 then
+                    self._pmb_substate = nil
+                    local dist = pmb_entity_api.get_target_dist(self)
+                    if dist and dist < 3.0 then
+                        self._pmb_target:punch(self.object, 1.0, {
+                            full_punch_interval = 1.0,
+                            damage_groups = {fleshy = 4}
+                        }, nil)
+                        self._pmb_since_attack = 0
+                        pmb_elemental.stone.do_sound(self, "hurt_1")
+                    end
+                end
+                if self._pmb_state_time > (1/24)*27 then
+                    return "follow"
+                end
+            end,
+        },
         follow = {
             animation = "follow",
-            on_state_start = function(self, dtime, moveresult)
+            on_state_start = function(self)
                 self._walk_frame = nil
             end,
             step = function(self, dtime, moveresult)
+                ----------------------------------------------------------
                 -- so dumb that we need to implement a timer that already exists in the engine..
                 if not self._walk_frame then
                     self._walk_frame = 0
@@ -93,8 +141,9 @@ minetest.register_entity("pmb_elementals:stone", {
                 elseif self._walk_frame < (37 * (1/24)) and self._walk_frame_flag == 2 then
                     self._walk_frame_flag = nil
                 end
+                ----------------------------------------------------------
 
-                if not self._pmb_attack_cooldown then self._pmb_attack_cooldown = 1.5 end
+                if not self._pmb_attack_cooldown then self._pmb_attack_cooldown = 1 end
                 if self._pmb_attack_cooldown > 0 then self._pmb_attack_cooldown = self._pmb_attack_cooldown - dtime end
 
                 if self._pmb_target and not self._pmb_to_pos then
@@ -113,13 +162,19 @@ minetest.register_entity("pmb_elementals:stone", {
                 if (not self._pmb_to_pos) and (not self._pmb_target) then return "idle" end
 
                 if self._pmb_target and self._pmb_to_pos and self._pmb_attack_cooldown <= 0 then
-                    if pmb_entity_api.min_cost(self._pmb_to_pos, self.object:get_pos()) < 4 then
-                        pmb_entity_api.do_path(self, 0)
-                        self._pmb_attack_cooldown = nil
-                        self._walk_frame = nil
-                        return "smash"
+                    local dist = pmb_entity_api.get_target_dist(self)
+                    if dist < 4 then
+                        if math.random() < 0.3 then
+                            self._pmb_attack_cooldown = nil
+                            self._walk_frame = nil
+                            return "smash"
+                        else
+                            self._pmb_attack_cooldown = nil
+                            self._walk_frame = nil
+                            return "shoulder_smash"
+                        end
                     elseif math.random() < 0.4
-                    and pmb_entity_api.min_cost(self._pmb_to_pos, self.object:get_pos()) < 10 then
+                    and dist < 10 then
                         pmb_entity_api.do_path(self, 0)
                         self._pmb_attack_cooldown = nil
                         self._walk_frame = nil
@@ -141,17 +196,23 @@ minetest.register_entity("pmb_elementals:stone", {
                     self._pmb_since_attack = 1
                     pmb_elemental.stone.do_sound(self, "charge_start")
                 end
+                if self._pmb_substate == "start" then
+                    pmb_entity_api.decelerate(self, 0.98)
+                end
 
                 if self._pmb_substate == "start"
                 and self._pmb_charge_time > (1/24) * 13 then
                     self._pmb_substate = "charge"
+                    pmb_elemental.stone.do_sound(self, "charge")
+                    pmb_elemental.stone.do_sound(self, "steps", 0.2)
+                end
+                if self._pmb_substate == "charge" then
                     -- move toward where the player was
                     local dir = self.object:get_yaw()
                     dir = minetest.yaw_to_dir(dir)
-                    local vel = vector.multiply(dir, 5)
-                    self.object:set_velocity(vel)
-                    pmb_elemental.stone.do_sound(self, "charge")
-                    pmb_elemental.stone.do_sound(self, "steps", 0.2)
+                    dir = vector.multiply(dir, 5)
+                    dir.y = self.object:get_velocity().y
+                    self.object:set_velocity(dir)
                 end
 
                 pmb_entity_api.check_jump(self, 4)
@@ -177,6 +238,9 @@ minetest.register_entity("pmb_elementals:stone", {
                     vel.z = 0
                     self.object:set_velocity(vel)
                 end
+                if self._pmb_substate == nil then
+                    pmb_entity_api.decelerate(self, 0.98)
+                end
 
                 self._pmb_charge_time = self._pmb_charge_time + dtime
                 if self._pmb_charge_time >= (1/24) * 80 then
@@ -193,11 +257,15 @@ minetest.register_entity("pmb_elementals:stone", {
                 end
 
                 pmb_entity_api.rotate_to_target(self, dtime*2)
+
                 if not self._pmb_smash_time then
                     pmb_elemental.stone.do_sound(self, "windup_start")
                     self._pmb_substate = "windup"
-                    self._pmb_smash_time = 0 end
+                    self._pmb_smash_time = 0
+                end
                 self._pmb_smash_time = self._pmb_smash_time + dtime
+
+                pmb_entity_api.decelerate(self, 0.96)
 
                 if self._pmb_substate == "windup"
                 and self._pmb_smash_time > (1/24) * 30 then
@@ -223,8 +291,12 @@ minetest.register_entity("pmb_elementals:stone", {
         },
     },
     on_punch = function(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
-        -- self._state = "smash"
         if damage and damage > 0 then
+            if math.random() < 0.5
+            and self._states.defend.fromstates[self._state] == 1 then
+                pmb_entity_api.set_state(self, "defend")
+                return true
+            end
             pmb_elemental.stone.do_sound(self, "hurt_"..(math.random(0,2)))
         end
         return pmb_entity_api.damage.on_punch(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
@@ -238,12 +310,16 @@ minetest.register_entity("pmb_elementals:stone", {
         follow = {frames={x=60, y=119}},
         smash = {frames={x=130, y=189}, loop = false},
         charge = {frames={x=210, y=289}, loop = false},
+        defend = {frames={x=300, y=319}, loop = false},
+        shoulder_smash = {frames={x=330, y=357}, loop = false},
     },
     _default_state = "idle",
     _pmb_wander = 3,
     _pmb_range = 20,
     _age = 0,
     _pmb_since_attack = 0,
+    _knockback = 0.1,
+    _no_despawn = true,
     on_activate = function(self, staticdata, dtime_s)
         self.object:set_armor_groups({fleshy=70, cracky=100})
         pmb_entity_api.on_activate(self, staticdata, dtime_s)

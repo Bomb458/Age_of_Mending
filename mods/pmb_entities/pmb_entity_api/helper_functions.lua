@@ -65,6 +65,14 @@ function pmb_entity_api.rotate_to_path(self, amount)
     self.object:set_yaw(yaw)
 end
 
+function pmb_entity_api.decelerate(self, amount, y_amount)
+    local vel = self.object:get_velocity()
+    vel.x = vel.x * amount
+    vel.z = vel.z * amount
+    if y_amount then vel.y = vel.y * y_amount end
+    self.object:set_velocity(vel)
+end
+
 function pmb_entity_api.has_mobs_in_radius(pos, radius, names, min, max)
     local objects = minetest.get_objects_inside_radius(pos, radius)
     local count = 0
