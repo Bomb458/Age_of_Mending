@@ -22,6 +22,7 @@ function pmb_entity_api.damage.register_weapon(param)
 end
 
 function pmb_entity_api.damage.get_puncher_weapon(puncher)
+    if not puncher then return false end
     local stack = puncher:get_wielded_item()
     if (not stack) or (stack:get_count()<=0) then return false end
     local name = stack:get_name()

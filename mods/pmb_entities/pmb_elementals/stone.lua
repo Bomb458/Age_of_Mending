@@ -227,6 +227,7 @@ minetest.register_entity("pmb_elementals:stone", {
         if damage and damage > 0 then
             pmb_elemental.stone.do_sound(self, "hurt_"..(math.random(0,2)))
         end
+        return pmb_entity_api.damage.on_punch(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
     end,
     _pmb_speed = 1,
     _pmb_acceleration = 10,
