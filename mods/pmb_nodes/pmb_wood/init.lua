@@ -60,7 +60,7 @@ function pmb_wood.register_plank(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_plank', {
     description = "A single " .. name .. ' plank',
-    groups = { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_plank"] = 1, planks = 1, flammable = 1, fuel = log_fuel/4 },
+    groups = { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_plank"] = 1, plank = 1, flammable = 1, fuel = log_fuel/4 },
     drawtype = "nodebox",
     paramtype = "light",
     sunlight_propagates = false,

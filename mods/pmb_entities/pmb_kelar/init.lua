@@ -1,3 +1,19 @@
+local mod_name = minetest.get_current_modname()
+local mod_path = minetest.get_modpath(mod_name)
+local S = minetest.get_translator(mod_name)
+
+dofile(mod_path .. DIR_DELIM .. "spawning.lua")
+
+pmb_kelar = {}
+function pmb_kelar.do_sound(self, name, gain)
+    minetest.sound_play(("pmb_kelar_"..name), {
+        gain = gain or 1,
+        pos = self.object:get_pos(),
+        object = self.object,
+        pitch = (math.random()*0.2) + 0.9
+    })
+end
+
 minetest.register_entity("pmb_kelar:kelar", {
     initial_properties = {
         visual = "mesh",
@@ -7,30 +23,177 @@ minetest.register_entity("pmb_kelar:kelar", {
         stepheight = 0.5,
         hp_max = 10,
         physical = true,
-        -- collision_box = {0, 0, 0, 0, 0, 0},
-        automatic_face_movement_dir = 90.0,
-        automatic_face_movement_max_rotation_per_sec = 180,
+        collisionbox = {-0.3, -0.5, -0.3, 0.3, 1, 0.3},
+        selectionbox = {-0.3, -0.5, -0.3, 0.3, 1, 0.3},
+        pointable = true,
+        damage_texture_modifier = "^[colorize:#ff9999:50",
+        -- automatic_face_movement_dir = 90.0,
+        -- automatic_face_movement_max_rotation_per_sec = 360,
     },
-    on_step = pmb_entity_api.get_default_movement(function(self)
-        --self.object:remove()
-        --if true then return end
-        local v = self.object:get_velocity()
-        local overall_vel = math.sqrt((v.x^2) + (v.y^2) + (v.z^2))
-        if self._pmb_to_pos and overall_vel > 1 then
-            pmb_entity_api.set_my_animation(self, "charge", nil, {"charge"})
-        else
-            pmb_entity_api.set_my_animation(self, "idle", nil, {"idle"})
+
+
+    on_step = pmb_entity_api.do_states(),
+    _drop = {
+        max_items = 2,
+        items = {
+            {
+                rarity = 4,
+                items = {"pmb_items:copper_nugget"},
+            },
+            {
+                rarity = 4,
+                items = {"pmb_items:iron_nugget"},
+            },
+            {
+                rarity = 4,
+                items = {"pmb_items:tin_nugget"},
+            },
+            {
+                rarity = 4,
+                items = {"pmb_stone:cobble"},
+            },
+        }
+    },
+    on_death = function(self, killer)
+        if killer then
+            pmb_entity_api.do_drops(self)
         end
-    end),
+    end,
+
+    _states = {
+        idle = {
+            animation = "idle",
+            step = function(self, dtime, moveresult)
+                if not self._pmb_idle_time then self._pmb_idle_time = 0
+                else self._pmb_idle_time = self._pmb_idle_time + dtime end
+                pmb_entity_api.get_target(self)
+                pmb_entity_api.get_wander(self, 30)
+                if self._pmb_to_pos and self._pmb_idle_time > 1 then
+                    self._pmb_idle_time = nil
+                    return "charge"
+                end
+            end,
+        },
+        charge = {
+            animation = "charge",
+            step = function(self, dtime, moveresult)
+                if not self._pmb_attack_cooldown then self._pmb_attack_cooldown = 2 end
+                if self._pmb_attack_cooldown > 0 then self._pmb_attack_cooldown = self._pmb_attack_cooldown - dtime end
+
+                if self._pmb_target and not self._pmb_to_pos then
+                    self._pmb_to_pos = self._pmb_target:get_pos()
+                    self._pmb_path = {self._pmb_to_pos}
+                end
+                pmb_entity_api.get_target(self)
+                pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
+                pmb_entity_api.do_path(self)
+                pmb_entity_api.check_jump(self, 5)
+                if self._pmb_path and #self._pmb_path > 2 then
+                    pmb_entity_api.rotate_to_path(self, dtime*3)
+                else
+                    pmb_entity_api.rotate_to_target(self, dtime*3)
+                end
+                if (not self._pmb_to_pos) and (not self._pmb_target) then return "idle" end
+
+                local dist = pmb_entity_api.get_target_dist(self)
+                if self._pmb_since_attack >= 1 and dist and dist < 2 then
+                    self._pmb_target:punch(self.object, 1.0, {
+                        full_punch_interval = 1.0,
+                        damage_groups = {fleshy = 2}
+                    }, nil)
+                    self._pmb_since_attack = 0
+                end
+
+                if self._pmb_to_pos and self._pmb_attack_cooldown <= 0 and dist and dist < 6 then
+                    -- pmb_entity_api.do_path(self, 0)
+                    self._pmb_attack_cooldown = nil
+                    local vel = self.object:get_velocity()
+                    vel.x = 0
+                    vel.z = 0
+                    self.object:set_velocity(vel)
+                    return "pre_lunge"
+                end
+            end,
+        },
+        pre_lunge = {
+            animation = "idle",
+            step = function(self, dtime, moveresult)
+                if not self._pmb_target then
+                    pmb_entity_api.get_target(self)
+                end
+                if not self._pmb_path then
+                    pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
+                end
+                pmb_entity_api.rotate_to_target(self, dtime*3)
+                if not self._pmb_lunge_time then self._pmb_lunge_time = 0.5 end
+                if self._pmb_lunge_time > 0 then self._pmb_lunge_time = self._pmb_lunge_time - dtime end
+
+                if self._pmb_lunge_time <= 0 then
+                    self._pmb_lunge_time = nil
+                    return "lunge"
+                end
+            end,
+        },
+        lunge = {
+            animation = "lunge",
+            on_state_start = function(self)
+                pmb_kelar.do_sound(self, "lunge_"..(math.random(0,3)), 1)
+            end,
+            step = function(self, dtime, moveresult)
+                if not self._pmb_attack_time then self._pmb_attack_time = 1
+                else self._pmb_attack_time = self._pmb_attack_time - dtime end
+
+                if self._pmb_attack_time == 1 then
+                    if not self._pmb_target then
+                        return "idle"
+                    end
+                    local target_pos = self._pmb_target:get_pos()
+                    local pos = self.object:get_pos()
+                    local dir = vector.direction(pos, target_pos)
+                    local yaw = minetest.dir_to_yaw(dir)
+                    self.object:set_yaw(yaw)
+                    dir = vector.multiply(dir, 5)
+                    dir.y = 4
+                    self.object:set_velocity(dir)
+                end
+
+                if self._pmb_attack_time <= 0 then
+                    self._pmb_attack_time = nil
+                    return "charge"
+                end
+
+                local dist = pmb_entity_api.get_target_dist(self)
+                if self._pmb_since_attack >= 1 and dist and dist < 2 then
+                    self._pmb_target:punch(self.object, 1.0, {
+                        full_punch_interval = 1.0,
+                        damage_groups = {fleshy = 2}
+                    }, nil)
+                    self._pmb_since_attack = 0
+                end
+            end,
+        },
+    },
+    _default_state = "idle",
     on_activate = function(self)
         self.object:set_armor_groups({fleshy=70, cracky=100})
     end,
-    _pmb_speed = 4,
+    on_punch = function(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
+        if damage and damage > 0 then
+            pmb_kelar.do_sound(self, "hurt_0", 1)
+        end
+        return pmb_entity_api.damage.on_punch(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
+    end,
+    _pmb_speed = 5,
+    _pmb_acceleration = 20,
+    _pmb_gravity = 9,
     _pmb_hostile = {player=1},
     _animations = {
         idle = {frames={x=0, y=39}},
         charge = {frames={x=50, y=69}},
-    }
+        lunge = {frames={x=50, y=69}, speed = 48}
+    },
+    _pmb_wander = 3,
+    _pmb_range = 20,
 })
 
 minetest.register_craftitem("pmb_kelar:kelar_spawn",
