@@ -6,9 +6,9 @@ pmb_map_poi.data = ""
 
 function pmb_map_poi.checkdir()
     local file = io.open(pmb_map_poi.data_file_path, "r")
+    if not file then return false end
     local content = file:read("*a")
     pmb_map_poi.data = content
-    if not file then file:close() return false end
     file:close()
 end
 
