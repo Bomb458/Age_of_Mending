@@ -9,6 +9,4 @@ pmb_map_poi = {
 dofile(mod_path .. DIR_DELIM .. "register.lua")
 dofile(mod_path .. DIR_DELIM .. "generator.lua")
 
-if not pmb_map_poi.checkdir() then
-    pmb_map_poi.dir_init()
-end
+pmb_map_poi.init()
