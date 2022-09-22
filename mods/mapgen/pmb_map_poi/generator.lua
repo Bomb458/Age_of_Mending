@@ -28,18 +28,138 @@ function pmb_map_poi.init()
     end
 end
 
-local seed = 78824
+
+
+local seed = 71
 function pmb_map_poi.PRNG(s)
     if s == 0 then s = 23867 end
     s = s + seed
-    local r = ((s*2319047243678)%12937987771) / 12937987771
-    return r
+    return ((s*2319047243678)%12937987771) / 12937987771
 end
 
--- for i=0, 20 do
---     if pmb_map_poi.PRNG(129 * i) < 0.5 then
---         minetest.log("BANG")
---     else
---         minetest.log("FIZZ")
+-- local chance = 0.001
+-- local count = 0
+-- local list = {}
+-- for i=0, 100000000 do
+--     local k = pmb_map_poi.PRNG(i)
+--     if k < chance then
+--         count = count + 1
 --     end
 -- end
+-- minetest.log(count.." hits out of 100,000,000 which is a "..(count/100000000).." chance and should be "..chance)
+
+function pmb_map_poi.get_node_num(pos)
+    return (pos.x/8778691 + pos.y*59 + pos.z*27) % 291078456
+end
+
+
+
+-- Set the 3D noise parameters for the terrain.
+
+local np_terrain = {
+	offset = 0,
+	scale = 1,
+	spread = {x = 200, y = 990, z = 200},
+	seed = 5900033,
+	octaves = 5,
+	persist = 0.63,
+	lacunarity = 2.0,
+	--flags = ""
+}
+
+
+
+local c_sandstone = minetest.get_content_id("pmb_stone:stone")
+local c_water     = minetest.get_content_id("pmb_nodes_surface:water_source")
+
+-- noise object, will be created the first time and then reused
+local perlin_map = nil
+
+-- noise buffer
+local perlin_terrain = {}
+
+-- data buffer table
+local terrain_data = {}
+
+function pmb_map_poi.on_generate_2(minp, maxp, seed)
+
+	-- side length of a mapchunk
+	local sidelen = maxp.x - minp.x + 1
+	local permapdims3d = {x = sidelen, y = sidelen, z = sidelen}
+	-- Create the perlin map noise object once only, during the generation of
+	-- the first mapchunk when 'perlin_map' is 'nil'.
+	perlin_map = perlin_map or
+		minetest.get_perlin_map(np_terrain, permapdims3d)
+	-- make flat array of noise values
+	perlin_map:get_3d_map_flat(minp, perlin_terrain)
+
+	-- get voxelmanip
+	local vm, emin, emax = minetest.get_mapgen_object("voxelmanip")
+	-- 'area' is used later to get the voxelmanip indexes for positions.
+	local area = VoxelArea:new{MinEdge = emin, MaxEdge = emax}
+	-- get the now calculated data from the perlin generator
+	vm:get_data(terrain_data)
+
+	-- noise index for the flat array of noise values
+	local ni = 1
+	for z = minp.z, maxp.z do
+	for y = minp.y, maxp.y do
+		-- get the LVM index
+		local vi = area:index(minp.x, y, z)
+		for x = minp.x, maxp.x do
+			-- get the noise value at this index
+			local density_noise = perlin_terrain[ni]
+			local density_gradient
+            if y > 100 then
+                density_gradient = ((-math.abs(y-100)-80)*0.01)
+            else
+                density_gradient = (-math.abs(y-100)-80)*0.01
+            end
+			if density_noise + density_gradient > 0 then
+				terrain_data[vi] = c_sandstone
+			elseif y <= 1 then
+				-- data[vi] = c_water
+			end
+
+			-- noise index
+			ni = ni + 1
+			vi = vi + 1
+		end
+	end
+	end
+
+	vm:set_data(terrain_data)
+	vm:calc_lighting()
+	vm:write_to_map()
+	vm:update_liquids()
+end
+
+minetest.register_on_generated(pmb_map_poi.on_generate_2)
+
+function pmb_map_poi.register_structure(self)
+	local data = pmb_map_poi.data
+	self.node = (not self.new_node) or pmb_map_poi.get_new_node(self.name)
+	data[self.name] = self
+end
+function pmb_map_poi.get_new_node(name)
+	local node_name = ("pmb_map_poi:"..name)
+	if minetest.registered_nodes[node_name] then error("pmb_map_poi.get_new_node(name) CANNOT OVERWRITE NODES, USE A NEW NODE! NAME USED: "..node_name) end
+	minetest.register_node(name, {
+		description = node_name,
+		drawtype = "airlike",
+		walkable = false,
+		tiles = {"air.png"},
+		groups = { not_in_creative_inventory = 1, },
+		sounds = {},
+	})
+	return name
+end
+
+pmb_map_poi.register_structure({
+	name = "house_group",
+	new_node = true,
+	on_generate = function(minp, maxp, seed)
+		minetest.log("YAY")
+	end,
+})
+
