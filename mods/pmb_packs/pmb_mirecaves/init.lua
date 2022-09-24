@@ -11,5 +11,5 @@ pmb_mirecaves.biome_list = {}
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "workaround.lua")
 dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "clearer.lua")
 dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "streams.lua")
+dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "trees.lua")
 dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "cleaner.lua")
--- dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "chest.lua")
