@@ -57,10 +57,20 @@ end
 -- Set the 3D noise parameters for the terrain.
 
 local np_terrain = {
-	offset = 0,
+	offset = -0.3,
 	scale = 1,
-	spread = {x = 200, y = 990, z = 200},
+	spread = {x = 200, y = 200, z = 200},
 	seed = 5900033,
+	octaves = 5,
+	persist = 0.63,
+	lacunarity = 2.0,
+	--flags = ""
+}
+local np_mask = {
+	offset = -0.2,
+	scale = 1,
+	spread = {x = 2000, y = 2000, z = 2000},
+	seed = 6546,
 	octaves = 5,
 	persist = 0.63,
 	lacunarity = 2.0,
@@ -74,14 +84,17 @@ local c_water     = minetest.get_content_id("pmb_nodes_surface:water_source")
 
 -- noise object, will be created the first time and then reused
 local perlin_map = nil
+local perlin_mask_map = nil
 
 -- noise buffer
 local perlin_terrain = {}
+local perlin_mask = {}
 
 -- data buffer table
 local terrain_data = {}
 
 function pmb_map_poi.on_generate_2(minp, maxp, seed)
+	if minp.y < 30 or minp.y > 300 then return false end
 
 	-- side length of a mapchunk
 	local sidelen = maxp.x - minp.x + 1
@@ -90,8 +103,11 @@ function pmb_map_poi.on_generate_2(minp, maxp, seed)
 	-- the first mapchunk when 'perlin_map' is 'nil'.
 	perlin_map = perlin_map or
 		minetest.get_perlin_map(np_terrain, permapdims3d)
+	perlin_mask_map = perlin_mask_map or
+		minetest.get_perlin_map(np_mask, permapdims3d)
 	-- make flat array of noise values
 	perlin_map:get_3d_map_flat(minp, perlin_terrain)
+	perlin_mask_map:get_3d_map_flat(minp, perlin_mask)
 
 	-- get voxelmanip
 	local vm, emin, emax = minetest.get_mapgen_object("voxelmanip")
@@ -109,13 +125,13 @@ function pmb_map_poi.on_generate_2(minp, maxp, seed)
 		for x = minp.x, maxp.x do
 			-- get the noise value at this index
 			local density_noise = perlin_terrain[ni]
-			local density_gradient
-            if y > 100 then
-                density_gradient = ((-math.abs(y-100)-80)*0.01)
-            else
-                density_gradient = (-math.abs(y-100)-80)*0.01
+			local noise_mask = perlin_mask[ni]
+			local density_gradient = 0
+            if y < 100 then
+                density_gradient = (y-100)/100
             end
-			if density_noise + density_gradient > 0 then
+			if density_noise + density_gradient > 0
+			and noise_mask > 0 then
 				terrain_data[vi] = c_sandstone
 			elseif y <= 1 then
 				-- data[vi] = c_water
@@ -129,6 +145,8 @@ function pmb_map_poi.on_generate_2(minp, maxp, seed)
 	end
 
 	vm:set_data(terrain_data)
+	minetest.generate_decorations(vm)
+	minetest.generate_ores(vm)
 	vm:calc_lighting()
 	vm:write_to_map()
 	vm:update_liquids()
@@ -144,8 +162,8 @@ end
 function pmb_map_poi.get_new_node(name)
 	local node_name = ("pmb_map_poi:"..name)
 	if minetest.registered_nodes[node_name] then error("pmb_map_poi.get_new_node(name) CANNOT OVERWRITE NODES, USE A NEW NODE! NAME USED: "..node_name) end
-	minetest.register_node(name, {
-		description = node_name,
+	minetest.register_node(node_name, {
+		description = name,
 		drawtype = "airlike",
 		walkable = false,
 		tiles = {"air.png"},
