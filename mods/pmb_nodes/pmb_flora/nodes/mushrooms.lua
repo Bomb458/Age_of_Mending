@@ -47,8 +47,8 @@ pmb_flora.register_mushroom("White")
 local mushroom_searchsize = vector.new(3,1,3)
 minetest.register_abm({
   nodenames = {'group:mushroom'},
-  interval = 50.0,
-  chance = 15,
+  interval = 20.0,
+  chance = 10,
   action = function(pos, node, active_object_count, active_object_count_wider)
 
     local light = minetest.get_node_light(pos, 0.5)

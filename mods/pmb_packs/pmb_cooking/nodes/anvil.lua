@@ -8,6 +8,7 @@ minetest.register_node('pmb_cooking:anvil', {
   description = 'A cast iron cooking anvil',
   groups = { item_anvil = 1, solid = 1, oddly_breakable_by_hand = 2, iron = 1, cooker = 1, cooker_anvil = 1 },
 	drawtype = "mesh",
+  use_texture_alpha = "opaque",
   paramtype = "light",
   paramtype2 = "facedir",
 	tiles = {"pmb_anvil.png"},

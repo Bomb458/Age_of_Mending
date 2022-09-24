@@ -7,7 +7,8 @@ local pot_size = {
 minetest.register_node('pmb_cooking:clay_crucible', {
     description = 'Clay crucible',
     groups = { item_cooking_pot = 1, solid = 1, oddly_breakable_by_hand = 2, iron = 1, cooker = 1, cooker_boil = 1 },
-      drawtype = "mesh",
+    drawtype = "mesh",
+    use_texture_alpha = "opaque",
     paramtype = "light",
     paramtype2 = "facedir",
       tiles = {"pmb_cooking_pot_clay.png"},

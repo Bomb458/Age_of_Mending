@@ -27,30 +27,22 @@ end
 
 -- places the node so that the front of the node faces the player who placed it (use after_place_node)
 function pmb_util.rotate_and_place_from(position, placer, itemstack, pointed_thing, flags)
+  if not placer then return itemstack end
   flags = flags or {}
   flags.offset = flags.offset or 0
 
-  local wield_name = minetest.get_node_or_nil(position).name
+  local node_name = minetest.get_node_or_nil(position).name
 
 	local pos = pointed_thing.above
 
-  local facedir2 = (minetest.dir_to_facedir(placer:get_look_dir()) + flags.offset) % 24
+  local facedir = (minetest.dir_to_facedir(placer:get_look_dir()) + flags.offset) % 24
 
-  -- if flags.vflip then
-  --   minetest.log(facedir2)
-  --   local dir = math.floor(facedir2/4)
-  --   if (dir) % 2 == 0 then
-  --     facedir2 = (facedir2 + 20) % 24
-  --   else
-  --     facedir2 = (facedir2 + 4) % 24
-  --   end
-  -- end
-
-  minetest.set_node(pos, {name = wield_name, param2 = facedir2})
+  minetest.swap_node(pos, {name = node_name, param2 = facedir})
 end
 
 -- places the node so that the base of the node is attached to the face of the node you're pointing at
 function pmb_util.rotate_and_place_against(position, placer, itemstack, pointed_thing, flags)
+  if not placer then return itemstack end
   -- make sure you don't index nil
   if flags == nil then flags = {} end
   flags.offset = flags.offset or 0
@@ -89,6 +81,49 @@ function pmb_util.rotate_and_place_against(position, placer, itemstack, pointed_
   end
 
   minetest.set_node(position, {name = wield_name, param2 = facedir2})
+end
+
+local function int_vector(v)
+  v.x = math.round(v.x*2)
+  v.y = math.round(v.y*2)
+  v.z = math.round(v.z*2)
+  return v
+end
+
+local function get_corner_pos(itemstack, placer, pointed_thing)
+  if not pointed_thing then return itemstack end
+  if pointed_thing.type ~= "node" then return itemstack end
+  local lookdir = placer:get_look_dir()
+  local pos = placer:get_pos()
+  pos.y = pos.y + placer:get_properties().eye_height
+  -- pos = vector.add(pos, math.random()/1000)
+  lookdir = vector.multiply(lookdir, 6)
+  lookdir = vector.add(lookdir, pos)
+  -- lookdir = vector.add(lookdir, math.random()/1000)
+  local ray = minetest.raycast(pos, lookdir, false, false)
+  for pt in ray do
+    if pointed_thing.type == "node" then
+      pointed_thing = pt
+      break
+    end
+  end
+  -- find the relative point on the node
+  minetest.add_particle({
+    pos = pointed_thing.intersection_point,
+    node = {name = "pmb_wood:oak_log", param2 = 0},
+    velocity = vector.offset(vector.multiply(placer:get_look_dir(), -2), math.random()-0.5, math.random()-0.5, math.random()-0.5)
+  })
+  if (not pointed_thing) or not pointed_thing.intersection_point then return itemstack end
+  local point_pos = vector.subtract(pointed_thing.under, pointed_thing.intersection_point)
+  -- find the corner by inting the value
+  point_pos = int_vector(point_pos)
+  return point_pos
+end
+
+function pmb_util.place_on_corner(itemstack, placer, pointed_thing)
+  local point_pos = get_corner_pos(itemstack, placer, pointed_thing)
+  minetest.log(dump(point_pos))
+  return itemstack
 end
 
 local adjacent = {

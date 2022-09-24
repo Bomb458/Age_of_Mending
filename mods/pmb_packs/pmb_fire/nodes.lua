@@ -9,6 +9,7 @@ minetest.register_node('pmb_fire:fire', {
   description = 'Just fire.',
   groups = { item_fire = 1, oddly_breakable_by_hand = 1, fire = 1, lights_fires = 1, spreads_fire = 1, },
 	drawtype = "mesh",
+  use_texture_alpha = "clip",
   -- drawtype = "nodebox",
   -- node_box = {
   --   type = "fixed",

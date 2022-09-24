@@ -15,6 +15,7 @@ minetest.register_node("pmb_lights:torch", {
     description = "torch",
     light_source = 14,
 		drawtype = "nodebox",
+    use_texture_alpha = "opaque",
 		walkable = false,
     paramtype2 = "facedir",
     tiles = {"pmb_lights_torch_top.png", "pmb_lights_torch.png",},

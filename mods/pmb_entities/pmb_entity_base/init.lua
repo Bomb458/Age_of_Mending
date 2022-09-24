@@ -6,9 +6,7 @@ minetest.register_entity("pmb_entity_base:base", {
         hp_max = 3,
         physical = true,
     },
-    on_step = pmb_entity_api.get_default_movement(function()
-        --minetest.log("tick")
-    end),
+    on_step = pmb_entity_api.do_states(),
     _pmb_speed = 2,
 })
 

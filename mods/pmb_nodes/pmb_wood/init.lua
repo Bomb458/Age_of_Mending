@@ -60,7 +60,7 @@ function pmb_wood.register_plank(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_plank', {
     description = "A single " .. name .. ' plank',
-    groups = { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_plank"] = 1, planks = 1, flammable = 1, fuel = log_fuel/4 },
+    groups = { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_plank"] = 1, plank = 1, flammable = 1, fuel = log_fuel/4 },
     drawtype = "nodebox",
     paramtype = "light",
     sunlight_propagates = false,
@@ -87,9 +87,9 @@ end
 
 function pmb_wood.on_place_post(pos, placer, itemstack, pointed_thing)
   if placer:is_player() and player_info[placer:get_player_name()] and player_info[placer:get_player_name()].ctrl.sneak then
-    pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false, vflip = true})
+    pmb_util.place_on_corner(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false, vflip = false})
   else
-    pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 1, copy_same_node = true,})
+    pmb_util.place_on_corner(pos, placer, itemstack, pointed_thing, {offset = 1, copy_same_node = false, vflip = true})
   end
 end
 
@@ -112,6 +112,7 @@ function pmb_wood.register_post(name, tiles)
     },
     tiles = tiles,
     sounds = pmb_sounds.default_wood(),
+    -- on_place = pmb_util.place_on_corner,
     after_place_node = pmb_wood.on_place_post,
   })
   minetest.register_craft({

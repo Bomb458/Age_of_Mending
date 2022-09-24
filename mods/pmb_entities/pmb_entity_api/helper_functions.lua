@@ -1,0 +1,150 @@
+
+function pmb_entity_api.on_activate(self, staticdata, dtime_s)
+	local data = minetest.deserialize(staticdata)
+	if type(data) == "table" then
+		self._itemstring = data.itemstring
+        self._flags = data.flags
+        self._age = data.age
+	end
+end
+
+function pmb_entity_api.get_staticdata(self)
+	return minetest.serialize({
+		itemstring = self._itemstring,
+        flags = self._flags,
+        age = self._age,
+	})
+end
+
+
+function pmb_entity_api.move_toward_player(self)
+end
+
+function pmb_entity_api.object_is_mob(object)
+    if object == nil then return false end
+    if object.name then return object end
+    if object.get_luaentity ~= nil and object:get_luaentity() then return object:get_luaentity() end
+    return false
+end
+
+local function shortAngleDist(a0, a1)
+    local max = math.pi * 2
+    local da = (a1 - a0) % max
+    return 2 * da % max - da
+end
+
+local function angleLerp(a0, a1, t)
+    return a0 + shortAngleDist(a0, a1) * t
+end
+
+function pmb_entity_api.rotate_to_target(self, amount)
+    if not self._pmb_target then return false end
+    local pos = self.object:get_pos()
+    local tpos = self._pmb_target:get_pos()
+    if not tpos then return false end
+    local dir = vector.direction(pos, tpos)
+    local yaw = minetest.dir_to_yaw(dir)
+    if amount ~= 1 then
+        yaw = angleLerp(self.object:get_yaw(), yaw, amount)
+    end
+    self.object:set_yaw(yaw)
+end
+
+function pmb_entity_api.rotate_to_path(self, amount)
+    local tpos
+    if self._pmb_path then tpos = self._pmb_path[1]
+    elseif self._pmb_to_pos then tpos = self._pmb_to_pos end
+    if not tpos then return false end
+
+    local pos = self.object:get_pos()
+    local dir = vector.direction(pos, tpos)
+    local yaw = minetest.dir_to_yaw(dir)
+    if amount ~= 1 then
+        yaw = angleLerp(self.object:get_yaw(), yaw, amount)
+    end
+    self.object:set_yaw(yaw)
+end
+
+function pmb_entity_api.decelerate(self, amount, y_amount)
+    local vel = self.object:get_velocity()
+    vel.x = vel.x * amount
+    vel.z = vel.z * amount
+    if y_amount then vel.y = vel.y * y_amount end
+    self.object:set_velocity(vel)
+end
+
+function pmb_entity_api.has_mobs_in_radius(pos, radius, names, min, max)
+    local objects = minetest.get_objects_inside_radius(pos, radius)
+    local count = 0
+    for _, object in pairs(objects) do
+        local mob = pmb_entity_api.object_is_mob(object)
+        if mob then
+            local has_name = true
+
+            if names then
+                has_name = false
+                for i,name in pairs(names) do
+                    if name == mob.name then
+                        has_name = true
+                        break
+                    end
+                end
+            end
+
+            if has_name then
+                count = count + 1
+            end
+            if count > max then return false end
+        end
+    end
+    if count >= min then return true
+    else return false end
+end
+
+function pmb_entity_api.find_ground_at(pos, max_search)
+    for i=0, max_search or 20 do
+        local p = vector.offset(pos, 0, -i, 0)
+        if minetest.registered_nodes[minetest.get_node(p).name].walkable then
+            return vector.offset(pos, 0, -i + 1, 0)
+        end
+    end
+    return false
+end
+
+function pmb_entity_api.find_roam_target(self, distance)
+    local pos = self.object:get_pos()
+    local target = vector.offset(pos, math.random()*distance, 5, math.random()*distance)
+    target = pmb_entity_api.find_ground_at(target)
+    if not target then return false end
+    -- to be continued
+end
+
+
+function pmb_entity_api.get_target_dist(self)
+    if not self._pmb_target then return nil end
+    return (vector.distance(self.object:get_pos(), self._pmb_target:get_pos()))
+end
+
+function pmb_entity_api.check_jump(self, strength)
+    if not self._pmb_jump_cooldown then
+        self._pmb_jump_cooldown = 0
+    elseif self._pmb_jump_cooldown > 0 then
+        return false
+    end
+
+    local pos = self.object:get_pos()
+    local floor = vector.offset(pos, 0, -0.6, 0)
+    if not minetest.registered_nodes[minetest.get_node(floor).name].walkable then return false end
+    local dir = vector.multiply(minetest.yaw_to_dir(self.object:get_yaw()), 0.7)
+    local in_front = vector.add(pos, dir)
+    local in_front_above = vector.add(pos, vector.offset(dir, 0, 1, 0))
+    in_front = minetest.registered_nodes[minetest.get_node(in_front).name]
+    in_front_above = minetest.registered_nodes[minetest.get_node(in_front_above).name]
+    if in_front and in_front.walkable and ((not in_front_above) or (not in_front_above.walkable)) then
+        local vel = self.object:get_velocity()
+        vel.y = strength
+        self.object:set_velocity(vel)
+        self._pmb_jump_cooldown = 1
+    end
+end
+
