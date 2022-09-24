@@ -156,15 +156,30 @@ minetest.register_on_generated(pmb_map_poi.on_generate_2)
 
 function pmb_map_poi.register_structure(self)
 	local data = pmb_map_poi.data
-	self.node = (not self.new_node) or pmb_map_poi.get_new_node(self.name)
+	local node_name = ("pmb_map_poi:"..self.name)
+	if not minetest.registered_nodes[node_name] then
+		self.node = pmb_map_poi.get_new_node(self.name)
+	else
+		self.node = node_name
+	end
+	minetest.register_abm({
+		nodenames = {node_name},
+		interval = 1.0,
+		chance = 1,
+		action = function(pos, node, active_object_count, active_object_count_wider)
+			minetest.set_node(pos, {name="air"})
+			if self.on_generate(pos) then
+				--
+			end
+		end
+	  })
 	data[self.name] = self
 end
 function pmb_map_poi.get_new_node(name)
 	local node_name = ("pmb_map_poi:"..name)
-	if minetest.registered_nodes[node_name] then error("pmb_map_poi.get_new_node(name) CANNOT OVERWRITE NODES, USE A NEW NODE! NAME USED: "..node_name) end
 	minetest.register_node(node_name, {
 		description = name,
-		drawtype = "airlike",
+		drawtype = "normal",
 		walkable = false,
 		tiles = {"air.png"},
 		groups = { not_in_creative_inventory = 1, },
@@ -176,8 +191,21 @@ end
 pmb_map_poi.register_structure({
 	name = "house_group",
 	new_node = true,
-	on_generate = function(minp, maxp, seed)
-		minetest.log("YAY")
+	on_generate = function(pos)
+		-- local p1 = vector.offset(pos, -8, -8,-8)
+		-- local p2 = vector.offset(pos,  8,  8, 8)
+		-- for z = p1.z, p2.z do
+		-- for y = p1.y, p2.y do
+		-- 	for x = p1.x, p2.x do
+		-- 		minetest.set_node({x=x,y=y,z=z}, {name="pmb_stone:stone"})
+		-- 	end
+		-- end
+		-- end
+		minetest.log("yay")
+		for i=1, 10 do
+			local p = vector.offset(pos, math.random(-20,20), math.random(-20,20), math.random(-20,20))
+			minetest.set_node(p, {name="pmb_wood:oak_leaves"})
+			minetest.set_node(vector.offset(p, 0,1,0), {name="pmb_wood:oak_log"})
+		end
 	end,
 })
-
