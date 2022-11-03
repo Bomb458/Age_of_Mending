@@ -6,7 +6,7 @@ local size = 100
 
 minetest.register_ore({
   ore_type       = "stratum",
-  ore            = "pmb_underworld:obsidian",   -- pmb_underworld:glow_rock -- pmb_underworld:obsidian
+  ore            = "pmb_stone:obsidian",   -- pmb_underworld:glow_rock -- pmb_stone:obsidian
   wherein        = {"group:solid", "group:liquid", "group:stone"},
   y_min = vmin,
   y_max = vmax,

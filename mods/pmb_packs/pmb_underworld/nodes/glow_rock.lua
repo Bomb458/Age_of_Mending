@@ -1,7 +1,7 @@
 
 minetest.register_node('pmb_underworld:glow_rock', {
-  description = "Hot coals. Ouch.",
-  groups = { item_glow_rock = 1, underworld = 1, oddly_breakable_by_hand = 3, solid = 1, suffocates = 2, burns = 1, fuel = 600 },
+  description = "Glow Rock",
+  groups = { item_glow_rock = 1, underworld = 1, oddly_breakable_by_hand = 3, cracky = 1, solid = 1, suffocates = 2, burns = 1, fuel = 600 },
   tiles = {"pmb_underworld_glowrock.png"},
   sounds = pmb_sounds.default_stone(),
   light_source = 14,
@@ -38,18 +38,18 @@ function pmb_underworld.glow_rock_move(pos, node)
 end
 
 -- move
-minetest.register_abm({
-  nodenames = {"pmb_underworld:glow_rock"},
-  -- neighbours = {"air"},
-  interval = 1.0,
-  chance = 10,
-  action = function(pos)
-    if pos.y <= pmb_underworld.sea_level then return end
-    local node = minetest.get_node(pos)
-    -- minetest.set_node(pos, {name="air"})
-    pmb_underworld.glow_rock_move(pos, node)
-  end,
-})
+-- minetest.register_abm({
+--   nodenames = {"pmb_underworld:glow_rock"},
+--   -- neighbours = {"air"},
+--   interval = 1.0,
+--   chance = 10,
+--   action = function(pos)
+--     if pos.y <= pmb_underworld.sea_level then return end
+--     local node = minetest.get_node(pos)
+--     -- minetest.set_node(pos, {name="air"})
+--     pmb_underworld.glow_rock_move(pos, node)
+--   end,
+-- })
 
 
 local level = tonumber(minetest.settings:get("light_level")) or 4

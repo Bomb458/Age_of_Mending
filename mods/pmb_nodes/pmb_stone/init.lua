@@ -39,6 +39,13 @@ minetest.register_node('pmb_stone:cobble_moss_2', {
   drop = 'pmb_stone:cobble_moss_2',
   sounds = pmb_sounds.default_stone(),
 })
+minetest.register_node('pmb_stone:obsidian', {
+  description = "Obsidian",
+  groups = { item_obsidian = 1, underworld = 1, oddly_breakable_by_hand = 3, cracky = 5, solid = 1, suffocates = 2, },
+  tiles = {"pmb_obsidian.png"},
+  sounds = pmb_sounds.default_stone(),
+})
+
 
 
 -- SLABS

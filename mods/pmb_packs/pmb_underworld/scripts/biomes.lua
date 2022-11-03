@@ -17,9 +17,9 @@ pmb_biomes.register_biome({
   vertical_blend = 10,
 
   node_cave_liquid = "air",
-  node_dungeon = "pmb_underworld:obsidian",
-  node_dungeon_stair = "pmb_underworld:obsidian",
-  node_dungeon_alt = "pmb_underworld:obsidian",
+  node_dungeon = "pmb_stone:obsidian",
+  node_dungeon_stair = "pmb_stone:obsidian",
+  node_dungeon_alt = "pmb_stone:obsidian",
 
 
   heat_point = 1,
@@ -40,9 +40,9 @@ pmb_biomes.register_biome({
   depth_riverbed = 3,
 
   node_cave_liquid = "air",
-  node_dungeon = "pmb_underworld:obsidian",
-  node_dungeon_stair = "pmb_underworld:obsidian",
-  node_dungeon_alt = "pmb_underworld:obsidian",
+  node_dungeon = "pmb_stone:obsidian",
+  node_dungeon_stair = "pmb_stone:obsidian",
+  node_dungeon_alt = "pmb_stone:obsidian",
 
   -- TODO: more calculated mapgen, less magic numbers
   y_max = pmb_underworld.alt_max,
