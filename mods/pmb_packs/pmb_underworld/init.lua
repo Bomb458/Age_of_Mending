@@ -18,6 +18,7 @@ pmb_underworld.ceiling = 3
 -- nodes
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "glow_rock.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "rock.lua")
+dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "soils.lua")
 
 
 

@@ -19,6 +19,32 @@ for i=1, c do
     y_max = vmax,
     biomes = {"underworld_blue"},
   })
+  local sizeash = 20
+  minetest.register_ore({
+    ore_type       = "stratum",
+    ore            = "pmb_underworld:ash",
+    wherein        = {"pmb_underworld:lava_rock_topsoil"},
+    y_min = vmin,
+    y_max = vmax,
+    clust_scarcity  = 1,
+    noise_params    = {
+      offset = vmin + vmax / 2,
+      scale = 900,
+      spread = {x = sizeash, y = sizeash, z = sizeash},
+      seed = 78686,
+      octaves = 5,
+    },
+    np_stratum_thickness = {
+      offset = -200,
+      scale = 700,
+      spread = {x = 100, y = 100, z = 100},
+      seed = 325,
+      octaves = 3,
+      persistence = 0.7
+    },
+    stratum_thickness = 20,
+    biomes = {},
+  })
 end
 
 minetest.register_ore({
