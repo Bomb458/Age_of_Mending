@@ -11,7 +11,7 @@ local craziness = 30
 for i=0, c do
   minetest.register_ore({
     ore_type       = "stratum",
-    ore            = "pmb_stone:obsidian",
+    ore            = "pmb_underworld:obsidian",
     wherein        = {"air"},
     y_min = vmin,
     y_max = vmax,

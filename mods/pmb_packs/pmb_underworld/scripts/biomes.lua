@@ -11,7 +11,6 @@ pmb_biomes.register_biome({
   node_riverbed = 'pmb_soil:sand',
   depth_riverbed = 3,
 
-  -- TODO: more calculated mapgen, less magic numbers
   y_max = pmb_underworld.alt_max,
   y_min = pmb_underworld.alt_min,
   vertical_blend = 10,
@@ -44,7 +43,6 @@ pmb_biomes.register_biome({
   node_dungeon_stair = "pmb_stone:obsidian",
   node_dungeon_alt = "pmb_stone:obsidian",
 
-  -- TODO: more calculated mapgen, less magic numbers
   y_max = pmb_underworld.alt_max,
   y_min = pmb_underworld.alt_min,
   vertical_blend = 10,
