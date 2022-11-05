@@ -1,0 +1,72 @@
+
+minetest.register_node('pmb_underworld:lava_brick', {
+    description = "Lava Bricks",
+    groups = { item_lava_brick = 1, underworld = 1, oddly_breakable_by_hand = 3, cracky = 3, solid = 1, suffocates = 2 },
+    tiles = {"pmb_underworld_lava_brick.png"},
+    sounds = pmb_sounds.default_stone(),
+    light_source = pmb_underworld.lava_rock_light,
+})
+if true then
+    local s = "pmb_underworld:lava_rock"
+    minetest.register_craft({
+        output = "pmb_underworld:lava_brick 8",
+        recipe = {
+        {s, s},
+        {s, s},
+        },
+    })
+end
+minetest.register_node('pmb_underworld:lava_brick_fine', {
+    description = "Lava Bricks",
+    groups = { item_lava_brick_fine = 1, underworld = 1, oddly_breakable_by_hand = 3, cracky = 3, solid = 1, suffocates = 2 },
+    tiles = {"pmb_underworld_lava_brick_fine.png"},
+    sounds = pmb_sounds.default_stone(),
+    light_source = pmb_underworld.lava_rock_light,
+})
+if true then
+    local s = "pmb_underworld:lava_rock"
+    local g = "pmb_underworld:lava_brick"
+    minetest.register_craft({
+        output = "pmb_underworld:lava_brick_fine 8",
+        recipe = {
+        {s, s},
+        {g, g},
+        {g, g},
+        },
+    })
+end
+minetest.register_node('pmb_underworld:lava_brick_ornate', {
+    description = "Ornate Lava Bricks",
+    groups = { item_lava_brick_ornate = 1, underworld = 1, oddly_breakable_by_hand = 3, cracky = 3, solid = 1, suffocates = 2 },
+    tiles = {"pmb_underworld_lava_brick_ornate.png"},
+    sounds = pmb_sounds.default_stone(),
+    light_source = pmb_underworld.lava_rock_light,
+})
+if true then
+    local s = "pmb_underworld:lava_brick"
+    minetest.register_craft({
+        output = "pmb_underworld:lava_brick_ornate 4",
+        recipe = {
+        {s, s},
+        {s, s},
+        },
+    })
+end
+minetest.register_node('pmb_underworld:lava_brick_coral', {
+    description = "Ornate Lava Bricks",
+    groups = { item_lava_brick_coral = 1, underworld = 1, oddly_breakable_by_hand = 3, cracky = 3, solid = 1, suffocates = 2 },
+    tiles = {"pmb_underworld_lava_brick_coral.png"},
+    sounds = pmb_sounds.default_stone(),
+    light_source = pmb_underworld.lava_rock_light,
+})
+if true then
+    local s = "pmb_underworld:lava_brick"
+    local g = "pmb_underworld:glow_rock"
+    minetest.register_craft({
+        output = "pmb_underworld:lava_brick_coral 4",
+        recipe = {
+        {s, g},
+        {g, s},
+        },
+    })
+end

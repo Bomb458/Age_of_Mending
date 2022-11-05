@@ -16,6 +16,8 @@ pmb_underworld.topsoil = 2
 pmb_underworld.dust = 1
 pmb_underworld.ceiling = 3
 
+pmb_underworld.lava_rock_light = 5
+
 -- utilities
 dofile(mod_path .. DIR_DELIM .. "utilities.lua")
 
@@ -23,6 +25,7 @@ dofile(mod_path .. DIR_DELIM .. "utilities.lua")
 -- nodes
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "glow_rock.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "rock.lua")
+dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "brick.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "soils.lua")
 
 

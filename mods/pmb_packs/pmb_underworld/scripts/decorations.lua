@@ -67,3 +67,27 @@ for i = -1, c do
     place_offset_y = i*5
   })
 end
+
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:underworld"},
+  sidelen = 30,
+  -- fill_ratio = 0.0005,
+  noise_params = {
+    offset  = 0,
+    scale   = 0.00005,
+    spread  = {x=3, y=3, z=3},
+    seed    = 543,
+    octaves = 4,
+    persist = 1,
+    lacunarity = 1,
+    flags = "defaults",
+  },
+  biomes = {"underworld_coral"},
+  y_min		= sealevel,
+  y_max		= alt_max,
+  schematic = sch("struct_1"),
+  flags = "all_floors, force_placement, place_center_x, place_center_z",
+  rotation = "random",
+  place_offset_y = -8
+})
