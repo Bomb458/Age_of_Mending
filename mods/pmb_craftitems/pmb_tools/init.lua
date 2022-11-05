@@ -213,8 +213,12 @@ minetest.register_tool("pmb_tools:diamond_pickaxe", {
     tool_capabilities = {
         groupcaps = {
             cracky = {
-                times = { .3, .5, .7 },
+                times = { 0.3, 0.5, 0.7, },
                 uses = 1024,
+            },
+            magicky = {
+                times = { 0.3, 1, 5, },
+                uses = 512,
             },
         },
 		damage_groups = { fleshy = 2, cracky = 4},
@@ -228,7 +232,7 @@ minetest.register_tool("pmb_tools:diamond_axe", {
     tool_capabilities = {
         groupcaps = {
             choppy = {
-                times = { 0.175 },
+                times = { 0.175, 0.2, 0.3 },
                 uses = 1024,
             },
         },
@@ -243,7 +247,7 @@ minetest.register_tool("pmb_tools:diamond_shovel", {
     tool_capabilities = {
         groupcaps = {
             crumbly = {
-                times = { 0.125 },
+                times = { 0.125, 0.2, 0.3 },
                 uses = 1024,
             },
         },
