@@ -8,7 +8,7 @@ minetest.register_node('pmb_soil:sand', {
 })
 minetest.register_node('pmb_soil:gravel', {
   description = 'Gravel',
-  groups = { item_sand = 1, solid = 1, suffocates = 2, oddly_breakable_by_hand = 2, crumbly = 1, falling_node = 1, },
+  groups = { item_gravel = 1, solid = 1, suffocates = 2, oddly_breakable_by_hand = 2, crumbly = 1, falling_node = 1, },
   tiles = { 'pmb_gravel.png' },
   sounds = pmb_sounds.default_soil(),
 })
