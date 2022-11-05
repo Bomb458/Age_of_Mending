@@ -46,7 +46,7 @@ minetest.register_ore({
   wherein        = {"group:solid"},
   y_min = pmb_underworld.alt_min,
   y_max = pmb_underworld.alt_max,
-  clust_scarcity = 400,
+  clust_scarcity = 1000,
   clust_num_ores = 4,
-  clust_size     = 2,
+  clust_size     = 3,
 })

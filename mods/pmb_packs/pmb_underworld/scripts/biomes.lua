@@ -47,6 +47,6 @@ pmb_biomes.register_biome({
   y_min = pmb_underworld.alt_min,
   vertical_blend = 10,
 
-  heat_point = 1,
+  heat_point = 40,
   humidity_point = 1,
 }, {"underworld"})

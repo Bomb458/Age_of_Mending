@@ -43,7 +43,7 @@ if true then
   ---------------------------------------------------------
   minetest.register_ore({
     ore_type       = "stratum",
-    ore            = "pmb_underworld:lava_rock_ceiling",
+    ore            = "pmb_underworld:worknode_ceiling",
     wherein        = {"group:solid", "group:liquid", "group:stone"},
     y_min = vmin,
     y_max = vmax + 200,
@@ -68,7 +68,7 @@ if true then
   minetest.register_ore({
     ore_type       = "scatter",
     ore            = "pmb_underworld:glow_rock",
-    wherein        = {"pmb_underworld:lava_rock_ceiling"},
+    wherein        = {"pmb_underworld:worknode_ceiling"},
     y_min = pmb_underworld.alt_min,
     y_max = pmb_underworld.alt_max + 200,
     clust_scarcity = 800,
@@ -80,13 +80,13 @@ if true then
   ---------------------------------------------------------
   minetest.register_ore({
     ore_type       = "stratum",
-    ore            = "pmb_underworld:lava_rock_topsoil",
+    ore            = "pmb_underworld:worknode_topsoil",
     wherein        = {"group:solid", "group:liquid", "group:stone"},
     y_min = vmin,
     y_max = vmax + 200,
     clust_scarcity  = 1,
     noise_params    = {
-      offset = vmax - pmb_underworld.topsoil,
+      offset = vmax - pmb_underworld.soil,
       scale = scale,
       spread = {x = size, y = size, z = size},
       seed = 559,
