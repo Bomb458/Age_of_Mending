@@ -10,6 +10,7 @@ pmb_underworld = {}
 pmb_underworld.alt_min = pmb_vars.overworld.alt_min - 1000
 pmb_underworld.alt_max = pmb_vars.overworld.alt_min
 pmb_underworld.sea_level = pmb_underworld.alt_min + 70
+pmb_underworld.ore_multiplier = 1
 
 pmb_underworld.soil = 5
 pmb_underworld.topsoil = 2
@@ -27,6 +28,7 @@ dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "glow_rock.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "rock.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "brick.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "soils.lua")
+dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "ores.lua")
 
 
 -- mapgen
@@ -44,6 +46,7 @@ dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "soils.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "cleaner.lua")
 
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "decorations.lua")
+dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "ore.lua")
 
 
 
