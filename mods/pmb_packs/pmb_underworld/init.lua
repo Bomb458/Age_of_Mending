@@ -19,6 +19,16 @@ pmb_underworld.ceiling = 3
 
 pmb_underworld.lava_rock_light = 5
 
+-- register overworld
+pmb_dimensions.register_dimension({
+    name = "underworld",
+    is_full_strata = true,
+    min_y = pmb_underworld.alt_min,
+    max_y = pmb_underworld.alt_max,
+    sea_level = pmb_underworld.sea_level,
+    ore_multiplier = 1,
+})
+
 -- utilities
 dofile(mod_path .. DIR_DELIM .. "utilities.lua")
 

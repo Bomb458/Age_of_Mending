@@ -11,12 +11,3 @@ pmb_vars.overworld.alt_max = 1000
 pmb_vars.overworld.sea_level = 0
 
 pmb_vars.overworld.ore_multiplier = 1
-
-function pmb_vars.overworld.is_in_overworld(pos)
-    if pos.y > pmb_vars.overworld.alt_min
-    and pos.y < pmb_vars.overworld.alt_max then
-        return true
-    else
-        return false
-    end
-end

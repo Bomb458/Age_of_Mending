@@ -7,7 +7,7 @@ if pmb_mob_spawn then
         biomes = {},
         on_spawn = function(self, pos) end,
         can_spawn = function(pos)
-            if not pmb_vars.overworld.is_in_overworld(pos) then return false end
+            if not pmb_dimensions.is_in("overworld", pos) then return false end
             if not pmb_mob_spawn.has_head_room(pos, 2) then return false end
             if pmb_mob_spawn.has_natural_light(pos, 0, 12)
             and pmb_mob_spawn.has_light(pos, 0, 7) then

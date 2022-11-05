@@ -9,7 +9,7 @@ if pmb_mob_spawn then
         on_spawn = function(self, pos) end,
         can_spawn = function(pos)
             if math.random() > 0.01 and math.random() > 0.01 then return false end
-            if not pmb_vars.overworld.is_in_overworld(pos) then return false end
+            if not pmb_dimensions.is_in("overworld", pos) then return false end
             if pmb_mob_spawn.has_head_room(pos, 3)
             and pmb_mob_spawn.has_light(pos, 12, 15) then
                 if pmb_entity_api.has_mobs_in_radius(pos, 100, {"pmb_elementals:stone"}, 0, 0) then
