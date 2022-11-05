@@ -2,15 +2,6 @@
 pmb_biomes.register_biome({
   name = 'underworld',
 
-  node_top = 'pmb_soil:forest_dirt',
-  depth_top = 1,
-
-  node_filler = 'pmb_soil:dirt',
-  depth_filler = 5,
-
-  node_riverbed = 'pmb_soil:sand',
-  depth_riverbed = 3,
-
   y_max = pmb_underworld.alt_max,
   y_min = pmb_underworld.alt_min,
   vertical_blend = 10,
@@ -27,16 +18,7 @@ pmb_biomes.register_biome({
 
 
 pmb_biomes.register_biome({
-  name = 'underworld_blue',
-
-  node_top = 'pmb_soil:forest_dirt',
-  depth_top = 1,
-
-  node_filler = 'pmb_soil:dirt',
-  depth_filler = 5,
-
-  node_riverbed = 'pmb_soil:sand',
-  depth_riverbed = 3,
+  name = 'underworld_coral',
 
   node_cave_liquid = "air",
   node_dungeon = "pmb_stone:obsidian",
@@ -48,5 +30,5 @@ pmb_biomes.register_biome({
   vertical_blend = 10,
 
   heat_point = 40,
-  humidity_point = 1,
-}, {"underworld"})
+  humidity_point = 50,
+}, {"underworld", "coral"})

@@ -72,7 +72,7 @@ for i=1, c do
         persistence = 0.7
       },
       stratum_thickness = 20,
-      biomes = {},
+      biomes = {"underworld_coral"},
     })
     minetest.register_ore({
       ore_type       = "stratum",
@@ -97,7 +97,7 @@ for i=1, c do
         persistence = 0.7
       },
       stratum_thickness = 20,
-      biomes = {},
+      biomes = {"underworld_coral"},
     })
     minetest.register_ore({
       ore_type       = "stratum",
@@ -122,7 +122,7 @@ for i=1, c do
         persistence = 0.7
       },
       stratum_thickness = 20,
-      biomes = {},
+      biomes = {"underworld_coral"},
     })
     minetest.register_ore({
       ore_type       = "stratum",
@@ -147,7 +147,7 @@ for i=1, c do
         persistence = 0.7
       },
       stratum_thickness = 20,
-      biomes = {},
+      biomes = {"underworld_coral"},
     })
     minetest.register_ore({
       ore_type       = "stratum",
@@ -172,7 +172,7 @@ for i=1, c do
         persistence = 0.7
       },
       stratum_thickness = 20,
-      biomes = {},
+      biomes = {"underworld_coral"},
     })
     minetest.register_ore({
       ore_type       = "stratum",
@@ -197,7 +197,7 @@ for i=1, c do
         persistence = 0.7
       },
       stratum_thickness = 20,
-      biomes = {},
+      biomes = {"underworld_coral"},
     })
     minetest.register_ore({
       ore_type       = "stratum",

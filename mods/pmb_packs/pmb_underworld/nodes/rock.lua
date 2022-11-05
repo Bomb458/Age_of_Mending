@@ -11,7 +11,7 @@ minetest.register_node('pmb_underworld:lava_rock', {
 
 minetest.register_node('pmb_underworld:lava_coral_top', {
   description = "Lava Rock Flora",
-  groups = { item_lava_coral = 1, underworld = 1, oddly_breakable_by_hand = 3, cracky = 3, solid = 1, suffocates = 2, fuel = 10 },
+  groups = { item_lava_coral = 1, underworld = 1, lava_coral = 1, oddly_breakable_by_hand = 3, cracky = 3, solid = 1, suffocates = 2, fuel = 10 },
   tiles = {
     "pmb_underworld_lava_coral_top.png",
     "pmb_underworld_lava_coral_sparse.png",
@@ -24,7 +24,7 @@ minetest.register_node('pmb_underworld:lava_coral_top', {
 
 minetest.register_node('pmb_underworld:lava_coral_sparse', {
   description = "Lava Rock Flora",
-  groups = { item_lava_coral = 1, underworld = 1, oddly_breakable_by_hand = 3, cracky = 3, solid = 1, suffocates = 2, fuel = 10 },
+  groups = { item_lava_coral = 1, underworld = 1, lava_coral = 1, oddly_breakable_by_hand = 3, cracky = 3, solid = 1, suffocates = 2, fuel = 10 },
   tiles = {
     "pmb_underworld_lava_coral_sparse.png",
   },
@@ -35,7 +35,7 @@ minetest.register_node('pmb_underworld:lava_coral_sparse', {
 
 minetest.register_node('pmb_underworld:lava_coral', {
   description = "Lava Rock Flora",
-  groups = { item_lava_coral = 1, underworld = 1, oddly_breakable_by_hand = 3, cracky = 3, solid = 1, suffocates = 2, fuel = 10 },
+  groups = { item_lava_coral = 1, underworld = 1, lava_coral = 1, oddly_breakable_by_hand = 3, cracky = 3, solid = 1, suffocates = 2, fuel = 10 },
   tiles = {
     "pmb_underworld_lava_coral.png",
   },

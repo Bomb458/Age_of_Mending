@@ -15,23 +15,55 @@ local alt_min = pmb_underworld.alt_min
 
 local sch = pmb_underworld.get_schematic_path
 
-minetest.register_decoration({
-  deco_type = "schematic",
-  place_on = {"pmb_underworld:lava_rock"},
-  sidelen = 30,
-  noise_params = {
-    offset = 0,
-    scale = 0.01,
-    spread = {x = 10, y = 10, z = 10},
-    seed = 7,
-    octaves = 4,
-    persist = 0.1
-  },
-  biomes = {"underworld"},
-  y_min		= sealevel,
-  y_max		= alt_max,
-  schematic = sch("coral_tree_2"),
-  flags = "all_floors, place_center_x, place_center_z",
-  rotation = "random",
-  place_offset_y = 0
-})
+local c = 3
+-------------------------------
+------- CORAL CRYSTALS --------
+-------------------------------
+for i = -1, c do
+  minetest.register_decoration({
+    deco_type = "schematic",
+    place_on = {"group:lava_coral"},
+    sidelen = 30,
+    -- fill_ratio = 0.0005,
+    noise_params = {
+      offset  = 0,
+      scale   = 0.002 / c,
+      spread  = {x=3, y=3, z=3},
+      seed    = 543+i*43,
+      octaves = 4,
+      persist = 1,
+      lacunarity = 1,
+      flags = "defaults",
+    },
+    biomes = {"underworld_coral"},
+    y_min		= sealevel,
+    y_max		= alt_max,
+    schematic = sch("coral_crystal_1"),
+    flags = "all_floors, place_center_x, place_center_z",
+    rotation = "random",
+    place_offset_y = i*5
+  })
+  minetest.register_decoration({
+    deco_type = "schematic",
+    place_on = {"group:lava_coral"},
+    sidelen = 30,
+    -- fill_ratio = 0.0005,
+    noise_params = {
+      offset  = 0,
+      scale   = 0.002 / c,
+      spread  = {x=3, y=3, z=3},
+      seed    = 322+i*65,
+      octaves = 4,
+      persist = 1,
+      lacunarity = 1,
+      flags = "defaults",
+    },
+    biomes = {"underworld_coral"},
+    y_min		= sealevel,
+    y_max		= alt_max,
+    schematic = sch("coral_crystal_2"),
+    flags = "all_floors, place_center_x, place_center_z",
+    rotation = "random",
+    place_offset_y = i*5
+  })
+end
