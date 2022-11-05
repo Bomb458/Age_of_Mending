@@ -87,9 +87,9 @@ end
 
 function pmb_wood.on_place_post(pos, placer, itemstack, pointed_thing)
   if placer:is_player() and player_info[placer:get_player_name()] and player_info[placer:get_player_name()].ctrl.sneak then
-    pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false, vflip = true})
+    pmb_util.place_on_corner(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false, vflip = false})
   else
-    pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 1, copy_same_node = true,})
+    pmb_util.place_on_corner(pos, placer, itemstack, pointed_thing, {offset = 1, copy_same_node = false, vflip = true})
   end
 end
 
@@ -112,6 +112,7 @@ function pmb_wood.register_post(name, tiles)
     },
     tiles = tiles,
     sounds = pmb_sounds.default_wood(),
+    -- on_place = pmb_util.place_on_corner,
     after_place_node = pmb_wood.on_place_post,
   })
   minetest.register_craft({

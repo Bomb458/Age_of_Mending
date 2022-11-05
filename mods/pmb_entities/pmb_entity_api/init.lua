@@ -158,7 +158,8 @@ function pmb_entity_api.min_cost(pos1, pos2)
     return vector.distance(pos1, pos2)
 end
 
-function pmb_entity_api.get_target(self, targets)
+function pmb_entity_api.get_target(self, targets, flags)
+    if not flags then flags = {} end
     local p = self.object:get_pos()
 
     if not targets then
@@ -174,8 +175,10 @@ function pmb_entity_api.get_target(self, targets)
         for _, obj in ipairs(minetest.get_objects_inside_radius(p, self._pmb_range)) do
             if obj ~= self.object and ((obj:get_luaentity() and targets[obj:get_luaentity().name]) or
                 (obj:is_player() and targets["player"])) then
-                self._pmb_target = obj
-                break
+                if flags.no_los or minetest.line_of_sight(p, obj:get_pos()) then
+                    self._pmb_target = obj
+                    break
+                end
             end
         end
     end

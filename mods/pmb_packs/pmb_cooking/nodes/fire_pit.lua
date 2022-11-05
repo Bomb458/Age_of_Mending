@@ -8,6 +8,7 @@ minetest.register_node('pmb_cooking:fire_pit', {
   description = 'A pit for fires.',
   groups = { item_fire_pit = 1, solid = 1, oddly_breakable_by_hand = 2, stone = 1, },
 	drawtype = "mesh",
+  use_texture_alpha = "opaque",
 	tiles = {"pmb_fire_pit.png",},
 	mesh = "pmb_fire_pit.b3d",
   sounds = (pmb_sounds and pmb_sounds.default_stone and pmb_sounds.default_stone()) or {},
@@ -61,6 +62,7 @@ minetest.register_node('pmb_cooking:fire_pit_active', {
   description = 'A pit for fires. Wait how are you carrying around a burning fireplace in your pocket?',
   groups = { item_fire_pit = 1, solid = 1, oddly_breakable_by_hand = 2, cooker = 1, cooker_roast = 1, fire = 1, cooker_sound = 1, },
 	drawtype = "mesh",
+  use_texture_alpha = "clip",
 	tiles = {
     "pmb_fire_pit.png^[colorize:#222222:40", -- make the base not as glowy
     {
