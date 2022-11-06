@@ -37,7 +37,7 @@ minetest.register_node('pmb_underworld:lava_coral', {
   tiles = {
     "pmb_underworld_lava_coral.png",
   },
-  drop = 'pmb_underworld:lava_rock',
+  drop = 'pmb_underworld:lava_coral',
   sounds = pmb_sounds.default_stone(),
   light_source = pmb_underworld.lava_rock_light,
 })
