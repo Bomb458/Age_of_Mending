@@ -19,8 +19,3 @@ if true then
     })
 end
 
-minetest.register_craftitem("pmb_underworld:lava_coral_bulb", {
-	description = S("Lava Coral Bulb"),
-	inventory_image = "pmb_underworld_lava_coral_bulb.png",
-	groups = { item_lava_coral_bulb = 1, craftitem = 1, lava_coral = 1, },
-})

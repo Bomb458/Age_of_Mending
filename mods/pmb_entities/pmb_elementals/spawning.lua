@@ -42,7 +42,7 @@ if pmb_mob_spawn then
             -- if math.random() > 0.01 and math.random() > 0.01 then return false end
             if not pmb_dimensions.is_in("underworld", pos) then return false end
             if pmb_mob_spawn.has_head_room(pos, 3)
-            and pmb_mob_spawn.has_light(pos, 5, 15) then
+            and pmb_mob_spawn.has_light(pos, 3, 8) then
                 if pmb_entity_api.has_mobs_in_radius(pos, 100, {"pmb_elementals:magma"}, 0, 5) then
                     return true
                 end

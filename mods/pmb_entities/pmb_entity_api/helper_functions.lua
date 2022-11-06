@@ -121,7 +121,7 @@ end
 
 
 function pmb_entity_api.get_target_dist(self)
-    if not self._pmb_target then return nil end
+    if not self._pmb_target then return 0 end
     return (vector.distance(self.object:get_pos(), self._pmb_target:get_pos()))
 end
 

@@ -44,6 +44,8 @@ dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "ores.lua")
 dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "craftitems.lua")
 dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "tools.lua")
 
+-- mobs
+dofile(mod_path .. DIR_DELIM .. "mobs" .. DIR_DELIM .. "coral_bug.lua")
 
 -- mapgen
 -- dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "clearer_v2.lua")

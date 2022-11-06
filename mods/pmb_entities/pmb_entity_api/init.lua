@@ -173,9 +173,12 @@ function pmb_entity_api.get_target(self, targets, flags)
     if not self._pmb_target or vector.distance(self._pmb_target:get_pos(), p) > self._pmb_range then
         self._pmb_target = nil
         for _, obj in ipairs(minetest.get_objects_inside_radius(p, self._pmb_range)) do
-            if obj ~= self.object and ((obj:get_luaentity() and targets[obj:get_luaentity().name]) or
+            local ent = obj:get_luaentity()
+            if obj ~= self.object and ((ent and targets[ent.name]) or
                 (obj:is_player() and targets["player"])) then
-                if flags.no_los or minetest.line_of_sight(p, obj:get_pos()) then
+                local op = vector.offset(obj:get_pos(), 0, (ent and ent._eye_height) or 0.9, 0)
+                p = vector.offset(p, 0, self._eye_height or 0.9, 0)
+                if flags.no_los or minetest.line_of_sight(p, op) then
                     self._pmb_target = obj
                     break
                 end
