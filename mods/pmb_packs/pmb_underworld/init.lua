@@ -19,7 +19,7 @@ pmb_underworld.ceiling = 3
 
 pmb_underworld.lava_rock_light = 5
 
--- register overworld
+-- register underworld
 pmb_dimensions.register_dimension({
     name = "underworld",
     is_full_strata = true,
@@ -40,6 +40,10 @@ dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "brick.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "soils.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "ores.lua")
 
+-- items
+dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "craftitems.lua")
+dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "tools.lua")
+
 
 -- mapgen
 -- dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "clearer_v2.lua")
@@ -55,6 +59,7 @@ dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "soils.lua")
 -- do this after everything else in mapgen so you know which nodes are topsoil and which are ceiling
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "cleaner.lua")
 
+-- do decorations and ores last
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "decorations.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "ore.lua")
 
