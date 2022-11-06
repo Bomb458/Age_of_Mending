@@ -22,7 +22,7 @@ minetest.register_node('pmb_underworld:lava_rock_mythril', {
     },
 })
 minetest.register_craftitem("pmb_underworld:mythril", {
-	description = S("Cortite Ore"),
+	description = S("Mythril Ore"),
 	inventory_image = "pmb_underworld_mythril.png",
 	groups = { item_mythril = 1, craftitem = 1, mythril = 1, nugget = 1, mythril_nugget = 1, },
 })
