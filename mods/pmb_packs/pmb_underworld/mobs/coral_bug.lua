@@ -72,10 +72,12 @@ minetest.register_entity("pmb_underworld:coral_bug", {
                 -- if (self._pmb_target and pmb_entity_api.get_target_dist(self) > 2) then return "walk" end
                 pmb_entity_api.get_wander(self, 30)
                 pmb_entity_api.decelerate(self, 0.90)
-                if (self._pmb_to_pos and self._pmb_idle_time > 1)
-                and ((not self._pmb_target) or pmb_entity_api.get_target_dist(self) > 2) then
-                    self._pmb_idle_time = nil
-                    return "walk"
+                local dist = pmb_entity_api.get_target_dist(self)
+                if (self._pmb_to_pos and self._pmb_idle_time > 1) then
+                    if  ((not self._pmb_target) or (dist and dist > 2)) then
+                        self._pmb_idle_time = nil
+                        return "walk"
+                    end
                 end
             end,
         },
@@ -94,7 +96,8 @@ minetest.register_entity("pmb_underworld:coral_bug", {
                     pmb_entity_api.rotate_to_path(self, dtime*3)
                 end
                 if (not self._pmb_to_pos) then return "idle" end
-                if (self._pmb_target and pmb_entity_api.get_target_dist(self) < 2) then return "idle" end
+                local dist = pmb_entity_api.get_target_dist(self)
+                if (self._pmb_target and (dist and dist < 2)) then return "idle" end
             end,
         },
     },
