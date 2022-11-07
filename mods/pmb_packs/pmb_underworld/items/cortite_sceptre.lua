@@ -50,6 +50,15 @@ if true then
         {"",r,""},
         },
     })
+    local s = "pmb_underworld:cortite_sceptre"
+    minetest.register_craft({
+        output = "pmb_underworld:cortite_sceptre",
+        recipe = {
+        {g,g,g},
+        {g,s,g},
+        {g,g,g},
+        },
+    })
 end
 
 
