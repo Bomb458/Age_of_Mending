@@ -26,6 +26,7 @@ function coral_bug.register_infested_node(name, chance)
     local overlay = "pmb_underworld_coral_overlay.png"
     if not def then error("coral_bug.register_infested_node: failed because "..name.." has no definition") end
     def.groups.magicky = 1
+    def.groups.lava_coral = 1
     def.tiles[1] = def.tiles[1].."^"..overlay
     if def.drop == nil then
         def.drop = name

@@ -1,5 +1,5 @@
 
-minetest.register_node('pmb_underworld:lava_rock', {
+minetest.register_node("pmb_underworld:lava_rock", {
   description = "Lava Rock",
   groups = { item_lava_rock = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2, fuel = 10 },
   tiles = {"pmb_underworld_lava_rock.png"},
@@ -7,7 +7,7 @@ minetest.register_node('pmb_underworld:lava_rock', {
   light_source = pmb_underworld.lava_rock_light,
 })
 
-minetest.register_node('pmb_underworld:lava_coral_top', {
+minetest.register_node("pmb_underworld:lava_coral_top", {
   description = "Lava Rock Flora",
   groups = { item_lava_coral = 1, underworld = 1, lava_coral = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2, fuel = 10 },
   tiles = {
@@ -15,34 +15,70 @@ minetest.register_node('pmb_underworld:lava_coral_top', {
     "pmb_underworld_lava_coral_sparse.png",
     "pmb_underworld_lava_coral_sparse.png^pmb_underworld_lava_coral_side.png",
   },
-  drop = 'pmb_underworld:lava_rock',
+  drop = {
+    max_items = 2,
+    items = {
+      {
+          rarity = 16,
+          items = {"pmb_underworld:lava_coral_bulb"},
+      },
+      {
+          rarity = 1,
+          items = {"pmb_underworld:lava_rock"},
+      },
+    },
+  },
   sounds = pmb_sounds.default_stone(),
   light_source = pmb_underworld.lava_rock_light,
 })
 
-minetest.register_node('pmb_underworld:lava_coral_sparse', {
+minetest.register_node("pmb_underworld:lava_coral_sparse", {
   description = "Lava Rock Flora",
   groups = { item_lava_coral = 1, underworld = 1, lava_coral = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2, fuel = 10 },
   tiles = {
     "pmb_underworld_lava_coral_sparse.png",
   },
-  drop = 'pmb_underworld:lava_rock',
+  drop = {
+    max_items = 2,
+    items = {
+      {
+          rarity = 16,
+          items = {"pmb_underworld:lava_coral_bulb"},
+      },
+      {
+          rarity = 1,
+          items = {"pmb_underworld:lava_rock"},
+      },
+    },
+  },
   sounds = pmb_sounds.default_stone(),
   light_source = pmb_underworld.lava_rock_light,
 })
 
-minetest.register_node('pmb_underworld:lava_coral', {
+minetest.register_node("pmb_underworld:lava_coral", {
   description = "Lava Rock Flora",
   groups = { item_lava_coral = 1, underworld = 1, lava_coral = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2, fuel = 10 },
   tiles = {
     "pmb_underworld_lava_coral.png",
   },
-  drop = 'pmb_underworld:lava_coral',
+  drop = {
+    max_items = 2,
+    items = {
+      {
+          rarity = 64,
+          items = {"pmb_underworld:lava_coral_bulb"},
+      },
+      {
+          rarity = 1,
+          items = {"pmb_underworld:lava_coral"},
+      },
+    },
+  },
   sounds = pmb_sounds.default_stone(),
   light_source = pmb_underworld.lava_rock_light,
 })
 
-minetest.register_node('pmb_underworld:worknode_ceiling', {
+minetest.register_node("pmb_underworld:worknode_ceiling", {
   description = "Lava Rock",
   groups = { item_lava_rock = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2, fuel = 10 },
   tiles = {"pmb_underworld_lava_rock.png^[colorize:#444466:200"},
@@ -51,7 +87,7 @@ minetest.register_node('pmb_underworld:worknode_ceiling', {
   light_source = pmb_underworld.lava_rock_light,
 })
 
-minetest.register_node('pmb_underworld:worknode_soil', {
+minetest.register_node("pmb_underworld:worknode_soil", {
   description = "Lava Rock",
   groups = { item_lava_rock = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2, fuel = 10 },
   tiles = {"pmb_underworld_lava_rock.png^[colorize:#447777:200"},
@@ -60,7 +96,7 @@ minetest.register_node('pmb_underworld:worknode_soil', {
   light_source = pmb_underworld.lava_rock_light,
 })
 
-minetest.register_node('pmb_underworld:worknode_dust', {
+minetest.register_node("pmb_underworld:worknode_dust", {
   description = "Lava Rock",
   groups = { item_lava_rock = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2, fuel = 10 },
   tiles = {"pmb_underworld_lava_rock.png^[colorize:#991177:200"},
@@ -69,7 +105,7 @@ minetest.register_node('pmb_underworld:worknode_dust', {
   light_source = pmb_underworld.lava_rock_light,
 })
 
-minetest.register_node('pmb_underworld:worknode_topsoil', {
+minetest.register_node("pmb_underworld:worknode_topsoil", {
   description = "Lava Rock",
   groups = { item_lava_rock = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2, fuel = 10 },
   tiles = {"pmb_underworld_lava_rock.png^[colorize:#116611:200"},
@@ -78,7 +114,7 @@ minetest.register_node('pmb_underworld:worknode_topsoil', {
   light_source = pmb_underworld.lava_rock_light,
 })
 
-minetest.register_node('pmb_underworld:workaround_node', {
+minetest.register_node("pmb_underworld:workaround_node", {
   description = "workaround_node",
   groups = { solid = 0 },
   tiles = {"pmb_underworld_glowrock.png^[colorize:#ffffff:255"},
