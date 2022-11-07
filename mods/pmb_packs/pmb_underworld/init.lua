@@ -48,6 +48,7 @@ dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "arlior.lua")
 -- items
 dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "craftitems.lua")
 dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "tools.lua")
+dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "cortite_sceptre.lua")
 
 -- mobs
 dofile(mod_path .. DIR_DELIM .. "mobs" .. DIR_DELIM .. "coral_bug.lua")

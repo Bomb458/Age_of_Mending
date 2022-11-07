@@ -2,7 +2,7 @@
 minetest.register_node("pmb_underworld:fog", {
     description = "Lava Rock",
     groups = { item_underworld_fog = 1, underworld = 1, solid = 0, suffocates = 0 },
-    tiles = {"pmb_underworld_fog.png^[opacity:50"},
+    tiles = {"pmb_underworld_fog.png^[colorize:#7024d040:255"},
     use_texture_alpha = "blend",
     -- drawtype = 'liquid',
     paramtype = 'light',
