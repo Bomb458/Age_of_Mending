@@ -39,7 +39,7 @@ for i=1, c do
   minetest.register_ore({
     ore_type       = "stratum",
     ore            = "pmb_underworld:lava_rock",
-    wherein        = {"air"},
+    wherein        = {"air", "pmb_underworld:worknode_dust", "pmb_underworld:worknode_topsoil", },
     y_min = vmin,
     y_max = vmax,
     clust_scarcity  = 1,

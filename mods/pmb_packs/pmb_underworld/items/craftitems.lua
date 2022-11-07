@@ -19,3 +19,17 @@ if true then
     })
 end
 
+minetest.register_craftitem("pmb_underworld:mythril_strand", {
+	description = S("Mythril Strand"),
+	inventory_image = "pmb_underworld_mythril_strand.png",
+	groups = { item_mythril_strand = 1, craftitem = 1, mythril = 1, },
+})
+if true then
+    local s = "pmb_underworld:mythril"
+    minetest.register_craft({
+        output = "pmb_underworld:mythril_strand 8",
+        recipe = {
+        {s},
+        },
+    })
+end

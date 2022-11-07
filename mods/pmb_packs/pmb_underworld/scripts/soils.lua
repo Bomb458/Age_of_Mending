@@ -234,3 +234,48 @@ minetest.register_ore({
   y_min = vmin,
   y_max = vmax,
 })
+
+minetest.register_ore({
+  ore_type       = "stratum",
+  ore            = "pmb_underworld:lava_rock_coral",
+  wherein        = {"pmb_underworld:worknode_topsoil"},
+  y_min = pmb_underworld.alt_min,
+  y_max = pmb_underworld.alt_max,
+  biomes = {"underworld_coral"}
+})
+
+-- minetest.register_ore({
+--   ore_type       = "stratum",
+--   ore            = "pmb_underworld:fog",
+--   wherein        = {"pmb_underworld:worknode_dust"},
+--   y_min = pmb_underworld.alt_min,
+--   y_max = pmb_underworld.alt_max,
+--   biomes = {"underworld_coral"}
+-- })
+
+
+minetest.register_ore({
+  ore_type       = "stratum",
+  ore            = "pmb_underworld:fog",
+  wherein        = {"pmb_underworld:worknode_dust", "pmb_underworld:worknode_ceiling"},
+  y_min = vmin,
+  y_max = vmax,
+  clust_scarcity  = 1,
+  noise_params    = {
+    offset = vmin + vmax / 2,
+    scale = math.abs(vmax - vmin),
+    spread = {x = 50, y = 50, z = 50},
+    seed = 765,
+    octaves = 5,
+  },
+  np_stratum_thickness = {
+    offset = 100,
+    scale = 80,
+    spread = {x = 40, y = 40, z = 40},
+    seed = 654,
+    octaves = 3,
+    persistence = 0.7
+  },
+  stratum_thickness = 20,
+  biomes = {},
+})

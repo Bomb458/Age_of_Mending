@@ -76,17 +76,71 @@ if true then
     clust_size     = 2,
   })
   ---------------------------------------------------------
-  -- topsoil
+  -- soil
   ---------------------------------------------------------
   minetest.register_ore({
     ore_type       = "stratum",
-    ore            = "pmb_underworld:worknode_topsoil",
+    ore            = "pmb_underworld:worknode_soil",
     wherein        = {"group:solid", "group:liquid", "group:stone"},
     y_min = vmin,
     y_max = vmax + 200,
     clust_scarcity  = 1,
     noise_params    = {
       offset = vmax - pmb_underworld.soil,
+      scale = scale,
+      spread = {x = size, y = size, z = size},
+      seed = 559,
+      octaves = 5,
+    },
+    np_stratum_thickness = {
+      offset = thickness,
+      scale = thick_scale,
+      spread = {x = undulation_size, y = undulation_size, z = undulation_size},
+      seed = 8976 * 276,
+      octaves = 3,
+      persistence = 0.7
+    },
+    biomes = {},
+  })
+  ---------------------------------------------------------
+  -- topsoil
+  ---------------------------------------------------------
+  minetest.register_ore({
+    ore_type       = "stratum",
+    ore            = "pmb_underworld:worknode_topsoil",
+    wherein        = {"pmb_underworld:worknode_soil"},
+    y_min = vmin,
+    y_max = vmax + 200,
+    clust_scarcity  = 1,
+    noise_params    = {
+      offset = vmax - pmb_underworld.topsoil,
+      scale = scale,
+      spread = {x = size, y = size, z = size},
+      seed = 559,
+      octaves = 5,
+    },
+    np_stratum_thickness = {
+      offset = thickness,
+      scale = thick_scale,
+      spread = {x = undulation_size, y = undulation_size, z = undulation_size},
+      seed = 8976 * 276,
+      octaves = 3,
+      persistence = 0.7
+    },
+    biomes = {},
+  })
+  ---------------------------------------------------------
+  -- dust
+  ---------------------------------------------------------
+  minetest.register_ore({
+    ore_type       = "stratum",
+    ore            = "pmb_underworld:worknode_dust",
+    wherein        = {"pmb_underworld:worknode_topsoil"},
+    y_min = vmin,
+    y_max = vmax + 200,
+    clust_scarcity  = 1,
+    noise_params    = {
+      offset = vmax - pmb_underworld.dust,
       scale = scale,
       spread = {x = size, y = size, z = size},
       seed = 559,
