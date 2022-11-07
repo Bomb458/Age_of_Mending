@@ -43,7 +43,7 @@ for i=1, c do
       persistence = 0.7
     },
     stratum_thickness = 20,
-    biomes = {},
+    biomes = {"underworld", "underworld_bridges"},
   })
   ------------------------------------------------
   ------- FLORA
@@ -197,7 +197,7 @@ for i=1, c do
         persistence = 0.7
       },
       stratum_thickness = 20,
-      biomes = {"underworld_coral"},
+      biomes = {"underworld", "underworld_coral", "underworld_bridges"},
     })
     minetest.register_ore({
       ore_type       = "stratum",
@@ -222,7 +222,7 @@ for i=1, c do
         persistence = 0.7
       },
       stratum_thickness = 20,
-      biomes = {},
+      biomes = {"underworld", "underworld_coral", "underworld_bridges"},
     })
   end
 end
@@ -277,5 +277,27 @@ minetest.register_ore({
     persistence = 0.7
   },
   stratum_thickness = 20,
-  biomes = {},
+  biomes = {"underworld_coral"},
 })
+
+
+
+
+minetest.register_ore({
+  ore_type       = "stratum",
+  ore            = "pmb_underworld:arlioran",
+  wherein        = {"pmb_underworld:worknode_topsoil"},
+  y_min = pmb_underworld.alt_min,
+  y_max = pmb_underworld.alt_max,
+  biomes = {"underworld_arlior_meadow"}
+})
+
+minetest.register_ore({
+  ore_type       = "stratum",
+  ore            = "pmb_underworld:arlior",
+  wherein        = {"pmb_underworld:worknode_soil", "pmb_underworld:lava_rock", "pmb_underworld:worknode_ceiling",},
+  y_min = pmb_underworld.alt_min,
+  y_max = pmb_underworld.alt_max,
+  biomes = {"underworld_arlior_meadow"}
+})
+

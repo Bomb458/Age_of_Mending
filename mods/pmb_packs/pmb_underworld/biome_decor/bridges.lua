@@ -17,7 +17,7 @@ for i = 0, c do
   minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:underworld"},
-    sidelen = 30,
+    sidelen = 80,
     -- fill_ratio = 0.0005,
     noise_params = {
       offset  = 0,
@@ -40,7 +40,7 @@ for i = 0, c do
   minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:underworld"},
-    sidelen = 30,
+    sidelen = 80,
     -- fill_ratio = 0.0005,
     noise_params = {
       offset  = 0,
@@ -63,7 +63,7 @@ for i = 0, c do
   minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:underworld"},
-    sidelen = 30,
+    sidelen = 80,
     -- fill_ratio = 0.0005,
     noise_params = {
       offset  = 0,
@@ -86,7 +86,7 @@ for i = 0, c do
   minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:underworld"},
-    sidelen = 30,
+    sidelen = 80,
     -- fill_ratio = 0.0005,
     noise_params = {
       offset  = 0,

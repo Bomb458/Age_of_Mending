@@ -1,0 +1,27 @@
+
+minetest.register_node("pmb_underworld:arlior", {
+    description = "Arlior",
+    groups = { item_arlior = 1, underworld = 1, arlior = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
+    tiles = {"pmb_underworld_arlior.png"},
+    sounds = pmb_sounds.default_stone(),
+})
+
+minetest.register_node("pmb_underworld:arlioran", {
+    description = "Arlioran",
+    groups = { item_arlioran = 1, underworld = 1, arlior = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
+    tiles = {
+        "pmb_underworld_arlioran_top.png",
+        "pmb_underworld_arlior.png",
+        "pmb_underworld_arlioran_side.png",
+    },
+    drop = {
+        max_items = 2,
+        items = {
+            {
+                -- rarity = 1,
+                items = {"pmb_underworld:arlior"},
+            },
+        },
+    },
+    sounds = pmb_sounds.default_soil(),
+})

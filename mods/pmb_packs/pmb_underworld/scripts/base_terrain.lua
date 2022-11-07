@@ -27,11 +27,11 @@ minetest.register_ore({
     persistence = 0.7
   },
   stratum_thickness = 20,
-  biomes = {},
+  biomes = {"underworld", "underworld_coral", "underworld_bridges", "underworld_arlior_meadow"},
 })
 
 
--- add lava (not really)
+-- add lava
 minetest.register_ore({
   ore_type       = "stratum",
   ore            = "pmb_nodes_surface:lava_source",
@@ -49,4 +49,5 @@ minetest.register_ore({
   clust_scarcity = 1000,
   clust_num_ores = 4,
   clust_size     = 3,
+  biomes = {"underworld", "underworld_coral", "underworld_bridges"},
 })
