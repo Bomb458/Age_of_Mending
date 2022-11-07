@@ -40,10 +40,10 @@ if pmb_mob_spawn then
         on_spawn = function(self, pos) end,
         can_spawn = function(pos)
             -- if math.random() > 0.01 and math.random() > 0.01 then return false end
-            if not pmb_dimensions.is_in("underworld", pos) then return false end
+            local below_node = minetest.get_node(vector.offset(pos, 0, -1, 0))
             if pmb_mob_spawn.has_head_room(pos, 3)
-            and pmb_mob_spawn.has_light(pos, 3, 8) then
-                if pmb_entity_api.has_mobs_in_radius(pos, 100, {"pmb_elementals:magma"}, 0, 5) then
+            and (below_node.name == "pmb_underworld:lava_rock") then
+                if pmb_entity_api.has_mobs_in_radius(pos, 100, {"pmb_elementals:magma"}, 0, 1) then
                     return true
                 end
             end
