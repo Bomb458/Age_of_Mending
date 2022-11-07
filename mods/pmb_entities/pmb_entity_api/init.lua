@@ -334,6 +334,7 @@ function pmb_entity_api.do_states()
         if self._states[self._state].step then
             new_state = self._states[self._state].step(self, dtime, moveresult)
         end
+        if new_state == "die" then return false end
 
         if new_state and self._states[new_state] then
             pmb_entity_api.set_state(self, new_state)

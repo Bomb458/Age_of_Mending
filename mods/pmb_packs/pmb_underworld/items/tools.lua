@@ -12,7 +12,7 @@ minetest.register_tool("pmb_underworld:mythril_pickaxe", {
                 uses = 2048,
             },
             magicky = {
-                times = { 0.2, 0.25, 5, 10 },
+                times = { 0.2, 0.25, 2, 3 },
                 uses = 4096,
             },
         },
