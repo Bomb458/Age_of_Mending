@@ -79,6 +79,6 @@ pmb_biomes.register_biome({
   y_min = pmb_underworld.alt_min,
   vertical_blend = 10,
 
-  heat_point = 70,
+  heat_point = 42,
   humidity_point = 70,
 }, {"underworld", "arlior"})
