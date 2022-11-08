@@ -1,6 +1,6 @@
 
 minetest.register_node("pmb_underworld:fog", {
-    description = "Lava Rock",
+    description = "Fog",
     groups = { item_underworld_fog = 1, underworld = 1, solid = 0, suffocates = 0 },
     tiles = {"pmb_underworld_fog.png^[colorize:#7024d040:255"},
     use_texture_alpha = "blend",
@@ -18,7 +18,7 @@ minetest.register_node("pmb_underworld:fog", {
 })
 
 minetest.register_node("pmb_underworld:fog_10", {
-    description = "Lava Rock",
+    description = "Fog",
     groups = { item_underworld_fog = 1, underworld = 1, solid = 0, suffocates = 0 },
     tiles = {"pmb_underworld_fog.png^[colorize:#7024d040:255"},
     use_texture_alpha = "blend",
