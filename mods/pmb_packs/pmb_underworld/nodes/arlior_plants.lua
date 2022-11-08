@@ -83,7 +83,7 @@ minetest.register_node('pmb_underworld:arlior_mushroom_blue', {
     is_ground_content = true,
     sunlight_propagates = true,
     selection_box = arlior_box,
-    groups = { attached_node = 1, item_arlior_mushroom_blue = 1, mushroom = 1, dig_immediate = 3, flora = 1, },
+    groups = { attached_node = 1, item_arlior_mushroom_blue = 1, dig_immediate = 3, flora = 1, },
     tiles = {"pmb_underworld_arlior_mushroom_blue.png"},
     sounds = pmb_sounds.default_plant(),
     -- on_place = function(itemstack, placer, pointed_thing)
@@ -100,4 +100,34 @@ minetest.register_node('pmb_underworld:arlior_mushroom_blue', {
         minetest.log(node.param1)
     end,
     light_source = 4,
+})
+
+-- grow mushrooms
+local mushroom_searchsize = vector.new(3,1,3)
+minetest.register_abm({
+  nodenames = {'pmb_underworld:arlior_mushroom_blue'},
+  interval = 20.0,
+  chance = 10,
+  action = function(pos, node, active_object_count, active_object_count_wider)
+        local light = minetest.get_node_light(pos, 0.5)
+        if light < 9 then return false end
+
+        local sp1 = vector.subtract(pos, mushroom_searchsize)
+        local sp2 = vector.add(pos, mushroom_searchsize)
+
+        local mushrooms = minetest.find_nodes_in_area(sp1, sp2, node.name)
+        if #mushrooms > 10 then return end
+
+        local nodes = minetest.find_nodes_in_area_under_air(sp1, sp2, "group:solid")
+        local index = math.random(1, #nodes -1)
+        if not nodes[index] then return end
+        local place_pos = vector.offset(nodes[index], 0, 1, 0)
+        if minetest.get_node(place_pos).name == "air" then
+            if math.random() < 0.2 then
+                minetest.set_node(place_pos, {name=node.name})
+            else
+                minetest.set_node(place_pos, {name="pmb_underworld:arlior_fola"})
+            end
+        end
+    end
 })

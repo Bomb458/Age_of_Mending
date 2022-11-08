@@ -84,7 +84,7 @@ minetest.register_node("pmb_underworld:cortite_orb_light_node", {
     walkable = false,
     buildable_to = true,
     drop = "",
-    light_source = 10,
+    light_source = 14,
 })
 
 minetest.register_abm({
