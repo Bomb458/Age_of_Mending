@@ -69,7 +69,7 @@ if true then
     ore_type       = "scatter",
     ore            = "pmb_underworld:glow_rock",
     wherein        = {"pmb_underworld:worknode_ceiling"},
-    y_min = pmb_underworld.alt_min,
+    y_min = pmb_underworld.alt_max,
     y_max = pmb_underworld.alt_max + 200,
     clust_scarcity = 800,
     clust_num_ores = 4,

@@ -1,4 +1,5 @@
-
+local mod_name = minetest.get_current_modname()
+local mod_path = minetest.get_modpath(mod_name)
 
 local vmax = pmb_underworld.alt_max
 local vmin = pmb_underworld.alt_min
@@ -283,21 +284,5 @@ minetest.register_ore({
 
 
 
-minetest.register_ore({
-  ore_type       = "stratum",
-  ore            = "pmb_underworld:arlioran",
-  wherein        = {"pmb_underworld:worknode_topsoil"},
-  y_min = pmb_underworld.alt_min,
-  y_max = pmb_underworld.alt_max,
-  biomes = {"underworld_arlior_meadow"}
-})
-
-minetest.register_ore({
-  ore_type       = "stratum",
-  ore            = "pmb_underworld:arlior",
-  wherein        = {"pmb_underworld:worknode_soil", "pmb_underworld:lava_rock", "pmb_underworld:worknode_ceiling",},
-  y_min = pmb_underworld.alt_min,
-  y_max = pmb_underworld.alt_max,
-  biomes = {"underworld_arlior_meadow"}
-})
-
+-- biome soil lists
+dofile(mod_path .. DIR_DELIM .. "biome_soils" .. DIR_DELIM .. "arlior_meadow.lua")
