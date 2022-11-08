@@ -1,0 +1,7 @@
+
+local mod_name = minetest.get_current_modname()
+local mod_path = minetest.get_modpath(mod_name)
+
+pmb_muskets = {}
+
+dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "pistol.lua")
