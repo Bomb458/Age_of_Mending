@@ -9,12 +9,19 @@ local function use_sceptre(itemstack, user, pointed_thing)
     if not user:is_player() then return itemstack end
     local dir = user:get_look_dir()
     local pos = user:get_pos()
-    local ct = player_info.get(user)
-    if ct and ct.ctrl.sneak then return itemstack end
+    -- local ct = player_info.get(user)
+    -- if ct and ct.ctrl.sneak then return itemstack end
 
     -- itemstack:take_item()
-    pos = vector.offset(pos, 0, 1.7, 0)
-    local object = minetest.add_entity(vector.offset(pos, 0, 1, 0), "pmb_underworld:cortite_orb")
+    pos = vector.offset(pos, 0, 1.3, 0)
+    pos = vector.add(pos, dir)
+    local object = minetest.add_entity(pos, "pmb_underworld:cortite_orb")
+    minetest.sound_play(("pmb_underworld_orb_whoosh"), {
+        gain = 1.5,
+        pos = object:get_pos(),
+        object = object,
+        pitch = (math.random()*0.2) + 0.9
+    })
     object:set_velocity(vector.multiply(dir, 30))
     local wear = itemstack:get_wear()
     wear = math.min(wear + (65536/uses), 65535)
@@ -35,8 +42,8 @@ minetest.register_tool("pmb_underworld:cortite_sceptre", {
 		damage_groups = { fleshy = 4, cracky = 6},
     },
     groups = { sceptre = 1 },
-    on_secondary_use = use_sceptre,
-    on_place = use_sceptre,
+    -- on_secondary_use = use_sceptre,
+    on_use = use_sceptre,
 })
 if true then
     local r = "pmb_underworld:cortite_rod"
@@ -108,11 +115,14 @@ local function do_particles(self, n)
     end
 end
 
+
+local tex = "pmb_underworld_cortite_sceptre_orb.png^[opacity:200"
 minetest.register_entity("pmb_underworld:cortite_orb", {
 	physical = false,
 	timer = 0,
-	textures = {"pmb_underworld_cortite_sceptre_orb.png^[opacity:0"},
-	visual_size = {x=1.0, y=1.0},
+	textures = {tex, tex, tex, tex, tex, tex,},
+    visual = "cube",
+	visual_size = {x=0.5, y=0.5},
 	collisionbox = {-0.2, -0.2, -0.2, 0.2, 0.2, 0.2,},
     use_texture_alpha = true,
 	pointable = false,
@@ -126,19 +136,26 @@ minetest.register_entity("pmb_underworld:cortite_orb", {
         vel = vector.multiply(vel, 0.98)
         self.object:set_velocity(vel)
 
-        if math.random() < 0.3 then
+        if math.random() < 0.3 or self.timer < 2 then
             local va = 1
             minetest.add_particle({
                 pos = vector.offset(pos, (math.random() * va)-va/2, (math.random() * va)-va/2, (math.random() * va)-va/2),
                 velocity = vector.new((math.random()-0.5)*1,(math.random()-0.5)+0.5,(math.random()-0.5)*1),
-                expirationtime = (math.random()*3)^2 + 0.2,
-                size = math.random() * 3,
+                expirationtime = (math.random()*2)^2 + 0.4,
+                size = math.random() * 1,
                 collisiondetection = false,
                 vertical = false,
-                texture = "pmb_underworld_cortite_sceptre_orb.png",
-                glow = 14,
+                texture = "pmb_underworld_cortite_sceptre_orb_particle.png^[opacity:100",
+                glow = 10,
             })
         end
+
+        local fdir = vector.new(
+            math.sin((0.7 * self.timer) % 6.28),
+            math.cos((0.9 * self.timer) % 6.28),
+            math.cos((1 * self.timer) % 6.28)
+        )
+        self.object:set_rotation(fdir)
 
         local collided = false
         if not collided
@@ -157,7 +174,7 @@ minetest.register_entity("pmb_underworld:cortite_orb", {
         end
         if collided and not self._stopped then
             self.object:set_velocity(vector.new())
-            self.object:set_pos(vector.add(pos, vector.multiply(vector.normalize(vel), -5)))
+            self.object:set_pos(vector.add(pos, vector.multiply(vector.normalize(vel), -2)))
             self._stopped = true
         end
         self._last_pos = pos
