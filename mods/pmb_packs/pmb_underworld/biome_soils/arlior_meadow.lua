@@ -26,7 +26,19 @@ local np_stratum_thickness = {
 minetest.register_ore({
     ore_type       = "stratum",
     ore            = "pmb_underworld:fog_10",
-    wherein        = {"pmb_underworld:lava_rock", "pmb_underworld:worknode_ceiling"},
+    wherein        = {"pmb_underworld:lava_rock"},
+    y_min = alt_min,
+    y_max = alt_max,
+    clust_scarcity  = 1,
+    noise_params         = noise_params,
+    np_stratum_thickness = np_stratum_thickness,
+    stratum_thickness = 20,
+    biomes = {"underworld_arlior_meadow"},
+})
+minetest.register_ore({
+    ore_type       = "stratum",
+    ore            = "pmb_underworld:fog",
+    wherein        = {"pmb_underworld:worknode_ceiling"},
     y_min = alt_min,
     y_max = alt_max,
     clust_scarcity  = 1,
