@@ -109,10 +109,6 @@ minetest.register_node('pmb_underworld:arlior_mushroom_blue', {
         node.param1 = 238
         minetest.swap_node(pos, node, true)
     end,
-    on_destruct = function(pos)
-        local node = minetest.get_node(pos)
-        minetest.log(node.param1)
-    end,
     light_source = 4,
 })
 

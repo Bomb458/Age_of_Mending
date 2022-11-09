@@ -27,3 +27,15 @@ minetest.register_node("pmb_underworld:arlioran", {
     },
     sounds = pmb_sounds.default_soil(),
 })
+
+if true then
+    local g = "pmb_underworld:arlior_fola"
+    local a = "pmb_underworld:arlior"
+    minetest.register_craft({
+        output = "pmb_underworld:arlioran",
+        recipe = {
+            {g},
+            {a},
+        },
+    })
+end
