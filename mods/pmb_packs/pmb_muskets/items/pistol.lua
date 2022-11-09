@@ -197,10 +197,13 @@ minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
     on_step = function(self, dtime, moveresult)
         self.timer = self.timer + dtime
         local pos = self.object:get_pos()
-        if self._dir and not self._last_pos then
+        if not self._last_pos then
             self._last_pos = pos
+            return
+        end
+        if self._dir then
             self.object:set_velocity(vector.multiply(self._dir, self._speed))
-            return end
+        end
         local vel = self.object:get_velocity()
         vel = vector.multiply(vel, 0.98)
         self.object:set_velocity(vel)
