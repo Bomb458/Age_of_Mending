@@ -74,12 +74,29 @@ minetest.register_abm({
     end
 })
 
+local function on_load(itemstack, user)
+    minetest.sound_play(("pmb_muskets_pistol_cocked"), {
+        gain = 1,
+        pos = user:get_pos(),
+        object = user,
+        pitch = (math.random()*0.1) + 0.90
+    })
+end
+
 local function use_musket(itemstack, user, pointed_thing)
     if not user:is_player() then return itemstack end
 
     pmb_muskets.start_reload(user)
 
-    if itemstack:get_wear() > 0 then return itemstack end
+    if itemstack:get_wear() > 0 then
+        minetest.sound_play(("pmb_muskets_pistol_empty"), {
+            gain = 1.5,
+            pos = user:get_pos(),
+            object = user,
+            pitch = (math.random()*0.1) + 0.90
+        })
+        return itemstack
+    end
 
     itemstack:set_name("pmb_muskets:pistol")
     itemstack:set_wear(65536 - 1)
@@ -144,12 +161,13 @@ minetest.register_tool("pmb_muskets:pistol_loaded", {
     -- on_use = use_musket,
 })
 if true then
-    local m = "group:planks"
-    local g = "group:ingot"
+    local m = "group:item_bronze_sheet"
+    local g = "group:item_iron_sheet"
+    local b = "group:item_iron_bar"
     minetest.register_craft({
-        output = "pmb_muskets:pistol",
+        output = "pmb_muskets:pistol_loaded",
         recipe = {
-        {g, g, g},
+        {b, b, b},
         {m, g,""},
         },
     })
@@ -229,5 +247,7 @@ minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
 pmb_muskets.register_musket_reloader({
     name = "pmb_muskets:pistol",
     time = 6,
-    loaded = "pmb_muskets:pistol_loaded"
+    loaded = "pmb_muskets:pistol_loaded",
+    on_load = on_load,
+    on_step = nil,
 })
