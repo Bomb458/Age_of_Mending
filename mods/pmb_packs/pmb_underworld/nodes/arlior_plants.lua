@@ -2,8 +2,8 @@
 local arlior_box = {
     type = "fixed",
     fixed = {
-      -2/16, -8/16, -2/16,
-      2/16, 4/16, 2/16,
+      -5/16, -8/16, -5/16,
+       5/16, -6/16,  5/16,
     }
 }
 
@@ -68,6 +68,20 @@ minetest.register_node('pmb_underworld:arlior_fola', {
     end,
     -- light_source = 3,
 })
+
+minetest.register_abm({
+    nodenames = {'pmb_underworld:arlior_fola'},
+    interval = 5.0,
+    chance = 20,
+    action = function(pos, node, active_object_count, active_object_count_wider)
+        local node_below = minetest.get_node(vector.offset(pos, 0, -1, 0))
+        local light = minetest.get_node_light(pos, 0.5)
+        if light >= 10 and node_below.name == "pmb_underworld:arlior" then
+            minetest.set_node(vector.offset(pos, 0, -1, 0), {name="pmb_underworld:arlioran"})
+        end
+    end,
+})
+
 
 
 minetest.register_node('pmb_underworld:arlior_mushroom_blue', {
