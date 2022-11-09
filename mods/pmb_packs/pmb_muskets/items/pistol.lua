@@ -76,9 +76,50 @@ minetest.register_abm({
 })
 
 
+local loaded = 1
+local empty = 65536 - 10000
+local loading = 65536 - 1
+
+local function load_musket(laststack, player)
+    if player:is_player() then
+        local inv = player:get_inventory()
+        local size = inv:get_size("main")
+        for i = 1, size do
+            local stack = inv:get_stack("main", i)
+            if stack:get_name() == laststack:get_name()
+            and stack:get_wear() == loading then
+                laststack:set_wear(loaded)
+                inv:set_stack("main", i, laststack)
+                minetest.sound_play(("pmb_muskets_pistol_cocked"), {
+                    gain = 1.5,
+                    pos = player:get_pos(),
+                    object = player,
+                    pitch = (math.random()*0.1) + 0.90
+                })
+                break
+            end
+        end
+    end
+end
+
 local function use_musket(itemstack, user, pointed_thing)
-    local uses = 128
-    if itemstack:get_wear() >= 65536 - 1 then return end
+    local wear = itemstack:get_wear()
+    if wear == empty then
+        minetest.after(3, load_musket, itemstack, user)
+        itemstack:set_wear(loading)
+        minetest.sound_play(("pmb_muskets_pistol_empty"), {
+            gain = 1.5,
+            pos = user:get_pos(),
+            object = user,
+            pitch = (math.random()*0.1) + 0.90
+        })
+        return itemstack
+    elseif wear == loading then
+        return itemstack
+    end
+
+    itemstack:set_wear(empty)
+
     if not user:is_player() then return itemstack end
     local dir = user:get_look_dir()
     local pos = user:get_pos()
@@ -116,12 +157,6 @@ minetest.register_tool("pmb_muskets:pistol", {
     description = S("Pistol"),
     inventory_image = "pmb_muskets_pistol.png",
     tool_capabilities = {
-        groupcaps = {
-            magicky = {
-                times = { 0.2},
-                uses = 128,
-            },
-        },
 		damage_groups = { fleshy = 4 },
     },
     groups = { musket = 1 },
@@ -133,12 +168,6 @@ minetest.register_tool("pmb_muskets:pistol_loaded", {
     inventory_image = "pmb_muskets_pistol_loaded.png",
     wield_image = "pmb_muskets_pistol.png",
     tool_capabilities = {
-        groupcaps = {
-            magicky = {
-                times = { 0.2},
-                uses = 128,
-            },
-        },
 		damage_groups = { fleshy = 4},
     },
     groups = { musket = 1 },
@@ -156,11 +185,11 @@ if true then
         {m, g,""},
         },
     })
-    local s = "pmb_muskets:pistol"
+    local s = "pmb_muskets:pistol_loaded"
     minetest.register_craft({
         output = "pmb_muskets:pistol_loaded",
         recipe = {
-        {s, g},
+        {s},
         },
     })
 end
