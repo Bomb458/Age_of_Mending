@@ -4,14 +4,14 @@ local S = minetest.get_translator(mod_name)
 
 
 
-local function do_particles(self, n)
-    local pos = self.object:get_pos()
+local function do_particles(pos, n)
     local va = 0.5
+    local vv = 6
     n = n or 10
     for i = 1, n do
         minetest.add_particle({
             pos = vector.offset(pos, (math.random() * va)-va/2, (math.random() * va)-va/2, (math.random() * va)-va/2),
-            velocity = vector.new((math.random()-0.5)*5,(math.random()-0.5)*5,(math.random()-0.5)*5),
+            velocity = vector.new((math.random()-0.5)*vv,(math.random()-0.5)*vv,(math.random()-0.5)*vv),
             expirationtime = math.random() * 0.5,
             size = math.random() * 3,
             collisiondetection = false,
@@ -51,6 +51,8 @@ local function use_musket(itemstack, user, pointed_thing)
     -- itemstack:take_item()
     pos = vector.offset(pos, 0, 1.3, 0)
     pos = vector.add(pos, dir)
+    local yawpos = minetest.yaw_to_dir(user:get_look_yaw() - math.pi / 1)
+    yawpos = vector.add(pos, yawpos)
     local object = minetest.add_entity(pos, "pmb_muskets:musket_shot_ENTITY")
     local ent = object:get_luaentity()
     if ent then
@@ -63,8 +65,8 @@ local function use_musket(itemstack, user, pointed_thing)
         object = object,
         pitch = (math.random()*0.2) + 0.9
     })
-    do_smoke_particles(pos, 20, dir)
-    object:set_velocity(vector.multiply(dir, 50))
+    do_smoke_particles(yawpos, 10, dir)
+    object:set_velocity(vector.multiply(dir, 200))
     return itemstack
 end
 
@@ -136,23 +138,30 @@ minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
     on_step = function(self, dtime, moveresult)
         self.timer = self.timer + dtime
         local pos = self.object:get_pos()
-        if self._last_pos == false then self._last_pos = pos return end
+        if not self._last_pos then self._last_pos = pos return end
         local vel = self.object:get_velocity()
         vel = vector.multiply(vel, 0.98)
         self.object:set_velocity(vel)
 
-        local fdir = vector.new(
-            math.sin((0.7 * self.timer) % 6.28),
-            math.cos((0.9 * self.timer) % 6.28),
-            math.cos((1 * self.timer) % 6.28)
-        )
-        self.object:set_rotation(fdir)
-
         local collided = false
-        local obj = (moveresult and moveresult.collisions) and moveresult.collisions.object
-        if not collided
-        and (minetest.registered_nodes[minetest.get_node(pos).name].walkable
-            or obj) then
+        local ray = minetest.raycast(self._last_pos, pos, true, false)
+        local obj
+        for pointed_thing in ray do
+            if pointed_thing.type == "node" then
+                collided = true
+                pos = pointed_thing.intersection_point
+                self.object:set_pos(pos)
+            elseif pointed_thing.type == "object" then
+                obj = pointed_thing.ref
+                pos = pointed_thing.intersection_point
+                self.object:set_pos(pos)
+            end
+            break
+        end
+
+
+
+        if not collided and obj then
             collided = true
         end
 
@@ -165,7 +174,9 @@ minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
 
         if self.timer > 5 then collided = true self._removed = false end
         if collided and not self._removed then
-            do_particles(self)
+            do_particles(pos, 40)
+            do_smoke_particles(pos, 10, vector.normalize(vector.multiply(vel, -2)))
+            -- minetest.log("hit "..pos.x)
             self.object:remove()
             self._removed = true
         end
