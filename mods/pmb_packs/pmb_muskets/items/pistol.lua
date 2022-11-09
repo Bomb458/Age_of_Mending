@@ -40,7 +40,6 @@ local function do_smoke_particles(p, n, dir)
     end
 end
 
-
 minetest.register_node("pmb_muskets:muzzleflash_node", {
     description = "Muzzle Flash",
     groups = { item_underworld_fog = 1, underworld = 1, solid = 0, suffocates = 0 },
@@ -75,58 +74,25 @@ minetest.register_abm({
     end
 })
 
-
-local loaded = 1
-local empty = 65536 - 10000
-local loading = 65536 - 1
-
-local function load_musket(laststack, player)
-    if player:is_player() then
-        local inv = player:get_inventory()
-        local size = inv:get_size("main")
-        for i = 1, size do
-            local stack = inv:get_stack("main", i)
-            if stack:get_name() == laststack:get_name()
-            and stack:get_wear() == loading then
-                laststack:set_wear(loaded)
-                inv:set_stack("main", i, laststack)
-                minetest.sound_play(("pmb_muskets_pistol_cocked"), {
-                    gain = 1.5,
-                    pos = player:get_pos(),
-                    object = player,
-                    pitch = (math.random()*0.1) + 0.90
-                })
-                break
-            end
-        end
-    end
-end
-
 local function use_musket(itemstack, user, pointed_thing)
-    local wear = itemstack:get_wear()
-    if wear == empty then
-        minetest.after(3, load_musket, itemstack, user)
-        itemstack:set_wear(loading)
-        minetest.sound_play(("pmb_muskets_pistol_empty"), {
-            gain = 1.5,
-            pos = user:get_pos(),
-            object = user,
-            pitch = (math.random()*0.1) + 0.90
-        })
-        return itemstack
-    elseif wear == loading then
-        return itemstack
-    end
-
-    itemstack:set_wear(empty)
-
     if not user:is_player() then return itemstack end
+
+    pmb_muskets.start_reload(user)
+
+    if itemstack:get_wear() > 0 then return itemstack end
+
+    itemstack:set_name("pmb_muskets:pistol")
+    itemstack:set_wear(65536 - 1)
+
     local dir = user:get_look_dir()
+    if true then
+        local d = 0.04
+        dir = vector.offset(dir, (math.random()*d)-(d/2), (math.random()*d)-(d/2), (math.random()*d)-(d/2))
+    end
     local pos = user:get_pos()
     -- local ct = player_info.get(user)
     -- if ct and ct.ctrl.sneak then return itemstack end
 
-    -- itemstack:take_item()
     pos = vector.offset(pos, 0, 1.3, 0)
     -- pos = vector.add(pos, dir)
     local yawpos = minetest.yaw_to_dir(user:get_look_yaw() - math.pi * 0.7)
@@ -155,20 +121,22 @@ end
 
 minetest.register_tool("pmb_muskets:pistol", {
     description = S("Pistol"),
-    inventory_image = "pmb_muskets_pistol.png",
+    inventory_image = "pmb_muskets_pistol_loaded.png",
+    wield_image = "pmb_muskets_pistol.png^[transform3",
     tool_capabilities = {
-		damage_groups = { fleshy = 4 },
+		damage_groups = { fleshy = 1 },
     },
     groups = { musket = 1 },
-    -- on_secondary_use = use_musket,
+    on_secondary_use = use_musket,
+    on_place = use_musket,
     -- on_use = use_musket,
 })
 minetest.register_tool("pmb_muskets:pistol_loaded", {
     description = S("Pistol"),
-    inventory_image = "pmb_muskets_pistol_loaded.png",
+    inventory_image = "pmb_muskets_pistol.png",
     wield_image = "pmb_muskets_pistol.png",
     tool_capabilities = {
-		damage_groups = { fleshy = 4},
+		damage_groups = { fleshy = 1 },
     },
     groups = { musket = 1 },
     on_secondary_use = use_musket,
@@ -193,7 +161,6 @@ if true then
         },
     })
 end
-
 
 local tex = "pmb_muskets_shot.png"
 minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
@@ -236,8 +203,6 @@ minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
             break
         end
 
-
-
         if not collided and obj then
             collided = true
         end
@@ -259,4 +224,10 @@ minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
         end
         self._last_pos = pos
     end
+})
+
+pmb_muskets.register_musket_reloader({
+    name = "pmb_muskets:pistol",
+    time = 6,
+    loaded = "pmb_muskets:pistol_loaded"
 })
