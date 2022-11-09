@@ -5,6 +5,8 @@ minetest.register_node("pmb_underworld:arlior", {
     tiles = {"pmb_underworld_arlior.png"},
     sounds = pmb_sounds.default_stone(),
 })
+pmb_util.register_all_shapes("pmb_underworld:arlior")
+
 
 minetest.register_node("pmb_underworld:arlioran", {
     description = "Arlioran",

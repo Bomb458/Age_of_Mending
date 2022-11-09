@@ -17,6 +17,9 @@ if true then
         },
     })
 end
+pmb_util.register_all_shapes("pmb_underworld:arlior_brick")
+
+
 minetest.register_node('pmb_underworld:arlior_brick_fine', {
     description = "Arlior Bricks",
     groups = { item_arlior_brick_fine = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
@@ -35,6 +38,8 @@ if true then
         },
     })
 end
+pmb_util.register_all_shapes("pmb_underworld:arlior_brick_fine")
+
 
 minetest.register_node('pmb_underworld:arlior_brick_ornate', {
     description = "Ornate Arlior Bricks",
@@ -57,6 +62,7 @@ if true then
         },
     })
 end
+pmb_util.register_all_shapes("pmb_underworld:arlior_brick_ornate")
 
 
 minetest.register_node('pmb_underworld:arlior_brick_lamp', {
@@ -78,3 +84,5 @@ if true then
         },
     })
 end
+
+pmb_util.register_all_shapes("pmb_underworld:arlior_brick_fine")
