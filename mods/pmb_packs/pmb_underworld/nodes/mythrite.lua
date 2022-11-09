@@ -20,6 +20,8 @@ if true then
         },
     })
 end
+pmb_util.register_all_shapes("pmb_underworld:mythrite")
+
 
 minetest.register_node('pmb_underworld:mythrite_brick', {
     description = "Mythrite Bricks",
@@ -38,6 +40,9 @@ if true then
         },
     })
 end
+pmb_util.register_all_shapes("pmb_underworld:mythrite_brick")
+
+
 minetest.register_node('pmb_underworld:mythrite_lamp', {
     description = "Mythrite Lamp",
     groups = { item_mythrite_lamp = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 2, solid = 1, suffocates = 2 },
@@ -77,6 +82,9 @@ if true then
         },
     })
 end
+pmb_util.register_all_shapes("pmb_underworld:mythrite_brick_fine")
+
+
 -- minetest.register_node('pmb_underworld:mythrite_brick_ornate', {
 --     description = "Ornate Mythrite Bricks",
 --     groups = { item_mythrite_brick_ornate = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
@@ -94,3 +102,5 @@ end
 --         },
 --     })
 -- end
+-- pmb_util.register_all_shapes("pmb_underworld:mythrite_brick_ornate")
+

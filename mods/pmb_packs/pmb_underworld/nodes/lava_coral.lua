@@ -7,6 +7,7 @@ minetest.register_node("pmb_underworld:lava_rock_coral", {
     sounds = pmb_sounds.default_stone(),
     light_source = pmb_underworld.lava_rock_light,
 })
+pmb_util.register_all_shapes("pmb_underworld:lava_rock_coral")
 
 
 minetest.register_node("pmb_underworld:lava_coral_top", {
