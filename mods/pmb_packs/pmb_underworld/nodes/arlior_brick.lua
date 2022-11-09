@@ -10,7 +10,7 @@ minetest.register_node('pmb_underworld:arlior_brick', {
 if true then
     local s = "pmb_underworld:arlior"
     minetest.register_craft({
-        output = "pmb_underworld:arlior_brick 8",
+        output = "pmb_underworld:arlior_brick 4",
         recipe = {
         {s, s},
         {s, s},
@@ -30,7 +30,7 @@ if true then
     local s = "pmb_underworld:arlior"
     local g = "pmb_underworld:arlior_brick"
     minetest.register_craft({
-        output = "pmb_underworld:arlior_brick_fine 8",
+        output = "pmb_underworld:arlior_brick_fine 6",
         recipe = {
         {s, s},
         {g, g},
