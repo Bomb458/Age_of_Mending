@@ -76,7 +76,7 @@ minetest.register_abm({
 
 local function on_load(itemstack, user)
     minetest.sound_play(("pmb_muskets_pistol_cocked"), {
-        gain = 1,
+        gain = 0.15,
         pos = user:get_pos(),
         object = user,
         pitch = (math.random()*0.1) + 0.90
