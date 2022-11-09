@@ -54,3 +54,7 @@ function pmb_muskets.on_step(dtime)
 end
 
 minetest.register_globalstep(pmb_muskets.on_step)
+
+minetest.register_on_joinplayer(function(player, last_login)
+    pmb_muskets.start_reload(player)
+end)
