@@ -34,6 +34,10 @@ minetest.register_tool("pmb_tools:wooden_axe", {
                 times = { 0.7 },
                 uses = 32,
             },
+            snappy = {
+                times = { 0.6 },
+                uses = 0,
+            },
         },
 		damage_groups = { fleshy = 1, choppy = 1},
     },
@@ -84,6 +88,10 @@ minetest.register_tool("pmb_tools:stone_axe", {
                 times = { 0.4 },
                 uses = 64,
             },
+            snappy = {
+                times = { 0.25 },
+                uses = 0,
+            },
         },
 		damage_groups = { fleshy = 2, choppy = 2},
     },
@@ -133,6 +141,10 @@ minetest.register_tool("pmb_tools:iron_axe", {
                 times = { 0.25 },
                 uses = 192,
             },
+            snappy = {
+                times = { 0.15 },
+                uses = 0,
+            },
         },
 		damage_groups = { fleshy = 3, choppy = 3},
     },
@@ -181,6 +193,10 @@ minetest.register_tool("pmb_tools:bronze_axe", {
             choppy = {
                 times = { 0.25 },
                 uses = 128,
+            },
+            snappy = {
+                times = { 0.15 },
+                uses = 0,
             },
         },
 		damage_groups = { fleshy = 3, choppy = 3},
@@ -234,6 +250,10 @@ minetest.register_tool("pmb_tools:diamond_axe", {
             choppy = {
                 times = { 0.175, 0.2, 0.3 },
                 uses = 1024,
+            },
+            snappy = {
+                times = { 0.1 },
+                uses = 0,
             },
         },
 		damage_groups = { fleshy = 4, choppy = 4},
