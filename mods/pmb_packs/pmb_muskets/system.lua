@@ -87,34 +87,42 @@ minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
     _speed = 200,
     _lifetime = 2,
     _damage = {fleshy = 1},
+    _flags = {init = true},
+    _bullet_drop = 0,
     on_step = function(self, dtime, moveresult)
         self.timer = self.timer + dtime
         local pos = self.object:get_pos()
-        if not self._last_pos then
+        if not self._dir then return end
+        if (not self._last_pos) then
             self._last_pos = pos
+            self.object:set_velocity(vector.multiply(self._dir, self._speed))
             return
         end
-        if self._dir then
-            self.object:set_velocity(vector.multiply(self._dir, self._speed))
-        end
         local vel = self.object:get_velocity()
-        vel = vector.multiply(vel, 0.98)
+        vel = vector.multiply(vel, 0.97)
+        vel.y = vel.y + dtime * self._bullet_drop
         self.object:set_velocity(vel)
 
         local collided = false
         local ray = minetest.raycast(self._last_pos, pos, true, false)
+        -- local ray = minetest.raycast(vector.add(pos), pos, true, false)
         local obj
         for pointed_thing in ray do
+            local used_up = false
             if pointed_thing.type == "node" then
                 collided = true
                 pos = pointed_thing.intersection_point
                 self.object:set_pos(pos)
+                used_up = true
+                break
             elseif pointed_thing.type == "object" and pointed_thing.ref ~= self._shooter then
                 obj = pointed_thing.ref
+                local ent = obj:get_luaentity()
+                if ent and ent._invulnerable then break end
                 pos = pointed_thing.intersection_point
                 self.object:set_pos(pos)
+                break
             end
-            break
         end
 
         if not collided and obj then
@@ -128,7 +136,7 @@ minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
             }, vector.normalize(vel))
         end
 
-        if self.timer > self._lifetime then collided = true self._removed = false end
+        if self.timer > self._lifetime then self.object:remove() self._removed = false end
         if collided and not self._removed then
             pmb_muskets.do_particles(pos, 40)
             pmb_muskets.do_smoke_particles(pos, 10, vector.normalize(vector.multiply(vel, -2)))
@@ -136,6 +144,6 @@ minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
             self.object:remove()
             self._removed = true
         end
-        self._last_pos = pos
+        self._last_pos = self.object:get_pos()
     end
 })

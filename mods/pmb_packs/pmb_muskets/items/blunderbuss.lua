@@ -37,7 +37,7 @@ local function use_musket(itemstack, user, pointed_thing)
 
     pos = vector.offset(pos, 0, 1.3, 0)
     -- pos = vector.add(pos, dir)
-    local yawpos = minetest.yaw_to_dir(user:get_look_yaw() - math.pi * 0.7)
+    local yawpos = minetest.yaw_to_dir(user:get_look_yaw() - math.pi * 0.6)
     yawpos = vector.add(pos, yawpos)
     for i = 1, 10 do
         local bdir
@@ -45,13 +45,15 @@ local function use_musket(itemstack, user, pointed_thing)
             local d = 0.2
             bdir = vector.offset(dir, (math.random()*d)-(d/2), (math.random()*d)-(d/2), (math.random()*d)-(d/2))
         end
-        local object = minetest.add_entity(pos, "pmb_muskets:musket_shot_ENTITY")
+        local object = minetest.add_entity(yawpos, "pmb_muskets:musket_shot_ENTITY")
         local ent = object:get_luaentity()
-        if ent then
-            ent._shooter = user
-            ent._damage = {fleshy = 2, cracky = 1, }
-            ent._dir = bdir
-        end
+        ent._shooter = user
+        ent._damage = {fleshy = 3, cracky = 1, }
+        ent._dir = bdir
+        ent._bullet_drop = -40
+        ent._speed = 400
+        ent._lifetime = 0.3
+        -- ent._last_pos = pos
     end
     minetest.sound_play(("pmb_muskets_pistol"), {
         gain = 1.5,
@@ -121,7 +123,7 @@ end
 
 pmb_muskets.register_musket_reloader({
     name = "pmb_muskets:blunderbuss",
-    time = 9,
+    time = 7,
     loaded = "pmb_muskets:blunderbuss_loaded",
     on_load = on_load,
     on_step = nil,
