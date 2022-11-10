@@ -23,3 +23,9 @@ tt.register_snippet(function(itemstring)
 	return "\n"..itemstring, "#aaaaaa"
 end)
 
+--[[
+description = pmb_util.desc(S("NAMEHERE"), "grey"),
+_tt_long_desc = S("LONGDESC"),
+_tt_how_to_use = S("HOWTOUSE").."\n"..S("SOMETHINGELSE"),
+_tt_uses = SOMENUMBER,
+]]--
