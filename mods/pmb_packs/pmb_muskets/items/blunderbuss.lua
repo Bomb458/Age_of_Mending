@@ -35,10 +35,10 @@ local function use_musket(itemstack, user, pointed_thing)
     -- local ct = player_info.get(user)
     -- if ct and ct.ctrl.sneak then return itemstack end
 
-    pos = vector.offset(pos, 0, 1.3, 0)
+    pos = vector.offset(pos, 0, 1.5, 0)
     -- pos = vector.add(pos, dir)
-    local yawpos = minetest.yaw_to_dir(user:get_look_yaw() - math.pi * 0.6)
-    yawpos = vector.add(pos, yawpos)
+    local yawpos = minetest.yaw_to_dir(user:get_look_yaw() - math.pi * 1.2)
+    yawpos = vector.add(pos, vector.multiply(yawpos, 0.2))
     for i = 1, 10 do
         local bdir
         if true then
@@ -79,26 +79,26 @@ end
 minetest.register_tool("pmb_muskets:blunderbuss", {
     description = S("Pistol"),
     inventory_image = "pmb_muskets_blunderbuss_loaded.png",
-    wield_image = "pmb_muskets_blunderbuss.png^[transform3",
+    wield_image = "pmb_muskets_blunderbuss_wield.png^[transform3",
+    wield_scale = {x=6.0,y=3.1,z=4.0},
     tool_capabilities = {
 		damage_groups = { fleshy = 1 },
     },
     groups = { musket = 1 },
     on_secondary_use = use_musket,
     on_place = use_musket,
-    -- on_use = use_musket,
 })
 minetest.register_tool("pmb_muskets:blunderbuss_loaded", {
     description = S("Pistol"),
     inventory_image = "pmb_muskets_blunderbuss.png",
-    wield_image = "pmb_muskets_blunderbuss.png",
+    wield_image = "pmb_muskets_blunderbuss_wield.png",
+    wield_scale = {x=6.0,y=3.1,z=4.0},
     tool_capabilities = {
 		damage_groups = { fleshy = 1 },
     },
     groups = { musket = 1 },
     on_secondary_use = use_musket,
     on_place = use_musket,
-    -- on_use = use_musket,
 })
 if true then
     local m = "group:item_bronze_sheet"

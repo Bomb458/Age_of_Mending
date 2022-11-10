@@ -18,9 +18,9 @@ function pmb_muskets.do_particles(pos, n)
         })
     end
 end
-function pmb_muskets.do_smoke_particles(p, n, dir)
-    local va = 1
-    local vv = 0.9
+function pmb_muskets.do_smoke_particles(p, n, dir, size)
+    local va = (size or 9) / 10
+    local vv = (size or 9) / 15
     -- error("\n".."p value is "..dump(p).."\n".."dir value is "..dump(dir))
     for i = 1, n do
         local pos = vector.add(p, vector.multiply(dir, i*0.1))
@@ -28,7 +28,7 @@ function pmb_muskets.do_smoke_particles(p, n, dir)
             pos = vector.offset(pos, (math.random() * va)-va/2, (math.random() * va)-va/2, (math.random() * va)-va/2),
             velocity = vector.new((math.random()-0.5)*vv,(math.random()-0.5)*vv,(math.random()-0.5)*vv),
             expirationtime = math.random() * 2,
-            size = math.random() * 9,
+            size = math.random() * (size or 9),
             collisiondetection = false,
             vertical = false,
             texture = "pmb_muskets_smoke.png^[opacity:150",

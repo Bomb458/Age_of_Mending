@@ -39,10 +39,10 @@ local function use_musket(itemstack, user, pointed_thing)
     -- local ct = player_info.get(user)
     -- if ct and ct.ctrl.sneak then return itemstack end
 
-    pos = vector.offset(pos, 0, 1.3, 0)
+    pos = vector.offset(pos, 0, 1.5, 0)
     -- pos = vector.add(pos, dir)
-    local yawpos = minetest.yaw_to_dir(user:get_look_yaw() - math.pi * 0.6)
-    yawpos = vector.add(pos, yawpos)
+    local yawpos = minetest.yaw_to_dir(user:get_look_yaw() - math.pi * 1.2)
+    yawpos = vector.add(pos, vector.multiply(yawpos, 0.2))
     local object = minetest.add_entity(yawpos, "pmb_muskets:musket_shot_ENTITY")
     local ent = object:get_luaentity()
     ent._shooter = user
@@ -55,8 +55,8 @@ local function use_musket(itemstack, user, pointed_thing)
         object = user,
         pitch = (math.random()*0.1) + 0.90
     })
-    -- pmb_muskets.do_smoke_particles(yawpos, 10, dir)
-    -- pmb_muskets.do_particles(yawpos, 10)
+    pmb_muskets.do_smoke_particles(yawpos, 30, dir, 2)
+    pmb_muskets.do_particles(yawpos, 10)
     local flashnode = minetest.get_node(yawpos)
     if flashnode.name == "air" then
         minetest.set_node(yawpos, {name="pmb_muskets:muzzleflash_node"})
@@ -67,26 +67,26 @@ end
 minetest.register_tool("pmb_muskets:pistol", {
     description = S("Pistol"),
     inventory_image = "pmb_muskets_pistol_loaded.png",
-    wield_image = "pmb_muskets_pistol.png^[transform3",
+    wield_image = "pmb_muskets_pistol_wield.png^[transform3",
+	wield_scale = {x=5.0,y=3.1,z=2.0},
     tool_capabilities = {
 		damage_groups = { fleshy = 1 },
     },
     groups = { musket = 1 },
     on_secondary_use = use_musket,
     on_place = use_musket,
-    -- on_use = use_musket,
 })
 minetest.register_tool("pmb_muskets:pistol_loaded", {
     description = S("Pistol"),
     inventory_image = "pmb_muskets_pistol.png",
-    wield_image = "pmb_muskets_pistol.png",
+    wield_image = "pmb_muskets_pistol_wield.png",
+	wield_scale = {x=5.0,y=3.1,z=2.0},
     tool_capabilities = {
 		damage_groups = { fleshy = 1 },
     },
     groups = { musket = 1 },
     on_secondary_use = use_musket,
     on_place = use_musket,
-    -- on_use = use_musket,
 })
 if true then
     local m = "group:item_bronze_sheet"
