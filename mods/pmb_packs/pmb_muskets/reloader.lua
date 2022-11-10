@@ -3,6 +3,8 @@ pmb_muskets.active_players = {}
 local active_players = pmb_muskets.active_players
 pmb_muskets.reloader = {}
 
+local FULLWEAR = 65536
+
 function pmb_muskets.register_musket_reloader(param)
     param.time = param.time or 3
     pmb_muskets.reloader[param.name] = param
@@ -16,7 +18,11 @@ function pmb_muskets.reload_musket(itemstack, dtime, player)
     local reloader = pmb_muskets.reloader[itemstack:get_name()]
     local wear_take = math.round((65536 / reloader.time) * dtime)
     local wear = itemstack:get_wear()
-    wear = math.max(wear - wear_take, 0)
+    local ct = player_info.get(player)
+    local boost = 1
+    if ct and ct.ctrl.sneak then boost = reloader.sneak_boost end
+    if ct and ct.ctrl.aux1 then boost = boost * reloader.sprint_boost end
+    wear = math.max(wear - (wear_take*boost), 0)
     if wear <= 0 then
         if reloader.loaded ~= nil then
             itemstack:set_name(reloader.loaded)
@@ -36,9 +42,15 @@ function pmb_muskets.reload_muskets_in_inventory(player, dtime)
         local name = stack:get_name()
         if pmb_muskets.reloader[name]
         and stack:get_wear() > 0 then
-            stack = pmb_muskets.reload_musket(stack, dtime, player)
-            inv:set_stack("main", i, stack)
-            found_musket = true
+            if (not pmb_muskets.reloader[name].require_wield)
+            or (i == player:get_wield_index()) then
+                stack = pmb_muskets.reload_musket(stack, dtime, player)
+                inv:set_stack("main", i, stack)
+                found_musket = true
+            elseif pmb_muskets.reloader[name].require_wield then
+                stack:set_wear(FULLWEAR - 1)
+                inv:set_stack("main", i, stack)
+            end
         end
     end
     -- minetest.log("reloading musket")

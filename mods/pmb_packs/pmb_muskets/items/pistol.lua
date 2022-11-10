@@ -249,8 +249,11 @@ minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
 
 pmb_muskets.register_musket_reloader({
     name = "pmb_muskets:pistol",
-    time = 6,
+    time = 4,
     loaded = "pmb_muskets:pistol_loaded",
     on_load = on_load,
     on_step = nil,
+    require_wield = true,
+    sneak_boost = 2,
+    sprint_boost = 0,
 })
