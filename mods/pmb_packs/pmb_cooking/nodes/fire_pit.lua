@@ -1,11 +1,13 @@
-
+local mod_name = minetest.get_current_modname()
+local S = minetest.get_translator(mod_name)
 
 local fire_pit_size = {
   type = "fixed",
   fixed = {-8/16, -8/16, -8/16, 8/16, 0, 8/16},}
 
 minetest.register_node('pmb_cooking:fire_pit', {
-  description = 'A pit for fires.',
+  description = pmb_util.desc(S("Fire Pit"), "grey"),
+  _tt_long_desc = S("Can help provide heat to cooking nodes above it."),
   groups = { item_fire_pit = 1, solid = 1, oddly_breakable_by_hand = 2, stone = 1, },
 	drawtype = "mesh",
   use_texture_alpha = "opaque",
@@ -29,6 +31,8 @@ minetest.register_node('pmb_cooking:fire_pit', {
 
 minetest.register_abm({
   nodenames = {'pmb_cooking:fire_pit_active'},
+  description = pmb_util.desc(S("Fire Pit"), "grey"),
+  _tt_long_desc = S("Can help provide heat to cooking nodes above it."),
   interval = 1.0,
   chance = 1,
   action = function(pos)

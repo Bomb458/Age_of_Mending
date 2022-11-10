@@ -1,3 +1,5 @@
+local mod_name = minetest.get_current_modname()
+local S = minetest.get_translator(mod_name)
 
 local pipe_box1 = nil
 local pipe_box = nil
@@ -62,7 +64,8 @@ local function fix_formspec(pos)
 end
 
 minetest.register_node('pmb_pipes:pipe', {
-    description = "Item pipe",
+    description = pmb_util.desc(S("Copper Pipe"), "blue"),
+    _tt_long_desc = S("Moves items to the next pipe or any inventory with a \"main\" list it's facing."),
     groups = { dig_immediate = 3, choppy = 1, solid = 1, suffocates = 0, pipe = 1},
     tiles = {"pmb_pipes_siphon.png", "pmb_pipes_siphon.png", "pmb_pipes_pipe.png"},
     sounds = pmb_sounds.default_wood(),

@@ -1,3 +1,5 @@
+local mod_name = minetest.get_current_modname()
+local S = minetest.get_translator(mod_name)
 
 local formspec = [[
   size[10,4]
@@ -7,7 +9,8 @@ local formspec = [[
 
 
 minetest.register_node('pmb_storage:chest', {
-  description = "Storage chest",
+  description = pmb_util.desc(S("Wooden Chest"), "grey"),
+  _tt_long_desc = S("Stores items."),
   groups = { oddly_breakable_by_hand = 2, choppy = 1, solid = 1, suffocates = 0, wood = 1, item_wooden_chest = 1, storage = 1, chest = 1 },
   tiles = {"pmb_storage_chest.png"},
   mesh = "pmb_storage_chest.b3d",

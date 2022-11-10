@@ -1,6 +1,6 @@
 
 local colors = {}
-colors["grey"] = "#aaaaaa" -- grey
+colors["grey"] = "#eeeeee" -- grey
 colors["green"] = "#44ff99" -- green
 colors["blue"] = "#66aaff" -- blue
 colors["yellow"] = "#ffff99" -- yellow

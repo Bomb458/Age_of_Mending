@@ -1,3 +1,5 @@
+local mod_name = minetest.get_current_modname()
+local S = minetest.get_translator(mod_name)
 
 local arlior_box = {
     type = "fixed",
@@ -12,7 +14,7 @@ pmb_underworld.arlior = {}
 function pmb_underworld.arlior.register_arlior(name, color, node_name)
     node_name = node_name or string.lower(name)
     minetest.register_node('pmb_underworld:arlior_'..node_name, {
-        description = "Arlior "..name,
+        description = pmb_util.desc(S("Arlior "..name), "green"),
         drawtype = "plantlike",
         waving = 1,
         paramtype = "light",
@@ -43,7 +45,7 @@ pmb_underworld.arlior.register_arlior("Stem", "blue", "stem")
 -- pmb_underworld.arlior.register_arlior("Fola", "blue", "fola")
 
 minetest.register_node('pmb_underworld:arlior_fola', {
-    description = "Arlior fola",
+    description = pmb_util.desc(S("Arlior Fola"), "grey"),
     drawtype = "plantlike",
     waving = 1,
     paramtype = "light",
@@ -85,7 +87,7 @@ minetest.register_abm({
 
 
 minetest.register_node('pmb_underworld:arlior_mushroom_blue', {
-    description = "Arlior Blue Mushroom",
+    description = pmb_util.desc(S("Arlior Blue Mushroom"), "blue"),
     drawtype = "plantlike",
     waving = 1,
     paramtype = "light",

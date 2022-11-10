@@ -1,6 +1,8 @@
+local mod_name = minetest.get_current_modname()
+local S = minetest.get_translator(mod_name)
 
 minetest.register_node('pmb_underworld:lava_brick', {
-    description = "Lava Bricks",
+    description = pmb_util.desc(S("Lava Bricks"), "grey"),
     groups = { item_lava_brick = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
     tiles = {"pmb_underworld_lava_brick.png"},
     sounds = pmb_sounds.default_stone(),
@@ -20,7 +22,7 @@ pmb_util.register_all_shapes("pmb_underworld:lava_brick")
 
 
 minetest.register_node('pmb_underworld:lava_brick_fine', {
-    description = "Lava Bricks",
+    description = pmb_util.desc(S("Fine Lava Bricks"), "grey"),
     groups = { item_lava_brick_fine = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
     tiles = {"pmb_underworld_lava_brick_fine.png"},
     sounds = pmb_sounds.default_stone(),
@@ -42,7 +44,7 @@ pmb_util.register_all_shapes("pmb_underworld:lava_brick_fine")
 
 
 minetest.register_node('pmb_underworld:lava_brick_ornate', {
-    description = "Ornate Lava Bricks",
+    description = pmb_util.desc(S("Ornate Lava Bricks"), "grey"),
     groups = { item_lava_brick_ornate = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
     tiles = {"pmb_underworld_lava_brick_ornate.png"},
     sounds = pmb_sounds.default_stone(),
@@ -62,7 +64,7 @@ pmb_util.register_all_shapes("pmb_underworld:lava_brick_ornate")
 
 
 minetest.register_node('pmb_underworld:lava_brick_pillar', {
-    description = "Arlior Pillar",
+    description = pmb_util.desc(S("Lava Brick Pillar"), "grey"),
     groups = { item_lava_brick_pillar = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
     tiles = {"pmb_underworld_lava_brick_pillar_top.png", "pmb_underworld_lava_brick_pillar_top.png", "pmb_underworld_lava_brick_pillar.png", },
     sounds = pmb_sounds.default_stone(),
@@ -86,7 +88,7 @@ end
 
 
 minetest.register_node('pmb_underworld:lava_brick_coral', {
-    description = "Ornate Lava Bricks",
+    description = pmb_util.desc(S("Coral Covered Lava Bricks"), "grey"),
     groups = { item_lava_brick_coral = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
     tiles = {"pmb_underworld_lava_brick_coral.png"},
     sounds = pmb_sounds.default_stone(),

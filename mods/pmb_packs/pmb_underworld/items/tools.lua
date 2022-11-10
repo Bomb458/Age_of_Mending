@@ -3,7 +3,8 @@ local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
 minetest.register_tool("pmb_underworld:mythril_pickaxe", {
-    description = S("Mythril Pickaxe"),
+    description = pmb_util.desc(S("Mythril Pickaxe"), "yellow"),
+    _tt_uses = 2048,
     inventory_image = "pmb_underworld_mythril_pickaxe.png",
     tool_capabilities = {
         groupcaps = {
@@ -13,7 +14,7 @@ minetest.register_tool("pmb_underworld:mythril_pickaxe", {
             },
             magicky = {
                 times = { 0.2, 0.25, 2, 3 },
-                uses = 4096,
+                uses = 2048,
             },
         },
 		damage_groups = { fleshy = 4, cracky = 6},
