@@ -79,8 +79,8 @@ end
 minetest.register_tool("pmb_muskets:blunderbuss", {
     description = S("Pistol"),
     inventory_image = "pmb_muskets_blunderbuss_loaded.png",
-    wield_image = "pmb_muskets_blunderbuss_wield.png^[transform3",
-    wield_scale = {x=6.0,y=3.1,z=4.0},
+    wield_image = "pmb_muskets_blunderbuss.png^[transform3",
+	wield_scale = {x=8.0/3,y=5.0/3,z=4.0},
     tool_capabilities = {
 		damage_groups = { fleshy = 1 },
     },
@@ -92,7 +92,7 @@ minetest.register_tool("pmb_muskets:blunderbuss_loaded", {
     description = S("Pistol"),
     inventory_image = "pmb_muskets_blunderbuss.png",
     wield_image = "pmb_muskets_blunderbuss_wield.png",
-    wield_scale = {x=6.0,y=3.1,z=4.0},
+	wield_scale = {x=8.0,y=5.0,z=6.0},
     tool_capabilities = {
 		damage_groups = { fleshy = 1 },
     },

@@ -67,8 +67,8 @@ end
 minetest.register_tool("pmb_muskets:pistol", {
     description = S("Pistol"),
     inventory_image = "pmb_muskets_pistol_loaded.png",
-    wield_image = "pmb_muskets_pistol_wield.png^[transform3",
-	wield_scale = {x=5.0,y=3.1,z=2.0},
+    wield_image = "pmb_muskets_pistol.png^[transform3",
+	wield_scale = {x=8.0/3,y=5.0/3,z=4.0},
     tool_capabilities = {
 		damage_groups = { fleshy = 1 },
     },
@@ -80,7 +80,7 @@ minetest.register_tool("pmb_muskets:pistol_loaded", {
     description = S("Pistol"),
     inventory_image = "pmb_muskets_pistol.png",
     wield_image = "pmb_muskets_pistol_wield.png",
-	wield_scale = {x=5.0,y=3.1,z=2.0},
+	wield_scale = {x=8.0,y=5.0,z=4.0},
     tool_capabilities = {
 		damage_groups = { fleshy = 1 },
     },
