@@ -4,7 +4,7 @@ local S = minetest.get_translator(mod_name)
 
 
 local function use_sceptre(itemstack, user, pointed_thing)
-    local uses = 128
+    local uses = minetest.registered_items[itemstack:get_name()]._uses
     if itemstack:get_wear() >= 65536 - 1 then return end
     if not user:is_player() then return itemstack end
     local dir = user:get_look_dir()
@@ -30,17 +30,12 @@ local function use_sceptre(itemstack, user, pointed_thing)
 end
 
 minetest.register_tool("pmb_underworld:cortite_sceptre", {
-    description = S("Cortite Sceptre"),
+    description = pmb_util.desc(S("Cortite Sceptre"), "red"),
+    _tt_long_desc = S("Fires a glow light ahead to illuminate the darkness"),
+    _tt_how_to_use = S("Use: [dig]"),
+    _tt_uses = 128,
+    _uses = 128,
     inventory_image = "pmb_underworld_cortite_sceptre.png",
-    tool_capabilities = {
-        groupcaps = {
-            magicky = {
-                times = { 0.2},
-                uses = 128,
-            },
-        },
-		damage_groups = { fleshy = 4, cracky = 6},
-    },
     groups = { sceptre = 1 },
     -- on_secondary_use = use_sceptre,
     on_use = use_sceptre,

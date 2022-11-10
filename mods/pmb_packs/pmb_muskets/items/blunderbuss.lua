@@ -77,7 +77,10 @@ local function use_musket(itemstack, user, pointed_thing)
 end
 
 minetest.register_tool("pmb_muskets:blunderbuss", {
-    description = S("Pistol"),
+    description = pmb_util.desc(S("Pistol"), "blue"),
+    _tt_long_desc = S("Flintlock pistol. Somewhat fast to reload and reasonably accurate."),
+    _tt_how_to_use = S("Fire: [place node]").."\n"..S("Reload: 3-7s"),
+    _tt_uses = "Infinite",
     inventory_image = "pmb_muskets_blunderbuss_loaded.png",
     wield_image = "pmb_muskets_blunderbuss.png^[transform3",
 	wield_scale = {x=8.0/3,y=5.0/3,z=4.0},
@@ -89,7 +92,10 @@ minetest.register_tool("pmb_muskets:blunderbuss", {
     on_place = use_musket,
 })
 minetest.register_tool("pmb_muskets:blunderbuss_loaded", {
-    description = S("Pistol"),
+    description = pmb_util.desc(S("Blunderbuss"), "blue"),
+    _tt_long_desc = S("Flintlock Blunderbuss. Slow, shoots buckshot."),
+    _tt_how_to_use = S("Fire: [place node]").."\n"..S("Reload: 3-7s"),
+    _tt_uses = "Infinite",
     inventory_image = "pmb_muskets_blunderbuss.png",
     wield_image = "pmb_muskets_blunderbuss_wield.png",
 	wield_scale = {x=8.0,y=5.0,z=6.0},
