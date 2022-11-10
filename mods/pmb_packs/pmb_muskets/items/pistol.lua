@@ -123,4 +123,5 @@ pmb_muskets.register_musket_reloader({
     require_wield = true,
     sneak_boost = 2,
     sprint_boost = 0,
+    auto_reload = true,
 })

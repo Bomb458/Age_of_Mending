@@ -4,6 +4,7 @@ local S = minetest.get_translator(mod_name)
 
 
 pmb_util = {}
+pmb_util.player = {}
 
 
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "rotate_node.lua")
@@ -14,3 +15,4 @@ dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "give_to.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "make_shapes.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "output_node_list.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "description_formatter.lua")
+dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "on_change_wielditem.lua")

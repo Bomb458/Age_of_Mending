@@ -8,6 +8,14 @@ local FULLWEAR = 65536
 function pmb_muskets.register_musket_reloader(param)
     param.time = param.time or 3
     pmb_muskets.reloader[param.name] = param
+
+    if param.auto_reload then
+        pmb_util.register_on_wield({
+            name = param.name,
+            on_change_to_item = function(player) pmb_muskets.start_reload(player) end,
+            on_change_from_item = function(player) end,
+        })
+    end
 end
 
 function pmb_muskets.start_reload(player)
