@@ -1,3 +1,5 @@
+local mod_name = minetest.get_current_modname()
+local S = minetest.get_translator(mod_name)
 
 local flower_box = {
   type = "fixed",
@@ -10,7 +12,7 @@ local flower_box = {
 function pmb_flora.register_flower(name, color, node_name)
   node_name = node_name or string.lower(name)
   minetest.register_node('pmb_flora:flower_'..node_name, {
-    description = name.." flower",
+    description = pmb_util.desc(S(name.." Flower"), "grey"),
     drawtype = "plantlike",
     waving = 1,
     paramtype = "light",

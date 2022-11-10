@@ -10,7 +10,8 @@ local S = minetest.get_translator(mod_name)
 ---------------------------------------------------
 -- Pickaxes
 minetest.register_tool("pmb_tools:wooden_pickaxe", {
-    description = S("A wooden pickaxe"),
+    description = pmb_util.desc(S("Wooden Pickaxe"), "grey"),
+    _tt_uses = 32,
     inventory_image = "pmb_wooden_pickaxe.png",
     tool_capabilities = {
         groupcaps = {
@@ -26,7 +27,8 @@ minetest.register_tool("pmb_tools:wooden_pickaxe", {
 
 -- Axes
 minetest.register_tool("pmb_tools:wooden_axe", {
-    description = S("A wooden axe"),
+    description = pmb_util.desc(S("Wooden Axe"), "grey"),
+    _tt_uses = 32,
     inventory_image = "pmb_wooden_axe.png",
     tool_capabilities = {
         groupcaps = {
@@ -46,7 +48,8 @@ minetest.register_tool("pmb_tools:wooden_axe", {
 
 -- Shovels
 minetest.register_tool("pmb_tools:wooden_shovel", {
-    description = S("A wooden shovel"),
+    description = pmb_util.desc(S("Wooden Shovel"), "grey"),
+    _tt_uses = 32,
     inventory_image = "pmb_wooden_shovel.png",
     tool_capabilities = {
         groupcaps = {
@@ -65,7 +68,8 @@ minetest.register_tool("pmb_tools:wooden_shovel", {
 ---------------------------------------------------
 
 minetest.register_tool("pmb_tools:stone_pickaxe", {
-    description = S("A stone pickaxe"),
+    description = pmb_util.desc(S("Stone Pickaxe"), "grey"),
+    _tt_uses = 64,
     inventory_image = "pmb_stone_pickaxe.png",
     tool_capabilities = {
         groupcaps = {
@@ -80,7 +84,8 @@ minetest.register_tool("pmb_tools:stone_pickaxe", {
 })
 
 minetest.register_tool("pmb_tools:stone_axe", {
-    description = S("A stone axe"),
+    description = pmb_util.desc(S("Stone Axe"), "grey"),
+    _tt_uses = 64,
     inventory_image = "pmb_stone_axe.png",
     tool_capabilities = {
         groupcaps = {
@@ -99,7 +104,8 @@ minetest.register_tool("pmb_tools:stone_axe", {
 })
 
 minetest.register_tool("pmb_tools:stone_shovel", {
-    description = S("A stone shovel"),
+    description = pmb_util.desc(S("Stone Shovel"), "grey"),
+    _tt_uses = 64,
     inventory_image = "pmb_stone_shovel.png",
     tool_capabilities = {
         groupcaps = {
@@ -118,7 +124,8 @@ minetest.register_tool("pmb_tools:stone_shovel", {
 ---------------------------------------------------
 
 minetest.register_tool("pmb_tools:iron_pickaxe", {
-    description = S("An iron pickaxe"),
+    description = pmb_util.desc(S("Iron Pickaxe"), "grey"),
+    _tt_uses = 192,
     inventory_image = "pmb_iron_pickaxe.png",
     tool_capabilities = {
         groupcaps = {
@@ -133,7 +140,8 @@ minetest.register_tool("pmb_tools:iron_pickaxe", {
 })
 
 minetest.register_tool("pmb_tools:iron_axe", {
-    description = S("An iron axe"),
+    description = pmb_util.desc(S("Iron Axe"), "grey"),
+    _tt_uses = 192,
     inventory_image = "pmb_iron_axe.png",
     tool_capabilities = {
         groupcaps = {
@@ -152,7 +160,8 @@ minetest.register_tool("pmb_tools:iron_axe", {
 })
 
 minetest.register_tool("pmb_tools:iron_shovel", {
-    description = S("An iron shovel"),
+    description = pmb_util.desc(S("Iron Shovel"), "grey"),
+    _tt_uses = 192,
     inventory_image = "pmb_iron_shovel.png",
     tool_capabilities = {
         groupcaps = {
@@ -171,7 +180,8 @@ minetest.register_tool("pmb_tools:iron_shovel", {
 ---------------------------------------------------
 
 minetest.register_tool("pmb_tools:bronze_pickaxe", {
-    description = S("An bronze pickaxe"),
+    description = pmb_util.desc(S("Bronze Pickaxe"), "grey"),
+    _tt_uses = 128,
     inventory_image = "pmb_bronze_pickaxe.png",
     tool_capabilities = {
         groupcaps = {
@@ -186,7 +196,8 @@ minetest.register_tool("pmb_tools:bronze_pickaxe", {
 })
 
 minetest.register_tool("pmb_tools:bronze_axe", {
-    description = S("An bronze axe"),
+    description = pmb_util.desc(S("Bronze Axe"), "grey"),
+    _tt_uses = 128,
     inventory_image = "pmb_bronze_axe.png",
     tool_capabilities = {
         groupcaps = {
@@ -205,7 +216,8 @@ minetest.register_tool("pmb_tools:bronze_axe", {
 })
 
 minetest.register_tool("pmb_tools:bronze_shovel", {
-    description = S("An bronze shovel"),
+    description = pmb_util.desc(S("Bronze Shovel"), "grey"),
+    _tt_uses = 128,
     inventory_image = "pmb_bronze_shovel.png",
     tool_capabilities = {
         groupcaps = {
@@ -224,7 +236,8 @@ minetest.register_tool("pmb_tools:bronze_shovel", {
 ---------------------------------------------------
 
 minetest.register_tool("pmb_tools:diamond_pickaxe", {
-    description = S("A diamond pickaxe"),
+    description = pmb_util.desc(S("Diamond Pickaxe"), "blue"),
+    _tt_uses = 1024,
     inventory_image = "pmb_diamond_pickaxe.png",
     tool_capabilities = {
         groupcaps = {
@@ -243,7 +256,8 @@ minetest.register_tool("pmb_tools:diamond_pickaxe", {
 })
 
 minetest.register_tool("pmb_tools:diamond_axe", {
-    description = S("A diamond axe"),
+    description = pmb_util.desc(S("Diamond Axe"), "blue"),
+    _tt_uses = 1024,
     inventory_image = "pmb_diamond_axe.png",
     tool_capabilities = {
         groupcaps = {
@@ -262,7 +276,8 @@ minetest.register_tool("pmb_tools:diamond_axe", {
 })
 
 minetest.register_tool("pmb_tools:diamond_shovel", {
-    description = S("A diamond shovel"),
+    description = pmb_util.desc(S("Diamond Shovel"), "blue"),
+    _tt_uses = 1024,
     inventory_image = "pmb_diamond_shovel.png",
     tool_capabilities = {
         groupcaps = {

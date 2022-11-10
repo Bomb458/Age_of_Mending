@@ -18,3 +18,8 @@ tt.register_snippet(function(itemstring)
 	return item._tt_uses.." total uses", "#eeee33"
 end)
 
+-- _tt_uses
+tt.register_snippet(function(itemstring)
+	return "\n"..itemstring, "#aaaaaa"
+end)
+
