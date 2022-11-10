@@ -8,12 +8,11 @@ end
 
 function player_sprint.on_step(dtime)
   for _, player in pairs(minetest.get_connected_players()) do
-    local name = player:get_player_name()
-    local ctrl = player_info[name]
-    if not ctrl then return end
-    if ctrl.just_pressed.aux1 and ctrl.can_sprint then
+    local ct = player_info.get(player)
+    if not ct then return end
+    if ct.just_pressed.aux1 and ct.can_sprint then
       playerphysics.add_physics_factor(player, "speed", "player_sprint", 2)
-    elseif ctrl.just_released.aux1 then
+    elseif ct.just_released.aux1 then
       player_sprint.to_walk(player)
     end
   end

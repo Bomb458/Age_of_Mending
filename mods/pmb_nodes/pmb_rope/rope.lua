@@ -81,9 +81,8 @@ function pmb_rope.rope_place(itemstack, placer, pointed_thing)
 end
 
 function pmb_rope.on_use(itemstack, user, pointed_thing)
-  local ctrl = (user:is_player() and player_info[user:get_player_name()])
-  ctrl = ctrl.ctrl
-  if ctrl.aux1 and ctrl.sneak then
+    local ct = player_info.get(user)
+    if ct and ct.ctrl.aux1 and ct.ctrl.sneak then
         if itemstack:get_count() >= 8 then
             local inv = user:get_inventory()
             itemstack:take_item(8)

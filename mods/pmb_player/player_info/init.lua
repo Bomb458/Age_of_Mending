@@ -3,7 +3,9 @@ local mod_name = minetest.get_current_modname()
 local mod_path = minetest.get_modpath(mod_name)
 
 
-player_info = {}
+player_info = {
+  p = {},
+}
 
 
 function player_info.player_die()
@@ -28,6 +30,10 @@ local function get_controls_blank(val)
   }
 end
 
+player_info.on_released = get_controls_blank({})
+player_info.on_pressed = get_controls_blank({})
+player_info.on_moved = {}
+
 local function get_shell()
   return {
     ctrl = get_controls_blank(false),
@@ -39,6 +45,7 @@ local function get_shell()
     hunger = 20,
     can_sprint = true,
     creative = false,
+    has_collision_in_head_room = false,
     nodes = {
       feet = "",
       head = "",
@@ -46,6 +53,9 @@ local function get_shell()
       above = "",},
     on_floor = false,
     in_liquid = false,
+    is_moving = false,
+    just_moved = false,
+    last_pos = nil,
     height = 1.7,
   }
 end
@@ -57,7 +67,7 @@ dofile(mod_path .. DIR_DELIM .. "debug.lua")
 
 function player_info.get(player_ref)
   if player_ref.is_player and player_ref:is_player() then
-    return player_info[player_ref:get_player_name()]
+    return player_info.p[player_ref:get_player_name()]
   else
     return nil
   end
@@ -66,9 +76,12 @@ end
 function player_info.on_step(dtime)
   for _, player in pairs(minetest.get_connected_players()) do
     local name = player:get_player_name()
-    if not player_info[name] then player_info[name] = get_shell() end
+    if not player_info.p[name] then player_info.p[name] = get_shell() end
     player_info.controls_on_step(player, dtime)
     player_info.positions_on_step(player, dtime)
+
+    -- do last
+    player_info.do_move_check(player)
   end
 end
 

@@ -5,11 +5,9 @@ local can_tree_fell = minetest.settings:get_bool("pmb_tree_fell") or false
 
 local function break_me(pos, cause, user, count)
   if not can_tree_fell then return false end
-  if cause == "dig"
-  and user and user:is_player()
-  and player_info[user:get_player_name()] then
-    local ctrl = player_info[user:get_player_name()].ctrl
-    if ctrl.sneak and ctrl.aux1 then
+  if cause == "dig" then
+    local ct = player_info.get(user)
+    if ct and ct.ctrl.sneak and ct.ctrl.aux1 then
       minetest.dig_node(pos)
       return true
     end
@@ -41,7 +39,8 @@ end
 
 
 function pmb_wood.on_place_plank(pos, placer, itemstack, pointed_thing)
-  if placer:is_player() and player_info[placer:get_player_name()] and player_info[placer:get_player_name()].ctrl.sneak then
+  local ct = player_info.get(placer)
+  if placer:is_player() and ct and ct.ctrl.sneak then
     pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false, vflip = true})
   else
     pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = true,})
@@ -86,7 +85,8 @@ end
 
 -- BEAMS
 function pmb_wood.on_place_beam(pos, placer, itemstack, pointed_thing)
-  if placer:is_player() and player_info[placer:get_player_name()] and player_info[placer:get_player_name()].ctrl.sneak then
+  local ct = player_info.get(placer)
+  if placer:is_player() and ct and ct.ctrl.sneak then
     pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false, vflip = true})
   else
     pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = true,})

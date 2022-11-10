@@ -116,9 +116,8 @@ minetest.register_craftitem("pmb_rope:rope_coil", {
     if not user:is_player() then return itemstack end
     local dir = user:get_look_dir()
     local pos = user:get_pos()
-    local playername = user:get_player_name()
-    if player_info and player_info[playername]
-    and player_info[playername].ctrl.sneak then return itemstack end
+    local ct = player_info and player_info.get(user)
+    if ct and ct.ctrl.sneak then return itemstack end
     itemstack:take_item()
     pmb_rope.coil.throw(pos, dir)
     return itemstack

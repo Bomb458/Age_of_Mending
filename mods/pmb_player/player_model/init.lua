@@ -15,9 +15,9 @@ player_model = {}
 
 function player_model.on_step(dtime)
   for _, player in pairs(minetest.get_connected_players()) do
-    local name = player:get_player_name()
-    if not player_info[name] then return end
-    local c = player_info[name].ctrl
+    local ct = player_info.get(player)
+    if not ct then return end
+    local c = ct.ctrl
     if c.up or c.down or c.left or c.right then
       player:set_animation({x=70, y=90}, 24, 0.2)
     else
