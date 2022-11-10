@@ -1,0 +1,131 @@
+local mod_name = minetest.get_current_modname()
+local mod_path = minetest.get_modpath(mod_name)
+local S = minetest.get_translator(mod_name)
+
+
+local function on_load(itemstack, user)
+    minetest.sound_play(("pmb_muskets_pistol_cocked"), {
+        gain = 0.15,
+        pos = user:get_pos(),
+        object = user,
+        pitch = (math.random()*0.1) + 0.90
+    })
+end
+
+local function use_musket(itemstack, user, pointed_thing)
+    if not user:is_player() then return itemstack end
+
+    pmb_muskets.start_reload(user)
+
+    if itemstack:get_wear() > 0 then
+        minetest.sound_play(("pmb_muskets_pistol_empty"), {
+            gain = 1.5,
+            pos = user:get_pos(),
+            object = user,
+            pitch = (math.random()*0.1) + 0.90
+        })
+        return itemstack
+    end
+
+    itemstack:set_name("pmb_muskets:blunderbuss")
+    itemstack:set_wear(65536 - 1)
+
+    local dir = user:get_look_dir()
+    local pos = user:get_pos()
+    -- local ct = player_info.get(user)
+    -- if ct and ct.ctrl.sneak then return itemstack end
+
+    pos = vector.offset(pos, 0, 1.3, 0)
+    -- pos = vector.add(pos, dir)
+    local yawpos = minetest.yaw_to_dir(user:get_look_yaw() - math.pi * 0.7)
+    yawpos = vector.add(pos, yawpos)
+    for i = 1, 10 do
+        local bdir
+        if true then
+            local d = 0.2
+            bdir = vector.offset(dir, (math.random()*d)-(d/2), (math.random()*d)-(d/2), (math.random()*d)-(d/2))
+        end
+        local object = minetest.add_entity(pos, "pmb_muskets:musket_shot_ENTITY")
+        local ent = object:get_luaentity()
+        if ent then
+            ent._shooter = user
+            ent._damage = {fleshy = 2, cracky = 1, }
+            ent._dir = bdir
+        end
+    end
+    minetest.sound_play(("pmb_muskets_pistol"), {
+        gain = 1.5,
+        pos = yawpos,
+        object = user,
+        pitch = (math.random()*0.1) + 0.60
+    })
+    minetest.sound_play(("pmb_muskets_pistol"), {
+        gain = 1.5,
+        pos = yawpos,
+        object = user,
+        pitch = (math.random()*0.1) + 0.90
+    })
+    pmb_muskets.do_smoke_particles(yawpos, 10, dir)
+    pmb_muskets.do_particles(yawpos, 10)
+    local flashnode = minetest.get_node(yawpos)
+    if flashnode.name == "air" then
+        minetest.set_node(yawpos, {name="pmb_muskets:muzzleflash_node"})
+    end
+    return itemstack
+end
+
+minetest.register_tool("pmb_muskets:blunderbuss", {
+    description = S("Pistol"),
+    inventory_image = "pmb_muskets_blunderbuss_loaded.png",
+    wield_image = "pmb_muskets_blunderbuss.png^[transform3",
+    tool_capabilities = {
+		damage_groups = { fleshy = 1 },
+    },
+    groups = { musket = 1 },
+    on_secondary_use = use_musket,
+    on_place = use_musket,
+    -- on_use = use_musket,
+})
+minetest.register_tool("pmb_muskets:blunderbuss_loaded", {
+    description = S("Pistol"),
+    inventory_image = "pmb_muskets_blunderbuss.png",
+    wield_image = "pmb_muskets_blunderbuss.png",
+    tool_capabilities = {
+		damage_groups = { fleshy = 1 },
+    },
+    groups = { musket = 1 },
+    on_secondary_use = use_musket,
+    on_place = use_musket,
+    -- on_use = use_musket,
+})
+if true then
+    local m = "group:item_bronze_sheet"
+    local g = "group:item_iron_sheet"
+    local b = "group:item_iron_bar"
+    minetest.register_craft({
+        output = "pmb_muskets:blunderbuss_loaded",
+        recipe = {
+        {"","", b},
+        { b, b, b},
+        { m, g, b},
+        },
+    })
+    local s = "pmb_muskets:blunderbuss"
+    minetest.register_craft({
+        output = "pmb_muskets:blunderbuss_loaded",
+        recipe = {
+        {s},
+        },
+    })
+end
+
+pmb_muskets.register_musket_reloader({
+    name = "pmb_muskets:blunderbuss",
+    time = 9,
+    loaded = "pmb_muskets:blunderbuss_loaded",
+    on_load = on_load,
+    on_step = nil,
+    require_wield = true,
+    sneak_boost = 2.5,
+    sprint_boost = 0,
+})

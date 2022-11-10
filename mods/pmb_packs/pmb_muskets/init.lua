@@ -5,5 +5,7 @@ local mod_path = minetest.get_modpath(mod_name)
 pmb_muskets = {}
 
 dofile(mod_path .. DIR_DELIM .. "reloader.lua")
+dofile(mod_path .. DIR_DELIM .. "system.lua")
 
 dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "pistol.lua")
+dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "blunderbuss.lua")
