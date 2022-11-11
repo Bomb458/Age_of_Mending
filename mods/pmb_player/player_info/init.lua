@@ -27,6 +27,7 @@ local function get_controls_blank(val)
     aux2  = val,
     dig   = val,
     place = val,
+    zoom  = val,
   }
 end
 

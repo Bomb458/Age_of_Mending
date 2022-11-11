@@ -12,7 +12,7 @@ local function on_load(itemstack, user)
     })
 end
 
-local function use_musket(itemstack, user, pointed_thing)
+local function use_musket(itemstack, user)
     if not user:is_player() then return itemstack end
 
     pmb_muskets.start_reload(user)
@@ -77,8 +77,14 @@ minetest.register_tool("pmb_muskets:pistol", {
     },
     groups = { musket = 1 },
     on_secondary_use = use_musket,
-    on_place = use_musket,
+    -- on_place = use_musket,
 })
+local on_fire = function(itemstack, player)
+    local ct = player_info.get(player)
+    if ct and not ct.ctrl.sneak then
+        return use_musket(itemstack, player)
+    end
+end
 minetest.register_tool("pmb_muskets:pistol_loaded", {
     description = pmb_util.desc(S("Pistol"), "blue"),
     _tt_long_desc = S("Flintlock pistol. Somewhat fast to reload and reasonably accurate."),
@@ -91,8 +97,9 @@ minetest.register_tool("pmb_muskets:pistol_loaded", {
 		damage_groups = { fleshy = 1 },
     },
     groups = { musket = 1 },
-    on_secondary_use = use_musket,
-    on_place = use_musket,
+    -- on_use = use_musket,
+    on_secondary_use = on_fire,
+    on_place = on_fire,
 })
 if true then
     local m = "group:item_bronze_sheet"
@@ -124,4 +131,23 @@ pmb_muskets.register_musket_reloader({
     sneak_boost = 2,
     sprint_boost = 0,
     auto_reload = true,
+})
+
+pmb_util.register_on_wield({
+    name = "pmb_muskets:pistol_loaded",
+    on_change_to_item = function(player) pmb_muskets.start_reload(player) end,
+    on_change_from_item = function(player)
+        player:set_fov(0, true, 0.3)
+    end,
+    on_step = function(player, dtime)
+        local ct = player_info.get(player)
+        if ct and ct.ctrl.sneak and ct.ctrl.place then
+            player:set_fov(0.5, true, 0.2)
+        elseif player:get_fov() == 0.5 then
+            player:set_fov(0, true, 0.1)
+        end
+        if ct.just_released.place then
+            player:set_wielded_item(use_musket(player:get_wielded_item(), player))
+        end
+    end,
 })

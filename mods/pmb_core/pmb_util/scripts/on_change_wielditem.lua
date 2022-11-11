@@ -36,7 +36,18 @@ function pmb_util.on_change_wield_item(player, fromitem, toitem)
     end
 end
 
-function pmb_util.wield_changed(player)
+function pmb_util.on_wield_step(player, dtime)
+    local wield = player:get_wielded_item():get_name()
+    if pmb_util.wield[wield] then
+        for i = 1, #pmb_util.wield[wield] do
+            if pmb_util.wield[wield][i].on_step then
+                pmb_util.wield[wield][i].on_step(player, dtime)
+            end
+        end
+    end
+end
+
+function pmb_util.wield_changed(player, dtime)
     local wield = player:get_wielded_item():get_name()
     local last_wield = pl[player].last_wield
     pl[player].last_wield = wield
@@ -53,6 +64,7 @@ minetest.register_globalstep(function (dtime)
         if fromitem or toitem then
             pmb_util.on_change_wield_item(player, fromitem, toitem)
         end
+        pmb_util.on_wield_step(player, dtime)
     end
 end)
 

@@ -26,8 +26,6 @@ local function end_hud_effect(player, def)
 end
 
 local function do_all_effects(player, body_part, enter_node, exit_node)
-    -- minetest.log("body_part "..body_part.." "..(enter_node or "nil"))
-        minetest.log(dump(hin[body_part]))
     if enter_node and hin[body_part][enter_node] then
         for i, def in ipairs(hin[body_part][enter_node]) do
             if def.on_enter then

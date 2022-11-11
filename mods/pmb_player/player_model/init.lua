@@ -7,6 +7,7 @@ minetest.register_on_joinplayer(function(player)
     visual = "mesh",
     visual_size = {x=1, y=1},
     damage_texture_modifier = "^[colorize:red:130",
+    zoom_fov = 72.0,
   })
   player:set_animation({x=0, y=60}, 24)
 end)

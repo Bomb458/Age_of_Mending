@@ -13,7 +13,9 @@ function pmb_muskets.register_musket_reloader(param)
         pmb_util.register_on_wield({
             name = param.name,
             on_change_to_item = function(player) pmb_muskets.start_reload(player) end,
-            on_change_from_item = function(player) end,
+            on_change_from_item = function(player)
+                player:set_fov(0, true, 0.1)
+            end,
         })
     end
 end
@@ -29,7 +31,7 @@ function pmb_muskets.reload_musket(itemstack, dtime, player)
     local ct = player_info.get(player)
     local boost = 1
     if ct and ct.ctrl.sneak then boost = reloader.sneak_boost end
-    if ct and ct.ctrl.aux1 then boost = boost * reloader.sprint_boost end
+    if ct and ct.is_sprinting then boost = boost * reloader.sprint_boost end
     wear = math.max(wear - (wear_take*boost), 0)
     if wear <= 0 then
         if reloader.loaded ~= nil then
