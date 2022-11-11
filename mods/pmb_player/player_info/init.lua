@@ -45,7 +45,8 @@ local function get_shell()
     hunger = 20,
     can_sprint = true,
     creative = false,
-    has_collision_in_head_room = false,
+    hud_effect = {},
+    head_node = false,
     nodes = {
       feet = "",
       head = "",
@@ -62,6 +63,7 @@ end
 
 
 dofile(mod_path .. DIR_DELIM .. "controls.lua")
+dofile(mod_path .. DIR_DELIM .. "head_in_node.lua")
 dofile(mod_path .. DIR_DELIM .. "positions.lua")
 dofile(mod_path .. DIR_DELIM .. "debug.lua")
 

@@ -22,26 +22,58 @@ function player_info.do_node_checks(player)
   end
 end
 
+
+local function is_solid_block(pointed_thing)
+  if pointed_thing.type == "node" then
+    local node = minetest.get_node(pointed_thing.under)
+    local def = minetest.registered_nodes[node.name]
+    if def.walkable then
+      return true
+    end
+  end
+end
+local function is_node(pointed_thing)
+  if pointed_thing.type == "node" then
+    return true
+  end
+end
+
+function player_info.get_first_from_raycast(spos, epos, condition)
+  local ray = minetest.raycast(spos, epos, false, true)
+  for pointed_thing in ray do
+    if condition(pointed_thing) then
+      return pointed_thing
+    end
+  end
+end
+
 function player_info.do_raycasts(player)
   local name = player:get_player_name()
   local pli = player_info.p[name]
-  pli.has_collision_in_head_room = false
   local eye_height = player:get_eye_offset()[1]
   local spos = player:get_pos()
   spos = vector.offset(spos, 0, 1.1, 0)
   -- spos = vector.add(spos, eye_height)
   local epos = vector.offset(spos, 0, 0.05, 0)
-  local ray = minetest.raycast(spos, epos, false, true)
-  for pointed_thing in ray do
-    if pointed_thing.type == "node" then
-      local node = minetest.get_node(pointed_thing.under)
-      local def = minetest.registered_nodes[node.name]
-      if def.walkable then
-        minetest.log("testing")
-        pli.has_collision_in_head_room = true
-        break
-      end
+
+  local pointed_thing = player_info.get_first_from_raycast(spos, epos, is_node)
+
+  local pointed_node
+  if pointed_thing then
+    pointed_node = minetest.get_node(pointed_thing.under).name
+  else
+    local node = minetest.get_node(epos)
+    local def = minetest.registered_nodes[node.name]
+    if node.name ~= "air" and node.name ~= "ignore" and not def.pointable then
+      pointed_node = node.name
     end
+  end
+  if true then
+    if pointed_node ~= pli.head_node then
+      -- minetest.log("FOUND NODE "..(pointed_node or ""))
+      player_info.on_enter_node(player, "eyes", pointed_node, pli.head_node)
+    end
+    pli.head_node = pointed_node
   end
 end
 
