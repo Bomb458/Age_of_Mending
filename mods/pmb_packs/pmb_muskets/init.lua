@@ -9,3 +9,4 @@ dofile(mod_path .. DIR_DELIM .. "system.lua")
 
 dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "pistol.lua")
 dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "blunderbuss.lua")
+dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "rifle.lua")

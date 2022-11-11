@@ -46,8 +46,9 @@ local function use_musket(itemstack, user)
     local object = minetest.add_entity(yawpos, "pmb_muskets:musket_shot_ENTITY")
     local ent = object:get_luaentity()
     ent._shooter = user
-    ent._damage = {fleshy = 12, cracky = 4, }
+    ent._damage = {fleshy = 8, cracky = 2, }
     ent._dir = dir
+    ent._bullet_drop = -17
     -- ent._last_pos = pos
     minetest.sound_play(("pmb_muskets_pistol"), {
         gain = 1.5,
@@ -55,7 +56,7 @@ local function use_musket(itemstack, user)
         object = user,
         pitch = (math.random()*0.1) + 0.90
     })
-    pmb_muskets.do_smoke_particles(yawpos, 30, dir, 2)
+    pmb_muskets.do_smoke_particles(yawpos, 30, dir, 6, 0.3)
     pmb_muskets.do_particles(yawpos, 10)
     local flashnode = minetest.get_node(yawpos)
     if flashnode.name == "air" then

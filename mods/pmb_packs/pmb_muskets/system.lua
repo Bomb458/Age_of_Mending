@@ -18,12 +18,12 @@ function pmb_muskets.do_particles(pos, n)
         })
     end
 end
-function pmb_muskets.do_smoke_particles(p, n, dir, size)
+function pmb_muskets.do_smoke_particles(p, n, dir, size, dist)
     local va = (size or 9) / 10
     local vv = (size or 9) / 15
     -- error("\n".."p value is "..dump(p).."\n".."dir value is "..dump(dir))
     for i = 1, n do
-        local pos = vector.add(p, vector.multiply(dir, i*0.1))
+        local pos = vector.add(p, vector.multiply(dir, i*(dist or 0.2)))
         minetest.add_particle({
             pos = vector.offset(pos, (math.random() * va)-va/2, (math.random() * va)-va/2, (math.random() * va)-va/2),
             velocity = vector.new((math.random()-0.5)*vv,(math.random()-0.5)*vv,(math.random()-0.5)*vv),
@@ -141,6 +141,12 @@ minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
             pmb_muskets.do_particles(pos, 40)
             pmb_muskets.do_smoke_particles(pos, 10, vector.normalize(vector.multiply(vel, -2)))
             -- minetest.log("hit "..pos.x)
+            minetest.sound_play(("pmb_muskets_hit_ricochet"), {
+                gain = 1,
+                pos = self.object:get_pos(),
+                max_hear_distance = 5,
+                pitch = (math.random()*0.1) + 0.90
+            })
             self.object:remove()
             self._removed = true
         end
