@@ -24,15 +24,6 @@ function pmb_inventory.player.init_hotbar(player)
   player:hud_set_hotbar_image("pmb_inv_hotbar_background.png^[opacity:0")
   -- player:hud_set_flags({hotbar=false})
   inv.p[player] = {}
-  -- inv.p[player].hotbar = player:hud_add({
-  --   hud_elem_type = "inventory",
-  --   alignment = {x=0, y=0},
-  --   position = {x=0.5, y=0.5},
-  --   number = inv.width,
-  --   item = 0,
-  --   z_index = 1,
-  --   text = "main",
-  -- })
 end
 
 function pmb_inventory.player.set_size(width, height)

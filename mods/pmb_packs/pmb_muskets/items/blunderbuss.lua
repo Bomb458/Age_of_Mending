@@ -129,12 +129,14 @@ end
 
 pmb_muskets.register_musket_reloader({
     name = "pmb_muskets:blunderbuss",
-    time = 7,
+    time = 5,
     loaded = "pmb_muskets:blunderbuss_loaded",
     on_load = on_load,
-    on_step = nil,
+    -- on_step = function(player, dtime, itemstack)
+    --     return pmb_muskets.on_step_quick_reload(player, dtime, itemstack, {min=7, max=10})
+    -- end,
     require_wield = true,
-    sneak_boost = 2.5,
+    sneak_boost = 1.5,
     sprint_boost = 0,
     auto_reload = true,
 })

@@ -18,7 +18,9 @@ pmb_util.register_on_wield({
 ]]--
 
 
-function pmb_util.on_change_wield_item(player, fromitem, toitem)
+function pmb_util.on_change_wield_item(player, fromstack, tostack)
+    local fromitem = fromstack and fromstack:get_name()
+    local toitem = tostack and tostack:get_name()
     if (not pmb_util.wield[fromitem]) and (not pmb_util.wield[toitem]) then return end
     if fromitem and pmb_util.wield[fromitem] then
         for i = 1, #pmb_util.wield[fromitem] do
@@ -41,17 +43,17 @@ function pmb_util.on_wield_step(player, dtime)
     if pmb_util.wield[wield] then
         for i = 1, #pmb_util.wield[wield] do
             if pmb_util.wield[wield][i].on_step then
-                pmb_util.wield[wield][i].on_step(player, dtime)
+                pmb_util.wield[wield][i].on_step(player, dtime, player:get_wielded_item())
             end
         end
     end
 end
 
 function pmb_util.wield_changed(player, dtime)
-    local wield = player:get_wielded_item():get_name()
+    local wield = player:get_wielded_item()
     local last_wield = pl[player].last_wield
     pl[player].last_wield = wield
-    if wield ~= last_wield then
+    if (wield and wield:get_name()) ~= (last_wield and last_wield:get_name()) then
         -- minetest.log("to "..(wield or "nil").." from "..(last_wield or "nil"))
         return last_wield, wield
     end
@@ -60,9 +62,9 @@ end
 
 minetest.register_globalstep(function (dtime)
     for i, player in pairs(minetest.get_connected_players()) do
-        local fromitem, toitem = pmb_util.wield_changed(player)
-        if fromitem or toitem then
-            pmb_util.on_change_wield_item(player, fromitem, toitem)
+        local fromstack, tostack = pmb_util.wield_changed(player)
+        if fromstack or tostack then
+            pmb_util.on_change_wield_item(player, fromstack, tostack)
         end
         pmb_util.on_wield_step(player, dtime)
     end
@@ -70,11 +72,11 @@ end)
 
 minetest.register_on_joinplayer(function(player, last_login)
     if not pl[player] then pl[player] = {} end
-    -- local wield = player:get_wielded_item():get_name()
+    -- local wield = player:get_wielded_item()
     -- pmb_util.on_change_wield_item(player, nil, wield)
 end)
 minetest.register_on_leaveplayer(function(player, last_login)
     if not pl[player] then pl[player] = {} end
-    local wield = player:get_wielded_item():get_name()
+    local wield = player:get_wielded_item()
     pmb_util.on_change_wield_item(player, wield, nil)
 end)

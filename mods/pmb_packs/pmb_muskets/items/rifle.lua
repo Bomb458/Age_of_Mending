@@ -112,14 +112,12 @@ minetest.register_tool("pmb_muskets:rifle_loaded", {
     on_place = on_fire,
 })
 if true then
-    local m = "group:item_bronze_sheet"
-    local g = "group:item_iron_sheet"
+    local g = "pmb_muskets:pistol_loaded"
     local b = "group:item_iron_bar"
     minetest.register_craft({
         output = "pmb_muskets:rifle_loaded",
         recipe = {
-        {b, b, b},
-        {m, g,""},
+        {g, b, b},
         },
     })
     local s = "pmb_muskets:rifle"
@@ -133,12 +131,14 @@ end
 
 pmb_muskets.register_musket_reloader({
     name = "pmb_muskets:rifle",
-    time = 8,
+    time = 6,
     loaded = "pmb_muskets:rifle_loaded",
     on_load = on_load,
-    on_step = nil,
+    on_step = function(player, dtime, itemstack)
+        return pmb_muskets.on_step_quick_reload(player, dtime, itemstack, {min=7, max=10})
+    end,
     require_wield = true,
-    sneak_boost = 2,
+    sneak_boost = 1.5,
     sprint_boost = 0,
     auto_reload = true,
 })

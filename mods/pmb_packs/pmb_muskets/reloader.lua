@@ -39,8 +39,8 @@ function pmb_muskets.reload_musket(itemstack, dtime, player)
         end
         if reloader.on_load then reloader.on_load(itemstack, player) end
     end
-    if reloader.on_step then reloader.on_step(itemstack, dtime, player) end
     itemstack:set_wear(wear)
+    if reloader.on_step then itemstack = reloader.on_step(player, dtime, itemstack) end
     return itemstack
 end
 
@@ -65,6 +65,19 @@ function pmb_muskets.reload_muskets_in_inventory(player, dtime)
     end
     -- minetest.log("reloading musket")
     return found_musket
+end
+
+function pmb_muskets.on_step_quick_reload(player, dtime, itemstack, params)
+    local ct = player_info.get(player)
+    if ct and ct.just_pressed.place then
+        local w = itemstack:get_wear()
+        if w > 65536 * (1-(params.max / 14)) and w < 65536 * (1-(params.min / 14)) then
+            itemstack:set_wear(65536 * 0.1)
+        elseif w > 100 then
+            itemstack:set_wear(65536 - 1)
+        end
+    end
+    return itemstack
 end
 
 function pmb_muskets.on_step(dtime)

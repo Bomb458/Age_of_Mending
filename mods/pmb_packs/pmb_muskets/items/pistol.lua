@@ -113,23 +113,22 @@ if true then
         {m, g,""},
         },
     })
-    local s = "pmb_muskets:pistol"
     minetest.register_craft({
         output = "pmb_muskets:pistol_loaded",
         recipe = {
-        {s},
+        {"pmb_muskets:pistol_loaded"},
         },
     })
 end
 
 pmb_muskets.register_musket_reloader({
     name = "pmb_muskets:pistol",
-    time = 4,
+    time = 3,
     loaded = "pmb_muskets:pistol_loaded",
     on_load = on_load,
     on_step = nil,
     require_wield = true,
-    sneak_boost = 2,
+    sneak_boost = 1,
     sprint_boost = 0,
     auto_reload = true,
 })
@@ -146,9 +145,9 @@ pmb_util.register_on_wield({
             player:set_fov(0.5, true, 0.2)
         elseif player:get_fov() == 0.5 then
             player:set_fov(0, true, 0.1)
-        end
-        if ct.just_released.place then
-            player:set_wielded_item(use_musket(player:get_wielded_item(), player))
+            if ct.just_released.place then
+                player:set_wielded_item(use_musket(player:get_wielded_item(), player))
+            end
         end
     end,
 })
