@@ -15,11 +15,15 @@ function player_sprint.on_step(dtime)
       if (not ct.is_sprinting) and ct.ctrl.up and ct.ctrl.aux1 and ct.can_sprint then
         playerphysics.add_physics_factor(player, "speed", "player_sprint", 1.5)
         ct.is_sprinting = true
-        player:set_fov(1.05, true, 0.1)
+        pmb_util.set_fov(player, {
+            tag = "player_sprint",
+            fov = 1.07,
+            is_multiplier = true,
+            transition_time = 0.1 })
       elseif ct.is_sprinting then
         player_sprint.to_walk(player)
         ct.is_sprinting = false
-        player:set_fov(0, true, 0.1)
+        pmb_util.unset_fov(player, "player_sprint")
       end
     end
   end

@@ -5,19 +5,34 @@ pmb_muskets.reloader = {}
 
 local FULLWEAR = 65536
 
+function pmb_muskets.get_reload_params(itemstack)
+    return pmb_muskets.reloader[itemstack:get_name()]
+end
+
 function pmb_muskets.register_musket_reloader(param)
     param.time = param.time or 3
     pmb_muskets.reloader[param.name] = param
 
-    if param.auto_reload then
-        pmb_util.register_on_wield({
-            name = param.name,
-            on_change_to_item = function(player) pmb_muskets.start_reload(player) end,
-            on_change_from_item = function(player)
-                player:set_fov(0, true, 0.1)
-            end,
-        })
-    end
+    pmb_util.register_on_wield({
+        name = param.name,
+        on_change_to_item = function(player, itemstack)
+            local r = pmb_muskets.get_reload_params(itemstack)
+            if r.auto_reload then pmb_muskets.start_reload(player) end
+        end,
+        on_change_from_item = function(player, itemstack)
+            local r = pmb_muskets.get_reload_params(itemstack)
+            if r.movement_speed then playerphysics.remove_physics_factor(player, "speed", param.name) end
+        end,
+        on_step = param.movement_speed and function(player, dtime, itemstack)
+            local r = pmb_muskets.get_reload_params(itemstack)
+            if r.movement_speed and itemstack:get_wear() < FULLWEAR - 50 and playerphysics then
+                local v = player:get_velocity()
+                v.y = 0
+                player:add_velocity(vector.multiply(v, -0.2))
+                playerphysics.add_physics_factor(player, "speed", param.name, param.movement_speed)
+            end
+        end,
+    })
 end
 
 function pmb_muskets.start_reload(player)

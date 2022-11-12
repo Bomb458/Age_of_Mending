@@ -25,25 +25,30 @@ function pmb_util.on_change_wield_item(player, fromstack, tostack)
     if fromitem and pmb_util.wield[fromitem] then
         for i = 1, #pmb_util.wield[fromitem] do
             if pmb_util.wield[fromitem][i].on_change_from_item then
-                pmb_util.wield[fromitem][i].on_change_from_item(player)
+                pmb_util.wield[fromitem][i].on_change_from_item(player, fromstack)
             end
         end
     end
     if toitem and pmb_util.wield[toitem] then
         for i = 1, #pmb_util.wield[toitem] do
             if pmb_util.wield[toitem][i].on_change_to_item then
-                pmb_util.wield[toitem][i].on_change_to_item(player)
+                pmb_util.wield[toitem][i].on_change_to_item(player, tostack)
             end
         end
     end
 end
 
 function pmb_util.on_wield_step(player, dtime)
-    local wield = player:get_wielded_item():get_name()
+    local wieldstack = player:get_wielded_item()
+    local wield = wieldstack:get_name()
     if pmb_util.wield[wield] then
         for i = 1, #pmb_util.wield[wield] do
             if pmb_util.wield[wield][i].on_step then
-                pmb_util.wield[wield][i].on_step(player, dtime, player:get_wielded_item())
+                -- minetest.log(wield)
+                local on_step_stack = pmb_util.wield[wield][i].on_step(player, dtime, wieldstack)
+                if on_step_stack then
+                    player:set_wielded_item(on_step_stack)
+                end
             end
         end
     end

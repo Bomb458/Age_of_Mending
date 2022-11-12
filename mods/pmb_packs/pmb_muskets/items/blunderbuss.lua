@@ -107,15 +107,15 @@ minetest.register_tool("pmb_muskets:blunderbuss_loaded", {
     on_place = use_musket,
 })
 if true then
-    local m = "group:item_bronze_sheet"
-    local g = "group:item_iron_sheet"
+    local m = "group:planks"
     local b = "group:item_iron_bar"
+    local f = "pmb_muskets:flintlock_mechanism"
     minetest.register_craft({
-        output = "pmb_muskets:blunderbuss_loaded",
+        output = "pmb_muskets:pistol_loaded",
         recipe = {
-        {"","", b},
-        { b, b, b},
-        { m, g, b},
+        {"","",b},
+        {f, b, b},
+        {m, m, b},
         },
     })
     local s = "pmb_muskets:blunderbuss"
@@ -129,14 +129,15 @@ end
 
 pmb_muskets.register_musket_reloader({
     name = "pmb_muskets:blunderbuss",
-    time = 5,
+    time = 5 * pmb_muskets.reload_time_mult,
     loaded = "pmb_muskets:blunderbuss_loaded",
     on_load = on_load,
     -- on_step = function(player, dtime, itemstack)
     --     return pmb_muskets.on_step_quick_reload(player, dtime, itemstack, {min=7, max=10})
     -- end,
     require_wield = true,
-    sneak_boost = 1.5,
-    sprint_boost = 0,
+    sneak_boost = 1.0,
+    sprint_boost = 1.0,
+    -- movement_speed = 0,
     auto_reload = true,
 })

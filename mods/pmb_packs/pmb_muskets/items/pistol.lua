@@ -78,7 +78,7 @@ minetest.register_tool("pmb_muskets:pistol", {
     },
     groups = { musket = 1 },
     on_secondary_use = use_musket,
-    -- on_place = use_musket,
+    on_place = use_musket,
 })
 local on_fire = function(itemstack, player)
     local ct = player_info.get(player)
@@ -103,14 +103,14 @@ minetest.register_tool("pmb_muskets:pistol_loaded", {
     on_place = on_fire,
 })
 if true then
-    local m = "group:item_bronze_sheet"
-    local g = "group:item_iron_sheet"
+    local m = "group:planks"
     local b = "group:item_iron_bar"
+    local f = "pmb_muskets:flintlock_mechanism"
     minetest.register_craft({
         output = "pmb_muskets:pistol_loaded",
         recipe = {
-        {b, b, b},
-        {m, g,""},
+        {f, b, b},
+        {m,"",""},
         },
     })
     minetest.register_craft({
@@ -123,31 +123,36 @@ end
 
 pmb_muskets.register_musket_reloader({
     name = "pmb_muskets:pistol",
-    time = 3,
+    time = 4 * pmb_muskets.reload_time_mult,
     loaded = "pmb_muskets:pistol_loaded",
     on_load = on_load,
     on_step = nil,
     require_wield = true,
     sneak_boost = 1,
-    sprint_boost = 0,
+    sprint_boost = 1,
     auto_reload = true,
 })
 
 pmb_util.register_on_wield({
     name = "pmb_muskets:pistol_loaded",
-    on_change_to_item = function(player) pmb_muskets.start_reload(player) end,
+    on_change_to_item = function(player)
+        pmb_util.unset_fov(player, "pmb_muskets:pistol_zoom")
+        pmb_muskets.start_reload(player) end,
     on_change_from_item = function(player)
-        player:set_fov(0, true, 0.3)
-    end,
+        pmb_util.unset_fov(player, "pmb_muskets:pistol_zoom") end,
     on_step = function(player, dtime)
         local ct = player_info.get(player)
         if ct and ct.ctrl.sneak and ct.ctrl.place then
-            player:set_fov(0.5, true, 0.2)
-        elseif player:get_fov() == 0.5 then
-            player:set_fov(0, true, 0.1)
-            if ct.just_released.place then
-                player:set_wielded_item(use_musket(player:get_wielded_item(), player))
-            end
+            pmb_util.set_fov(player, {
+                tag = "pmb_muskets:pistol_zoom",
+                fov = 0.7,
+                is_multiplier = true,
+                transition_time = 0.2 })
+        elseif pmb_util.has_fov(player, "pmb_muskets:pistol_zoom") ~= nil then
+            pmb_util.unset_fov(player, "pmb_muskets:pistol_zoom")
+        end
+        if ct.just_released.place and ct.ctrl.sneak then
+            player:set_wielded_item(use_musket(player:get_wielded_item(), player))
         end
     end,
 })
