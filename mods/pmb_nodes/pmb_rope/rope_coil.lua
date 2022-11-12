@@ -107,16 +107,17 @@ minetest.register_entity("pmb_rope:rope_coil_ENTITY", {
 
 
 minetest.register_craftitem("pmb_rope:rope_coil", {
-	description = S("Throwable coil of rope"),
+  description = pmb_util.desc(S("Rope Coil"), "green"),
+  _tt_long_desc = S("Can be thrown at a wall or ceiling and will uncoil into rope you can climb on."),
+  _tt_how_to_use = S("Use: [place node]").."\n"..S("aim at walls and overhangs"),
 	inventory_image = "pmb_rope_coil.png",
 	groups = { item_rope_coil = 1, craftitem = 1, rope_coil = 1, },
   on_secondary_use = function(itemstack, user, pointed_thing)
     if not user:is_player() then return itemstack end
     local dir = user:get_look_dir()
     local pos = user:get_pos()
-    local playername = user:get_player_name()
-    if player_info and player_info[playername]
-    and player_info[playername].ctrl.sneak then return itemstack end
+    local ct = player_info and player_info.get(user)
+    if ct and ct.ctrl.sneak then return itemstack end
     itemstack:take_item()
     pmb_rope.coil.throw(pos, dir)
     return itemstack

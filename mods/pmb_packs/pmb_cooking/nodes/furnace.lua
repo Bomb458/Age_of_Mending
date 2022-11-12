@@ -1,11 +1,13 @@
-
+local mod_name = minetest.get_current_modname()
+local S = minetest.get_translator(mod_name)
 
 local furnace_size = {
   type = "fixed",
   fixed = {-8/16, -8/16, -8/16, 8/16, 8/16, 8/16},}
 
 minetest.register_node('pmb_cooking:furnace', {
-  description = 'A pit for fires.',
+  description = pmb_util.desc(S("Furnace"), "grey"),
+  _tt_long_desc = S("Can help provide heat to crucibles."),
   groups = { item_furnace = 1, solid = 1, suffocates = 1, oddly_breakable_by_hand = 3, },
 	drawtype = "mesh",
   use_texture_alpha = "opaque",
@@ -44,6 +46,8 @@ minetest.register_node('pmb_cooking:furnace', {
 -- spawn particles
 minetest.register_abm({
   nodenames = {'pmb_cooking:furnace_active'},
+  description = pmb_util.desc(S("Furnace"), "grey"),
+  _tt_long_desc = S("Can help provide heat to crucibles."),
   interval = 1.0,
   chance = 1,
   action = function(pos)

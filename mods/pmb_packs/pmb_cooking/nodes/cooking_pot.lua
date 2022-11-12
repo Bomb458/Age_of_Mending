@@ -1,3 +1,5 @@
+local mod_name = minetest.get_current_modname()
+local S = minetest.get_translator(mod_name)
 
 local pot_size = {
   type = "fixed",
@@ -5,7 +7,9 @@ local pot_size = {
 }
 
 minetest.register_node('pmb_cooking:pot', {
-  description = 'A cast iron cooking pot',
+  description = pmb_util.desc(S("Cooking Pot"), "grey"),
+  _tt_long_desc = S("Cooks food when placed above a lit fire.")..
+    S("Cooks ores when placed above a lit furnace."),
   groups = { item_cooking_pot = 1, solid = 1, oddly_breakable_by_hand = 2, iron = 1, cooker = 1, cooker_boil = 1 },
 	drawtype = "mesh",
   use_texture_alpha = "opaque",

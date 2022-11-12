@@ -4,3 +4,7 @@ pmb_tree_fell (Can chop entire trees) bool false
 
 #    Whether to naturally spawn mobs
 pmb_mob_spawning (Mob Spawning) bool false
+
+#    Technology Setting
+#    1 = stone, 2 = metal, 3 = medieval, 4 = early gunpowder
+pmb_technology_level (Technology Setting) int 4

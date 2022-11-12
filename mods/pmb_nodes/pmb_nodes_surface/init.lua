@@ -4,6 +4,7 @@ local mod_path = minetest.get_modpath(mod_name)
 dofile(mod_path .. DIR_DELIM .. "api.lua")
 
 pmb_nodes_surface = {}
+pmb_nodes_surface.drowning = 2
 
 minetest.register_node('pmb_nodes_surface:water_source', {
   description = 'Water Source',
@@ -21,6 +22,7 @@ minetest.register_node('pmb_nodes_surface:water_source', {
   walkable = false,
   liquid_move_physics = true,
   move_resistance = 1,
+  drowning = pmb_nodes_surface.drowning,
   pointable = false,
   diggable = false,
   buildable_to = true,
@@ -58,6 +60,7 @@ minetest.register_node('pmb_nodes_surface:water_flowing', {
   walkable = false,
   liquid_move_physics = true,
   move_resistance = 1,
+  drowning = pmb_nodes_surface.drowning,
   pointable = false,
   diggable = false,
   buildable_to = true,
@@ -88,6 +91,7 @@ minetest.register_node('pmb_nodes_surface:river_water_source', {
   walkable = false,
   liquid_move_physics = true,
   move_resistance = 1,
+  drowning = pmb_nodes_surface.drowning,
   pointable = false,
   diggable = false,
   buildable_to = true,
@@ -123,6 +127,7 @@ minetest.register_node('pmb_nodes_surface:river_water_flowing', {
   walkable = false,
   liquid_move_physics = true,
   move_resistance = 1,
+  drowning = pmb_nodes_surface.drowning,
   pointable = false,
   diggable = false,
   buildable_to = true,

@@ -1,0 +1,164 @@
+local mod_name = minetest.get_current_modname()
+local mod_path = minetest.get_modpath(mod_name)
+local S = minetest.get_translator(mod_name)
+
+
+local function on_load(itemstack, user)
+    minetest.sound_play(("pmb_muskets_pistol_cocked"), {
+        gain = 0.15,
+        pos = user:get_pos(),
+        object = user,
+        pitch = (math.random()*0.1) + 0.90
+    })
+end
+
+local function use_musket(itemstack, user)
+    if not user:is_player() then return itemstack end
+
+    pmb_muskets.start_reload(user)
+
+    if itemstack:get_wear() > 0 then
+        minetest.sound_play(("pmb_muskets_pistol_empty"), {
+            gain = 1.5,
+            pos = user:get_pos(),
+            object = user,
+            pitch = (math.random()*0.1) + 0.90
+        })
+        return itemstack
+    end
+
+    itemstack:set_name("pmb_muskets:pistol")
+    itemstack:set_wear(65536 - 1)
+
+    local dir = user:get_look_dir()
+    if true then
+        local d = 0.04
+        dir = vector.offset(dir, (math.random()*d)-(d/2), (math.random()*d)-(d/2), (math.random()*d)-(d/2))
+    end
+    local pos = user:get_pos()
+    -- local ct = player_info.get(user)
+    -- if ct and ct.ctrl.sneak then return itemstack end
+
+    pos = vector.offset(pos, 0, 1.5, 0)
+    -- pos = vector.add(pos, dir)
+    local yawpos = minetest.yaw_to_dir(user:get_look_yaw() - math.pi * 1.2)
+    yawpos = vector.add(pos, vector.multiply(yawpos, 0.2))
+    local object = minetest.add_entity(yawpos, "pmb_muskets:musket_shot_ENTITY")
+    local ent = object:get_luaentity()
+    ent._shooter = user
+    ent._damage = {fleshy = 8, cracky = 2, }
+    ent._dir = dir
+    ent._bullet_drop = -17
+    -- ent._last_pos = pos
+    minetest.sound_play(("pmb_muskets_pistol"), {
+        gain = 1.5,
+        pos = object:get_pos(),
+        object = user,
+        pitch = (math.random()*0.1) + 0.90
+    })
+    pmb_muskets.do_smoke_particles(yawpos, 20, dir, 6, 0.1)
+    pmb_muskets.do_particles(yawpos, 10)
+    local flashnode = minetest.get_node(yawpos)
+    if flashnode.name == "air" then
+        minetest.set_node(yawpos, {name="pmb_muskets:muzzleflash_node"})
+    end
+    return itemstack
+end
+
+minetest.register_tool("pmb_muskets:pistol", {
+    description = pmb_util.desc(S("Pistol"), "blue"),
+    _tt_long_desc = S("Flintlock pistol. Somewhat fast to reload and reasonably accurate."),
+    _tt_how_to_use = S("Fire: [place node]").."\n"..S("Reload: 2-4s"),
+    _tt_uses = "Infinite",
+    inventory_image = "pmb_muskets_pistol_loaded.png",
+    wield_image = "pmb_muskets_pistol.png^[transform3",
+	wield_scale = {x=8.0/3,y=5.0/3,z=4.0},
+    tool_capabilities = {
+		damage_groups = { fleshy = 1 },
+    },
+    groups = { musket = 1 },
+    on_secondary_use = use_musket,
+    on_place = use_musket,
+    _wield3d_textures = "pmb_muskets:pistol_loaded",
+	_wield3d_rotation =   {x=-90, y=0, z=-90},
+	_wield3d_offset =   {x=0, y=2.0, z=-0.8},
+	_wield3d_scale = {x=0.12, y=0.12, z=0.12}
+})
+local on_fire = function(itemstack, player)
+    local ct = player_info.get(player)
+    if ct and not ct.ctrl.sneak then
+        return use_musket(itemstack, player)
+    end
+end
+minetest.register_tool("pmb_muskets:pistol_loaded", {
+    description = pmb_util.desc(S("Pistol"), "blue"),
+    _tt_long_desc = S("Flintlock pistol. Somewhat fast to reload and reasonably accurate."),
+    _tt_how_to_use = S("Fire: [place node]").."\n"..S("Reload: 2-4s"),
+    _tt_uses = "Infinite",
+    inventory_image = "pmb_muskets_pistol.png",
+    wield_image = "pmb_muskets_pistol_wield.png",
+	wield_scale = {x=8.0,y=5.0,z=4.0},
+    tool_capabilities = {
+		damage_groups = { fleshy = 1 },
+    },
+    groups = { musket = 1 },
+    -- on_use = use_musket,
+    on_secondary_use = on_fire,
+    on_place = on_fire,
+	_wield3d_offset =   {x=0, y=2.5, z=-3},
+	_wield3d_scale = {x=0.12, y=0.12, z=0.12}
+})
+if pmb_vars.technology_level >= 4 then
+    local m = "group:planks"
+    local b = "group:item_iron_bar"
+    local f = "pmb_muskets:flintlock_mechanism"
+    minetest.register_craft({
+        output = "pmb_muskets:pistol_loaded",
+        recipe = {
+        {f, b, b},
+        {m,"",""},
+        },
+    })
+    minetest.register_craft({
+        output = "pmb_muskets:pistol_loaded",
+        recipe = {
+        {"pmb_muskets:pistol_loaded"},
+        },
+    })
+end
+
+pmb_muskets.register_musket_reloader({
+    name = "pmb_muskets:pistol",
+    time = 4 * pmb_muskets.reload_time_mult,
+    loaded = "pmb_muskets:pistol_loaded",
+    on_load = on_load,
+    on_step = nil,
+    require_wield = true,
+    sneak_boost = 1,
+    sprint_boost = 1,
+    auto_reload = true,
+})
+
+pmb_util.register_on_wield({
+    name = "pmb_muskets:pistol_loaded",
+    on_change_to_item = function(player)
+        pmb_util.unset_fov(player, "pmb_muskets:pistol_zoom")
+        pmb_muskets.start_reload(player) end,
+    on_change_from_item = function(player)
+        pmb_util.unset_fov(player, "pmb_muskets:pistol_zoom") end,
+    on_step = function(player, dtime)
+        local ct = player_info.get(player)
+        if ct and ct.ctrl.sneak and ct.ctrl.place then
+            pmb_util.set_fov(player, {
+                tag = "pmb_muskets:pistol_zoom",
+                fov = 0.7,
+                is_multiplier = true,
+                transition_time = 0.2 })
+        elseif pmb_util.has_fov(player, "pmb_muskets:pistol_zoom") ~= nil then
+            pmb_util.unset_fov(player, "pmb_muskets:pistol_zoom")
+        end
+        if ct.just_released.place and ct.ctrl.sneak then
+            player:set_wielded_item(use_musket(player:get_wielded_item(), player))
+        end
+    end,
+})

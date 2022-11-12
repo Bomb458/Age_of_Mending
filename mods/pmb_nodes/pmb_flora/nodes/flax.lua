@@ -41,7 +41,8 @@ local drops = {
 
 
 minetest.register_craftitem("pmb_flora:flax_bundle", {
-	description = S("Bundle of flax"),
+  description = pmb_util.desc(S("Flax Bundle"), "grey"),
+  _tt_long_desc = S("Can be made into fibre"),
 	inventory_image = "pmb_flax_bundle.png",
 	groups = { item_flax_bundle = 1, craftitem = 1, flax = 1, produce = 1, },
 })
@@ -54,7 +55,8 @@ minetest.register_craft({
 
 
 minetest.register_node("pmb_flora:flax_seeds", {
-	description = S("Some flax seeds"),
+  description = pmb_util.desc(S("Flax Seed"), "grey"),
+  _tt_long_desc = S("Can be planted"),
 	inventory_image = "pmb_flax_seeds.png",
 	wield_image = "pmb_flax_seeds.png",
   drawtype = "airlike",
@@ -82,7 +84,8 @@ local function register_flax(node_name)
     local growing = ((i ~= 4) and i) or 0
     flax_variants[#flax_variants+1] = 'pmb_flora:flax_' .. i
     minetest.register_node('pmb_flora:flax_' .. i, {
-      description = "Some flax",
+      description = pmb_util.desc(S("Flax Plant"), "grey"),
+      _tt_long_desc = S("Needs sunlight to grow"),
       drawtype = "plantlike",
       walkable = false,
       waving = 1,

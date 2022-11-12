@@ -1,3 +1,5 @@
+local mod_name = minetest.get_current_modname()
+local S = minetest.get_translator(mod_name)
 
 local torch = {
   width = 2 / 16,
@@ -12,7 +14,7 @@ end
 
 
 minetest.register_node("pmb_lights:torch", {
-    description = "torch",
+    description = pmb_util.desc(S("Torch"), "grey"),
     light_source = 14,
 		drawtype = "nodebox",
     use_texture_alpha = "opaque",
