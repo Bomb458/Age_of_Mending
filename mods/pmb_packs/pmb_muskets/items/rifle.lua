@@ -63,8 +63,8 @@ local function use_musket(itemstack, user)
         object = user,
         pitch = (math.random()*0.1) + 1.9
     })
-    pmb_muskets.do_smoke_particles(yawpos, 5, dir, 10, 0.5)
-    pmb_muskets.do_smoke_particles(yawpos, 30, dir, 6, 0.3)
+    pmb_muskets.do_smoke_particles(yawpos, 10, dir, 10, 0.5)
+    pmb_muskets.do_smoke_particles(yawpos, 20, dir, 6, 0.3)
     pmb_muskets.do_particles(yawpos, 10)
     local flashnode = minetest.get_node(yawpos)
     if flashnode.name == "air" then

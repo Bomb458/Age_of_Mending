@@ -1,7 +1,7 @@
 
 
 function pmb_muskets.do_particles(pos, n)
-    local va = 0.5
+    local va = 0.2
     local vv = 3
     local vl = 5
     n = n or 10
