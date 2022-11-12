@@ -59,7 +59,7 @@ minetest.register_globalstep(function(dtime)
 	end
 end)
 
-local wield_entity = {
+minetest.register_entity("wield3d:wield_ENTITY", {
 	physical = false,
 	collisionbox = {-0.125,-0.125,-0.125,
 					 0.125, 0.125, 0.125},
@@ -68,8 +68,7 @@ local wield_entity = {
 	pointable = false,
 	wielder = nil,
 	timer = 0,
-}
-minetest.register_entity("wield3d:wield_ENTITY", wield_entity)
+})
 minetest.register_item("wield3d:empty", {
 	type = "none",
 	wield_image = "blank.png",

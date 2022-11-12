@@ -72,7 +72,7 @@ function pmb_muskets.reload_muskets_in_inventory(player, dtime)
                 stack = pmb_muskets.reload_musket(stack, dtime, player)
                 inv:set_stack("main", i, stack)
                 found_musket = true
-            elseif pmb_muskets.reloader[name].require_wield then
+            elseif pmb_muskets.reloader[name].require_wield and stack:get_wear() < FULLWEAR - 1 then
                 stack:set_wear(FULLWEAR - 1)
                 inv:set_stack("main", i, stack)
             end
