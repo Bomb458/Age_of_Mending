@@ -90,6 +90,9 @@ minetest.register_tool("pmb_muskets:blunderbuss", {
     groups = { musket = 1 },
     on_secondary_use = use_musket,
     on_place = use_musket,
+    _wield3d_textures = "pmb_muskets:blunderbuss_loaded",
+	_wield3d_offset =   {x=-0.7, y=4.0, z=-2.3},
+	_wield3d_scale = {x=0.12, y=0.12, z=0.12}
 })
 minetest.register_tool("pmb_muskets:blunderbuss_loaded", {
     description = pmb_util.desc(S("Blunderbuss"), "blue"),
@@ -105,6 +108,8 @@ minetest.register_tool("pmb_muskets:blunderbuss_loaded", {
     groups = { musket = 1 },
     on_secondary_use = use_musket,
     on_place = use_musket,
+	_wield3d_offset =   {x=-0.7, y=4.0, z=-2.3},
+	_wield3d_scale = {x=0.12, y=0.12, z=0.12}
 })
 if true then
     local m = "group:planks"

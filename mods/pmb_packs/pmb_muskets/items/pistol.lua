@@ -79,6 +79,10 @@ minetest.register_tool("pmb_muskets:pistol", {
     groups = { musket = 1 },
     on_secondary_use = use_musket,
     on_place = use_musket,
+    _wield3d_textures = "pmb_muskets:pistol_loaded",
+	_wield3d_rotation =   {x=-90, y=0, z=-90},
+	_wield3d_offset =   {x=0, y=2.0, z=-0.8},
+	_wield3d_scale = {x=0.12, y=0.12, z=0.12}
 })
 local on_fire = function(itemstack, player)
     local ct = player_info.get(player)
@@ -101,6 +105,8 @@ minetest.register_tool("pmb_muskets:pistol_loaded", {
     -- on_use = use_musket,
     on_secondary_use = on_fire,
     on_place = on_fire,
+	_wield3d_offset =   {x=0, y=2.5, z=-3},
+	_wield3d_scale = {x=0.12, y=0.12, z=0.12}
 })
 if true then
     local m = "group:planks"
