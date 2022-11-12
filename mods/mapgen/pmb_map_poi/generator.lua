@@ -82,6 +82,21 @@ local np_mask = {
 local c_sandstone = minetest.get_content_id("pmb_stone:stone")
 local c_water     = minetest.get_content_id("pmb_nodes_surface:water_source")
 
+-- content_id = {}
+-- node_id = {
+-- 	water = "default:water_source",
+-- 	stone = "default:stone",
+-- }
+-- for cname, node_name in pairs(node_id) do
+-- 	content_id[cname] = minetest.get_content_id(node_name)
+-- end
+
+-- --[...]
+
+-- if data[i] == content_id.stone then
+-- 	--[...]
+-- end
+
 -- noise object, will be created the first time and then reused
 local perlin_map = nil
 local perlin_mask_map = nil
