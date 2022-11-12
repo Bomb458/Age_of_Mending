@@ -99,7 +99,7 @@ local on_fire = function(itemstack, player)
 end
 minetest.register_tool("pmb_muskets:rifle_loaded", {
     description = pmb_util.desc(S("Rifle"), "blue"),
-    _tt_long_desc = S("Flintlock rifle. Somewhat fast to reload and reasonably accurate."),
+    _tt_long_desc = S("Flintlock rifle. Slow to reload but very accurate and powerful."),
     _tt_how_to_use = S("Fire: [place node]").."\n"..S("Reload: 2-4s"),
     _tt_uses = "Infinite",
     inventory_image = "pmb_muskets_rifle.png",
