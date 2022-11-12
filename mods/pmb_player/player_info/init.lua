@@ -44,8 +44,10 @@ local function get_shell()
     since_released = get_controls_blank(0),
     health = 20,
     hunger = 20,
+    invulnerable = false,
     can_sprint = true,
     creative = false,
+    height = 1.7,
     hud_effect = {},
     head_node = false,
     nodes = {
@@ -58,7 +60,7 @@ local function get_shell()
     is_moving = false,
     just_moved = false,
     last_pos = nil,
-    height = 1.7,
+    damage_from = { fall = 1 }
   }
 end
 
@@ -67,6 +69,7 @@ dofile(mod_path .. DIR_DELIM .. "controls.lua")
 dofile(mod_path .. DIR_DELIM .. "head_in_node.lua")
 dofile(mod_path .. DIR_DELIM .. "positions.lua")
 dofile(mod_path .. DIR_DELIM .. "debug.lua")
+dofile(mod_path .. DIR_DELIM .. "damage.lua")
 
 function player_info.get(player_ref)
   if player_ref.is_player and player_ref:is_player() then

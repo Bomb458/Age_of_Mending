@@ -2,11 +2,17 @@
 local pl = pmb_util.player
 
 pmb_util.wield = {}
+pmb_util.on_wield_changed = {}
 
 function pmb_util.register_on_wield(param)
     if not pmb_util.wield[param.name] then pmb_util.wield[param.name] = {} end
     local list = pmb_util.wield[param.name]
     list[#list+1] = param
+end
+
+function pmb_util.register_on_wield_changed(func)
+    local list = pmb_util.on_wield_changed
+    list[#list+1] = func
 end
 
 --[[
