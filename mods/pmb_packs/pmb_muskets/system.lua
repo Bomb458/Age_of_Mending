@@ -9,7 +9,7 @@ function pmb_muskets.do_particles(pos, n)
         minetest.add_particle({
             pos = vector.offset(pos, (math.random() * va)-va/2, (math.random() * va)-va/2, (math.random() * va)-va/2),
             velocity = vector.new(((math.random()-0.5)*vl)^vv,((math.random()-0.5)*vl)^vv,((math.random()-0.5)*vl)^vv),
-            expirationtime = (math.random()/2) ^ 4,
+            expirationtime = (math.random()*0.1)+0.0,
             size = math.random() * 3,
             collisiondetection = false,
             vertical = false,
@@ -31,7 +31,7 @@ function pmb_muskets.do_smoke_particles(p, n, dir, size, dist)
             size = math.random() * (size or 9),
             collisiondetection = false,
             vertical = false,
-            texture = "pmb_muskets_smoke.png^[opacity:150",
+            texture = "pmb_muskets_smoke.png^[opacity:100",
         })
     end
 end
