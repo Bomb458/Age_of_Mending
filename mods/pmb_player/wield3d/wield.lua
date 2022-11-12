@@ -13,14 +13,15 @@ local loc = function() return {
 	scale = {x=wield_scale, y=wield_scale, z=wield_scale}}
 end
 
-function wield3d.get_offset(item_name)
+function wield3d.get_wield_def(item_name)
 	local offset = loc()
 	local def = minetest.registered_items[item_name]
 	if not def then return offset end
-	offset.off   = def._wield_offset   or offset.off
-	offset.scale = def._wield_scale    or offset.scale
-	offset.rot   = def._wield_rotation or offset.rot
-	offset.bone  = def._wield_bone     or offset.bone
+	offset.off   = def._wield3d_offset   or offset.off
+	offset.scale = def._wield3d_scale    or offset.scale
+	offset.rot   = def._wield3d_rotation or offset.rot
+	offset.bone  = def._wield3d_bone     or offset.bone
+	offset.tex   = def._wield3d_textures or offset.tex
 	return offset
 end
 
@@ -29,10 +30,10 @@ function wield3d.update(player)
 	wield = (wield and wield:get_name()) or "wield3d:empty"
 	if pl[player].last_wield ~= wield then
 		pl[player].last_wield = wield
-		local o = wield3d.get_offset(wield)
+		local o = wield3d.get_wield_def(wield)
 		if wield == "" then wield = "wield3d:empty" end
 		en[player].ent.object:set_properties({
-			textures = {wield},
+			textures = {o.tex or wield},
 			visual_size = o.scale,
 		})
 		en[player].ent.object:set_attach(player, o.bone, o.off, o.rot, nil)
@@ -44,7 +45,7 @@ function wield3d.init(player)
 		en[player].ent.object:remove()
 	end
 	pl[player] = { last_wield = "wield3d:empty" }
-	local o = wield3d.get_offset("wield3d:empty")
+	local o = wield3d.get_wield_def("wield3d:empty")
 	local obj = minetest.add_entity(player:get_pos(), "wield3d:wield_ENTITY")
 	en[player] = { ent = obj:get_luaentity() }
 	obj:set_attach(player, o.bone, o.off, o.rot, nil)
