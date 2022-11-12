@@ -116,7 +116,7 @@ minetest.register_tool("pmb_muskets:rifle_loaded", {
 	_wield3d_offset =   {x=-0.7, y=4.0, z=-2.3},
 	_wield3d_scale = {x=0.12, y=0.12, z=0.12}
 })
-if true then
+if pmb_vars.technology_level >= 4 then
     local g = "pmb_muskets:pistol_loaded"
     local b = "group:item_iron_bar"
     minetest.register_craft({

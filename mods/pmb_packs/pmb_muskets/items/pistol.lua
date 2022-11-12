@@ -108,7 +108,7 @@ minetest.register_tool("pmb_muskets:pistol_loaded", {
 	_wield3d_offset =   {x=0, y=2.5, z=-3},
 	_wield3d_scale = {x=0.12, y=0.12, z=0.12}
 })
-if true then
+if pmb_vars.technology_level >= 4 then
     local m = "group:planks"
     local b = "group:item_iron_bar"
     local f = "pmb_muskets:flintlock_mechanism"
