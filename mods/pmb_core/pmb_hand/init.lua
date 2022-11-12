@@ -42,7 +42,8 @@ end
 
 --  add hand tool
 minetest.override_item("", {
-	wield_scale = { x = 1, y = 1, z = 1 },
+	wield_image = "hand.png",
+	wield_scale = { x = 3, y = 3, z = 5 },
 	tool_capabilities = {
 		full_punch_interval = 0.5,
 		max_drop_level = 0,
