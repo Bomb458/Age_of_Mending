@@ -20,8 +20,8 @@ end
 
 function pmb_inventory.player.init_hotbar(player)
   player:hud_set_hotbar_itemcount(inv.width)
-  player:hud_set_hotbar_selected_image("pmb_inv_hotbar_select.png")
-  player:hud_set_hotbar_image("pmb_inv_hotbar_background.png^[opacity:0")
+  player:hud_set_hotbar_selected_image("pmb_inv_hotbar_select.png^[colorize:#603866:256")
+  player:hud_set_hotbar_image("white.png^[colorize:#81507b:256")
   -- player:hud_set_flags({hotbar=false})
   inv.p[player] = {}
 end
