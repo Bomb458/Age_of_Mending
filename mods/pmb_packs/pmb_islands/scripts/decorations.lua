@@ -17,12 +17,12 @@ minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
-    fill_ratio = 0.0001,
+    fill_ratio = 0.001,
     biomes = biome_list,
     y_max = alt_max,
     y_min = sealevel,
     schematic = sch("oak_0"),
-    flags = "place_center_x, place_center_z",
+    flags = "all_floors, place_center_x, place_center_z",
     rotation = "random",
 })
 
@@ -31,15 +31,28 @@ minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
-    fill_ratio = 0.0004,
+    fill_ratio = 0.004,
     biomes = biome_list,
     y_max = alt_max,
     y_min = sealevel,
     schematic = sch("oak_2"),
-    flags = "place_center_x, place_center_z",
+    flags = "all_floors, place_center_x, place_center_z",
     rotation = "random",
 })
 -- bushes in large sparse clumps
+minetest.register_decoration({
+    deco_type = "schematic",
+    place_on = {"group:soil"},
+    sidelen = 80,
+    fill_ratio = 0.01,
+    biomes = biome_list,
+    y_max = alt_max,
+    y_min = sealevel,
+    schematic = sch("oak_bush_0"),
+    flags = "all_floors, place_center_x, place_center_z",
+    rotation = "random",
+})
+-- huge oak
 minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
@@ -48,21 +61,8 @@ minetest.register_decoration({
     biomes = biome_list,
     y_max = alt_max,
     y_min = sealevel,
-    schematic = sch("oak_bush_0"),
-    flags = "place_center_x, place_center_z",
-    rotation = "random",
-})
--- huge oak
-minetest.register_decoration({
-    deco_type = "schematic",
-    place_on = {"group:soil"},
-    sidelen = 80,
-    fill_ratio = 0.0002,
-    biomes = biome_list,
-    y_max = alt_max,
-    y_min = sealevel,
     schematic = sch("oak_huge_2"),
-    flags = "place_center_x, place_center_z",
+    flags = "all_floors, place_center_x, place_center_z",
     rotation = "random",
 })
 -- huge oak
@@ -70,12 +70,12 @@ minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
-    fill_ratio = 0.0002,
+    fill_ratio = 0.002,
     biomes = biome_list,
     y_max = alt_max,
     y_min = sealevel,
     schematic = sch("oak_huge_1"),
-    flags = "place_center_x, place_center_z",
+    flags = "all_floors, place_center_x, place_center_z",
     rotation = "random",
 })
 -- huge oak
@@ -88,6 +88,6 @@ minetest.register_decoration({
     y_max = alt_max,
     y_min = sealevel,
     schematic = sch("oak_huge_0"),
-    flags = "place_center_x, place_center_z",
+    flags = "all_floors, place_center_x, place_center_z",
     rotation = "random",
 })

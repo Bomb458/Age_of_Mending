@@ -17,9 +17,9 @@ pmb_biomes.register_biome({
     node_riverbed = 'pmb_soil:sand',
     depth_riverbed = 3,
 
-    y_max = 1000,
-    y_min = 0,
-    vertical_blend = 1,
+    y_max = pmb_islands.max,
+    y_min = pmb_vars.overworld.sea_level,
+    vertical_blend = 10,
 
     heat_point = 50,
     humidity_point = 45,

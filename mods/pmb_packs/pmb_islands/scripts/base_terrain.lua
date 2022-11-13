@@ -15,18 +15,18 @@ local temp_node = "pmb_wood:ash_planks"
 local temp_node2 = "pmb_wood:oak_planks"
 local biome_list = {} -- pmb_biomes.islands
 
-local size = 1000
-local npt_size = 50
+local size = 90
 local np = {
     offset = -segment_height,
-    scale = 50,
+    scale = 7,
     spread = {x = size, y = size, z = size},
     seed = 436,
-    octaves = 5,
+    octaves = 3,
 }
+local npt_size = 20
 local npt = {
-    offset = -segment_height * 18,
-    scale = segment_height * 20,
+    offset = -80,
+    scale = 130,
     spread = {x = npt_size, y = npt_size, z = npt_size*3},
     seed = 768,
     octaves = 4,
@@ -47,15 +47,42 @@ for i=0, segment_count do
         clust_scarcity  = 1,
         noise_params    = {
             offset   = np.offset + pmb_islands.min + (i * (segment_height)),
-            scale     = np.scale,
-            spread   = np.spread,
-            seed       = np.seed + i * 15,
-            octaves = np.octaves,
+            scale     = 10,
+            spread = {x = 14, y = 14, z = 14},
+            seed       = np.seed + i * 15 + 2,
+            octaves = 3,
         },
         np_stratum_thickness = {
             offset   = npt.offset,
             scale     = npt.scale,
             spread   = npt.spread,
+            seed       = npt.seed + i * 97,
+            octaves = npt.octaves,
+            persistence = npt.persistence,
+        },
+        biomes = biome_list,
+    })
+    --------------------------------
+    -- REMOVE MOST OF THE ISLANDS
+    --------------------------------
+    minetest.register_ore({
+        ore_type       = "stratum",
+        ore            = "air",
+        wherein        = {temp_node},
+        y_min = alt_min,
+        y_max = alt_max,
+        clust_scarcity  = 1,
+        noise_params    = {
+            offset   = np.offset + pmb_islands.min + (i * (segment_height)),
+            scale     = 1000,
+            spread = {x = 140, y = 140, z = 140},
+            seed       = np.seed + i * 15 + 2,
+            octaves = 3,
+        },
+        np_stratum_thickness = {
+            offset   = 3000,
+            scale     = 6000,
+            spread = {x = 700, y = 700, z = 700},
             seed       = npt.seed + i * 97,
             octaves = npt.octaves,
             persistence = npt.persistence,
@@ -80,11 +107,11 @@ for i=0, segment_count do
             octaves = np.octaves,
         },
         np_stratum_thickness = {
-            offset   = segment_height * 3,
-            scale     = 6,
-            spread   = {x = 10, y = 10, z = 10},
-            seed       = npt.seed + i * 97 + 20,
-            octaves = 4,
+            offset   = segment_height * 2,
+            scale     = 0,
+            spread   = npt.spread,
+            seed       = npt.seed + i * 97,
+            octaves = npt.octaves,
             persistence = npt.persistence,
         },
         biomes = biome_list,
@@ -92,33 +119,10 @@ for i=0, segment_count do
     --------------------------------
     -- SPIKIFY THE BOTTOMS
     --------------------------------
-    minetest.register_ore({
-        ore_type       = "stratum",
-        ore            = "air",
-        wherein        = {temp_node},
-        y_min = alt_min,
-        y_max = alt_max,
-        clust_scarcity  = 1,
-        noise_params    = {
-            offset   = np.offset + pmb_islands.min + (i * (segment_height)) - segment_height*2,
-            scale     = np.scale,
-            spread   = np.spread,
-            seed       = np.seed + i * 15,
-            octaves = np.octaves,
-        },
-        np_stratum_thickness = {
-            offset   = segment_height * 2,
-            scale     = 30,
-            spread   = {x = 10, y = 10, z = 10},
-            seed       = npt.seed + i * 97 + 897,
-            octaves = 4,
-            persistence = npt.persistence,
-        },
-        biomes = biome_list,
-    })
     --------------------------------
     -- ADD SOIL
     --------------------------------
+    local soil_spread = 10
     minetest.register_ore({
         ore_type       = "stratum",
         ore            = temp_node2,
@@ -127,18 +131,18 @@ for i=0, segment_count do
         y_max = alt_max,
         clust_scarcity  = 1,
         noise_params    = {
-            offset   = np.offset + pmb_islands.min + (i * (segment_height)) + segment_height - 6,
+            offset   = np.offset + pmb_islands.min + (i * (segment_height)) + segment_height - 2,
             scale     = np.scale,
             spread   = np.spread,
             seed       = np.seed + i * 15,
             octaves = np.octaves,
         },
         np_stratum_thickness = {
-            offset   = segment_height * 3 - 10,
-            scale     = 6 + 10,
-            spread   = {x = 10, y = 10, z = 10},
-            seed       = npt.seed + i * 97 + 20,
-            octaves = 4,
+            offset   = segment_height * 2,
+            scale     = 9,
+            spread = {x = 9, y = 9, z = 9},
+            seed       = npt.seed + i * 97 +1,
+            octaves = 3,
             persistence = npt.persistence,
         },
         biomes = biome_list,
@@ -161,18 +165,17 @@ for i=0, segment_count do
             octaves = np.octaves,
         },
         np_stratum_thickness = {
-            offset   = segment_height * 3,
-            scale     = 6,
-            spread   = {x = 10, y = 10, z = 10},
-            seed       = npt.seed + i * 97 + 20,
-            octaves = 4,
+            offset   = segment_height * 2,
+            scale     = 0,
+            spread   = npt.spread,
+            seed       = npt.seed + i * 97,
+            octaves = npt.octaves,
             persistence = npt.persistence,
         },
         biomes = biome_list,
     })
 
     -- Clean up
-
     minetest.register_ore({
         ore_type       = "stratum",
         ore            = "pmb_stone:stone",
