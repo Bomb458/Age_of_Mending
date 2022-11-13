@@ -1,5 +1,6 @@
 
 player_model = {}
+player_model.on_changed = {}
 player_model.pl = {}
 local pl = player_model.pl
 
@@ -78,7 +79,8 @@ local function get_player_default()
             punch = 0,
             aim   = 0,
         },
-        overrides = {}
+        overrides = {},
+        changed_this_step = true,
     }
 end
 
@@ -113,8 +115,15 @@ minetest.register_on_joinplayer(function(player)
     })
 end)
 
--- minetest.register_on_joinplayer(function(player)
--- end)
+function player_model.register_on_changed_animation(func)
+    local oc = player_model.on_changed
+    oc[#oc+1] = func
+end
+function player_model.on_changed_animation(player, fromanim, toanim)
+    for i, func in pairs(player_model.on_changed) do
+        func(player, fromanim, toanim)
+    end
+end
 
 function player_model.set_bone_pos(player, nb)
     local def = bone_defaults[nb.bone]
@@ -154,6 +163,7 @@ end
 
 function player_model.set_anim(player, an)
     if pl[player].tags[an.tag] ~= nil then return false end
+    pl[player].changed_this_step = true
     pl[player].tags[an.tag] = an
     for _, act in pairs(an.actions) do
         if pl[player].actions[act] ~= nil then
@@ -164,6 +174,7 @@ end
 function player_model.unset_anim(player, tagname)
     local an = pl[player].tags[tagname]
     if an == nil then return false end
+    pl[player].changed_this_step = true
     for _, act in pairs(an.actions) do
         if pl[player].actions[act] ~= nil then
             pl[player].actions[act] = pl[player].actions[act] - 1
@@ -173,6 +184,18 @@ function player_model.unset_anim(player, tagname)
 end
 
 local non_existant_animations = {}
+
+function player_model.do_move_checks(player, dtime)
+    local ct = player_info.get(player)
+    if not ct then return end
+    -- check movement stuff for basic anims
+    if ct.is_moving then player_model.set_anim(player, {tag="builtinwalk", actions={"walk"}})
+    else player_model.unset_anim(player, "builtinwalk") end
+    if ct.is_sneaking then player_model.set_anim(player, {tag="builtinsneak", actions={"sneak"}})
+    else player_model.unset_anim(player, "builtinsneak") end
+    if ct.is_punching then player_model.set_anim(player, {tag="builtinpunch", actions={"punch"}})
+    else player_model.unset_anim(player, "builtinpunch") end
+end
 
 function player_model.do_animations(player, dtime)
     local ct = player_info.get(player)
@@ -188,13 +211,6 @@ function player_model.do_animations(player, dtime)
     local is_aiming = false
 
     if not anim[ani] then
-        -- check movement stuff for basic anims
-        if ct.is_moving then player_model.set_anim(player, {tag="builtinwalk", actions={"walk"}})
-        else player_model.unset_anim(player, "builtinwalk") end
-        if ct.is_sneaking then player_model.set_anim(player, {tag="builtinsneak", actions={"sneak"}})
-        else player_model.unset_anim(player, "builtinsneak") end
-        if ct.is_punching then player_model.set_anim(player, {tag="builtinpunch", actions={"punch"}})
-        else player_model.unset_anim(player, "builtinpunch") end
 
         -- check tag list for animation requests
         if a.sneak > 0 and a.sneak > a.sit then ani = ani.."sneak"
@@ -209,6 +225,7 @@ function player_model.do_animations(player, dtime)
     if anim[ani] then
         local p = anim[ani]
         if ani ~= pl[player].anim then
+            player_model.on_changed_animation(player, pl[player].anim, ani)
             pl[player].anim = ani
             player:set_animation(p.frames, p.fps or 24, p.blend or 0)
         end
@@ -217,6 +234,7 @@ function player_model.do_animations(player, dtime)
         minetest.log("Animation \""..ani.."\" doesn't exist, oops")
         local p = anim.idle
         if not pl[player].anim == "idle" then
+            player_model.on_changed_animation(player, pl[player].anim, "idle")
             pl[player].anim = "idle"
             player:set_animation(p.frames, p.fps or 24, p.blend or 0)
         end
@@ -255,8 +273,11 @@ end
 
 function player_model.on_step(dtime)
     for _, player in pairs(minetest.get_connected_players()) do
-        player_model.do_animations(player, dtime)
-        -- player_model.fix_bones(player)
+        player_model.do_move_checks(player, dtime)
+        if pl[player].changed_this_step then
+            player_model.do_animations(player, dtime)
+        end
+        pl[player].changed_this_step = false
     end
 end
 
