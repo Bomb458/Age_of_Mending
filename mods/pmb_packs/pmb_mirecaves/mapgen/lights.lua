@@ -80,3 +80,27 @@ do_nolmer_stuff("nolmera_1", 43)
 do_nolmer_stuff("nolmera_2", 43)
 do_nolmer_stuff("nolmera_2", 43)
 
+
+local function do_nolmer_vine_stuff(name, seed)
+    minetest.register_decoration({
+        deco_type = "simple",
+        place_on = {"pmb_mirecaves:stone_moss", "pmb_mirecaves:stone"},
+        height = 1,
+        height_max = 9,
+        noise_params = {
+            offset = -0.2 - 0.08,
+            scale = 0.4,
+            spread = {x = 12, y = 12, z = 12},
+            seed = seed,
+            octaves = 1,
+            persist = 0.1
+        },
+        -- biomes = {""},
+        y_max = alt_max,
+        y_min = sealevel,
+        decoration = "pmb_mirecaves:"..name,
+        flags = "all_ceilings"
+    })
+end
+
+do_nolmer_vine_stuff("nolmera_vine_1", 13)
