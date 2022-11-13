@@ -85,9 +85,6 @@ function player_info.on_step(dtime)
     if not player_info.p[name] then player_info.p[name] = get_shell() end
     player_info.controls_on_step(player, dtime)
     player_info.positions_on_step(player, dtime)
-
-    -- do last
-    player_info.do_move_check(player)
   end
 end
 

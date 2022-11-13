@@ -41,6 +41,10 @@ function player_info.count_time_since_released(player, dtime)
   end
 end
 
+local move_key = {
+  up = true, down = true, left = true, right = true
+}
+
 function player_info.controls_on_step(player, dtime)
   local name = player:get_player_name()
   local ctrl = player:get_player_control()
@@ -50,6 +54,10 @@ function player_info.controls_on_step(player, dtime)
   player_info.count_time_since_released(name, dtime)
 
   player_info.reset_just_pressed(name)
+
+  local pli = player_info.get(player)
+  pli.just_moved = pli.is_moving
+  pli.is_moving = false
 
   -- go through each key and compare them to the player's keys
   if ctrl then
@@ -67,6 +75,12 @@ function player_info.controls_on_step(player, dtime)
       and ctrl[key] then
         -- player_info.hold(name, key, dtime)
       end
+      if ctrl[key] and not pli.is_moving and move_key[key] then
+        pli.is_moving = ctrl[key]
+        pli.just_moved = pli.is_moving and not pli.just_moved
+      end
     end
+    pli.is_sneaking = ctrl.sneak
+    pli.is_punching = ctrl.dig
   end
 end

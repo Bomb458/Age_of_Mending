@@ -143,9 +143,13 @@ pmb_util.register_on_wield({
     name = "pmb_muskets:pistol_loaded",
     on_change_to_item = function(player)
         pmb_util.unset_fov(player, "pmb_muskets:pistol_zoom")
-        pmb_muskets.start_reload(player) end,
+        pmb_muskets.start_reload(player)
+        player_model.set_anim(player, {tag="pmb_muskets_aim", actions={"aim"}})
+    end,
     on_change_from_item = function(player)
-        pmb_util.unset_fov(player, "pmb_muskets:pistol_zoom") end,
+        pmb_util.unset_fov(player, "pmb_muskets:pistol_zoom")
+        player_model.unset_anim(player, "pmb_muskets_aim")
+    end,
     on_step = function(player, dtime)
         local ct = player_info.get(player)
         if ct and ct.ctrl.sneak and ct.ctrl.place then

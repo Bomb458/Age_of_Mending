@@ -84,19 +84,3 @@ function player_info.positions_on_step(player, dtime)
   player_info.do_raycasts(player)
 end
 
--- do last
-function player_info.do_move_check(player)
-  local name = player:get_player_name()
-  local pli = player_info.p[name]
-  pli.just_moved = pli.is_moving -- set to last step's is_moving
-  pli.is_moving = (player:get_pos() ~= pli.last_pos)
-  -- if current step is different to last step then it changed
-  pli.just_moved = (pli.just_moved ~= pli.is_moving)
-  -- call functions registered to this action
-  if pli.just_moved then
-    for i, func in pairs(player_info.on_moved) do
-      func(player)
-    end
-  end
-  pli.last_pos = player:get_pos()
-end

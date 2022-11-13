@@ -88,8 +88,9 @@ minetest.register_tool("pmb_muskets:rifle", {
     on_secondary_use = use_musket,
     on_place = use_musket,
     _wield3d_textures = "pmb_muskets:rifle_loaded",
-	_wield3d_offset =   {x=-0.7, y=4.0, z=-2.3},
-	_wield3d_scale = {x=0.12, y=0.12, z=0.12}
+	_wield3d_offset =   {x=-0.7, y=2.0, z=-2.3},
+	_wield3d_scale = {x=0.12, y=0.12, z=0.12},
+    _wield3d_rotation = {x=-90, y=45+12, z=-90},
 })
 local on_fire = function(itemstack, player)
     local ct = player_info.get(player)
@@ -113,8 +114,9 @@ minetest.register_tool("pmb_muskets:rifle_loaded", {
     -- on_use = use_musket,
     on_secondary_use = on_fire,
     on_place = on_fire,
-	_wield3d_offset =   {x=-0.7, y=4.0, z=-2.3},
-	_wield3d_scale = {x=0.12, y=0.12, z=0.12}
+	_wield3d_offset =   {x=-0.7, y=2.0, z=-2.3},
+	_wield3d_scale = {x=0.12, y=0.12, z=0.12},
+    _wield3d_rotation = {x=-90, y=45-12, z=-90},
 })
 if pmb_vars.technology_level >= 4 then
     local g = "pmb_muskets:pistol_loaded"
@@ -153,9 +155,13 @@ pmb_util.register_on_wield({
     name = "pmb_muskets:rifle_loaded",
     on_change_to_item = function(player)
         pmb_util.unset_fov(player, "pmb_muskets:rifle_zoom")
-        pmb_muskets.start_reload(player) end,
+        pmb_muskets.start_reload(player)
+        player_model.set_anim(player, {tag="pmb_muskets_aim", actions={"aim"}})
+    end,
     on_change_from_item = function(player)
-        pmb_util.unset_fov(player, "pmb_muskets:rifle_zoom") end,
+        pmb_util.unset_fov(player, "pmb_muskets:rifle_zoom")
+        player_model.unset_anim(player, "pmb_muskets_aim")
+    end,
     on_step = function(player, dtime, itemstack)
         local ct = player_info.get(player)
         if ct and ct.ctrl.sneak and ct.ctrl.place then
@@ -169,6 +175,21 @@ pmb_util.register_on_wield({
         end
         if ct.just_released.place and ct.ctrl.sneak then
             player:set_wielded_item(use_musket(player:get_wielded_item(), player))
+        end
+    end,
+})
+
+pmb_util.register_on_wield({
+    name = "pmb_muskets:rifle",
+    on_change_to_item = function(player)
+        player_model.set_anim(player, {tag="pmb_muskets_reload", actions={"aim"}})
+    end,
+    on_change_from_item = function(player)
+        player_model.unset_anim(player, "pmb_muskets_reload")
+    end,
+    on_step = function(player, dtime, itemstack)
+        if itemstack:get_wear() < 65536 - 10 then
+            player_model.set_anim(player, {tag="pmb_muskets_reload", actions={"sneak", "aim"}})
         end
     end,
 })
