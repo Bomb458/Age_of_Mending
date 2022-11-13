@@ -12,8 +12,10 @@ pmb_inventory.player.set_size(player_init.inventory.width, player_init.inventory
 local formspec = pmb_inventory.player.get_craft_menu()
 
 minetest.register_on_joinplayer(function(player)
-  player:hud_set_hotbar_itemcount(10)
+  pmb_inventory.player.init_hotbar(player)
   player:set_inventory_formspec(formspec)
   local inv = player:get_inventory()
   inv:set_size("main", player_init.inventory.size)
+  inv:set_size("armor", 4)
+  inv:set_size("accessories", 1)
 end)

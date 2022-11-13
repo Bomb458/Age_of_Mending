@@ -1,5 +1,5 @@
-
-
+local mod_name = minetest.get_current_modname()
+local S = minetest.get_translator(mod_name)
 
 local mushroom_box = {
   type = "fixed",
@@ -13,7 +13,7 @@ local mushroom_box = {
 function pmb_flora.register_mushroom(name)
   local node_name = string.lower(name)
   minetest.register_node('pmb_flora:mushroom_'..node_name, {
-    description = name.." mushroom",
+    description = pmb_util.desc(S(name.." Mushroom"), "grey"),
     drawtype = "plantlike",
     walkable = false,
     -- waving = 1,

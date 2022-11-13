@@ -9,5 +9,6 @@ pmb_elemental = {}
 dofile(mod_path .. DIR_DELIM .. "effects.lua")
 
 dofile(mod_path .. DIR_DELIM .. "stone.lua")
+dofile(mod_path .. DIR_DELIM .. "magma.lua")
 
 dofile(mod_path .. DIR_DELIM .. "spawning.lua")

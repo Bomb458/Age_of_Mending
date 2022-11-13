@@ -1,3 +1,5 @@
+local mod_name = minetest.get_current_modname()
+local S = minetest.get_translator(mod_name)
 
 pmb_fire = {}
 
@@ -6,9 +8,10 @@ local fire_size = {
   fixed = {-4/16, -8/16, -4/16, 4/16, 3/16, 4/16},}
 
 minetest.register_node('pmb_fire:fire', {
-  description = 'Just fire.',
+  description = pmb_util.desc(S("Fire"), "purple"),
   groups = { item_fire = 1, oddly_breakable_by_hand = 1, fire = 1, lights_fires = 1, spreads_fire = 1, },
 	drawtype = "mesh",
+  use_texture_alpha = "clip",
   -- drawtype = "nodebox",
   -- node_box = {
   --   type = "fixed",

@@ -3,7 +3,9 @@ local mod_name = minetest.get_current_modname()
 local mod_path = minetest.get_modpath(mod_name)
 
 
-player_info = {}
+player_info = {
+  p = {},
+}
 
 
 function player_info.player_die()
@@ -25,8 +27,13 @@ local function get_controls_blank(val)
     aux2  = val,
     dig   = val,
     place = val,
+    zoom  = val,
   }
 end
+
+player_info.on_released = get_controls_blank({})
+player_info.on_pressed = get_controls_blank({})
+player_info.on_moved = {}
 
 local function get_shell()
   return {
@@ -37,8 +44,12 @@ local function get_shell()
     since_released = get_controls_blank(0),
     health = 20,
     hunger = 20,
+    invulnerable = false,
     can_sprint = true,
     creative = false,
+    height = 1.7,
+    hud_effect = {},
+    head_node = false,
     nodes = {
       feet = "",
       head = "",
@@ -46,18 +57,23 @@ local function get_shell()
       above = "",},
     on_floor = false,
     in_liquid = false,
-    height = 1.7,
+    is_moving = false,
+    just_moved = false,
+    last_pos = nil,
+    damage_from = { fall = 1 }
   }
 end
 
 
 dofile(mod_path .. DIR_DELIM .. "controls.lua")
+dofile(mod_path .. DIR_DELIM .. "head_in_node.lua")
 dofile(mod_path .. DIR_DELIM .. "positions.lua")
 dofile(mod_path .. DIR_DELIM .. "debug.lua")
+dofile(mod_path .. DIR_DELIM .. "damage.lua")
 
 function player_info.get(player_ref)
   if player_ref.is_player and player_ref:is_player() then
-    return player_info[player_ref:get_player_name()]
+    return player_info.p[player_ref:get_player_name()]
   else
     return nil
   end
@@ -66,9 +82,12 @@ end
 function player_info.on_step(dtime)
   for _, player in pairs(minetest.get_connected_players()) do
     local name = player:get_player_name()
-    if not player_info[name] then player_info[name] = get_shell() end
+    if not player_info.p[name] then player_info.p[name] = get_shell() end
     player_info.controls_on_step(player, dtime)
     player_info.positions_on_step(player, dtime)
+
+    -- do last
+    player_info.do_move_check(player)
   end
 end
 

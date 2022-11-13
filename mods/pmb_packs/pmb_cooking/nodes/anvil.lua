@@ -1,3 +1,5 @@
+local mod_name = minetest.get_current_modname()
+local S = minetest.get_translator(mod_name)
 
 local anvil_size = {
   type = "fixed",
@@ -5,9 +7,11 @@ local anvil_size = {
 }
 
 minetest.register_node('pmb_cooking:anvil', {
-  description = 'A cast iron cooking anvil',
+  description = pmb_util.desc(S("Iron Anvil"), "grey"),
+  _tt_long_desc = S("Can flatten bars into sheets."),
   groups = { item_anvil = 1, solid = 1, oddly_breakable_by_hand = 2, iron = 1, cooker = 1, cooker_anvil = 1 },
 	drawtype = "mesh",
+  use_texture_alpha = "opaque",
   paramtype = "light",
   paramtype2 = "facedir",
 	tiles = {"pmb_anvil.png"},

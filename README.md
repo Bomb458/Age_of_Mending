@@ -1,9 +1,32 @@
 # Possible Minetest Blockgame
 
+## WARNING
+This game is **in development**; expect **sporadic**, game-breaking, **world corrupting** updates to happen **indesciminately and at random**. Assume that updating to the next version will **corrupt all worlds irreversably**.
+You have been warned.
+
+## What is the game's scope?
+It is a sandbox, mechanic-centred world building game. The style or setting is early gunpowder era with low fantasy elements (think LoTR level magic at most). The focus is on the player building, exploring and defending their own home and world. World building and creating a place for yourself is what it should be best at.
+
+## What about the name?
+idk.
+
+
+
+
+# Contributing
+Assume adding content is closed for the general public: Approval for PRs is extremely strict in game design and direction requirements, in licensing and in code structure. That said, more ideas is good, and if you have ideas that fit the design principles below, talk about it on the discord or open an issue (make sure someone hasn't made one about the same thing before).
+
 ## LICENSES and copyleft
-If a commit contains copyleft licensed material, or any licensed material that would require use to re-license this entire project under someone else's copyright, that commit will be reverted. 
+If a commit contains copyleft licensed material, or any licensed material that would require use to re-license this entire project under someone else's copyright, that commit will be reverted. Developers of the project should be able to fork at any point without legal problems and use the code for any purpose.
+
+No licenses with restrictions on use; no CC-BY-SA-NC for example.
 
 Free and open source. Free as in freedom, not free as in "free but you do as we tell you".
+
+
+
+
+# Design Information and Guide
 
 ## The project scope
 

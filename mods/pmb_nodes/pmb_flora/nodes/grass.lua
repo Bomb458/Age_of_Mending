@@ -1,4 +1,5 @@
-
+local mod_name = minetest.get_current_modname()
+local S = minetest.get_translator(mod_name)
 
 local grass_box = {
   type = "fixed",
@@ -11,7 +12,7 @@ local grass_box = {
 local function register_grass(node_name, tiles)
   local name = string.lower(node_name)
   minetest.register_node('pmb_flora:' .. name, {
-    description = "Some grass",
+    description = pmb_util.desc(S("Some grass"), "grey"),
     drawtype = "plantlike",
     walkable = false,
     waving = 1,

@@ -41,7 +41,8 @@ local drops = {
 }
 
 minetest.register_node("pmb_flora:potato_seeds", {
-    description = S("Some potatoes"),
+    description = pmb_util.desc(S("Potato"), "grey"),
+    _tt_long_desc = S("Can be cooked"),
     inventory_image = "pmb_potato_seeds.png",
     wield_image = "pmb_potato_seeds.png",
     drawtype = "airlike",
@@ -71,7 +72,7 @@ local function register_potato(node_name)
         local growing = ((i ~= 4) and i) or 0
         potato_variants[#potato_variants+1] = 'pmb_flora:potato_' .. i
         minetest.register_node('pmb_flora:potato_' .. i, {
-        description = "Some potato",
+        description = pmb_util.desc(S("Potato Plant"), "grey"),
         drawtype = "plantlike",
         walkable = false,
         waving = 1,
