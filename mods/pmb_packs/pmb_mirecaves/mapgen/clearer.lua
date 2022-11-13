@@ -13,21 +13,21 @@ local segment_height = (pmb_mirecaves.max - pmb_mirecaves.min) / segment_count
 
 
 
-local size = 100
+local size = 70
 local np = {
     offset = -segment_height,
-    scale = 7,
+    scale = 13,
     spread = {x = size, y = size, z = size},
     seed = 436,
     octaves = 5,
 }
-local npt_size = 500
+local npt_size = 300
 local npt = {
     offset = -100,
-    scale = 250,
+    scale = 150,
     spread = {x = npt_size, y = npt_size, z = npt_size*3},
     seed = 768,
-    octaves = 4,
+    octaves = 6,
     persistence = 0.2
 }
 
@@ -45,7 +45,7 @@ for i=0, segment_count do
         y_max = alt_max,
         clust_scarcity  = 1,
         noise_params    = {
-            offset   = np.offset + pmb_mirecaves.min + (i * (segment_height)),
+            offset   = np.offset + pmb_mirecaves.min + (i * (segment_height)) + segment_height,
             scale     = np.scale,
             spread   = np.spread,
             seed       = np.seed + i * 15,
@@ -72,7 +72,7 @@ for i=0, segment_count do
         y_max = alt_max,
         clust_scarcity  = 1,
         noise_params    = {
-            offset   = np.offset + pmb_mirecaves.min + (i * (segment_height)) + 6,
+            offset   = np.offset + pmb_mirecaves.min + (i * (segment_height)) + segment_height + 6,
             scale     = np.scale,
             spread   = np.spread,
             seed       = np.seed + i * 15,
@@ -99,7 +99,7 @@ for i=0, segment_count do
         y_max = alt_max,
         clust_scarcity  = 1,
         noise_params    = {
-            offset   = np.offset + pmb_mirecaves.min + (i * (segment_height)) + 5,
+            offset   = np.offset + pmb_mirecaves.min + (i * (segment_height)) + segment_height + 5,
             scale     = np.scale,
             spread   = np.spread,
             seed       = np.seed + i * 15,
@@ -126,7 +126,7 @@ for i=0, segment_count do
         y_max = alt_max,
         clust_scarcity  = 1,
         noise_params    = {
-            offset   = np.offset + pmb_mirecaves.min + (i * (segment_height)) - 0,
+            offset   = np.offset + pmb_mirecaves.min + (i * (segment_height)) + segment_height - 0,
             scale     = np.scale,
             spread   = np.spread,
             seed       = np.seed + i * 15,
@@ -150,7 +150,7 @@ for i=0, segment_count do
         y_max = alt_max,
         clust_scarcity  = 1,
         noise_params    = {
-            offset   = np.offset + pmb_mirecaves.min + (i * (segment_height)) - 3,
+            offset   = np.offset + pmb_mirecaves.min + (i * (segment_height)) + segment_height - 3,
             scale     = np.scale,
             spread   = np.spread,
             seed       = np.seed + i * 15,
@@ -162,6 +162,57 @@ for i=0, segment_count do
             spread   = npt.spread,
             seed       = npt.seed + i * 97,
             octaves = npt.octaves,
+            persistence = npt.persistence,
+        },
+        biomes = pmb_mirecaves.biome_list,
+    })
+    minetest.register_ore({
+        ore_type       = "stratum",
+        ore            = "pmb_mirecaves:stone",
+        wherein        = {"group:stone"},
+        y_min = alt_min,
+        y_max = alt_max,
+        clust_scarcity  = 1,
+        noise_params    = {
+            offset   = np.offset + pmb_mirecaves.min + (i * (segment_height)) + segment_height - 10,
+            scale     = np.scale,
+            spread   = np.spread,
+            seed       = np.seed + i * 15,
+            octaves = np.octaves,
+        },
+        np_stratum_thickness = {
+            offset   = npt.offset,
+            scale     = npt.scale,
+            spread   = npt.spread,
+            seed       = npt.seed + i * 97,
+            octaves = npt.octaves,
+            persistence = npt.persistence,
+        },
+        biomes = pmb_mirecaves.biome_list,
+    })
+    --------------------------------
+    -- glow in valleys
+    --------------------------------
+    minetest.register_ore({
+        ore_type       = "stratum",
+        ore            = "pmb_mirecaves:stone_moss",
+        wherein        = {n.topsoil2},
+        y_min = alt_min,
+        y_max = alt_max,
+        clust_scarcity  = 1,
+        noise_params    = {
+            offset   = np.offset + pmb_mirecaves.min + (i * (segment_height)) + segment_height + 30,
+            scale     = np.scale - 50,
+            spread   = vector.multiply(np.spread, 0.5),
+            seed       = np.seed + i * 15,
+            octaves = 5
+        },
+        np_stratum_thickness = {
+            offset   = npt.offset - 30,
+            scale     = npt.scale + 30,
+            spread   = npt.spread,
+            seed       = npt.seed + i * 97,
+            octaves = 7,
             persistence = npt.persistence,
         },
         biomes = pmb_mirecaves.biome_list,

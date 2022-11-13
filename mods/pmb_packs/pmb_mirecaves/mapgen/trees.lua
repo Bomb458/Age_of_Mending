@@ -19,7 +19,7 @@ local n = pmb_mirecaves.worknodes
 --   biomes = {},
 --   y_max = alt_max,
 --   y_min = alt_min,
---   schematic = sch("oak_2"),
---   flags = "place_center_x, place_center_z",
+--   schematic = sch("nolmer_1"),
+--   flags = "all_floors, place_center_x, place_center_z",
 --   rotation = "random",
 -- })

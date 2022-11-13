@@ -1,0 +1,82 @@
+local sealevel = pmb_mirecaves.sea_level
+local alt_max = pmb_mirecaves.alt_max
+local alt_min = pmb_mirecaves.alt_min
+
+-------------------------------
+--------- DECORATIONS ---------
+-------------------------------
+
+local sch = pmb_mirecaves.get_schematic_path
+
+for i=0, 10 do
+    minetest.register_decoration({
+        deco_type = "schematic",
+        place_on = {"group:mirecaves", "group:nolmer"},
+        sidelen = 80,
+        -- fill_ratio = 0.0005,
+        noise_params = {
+        offset  = 0,
+        scale   = 0.0002,
+        spread  = {x=3, y=3, z=3},
+        seed    = 7852+i,
+        octaves = 4,
+        persist = 1,
+        lacunarity = 1,
+        flags = "defaults",
+        },
+        y_min		= alt_min,
+        y_max		= alt_max,
+        schematic = sch("nolmer_1"),
+        flags = "all_floors, force_placement, place_center_x, place_center_z",
+        rotation = "random",
+        place_offset_y = 0
+    })
+    minetest.register_decoration({
+        deco_type = "schematic",
+        place_on = {"group:mirecaves", "group:nolmer"},
+        sidelen = 80,
+        -- fill_ratio = 0.0005,
+        noise_params = {
+        offset  = 0,
+        scale   = 0.0002,
+        spread  = {x=3, y=3, z=3},
+        seed    = 7852+i,
+        octaves = 4,
+        persist = 1,
+        lacunarity = 1,
+        flags = "defaults",
+        },
+        y_min		= alt_min,
+        y_max		= alt_max,
+        schematic = sch("nolmer_2"),
+        flags = "all_floors, force_placement, place_center_x, place_center_z",
+        rotation = "random",
+        place_offset_y = 0
+    })
+end
+
+local function do_nolmer_stuff(name, seed)
+    minetest.register_decoration({
+        deco_type = "simple",
+        place_on = {"pmb_mirecaves:stone_moss_glow"},
+        sidelen = 2,
+        noise_params = {
+            offset = -1.6 - 0.08,
+            scale = 1.8,
+            spread = {x = 10, y = 10, z = 10},
+            seed = seed,
+            octaves = 3,
+            persist = 0.1
+        },
+        -- biomes = {""},
+        y_max = alt_max,
+        y_min = sealevel,
+        decoration = "pmb_mirecaves:"..name,
+        flags = "all_floors"
+    })
+end
+
+do_nolmer_stuff("nolmera_1", 43)
+do_nolmer_stuff("nolmera_2", 43)
+do_nolmer_stuff("nolmera_2", 43)
+

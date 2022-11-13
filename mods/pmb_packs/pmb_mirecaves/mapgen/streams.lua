@@ -12,7 +12,7 @@ local segment_height = (pmb_mirecaves.max - pmb_mirecaves.min) / segment_count
 
 
 
-local size = 10
+local size = 30
 local np = {
     offset = -segment_height,
     scale = segment_height,
@@ -20,7 +20,7 @@ local np = {
     seed = 436,
     octaves = 2,
 }
-local npt_size = 10
+local npt_size = 30
 local npt = {
     offset = 10,
     scale = 40,
@@ -111,7 +111,7 @@ for i=0, segment_count do
     })
     minetest.register_ore({
         ore_type       = "stratum",
-        ore            = "pmb_stone:stone",
+        ore            = "pmb_mirecaves:stone_moss",
         wherein        = { n.temp_node2 },
         y_min = alt_min,
         y_max = alt_max,

@@ -13,7 +13,7 @@ local n = pmb_mirecaves.worknodes
 
 minetest.register_ore({
     ore_type       = "stratum",
-    ore            = "pmb_mirecaves:lit",
+    ore            = "air",
     wherein        = {n.temp_node2},
     y_min = alt_min,
     y_max = alt_max,
@@ -21,7 +21,7 @@ minetest.register_ore({
 })
 minetest.register_ore({
     ore_type       = "stratum",
-    ore            = "pmb_mirecaves:lit",
+    ore            = "air",
     wherein        = {n.temp_node},
     y_min = alt_min,
     y_max = alt_max,
@@ -29,7 +29,7 @@ minetest.register_ore({
 })
 minetest.register_ore({
     ore_type       = "stratum",
-    ore            = "pmb_soil:dirt",
+    ore            = "pmb_mirecaves:stone",
     wherein        = {n.topsoil},
     y_min = alt_min,
     y_max = alt_max,
@@ -37,7 +37,7 @@ minetest.register_ore({
 })
 minetest.register_ore({
     ore_type       = "stratum",
-    ore            = "pmb_soil:clay",
+    ore            = "pmb_mirecaves:stone",
     wherein        = {n.ceiling},
     y_min = alt_min,
     y_max = alt_max,
@@ -45,7 +45,7 @@ minetest.register_ore({
 })
 minetest.register_ore({
     ore_type       = "stratum",
-    ore            = "pmb_soil:dirt_with_grass",
+    ore            = "pmb_mirecaves:stone",
     wherein        = {n.topsoil2},
     y_min = alt_min,
     y_max = alt_max,
