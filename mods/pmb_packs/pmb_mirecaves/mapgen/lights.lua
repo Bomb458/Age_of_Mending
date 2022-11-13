@@ -58,12 +58,12 @@ end
 local function do_nolmer_stuff(name, seed)
     minetest.register_decoration({
         deco_type = "simple",
-        place_on = {"pmb_mirecaves:stone_moss_glow"},
+        place_on = {"pmb_mirecaves:stone_moss", "pmb_mirecaves:stone"},
         sidelen = 2,
         noise_params = {
-            offset = -1.6 - 0.08,
-            scale = 1.8,
-            spread = {x = 10, y = 10, z = 10},
+            offset = -0.6 - 0.08,
+            scale = 0.9,
+            spread = {x = 4, y = 4, z = 4},
             seed = seed,
             octaves = 3,
             persist = 0.1
