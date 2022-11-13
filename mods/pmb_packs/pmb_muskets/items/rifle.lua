@@ -15,7 +15,6 @@ end
 local function use_musket(itemstack, user)
     if not user:is_player() then return itemstack end
 
-
     if itemstack:get_wear() > 0 then
         minetest.sound_play(("pmb_muskets_pistol_empty"), {
             gain = 1.5,
@@ -41,9 +40,10 @@ local function use_musket(itemstack, user)
 
     pos = vector.offset(pos, 0, 1.5, 0)
     -- pos = vector.add(pos, dir)
-    local yawpos = minetest.yaw_to_dir(user:get_look_yaw() - math.pi * 1.2)
-    yawpos = vector.add(pos, vector.multiply(yawpos, 0.2))
-    local object = minetest.add_entity(yawpos, "pmb_muskets:musket_shot_ENTITY")
+    local yawoffset = minetest.yaw_to_dir(user:get_look_yaw() - math.pi * 1.2)
+    yawoffset = vector.multiply(yawoffset, 0.2)
+    local bullet_pos = vector.add(pos, yawoffset)
+    local object = minetest.add_entity(bullet_pos, "pmb_muskets:musket_shot_ENTITY")
     local ent = object:get_luaentity()
     ent._shooter = user
     ent._damage = {fleshy = 18, cracky = 4, }
@@ -59,16 +59,18 @@ local function use_musket(itemstack, user)
     })
     minetest.sound_play(("pmb_muskets_pistol"), {
         gain = 1.5,
-        -- pos = object:get_pos(),
+        pos = object:get_pos(),
         object = user,
         pitch = (math.random()*0.1) + 1.9
     })
-    pmb_muskets.do_smoke_particles(yawpos, 10, dir, 10, 0.5)
-    pmb_muskets.do_smoke_particles(yawpos, 20, dir, 6, 0.3)
-    pmb_muskets.do_particles(yawpos, 10)
-    local flashnode = minetest.get_node(yawpos)
+
+    local particle_pos = vector.add(pos, vector.multiply(dir, 2.4))
+    particle_pos = vector.add(particle_pos, yawoffset)
+    pmb_muskets.do_smoke_particles(particle_pos, 20, dir, 6, 0.1)
+    pmb_muskets.do_particles(particle_pos, 10)
+    local flashnode = minetest.get_node(bullet_pos)
     if flashnode.name == "air" then
-        minetest.set_node(yawpos, {name="pmb_muskets:muzzleflash_node"})
+        minetest.set_node(bullet_pos, {name="pmb_muskets:muzzleflash_node"})
     end
     return itemstack
 end

@@ -37,15 +37,16 @@ local function use_musket(itemstack, user, pointed_thing)
 
     pos = vector.offset(pos, 0, 1.5, 0)
     -- pos = vector.add(pos, dir)
-    local yawpos = minetest.yaw_to_dir(user:get_look_yaw() - math.pi * 1.2)
-    yawpos = vector.add(pos, vector.multiply(yawpos, 0.2))
+    local yawoffset = minetest.yaw_to_dir(user:get_look_yaw() - math.pi * 1.2)
+    yawoffset = vector.multiply(yawoffset, 0.2)
+    local bullet_pos = vector.add(pos, yawoffset)
     for i = 1, 10 do
         local bdir
         if true then
             local d = 0.2
             bdir = vector.offset(dir, (math.random()*d)-(d/2), (math.random()*d)-(d/2), (math.random()*d)-(d/2))
         end
-        local object = minetest.add_entity(yawpos, "pmb_muskets:musket_shot_ENTITY")
+        local object = minetest.add_entity(bullet_pos, "pmb_muskets:musket_shot_ENTITY")
         local ent = object:get_luaentity()
         ent._shooter = user
         ent._damage = {fleshy = 3, cracky = 1, }
@@ -57,22 +58,24 @@ local function use_musket(itemstack, user, pointed_thing)
     end
     minetest.sound_play(("pmb_muskets_pistol"), {
         gain = 1.5,
-        pos = yawpos,
+        pos = bullet_pos,
         object = user,
         pitch = (math.random()*0.1) + 0.60
     })
     minetest.sound_play(("pmb_muskets_pistol"), {
         gain = 1.5,
-        pos = yawpos,
+        pos = bullet_pos,
         object = user,
         pitch = (math.random()*0.1) + 0.90
     })
-    pmb_muskets.do_smoke_particles(yawpos, 10, dir, 13, 0.5)
-    pmb_muskets.do_smoke_particles(yawpos, 20, dir, 8, 0.3)
-    pmb_muskets.do_particles(yawpos, 10)
-    local flashnode = minetest.get_node(yawpos)
+    local particle_pos = vector.add(pos, vector.multiply(dir, 1.4))
+    particle_pos = vector.add(particle_pos, yawoffset)
+    pmb_muskets.do_smoke_particles(particle_pos, 10, dir, 13, 0.5)
+    pmb_muskets.do_smoke_particles(particle_pos, 20, dir, 8, 0.3)
+    pmb_muskets.do_particles(particle_pos, 10)
+    local flashnode = minetest.get_node(bullet_pos)
     if flashnode.name == "air" then
-        minetest.set_node(yawpos, {name="pmb_muskets:muzzleflash_node"})
+        minetest.set_node(bullet_pos, {name="pmb_muskets:muzzleflash_node"})
     end
     return itemstack
 end
@@ -146,4 +149,15 @@ pmb_muskets.register_musket_reloader({
     sprint_boost = 1.0,
     -- movement_speed = 0,
     auto_reload = true,
+})
+
+pmb_util.register_on_wield({
+    name = "pmb_muskets:blunderbuss_loaded",
+    on_change_to_item = function(player)
+        pmb_muskets.start_reload(player)
+        player_model.set_anim(player, {tag="pmb_muskets_aim", actions={"aim"}})
+    end,
+    on_change_from_item = function(player)
+        player_model.unset_anim(player, "pmb_muskets_aim")
+    end,
 })
