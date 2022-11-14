@@ -36,7 +36,7 @@ pmb_biomes.register_biome({
 --------- DECORATIONS ---------
 -------------------------------
 
-local sch = pmb_trees.get_schematic_path
+local sch = pmb_sch.get_schematic_path
 
 
 
@@ -57,7 +57,7 @@ minetest.register_decoration({
   biomes = {"tundra"},
   y_max = alt_max,
   y_min = sealevel,
-  schematic = sch("spruce_3"),
+  schematic = sch("tree_spruce_3"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
@@ -79,7 +79,7 @@ minetest.register_decoration({
   biomes = {"tundra"},
   y_max = alt_max,
   y_min = sealevel,
-  schematic = sch("spruce_1"),
+  schematic = sch("tree_spruce_1"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
@@ -102,7 +102,7 @@ minetest.register_decoration({
   biomes = {"tundra"},
   y_max = alt_max,
   y_min = sealevel,
-  schematic = sch("spruce_2"),
+  schematic = sch("tree_spruce_2"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
@@ -125,7 +125,7 @@ minetest.register_decoration({
   biomes = {"tundra"},
   y_max = alt_max,
   y_min = sealevel,
-  schematic = sch("oak_bush_0"),
+  schematic = sch("tree_oak_bush_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
@@ -147,7 +147,7 @@ minetest.register_decoration({
   biomes = {"tundra"},
   y_max = alt_max,
   y_min = sealevel,
-  schematic = sch("spruce_0"),
+  schematic = sch("tree_spruce_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })

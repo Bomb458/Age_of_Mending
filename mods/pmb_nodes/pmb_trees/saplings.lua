@@ -52,7 +52,7 @@ pmb_trees.register_sapling("Spruce")
 
 
 -- schematics and growing trees
-local sch = pmb_trees.get_schematic_path
+local sch = pmb_sch.get_schematic_path
 
 function pmb_trees.register_tree_schematic(kind, name)
   pmb_trees.schematics[kind] = pmb_trees.schematics[kind] or {}

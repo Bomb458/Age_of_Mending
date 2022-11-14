@@ -32,7 +32,7 @@ pmb_biomes.register_biome({
 --------- DECORATIONS ---------
 -------------------------------
 
-local sch = pmb_trees.get_schematic_path
+local sch = pmb_sch.get_schematic_path
 
 
 -- lots of bunched up trees
@@ -51,7 +51,7 @@ minetest.register_decoration({
   biomes = {"oak_forest"},
   y_max = alt_max,
   y_min = sealevel,
-  schematic = sch("oak_huge_0"),
+  schematic = sch("tree_oak_huge_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
@@ -72,7 +72,7 @@ minetest.register_decoration({
   biomes = {"oak_forest"},
   y_max = alt_max,
   y_min = sealevel,
-  schematic = sch("oak_1"),
+  schematic = sch("tree_oak_1"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
@@ -94,7 +94,7 @@ minetest.register_decoration({
   biomes = {"oak_forest"},
   y_max = alt_max,
   y_min = sealevel,
-  schematic = sch("oak_bush_0"),
+  schematic = sch("tree_oak_bush_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
@@ -116,7 +116,7 @@ minetest.register_decoration({
   biomes = {"ash_forest"},
   y_max = alt_max,
   y_min = sealevel,
-  schematic = sch("ash_1"),
+  schematic = sch("tree_ash_1"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })

@@ -6,7 +6,7 @@ local sealevel = pmb_vars.overworld.sea_level
 local alt_max = pmb_mirecaves.max
 local alt_min = pmb_mirecaves.min
 
-local sch = pmb_trees.get_schematic_path
+local sch = pmb_sch.get_schematic_path
 
 local n = pmb_mirecaves.worknodes
 

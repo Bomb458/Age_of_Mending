@@ -1,4 +1,4 @@
-local sch = pmb_structures.get_schematic_path
+local sch = pmb_sch.get_schematic_path
 
 
 local ruins_max_alt = 10

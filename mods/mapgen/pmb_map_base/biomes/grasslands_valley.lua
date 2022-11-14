@@ -32,7 +32,7 @@ pmb_biomes.register_biome({
 --------- DECORATIONS ---------
 -------------------------------
 
-local sch = pmb_trees.get_schematic_path
+local sch = pmb_sch.get_schematic_path
 
 -- minetest.place_schematic(pos, schematic_path, "random", nil, false)
 
@@ -45,7 +45,7 @@ minetest.register_decoration({
   biomes = {"grasslands_valley"},
   y_max = alt_max,
   y_min = sealevel,
-  schematic = sch("oak_0"),
+  schematic = sch("tree_oak_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
@@ -59,7 +59,7 @@ minetest.register_decoration({
   biomes = {"grasslands_valley"},
   y_max = alt_max,
   y_min = sealevel,
-  schematic = sch("oak_2"),
+  schematic = sch("tree_oak_2"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
@@ -72,7 +72,7 @@ minetest.register_decoration({
   biomes = {"grasslands_valley"},
   y_max = alt_max,
   y_min = sealevel,
-  schematic = sch("oak_bush_0"),
+  schematic = sch("tree_oak_bush_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
@@ -85,7 +85,7 @@ minetest.register_decoration({
   biomes = {"grasslands_valley"},
   y_max = alt_max,
   y_min = sealevel,
-  schematic = sch("oak_huge_2"),
+  schematic = sch("tree_oak_huge_2"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
@@ -98,7 +98,7 @@ minetest.register_decoration({
   biomes = {"grasslands_valley"},
   y_max = alt_max,
   y_min = sealevel,
-  schematic = sch("oak_huge_1"),
+  schematic = sch("tree_oak_huge_1"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
@@ -111,7 +111,7 @@ minetest.register_decoration({
   biomes = {"grasslands_valley"},
   y_max = alt_max,
   y_min = sealevel,
-  schematic = sch("oak_huge_0"),
+  schematic = sch("tree_oak_huge_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })

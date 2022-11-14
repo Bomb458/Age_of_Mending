@@ -1,4 +1,4 @@
-local sch = pmb_structures.get_schematic_path
+local sch = pmb_sch.get_schematic_path
 
 if pmb_biomes.registered["beach_bridges"] then
   -- ruins
