@@ -9,10 +9,10 @@ local nolmer = {
 
 
 minetest.register_node("pmb_mirecaves:nolmer", {
-    description = pmb_util.desc(S("Stone_moss"), "grey"),
+    description = pmb_util.desc(S("Nolmer"), "green"),
     groups = { item_nolmer = 1, mirecaves = 1, nolmer = 1, oddly_breakable_by_hand = 1, solid = 1, suffocates = 2 },
     tiles = {"pmb_mirecaves_nolmer.png^[colorize:#5d6acb"..nolmer.opacity..":255"},
-    drawtype = "glasslike",
+    drawtype = "normal",
     use_texture_alpha = "blend",
     paramtype = 'light',
     drop = {
@@ -24,8 +24,13 @@ minetest.register_node("pmb_mirecaves:nolmer", {
             },
         },
     },
+	-- liquidtype = "source",
+    -- liquid_alternative_source = "pmb_mirecaves:nolmer",
+    -- liquid_alternative_flowing = "pmb_mirecaves:nolmer",
+    -- liquid_range = 0,
+    -- liquid_renewable = false,
     sounds = pmb_sounds.default_soil(),
-    light_source = nolmer.light
+    light_source = nolmer.light,
 })
 pmb_util.register_all_shapes("pmb_mirecaves:nolmer")
 
@@ -53,7 +58,7 @@ for i=1, c do
         is_ground_content = true,
         sunlight_propagates = true,
         selection_box = nolmera_box,
-        groups = { attached_node = 1, item_arlior = 1, arlior = 1, dig_immediate = 3, flora = 1, },
+        groups = { attached_node = 1, item_nolmer = 1, nolmer = 1, dig_immediate = 3, flora = 1, },
         drop = "pmb_mirecaves:nolmera_1",
         tiles = {"pmb_mirecaves_nolmera_"..i..".png"},
         sounds = pmb_sounds.default_plant(),
@@ -90,10 +95,10 @@ for i=1, c do
         -- inventory_image = "pmb_mirecaves_nolmera.png",
         -- wield_image = "pmb_mirecaves_nolmera.png",
         walkable = false,
-        is_ground_content = true,
+        is_ground_content = false,
         sunlight_propagates = true,
         selection_box = nolmera_box,
-        groups = {  item_arlior = 1, arlior = 1, dig_immediate = 3, flora = 1, },
+        groups = {  item_nolmer = 1, nolmer = 1, dig_immediate = 3, flora = 1, },
         drop = "pmb_mirecaves:nolmera_vine_1",
         tiles = {"pmb_mirecaves_nolmera_vine_"..i..".png"},
         use_texture_alpha = "blend",
@@ -111,6 +116,135 @@ for i=1, c do
         _on_node_update = function(pos, cause, user, count, payload, last_pos)
             if cause == "dig" or cause == "place" then
                 return pmb_util.is_pointable_node_above(pos)
+            end
+        end,
+    })
+end
+
+
+
+local cave_water_color = "#9f6fd5".."80"
+
+minetest.register_node('pmb_mirecaves:river_cave_water_source', {
+    description = 'River Water Source',
+    groups = { water_source = 1, oddly_breakable_by_hand = 3, liquid = 1, water = 1, cave_water = 1, flowing = 0 },
+
+    tiles = { {
+        name = "pmb_mirecaves_nolmer.png^[colorize:"..cave_water_color..":255",
+        backface_culling = false,
+    } },
+    use_texture_alpha = 'blend',
+    drawtype = 'liquid',
+    paramtype = 'light',
+
+    walkable = false,
+    liquid_move_physics = true,
+    move_resistance = 1,
+    drowning = 0,
+    pointable = false,
+    diggable = false,
+    buildable_to = true,
+    liquidtype = "source",
+    liquid_viscosity = 0,
+    liquid_renewable = false,
+    liquid_range = 4,
+    liquid_alternative_source = "pmb_mirecaves:river_cave_water_source",
+    liquid_alternative_flowing = "pmb_mirecaves:river_cave_water_flowing",
+    -- light_source = 3,
+	post_effect_color = {a=150, r=0x43, g=0x3C, b=0x6C},
+})
+
+minetest.register_node('pmb_mirecaves:river_cave_water_flowing', {
+    description = 'River Water Flowing',
+    groups = { water_flowing = 1, oddly_breakable_by_hand = 3, liquid = 1, water = 1, cave_water = 1, flowing = 1 },
+
+    special_tiles = {
+      {
+        name = "pmb_mirecaves_nolmer.png^[colorize:"..cave_water_color..":255",
+        backface_culling = false,
+      },
+      {
+        name = "pmb_mirecaves_nolmer.png^[colorize:"..cave_water_color..":255",
+        backface_culling = false,
+      }
+    },
+    tiles = {"pmb_mirecaves_nolmer.png^[colorize:"..cave_water_color..":255"},
+    use_texture_alpha = 'blend',
+    drawtype = "flowingliquid",
+
+    paramtype = 'light',
+    paramtype2 = "flowingliquid",
+
+    walkable = false,
+    liquid_move_physics = true,
+    move_resistance = 1,
+    drowning = 0,
+    pointable = false,
+    diggable = false,
+    buildable_to = true,
+    liquidtype = "flowing",
+    liquid_viscosity = 0,
+    liquid_range = 4,
+    liquid_renewable = false,
+    liquid_alternative_source = "pmb_mirecaves:river_cave_water_source",
+    liquid_alternative_flowing = "pmb_mirecaves:river_cave_water_flowing",
+    -- light_source = 3,
+	post_effect_color = {a=150, r=0x43, g=0x3C, b=0x6C},
+})
+
+
+
+nolmera_box = {
+    type = "fixed",
+    fixed = {
+      -5/16, -7.9/16, -5/16,
+       5/16, -7/16,  5/16,
+    }
+}
+local nolmera_colbox = {
+    type = "fixed",
+    fixed = {
+      -5/16, -8/16, -5/16,
+       5/16, -7/16,  5/16,
+    }
+}
+
+c = 1
+for i=1, c do
+    minetest.register_node("pmb_mirecaves:cave_lily_"..i, {
+        description = pmb_util.desc(S("Cave Lily"), "green"),
+        drawtype = "nodebox",
+        paramtype = "light",
+        -- param2 = 8 + 4 + 32,
+        -- inventory_image = "pmb_mirecaves_nolmera.png",
+        -- wield_image = "pmb_mirecaves_nolmera.png",
+        collision_box = nolmera_colbox,
+        selection_box = nolmera_colbox,
+        node_box = nolmera_box,
+        walkable = true,
+        is_ground_content = true,
+        sunlight_propagates = true,
+        groups = {  item_nolmer = 1, nolmer = 1, dig_immediate = 3, flora = 1, },
+        drop = "pmb_mirecaves:cave_lily_1",
+        tiles = {"pmb_mirecaves_cave_lily_"..i..".png"},
+        use_texture_alpha = "blend",
+        sounds = pmb_sounds.default_plant(),
+        liquids_pointable = true,
+        on_place = function(itemstack, placer, pointed_thing)
+            return pmb_util.only_place_above_buildable_to(itemstack, placer, pointed_thing, {"cave_water"})
+        end,
+        on_construct = function(pos)
+            local node = minetest.get_node(pos)
+            node.name = "pmb_mirecaves:cave_lily_" .. math.random(1,c)
+            minetest.swap_node(pos, node, true)
+        end,
+        light_source = 6,
+        _on_node_update = function(pos, cause, user, count, payload, last_pos)
+            if cause == "dig" or cause == "place" then
+                local below = minetest.get_node(vector.offset(pos, 0, -1, 0))
+                if minetest.get_item_group(below.name, "cave_water") == 0 then
+                    minetest.dig_node(pos)
+                end
             end
         end,
     })

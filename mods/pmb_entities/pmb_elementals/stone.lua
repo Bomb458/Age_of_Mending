@@ -12,7 +12,7 @@ minetest.register_entity("pmb_elementals:stone", {
         visual = "mesh",
         mesh = "pmb_elemental.b3d",
         textures = {"pmb_elemental_stone.png"},
-        use_texture_alpha = true,
+        use_texture_alpha = false,
         stepheight = 0.5,
         hp_max = 10,
         physical = true,

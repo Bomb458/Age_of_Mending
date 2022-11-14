@@ -2,7 +2,7 @@ local mod_name = minetest.get_current_modname()
 local mod_path = minetest.get_modpath(mod_name)
 
 pmb_mirecaves = {}
-pmb_mirecaves.max = pmb_vars.overworld.sea_level
+pmb_mirecaves.max = pmb_vars.overworld.sea_level - 180
 pmb_mirecaves.min = pmb_vars.overworld.alt_min + 20
 
 pmb_mirecaves.biome_list = {}

@@ -19,7 +19,7 @@ minetest.register_entity("pmb_kelar:kelar", {
         visual = "mesh",
         mesh = "kelar.b3d",
         textures = {"kelar.png"},
-        use_texture_alpha = true,
+        use_texture_alpha = false,
         stepheight = 0.5,
         hp_max = 10,
         physical = true,

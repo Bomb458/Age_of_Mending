@@ -8,18 +8,19 @@ pmb_nodes_surface.drowning = 2
 
 minetest.register_node('pmb_nodes_surface:water_source', {
   description = 'Water Source',
-  groups = { water_source = 1, oddly_breakable_by_hand = 3, liquid = 1, water = 1, flowing = 0, dynamic_source=1 },
+  groups = { water_source = 1, liquid = 3, water = 3, flowing = 0, dynamic_source=1 },
 
   tiles = { {
-      name = 'pmb_surface_water.png^[opacity:190',
+      name = 'pmb_surface_water.png',
       backface_culling = false,
   } },
   use_texture_alpha = 'blend',
   drawtype = 'liquid',
   paramtype = 'light',
-  waving = 3,
+  -- waving = 3,
 
   walkable = false,
+	is_ground_content = false,
   liquid_move_physics = true,
   move_resistance = 1,
   drowning = pmb_nodes_surface.drowning,
@@ -33,29 +34,30 @@ minetest.register_node('pmb_nodes_surface:water_source', {
   liquid_alternative_source = "pmb_nodes_surface:water_source",
   liquid_alternative_flowing = "pmb_nodes_surface:water_flowing",
   --_on_node_update = pmb_fluid_api.flow_maybe(0.5)
+	post_effect_color = {a=200, r=0x23, g=0x3E, b=0x6C},
 })
 
 minetest.register_node('pmb_nodes_surface:water_flowing', {
   description = 'Water Flowing',
-  groups = { water_flowing = 1, oddly_breakable_by_hand = 3, liquid = 1, water = 1, flowing = 1, dynamic_flow=1 },
+  groups = { water_flowing = 1, liquid = 3, water = 3, flowing = 1, dynamic_flow=1 },
 
   special_tiles = {
     {
-      name = 'pmb_surface_water.png^[opacity:190',
+      name = 'pmb_surface_water.png',
       backface_culling = false,
     },
     {
-      name = 'pmb_surface_water.png^[opacity:190',
-      backface_culling = true,
+      name = 'pmb_surface_water.png',
+      backface_culling = false,
     }
   },
-  tiles = {'pmb_surface_water.png^[opacity:190'},
+  tiles = {'pmb_surface_water.png'},
   use_texture_alpha = 'blend',
 	drawtype = "flowingliquid",
 
   paramtype = 'light',
 	paramtype2 = "flowingliquid",
-  waving = 3,
+  -- waving = 3,
 
   walkable = false,
   liquid_move_physics = true,
@@ -70,6 +72,7 @@ minetest.register_node('pmb_nodes_surface:water_flowing', {
   -- liquid_range = 8,
   liquid_alternative_source = "pmb_nodes_surface:water_source",
   liquid_alternative_flowing = "pmb_nodes_surface:water_flowing",
+	post_effect_color = {a=150, r=0x23, g=0x3E, b=0x6C},
 })
 
 pmb_fluid_api.register_flow_down("pmb_nodes_surface:water_source", "pmb_nodes_surface:water_flowing")
@@ -77,10 +80,10 @@ pmb_fluid_api.register_flow_down("pmb_nodes_surface:water_source", "pmb_nodes_su
 
 minetest.register_node('pmb_nodes_surface:river_water_source', {
   description = 'River Water Source',
-  groups = { water_source = 1, oddly_breakable_by_hand = 3, liquid = 1, water = 1, flowing = 0 },
+  groups = { water_source = 1, liquid = 3, water = 3, flowing = 0 },
 
   tiles = { {
-      name = 'pmb_surface_water.png^[opacity:190',
+      name = 'pmb_surface_water.png',
       backface_culling = false,
   } },
   use_texture_alpha = 'blend',
@@ -89,6 +92,7 @@ minetest.register_node('pmb_nodes_surface:river_water_source', {
   waving = 3,
 
   walkable = false,
+	is_ground_content = false,
   liquid_move_physics = true,
   move_resistance = 1,
   drowning = pmb_nodes_surface.drowning,
@@ -104,19 +108,19 @@ minetest.register_node('pmb_nodes_surface:river_water_source', {
 })
 minetest.register_node('pmb_nodes_surface:river_water_flowing', {
   description = 'River Water Flowing',
-  groups = { water_flowing = 1, oddly_breakable_by_hand = 3, liquid = 1, water = 1, flowing = 1 },
+  groups = { water_flowing = 1, liquid = 3, water = 3, flowing = 1 },
 
   special_tiles = {
     {
-      name = 'pmb_surface_water.png^[opacity:190',
+      name = 'pmb_surface_water.png',
       backface_culling = false,
     },
     {
-      name = 'pmb_surface_water.png^[opacity:190',
-      backface_culling = true,
+      name = 'pmb_surface_water.png',
+      backface_culling = false,
     }
   },
-  tiles = {'pmb_surface_water.png^[opacity:190'},
+  tiles = {'pmb_surface_water.png'},
   use_texture_alpha = 'blend',
 	drawtype = "flowingliquid",
 
@@ -125,6 +129,7 @@ minetest.register_node('pmb_nodes_surface:river_water_flowing', {
   waving = 3,
 
   walkable = false,
+	is_ground_content = false,
   liquid_move_physics = true,
   move_resistance = 1,
   drowning = pmb_nodes_surface.drowning,
@@ -144,7 +149,7 @@ pmb_fluid_api.register_flow_down("pmb_nodes_surface:river_water_source", "pmb_no
 
 minetest.register_node('pmb_nodes_surface:lava_source', {
   description = 'Lava Source',
-  groups = { lava_source = 1, oddly_breakable_by_hand = 3, liquid = 1, lava = 1, flowing = 0 },
+  groups = { lava_source = 1, liquid = 1, lava = 1, flowing = 0 },
 
   tiles = {'pmb_surface_lava.png'},
   use_texture_alpha = 'blend',
@@ -154,6 +159,7 @@ minetest.register_node('pmb_nodes_surface:lava_source', {
   waving = 3,
 
   walkable = false,
+	is_ground_content = false,
   liquid_move_physics = true,
   move_resistance = 1,
   pointable = false,
@@ -170,7 +176,7 @@ minetest.register_node('pmb_nodes_surface:lava_source', {
 
 minetest.register_node('pmb_nodes_surface:lava_flowing', {
   description = 'Lava Flowing',
-  groups = { lava_flowing = 1, oddly_breakable_by_hand = 3, liquid = 1, lava = 1, flowing = 1 },
+  groups = { lava_flowing = 1, liquid = 1, lava = 1, flowing = 1 },
 
   special_tiles = {
     {

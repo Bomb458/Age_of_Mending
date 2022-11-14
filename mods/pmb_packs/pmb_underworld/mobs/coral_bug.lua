@@ -75,7 +75,7 @@ minetest.register_entity("pmb_underworld:coral_bug", {
         visual = "mesh",
         mesh = "pmb_underworld_coral_bug.b3d",
         textures = {"pmb_underworld_coral_bug.png"},
-        use_texture_alpha = true,
+        use_texture_alpha = false,
         stepheight = 0.2,
         hp_max = 2,
         physical = true,

@@ -8,51 +8,53 @@ local alt_min = pmb_mirecaves.alt_min
 
 local sch = pmb_mirecaves.get_schematic_path
 
-for i=0, 10 do
-    minetest.register_decoration({
-        deco_type = "schematic",
-        place_on = {"group:mirecaves", "group:nolmer"},
-        sidelen = 80,
-        -- fill_ratio = 0.0005,
-        noise_params = {
-        offset  = 0,
-        scale   = 0.0002,
-        spread  = {x=3, y=3, z=3},
-        seed    = 7852+i,
-        octaves = 4,
-        persist = 1,
-        lacunarity = 1,
-        flags = "defaults",
-        },
-        y_min		= alt_min,
-        y_max		= alt_max,
-        schematic = sch("nolmer_1"),
-        flags = "all_floors, force_placement, place_center_x, place_center_z",
-        rotation = "random",
-        place_offset_y = 0
-    })
-    minetest.register_decoration({
-        deco_type = "schematic",
-        place_on = {"group:mirecaves", "group:nolmer"},
-        sidelen = 80,
-        -- fill_ratio = 0.0005,
-        noise_params = {
-        offset  = 0,
-        scale   = 0.0002,
-        spread  = {x=3, y=3, z=3},
-        seed    = 7852+i,
-        octaves = 4,
-        persist = 1,
-        lacunarity = 1,
-        flags = "defaults",
-        },
-        y_min		= alt_min,
-        y_max		= alt_max,
-        schematic = sch("nolmer_2"),
-        flags = "all_floors, force_placement, place_center_x, place_center_z",
-        rotation = "random",
-        place_offset_y = 0
-    })
+for i=0, 5 do
+    for j=1, 2 do
+        minetest.register_decoration({
+            deco_type = "schematic",
+            place_on = {"group:mirecaves", "pmb_mirecaves:nolmer"},
+            sidelen = 80,
+            -- fill_ratio = 0.0005,
+            noise_params = {
+            offset  = 0,
+            scale   = 0.0001,
+            spread  = {x=3, y=3, z=3},
+            seed    = 7852+i*3,
+            octaves = 4,
+            persist = 1,
+            lacunarity = 1,
+            flags = "defaults",
+            },
+            y_min		= alt_min,
+            y_max		= alt_max,
+            schematic = sch("nolmer_1"),
+            flags = "all_floors, force_placement, place_center_x, place_center_z",
+            rotation = "random",
+            place_offset_y = 0
+        })
+        minetest.register_decoration({
+            deco_type = "schematic",
+            place_on = {"group:mirecaves", "pmb_mirecaves:nolmer"},
+            sidelen = 80,
+            -- fill_ratio = 0.0005,
+            noise_params = {
+            offset  = 0,
+            scale   = 0.0002,
+            spread  = {x=3, y=3, z=3},
+            seed    = 453+i,
+            octaves = 4,
+            persist = 1,
+            lacunarity = 1,
+            flags = "defaults",
+            },
+            y_min		= alt_min,
+            y_max		= alt_max,
+            schematic = sch("nolmer_2"),
+            flags = "all_floors, force_placement, place_center_x, place_center_z",
+            rotation = "random",
+            place_offset_y = 0
+        })
+    end
 end
 
 local function do_nolmer_stuff(name, seed)
@@ -77,7 +79,6 @@ local function do_nolmer_stuff(name, seed)
 end
 
 do_nolmer_stuff("nolmera_1", 43)
-do_nolmer_stuff("nolmera_2", 43)
 do_nolmer_stuff("nolmera_2", 43)
 
 

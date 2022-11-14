@@ -111,7 +111,7 @@ local function do_particles(self, n)
 end
 
 
-local tex = "pmb_underworld_cortite_sceptre_orb.png^[opacity:200"
+local tex = "pmb_underworld_cortite_sceptre_orb.png"
 minetest.register_entity("pmb_underworld:cortite_orb", {
 	physical = false,
 	timer = 0,
@@ -119,7 +119,7 @@ minetest.register_entity("pmb_underworld:cortite_orb", {
     visual = "cube",
 	visual_size = {x=0.5, y=0.5},
 	collisionbox = {-0.2, -0.2, -0.2, 0.2, 0.2, 0.2,},
-    use_texture_alpha = true,
+    use_texture_alpha = false,
 	pointable = false,
     glow = 14,
     _last_pos = false,
@@ -140,7 +140,7 @@ minetest.register_entity("pmb_underworld:cortite_orb", {
                 size = math.random() * 1,
                 collisiondetection = false,
                 vertical = false,
-                texture = "pmb_underworld_cortite_sceptre_orb_particle.png^[opacity:100",
+                texture = "pmb_underworld_cortite_sceptre_orb_particle.png",
                 glow = 10,
             })
         end
