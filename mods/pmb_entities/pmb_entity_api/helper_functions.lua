@@ -5,7 +5,17 @@ function pmb_entity_api.on_activate(self, staticdata, dtime_s)
 		self._itemstring = data.itemstring
         self._flags = data.flags
         self._age = data.age
+        self._name = data._name
+        if not data._name then self.object:remove()
+            minetest.log("Removed an entity with no name set")
+            return
+        end
 	end
+    if pmb_mob_spawn ~= nil then pmb_mob_spawn.add_to_cap(self._name) end
+end
+
+function pmb_entity_api.on_remove(self, removed)
+    if pmb_mob_spawn ~= nil then pmb_mob_spawn.take_from_cap(self._name) end
 end
 
 function pmb_entity_api.get_staticdata(self)
@@ -13,6 +23,7 @@ function pmb_entity_api.get_staticdata(self)
 		itemstring = self._itemstring,
         flags = self._flags,
         age = self._age,
+        _name = self._name
 	})
 end
 
@@ -22,7 +33,7 @@ end
 
 function pmb_entity_api.object_is_mob(object)
     if object == nil then return false end
-    if object.name then return object end
+    if object._name then return object end
     if object.get_luaentity ~= nil and object:get_luaentity() then return object:get_luaentity() end
     return false
 end
@@ -84,7 +95,7 @@ function pmb_entity_api.has_mobs_in_radius(pos, radius, names, min, max)
             if names then
                 has_name = false
                 for i,name in pairs(names) do
-                    if name == mob.name then
+                    if name == mob._name then
                         has_name = true
                         break
                     end

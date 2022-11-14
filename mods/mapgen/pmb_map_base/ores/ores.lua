@@ -53,11 +53,11 @@ minetest.register_ore({
   ore_type       = "scatter",
   ore            = "pmb_stone:stone_iron_ore",
   wherein        = {"pmb_stone:stone"},
-  clust_scarcity = 2600 / ore_mult,
+  clust_scarcity = 2000 / ore_mult,
   clust_num_ores = 6,
   clust_size     = 3,
   y_min = alt_min,
-  y_max = sealevel - 20,
+  y_max = sealevel + 20,
 })
 
 

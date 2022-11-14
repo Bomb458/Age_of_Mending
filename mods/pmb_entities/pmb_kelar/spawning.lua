@@ -9,16 +9,16 @@ if pmb_mob_spawn then
         can_spawn = function(pos)
             if not pmb_dimensions.is_in("overworld", pos) then return false end
             if not pmb_mob_spawn.has_head_room(pos, 2) then return false end
-            if pmb_mob_spawn.has_natural_light(pos, 0, 12)
-            and pmb_mob_spawn.has_light(pos, 0, 7) then
+            if pmb_mob_spawn.has_light(pos, 0, 7) then
                 if pmb_entity_api.has_mobs_in_radius(pos, 40, {"pmb_kelar:kelar"}, 0, 3) then
                     return true
+                elseif pmb_entity_api.has_mobs_in_radius(pos, 5, {"pmb_elementals:stone"}, 1, 999)
+                and pmb_entity_api.has_mobs_in_radius(pos, 40, {"pmb_kelar:kelar"}, 0, 1) then
+                    return true
+                -- elseif minetest.find_node_near(pos, 1, "group:mossy_stone")
+                -- and pmb_entity_api.has_mobs_in_radius(pos, 40, {"pmb_kelar:kelar"}, 0, 1) then
+                --     return true
                 end
-            elseif pmb_entity_api.has_mobs_in_radius(pos, 5, {"pmb_elementals:stone"}, 1, 999) then
-                return true
-            -- elseif minetest.find_node_near(pos, 1, "group:mossy_stone")
-            -- and pmb_entity_api.has_mobs_in_radius(pos, 40, {"pmb_kelar:kelar"}, 0, 1) then
-            --     return true
             end
             return false
         end,

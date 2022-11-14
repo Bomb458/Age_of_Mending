@@ -41,9 +41,8 @@ end
 function pmb_mob_spawn.has_player_in_range(pos, min, max)
     for _, player in pairs(minetest.get_connected_players()) do
         local p = player:get_pos()
-        if not p then break end
-        local dist = vector.distance(p, pos)
-        if dist <= max and dist >= min then
+        local dist = p and vector.distance(p, pos)
+        if dist and dist <= max and dist >= min then
             return true
         end
     end

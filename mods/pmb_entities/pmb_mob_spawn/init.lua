@@ -7,10 +7,10 @@ pmb_mob_spawn = {
             spawn_dist = {min=30, max=100}, -- spawns can happen in this range
     despawn_dist_force = 128, -- mobs always despawn at this dist
           despawn_dist = 30, -- mobs sometimes despawn at this dist
-        despawn_chance = 0.1,
+        despawn_chance = 0.03,
                 mobcap = 200, -- hard max for all mobs of any type
-          spawn_rarity = 0.1, -- per second
-           spawn_tries = 10, -- tries per sec
+          spawn_rarity = 1, -- per second
+           spawn_tries = 20, -- tries per sec
 }
 pmb_mob_spawn.enabled = minetest.settings:get_bool("pmb_mob_spawning") or false
 

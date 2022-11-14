@@ -36,13 +36,15 @@ function me.get_spawn_mob(pos, choosefrom)
 end
 
 function me.add_to_cap(mob_name)
-    if not pmb_mob_spawn.mob[mob_name] then return false end
+    if not pmb_mob_spawn.mob[mob_name] then
+        minetest.log(mob_name)
+        return false
+    end
     for _, groupname in pairs(pmb_mob_spawn.mob[mob_name].groups) do
         pmb_mob_spawn.cap[groupname].cur = pmb_mob_spawn.cap[groupname].cur + 1
     end
 end
 function me.take_from_cap(mob_name)
-    if not pmb_mob_spawn.mob[mob_name] then return false end
     if not pmb_mob_spawn.mob[mob_name] then
         minetest.log(mob_name)
         return false
@@ -62,8 +64,8 @@ end
 function me.recalculate_cap()
     me.reset_cap()
     for _, self in pairs(minetest.luaentities) do
-        if self.name and pmb_mob_spawn.mob[self.name] then
-            me.add_to_cap(self.name)
+        if self._name and pmb_mob_spawn.mob[self._name] then
+            me.add_to_cap(self._name)
         end
     end
 end
@@ -74,7 +76,7 @@ function me.spawn_mob_at(pos)
     if (not mob_name) or not minetest.registered_entities[mob_name] then return false end
 
     local mob_obj = minetest.add_entity(pos, mob_name)
-    me.add_to_cap(mob_name)
+    -- me.add_to_cap(mob_name)
     local self = mob_obj:get_luaentity()
 
     -- do the mob's spawn func
@@ -96,7 +98,7 @@ function me.find_ground_at(pos, max_search)
 end
 
 function me.can_despawn(self)
-    local name = self.name
+    local name = self._name
     local pos = self.object:get_pos()
     if self._no_despawn == true then return false end
     -- force to despawn after a certain dist
@@ -107,7 +109,7 @@ function me.can_despawn(self)
         return false
     end
     -- figure out based on the custom func if it can despawn
-    local can_despawn = (pmb_mob_spawn.mob[name].can_despawn and pmb_mob_spawn.mob[name].can_despawn(self)) or false
+    local can_despawn = (pmb_mob_spawn.mob[name].can_despawn and pmb_mob_spawn.mob[name].can_despawn(self))
     -- do it slowly, by using a random chance
     if math.random() < me.despawn_chance and can_despawn then
         return true
@@ -118,16 +120,13 @@ end
 
 function me.despawn_all()
     for _, self in pairs(minetest.luaentities) do
-        if not self.name then break end
-        if not pmb_mob_spawn.mob[self.name] then break end
+        if self._name then
+            if not pmb_mob_spawn.mob[self._name] then break end
 
-        if me.can_despawn(self) then
-            local name = self.name
-            if self.on_death then
-                self.on_death(self, nil)
+            if me.can_despawn(self) then
+                -- me.take_from_cap(self._name)
+                self.object:remove()
             end
-            self.object:remove()
-            me.take_from_cap(name)
         end
     end
 end
@@ -143,19 +142,19 @@ minetest.register_abm({
         local ground = me.find_ground_at(pos)
         if not ground then return false end
         local mob = me.spawn_mob_at(ground)
-        -- minetest.log(dump(minetest.luaentities))
     end
 })
 
 -- hard recalculate the mobcap sometimes
-local recalc_timer = 4
-minetest.register_globalstep(function(dtime)
-    recalc_timer = recalc_timer - dtime
-    if recalc_timer < 0 then
-        me.recalculate_cap()
-        recalc_timer = recalc_timer + (math.random()*10 + 5)
-    end
-end)
+-- local recalc_timer = 5
+-- minetest.register_globalstep(function(dtime)
+--     recalc_timer = recalc_timer - dtime
+--     if recalc_timer < 0 then
+--         me.recalculate_cap()
+--         recalc_timer = recalc_timer + (4)
+--         minetest.log("HARD "..tonumber(me.cap.hostile.cur))
+--     end
+-- end)
 
 -- despawn mobs
 local despawn_timer = 1
@@ -164,5 +163,11 @@ minetest.register_globalstep(function(dtime)
     if despawn_timer < 0 then
         me.despawn_all()
         despawn_timer = despawn_timer + 1
+        if me.cap.hostile.cur < 0 then
+            minetest.log("Error! Hostile Mob Count: "..me.cap.hostile.cur..". Obviously that shouldn't be possible. Recalculating...")
+            me.recalculate_cap()
+        end
     end
 end)
+
+-- minetest.after(2, me.recalculate_cap)

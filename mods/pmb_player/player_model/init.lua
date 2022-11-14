@@ -208,16 +208,16 @@ function player_model.do_animations(player, dtime)
         ani = pl[player].overrides[#pl[player].overrides].override
     end
 
-    local is_aiming = false
+    local is_sneaking = false
 
     if not anim[ani] then
 
         -- check tag list for animation requests
-        if a.sneak > 0 and a.sneak > a.sit then ani = ani.."sneak"
+        if a.sneak > 0 and a.sneak > a.sit then ani = ani.."sneak" is_sneaking = true
         elseif a.sit > 0 then ani = ani.."" end -- sit disabled
         if a.walk > 0 then ani = ani.."walk" end
         if a.punch > 0 and a.punch > a.aim then ani = ani.."punch"
-        elseif a.aim > 0 then ani = ani.."aim" is_aiming = true end
+        elseif a.aim > 0 then ani = ani.."aim" end
 
         if ani == "" then ani = "idle" end
     end
@@ -239,8 +239,11 @@ function player_model.do_animations(player, dtime)
             player:set_animation(p.frames, p.fps or 24, p.blend or 0)
         end
     end
-    -- if is_aiming then
-    -- end
+    if is_sneaking then
+        player:set_properties({
+            -- collisionbox = {}
+        })
+    end
 end
 
 function player_model.fix_bones(player)

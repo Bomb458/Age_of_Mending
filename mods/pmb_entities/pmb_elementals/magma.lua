@@ -26,6 +26,7 @@ minetest.register_entity("pmb_elementals:magma", {
         -- automatic_face_movement_dir = 90.0,
         -- automatic_face_movement_max_rotation_per_sec = 360,
     },
+    _name = "pmb_elementals:magma",
 
 
     on_step = pmb_entity_api.do_states(),
@@ -340,6 +341,9 @@ minetest.register_entity("pmb_elementals:magma", {
     end,
     get_staticdata = function(self)
         pmb_entity_api.get_staticdata(self)
+    end,
+    on_deactivate = function(self, removal)
+        pmb_entity_api.on_remove(self, removal)
     end,
 })
 

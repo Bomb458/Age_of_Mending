@@ -87,6 +87,7 @@ minetest.register_entity("pmb_underworld:coral_bug", {
         -- automatic_face_movement_max_rotation_per_sec = 360,
     },
     glow = 8,
+    _name = "pmb_underworld:coral_bug",
 
 
     on_step = pmb_entity_api.do_states(),
@@ -183,8 +184,15 @@ minetest.register_entity("pmb_underworld:coral_bug", {
         },
     },
     _default_state = "idle",
-    on_activate = function(self)
-        self.object:set_armor_groups({fleshy=70})
+    on_activate = function(self, staticdata, dtime_s)
+        self.object:set_armor_groups({fleshy=30})
+        pmb_entity_api.on_activate(self, staticdata, dtime_s)
+    end,
+    get_staticdata = function(self)
+        pmb_entity_api.get_staticdata(self)
+    end,
+    on_deactivate = function(self, removal)
+        pmb_entity_api.on_remove(self, removal)
     end,
     on_punch = function(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
         if damage and damage > 0 then
