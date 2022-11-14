@@ -4,11 +4,16 @@ local S = minetest.get_translator(mod_name)
 minetest.register_node("pmb_underworld:fog", {
     description = pmb_util.desc(S("Fog"), "grey"),
     groups = { item_underworld_fog = 1, underworld = 1, solid = 0, suffocates = 0 },
-    tiles = {"pmb_underworld_fog.png^[colorize:#7024d040:255"},
+    tiles = {
+        {
+            name = "pmb_underworld_fog.png^[colorize:#7024d040:255",
+            backface_culling = false,
+        },
+    },
     use_texture_alpha = "blend",
-    -- drawtype = 'liquid',
+    drawtype = 'liquid',
     paramtype = 'light',
-    drawtype = "glasslike",
+    -- drawtype = "glasslike",
     floodable = true,
     pointable = false,
     -- move_resistance = 1,
@@ -17,16 +22,22 @@ minetest.register_node("pmb_underworld:fog", {
     drop = "",
     -- sounds = pmb_sounds.default_stone(),
     light_source = pmb_underworld.lava_rock_light,
+	post_effect_color = {a=150, r=0x43, g=0x3C, b=0x6C},
 })
 
 minetest.register_node("pmb_underworld:fog_10", {
     description = pmb_util.desc(S("Fog"), "grey"),
     groups = { item_underworld_fog = 1, underworld = 1, solid = 0, suffocates = 0 },
-    tiles = {"pmb_underworld_fog.png^[colorize:#7024d040:255"},
+    tiles = {
+        {
+            name = "pmb_underworld_fog.png^[colorize:#7024d040:255",
+            backface_culling = false,
+        },
+    },
     use_texture_alpha = "blend",
-    -- drawtype = 'liquid',
+    drawtype = 'liquid',
     paramtype = 'light',
-    drawtype = "glasslike",
+    -- drawtype = "glasslike",
     floodable = true,
     pointable = false,
     -- move_resistance = 1,
@@ -35,4 +46,5 @@ minetest.register_node("pmb_underworld:fog_10", {
     drop = "",
     -- sounds = pmb_sounds.default_stone(),
     light_source = 10,
+	post_effect_color = {a=150, r=0x43, g=0x3C, b=0x6C},
 })

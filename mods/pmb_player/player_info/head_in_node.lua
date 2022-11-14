@@ -54,26 +54,3 @@ function player_info.on_enter_node(player, body_part, enter_node, exit_node)
     end
 end
 
-
-
-
-
-player_info.register_in_node_effect({
-    name = "pmb_underworld:fog",
-    body_part = "eyes",
-    node_name = "pmb_underworld:fog",
-    hud = {
-        hud_elem_type = "image",
-        alignment = {x=0, y=0},
-        position = {x=0.5, y=0.5},
-        name = "pmb_underworld:fog",
-        z_index = 900,
-        text = "white.png^[colorize:#7024d0a0:255",
-        scale = {x = -100, y = -100},
-    },
-    on_enter = function(player, def) end,
-    on_exit = function(player, def) end,
-    on_step = function(player, def, dtime) end,
-})
-
-
