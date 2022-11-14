@@ -255,16 +255,22 @@ function pmb_entity_api.do_path(self, speed)
         table.remove(self._pmb_path, 1)
     end
     if #self._pmb_path == 0 then
-        self.object:set_velocity(vector.new(0, last_vel.y, 0))
+        if self._floating then
+            self.object:set_velocity(vector.new(0, 0, 0))
+        else
+            self.object:set_velocity(vector.new(0, last_vel.y, 0))
+        end
         self._pmb_to_pos = nil
         return
     end
     local next_pos = self._pmb_path[1]
     --minetest.log(dump(next_pos))
-    local dir = vector.normalize(vector.subtract(next_pos, p))
+    local dir = vector.direction(p, next_pos)
     dir = vector.multiply(dir, speed)
     dir = vector.add(vector.multiply(last_vel, 0.91), vector.multiply(dir, 0.09))
-    dir.y = last_vel.y
+    if not self._floating then
+        dir.y = last_vel.y
+    end
     self.object:set_velocity(dir)
     -- self.object:set_velocity(vector.offset(vector.multiply(dir, speed), 0, last_vel.y, 0))
 
