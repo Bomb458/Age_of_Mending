@@ -18,8 +18,7 @@ local function is_air_above(pos, limit)
   for i=1, limit do
     v = vector.offset(v, 0, 1, 0)
     local node = minetest.get_node(v)
-    if node and minetest.registered_nodes[node.name]
-    and minetest.registered_nodes[node.name].walkable then
+    if node.name ~= "air" then
       return false
     end
   end

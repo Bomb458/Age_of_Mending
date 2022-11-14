@@ -2,18 +2,16 @@ local mod_name = minetest.get_current_modname()
 local S = minetest.get_translator(mod_name)
 
 local nolmer = {
-    light = 8,
-    opacity = "c0",
+    light = 5,
 }
-
 
 
 minetest.register_node("pmb_mirecaves:nolmer", {
     description = pmb_util.desc(S("Nolmer"), "green"),
     groups = { item_nolmer = 1, mirecaves = 1, nolmer = 1, oddly_breakable_by_hand = 1, solid = 1, suffocates = 2 },
-    tiles = {"pmb_mirecaves_nolmer.png^[colorize:#5d6acb"..nolmer.opacity..":255"},
+    tiles = {"pmb_mirecaves_nolmer.png"},
     drawtype = "normal",
-    use_texture_alpha = "blend",
+    -- use_texture_alpha = "blend", -- causes issues with water
     paramtype = 'light',
     drop = {
         max_items = 2,
@@ -24,15 +22,39 @@ minetest.register_node("pmb_mirecaves:nolmer", {
             },
         },
     },
-	-- liquidtype = "source",
-    -- liquid_alternative_source = "pmb_mirecaves:nolmer",
-    -- liquid_alternative_flowing = "pmb_mirecaves:nolmer",
-    -- liquid_range = 0,
-    -- liquid_renewable = false,
     sounds = pmb_sounds.default_soil(),
     light_source = nolmer.light,
 })
 pmb_util.register_all_shapes("pmb_mirecaves:nolmer")
+
+
+minetest.register_node("pmb_mirecaves:nolmer_stem", {
+    description = pmb_util.desc(S("Nolmer Stem"), "green"),
+    groups = { item_nolmer_stem = 1, mirecaves = 1, nolmer = 1, oddly_breakable_by_hand = 1, solid = 1, suffocates = 2 },
+    tiles = {
+        "pmb_mirecaves_nolmer_stem_top.png",
+        "pmb_mirecaves_nolmer_stem_top.png",
+        "pmb_mirecaves_nolmer_stem.png",
+    },
+    drawtype = "normal",
+    paramtype = 'light',
+    paramtype2 = "facedir",
+    drop = {
+        max_items = 2,
+        items = {
+            {
+                -- rarity = 1,
+                items = {"pmb_mirecaves:nolmer_stem"},
+            },
+        },
+    },
+    sounds = pmb_sounds.default_soil(),
+    light_source = 14,
+    on_place = function(itemstack, placer, pointed_thing)
+        return minetest.rotate_and_place(itemstack, placer, pointed_thing)
+    end,
+})
+-- pmb_util.register_all_shapes("pmb_mirecaves:nolmer_stem")
 
 
 local nolmera_box = {
