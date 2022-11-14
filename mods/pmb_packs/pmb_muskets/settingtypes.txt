@@ -1,0 +1,4 @@
+
+#    Reload time multiplier
+#    1 = default, 2 = double the reload time
+pmb_muskets_reload_time (Reload Time) int 1
