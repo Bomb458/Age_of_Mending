@@ -38,6 +38,33 @@ if minetest.is_creative_enabled("") then
 		snappy = 999,
 		crumbly = 999,
 	}
+elseif pmb_vars.prevent_hand_digging then
+	hand_groupcap = {
+		oddly_breakable_by_hand = {
+			maxlevel = 0,
+			uses = 0,
+		},
+		cracky = {
+			maxlevel = 0,
+			uses = 0,
+		},
+		crumbly = {
+			maxlevel = 0,
+			uses = 0,
+		},
+		choppy = {
+			maxlevel = 0,
+			uses = 0,
+		},
+		snappy = {
+			maxlevel = 0,
+			uses = 0,
+		},
+		dig_immediate = {
+			maxlevel = 0,
+			uses = 0,
+		},
+	}
 end
 
 --  add hand tool

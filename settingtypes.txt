@@ -3,8 +3,20 @@
 pmb_tree_fell (Can chop entire trees) bool false
 
 #    Whether to naturally spawn mobs
-pmb_mob_spawning (Mob Spawning) bool false
+pmb_mob_spawning (Mob Spawning) bool true
 
 #    Technology Setting
 #    1 = stone, 2 = metal, 3 = medieval, 4 = early gunpowder
 pmb_technology_level (Technology Setting) int 4
+
+#    If false removes the crafting area from the inventory screen, removing crafting for players
+pmb_player_crafting (Disallow Player Crafting) bool true
+
+#    Disabling prevents any node from being destroyed
+pmb_digging (Allow Digging) bool true
+
+#    Disabling prevents any node from being destroyed by hand
+pmb_hand_digging (Hand Digging) bool true
+
+#    Whether players drop their inventory on death
+pmb_drop_items_on_death (Drop Items on Death) bool false
