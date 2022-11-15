@@ -17,7 +17,7 @@ minetest.register_node('pmb_nodes_surface:water_source', {
   use_texture_alpha = 'blend',
   drawtype = 'liquid',
   paramtype = 'light',
-  -- waving = 3,
+  waving = 3,
 
   walkable = false,
 	is_ground_content = false,
@@ -57,7 +57,7 @@ minetest.register_node('pmb_nodes_surface:water_flowing', {
 
   paramtype = 'light',
 	paramtype2 = "flowingliquid",
-  -- waving = 3,
+  waving = 3,
 
   walkable = false,
   liquid_move_physics = true,
