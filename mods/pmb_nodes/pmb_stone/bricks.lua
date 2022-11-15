@@ -4,7 +4,7 @@ local S = minetest.get_translator(mod_name)
 
 minetest.register_node('pmb_stone:stone_brick', {
     description = pmb_util.desc(S("Stone Brick"), "grey"),
-    groups = { item_stone_brick = 1, underworld = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, item_stone_brick = 1, underworld = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"pmb_stone_brick.png"},
     sounds = pmb_sounds.default_stone(),
 })
@@ -23,7 +23,7 @@ pmb_util.register_all_shapes("pmb_stone:stone_brick")
 
 minetest.register_node('pmb_stone:stone_brick_fine', {
     description = pmb_util.desc(S("Fine Stone Brick"), "grey"),
-    groups = { item_stone_brick_fine = 1, underworld = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, item_stone_brick_fine = 1, underworld = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"pmb_stone_brick_fine.png"},
     sounds = pmb_sounds.default_stone(),
 })
@@ -44,7 +44,7 @@ pmb_util.register_all_shapes("pmb_stone:stone_brick_fine")
 
 minetest.register_node('pmb_stone:stone_brick_ornate', {
     description = pmb_util.desc(S("Stone Brick Pillar"), "grey"),
-    groups = { item_stone_brick_ornate = 1, underworld = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, item_stone_brick_ornate = 1, underworld = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"pmb_stone_brick_ornate_top.png", "pmb_stone_brick_ornate_top.png", "pmb_stone_brick_ornate.png"},
     sounds = pmb_sounds.default_stone(),
     paramtype2 = "facedir",

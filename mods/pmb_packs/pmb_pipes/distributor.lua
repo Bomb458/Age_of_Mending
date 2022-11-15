@@ -32,7 +32,7 @@ end
 
 minetest.register_node('pmb_pipes:distributor', {
     description = "Item distributor",
-    groups = { dig_immediate = 3, choppy = 1, solid = 1, suffocates = 0, pipe = 1, distributor = 1},
+    groups = { full_solid = 1, dig_immediate = 3, choppy = 1, solid = 1, suffocates = 0, pipe = 1, distributor = 1},
     tiles = {"pmb_pipes_distributor_back.png", "pmb_pipes_distributor_front.png", "pmb_pipes_distributor.png",},
     sounds = pmb_sounds.default_wood(),
     paramtype = "light",

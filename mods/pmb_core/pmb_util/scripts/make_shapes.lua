@@ -13,6 +13,7 @@ function pmb_util.register_slab(node_name)
     local name = string.split(node_name, ":")[1]
     def.groups.slab = 1
     def.groups["item_"..name.."_slab"] = 1
+    def.groups.full_solid = 0
     def.drawtype = "nodebox"
     def.description = (def.description .. ' slab')
     def.paramtype = "light"
@@ -51,6 +52,7 @@ function pmb_util.register_stair(node_name)
     local name = string.split(node_name, ":")[1]
     def.groups.stair = 1
     def.groups["item_"..name.."_stair"] = 1
+    def.groups.full_solid = 0
     def.drawtype = "nodebox"
     def.description = (def.description .. ' stair')
     def.paramtype = "light"
@@ -93,6 +95,7 @@ function pmb_util.register_quarter(node_name)
     local name = string.split(node_name, ":")[1]
     def.groups.quarter = 1
     def.groups["item_"..name.."_quarter"] = 1
+    def.groups.full_solid = 0
     def.drawtype = "nodebox"
     def.description = (def.description .. ' quarter')
     def.paramtype = "light"
@@ -128,6 +131,7 @@ function pmb_util.register_post(node_name)
     local name = string.split(node_name, ":")[1]
     def.groups.post = 1
     def.groups["item_"..name.."_post"] = 1
+    def.groups.full_solid = 0
     def.drawtype = "nodebox"
     def.description = (def.description .. ' post')
     def.paramtype = "light"

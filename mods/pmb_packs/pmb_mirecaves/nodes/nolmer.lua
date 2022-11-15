@@ -8,7 +8,7 @@ local nolmer = {
 
 minetest.register_node("pmb_mirecaves:nolmer", {
     description = pmb_util.desc(S("Nolmer"), "green"),
-    groups = { item_nolmer = 1, mirecaves = 1, nolmer = 1, oddly_breakable_by_hand = 1, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, item_nolmer = 1, mirecaves = 1, nolmer = 1, oddly_breakable_by_hand = 1, solid = 1, suffocates = 2 },
     tiles = {"pmb_mirecaves_nolmer.png"},
     drawtype = "normal",
     -- use_texture_alpha = "blend", -- causes issues with water
@@ -21,7 +21,7 @@ pmb_util.register_all_shapes("pmb_mirecaves:nolmer")
 
 minetest.register_node("pmb_mirecaves:nolmer_stem", {
     description = pmb_util.desc(S("Nolmer Stem"), "green"),
-    groups = { item_nolmer_stem = 1, mirecaves = 1, nolmer = 1, oddly_breakable_by_hand = 1, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, item_nolmer_stem = 1, mirecaves = 1, nolmer = 1, oddly_breakable_by_hand = 1, solid = 1, suffocates = 2 },
     tiles = {
         "pmb_mirecaves_nolmer_stem_top.png",
         "pmb_mirecaves_nolmer_stem_top.png",

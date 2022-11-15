@@ -3,7 +3,7 @@ local S = minetest.get_translator(mod_name)
 
 minetest.register_node("pmb_underworld:mythrite", {
     description = pmb_util.desc(S("Mythrite"), "blue"),
-    groups = { item_mythrite = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, item_mythrite = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 2, solid = 1, suffocates = 2 },
     tiles = {"pmb_underworld_mythrite.png"},
     sounds = pmb_sounds.default_stone(),
     light_source = pmb_underworld.lava_rock_light + 2,
@@ -25,7 +25,7 @@ pmb_util.register_all_shapes("pmb_underworld:mythrite")
 
 minetest.register_node('pmb_underworld:mythrite_brick', {
     description = pmb_util.desc(S("Mythrite Bricks"), "blue"),
-    groups = { item_mythrite_brick = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, item_mythrite_brick = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 2, solid = 1, suffocates = 2 },
     tiles = {"pmb_underworld_mythrite_brick.png"},
     sounds = pmb_sounds.default_stone(),
     light_source = pmb_underworld.lava_rock_light + 2,
@@ -45,7 +45,7 @@ pmb_util.register_all_shapes("pmb_underworld:mythrite_brick")
 
 minetest.register_node('pmb_underworld:mythrite_lamp', {
     description = pmb_util.desc(S("Mythrite Lamp"), "blue"),
-    groups = { item_mythrite_lamp = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, item_mythrite_lamp = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 2, solid = 1, suffocates = 2 },
     tiles = {"pmb_underworld_mythrite_lamp.png"},
     sounds = pmb_sounds.default_stone(),
     light_source = 14,
@@ -65,7 +65,7 @@ if true then
 end
 minetest.register_node('pmb_underworld:mythrite_brick_fine', {
     description = pmb_util.desc(S("Fine Mythrite Bricks"), "blue"),
-    groups = { item_mythrite_brick_fine = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, item_mythrite_brick_fine = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
     tiles = {"pmb_underworld_mythrite_brick_fine.png"},
     sounds = pmb_sounds.default_stone(),
     light_source = pmb_underworld.lava_rock_light + 2,
@@ -87,7 +87,7 @@ pmb_util.register_all_shapes("pmb_underworld:mythrite_brick_fine")
 
 -- minetest.register_node('pmb_underworld:mythrite_brick_ornate', {
     -- description = pmb_util.desc(S("Ornate Mythrite Bricks"), "blue"),
---     groups = { item_mythrite_brick_ornate = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
+--     groups = { full_solid = 1, item_mythrite_brick_ornate = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
 --     tiles = {"pmb_underworld_mythrite_brick_ornate.png"},
 --     sounds = pmb_sounds.default_stone(),
 --     light_source = pmb_underworld.lava_rock_light + 2,

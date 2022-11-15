@@ -3,7 +3,7 @@ local S = minetest.get_translator(mod_name)
 
 minetest.register_node('pmb_underworld:glow_rock', {
   description = pmb_util.desc(S("Glow rock"), "green"),
-  groups = { item_glow_rock = 1, underworld = 1, oddly_breakable_by_hand = 3, cracky = 1, magicky = 1, solid = 1, suffocates = 2, burns = 1, fuel = 600 },
+  groups = { full_solid = 1,item_glow_rock = 1, underworld = 1, oddly_breakable_by_hand = 3, cracky = 1, magicky = 1, solid = 1, suffocates = 2, burns = 1, fuel = 600 },
   tiles = {"pmb_underworld_glowrock.png"},
   sounds = pmb_sounds.default_stone(),
   light_source = 14,
