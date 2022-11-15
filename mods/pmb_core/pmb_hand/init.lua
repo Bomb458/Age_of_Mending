@@ -1,9 +1,32 @@
+
 local hand_groupcap = {
 	oddly_breakable_by_hand = {
+		max_drop_level = 2,
 		times = { 0.7, 1.4, 3, 7, 30, 120, 360 },
 		uses = 0,
-	}
+	},
+	cracky = {
+		max_drop_level = 0,
+		times = { 3, 7, 30, 120, 360 },
+		uses = 0,
+	},
+	crumbly = {
+		max_drop_level = 3,
+		times = { 0.7, 1.4, 3, 7, 30, 120, 360 },
+		uses = 0,
+	},
+	choppy = {
+		max_drop_level = 3,
+		times = { 0.7, 1.4, 3, 7, 30, 120, 360 },
+		uses = 0,
+	},
+	snappy = {
+		max_drop_level = 4,
+		times = { 0.7, 1.4, 3, 7, 30, 120, 360 },
+		uses = 0,
+	},
 }
+
 local hand_damage_groups = {
 	fleshy = 1,
 }
@@ -71,10 +94,9 @@ end
 minetest.override_item("", {
 	wield_image = "hand.png",
 	wield_scale = { x = 3, y = 3, z = 5 },
-	tool_capabilities = {
+	tool_capabilities = pmb_util.register_tool_cap("", {
 		full_punch_interval = 0.5,
-		max_drop_level = 0,
 		groupcaps = hand_groupcap,
 		damage_groups = hand_damage_groups,
-	}
+	}),
 })

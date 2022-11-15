@@ -1,3 +1,31 @@
+
+pmb_util.itemdrop = {}
+pmb_util.itemdrop_nodes = {}
+
+function pmb_util.register_tool_cap(name, param)
+    pmb_util.itemdrop[name] = table.copy(param)
+    return param
+end
+
+function pmb_util.get_tool_caps(name)
+    if pmb_util.itemdrop[name] then
+        return pmb_util.itemdrop[name]
+    end
+    return nil
+end
+
+function pmb_util.register_node_drop(name, param)
+    pmb_util.itemdrop_nodes[name] = table.copy(param)
+    return param
+end
+
+function pmb_util.get_node_drop(name)
+    if pmb_util.itemdrop_nodes[name] then
+        return pmb_util.itemdrop_nodes[name]
+    end
+    return nil
+end
+
 local function drop(pos, items)
     for _, item in ipairs(items) do
         minetest.add_item(pos, item)
@@ -13,11 +41,37 @@ function minetest.handle_node_drops(pos, drops, digger)
         return
     end
     local tool = digger:get_wielded_item()
+    local tname = tool:get_name()
+    if not minetest.registered_tools[tname] then
+        tname = ""
+    end
 
-    drops = minetest.get_node_drops(node, tool:get_name())
-    if minetest.get_item_group(tool:get_name(), "pickaxe") < minetest.get_item_group(node.name, "cracky") then
+    local can_drop = true
+    local icaps = pmb_util.get_tool_caps(tname)
+    local hand_caps = pmb_util.get_tool_caps("")
+
+    local icap_drop = nil
+    if hand_caps and hand_caps.groupcaps then
+        for group, def in pairs(hand_caps.groupcaps) do
+            if icaps and icaps[group] then def = icaps[group] end
+            local gval = minetest.get_item_group(node.name, group)
+            if gval > 0 then
+                can_drop = false
+                if ((not def.max_drop_level)
+                or (def.max_drop_level and def.max_drop_level >= gval))
+                or (hand_caps and hand_caps[group]) then
+                    can_drop = true
+                    break
+                end
+            end
+        end
+        icap_drop = (icaps and icaps._on_get_drops and icaps._on_get_drops(tool, node, drops)) or nil
+    end
+
+    if (not can_drop) and (icap_drop == nil) then
         drops = {}
-        return
+    elseif icap_drop ~= nil then
+        drops = icap_drop
     end
 
     local inv = digger:get_inventory()
@@ -30,7 +84,8 @@ function minetest.handle_node_drops(pos, drops, digger)
         drop(pos, drops)
     else
         for _, item in ipairs(drops) do
-            inv:add_item("main", item)
+            drops[_] = inv:add_item("main", item)
         end
+        drop(pos, drops)
     end
 end
