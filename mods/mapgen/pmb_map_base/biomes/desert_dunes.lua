@@ -13,8 +13,11 @@ pmb_biomes.register_biome({
     node_top = "pmb_soil:sand",
     depth_top = 1,
 
+    -- node_dust = "pmb_soil:clay",
+    -- depth_dust = 1,
+
     node_filler = "pmb_soil:sand",
-    depth_filler = 2,
+    depth_filler = 5,
 
     node_riverbed = "pmb_soil:sand",
     depth_riverbed = 3,

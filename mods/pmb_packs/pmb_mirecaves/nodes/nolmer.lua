@@ -13,15 +13,6 @@ minetest.register_node("pmb_mirecaves:nolmer", {
     drawtype = "normal",
     -- use_texture_alpha = "blend", -- causes issues with water
     paramtype = 'light',
-    drop = {
-        max_items = 2,
-        items = {
-            {
-                -- rarity = 1,
-                items = {"pmb_mirecaves:nolmer"},
-            },
-        },
-    },
     sounds = pmb_sounds.default_soil(),
     light_source = nolmer.light,
 })
