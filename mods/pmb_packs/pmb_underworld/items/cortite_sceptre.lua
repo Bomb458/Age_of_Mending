@@ -2,6 +2,14 @@ local mod_name = minetest.get_current_modname()
 local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
+local sceptre_users = {}
+
+local function max_orb_check(user)
+    if sceptre_users[user] and #sceptre_users[user].orbs > 4 then
+        local self = table.remove(sceptre_users[user].orbs, 1)
+        self.object:remove()
+    end
+end
 
 local function use_sceptre(itemstack, user, pointed_thing)
     local uses = minetest.registered_items[itemstack:get_name()]._uses
@@ -9,10 +17,7 @@ local function use_sceptre(itemstack, user, pointed_thing)
     if not user:is_player() then return itemstack end
     local dir = user:get_look_dir()
     local pos = user:get_pos()
-    -- local ct = player_info.get(user)
-    -- if ct and ct.ctrl.sneak then return itemstack end
 
-    -- itemstack:take_item()
     pos = vector.offset(pos, 0, 1.3, 0)
     pos = vector.add(pos, dir)
     local object = minetest.add_entity(pos, "pmb_underworld:cortite_orb")
@@ -23,6 +28,14 @@ local function use_sceptre(itemstack, user, pointed_thing)
         pitch = (math.random()*0.2) + 0.9
     })
     object:set_velocity(vector.multiply(dir, 30))
+
+    if not sceptre_users[user] then
+        sceptre_users[user] = {orbs={}}
+    end
+
+    sceptre_users[user].orbs[#sceptre_users[user].orbs+1] = object:get_luaentity()
+    max_orb_check(user)
+
     local wear = itemstack:get_wear()
     wear = math.min(wear + (65536/uses), 65535)
     itemstack:set_wear(wear)
@@ -123,6 +136,7 @@ minetest.register_entity("pmb_underworld:cortite_orb", {
 	pointable = false,
     glow = 14,
     _last_pos = false,
+    _parent = nil,
     on_step = function(self, dtime, moveresult)
         self.timer = self.timer + dtime
         local pos = self.object:get_pos()
@@ -131,7 +145,7 @@ minetest.register_entity("pmb_underworld:cortite_orb", {
         vel = vector.multiply(vel, 0.98)
         self.object:set_velocity(vel)
 
-        if math.random() < 0.3 or self.timer < 2 then
+        if math.random() < 0.1 or self.timer < 2 and math.random() < 0.5 then
             local va = 1
             minetest.add_particle({
                 pos = vector.offset(pos, (math.random() * va)-va/2, (math.random() * va)-va/2, (math.random() * va)-va/2),
@@ -145,21 +159,20 @@ minetest.register_entity("pmb_underworld:cortite_orb", {
             })
         end
 
-        local fdir = vector.new(
-            math.sin((0.7 * self.timer) % 6.28),
-            math.cos((0.9 * self.timer) % 6.28),
-            math.cos((1 * self.timer) % 6.28)
-        )
-        self.object:set_rotation(fdir)
+        -- local fdir = vector.new(
+        --     math.sin((0.7 * self.timer) % 6.28),
+        --     math.cos((0.9 * self.timer) % 6.28),
+        --     math.cos((1 * self.timer) % 6.28)
+        -- )
+        -- self.object:set_rotation(fdir)
 
-        local collided = false
-        if not collided
-        and minetest.registered_nodes[minetest.get_node(pos).name].walkable then
-            collided = true
-        end
-        -- if collided and there's a spot to put the rope, then do so
-        if self.timer > 2 then
-            self.object:set_velocity(vector.new())
+        if not self._collided then
+            if minetest.registered_nodes[minetest.get_node(pos).name].walkable then
+                self._collided = true
+            elseif self.timer > 2 then
+                self.object:set_velocity(vector.new())
+                self._collided = true
+            end
         end
         if self.timer > 10 and not self._removed then
             do_particles(self)
@@ -167,7 +180,7 @@ minetest.register_entity("pmb_underworld:cortite_orb", {
             self._removed = true
             return false
         end
-        if collided and not self._stopped then
+        if self._collided and not self._stopped then
             self.object:set_velocity(vector.new())
             self.object:set_pos(vector.add(pos, vector.multiply(vector.normalize(vel), -2)))
             self._stopped = true
@@ -176,7 +189,10 @@ minetest.register_entity("pmb_underworld:cortite_orb", {
 
         local node = minetest.get_node(pos)
         if node.name == "air" then
-            minetest.set_node(pos, {name="pmb_underworld:cortite_orb_light_node"})
+            minetest.set_node(pos, {name="pmb_util:light_node_14"})
+            minetest.get_node_timer(pos):start(1)
+        elseif node.name == "pmb_util:light_node_14" then
+            minetest.get_node_timer(pos):set(1, 0.5)
         end
     end,
 })
