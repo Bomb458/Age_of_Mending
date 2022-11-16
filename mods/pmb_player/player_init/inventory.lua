@@ -18,4 +18,9 @@ minetest.register_on_joinplayer(function(player)
   inv:set_size("main", player_init.inventory.size)
   inv:set_size("armor", 4)
   inv:set_size("accessories", 1)
+  player:set_nametag_attributes({
+    -- text = " ",
+    color = "#ffffff50",
+    bgcolor = "#ffffff00"
+  })
 end)

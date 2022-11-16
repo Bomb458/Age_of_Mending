@@ -142,9 +142,9 @@ minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
             pmb_muskets.do_smoke_particles(pos, 10, vector.normalize(vector.multiply(vel, -2)))
             -- minetest.log("hit "..pos.x)
             minetest.sound_play(("pmb_muskets_hit_ricochet"), {
-                gain = 1,
+                gain = 0.8,
                 pos = self.object:get_pos(),
-                max_hear_distance = 5,
+                max_hear_distance = 20,
                 pitch = (math.random()*0.1) + 0.90
             })
             self.object:remove()

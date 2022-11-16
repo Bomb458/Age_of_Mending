@@ -90,8 +90,13 @@ end
 function me.find_ground_at(pos, max_search)
     for i=0, max_search or 20 do
         local p = vector.offset(pos, 0, -i, 0)
-        if minetest.registered_nodes[minetest.get_node(p).name].walkable then
-            return vector.offset(pos, 0, -i + 1, 0)
+        local node = minetest.get_node(p)
+        if minetest.registered_nodes[node.name].walkable then
+            if minetest.get_item_group(node.name, "full_solid") > 0 then
+                return vector.offset(pos, 0, -i + 1, 0)
+            else
+                return false -- don't spawn in walkable nodes, but require full nodes in order to spawn
+            end
         end
     end
     return false
