@@ -88,7 +88,7 @@ function me.spawn_mob_at(pos)
 end
 
 function me.find_ground_at(pos, max_search)
-    for i=0, max_search or 20 do
+    for i=0, max_search or 10 do
         local p = vector.offset(pos, 0, -i, 0)
         local node = minetest.get_node(p)
         if minetest.registered_nodes[node.name].walkable then
@@ -139,9 +139,8 @@ end
 minetest.register_abm({
     label = "pmb_mob_spawn:main_spawner",
     nodenames = {"air"},
-    neighbors = {"group:solid"},
     interval = 1,
-    chance = 10000,
+    chance = 100000,
     action = function(pos, node, active_object_count, active_object_count_wider)
         if not me.enabled then return false end
         local ground = me.find_ground_at(pos)

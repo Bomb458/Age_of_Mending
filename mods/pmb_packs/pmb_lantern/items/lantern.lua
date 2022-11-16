@@ -144,7 +144,7 @@ pmb_lantern.entity.on_step = function(self, dtime)
         pmb_lantern.entity.on_death(self, false)
     end
 
-    local p = self._parent:get_pos()
+    local p = vector.offset(self._parent:get_pos(), 0, 0.6, 0)
     local now_node = minetest.get_node(p)
     local light_node = 12
     if fuel_time_left < 12 then light_node = math.ceil(fuel_time_left / 2 + 6) end
