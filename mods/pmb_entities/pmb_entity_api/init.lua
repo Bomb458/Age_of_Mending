@@ -170,7 +170,9 @@ function pmb_entity_api.get_target(self, targets, flags)
         self._pmb_range = 20
     end
 
-    if not self._pmb_target or vector.distance(self._pmb_target:get_pos(), p) > self._pmb_range then
+    local tpos = (self._pmb_target and self._pmb_target:get_pos()) or nil
+
+    if not self._pmb_target or (not tpos) or (vector.distance(tpos, p) > self._pmb_range) then
         self._pmb_target = nil
         for _, obj in ipairs(minetest.get_objects_inside_radius(p, self._pmb_range)) do
             local ent = obj:get_luaentity()
