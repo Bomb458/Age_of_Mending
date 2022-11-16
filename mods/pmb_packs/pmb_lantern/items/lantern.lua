@@ -231,8 +231,6 @@ minetest.register_tool("pmb_lantern:iron", {
 	inventory_image = "pmb_lantern_iron.png",
 	stack_max = 1,
 	groups = { usable = 1, light = 1 },
-	on_secondary_use = pmb_lantern.item.take_out,
-	on_place = pmb_lantern.item.take_out,
 })
 
 pmb_util.on_move_item.register_on_move_item("pmb_lantern:iron", function(player, inventory_info)
