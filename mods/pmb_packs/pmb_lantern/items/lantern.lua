@@ -39,8 +39,8 @@ end
 
 pmb_lantern.entity.set_attach = function(self)
     if not self._parent then return end
-    self.object:set_attach(self._parent, "",
-        {x = 2, y = 8, z = -2}, {x = 0, y = -30, z = 0})
+    self.object:set_attach(self._parent, "chest",
+        {x = -2.5, y = 0, z = 1}, {x = 0, y = -20, z = 0})
     if atp then atp.set_attach(self, self._parent) end
 end
 
@@ -145,7 +145,7 @@ pmb_lantern.entity.on_step = function(self, dtime)
         pmb_lantern.entity.on_death(self, false)
     end
 
-    local p = self.object:get_pos()
+    local p = self._parent:get_pos()
     local now_node = minetest.get_node(p)
     if now_node.name == "air" then
         minetest.set_node(p, {name="pmb_util:light_node_10"})

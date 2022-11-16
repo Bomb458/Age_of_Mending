@@ -124,9 +124,9 @@ minetest.register_tool("pmb_muskets:blunderbuss_loaded", {
 if pmb_vars.technology_level >= 4 then
     local m = "group:planks"
     local b = "group:item_iron_bar"
-    local f = "pmb_muskets:flintlock_mechanism"
+    local f = "pmb_muskets:pistol_loaded"
     minetest.register_craft({
-        output = "pmb_muskets:pistol_loaded",
+        output = "pmb_muskets:blunderbuss_loaded",
         recipe = {
         {"","",b},
         {f, b, b},

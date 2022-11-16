@@ -189,13 +189,15 @@ function player_model.do_move_checks(player, dtime)
     local ct = player_info.get(player)
     if not ct then return end
     -- check movement stuff for basic anims
-    if ct.is_moving then player_model.set_anim(player, {tag="builtinwalk", actions={"walk"}})
+    if ct.is_moving then player_model.set_anim(player, {tag="builtinwalk", actions={"walk", "walk"}})
     else player_model.unset_anim(player, "builtinwalk") end
-    if ct.is_sneaking then player_model.set_anim(player, {tag="builtinsneak", actions={"sneak"}})
+    if ct.is_sneaking then player_model.set_anim(player, {tag="builtinsneak", actions={"sneak", "sneak"}})
     else player_model.unset_anim(player, "builtinsneak") end
-    if ct.is_punching then player_model.set_anim(player, {tag="builtinpunch", actions={"punch"}})
+    if ct.is_punching then player_model.set_anim(player, {tag="builtinpunch", actions={"punch", "punch"}})
     else player_model.unset_anim(player, "builtinpunch") end
 end
+
+local tpv_camera_offset = vector.new(4, 0, 4)
 
 function player_model.do_animations(player, dtime)
     local ct = player_info.get(player)
@@ -222,9 +224,12 @@ function player_model.do_animations(player, dtime)
         if ani == "" then ani = "idle" end
     end
 
+    local changed_animation = false
+
     if anim[ani] then
         local p = anim[ani]
         if ani ~= pl[player].anim then
+            changed_animation = true
             player_model.on_changed_animation(player, pl[player].anim, ani)
             pl[player].anim = ani
             player:set_animation(p.frames, p.fps or 24, p.blend or 0)
@@ -234,15 +239,20 @@ function player_model.do_animations(player, dtime)
         minetest.log("Animation \""..ani.."\" doesn't exist, oops")
         local p = anim.idle
         if not pl[player].anim == "idle" then
+            changed_animation = true
             player_model.on_changed_animation(player, pl[player].anim, "idle")
             pl[player].anim = "idle"
             player:set_animation(p.frames, p.fps or 24, p.blend or 0)
         end
     end
-    if is_sneaking then
+    local fpo, tpo = player:get_eye_offset()
+    if changed_animation and is_sneaking then
         player:set_properties({
             -- collisionbox = {}
         })
+        player:set_eye_offset({x=0, y=-2, z=0}, vector.add(tpv_camera_offset, vector.new(0, 0, 0)))
+    else
+        player:set_eye_offset(nil, tpv_camera_offset)
     end
 end
 
