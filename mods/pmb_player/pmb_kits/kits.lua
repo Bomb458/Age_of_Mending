@@ -5,3 +5,19 @@ pmb_kits.add_to_kit("pistols", {
     {name="pmb_muskets:pistol_loaded"},
     {name="pmb_muskets:pistol_loaded"},
 })
+
+pmb_kits.add_to_kit("rifles", {
+    {name="pmb_muskets:rifle_loaded"},
+    {name="pmb_muskets:blunderbuss_loaded"},
+})
+
+pmb_kits.add_to_kit("food", {
+    {name="pmb_items:baked_potato 50"},
+})
+
+pmb_kits.add_to_kit("lights", {
+    {name="pmb_lantern:iron"},
+    {name="pmb_items:coal 10"},
+    {name="pmb_underworld:cortite_sceptre"},
+    {name="pmb_underworld:glow_rock 80"},
+})
