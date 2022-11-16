@@ -41,14 +41,14 @@ minetest.register_chatcommand("pmb_kit", {
 	privs = {pmb_kits = true},
 	func = function(name, param)
         local player = minetest.get_player_by_name(name)
-		local parse1, parse2, parse3 = string.match(param, "(%w+) ?(%w+) ?(%w+)")
-        if (parse1 == "give") then
-            local kitname = parse2
-            if parse3 then
-                if minetest.get_player_by_name(parse3) then
-                    name = parse3
+		local parse = string.split(param, " ")
+        if (parse[1] == "give") then
+            local kitname = parse[2]
+            if parse[3] then
+                if minetest.get_player_by_name(parse[3]) then
+                    name = parse[3]
                 else
-                    return false, S("Error: no player with name "..parse3)
+                    return false, S("Error: no player with name "..parse[3])
                 end
             end
             if not pmb_kits.k[kitname] then
