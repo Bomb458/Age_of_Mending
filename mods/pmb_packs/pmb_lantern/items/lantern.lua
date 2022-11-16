@@ -103,7 +103,7 @@ pmb_lantern.entity.on_death = function(self, no_drop)
     self.object:remove()
 end
 
-pmb_lantern.entity.max_use_time = 300
+pmb_lantern.entity.max_use_time = 30
 pmb_lantern.entity.wear_per_sec = 65535 / pmb_lantern.entity.max_use_time
 -- warn the player 5 sec before fuel runs out
 pmb_lantern.entity.wear_warn_level = (pmb_lantern.entity.max_use_time - 5) * pmb_lantern.entity.wear_per_sec
@@ -117,18 +117,17 @@ pmb_lantern.entity.on_step = function(self, dtime)
     end
     local inv = self._parent:get_inventory()
     self._itemstack = inv:get_stack(self._inv.list, self._inv.index)
+    local fuel_time_left = 1
     if self._itemstack then
         local wear = self._itemstack:get_wear()
         self._itemstack:set_wear(math.min(65534, wear + (65535 / pmb_lantern.entity.max_use_time) * dtime))
+        fuel_time_left = ((65536 - wear) / pmb_lantern.entity.wear_per_sec)
         self._fuel = pmb_lantern.entity.max_use_time - (wear / pmb_lantern.entity.wear_per_sec)
         inv:set_stack(self._inv.list, self._inv.index, self._itemstack)
         if wear >= 65534 then
             pmb_lantern.entity.on_death(self, nil)
             self.object:remove()
             return false
-        elseif wear >= pmb_lantern.entity.wear_warn_level and (not self._flags.warn) then
-            -- warn sound here
-            self._flags.warn = true
         end
     end
 
@@ -147,10 +146,12 @@ pmb_lantern.entity.on_step = function(self, dtime)
 
     local p = self._parent:get_pos()
     local now_node = minetest.get_node(p)
+    local light_node = 12
+    if fuel_time_left < 12 then light_node = math.ceil(fuel_time_left / 2 + 6) end
     if now_node.name == "air" then
-        minetest.set_node(p, {name="pmb_util:light_node_10"})
+        minetest.set_node(p, {name="pmb_util:light_node_"..light_node})
         minetest.get_node_timer(p):start(1)
-    elseif now_node.name == "pmb_util:light_node_10" then
+    elseif now_node.name == "pmb_util:light_node_"..light_node then
         minetest.get_node_timer(p):set(1, 0.5)
     end
 end

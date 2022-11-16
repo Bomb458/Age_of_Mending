@@ -44,11 +44,11 @@ pmb_flora.register_mushroom("White")
 
 
 -- grow mushrooms
-local mushroom_searchsize = vector.new(3,1,3)
+local mushroom_searchsize = vector.new(3,2,3)
 minetest.register_abm({
   nodenames = {'group:mushroom'},
-  interval = 20.0,
-  chance = 10,
+  interval = 10.0,
+  chance = 50,
   action = function(pos, node, active_object_count, active_object_count_wider)
 
     local light = minetest.get_node_light(pos, 0.5)
@@ -58,7 +58,7 @@ minetest.register_abm({
     local sp2 = vector.add(pos, mushroom_searchsize)
 
     local mushrooms = minetest.find_nodes_in_area(sp1, sp2, node.name)
-    if #mushrooms > 10 then return end
+    if #mushrooms > 6 then return end
 
     local nodes = minetest.find_nodes_in_area_under_air(sp1, sp2, "group:soil")
     local index = math.random(1, #nodes -1)

@@ -60,20 +60,20 @@ function pmb_trees.register_tree_schematic(kind, name)
 end
 
 -- OAK
-pmb_trees.register_tree_schematic("oak", "oak_0")
-pmb_trees.register_tree_schematic("oak", "oak_1")
-pmb_trees.register_tree_schematic("oak", "oak_2")
-pmb_trees.register_tree_schematic("oak", "oak_huge_0")
+pmb_trees.register_tree_schematic("tree_oak", "oak_0")
+pmb_trees.register_tree_schematic("tree_oak", "oak_1")
+pmb_trees.register_tree_schematic("tree_oak", "oak_2")
+pmb_trees.register_tree_schematic("tree_oak", "oak_huge_0")
 
 -- ASH
-pmb_trees.register_tree_schematic("ash", "ash_0")
-pmb_trees.register_tree_schematic("ash", "ash_1")
-pmb_trees.register_tree_schematic("ash", "ash_2")
+pmb_trees.register_tree_schematic("tree_ash", "ash_0")
+pmb_trees.register_tree_schematic("tree_ash", "ash_1")
+pmb_trees.register_tree_schematic("tree_ash", "ash_2")
 
 -- SPRUCE
-pmb_trees.register_tree_schematic("spruce", "spruce_1")
-pmb_trees.register_tree_schematic("spruce", "spruce_2")
-pmb_trees.register_tree_schematic("spruce", "spruce_3")
+pmb_trees.register_tree_schematic("tree_spruce", "spruce_1")
+pmb_trees.register_tree_schematic("tree_spruce", "spruce_2")
+pmb_trees.register_tree_schematic("tree_spruce", "spruce_3")
 
 
 
