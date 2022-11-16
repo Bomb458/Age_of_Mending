@@ -103,7 +103,7 @@ pmb_lantern.entity.on_death = function(self, no_drop)
     self.object:remove()
 end
 
-pmb_lantern.entity.max_use_time = 30
+pmb_lantern.entity.max_use_time = 300
 pmb_lantern.entity.wear_per_sec = 65535 / pmb_lantern.entity.max_use_time
 -- warn the player 5 sec before fuel runs out
 pmb_lantern.entity.wear_warn_level = (pmb_lantern.entity.max_use_time - 5) * pmb_lantern.entity.wear_per_sec
