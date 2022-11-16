@@ -48,6 +48,7 @@ local function get_shell()
     can_sprint = true,
     creative = false,
     height = 1.7,
+    eye_offset = vector.new(),
     hud_effect = {},
     head_node = false,
     nodes = {
@@ -85,6 +86,8 @@ function player_info.on_step(dtime)
     if not player_info.p[name] then player_info.p[name] = get_shell() end
     player_info.controls_on_step(player, dtime)
     player_info.positions_on_step(player, dtime)
+    player_info.p[name].eye_offset = player:get_eye_offset()
+    player_info.p[name].eye_offset = vector.offset(vector.multiply(player_info.p[name].eye_offset, 0.1), 0, 1.7, 0)
   end
 end
 

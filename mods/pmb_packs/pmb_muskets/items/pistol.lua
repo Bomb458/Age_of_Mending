@@ -36,10 +36,10 @@ local function use_musket(itemstack, user)
         dir = vector.offset(dir, (math.random()*d)-(d/2), (math.random()*d)-(d/2), (math.random()*d)-(d/2))
     end
     local pos = user:get_pos()
-    -- local ct = player_info.get(user)
-    -- if ct and ct.ctrl.sneak then return itemstack end
 
-    pos = vector.offset(pos, 0, 1.5, 0)
+    local ct = player_info and player_info.get(user)
+
+    pos = vector.add(pos, ct.eye_offset or vector.new(0, 1.75, 0))
     -- pos = vector.add(pos, dir)
     local yawoffset = minetest.yaw_to_dir(user:get_look_yaw() - math.pi * 1.2)
     yawoffset = vector.multiply(yawoffset, 0.2)
