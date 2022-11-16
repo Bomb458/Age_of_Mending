@@ -119,7 +119,7 @@ minetest.register_tool("pmb_muskets:pistol_loaded", {
         visual_size = {x=0.12, y=0.12, z=0.12},
     },
 })
-minetest.get_item_group(content_id)
+
 if pmb_vars.technology_level >= 4 then
     local m = "group:planks"
     local b = "group:item_iron_bar"
