@@ -21,7 +21,8 @@ local function save_spawn_data()
 end
 local function load_spawn_data()
     local file = io.open(save_path..DIR_DELIM.."pmb_spawn.txt", "r")
-    local data = file:read("a")
+    local data = minetest.deserialize(file:read("a"), true)
+    minetest.log(dump(data))
     file:close()
     for key, val in pairs(world_data) do
         world_data[key] = data[key] or world_data[key]
@@ -33,7 +34,7 @@ function pmb_spawn.set_spawn(pos)
     save_spawn_data()
 end
 function pmb_spawn.set_spawn_for(player, pos)
-    world_data.players[player:get_player_name()] = vector.copy(pos)
+    world_data.players[player:get_player_name()] = (pos and vector.copy(pos)) or nil
     save_spawn_data()
 end
 
@@ -60,8 +61,16 @@ minetest.register_chatcommand("spawn", {
             if player then
                 local p = player:get_pos()
                 pmb_spawn.set_spawn_for(player, p)
-                return true, S("Set "..parse[2].."'s spawn to x"..p.x..", y"..p.y..", z"..p.z)
+                return true, S("Set "..parse[2].."'s spawn to x"..p.x..", y"..p.y..", z"..p.z..".")
             end
+        elseif parse[1] == "clearplayer" then
+            player = minetest.get_player_by_name(parse[2])
+            if player then
+                pmb_spawn.set_spawn_for(player, nil)
+                return true, S("Removed "..parse[2].."'s spawn; they will now respawn at worldspawn.")
+            end
+        elseif param == "" then
+            pmb_spawn.respawn_player(player)
         end
         return false, S("Error: Invalid. Use /spawn set or /spawn setplayer myname")
     end
@@ -69,18 +78,24 @@ minetest.register_chatcommand("spawn", {
 
 -- make this find a nearby location instead of a fixed one eventually
 function pmb_spawn.get_spawn_pos(player)
+    local name = player:get_player_name()
+    if world_data.players[name] then
+        return world_data.players[name]
+    end
     if world_data.spawn_pos then
         return world_data.spawn_pos
     end
     return false
 end
 
-minetest.register_on_respawnplayer(function(player)
+function pmb_spawn.respawn_player(player)
     local r = pmb_spawn.get_spawn_pos(player)
     if r then
         player:set_pos(r)
         return true
     else return false end
-end)
+end
+
+minetest.register_on_respawnplayer(pmb_spawn.respawn_player)
 
 load_spawn_data()
