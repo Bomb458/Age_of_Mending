@@ -142,6 +142,7 @@ minetest.register_abm({
     interval = 1,
     chance = 100000,
     action = function(pos, node, active_object_count, active_object_count_wider)
+        pmb_util.did_abm("mob spawn")
         if not me.enabled then return false end
         local ground = me.find_ground_at(pos)
         if not ground then return false end

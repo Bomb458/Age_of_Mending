@@ -117,10 +117,11 @@ minetest.register_node('pmb_underworld:arlior_mushroom_blue', {
 -- grow mushrooms
 local mushroom_searchsize = vector.new(3,1,3)
 minetest.register_abm({
-  nodenames = {'pmb_underworld:arlior_mushroom_blue'},
-  interval = 20.0,
-  chance = 10,
-  action = function(pos, node, active_object_count, active_object_count_wider)
+    nodenames = {'pmb_underworld:arlior_mushroom_blue'},
+    interval = 20.0,
+    chance = 10,
+    action = function(pos, node, active_object_count, active_object_count_wider)
+        pmb_util.did_abm("crop")
         local light = minetest.get_node_light(pos, 0.5)
         if light < 9 then return false end
 

@@ -36,46 +36,10 @@ function pmb_muskets.do_smoke_particles(p, n, dir, size, dist)
     end
 end
 
-
-minetest.register_node("pmb_muskets:muzzleflash_node", {
-    description = "Muzzle Flash",
-    groups = { item_underworld_fog = 1, underworld = 1, solid = 0, suffocates = 0 },
-    tiles = {"pmb_underworld_fog.png^[colorize:#ffaa6605:255"},
-    use_texture_alpha = "blend",
-    -- drawtype = 'liquid',
-    paramtype = 'light',
-    drawtype = "airlike",
-    floodable = true,
-    pointable = false,
-    -- move_resistance = 1,
-    walkable = false,
-    buildable_to = true,
-    drop = "",
-    light_source = 14,
-    on_construct = function(p)
-        minetest.after(0.1, function(pos)
-            local node = minetest.get_node(pos)
-            if node.name == "pmb_muskets:muzzleflash_node" then
-                minetest.dig_node(pos)
-            end
-        end, p)
-    end
-})
-
-minetest.register_abm({
-    nodenames = {"pmb_muskets:muzzleflash_node"},
-    interval = 1.0,
-    chance = 2,
-    action = function(pos, node, active_object_count, active_object_count_wider)
-        minetest.dig_node(pos)
-    end
-})
-
-local tex = "pmb_muskets_shot.png"
 minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
 	physical = false,
 	timer = 0,
-	textures = {tex, tex, tex, tex, tex, tex,},
+	textures = {"pmb_muskets_shot.png"},
     visual = "sprite",
 	visual_size = {x=0.5, y=0.5},
 	collisionbox = {-0.2, -0.2, -0.2, 0.2, 0.2, 0.2,},
@@ -108,12 +72,10 @@ minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
         -- local ray = minetest.raycast(vector.add(pos), pos, true, false)
         local obj
         for pointed_thing in ray do
-            local used_up = false
             if pointed_thing.type == "node" then
                 collided = true
                 pos = pointed_thing.intersection_point
                 self.object:set_pos(pos)
-                used_up = true
                 break
             elseif pointed_thing.type == "object" and pointed_thing.ref ~= self._shooter then
                 obj = pointed_thing.ref
@@ -138,7 +100,7 @@ minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
 
         if self.timer > self._lifetime then self.object:remove() self._removed = false end
         if collided and not self._removed then
-            pmb_muskets.do_particles(pos, 40)
+            pmb_muskets.do_particles(pos, 10)
             pmb_muskets.do_smoke_particles(pos, 10, vector.normalize(vector.multiply(vel, -2)))
             -- minetest.log("hit "..pos.x)
             minetest.sound_play(("pmb_muskets_hit_ricochet"), {
@@ -147,8 +109,9 @@ minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
                 max_hear_distance = 20,
                 pitch = (math.random()*0.1) + 0.90
             })
-            self.object:remove()
             self._removed = true
+            self.object:remove()
+            return
         end
         self._last_pos = self.object:get_pos()
     end

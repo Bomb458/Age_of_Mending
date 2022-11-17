@@ -50,6 +50,7 @@ minetest.register_abm({
   interval = 10.0,
   chance = 50,
   action = function(pos, node, active_object_count, active_object_count_wider)
+    pmb_util.did_abm("mushroom")
 
     local light = minetest.get_node_light(pos, 0.5)
     if light > 8 then return false end

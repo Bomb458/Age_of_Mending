@@ -76,35 +76,6 @@ if true then
     })
 end
 
-
-
-minetest.register_node("pmb_underworld:cortite_orb_light_node", {
-    description = "Orb Light",
-    groups = { item_underworld_fog = 1, underworld = 1, solid = 0, suffocates = 0 },
-    tiles = {"pmb_underworld_fog.png^[colorize:#ffaa6605:255"},
-    use_texture_alpha = "blend",
-    -- drawtype = 'liquid',
-    paramtype = 'light',
-    drawtype = "airlike",
-    floodable = true,
-    pointable = false,
-    -- move_resistance = 1,
-    walkable = false,
-    buildable_to = true,
-    drop = "",
-    light_source = 14,
-})
-
-minetest.register_abm({
-    nodenames = {"pmb_underworld:cortite_orb_light_node"},
-    interval = 1.0,
-    chance = 2,
-    action = function(pos, node, active_object_count, active_object_count_wider)
-      minetest.dig_node(pos)
-    end
-})
-
-
 local function do_particles(self, n)
     local pos = self.object:get_pos()
     local va = 0.5

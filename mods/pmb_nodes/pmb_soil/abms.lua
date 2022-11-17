@@ -38,24 +38,19 @@ end
 minetest.register_abm({
     nodenames = {"group:spreads_to_dirt"},
     neighbors = {"group:grass_can_grow"},
-    interval = 10.0 * tmult,
-    chance = 50,
+    interval = 10.0,
+    chance = 200,
     action = function(pos, node, node_type_replace)
+        pmb_util.did_abm("grass spread")
         return pmb_soil.spread_from(pos, node.name, "dirt", "group:grass_can_grow")
     end
 })
 
 minetest.register_abm({
     nodenames = {n.grass},
-    interval = 2,
-    chance = 50,
-    action = function(pos, node, active_object_count, active_object_count_wider)
-        local abovenode = minetest.get_node(vector.offset(pos, 0, 1, 0))
-        if (abovenode.name ~= "air") and minetest.get_item_group(abovenode.name, 'full_solid') > 0 then
-            node.name = n.dirt
-            minetest.set_node(pos, node)
-        end
-    end
+    interval = 10,
+    chance = 1000,
+    action = pmb_soil.check_for_grass_suffocate
 })
 
 minetest.register_abm({
@@ -63,6 +58,7 @@ minetest.register_abm({
     interval = 30,
     chance = 30,
     action = function(pos, node, active_object_count, active_object_count_wider)
+        pmb_util.did_abm("grass spread")
         local belownode = minetest.get_node(vector.offset(pos, 0, -1, 0))
         if belownode.name == "pmb_soil:dirt_with_grass" then
             belownode.name = "pmb_soil:dirt"

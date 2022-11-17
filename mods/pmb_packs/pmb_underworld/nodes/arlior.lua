@@ -49,6 +49,7 @@ minetest.register_abm({
     interval = 2,
     chance = 50,
     action = function(pos, node, active_object_count, active_object_count_wider)
+        pmb_util.did_abm("grass spread")
         local abovenode = minetest.get_node(vector.offset(pos, 0, 1, 0))
         if (abovenode.name ~= "air") and minetest.get_item_group(abovenode.name, 'full_solid') > 0 then
             node.name = "pmb_underworld:arlior"

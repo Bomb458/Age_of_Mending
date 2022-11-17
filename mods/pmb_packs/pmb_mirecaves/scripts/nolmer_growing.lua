@@ -29,6 +29,7 @@ local function is_air_above(pos, limit)
   end
 
 local function grow_nolmer(pos, node, active_object_count, active_object_count_wider)
+  pmb_util.did_abm("crop")
     if is_air_above(pos, 6) then
         minetest.place_schematic(pos, get_variant(), "random", nil, false, {place_center_x=true, place_center_z=true})
     end

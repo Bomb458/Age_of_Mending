@@ -103,6 +103,7 @@ register_potato("potato_")
 
 
 local function grow_potato(pos, node, active_object_count, active_object_count_wider)
+    pmb_util.did_abm("crop")
     local light = minetest.get_node_light(pos, 0.5)
     if light > 8 then
         local next_stage = minetest.registered_nodes[node.name]._growth_stage + 1

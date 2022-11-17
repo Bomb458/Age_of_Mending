@@ -3,6 +3,7 @@ pmb_cooking.node_sounds = {}
 local node_sounds = pmb_cooking.node_sounds
 
 function pmb_cooking.do_node_sound(pos, node, sound)
+  pmb_util.did_abm("node effect")
   local index = tostring(pos)
   if (not node_sounds[index]) or node_sounds[index].timer > 10 then
     node_sounds[index] = {handle = 0, timer = 0}

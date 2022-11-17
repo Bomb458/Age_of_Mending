@@ -51,6 +51,7 @@ minetest.register_abm({
   interval = 1.0,
   chance = 1,
   action = function(pos)
+    pmb_util.did_abm("node effect")
     for i=0, 4 do
       minetest.add_particle({
         pos = vector.offset(pos, math.random()-0.5, math.random(), math.random()-0.5),

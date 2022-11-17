@@ -43,8 +43,7 @@ local function use_musket(itemstack, user)
     local yawoffset = minetest.yaw_to_dir(user:get_look_yaw() - math.pi * 1.2)
     yawoffset = vector.multiply(yawoffset, 0.2)
     local bullet_pos = vector.add(pos, yawoffset)
-    local object = minetest.add_entity(bullet_pos, "pmb_muskets:musket_shot_ENTITY")
-    local ent = object:get_luaentity()
+    local ent = minetest.add_entity(bullet_pos, "pmb_muskets:musket_shot_ENTITY"):get_luaentity()
     ent._shooter = user
     ent._damage = {fleshy = 18, cracky = 4, }
     ent._dir = dir
@@ -59,7 +58,7 @@ local function use_musket(itemstack, user)
     })
     minetest.sound_play(("pmb_muskets_pistol"), {
         gain = 1.5,
-        pos = object:get_pos(),
+        pos = bullet_pos,
         object = user,
         pitch = (math.random()*0.1) + 1.9
     })
@@ -70,7 +69,8 @@ local function use_musket(itemstack, user)
     pmb_muskets.do_particles(particle_pos, 10)
     local flashnode = minetest.get_node(bullet_pos)
     if flashnode.name == "air" then
-        minetest.set_node(bullet_pos, {name="pmb_muskets:muzzleflash_node"})
+        minetest.set_node(bullet_pos, {name="pmb_util:light_node_14"})
+        minetest.get_node_timer(bullet_pos):set(1,0.8)
     end
     return itemstack
 end

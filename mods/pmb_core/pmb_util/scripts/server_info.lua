@@ -14,7 +14,8 @@ minetest.register_chatcommand("serverinfo", {
 	func = function(name, param)
         local player = minetest.get_player_by_name(name)
 		local parse = string.split(param, " ")
-        return true, "Server step avg\n"..tostring(serverinfo.dtimeavg)
+		pmb_util.get_abm_calls()
+        return true, ("  Server step avg\n"..tostring(serverinfo.dtimeavg))
 	end
 })
 

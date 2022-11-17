@@ -224,30 +224,20 @@ minetest.register_node('pmb_wood:hot_coals', {
   },
   sounds = pmb_sounds.default_stone(),
   light_source = 6,
-})
-
--- cool down hot coals or heat them up
-minetest.register_abm({
-  nodenames = {"pmb_wood:hot_coals"},
-  neighbours = {"air"},
-  interval = 3.0,
-  chance = 10,
-  action = function(pos, node)
+  on_timer = function(pos, time)
     local above = minetest.get_node(vector.offset(pos, 0, 1, 0))
-    if minetest.get_item_group(above.name, "fire") == 0 then
+    if minetest.get_item_group(above.name, "fire") == 0
+    and not minetest.find_node_near(pos, 2, "group:spreads_fire") then
       minetest.swap_node(pos, {name="pmb_wood:charcoal_block"})
+      minetest.get_node_timer(pos):stop()
+    else
+      minetest.get_node_timer(pos):set(10,0)
     end
   end,
-})
-
-minetest.register_abm({
-  nodenames = {"pmb_wood:charcoal_block"},
-  -- neighbours = {"pmb_stone:bedrock"},
-  interval = 3.0,
-  chance = 10,
-  action = function(pos, node)
-    local n = minetest.find_node_near(pos, 1, "group:spreads_fire")
-    if not n then return false end
-    minetest.swap_node(pos, {name="pmb_wood:hot_coals"})
+  on_construct = function(pos)
+    minetest.get_node_timer(pos):start(5)
+  end,
+  _on_node_update = function(pos)
+    minetest.get_node_timer(pos):start(5)
   end,
 })

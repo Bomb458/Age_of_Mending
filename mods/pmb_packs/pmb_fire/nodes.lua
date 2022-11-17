@@ -44,6 +44,7 @@ minetest.register_node('pmb_fire:fire', {
 
 
 function pmb_fire.spread(pos, node)
+  pmb_util.did_abm("sapling")
   if math.random() < 0.1
   or (minetest.find_node_near(pos, 0.5, {"group:fire"}) and math.random() < 0.9) then -- random chance to go out
     minetest.dig_node(pos)
@@ -73,8 +74,8 @@ end
 minetest.register_abm({
   nodenames = {"group:spreads_fire"},
   neighbours = {"group:flammable"},
-  interval = 1.0,
-  chance = 10,
+  interval = 5.0,
+  chance = 100,
   action = pmb_fire.spread,
 })
 
@@ -82,9 +83,10 @@ minetest.register_abm({
 minetest.register_abm({
   nodenames = {"pmb_fire:fire"},
   neighbours = {"group:flammable"},
-  interval = 1.0,
-  chance = 20,
+  interval = 5.0,
+  chance = 60,
   action = function(pos, node)
+    pmb_util.did_abm("fire")
     local below = minetest.get_node(vector.offset(pos, 0, -1, 0))
     local is_above_flammable = (minetest.get_item_group(below.name, "flammable") ~= 0)
     if not is_above_flammable then
