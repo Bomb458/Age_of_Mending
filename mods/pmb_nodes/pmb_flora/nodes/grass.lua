@@ -36,3 +36,4 @@ end
 register_grass("grass_0", {"pmb_grass_0.png"})
 register_grass("grass_1", {"pmb_grass_1.png"})
 register_grass("grass_2", {"pmb_grass_2.png"})
+register_grass("grass_3", {"pmb_grass_3.png"})

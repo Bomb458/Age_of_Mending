@@ -28,7 +28,7 @@ pmb_biomes.register_biome({
 
   heat_point = 66,
   humidity_point = 62,
-}, {"forest", "oak", "overworld"})
+}, {"forest", "oak", "overworld", "mushrooms"})
 
 -------------------------------
 --------- DECORATIONS ---------
@@ -36,7 +36,31 @@ pmb_biomes.register_biome({
 
 local sch = pmb_sch.get_schematic_path
 
+-- FOREST GRASS
+minetest.register_ore({
+  ore_type	= "blob",
+  ore		    = "pmb_soil:forest_grass",
+  wherein		= {"pmb_soil:forest_dirt"},
+  clust_scarcity	= 150,
+  clust_num_ores	= 5,
+  clust_size	= 6,
+  y_max = alt_max,
+  y_min = sealevel,
+  noise_params = {
+    offset  = 0.3,
+    scale   = 0.1,
+    spread  = {x=50, y=50, z=50},
+    seed    = 12345,
+    octaves = 3,
+    persist = 0.6,
+    lacunarity = 2,
+    flags = "defaults",
+  },
+  biomes = {this_biome},
+})
 
+
+if true then
 -- lots of bunched up trees
 minetest.register_decoration({
   deco_type = "schematic",
@@ -85,7 +109,48 @@ minetest.register_decoration({
   deco_type = "schematic",
   place_on = {"group:soil"},
   sidelen = 80,
-  fill_ratio = 0.002,
+  fill_ratio = 0.007,
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_huge_1"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+-- GIANT oaks
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.005,
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_huge_2"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+  place_offset_y = -0
+})
+-- really huge tree
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.004,
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_huge_1"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+  place_offset_y = -5
+})
+-- GIANT oaks
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.007,
   biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
@@ -93,69 +158,12 @@ minetest.register_decoration({
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
--- GIANT oaks
-minetest.register_decoration({
-  deco_type = "schematic",
-  place_on = {"group:soil"},
-  sidelen = 80,
-  fill_ratio = 0.002,
-  biomes = {this_biome},
-  y_max = alt_max,
-  y_min = sealevel,
-  schematic = sch("tree_oak_huge_2"),
-  flags = "place_center_x, place_center_z",
-  rotation = "random",
-  place_offset_y = -0
-})
--- GIANT oaks
-minetest.register_decoration({
-  deco_type = "schematic",
-  place_on = {"group:soil"},
-  sidelen = 80,
-  fill_ratio = 0.002,
-  biomes = {this_biome},
-  y_max = alt_max,
-  y_min = sealevel,
-  schematic = sch("tree_oak_huge_2"),
-  flags = "place_center_x, place_center_z",
-  rotation = "random",
-  place_offset_y = -3
-})
--- really huge tree
-minetest.register_decoration({
-  deco_type = "schematic",
-  place_on = {"group:soil"},
-  sidelen = 80,
-  fill_ratio = 0.002,
-  biomes = {this_biome},
-  y_max = alt_max,
-  y_min = sealevel,
-  schematic = sch("tree_oak_huge_1"),
-  flags = "place_center_x, place_center_z, force_placement",
-  rotation = "random",
-  place_offset_y = -0
-})
--- really huge tree
-minetest.register_decoration({
-  deco_type = "schematic",
-  place_on = {"group:soil"},
-  sidelen = 80,
-  fill_ratio = 0.002,
-  biomes = {this_biome},
-  y_max = alt_max,
-  y_min = sealevel,
-  schematic = sch("tree_oak_huge_1"),
-  flags = "place_center_x, place_center_z, force_placement",
-  rotation = "random",
-  place_offset_y = -5
-})
-
 -- smaller trees
 minetest.register_decoration({
   deco_type = "schematic",
   place_on = {"group:soil"},
   sidelen = 80,
-  fill_ratio = 0.02,
+  fill_ratio = 0.002,
   biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
@@ -169,7 +177,7 @@ minetest.register_decoration({
   deco_type = "schematic",
   place_on = {"group:soil"},
   sidelen = 80,
-  fill_ratio = 0.02,
+  fill_ratio = 0.01,
   biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
@@ -178,54 +186,6 @@ minetest.register_decoration({
   rotation = "random",
   place_offset_y = 0
 })
-
-
-
--- FOREST GRASS
-minetest.register_ore({
-  ore_type	= "blob",
-  ore		    = "pmb_soil:forest_grass",
-  wherein		= {"pmb_soil:forest_dirt"},
-  clust_scarcity	= 150,
-  clust_num_ores	= 5,
-  clust_size	= 7,
-  y_max = alt_max,
-  y_min = sealevel,
-  noise_params = {
-    offset  = 0,
-    scale   = 1,
-    spread  = {x=250, y=250, z=250},
-    seed    = 12345,
-    octaves = 3,
-    persist = 0.6,
-    lacunarity = 2,
-    flags = "defaults",
-  },
-  biomes = {this_biome},
-})
-
-minetest.register_ore({
-  ore_type	= "scatter",
-  ore		    = "pmb_soil:forest_grass",
-  wherein		= {"pmb_soil:dirt_with_grass"},
-  clust_scarcity	= 350,
-  clust_num_ores	= 40,
-  clust_size	= 7,
-  y_max = alt_max,
-  y_min = sealevel,
-  noise_params = {
-    offset  = 0,
-    scale   = 1,
-    spread  = {x=250, y=250, z=250},
-    seed    = 12345,
-    octaves = 3,
-    persist = 0.6,
-    lacunarity = 2,
-    flags = "defaults",
-  },
-  biomes = {this_biome},
-})
-
 
 -- lots of bunched up trees
 minetest.register_decoration({
@@ -248,3 +208,5 @@ minetest.register_decoration({
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
+
+end

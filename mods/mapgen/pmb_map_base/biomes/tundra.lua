@@ -27,12 +27,39 @@ pmb_biomes.register_biome({
 
   -- TODO: more calculated mapgen, less magic numbers
   y_max = alt_max,
-  y_min = sealevel - 5,
+  y_min = sealevel + 1,
   vertical_blend = 1,
 
   heat_point = 30,
   humidity_point = 30,
 }, {"cold", "ash", "overworld"})
+
+
+-- also register a lower version
+pmb_biomes.register_biome({
+  name = this_biome.."_shore",
+
+  node_top = 'pmb_soil:sand',
+  depth_top = 1,
+
+  node_filler = 'pmb_soil:sand',
+  depth_filler = 2,
+
+  node_riverbed = 'pmb_soil:sand',
+  depth_riverbed = 3,
+
+  -- node_water_top = "pmb_soil:snow",
+  -- depth_water_top = 1,
+
+
+  -- TODO: more calculated mapgen, less magic numbers
+  y_max = sealevel,
+  y_min = sealevel - 10,
+  vertical_blend = 1,
+
+  heat_point = 30,
+  humidity_point = 30,
+}, {"cold", "ash", "overworld", "shore"})
 
 -------------------------------
 --------- DECORATIONS ---------

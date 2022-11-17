@@ -24,11 +24,11 @@ pmb_biomes.register_biome({
   -- TODO: more calculated mapgen, less magic numbers
   y_max = sealevel + 120,
   y_min = sealevel,
-  vertical_blend = 9,
+  vertical_blend = 2,
 
   heat_point = 40,
   humidity_point = 50,
-}, {"light_scrub", "ash", "ruin", "overworld"})
+}, {"light_scrub", "ash", "ruin", "overworld", "shore"})
 
 -------------------------------
 --------- DECORATIONS ---------
@@ -37,6 +37,95 @@ pmb_biomes.register_biome({
 local sch = pmb_sch.get_schematic_path
 
 
+-- ORES
+
+minetest.register_ore({
+  ore_type	= "blob",
+  ore		    = "pmb_stone:cobble",
+  wherein		= {"group:soil"},
+  clust_scarcity	= 350,
+  clust_num_ores	= 40,
+  clust_size	= 5,
+  y_max = alt_max,
+  y_min = sealevel,
+  noise_params = {
+    offset  = 0.01,
+    scale   = 1,
+    spread  = {x=250, y=250, z=250},
+    seed    = 12345,
+    octaves = 3,
+    persist = 0.6,
+    lacunarity = 2,
+    flags = "defaults",
+  },
+  biomes = {this_biome},
+})
+minetest.register_ore({
+  ore_type	= "scatter",
+  ore		    = "pmb_stone:cobble",
+  wherein		= {"group:soil"},
+  clust_scarcity	= 350,
+  clust_num_ores	= 40,
+  clust_size	= 5,
+  y_max = alt_max,
+  y_min = sealevel,
+  biomes = {this_biome},
+})
+minetest.register_ore({
+  ore_type	= "blob",
+  ore		    = "pmb_stone:stone",
+  wherein		= {"group:soil"},
+  clust_scarcity	= 350,
+  clust_num_ores	= 40,
+  clust_size	= 5,
+  y_max = alt_max,
+  y_min = sealevel,
+  noise_params = {
+    offset  = 0.01,
+    scale   = 1,
+    spread  = {x=20, y=250, z=20},
+    seed    = 67576,
+    octaves = 3,
+    persist = 0.6,
+    lacunarity = 2,
+    flags = "defaults",
+  },
+  biomes = {this_biome},
+})
+
+
+minetest.register_ore({
+  ore_type	= "blob",
+  ore		    = "pmb_soil:forest_grass",
+  wherein		= {"pmb_soil:forest_dirt"},
+  clust_scarcity	= 350,
+  clust_num_ores	= 40,
+  clust_size	= 5,
+  y_max = alt_max,
+  y_min = sealevel,
+  noise_params = {
+    offset  = 0.01,
+    scale   = 1,
+    spread  = {x=20, y=250, z=20},
+    seed    = 453,
+    octaves = 3,
+    persist = 0.6,
+    lacunarity = 2,
+    flags = "defaults",
+  },
+  biomes = {this_biome},
+})
+minetest.register_ore({
+  ore_type	= "scatter",
+  ore		    = "pmb_soil:forest_grass",
+  wherein		= {"pmb_soil:forest_dirt"},
+  clust_scarcity	= 350,
+  clust_num_ores	= 40,
+  clust_size	= 5,
+  y_max = alt_max,
+  y_min = sealevel,
+  biomes = {this_biome},
+})
 
 -- trees
 if true then
@@ -130,97 +219,3 @@ if true then
 end
 
 
-
--- ORES
-
-
-
-
-
-minetest.register_ore({
-  ore_type	= "blob",
-  ore		    = "pmb_stone:cobble",
-  wherein		= {"group:soil"},
-  clust_scarcity	= 350,
-  clust_num_ores	= 40,
-  clust_size	= 5,
-  y_max = alt_max,
-  y_min = sealevel,
-  noise_params = {
-    offset  = 0.01,
-    scale   = 1,
-    spread  = {x=250, y=250, z=250},
-    seed    = 12345,
-    octaves = 3,
-    persist = 0.6,
-    lacunarity = 2,
-    flags = "defaults",
-  },
-  biomes = {this_biome},
-})
-minetest.register_ore({
-  ore_type	= "scatter",
-  ore		    = "pmb_stone:cobble",
-  wherein		= {"group:soil"},
-  clust_scarcity	= 350,
-  clust_num_ores	= 40,
-  clust_size	= 5,
-  y_max = alt_max,
-  y_min = sealevel,
-  biomes = {this_biome},
-})
-minetest.register_ore({
-  ore_type	= "blob",
-  ore		    = "pmb_stone:stone",
-  wherein		= {"group:soil"},
-  clust_scarcity	= 350,
-  clust_num_ores	= 40,
-  clust_size	= 5,
-  y_max = alt_max,
-  y_min = sealevel,
-  noise_params = {
-    offset  = 0.01,
-    scale   = 1,
-    spread  = {x=20, y=250, z=20},
-    seed    = 67576,
-    octaves = 3,
-    persist = 0.6,
-    lacunarity = 2,
-    flags = "defaults",
-  },
-  biomes = {this_biome},
-})
-
-
-minetest.register_ore({
-  ore_type	= "blob",
-  ore		    = "pmb_soil:forest_grass",
-  wherein		= {"pmb_soil:forest_dirt"},
-  clust_scarcity	= 350,
-  clust_num_ores	= 40,
-  clust_size	= 5,
-  y_max = alt_max,
-  y_min = sealevel,
-  noise_params = {
-    offset  = 0.01,
-    scale   = 1,
-    spread  = {x=20, y=250, z=20},
-    seed    = 453,
-    octaves = 3,
-    persist = 0.6,
-    lacunarity = 2,
-    flags = "defaults",
-  },
-  biomes = {this_biome},
-})
-minetest.register_ore({
-  ore_type	= "scatter",
-  ore		    = "pmb_soil:forest_grass",
-  wherein		= {"pmb_soil:forest_dirt"},
-  clust_scarcity	= 350,
-  clust_num_ores	= 40,
-  clust_size	= 5,
-  y_max = alt_max,
-  y_min = sealevel,
-  biomes = {this_biome},
-})

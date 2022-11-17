@@ -28,7 +28,7 @@ pmb_biomes.register_biome({
 
   heat_point = 35,
   humidity_point = 50,
-}, {"forest", "ash", "overworld"})
+}, {"forest", "ash", "overworld", "mushrooms"})
 
 -------------------------------
 --------- DECORATIONS ---------
@@ -43,31 +43,48 @@ minetest.register_ore({
   ore_type	= "blob",
   ore		    = "pmb_soil:forest_grass",
   wherein		= {"pmb_soil:forest_dirt"},
-  clust_scarcity	= 1250,
-  clust_num_ores	= 5,
-  clust_size	= 13,
+  clust_scarcity	= 200,
+  clust_num_ores	= 6,
+  clust_size	= 5,
+  noise_params = {
+    offset = -0.05,
+    scale = 1,
+    spread = {x = 80, y = 80, z = 80},
+    seed = 64758,
+    octaves = 2,
+    persistence = 0.2,
+    lacunarity = 2.0,
+  },
   y_max = alt_max,
   y_min = sealevel,
   biomes = {this_biome},
 })
 
--- FOREST GRASS
-minetest.register_ore({
-  ore_type	= "blob",
-  ore		    = "pmb_soil:forest_dirt",
-  wherein		= {"pmb_soil:forest_grass"},
-  clust_scarcity	= 50,
-  clust_num_ores	= 5,
-  clust_size	= 3,
+
+
+
+if true then
+-- HUGE ASH
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  noise_params = {
+    offset = 0.004,
+    scale = 0.004,
+    spread = {x = 10, y = 10, z = 10},
+    seed = 4535,
+    octaves = 3,
+    persistence = 0.2,
+    lacunarity = 2.0,
+  },
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
-  biomes = {this_biome},
+  schematic = sch("tree_ash_huge_0"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
 })
-
-
-
-
-
 -- GIANT ash
 minetest.register_decoration({
   deco_type = "schematic",
@@ -168,27 +185,6 @@ minetest.register_decoration({
   rotation = "random",
 })
 
--- HUGE ASH
-minetest.register_decoration({
-  deco_type = "schematic",
-  place_on = {"group:soil"},
-  sidelen = 80,
-  noise_params = {
-    offset = 0.004,
-    scale = 0.004,
-    spread = {x = 10, y = 10, z = 10},
-    seed = 4535,
-    octaves = 3,
-    persistence = 0.2,
-    lacunarity = 2.0,
-  },
-  biomes = {this_biome},
-  y_max = alt_max,
-  y_min = sealevel,
-  schematic = sch("tree_ash_huge_0"),
-  flags = "place_center_x, place_center_z",
-  rotation = "random",
-})
 -- oaks
 minetest.register_decoration({
   deco_type = "schematic",
@@ -233,3 +229,4 @@ minetest.register_decoration({
   place_offset_y = 1,
 })
 
+end

@@ -28,7 +28,7 @@ pmb_biomes.register_biome({
 
   heat_point = 45,
   humidity_point = 62,
-}, {"forest", "oak", "overworld"})
+}, {"forest", "oak", "overworld", "mushrooms"})
 
 -------------------------------
 --------- DECORATIONS ---------
@@ -42,9 +42,18 @@ minetest.register_ore({
   ore_type	= "blob",
   ore		    = "pmb_soil:forest_dirt",
   wherein		= {"pmb_soil:dirt_with_grass"},
-  clust_scarcity	= 1250,
-  clust_num_ores	= 5,
-  clust_size	= 13,
+  clust_scarcity	= 200,
+  clust_num_ores	= 6,
+  clust_size	= 7,
+  noise_params = {
+    offset = -0.05,
+    scale = 1,
+    spread = {x = 80, y = 80, z = 80},
+    seed = 64758,
+    octaves = 2,
+    persistence = 0.2,
+    lacunarity = 2.0,
+  },
   y_max = alt_max,
   y_min = sealevel,
   biomes = {this_biome},
@@ -55,22 +64,18 @@ minetest.register_ore({
   ore_type	= "blob",
   ore		    = "pmb_soil:forest_grass",
   wherein		= {"pmb_soil:forest_dirt"},
-  clust_scarcity	= 50,
-  clust_num_ores	= 5,
-  clust_size	= 3,
-  y_max = alt_max,
-  y_min = sealevel,
-  biomes = {this_biome},
-})
-
--- FOREST GRASS
-minetest.register_ore({
-  ore_type	= "blob",
-  ore		    = "pmb_soil:dirt_with_grass",
-  wherein		= {"pmb_soil:forest_dirt"},
-  clust_scarcity	= 50,
-  clust_num_ores	= 5,
-  clust_size	= 4,
+  clust_scarcity	= 200,
+  clust_num_ores	= 6,
+  clust_size	= 5,
+  noise_params = {
+    offset = -0.05,
+    scale = 1,
+    spread = {x = 80, y = 80, z = 80},
+    seed = 6534,
+    octaves = 2,
+    persistence = 0.2,
+    lacunarity = 2.0,
+  },
   y_max = alt_max,
   y_min = sealevel,
   biomes = {this_biome},
@@ -121,7 +126,7 @@ minetest.register_decoration({
   deco_type = "schematic",
   place_on = {"pmb_soil:forest_dirt"},
   sidelen = 80,
-  fill_ratio = 0.002,
+  fill_ratio = 0.004,
   biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
@@ -147,7 +152,7 @@ minetest.register_decoration({
   deco_type = "schematic",
   place_on = {"pmb_soil:forest_dirt"},
   sidelen = 80,
-  fill_ratio = 0.002,
+  fill_ratio = 0.003,
   biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,

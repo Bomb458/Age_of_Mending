@@ -26,7 +26,7 @@ pmb_biomes.register_biome({
 
     y_max = sealevel + 10,
     y_min = sealevel - 13,
-    vertical_blend = 2,
+    vertical_blend = 1,
 
     heat_point = 80,
     humidity_point = 50,
@@ -104,51 +104,3 @@ minetest.register_decoration({
     rotation = "random",
     place_offset_y = -2
 })
-minetest.register_decoration({
-    deco_type = "schematic",
-    place_on = {"pmb_soil:sand"},
-    sidelen = 80,
-    noise_params = {
-        offset      = 0,
-        scale       = 0.0065,
-        spread      = {x = 50, y = 50, z = 50},
-        seed        = 77,
-        octaves     = 3,
-        persistence = 0.2,
-        lacunarity  = 1.0,
-    },
-    biomes = {this_biome},
-    y_max = alt_max,
-    y_min = sealevel,
-    schematic = sch("tree_oak_huge_0"),
-    flags = "place_center_x, place_center_z",
-    rotation = "random",
-})
-
--- minetest.register_ore({
---     ore_type       = "stratum",
---     ore            = "pmb_soil:dirt",
---     wherein		   = {"pmb_soil:sand"},
---     y_min = alt_min,
---     y_max = alt_max,
---     clust_scarcity  = 1,
---     noise_params = {
---         offset      = 0,
---         scale       = 0,
---         spread      = {x = 50, y = 50, z = 50},
---         seed        = 77,
---         octaves     = 3,
---         persistence = 0.2,
---         lacunarity  = 1.0,
---     },
---     np_stratum_thickness = {
---         offset      = -70,
---         scale       = 100,
---         spread      = {x = 50, y = 50, z = 50},
---         seed        = 77,
---         octaves     = 3,
---         persistence = 0.2,
---         lacunarity  = 1.0,
---     },
---     biomes = {this_biome},
--- })

@@ -28,7 +28,7 @@ pmb_biomes.register_biome({
 
   heat_point = 52,
   humidity_point = 50,
-}, {"field", "overworld", "clearing"})
+}, {"field", "overworld", "clearing", "flowers"})
 
 -------------------------------
 --------- DECORATIONS ---------

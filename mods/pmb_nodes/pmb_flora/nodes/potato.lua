@@ -65,7 +65,7 @@ minetest.register_node("pmb_flora:potato_seeds", {
 })
 
 local function register_potato(node_name)
-    for i=1, 4 do
+    for i=0, 4 do
         local name = string.lower(node_name)
         local drop = (i == 4 and drops["full"]) or drops["partial"]
         local tiles = {"pmb_potato_" .. i .. ".png"}

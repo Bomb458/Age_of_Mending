@@ -26,7 +26,7 @@ pmb_biomes.register_biome({
 
   heat_point = 50,
   humidity_point = 70,
-}, {"ocean", "water", "overworld"})
+}, {"ocean", "water", "overworld", "shore"})
 
 
 

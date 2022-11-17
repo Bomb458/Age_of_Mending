@@ -76,9 +76,8 @@ minetest.register_node("pmb_flora:flax_seeds", {
   end,
 })
 
-local function register_flax(node_name)
-  for i=1, 4 do
-    local name = string.lower(node_name)
+local function register_flax()
+  for i=0, 4 do
     local drop = (i == 4 and drops["full"]) or drops["partial"]
     local tiles = {"pmb_flax_" .. i .. ".png"}
     local growing = ((i ~= 4) and i) or 0
@@ -111,8 +110,7 @@ local function register_flax(node_name)
 end
 
 -- 4 growth stages
-register_flax("flax_1")
-
+register_flax()
 
 
 local function grow_flax(pos, node, active_object_count, active_object_count_wider)

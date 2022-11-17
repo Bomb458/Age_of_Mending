@@ -11,21 +11,40 @@ minetest.register_ore({
   clust_scarcity	= 550,
   clust_num_ores	= 10,
   clust_size	= 5,
+  noise_params = {
+    offset = -0.05,
+    scale = 1,
+    spread = {x = 80, y = 80, z = 80},
+    seed = 64758,
+    octaves = 2,
+    persistence = 0.2,
+    lacunarity = 2.0,
+  },
   y_min		= alt_min,
   y_max		= alt_max,
   biomes = pmb_biomes.registered,
 })
--- minetest.register_ore({
---   ore_type	= "blob",
---   ore		    = "pmb_soil:clay",
---   wherein		= {"pmb_soil:sand"},
---   clust_scarcity	= 6550,
---   clust_num_ores	= 30,
---   clust_size	= 7,
---   y_min		= sealevel - 20,
---   y_max		= sealevel - 1,
---   biomes = pmb_biomes.registered,
--- })
+minetest.register_ore({
+  ore_type	= "blob",
+  ore		    = "pmb_soil:dirt",
+  wherein		= {"group:stone"},
+  clust_scarcity	= 550,
+  clust_num_ores	= 10,
+  clust_size	= 8,
+  noise_params = {
+    offset = -0.05,
+    scale = 1,
+    spread = {x = 80, y = 80, z = 80},
+    seed = 654,
+    octaves = 2,
+    persistence = 0.2,
+    lacunarity = 2.0,
+  },
+  y_min		= alt_min,
+  y_max		= alt_max,
+  biomes = pmb_biomes.registered,
+})
+
 local size = 100
 minetest.register_ore({
   ore_type       = "stratum",
@@ -50,18 +69,29 @@ minetest.register_ore({
     persistence = 0.2
   },
   stratum_thickness = 20,
-  biomes = {},
+  biomes = pmb_biomes.shore,
 })
 
 
 
 minetest.register_ore({
   ore_type	= "blob",
+  -- ore		    = "pmb_underworld:glow_rock",
   ore		    = "pmb_stone:granite",
   wherein		= {"group:stone"},
   clust_scarcity	= 50050,
   clust_num_ores	= 40,
-  clust_size	= 20,
+  clust_size	= 60,
+  noise_params = {
+    offset  = -1.1,
+    scale   = 1.4,
+    spread  = {x=800, y=800, z=800},
+    seed    = 765,
+    octaves = 3,
+    persist = 0.6,
+    lacunarity = 2,
+    flags = "defaults",
+  },
   y_min		= alt_min,
   y_max		= alt_max,
   biomes = pmb_biomes.registered,

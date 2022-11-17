@@ -28,15 +28,13 @@ pmb_biomes.register_biome({
 
   heat_point = 50,
   humidity_point = 50,
-}, {"field", "overworld", "clearing"})
+}, {"field", "overworld", "clearing", "flowers", "shore"})
 
 -------------------------------
 --------- DECORATIONS ---------
 -------------------------------
 
 local sch = pmb_sch.get_schematic_path
-
--- minetest.place_schematic(pos, schematic_path, "random", nil, false)
 
 -- sparse trees
 minetest.register_decoration({

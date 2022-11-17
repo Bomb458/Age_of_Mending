@@ -5,9 +5,28 @@ local S = minetest.get_translator(minetest.get_current_modname())
 
 pmb_map_base = {}
 
+
+pmb_biomes = {}
+pmb_biomes.registered = {}
+
+function pmb_biomes.register_biome(biome, groups)
+  -- pmb_biomes[biome.name] = groups
+  pmb_biomes.registered[biome.name] = 1
+  minetest.register_biome(biome)
+  for _, group in pairs(groups) do
+    if not pmb_biomes[group] then
+      pmb_biomes[group] = {biome.name}
+    else
+      pmb_biomes[group][#pmb_biomes[group]+1] = biome.name
+    end
+  end
+end
+
+
 dofile(mod_path .. DIR_DELIM .. "aliases.lua")
 dofile(mod_path .. DIR_DELIM .. "biomes.lua")
 dofile(mod_path .. DIR_DELIM .. "ores.lua")
+dofile(mod_path .. DIR_DELIM .. "ores" .. DIR_DELIM .. "soil_types.lua")
 
 
 dofile(mod_path .. DIR_DELIM .. "structure_spawning" .. DIR_DELIM .. "cabins.lua")

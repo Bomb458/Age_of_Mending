@@ -15,7 +15,7 @@ local function do_flax_stuff(num, seed)
     place_on = {"group:soil"}, -- only on grasslike nodes
     sidelen = 2,
     noise_params = {
-      offset = -1.6 + num*0.05,
+      offset = -1.6 - num*0.02,
       scale = 1.8,
       spread = {x = size, y = size, z = size},
       seed = seed,
@@ -30,10 +30,10 @@ local function do_flax_stuff(num, seed)
 end
 
 
+do_flax_stuff(0, 43)
 do_flax_stuff(1, 43)
 do_flax_stuff(2, 43)
 do_flax_stuff(3, 43)
-do_flax_stuff(2, 43)
 
 
 --mix with grass
@@ -45,7 +45,7 @@ local function do_grass_stuff(num, seed)
     place_on = {"group:solid"}, -- only on grasslike nodes
     sidelen = 2,
     noise_params = {
-      offset = -1.4,
+      offset = -1.35,
       scale = 1.8,
       spread = {x = size, y = size, z = size},
       seed = seed,
