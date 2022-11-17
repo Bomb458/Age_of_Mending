@@ -49,7 +49,7 @@ minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
     _shooter = nil,
     _dir = nil,
     _speed = 200,
-    _lifetime = 2,
+    _lifetime = 1,
     _damage = {fleshy = 1},
     _flags = {init = true},
     _bullet_drop = 0,

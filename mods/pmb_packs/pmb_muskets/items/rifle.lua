@@ -40,7 +40,7 @@ local function use_musket(itemstack, user)
 
     pos = vector.add(pos, ct.eye_offset or vector.new(0, 1.75, 0))
     -- pos = vector.add(pos, dir)
-    local yawoffset = minetest.yaw_to_dir(user:get_look_yaw() - math.pi * 1.2)
+    local yawoffset = minetest.yaw_to_dir(user:get_look_horizontal() - 1)
     yawoffset = vector.multiply(yawoffset, 0.2)
     local bullet_pos = vector.add(pos, yawoffset)
     local ent = minetest.add_entity(bullet_pos, "pmb_muskets:musket_shot_ENTITY"):get_luaentity()
@@ -49,6 +49,7 @@ local function use_musket(itemstack, user)
     ent._dir = dir
     ent._speed = 300
     ent._bullet_drop = -20
+    ent._lifetime = 1.5
     -- ent._last_pos = pos
     minetest.sound_play(("pmb_muskets_pistol"), {
         gain = 0.5,
