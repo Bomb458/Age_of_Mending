@@ -139,8 +139,8 @@ end
 minetest.register_abm({
     label = "pmb_mob_spawn:main_spawner",
     nodenames = {"air"},
-    interval = 1,
-    chance = 100000,
+    interval = 10,
+    chance = 10000,
     action = function(pos, node, active_object_count, active_object_count_wider)
         pmb_util.did_abm("mob spawn")
         if not me.enabled then return false end
@@ -166,8 +166,8 @@ local despawn_timer = 1
 minetest.register_globalstep(function(dtime)
     despawn_timer = despawn_timer - dtime
     if despawn_timer < 0 then
+        despawn_timer = despawn_timer + 5
         me.despawn_all()
-        despawn_timer = despawn_timer + 1
         if me.cap.hostile.cur < 0 then
             minetest.log("Error! Hostile Mob Count: "..me.cap.hostile.cur..". Obviously that shouldn't be possible. Recalculating...")
             me.recalculate_cap()
