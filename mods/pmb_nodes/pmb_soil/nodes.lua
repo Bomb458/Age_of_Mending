@@ -7,12 +7,18 @@ minetest.register_node('pmb_soil:sand', {
   tiles = { 'pmb_sand.png' },
   sounds = pmb_sounds.default_soil(),
 })
+pmb_util.register_slab("pmb_soil:sand", {drop="pmb_soil:dirt_slab"})
+pmb_util.register_stair("pmb_soil:sand", {drop="pmb_soil:dirt_stair"})
+
 minetest.register_node('pmb_soil:gravel', {
   description = pmb_util.desc(S("Gravel"), "grey"),
   groups = { full_solid = 1, item_gravel = 1, solid = 1, suffocates = 2, oddly_breakable_by_hand = 2, crumbly = 1, falling_node = 1, },
   tiles = { 'pmb_gravel.png' },
   sounds = pmb_sounds.default_soil(),
 })
+pmb_util.register_slab("pmb_soil:gravel", {drop="pmb_soil:dirt_slab"})
+pmb_util.register_stair("pmb_soil:gravel", {drop="pmb_soil:dirt_stair"})
+
 minetest.register_node('pmb_soil:dirt', {
   description = pmb_util.desc(S("Dirt"), "grey"),
   _tt_long_desc = S("Dirty."),
@@ -20,6 +26,9 @@ minetest.register_node('pmb_soil:dirt', {
   tiles = { 'pmb_dirt.png' },
   sounds = pmb_sounds.default_soil(),
 })
+pmb_util.register_slab("pmb_soil:dirt", {drop="pmb_soil:dirt_slab"})
+pmb_util.register_stair("pmb_soil:dirt", {drop="pmb_soil:dirt_stair"})
+
 minetest.register_node('pmb_soil:clay', {
   description = pmb_util.desc(S("Clay"), "grey"),
   groups = { full_solid = 1, item_clay = 1, solid = 1, suffocates = 2, oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, clay = 1, },
@@ -43,6 +52,9 @@ minetest.register_node('pmb_soil:dirt_with_grass', {
   drop = 'pmb_soil:dirt',
   sounds = pmb_sounds.default_soil(),
 })
+pmb_util.register_slab("pmb_soil:dirt_with_grass", {drop="pmb_soil:dirt_slab"})
+pmb_util.register_stair("pmb_soil:dirt_with_grass", {drop="pmb_soil:dirt_stair"})
+
 ---------------
 -- FOREST GRASS
 ---------------
@@ -58,6 +70,8 @@ minetest.register_node('pmb_soil:forest_grass', {
   drop = 'pmb_soil:dirt',
   sounds = pmb_sounds.default_soil(),
 })
+pmb_util.register_slab("pmb_soil:forest_grass", {drop="pmb_soil:dirt_slab"})
+pmb_util.register_stair("pmb_soil:forest_grass", {drop="pmb_soil:dirt_stair"})
 
 minetest.register_node('pmb_soil:forest_dirt', {
   description = pmb_util.desc(S("Forest Dirt"), "grey"),
@@ -71,6 +85,8 @@ minetest.register_node('pmb_soil:forest_dirt', {
   drop = 'pmb_soil:dirt',
   sounds = pmb_sounds.default_soil(),
 })
+pmb_util.register_slab("pmb_soil:forest_dirt", {drop="pmb_soil:dirt_slab"})
+pmb_util.register_stair("pmb_soil:forest_dirt", {drop="pmb_soil:dirt_stair"})
 
 ---------------
 -- SNOW GRASS
@@ -78,7 +94,7 @@ minetest.register_node('pmb_soil:forest_dirt', {
 minetest.register_node('pmb_soil:grass_snow', {
   description = pmb_util.desc(S("Snowy Grass"), "grey"),
   groups = { full_solid = 1, item_grass_snow = 1, solid = 1, suffocates = 2, topsoil = 1,
-    oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, },
+    oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, spreads_to_dirt = 1 },
   tiles = {
     'pmb_snow.png',
     'pmb_dirt.png',
@@ -87,6 +103,8 @@ minetest.register_node('pmb_soil:grass_snow', {
   drop = 'pmb_soil:dirt',
   sounds = pmb_sounds.default_snow(),
 })
+pmb_util.register_slab("pmb_soil:grass_snow", {drop="pmb_soil:dirt_slab"})
+pmb_util.register_stair("pmb_soil:grass_snow", {drop="pmb_soil:dirt_stair"})
 
 ---------------
 -- SNOW BLOCK

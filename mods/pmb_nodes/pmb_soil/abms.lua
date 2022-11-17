@@ -5,7 +5,7 @@ local n = {
   dirt = 'pmb_soil:dirt',
   grass = 'pmb_soil:dirt_with_grass',
 }
-local tmult = 0.1 -- debug
+local tmult = 1 -- debug
 
 minetest.register_abm({
   nodenames = {"group:spreads_to_dirt"},
@@ -27,13 +27,25 @@ minetest.register_abm({
       return
     end
 
-    minetest.set_node(spread_pos, {name = node.name})
+    local tonode = minetest.get_node(spread_pos)
+    local toname = string.split(tonode.name, ":")
+
+    local fromname = string.split(node.name, ":")
+    if (not toname[2]) or (not fromname[2]) then return end
+
+    local grassified = toname[1]..":"..string.gsub(toname[2], "dirt", fromname[2])
+    if not minetest.registered_nodes[grassified] then
+      minetest.log("Not a node: "..grassified)
+    return end
+
+    tonode.name = grassified
+
+    minetest.set_node(spread_pos, tonode)
   end
 })
 
 minetest.register_abm({
   nodenames = {n.grass},
-  neighbors = {'group:solid'},
   interval = 10.0 * tmult,
   chance = 50,
   action = function(pos, node, active_object_count, active_object_count_wider)
