@@ -41,3 +41,19 @@ if true then
         },
     })
 end
+pmb_util.register_slab("pmb_underworld:arlioran", {drop="pmb_underworld:arlior_slab"})
+pmb_util.register_stair("pmb_underworld:arlioran", {drop="pmb_underworld:arlior_stair"})
+
+minetest.register_abm({
+    nodenames = {"pmb_underworld:arlioran"},
+    interval = 2,
+    chance = 50,
+    action = function(pos, node, active_object_count, active_object_count_wider)
+        local abovenode = minetest.get_node(vector.offset(pos, 0, 1, 0))
+        if abovenode.name ~= "air" and minetest.get_item_group(node.name, 'solid') ~= 0 then
+            node.name = "pmb_underworld:arlior"
+            minetest.set_node(pos, node)
+        end
+    end
+})
+
