@@ -7,8 +7,10 @@ local alt_min = pmb_vars.overworld.alt_min
 ------------ BIOME ------------
 -------------------------------
 
+local this_biome = 'ash_forest'
+
 pmb_biomes.register_biome({
-  name = 'ash_forest',
+  name = this_biome,
 
   node_top = 'pmb_soil:dirt_with_grass',
   depth_top = 1,
@@ -20,7 +22,7 @@ pmb_biomes.register_biome({
   depth_riverbed = 3,
 
   -- TODO: more calculated mapgen, less magic numbers
-  y_max = alt_max,
+  y_max = sealevel + 120,
   y_min = sealevel,
   vertical_blend = 1,
 
@@ -50,7 +52,7 @@ minetest.register_decoration({
     persistence = 0.7,
     lacunarity = 2.0,
   },
-  biomes = {"ash_forest"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_oak_bush_0"),
@@ -72,7 +74,7 @@ minetest.register_decoration({
     persistence = 0.2,
     lacunarity = 2.0,
   },
-  biomes = {"ash_forest"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_ash_0"),
@@ -90,13 +92,13 @@ minetest.register_decoration({
   noise_params = {
     offset = -0.004,
     scale = 0.0075,
-    spread = {x = 10, y = 1000, z = 10},
+    spread = {x = 10, y = 10, z = 10},
     seed = 71,
     octaves = 2,
     persistence = 0.2,
     lacunarity = 1.0,
   },
-  biomes = {"ash_forest"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_ash_2"),
@@ -119,10 +121,52 @@ minetest.register_decoration({
   --   persistence = 0.7,
   --   lacunarity = 2.0,
   -- },
-  biomes = {"ash_forest"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_ash_1"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
+})
+
+
+-- also do some OAK trees
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"pmb_soil:forest_dirt", "pmb_soil:forest_grass"},
+  sidelen = 80,
+  fill_ratio = 0.005,
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_2"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+  place_offset_y = -0
+})
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"pmb_soil:forest_dirt", "pmb_soil:forest_grass"},
+  sidelen = 80,
+  fill_ratio = 0.005,
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_huge_2"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+  place_offset_y = -0
+})
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"pmb_soil:forest_dirt", "pmb_soil:forest_grass"},
+  sidelen = 80,
+  fill_ratio = 0.005,
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_huge_0"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+  place_offset_y = -0
 })

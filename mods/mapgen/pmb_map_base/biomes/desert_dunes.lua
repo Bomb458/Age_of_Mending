@@ -7,8 +7,10 @@ local alt_min = pmb_vars.overworld.alt_min
 ------------ BIOME ------------
 -------------------------------
 
+local this_biome = "desert_dunes"
+
 pmb_biomes.register_biome({
-    name = "desert_dunes",
+    name = this_biome,
 
     node_top = "pmb_soil:sand",
     depth_top = 1,
@@ -22,7 +24,7 @@ pmb_biomes.register_biome({
     node_riverbed = "pmb_soil:sand",
     depth_riverbed = 3,
 
-    y_max = sealevel + 20,
+    y_max = sealevel + 10,
     y_min = sealevel - 13,
     vertical_blend = 2,
 
@@ -50,7 +52,7 @@ minetest.register_decoration({
         lacunarity= 1,
         flags = "defaults",
     },
-    biomes = {"desert_dunes"},
+    biomes = {this_biome},
     y_min = -10,
     y_max = 200,
     schematic = sch("boulder_0"),
@@ -72,7 +74,7 @@ minetest.register_decoration({
         lacunarity= 1,
         flags = "defaults",
     },
-    biomes = {"desert_dunes"},
+    biomes = {this_biome},
     y_min = -10,
     y_max = 200,
     schematic = sch("boulder_1"),
@@ -94,7 +96,7 @@ minetest.register_decoration({
         lacunarity= 1,
         flags = "defaults",
     },
-    biomes = {"desert_dunes"},
+    biomes = {this_biome},
     y_min = -10,
     y_max = 200,
     schematic = sch("boulder_2"),
@@ -115,7 +117,7 @@ minetest.register_decoration({
         persistence = 0.2,
         lacunarity  = 1.0,
     },
-    biomes = {"boulder_valley"},
+    biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
     schematic = sch("tree_oak_huge_0"),
@@ -148,5 +150,5 @@ minetest.register_decoration({
 --         persistence = 0.2,
 --         lacunarity  = 1.0,
 --     },
---     biomes = pmb_mirecaves.biome_list,
+--     biomes = {this_biome},
 -- })

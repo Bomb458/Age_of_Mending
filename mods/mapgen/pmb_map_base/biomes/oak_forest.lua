@@ -7,8 +7,10 @@ local alt_min = pmb_vars.overworld.alt_min
 ------------ BIOME ------------
 -------------------------------
 
+local this_biome = 'oak_forest'
+
 pmb_biomes.register_biome({
-  name = 'oak_forest',
+  name = this_biome,
 
   node_top = 'pmb_soil:dirt_with_grass',
   depth_top = 1,
@@ -35,88 +37,121 @@ pmb_biomes.register_biome({
 local sch = pmb_sch.get_schematic_path
 
 
--- lots of bunched up trees
-minetest.register_decoration({
-  deco_type = "schematic",
-  place_on = {"group:soil"},
-  sidelen = 80,
-  noise_params = {
-    offset = -0,
-    scale = 0.003,
-    spread = {x = 10, y = 10, z = 10},
-    seed = 96,
-    octaves = 2,
-    persist = 0.1
-  },
-  biomes = {"oak_forest"},
+-- FOREST GRASS
+minetest.register_ore({
+  ore_type	= "blob",
+  ore		    = "pmb_soil:forest_dirt",
+  wherein		= {"pmb_soil:dirt_with_grass"},
+  clust_scarcity	= 1250,
+  clust_num_ores	= 5,
+  clust_size	= 13,
   y_max = alt_max,
   y_min = sealevel,
-  schematic = sch("tree_oak_huge_0"),
+  biomes = {this_biome},
+})
+
+-- FOREST GRASS
+minetest.register_ore({
+  ore_type	= "blob",
+  ore		    = "pmb_soil:forest_grass",
+  wherein		= {"pmb_soil:forest_dirt"},
+  clust_scarcity	= 50,
+  clust_num_ores	= 5,
+  clust_size	= 3,
+  y_max = alt_max,
+  y_min = sealevel,
+  biomes = {this_biome},
+})
+
+-- FOREST GRASS
+minetest.register_ore({
+  ore_type	= "blob",
+  ore		    = "pmb_soil:dirt_with_grass",
+  wherein		= {"pmb_soil:forest_dirt"},
+  clust_scarcity	= 50,
+  clust_num_ores	= 5,
+  clust_size	= 4,
+  y_max = alt_max,
+  y_min = sealevel,
+  biomes = {this_biome},
+})
+
+-- sparse trees
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"pmb_soil:forest_dirt"},
+  sidelen = 80,
+  fill_ratio = 0.02,
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
 
--- lots of bunched up trees
+-- sparse trees
 minetest.register_decoration({
   deco_type = "schematic",
-  place_on = {"group:soil"},
+  place_on = {"pmb_soil:forest_dirt"},
   sidelen = 80,
-  noise_params = {
-    offset = -0.01,
-    scale = 0.05,
-    spread = {x = 50, y = 1000, z = 50},
-    seed = 7,
-    octaves = 2,
-    persist = 0.1
-  },
-  biomes = {"oak_forest"},
+  fill_ratio = 0.02,
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
-  schematic = sch("tree_oak_1"),
+  schematic = sch("tree_oak_2"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
-
-
--- lots of bunched up trees
+-- bushes in large sparse clumps
 minetest.register_decoration({
   deco_type = "schematic",
   place_on = {"group:soil"},
   sidelen = 80,
-  noise_params = {
-    offset = -0.0,
-    scale = 0.015,
-    spread = {x = 20, y = 1000, z = 20},
-    seed = 564,
-    octaves = 2,
-    persist = 0.1
-  },
-  biomes = {"oak_forest"},
+  fill_ratio = 0.001,
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_oak_bush_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
-
--- ash
+-- huge oak
 minetest.register_decoration({
   deco_type = "schematic",
-  place_on = {"group:soil"},
+  place_on = {"pmb_soil:forest_dirt"},
   sidelen = 80,
-  noise_params = {
-    offset = -0.001,
-    scale = 0.0025,
-    spread = {x = 1, y = 1, z = 1},
-    seed = 28,
-    octaves = 8,
-    persistence = 0.7,
-    lacunarity = 2.0,
-  },
-  biomes = {"ash_forest"},
+  fill_ratio = 0.002,
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
-  schematic = sch("tree_ash_1"),
+  schematic = sch("tree_oak_huge_2"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+-- huge oak
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"pmb_soil:forest_dirt"},
+  sidelen = 80,
+  fill_ratio = 0.002,
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_huge_1"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+-- huge oak
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"pmb_soil:forest_dirt"},
+  sidelen = 80,
+  fill_ratio = 0.002,
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_huge_0"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })

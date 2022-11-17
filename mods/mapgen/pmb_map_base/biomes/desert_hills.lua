@@ -7,8 +7,10 @@ local alt_min = pmb_vars.overworld.alt_min
 ------------ BIOME ------------
 -------------------------------
 
+local this_biome = "desert_hills"
+
 pmb_biomes.register_biome({
-  name = "desert_hills",
+  name = this_biome,
 
   node_top = "pmb_soil:clay",
   depth_top = 1,
@@ -20,7 +22,7 @@ pmb_biomes.register_biome({
   depth_riverbed = 3,
 
   y_max = sealevel + 120,
-  y_min = sealevel + 20,
+  y_min = sealevel + 10,
 
   heat_point = 80,
   humidity_point = 50,

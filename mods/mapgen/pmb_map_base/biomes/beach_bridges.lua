@@ -7,8 +7,10 @@ local alt_min = pmb_vars.overworld.alt_min
 ------------ BIOME ------------
 -------------------------------
 
+local this_biome = 'beach_bridges'
+
 pmb_biomes.register_biome({
-  name = 'beach_bridges',
+  name = this_biome,
 
   node_top = 'pmb_soil:dirt_with_grass',
   depth_top = 1,
@@ -47,7 +49,7 @@ minetest.register_decoration({
     octaves = 2,
     persist = 0.6
   },
-  biomes = {"beach_bridges"},
+  biomes = {this_biome},
   y_max = sealevel,
   y_min = sealevel + 1,
   schematic = sch("tree_oak_huge_0"),

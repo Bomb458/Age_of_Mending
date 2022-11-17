@@ -7,8 +7,10 @@ local alt_min = pmb_vars.overworld.alt_min
 ------------ BIOME ------------
 -------------------------------
 
+local this_biome = 'ocean'
+
 pmb_biomes.register_biome({
-  name = 'ocean',
+  name = this_biome,
 
   node_top = 'pmb_soil:sand',
   depth_top = 1,

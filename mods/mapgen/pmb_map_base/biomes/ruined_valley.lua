@@ -7,8 +7,10 @@ local alt_min = pmb_vars.overworld.alt_min
 ------------ BIOME ------------
 -------------------------------
 
+local this_biome = 'ruined_valley'
+
 pmb_biomes.register_biome({
-  name = 'ruined_valley',
+  name = this_biome,
 
   node_top = 'pmb_soil:forest_dirt',--_with_grass',
   depth_top = 1,
@@ -20,7 +22,7 @@ pmb_biomes.register_biome({
   depth_riverbed = 3,
 
   -- TODO: more calculated mapgen, less magic numbers
-  y_max = alt_max,
+  y_max = sealevel + 120,
   y_min = sealevel,
   vertical_blend = 9,
 
@@ -52,7 +54,7 @@ if true then
       persistence = 0.2,
       lacunarity = 1.0,
     },
-    biomes = {"ruined_valley"},
+    biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
     schematic = sch("tree_oak_huge_0"),
@@ -73,7 +75,7 @@ if true then
       persistence = 0.2,
       lacunarity = 1.0,
     },
-    biomes = {"ruined_valley"},
+    biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
     schematic = sch("tree_ash_1"),
@@ -95,7 +97,7 @@ if true then
       persistence = 0.2,
       lacunarity = 1.0,
     },
-    biomes = {"ruined_valley"},
+    biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
     schematic = sch("tree_ash_0"),
@@ -118,7 +120,7 @@ if true then
       persistence = 0.7,
       lacunarity = 2.0,
     },
-    biomes = {"ruined_valley"},
+    biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
     schematic = sch("tree_ash_2"),
@@ -154,7 +156,7 @@ minetest.register_ore({
     lacunarity = 2,
     flags = "defaults",
   },
-  biomes = { "ruined_valley" },
+  biomes = {this_biome},
 })
 minetest.register_ore({
   ore_type	= "scatter",
@@ -165,7 +167,7 @@ minetest.register_ore({
   clust_size	= 5,
   y_max = alt_max,
   y_min = sealevel,
-  biomes = { "ruined_valley" },
+  biomes = {this_biome},
 })
 minetest.register_ore({
   ore_type	= "blob",
@@ -186,7 +188,7 @@ minetest.register_ore({
     lacunarity = 2,
     flags = "defaults",
   },
-  biomes = { "ruined_valley" },
+  biomes = {this_biome},
 })
 
 
@@ -209,7 +211,7 @@ minetest.register_ore({
     lacunarity = 2,
     flags = "defaults",
   },
-  biomes = { "ruined_valley" },
+  biomes = {this_biome},
 })
 minetest.register_ore({
   ore_type	= "scatter",
@@ -220,5 +222,5 @@ minetest.register_ore({
   clust_size	= 5,
   y_max = alt_max,
   y_min = sealevel,
-  biomes = { "ruined_valley" },
+  biomes = {this_biome},
 })

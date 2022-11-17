@@ -7,8 +7,10 @@ local alt_min = pmb_vars.overworld.alt_min
 ------------ BIOME ------------
 -------------------------------
 
+local this_biome = 'grasslands'
+
 pmb_biomes.register_biome({
-  name = 'grasslands',
+  name = this_biome,
 
   node_top = 'pmb_soil:dirt_with_grass',
   depth_top = 1,
@@ -20,7 +22,7 @@ pmb_biomes.register_biome({
   depth_riverbed = 3,
 
   -- TODO: more calculated mapgen, less magic numbers
-  y_max = alt_max,
+  y_max = sealevel + 200,
   y_min = sealevel,
   vertical_blend = 1,
 
@@ -42,7 +44,7 @@ minetest.register_decoration({
   place_on = {"group:soil"},
   sidelen = 80,
   fill_ratio = 0.0001,
-  biomes = {"grasslands"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_oak_0"),
@@ -56,7 +58,7 @@ minetest.register_decoration({
   place_on = {"group:soil"},
   sidelen = 80,
   fill_ratio = 0.0004,
-  biomes = {"grasslands"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_oak_2"),
@@ -69,7 +71,7 @@ minetest.register_decoration({
   place_on = {"group:soil"},
   sidelen = 80,
   fill_ratio = 0.002,
-  biomes = {"grasslands"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_oak_bush_0"),
@@ -82,7 +84,7 @@ minetest.register_decoration({
   place_on = {"group:soil"},
   sidelen = 80,
   fill_ratio = 0.0002,
-  biomes = {"grasslands"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_oak_huge_2"),
@@ -95,7 +97,7 @@ minetest.register_decoration({
   place_on = {"group:soil"},
   sidelen = 80,
   fill_ratio = 0.0002,
-  biomes = {"grasslands"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_oak_huge_1"),
@@ -108,7 +110,7 @@ minetest.register_decoration({
   place_on = {"group:soil"},
   sidelen = 80,
   fill_ratio = 0.0002,
-  biomes = {"grasslands"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_oak_huge_0"),

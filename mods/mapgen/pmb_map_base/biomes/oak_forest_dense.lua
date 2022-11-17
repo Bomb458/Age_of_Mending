@@ -7,8 +7,10 @@ local alt_min = pmb_vars.overworld.alt_min
 ------------ BIOME ------------
 -------------------------------
 
+local this_biome = 'oak_forest_dense'
+
 pmb_biomes.register_biome({
-  name = 'oak_forest_dense',
+  name = this_biome,
 
   node_top = 'pmb_soil:forest_dirt',
   depth_top = 1,
@@ -20,7 +22,7 @@ pmb_biomes.register_biome({
   depth_riverbed = 3,
 
   -- TODO: more calculated mapgen, less magic numbers
-  y_max = alt_max,
+  y_max = sealevel + 80,
   y_min = sealevel,
   vertical_blend = 1,
 
@@ -48,7 +50,7 @@ minetest.register_decoration({
     octaves = 2,
     persist = 0.1
   },
-  biomes = {"oak_forest_dense"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_oak_2"),
@@ -70,7 +72,7 @@ minetest.register_decoration({
     octaves = 2,
     persist = 0.6
   },
-  biomes = {"oak_forest_dense"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_oak_bush_0"),
@@ -84,7 +86,7 @@ minetest.register_decoration({
   place_on = {"group:soil"},
   sidelen = 80,
   fill_ratio = 0.002,
-  biomes = {"oak_forest_dense"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_oak_huge_0"),
@@ -97,7 +99,7 @@ minetest.register_decoration({
   place_on = {"group:soil"},
   sidelen = 80,
   fill_ratio = 0.002,
-  biomes = {"oak_forest_dense"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_oak_huge_2"),
@@ -111,7 +113,7 @@ minetest.register_decoration({
   place_on = {"group:soil"},
   sidelen = 80,
   fill_ratio = 0.002,
-  biomes = {"oak_forest_dense"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_oak_huge_2"),
@@ -125,7 +127,7 @@ minetest.register_decoration({
   place_on = {"group:soil"},
   sidelen = 80,
   fill_ratio = 0.002,
-  biomes = {"oak_forest_dense"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_oak_huge_1"),
@@ -139,7 +141,7 @@ minetest.register_decoration({
   place_on = {"group:soil"},
   sidelen = 80,
   fill_ratio = 0.002,
-  biomes = {"oak_forest_dense"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_oak_huge_1"),
@@ -154,7 +156,7 @@ minetest.register_decoration({
   place_on = {"group:soil"},
   sidelen = 80,
   fill_ratio = 0.02,
-  biomes = {"oak_forest_dense"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_oak_0"),
@@ -168,7 +170,7 @@ minetest.register_decoration({
   place_on = {"group:soil"},
   sidelen = 80,
   fill_ratio = 0.02,
-  biomes = {"oak_forest_dense"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_oak_2"),
@@ -199,7 +201,7 @@ minetest.register_ore({
     lacunarity = 2,
     flags = "defaults",
   },
-  biomes = { "oak_forest_dense" },
+  biomes = {this_biome},
 })
 
 minetest.register_ore({
@@ -221,7 +223,7 @@ minetest.register_ore({
     lacunarity = 2,
     flags = "defaults",
   },
-  biomes = { "oak_forest_dense" },
+  biomes = {this_biome},
 })
 
 
@@ -239,7 +241,7 @@ minetest.register_decoration({
     persistence = 0.7,
     lacunarity = 2.0,
   },
-  biomes = {"oak_forest_dense"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_ash_1"),

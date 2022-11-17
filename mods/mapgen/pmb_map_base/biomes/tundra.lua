@@ -7,8 +7,10 @@ local alt_min = pmb_vars.overworld.alt_min
 ------------ BIOME ------------
 -------------------------------
 
+local this_biome = 'tundra'
+
 pmb_biomes.register_biome({
-  name = 'tundra',
+  name = this_biome,
 
   node_top = 'pmb_soil:grass_snow',
   depth_top = 1,
@@ -25,7 +27,7 @@ pmb_biomes.register_biome({
 
   -- TODO: more calculated mapgen, less magic numbers
   y_max = alt_max,
-  y_min = sealevel - 1,
+  y_min = sealevel - 5,
   vertical_blend = 1,
 
   heat_point = 30,
@@ -54,7 +56,7 @@ minetest.register_decoration({
     persistence = 0.7,
     lacunarity = 2.0,
   },
-  biomes = {"tundra"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_spruce_3"),
@@ -76,7 +78,7 @@ minetest.register_decoration({
     persistence = 0.7,
     lacunarity = 2.0,
   },
-  biomes = {"tundra"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_spruce_1"),
@@ -99,7 +101,7 @@ minetest.register_decoration({
     persistence = 0.7,
     lacunarity = 2.0,
   },
-  biomes = {"tundra"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_spruce_2"),
@@ -122,7 +124,7 @@ minetest.register_decoration({
     persistence = 0.2,
     lacunarity = 1.0,
   },
-  biomes = {"tundra"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_oak_bush_0"),
@@ -144,7 +146,7 @@ minetest.register_decoration({
     persistence = 0.2,
     lacunarity = 1.0,
   },
-  biomes = {"tundra"},
+  biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_spruce_0"),

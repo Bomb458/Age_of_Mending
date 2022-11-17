@@ -7,8 +7,10 @@ local alt_min = pmb_vars.overworld.alt_min
 ------------ BIOME ------------
 -------------------------------
 
+local this_biome = "boulder_valley"
+
 pmb_biomes.register_biome({
-  name = 'boulder_valley',
+  name = this_biome,
 
   node_top = 'pmb_soil:forest_dirt',--_with_grass',
   depth_top = 1,
@@ -35,105 +37,7 @@ pmb_biomes.register_biome({
 local sch = pmb_sch.get_schematic_path
 
 
-
--- trees
-if true then
-  -- oak
-  minetest.register_decoration({
-    deco_type = "schematic",
-    place_on = {"group:soil"},
-    sidelen = 80,
-    noise_params = {
-      offset = 0,
-      scale = 0.0065,
-      spread = {x = 50, y = 200, z = 50},
-      seed = 77,
-      octaves = 3,
-      persistence = 0.2,
-      lacunarity = 1.0,
-    },
-    biomes = {"boulder_valley"},
-    y_max = alt_max,
-    y_min = sealevel,
-    schematic = sch("tree_oak_huge_0"),
-    flags = "place_center_x, place_center_z",
-    rotation = "random",
-  })
-  -- lots of bunched up trees
-  minetest.register_decoration({
-    deco_type = "schematic",
-    place_on = {"group:soil"},
-    sidelen = 80,
-    noise_params = {
-      offset = 0,
-      scale = 0.0195,
-      spread = {x = 500, y = 200, z = 500},
-      seed = 354,
-      octaves = 2,
-      persistence = 0.2,
-      lacunarity = 1.0,
-    },
-    biomes = {"boulder_valley"},
-    y_max = alt_max,
-    y_min = sealevel,
-    schematic = sch("tree_oak_bush_0"),
-    flags = "place_center_x, place_center_z",
-    rotation = "random",
-  })
-
-  -- GIANT ash
-  minetest.register_decoration({
-    deco_type = "schematic",
-    place_on = {"group:soil"},
-    sidelen = 80,
-    noise_params = {
-      offset = -0.001,
-      scale = 0.0185,
-      spread = {x = 50, y = 100, z = 50},
-      seed = 3224352,
-      octaves = 4,
-      persistence = 0.2,
-      lacunarity = 1.0,
-    },
-    biomes = {"boulder_valley"},
-    y_max = alt_max,
-    y_min = sealevel,
-    schematic = sch("tree_ash_0"),
-    flags = "place_center_x, place_center_z",
-    rotation = "random",
-  })
-
-
-  -- ash
-  minetest.register_decoration({
-    deco_type = "schematic",
-    place_on = {"group:soil"},
-    sidelen = 80,
-    noise_params = {
-      offset = -0.004,
-      scale = 0.0075,
-      spread = {x = 100, y = 100, z = 100},
-      seed = 71,
-      octaves = 3,
-      persistence = 0.7,
-      lacunarity = 2.0,
-    },
-    biomes = {"boulder_valley"},
-    y_max = alt_max,
-    y_min = sealevel,
-    schematic = sch("tree_ash_2"),
-    flags = "place_center_x, place_center_z",
-    rotation = "random",
-  })
-end
-
-
-
 -- ORES
-
-
-
-
 
 minetest.register_ore({
   ore_type	= "blob",
@@ -154,7 +58,7 @@ minetest.register_ore({
     lacunarity = 2,
     flags = "defaults",
   },
-  biomes = { "boulder_valley" },
+  biomes = {this_biome},
 })
 minetest.register_ore({
   ore_type	= "scatter",
@@ -165,7 +69,7 @@ minetest.register_ore({
   clust_size	= 5,
   y_max = alt_max,
   y_min = sealevel,
-  biomes = { "boulder_valley" },
+  biomes = {this_biome},
 })
 minetest.register_ore({
   ore_type	= "blob",
@@ -186,10 +90,8 @@ minetest.register_ore({
     lacunarity = 2,
     flags = "defaults",
   },
-  biomes = { "boulder_valley" },
+  biomes = {this_biome},
 })
-
-
 
 minetest.register_ore({
   ore_type	= "blob",
@@ -210,7 +112,7 @@ minetest.register_ore({
     lacunarity = 2,
     flags = "defaults",
   },
-  biomes = { "boulder_valley" },
+  biomes = {this_biome},
 })
 minetest.register_ore({
   ore_type	= "scatter",
@@ -221,7 +123,7 @@ minetest.register_ore({
   clust_size	= 5,
   y_max = alt_max,
   y_min = sealevel,
-  biomes = { "boulder_valley" },
+  biomes = {this_biome},
 })
 minetest.register_ore({
   ore_type	= "scatter",
@@ -232,5 +134,136 @@ minetest.register_ore({
   clust_size	= 5,
   y_max = alt_max,
   y_min = sealevel,
-  biomes = { "boulder_valley" },
+  biomes = {this_biome},
 })
+
+
+
+-- trees
+if true then
+  -- oak
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  noise_params = {
+    offset = 0.0007,
+    scale = 0.0015,
+    spread = {x = 10, y = 10, z = 10},
+    seed = 654,
+    octaves = 3,
+    persistence = 0.2,
+    lacunarity = 2.0,
+  },
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_huge_0"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  noise_params = {
+    offset = 0.0007,
+    scale = 0.0015,
+    spread = {x = 10, y = 10, z = 10},
+    seed = 654,
+    octaves = 3,
+    persistence = 0.2,
+    lacunarity = 2.0,
+  },
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_2"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  noise_params = {
+    offset = 0.0007,
+    scale = 0.0015,
+    spread = {x = 10, y = 10, z = 10},
+    seed = 654,
+    octaves = 3,
+    persistence = 0.2,
+    lacunarity = 2.0,
+  },
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_huge_2"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  noise_params = {
+    offset = 0.0015,
+    scale = 0.0010,
+    spread = {x = 10, y = 10, z = 10},
+    seed = 7856,
+    octaves = 3,
+    persistence = 0.2,
+    lacunarity = 2.0,
+  },
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_bush_0"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+-- ash
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  noise_params = {
+    offset = 0.003,
+    scale = 0.009,
+    spread = {x = 10, y = 10, z = 10},
+    seed = 64758,
+    octaves = 3,
+    persistence = 0.2,
+    lacunarity = 2.0,
+  },
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_ash_0"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  noise_params = {
+    offset = 0.003,
+    scale = 0.007,
+    spread = {x = 10, y = 10, z = 10},
+    seed = 64758,
+    octaves = 3,
+    persistence = 0.2,
+    lacunarity = 2.0,
+  },
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_ash_bush_0"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+  place_offset_y = 1
+})
+end
+
+
