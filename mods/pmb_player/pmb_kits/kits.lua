@@ -12,7 +12,7 @@ pmb_kits.add_to_kit("rifles", {
 })
 
 pmb_kits.add_to_kit("food", {
-    {name="pmb_items:baked_potato 50"},
+    {name="pmb_items:baked_potato", count=50},
 })
 
 pmb_kits.add_to_kit("lights", {
