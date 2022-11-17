@@ -70,8 +70,10 @@ end
 local function fix_formspec(pos)
     -- set up the formspec and stuff
     local meta = minetest.get_meta(pos)
+    local bgs = (pmb_inventory and pmb_inventory.get_itemslot_array(2.5, 1, 5, 1)) or ""
     meta:set_string("formspec",
         "size[10,7]"..
+        bgs..
         "image[4,0;2,1;pmb_pipes_text_filter.png]"..
         "list[context;filter;2.5,1;5,1;]"..
         pmb_inventory.player.get_formspec({x=0,y=2.5}))

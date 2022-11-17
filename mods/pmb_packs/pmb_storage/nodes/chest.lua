@@ -7,6 +7,19 @@ local formspec = [[
   list[current_player;main;0,5;8,4;]
 ]]
 
+local function set_up_inventory(pos)
+  local meta = minetest.get_meta(pos)
+  local bgs = ""
+  if pmb_inventory then bgs = pmb_inventory.get_itemslot_array(0, 0, 10, 3) end
+  local inv = meta:get_inventory()
+  inv:set_size("main", 10*3)
+  meta:set_string("formspec",
+    "size[10,8]"..
+    bgs..
+    "list[context;main;0,0;10,3;]"..
+    pmb_inventory.player.get_formspec({x=0,y=3.5}))
+  meta:set_string("infotext", "Chest");
+end
 
 minetest.register_node('pmb_storage:chest', {
   description = pmb_util.desc(S("Wooden Chest"), "grey"),
@@ -21,18 +34,11 @@ minetest.register_node('pmb_storage:chest', {
     pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing)
   end,
   on_construct = function(pos)
-    local meta = minetest.get_meta(pos)
-    meta:set_string("formspec",
-      "size[10,8]"..
-      "list[context;main;0,0;10,3;]"..
-      pmb_inventory.player.get_formspec({x=0,y=3.5}))
-    meta:set_string("infotext", "Chest");
-    local inv = meta:get_inventory()
-    inv:set_size("main", 10*3)
+    set_up_inventory(pos)
   end,
   on_destruct = function(pos)
     pmb_inventory.drop_contents(pos)
-  end
+  end,
 })
 
 
