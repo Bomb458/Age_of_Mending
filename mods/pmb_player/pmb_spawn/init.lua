@@ -21,6 +21,7 @@ local function save_spawn_data()
 end
 local function load_spawn_data()
     local file = io.open(save_path..DIR_DELIM.."pmb_spawn.txt", "r")
+    if not file then return end
     local data = minetest.deserialize(file:read("a"), true)
     minetest.log(dump(data))
     file:close()

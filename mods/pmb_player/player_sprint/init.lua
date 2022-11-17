@@ -13,6 +13,7 @@ function player_sprint.on_step(dtime)
     if (ct.just_pressed.aux1 or ct.just_pressed.up
      or ct.just_released.aux1 or ct.just_released.up) then
       if (not ct.is_sprinting) and ct.ctrl.up and ct.ctrl.aux1 and ct.can_sprint then
+        local speed = 1.5
         playerphysics.add_physics_factor(player, "speed", "player_sprint", 1.5)
         ct.is_sprinting = true
         pmb_util.set_fov(player, {
