@@ -52,8 +52,8 @@ minetest.register_node('pmb_soil:dirt_with_grass', {
   drop = 'pmb_soil:dirt',
   sounds = pmb_sounds.default_soil(),
 })
-pmb_util.register_slab("pmb_soil:dirt_with_grass", {drop="pmb_soil:dirt_slab"})
-pmb_util.register_stair("pmb_soil:dirt_with_grass", {drop="pmb_soil:dirt_stair"})
+pmb_util.register_slab("pmb_soil:dirt_with_grass", {drop="pmb_soil:dirt_slab", offset_textures=true})
+pmb_util.register_stair("pmb_soil:dirt_with_grass", {drop="pmb_soil:dirt_stair", offset_textures=true})
 
 ---------------
 -- FOREST GRASS
@@ -70,8 +70,8 @@ minetest.register_node('pmb_soil:forest_grass', {
   drop = 'pmb_soil:dirt',
   sounds = pmb_sounds.default_soil(),
 })
-pmb_util.register_slab("pmb_soil:forest_grass", {drop="pmb_soil:dirt_slab"})
-pmb_util.register_stair("pmb_soil:forest_grass", {drop="pmb_soil:dirt_stair"})
+pmb_util.register_slab("pmb_soil:forest_grass", {drop="pmb_soil:dirt_slab", offset_textures=true})
+pmb_util.register_stair("pmb_soil:forest_grass", {drop="pmb_soil:dirt_stair", offset_textures=true})
 
 minetest.register_node('pmb_soil:forest_dirt', {
   description = pmb_util.desc(S("Forest Dirt"), "grey"),
@@ -85,8 +85,8 @@ minetest.register_node('pmb_soil:forest_dirt', {
   drop = 'pmb_soil:dirt',
   sounds = pmb_sounds.default_soil(),
 })
-pmb_util.register_slab("pmb_soil:forest_dirt", {drop="pmb_soil:dirt_slab"})
-pmb_util.register_stair("pmb_soil:forest_dirt", {drop="pmb_soil:dirt_stair"})
+pmb_util.register_slab("pmb_soil:forest_dirt", {drop="pmb_soil:dirt_slab", offset_textures=true})
+pmb_util.register_stair("pmb_soil:forest_dirt", {drop="pmb_soil:dirt_stair", offset_textures=true})
 
 ---------------
 -- SNOW GRASS
@@ -103,8 +103,8 @@ minetest.register_node('pmb_soil:grass_snow', {
   drop = 'pmb_soil:dirt',
   sounds = pmb_sounds.default_snow(),
 })
-pmb_util.register_slab("pmb_soil:grass_snow", {drop="pmb_soil:dirt_slab"})
-pmb_util.register_stair("pmb_soil:grass_snow", {drop="pmb_soil:dirt_stair"})
+pmb_util.register_slab("pmb_soil:grass_snow", {drop="pmb_soil:dirt_slab", offset_textures=true})
+pmb_util.register_stair("pmb_soil:grass_snow", {drop="pmb_soil:dirt_stair", offset_textures=true})
 
 ---------------
 -- SNOW BLOCK

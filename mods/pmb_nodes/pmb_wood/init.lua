@@ -136,6 +136,8 @@ function pmb_wood.register_log(name, tiles)
     end,
     _on_node_update = break_me,
   })
+  pmb_util.register_slab( 'pmb_wood:' .. node_name .. '_log')
+  pmb_util.register_post( 'pmb_wood:' .. node_name .. '_log')
 end
 
 function pmb_wood.register_leaves(name, tiles, tiles_simple)
@@ -147,7 +149,7 @@ function pmb_wood.register_leaves(name, tiles, tiles_simple)
     tiles = tiles,
     special_tiles = tiles_simple,
     paramtype = "light",
-    groups = { oddly_breakable_by_hand = 1, snappy = 1, solid = 1, suffocates = 0, leaves = 1, leaf_decay = 1, ["item_"..name.."_leaves"] = 1, flammable = 1 },
+    groups = { oddly_breakable_by_hand = 1, snappy = 1, solid = 0, suffocates = 0, leaves = 1, leaf_decay = 1, ["item_"..name.."_leaves"] = 1, flammable = 1 },
     is_ground_content = false,
     drop = {
       max_items = 1,

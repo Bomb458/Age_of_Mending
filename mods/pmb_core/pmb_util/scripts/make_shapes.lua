@@ -21,7 +21,7 @@ function pmb_util.register_slab(node_name, flags)
     def.paramtype = "light"
     def.paramtype2 = "facedir"
     if flags.drop then def.drop = flags.drop end
-    if #def.tiles == 3 then
+    if flags.offset_textures == true then
         def.tiles[3] = "[combine:16x16:0,8="..def.tiles[3]
     end
     def.node_box = {
@@ -82,7 +82,7 @@ function pmb_util.register_stair(node_name, flags)
     def.paramtype = "light"
     def.paramtype2 = "facedir"
     if flags.drop then def.drop = flags.drop end
-    if #def.tiles == 3 then
+    if flags.offset_textures == true then
         def.tiles = get_stair_textures(def.tiles)
     end
     def.node_box = {
@@ -131,6 +131,9 @@ function pmb_util.register_quarter(node_name, flags)
     def.paramtype = "light"
     def.paramtype2 = "facedir"
     if flags.drop then def.drop = flags.drop end
+    if flags.offset_textures == true then
+        def.tiles[3] = "[combine:16x16:0,8="..def.tiles[3]
+    end
     def.node_box = {
         type = "fixed",
         fixed = quarter_box
