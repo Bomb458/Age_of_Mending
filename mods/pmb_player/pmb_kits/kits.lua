@@ -17,7 +17,7 @@ pmb_kits.add_to_kit("food", {
 
 pmb_kits.add_to_kit("lights", {
     {name="pmb_lantern:iron"},
-    {name="pmb_items:coal 10"},
+    {name="pmb_items:coal", count=10},
     {name="pmb_underworld:cortite_sceptre"},
-    {name="pmb_underworld:glow_rock 80"},
+    {name="pmb_underworld:glow_rock", count=80},
 })
