@@ -43,10 +43,21 @@ function pmb_util.register_slab(node_name, flags)
 end
 
 
---"[combine:16x16:0,8="..def.tiles[3]
--- takes (tiles) and gives back tiles that fit properly
+-- Takes (tiles) and gives back tiles that fit properly for a stair texture, 
+-- assuming you want the top of the side [3] texture to line up with the top of the steps
 local function get_stair_textures(t)
-    return t
+    local r = {}
+    r[1] = t[1]
+    r[2] = t[2]
+    -- right side
+    r[3] = "[combine:16x16:0,8="..t[3]..":8,0="..t[3]
+    -- left side
+    r[4] = "[combine:16x16:0,8="..t[3]..":-8,0="..t[3]
+    -- front side (facing away)
+    r[5] = t[3]
+    -- back side (facing player)
+    r[6] = "[combine:16x16:0,0="..t[3]..":0,8="..t[3]
+    return r
 end
 
 
@@ -72,7 +83,7 @@ function pmb_util.register_stair(node_name, flags)
     def.paramtype2 = "facedir"
     if flags.drop then def.drop = flags.drop end
     if #def.tiles == 3 then
-        def.tiles[3] = get_stair_textures(def.tiles)
+        def.tiles = get_stair_textures(def.tiles)
     end
     def.node_box = {
         type = "fixed",
