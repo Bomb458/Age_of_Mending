@@ -25,6 +25,19 @@ minetest.register_node('pmb_soil:dirt', {
   groups = { full_solid = 1, item_dirt = 1, solid = 1, suffocates = 2, oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, grass_can_grow = 1, },
   tiles = { 'pmb_dirt.png' },
   sounds = pmb_sounds.default_soil(),
+  _on_node_update = function(pos, cause)
+    if cause ~= "dig" and cause ~= "place" then return false end
+    local nt = minetest.get_node_timer(pos)
+    if nt:is_started() then return false end
+    local n = minetest.find_node_near(pos, 2, {"group:spreads_to_dirt"})
+    if n == nil then return false end
+    nt:start(math.random()*pmb_soil.grass_grow_time)
+    return false
+  end,
+  on_timer = function(pos, elapsed)
+    pmb_soil.spread_to(pos, "timer", "dirt", "group:spreads_to_dirt")
+    pmb_soil.trigger_nearby_dirt(pos, "group:grass_can_grow")
+  end
 })
 pmb_util.register_slab("pmb_soil:dirt", {drop="pmb_soil:dirt_slab"})
 pmb_util.register_stair("pmb_soil:dirt", {drop="pmb_soil:dirt_stair"})
@@ -42,6 +55,10 @@ local function check_suffocate_grass(pos, cause)
   return pmb_soil.check_for_grass_suffocate(pos)
 end
 
+local function trigger_dirt_to_check_for_grass(pos)
+  pmb_soil.trigger_nearby_dirt(pos, "group:grass_can_grow")
+end
+
 ---------------
 -- NORMAL GRASS
 ---------------
@@ -57,7 +74,8 @@ minetest.register_node('pmb_soil:dirt_with_grass', {
   },
   drop = 'pmb_soil:dirt',
   sounds = pmb_sounds.default_soil(),
-  _on_node_update = check_suffocate_grass
+  _on_node_update = check_suffocate_grass,
+  on_construct = trigger_dirt_to_check_for_grass,
 })
 pmb_util.register_slab("pmb_soil:dirt_with_grass", {drop="pmb_soil:dirt_slab", offset_textures=true})
 pmb_util.register_stair("pmb_soil:dirt_with_grass", {drop="pmb_soil:dirt_stair", offset_textures=true})
@@ -78,7 +96,8 @@ for i=1, 3 do
     },
     drop = 'pmb_soil:dirt',
     sounds = pmb_sounds.default_soil(),
-    _on_node_update = check_suffocate_grass
+    _on_node_update = check_suffocate_grass,
+    on_construct = trigger_dirt_to_check_for_grass,
   })
   pmb_util.register_slab("pmb_soil:grass_variant_"..i, {drop="pmb_soil:dirt_slab", offset_textures=true})
   pmb_util.register_stair("pmb_soil:grass_variant_"..i, {drop="pmb_soil:dirt_stair", offset_textures=true})
@@ -97,7 +116,8 @@ minetest.register_node('pmb_soil:forest_grass', {
   },
   drop = 'pmb_soil:dirt',
   sounds = pmb_sounds.default_soil(),
-  _on_node_update = check_suffocate_grass
+  _on_node_update = check_suffocate_grass,
+  on_construct = trigger_dirt_to_check_for_grass,
 })
 pmb_util.register_slab("pmb_soil:forest_grass", {drop="pmb_soil:dirt_slab", offset_textures=true})
 pmb_util.register_stair("pmb_soil:forest_grass", {drop="pmb_soil:dirt_stair", offset_textures=true})
@@ -113,7 +133,8 @@ minetest.register_node('pmb_soil:forest_dirt', {
   },
   drop = 'pmb_soil:dirt',
   sounds = pmb_sounds.default_soil(),
-  _on_node_update = check_suffocate_grass
+  _on_node_update = check_suffocate_grass,
+  on_construct = trigger_dirt_to_check_for_grass,
 })
 pmb_util.register_slab("pmb_soil:forest_dirt", {drop="pmb_soil:dirt_slab", offset_textures=true})
 pmb_util.register_stair("pmb_soil:forest_dirt", {drop="pmb_soil:dirt_stair", offset_textures=true})
@@ -132,7 +153,8 @@ minetest.register_node('pmb_soil:grass_snow', {
   },
   drop = 'pmb_soil:dirt',
   sounds = pmb_sounds.default_snow(),
-  _on_node_update = check_suffocate_grass
+  _on_node_update = check_suffocate_grass,
+  on_construct = trigger_dirt_to_check_for_grass,
 })
 pmb_util.register_slab("pmb_soil:grass_snow", {drop="pmb_soil:dirt_slab", offset_textures=true})
 pmb_util.register_stair("pmb_soil:grass_snow", {drop="pmb_soil:dirt_stair", offset_textures=true})

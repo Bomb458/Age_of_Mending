@@ -31,6 +31,7 @@ function pmb_util.register_slab(node_name, flags)
     def.on_place = function(itemstack, placer, pointed_thing)
         return minetest.rotate_and_place(itemstack, placer, pointed_thing)
     end
+    def._full_block = node_name
 
     minetest.register_node(node_name .. '_slab', def)
 
@@ -92,6 +93,7 @@ function pmb_util.register_stair(node_name, flags)
     def.on_place = function(itemstack, placer, pointed_thing)
         return minetest.rotate_and_place(itemstack, placer, pointed_thing)
     end
+    def._full_block = node_name
 
     minetest.register_node(node_name .. '_stair', def)
 
@@ -141,6 +143,7 @@ function pmb_util.register_quarter(node_name, flags)
     def.on_place = function(itemstack, placer, pointed_thing)
         return minetest.rotate_and_place(itemstack, placer, pointed_thing)
     end
+    def._full_block = node_name
 
     minetest.register_node(node_name .. '_quarter', def)
 
@@ -180,6 +183,7 @@ function pmb_util.register_post(node_name, flags)
     def.on_place = function(itemstack, placer, pointed_thing)
         return minetest.rotate_and_place(itemstack, placer, pointed_thing)
     end
+    def._full_block = node_name
 
     minetest.register_node(node_name .. '_post', def)
 

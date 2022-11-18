@@ -28,22 +28,22 @@ function pmb_util.has_pointable_node_at(pos)
   local ray = minetest.raycast(pos, pos, false, false)
   for pointed_thing in ray do
       if pointed_thing.type == "node" then
-          return false
+          return true
       end
   end
-  return true
+  return false
 end
 
-function pmb_util.is_pointable_node_above(pos)
+function pmb_util.dig_not_under_pointable(pos)
   local p = vector.offset(pos, 0, 0.51, 0)
-  if pmb_util.has_pointable_node_at(p) then
+  if not pmb_util.has_pointable_node_at(p) then
       minetest.dig_node(pos)
   end
 end
 
-function pmb_util.is_pointable_node_below(pos)
+function pmb_util.dig_not_above_pointable(pos)
   local p = vector.offset(pos, 0, -0.51, 0)
-  if pmb_util.has_pointable_node_at(p) then
+  if not pmb_util.has_pointable_node_at(p) then
       minetest.dig_node(pos)
   end
 end
