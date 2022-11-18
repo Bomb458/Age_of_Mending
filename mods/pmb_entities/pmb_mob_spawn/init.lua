@@ -17,7 +17,7 @@ pmb_mob_spawn.enabled = minetest.settings:get_bool("pmb_mob_spawning") or false
 -- contains all grouped caps
 pmb_mob_spawn.cap = {
         all = {max = 100, cur = 0},
-    hostile = {max = 20, cur = 0},
+    hostile = {max = 40, cur = 0},
     passive = {max = 20, cur = 0},
 }
 

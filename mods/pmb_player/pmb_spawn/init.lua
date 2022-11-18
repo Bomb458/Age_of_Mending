@@ -23,7 +23,6 @@ local function load_spawn_data()
     local file = io.open(save_path..DIR_DELIM.."pmb_spawn.txt", "r")
     if not file then return end
     local data = minetest.deserialize(file:read("a"), true)
-    minetest.log(dump(data))
     file:close()
     for key, val in pairs(world_data) do
         world_data[key] = data[key] or world_data[key]

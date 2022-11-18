@@ -4,6 +4,9 @@
 This game is **in development**; expect **sporadic**, game-breaking, **world corrupting** updates to happen **indesciminately and at random**. Assume that updating to the next version will **corrupt all worlds irreversably**.
 You have been warned.
 
+### Compatible with mte 5.6+. Other versions unknown. Definitely doesn't work on 4.x
+Always using the newest version, assume no backwards compat.
+
 ## What is the game's scope?
 It is a sandbox, mechanic-centred world building game. The style or setting is early gunpowder era with low fantasy elements (think LoTR level magic at most). The focus is on the player building, exploring and defending their own home and world. World building and creating a place for yourself is what it should be best at.
 

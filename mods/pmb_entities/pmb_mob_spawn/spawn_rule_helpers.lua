@@ -12,10 +12,10 @@ function pmb_mob_spawn.has_head_room(pos, height)
     return true
 end
 
-function pmb_mob_spawn.has_light(pos, min, max)
+function pmb_mob_spawn.has_light(pos, min, max, time)
     if not min then min = 0 end
     if not max then max = 15 end
-    local light = minetest.get_node_light(pos)
+    local light = minetest.get_node_light(pos, time)
     if light >= min and light <= max then return true
     else return false end
 end
@@ -43,7 +43,7 @@ function pmb_mob_spawn.has_player_in_range(pos, min, max)
         local p = player:get_pos()
         local dist = p and vector.distance(p, pos)
         if dist and dist <= max and dist >= min then
-            return true
+            return dist
         end
     end
     return false
