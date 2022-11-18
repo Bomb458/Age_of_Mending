@@ -37,10 +37,10 @@ pmb_biomes.register_biome({
 local sch = pmb_sch.get_schematic_path
 
 
--- FOREST GRASS
+-- GRASS
 minetest.register_ore({
   ore_type	= "blob",
-  ore		    = "pmb_soil:forest_dirt",
+  ore		    = "pmb_soil:grass_variant_1",
   wherein		= {"pmb_soil:dirt_with_grass"},
   clust_scarcity	= 200,
   clust_num_ores	= 6,
@@ -59,11 +59,11 @@ minetest.register_ore({
   biomes = {this_biome},
 })
 
--- FOREST GRASS
+-- GRASS
 minetest.register_ore({
   ore_type	= "blob",
-  ore		    = "pmb_soil:forest_grass",
-  wherein		= {"pmb_soil:forest_dirt"},
+  ore		    = "pmb_soil:grass_variant_2",
+  wherein		= {"pmb_soil:grass_variant_1"},
   clust_scarcity	= 200,
   clust_num_ores	= 6,
   clust_size	= 5,
@@ -81,10 +81,77 @@ minetest.register_ore({
   biomes = {this_biome},
 })
 
+minetest.register_ore({
+  ore_type	= "scatter",
+  ore		    = "pmb_soil:grass_variant_3",
+  wherein		= {"pmb_soil:grass_variant_1"},
+  clust_scarcity	= 100,
+  clust_num_ores	= 2,
+  clust_size	= 4,
+  y_max = alt_max,
+  y_min = alt_min,
+  biomes = {this_biome,},
+})
+
+
+-- huge oak
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"pmb_soil:grass_variant_2", "pmb_soil:grass_variant_1"},
+  sidelen = 80,
+  fill_ratio = 0.004,
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_huge_2"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+-- huge oak
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"pmb_soil:grass_variant_2", "pmb_soil:grass_variant_1"},
+  sidelen = 80,
+  fill_ratio = 0.002,
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_huge_1"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+-- huge oak
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"pmb_soil:grass_variant_2", "pmb_soil:grass_variant_1"},
+  sidelen = 80,
+  fill_ratio = 0.003,
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_huge_0"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+
 -- sparse trees
 minetest.register_decoration({
   deco_type = "schematic",
-  place_on = {"pmb_soil:forest_dirt"},
+  place_on = {"pmb_soil:grass_variant_2", "pmb_soil:grass_variant_1"},
+  sidelen = 80,
+  fill_ratio = 0.02,
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_2"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+
+-- sparse trees
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"pmb_soil:grass_variant_2", "pmb_soil:grass_variant_1"},
   sidelen = 80,
   fill_ratio = 0.02,
   biomes = {this_biome},
@@ -95,19 +162,6 @@ minetest.register_decoration({
   rotation = "random",
 })
 
--- sparse trees
-minetest.register_decoration({
-  deco_type = "schematic",
-  place_on = {"pmb_soil:forest_dirt"},
-  sidelen = 80,
-  fill_ratio = 0.02,
-  biomes = {this_biome},
-  y_max = alt_max,
-  y_min = sealevel,
-  schematic = sch("tree_oak_2"),
-  flags = "place_center_x, place_center_z",
-  rotation = "random",
-})
 -- bushes in large sparse clumps
 minetest.register_decoration({
   deco_type = "schematic",
@@ -121,42 +175,28 @@ minetest.register_decoration({
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
--- huge oak
-minetest.register_decoration({
-  deco_type = "schematic",
-  place_on = {"pmb_soil:forest_dirt"},
-  sidelen = 80,
-  fill_ratio = 0.004,
-  biomes = {this_biome},
+
+
+
+
+-- GRASS VARIANT (do after trees so there are some spots not under trees)
+minetest.register_ore({
+  ore_type	= "blob",
+  ore		    = "pmb_soil:grass_variant_1",
+  wherein		= {"pmb_soil:dirt_with_grass"},
+  clust_scarcity	= 200,
+  clust_num_ores	= 6,
+  clust_size	= 7,
+  noise_params = {
+    offset = -0.05,
+    scale = 1,
+    spread = {x = 80, y = 80, z = 80},
+    seed = 8758,
+    octaves = 2,
+    persistence = 0.2,
+    lacunarity = 2.0,
+  },
   y_max = alt_max,
   y_min = sealevel,
-  schematic = sch("tree_oak_huge_2"),
-  flags = "place_center_x, place_center_z",
-  rotation = "random",
-})
--- huge oak
-minetest.register_decoration({
-  deco_type = "schematic",
-  place_on = {"pmb_soil:forest_dirt"},
-  sidelen = 80,
-  fill_ratio = 0.002,
   biomes = {this_biome},
-  y_max = alt_max,
-  y_min = sealevel,
-  schematic = sch("tree_oak_huge_1"),
-  flags = "place_center_x, place_center_z",
-  rotation = "random",
-})
--- huge oak
-minetest.register_decoration({
-  deco_type = "schematic",
-  place_on = {"pmb_soil:forest_dirt"},
-  sidelen = 80,
-  fill_ratio = 0.003,
-  biomes = {this_biome},
-  y_max = alt_max,
-  y_min = sealevel,
-  schematic = sch("tree_oak_huge_0"),
-  flags = "place_center_x, place_center_z",
-  rotation = "random",
 })

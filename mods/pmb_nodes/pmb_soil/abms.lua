@@ -56,11 +56,12 @@ minetest.register_abm({
 minetest.register_abm({
     nodenames = {"group:slab"},
     interval = 30,
-    chance = 30,
+    chance = 50,
     action = function(pos, node, active_object_count, active_object_count_wider)
         pmb_util.did_abm("grass spread")
+        if node.param2 > 4 then return end
         local belownode = minetest.get_node(vector.offset(pos, 0, -1, 0))
-        if belownode.name == "pmb_soil:dirt_with_grass" then
+        if minetest.get_item_group(belownode.name, "spreads_to_dirt") > 0 then
             belownode.name = "pmb_soil:dirt"
             minetest.set_node(pos, node)
         end

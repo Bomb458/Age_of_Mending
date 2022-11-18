@@ -36,59 +36,6 @@ pmb_biomes.register_biome({
 
 local sch = pmb_sch.get_schematic_path
 
--- sparse trees
-minetest.register_decoration({
-  deco_type = "schematic",
-  place_on = {"group:soil"},
-  sidelen = 80,
-  fill_ratio = 0.0001,
-  biomes = {this_biome},
-  y_max = alt_max,
-  y_min = sealevel,
-  schematic = sch("tree_oak_0"),
-  flags = "place_center_x, place_center_z",
-  rotation = "random",
-})
-
--- sparse trees
-minetest.register_decoration({
-  deco_type = "schematic",
-  place_on = {"group:soil"},
-  sidelen = 80,
-  fill_ratio = 0.0004,
-  biomes = {this_biome},
-  y_max = alt_max,
-  y_min = sealevel,
-  schematic = sch("tree_oak_2"),
-  flags = "place_center_x, place_center_z",
-  rotation = "random",
-})
--- bushes in large sparse clumps
-minetest.register_decoration({
-  deco_type = "schematic",
-  place_on = {"group:soil"},
-  sidelen = 80,
-  fill_ratio = 0.002,
-  biomes = {this_biome},
-  y_max = alt_max,
-  y_min = sealevel,
-  schematic = sch("tree_oak_bush_0"),
-  flags = "place_center_x, place_center_z",
-  rotation = "random",
-})
--- huge oak
-minetest.register_decoration({
-  deco_type = "schematic",
-  place_on = {"group:soil"},
-  sidelen = 80,
-  fill_ratio = 0.0002,
-  biomes = {this_biome},
-  y_max = alt_max,
-  y_min = sealevel,
-  schematic = sch("tree_oak_huge_2"),
-  flags = "place_center_x, place_center_z",
-  rotation = "random",
-})
 -- huge oak
 minetest.register_decoration({
   deco_type = "schematic",
@@ -112,6 +59,61 @@ minetest.register_decoration({
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_oak_huge_0"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+
+-- sparse trees
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.0001,
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_2"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+
+-- sparse trees
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.0001,
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_0"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+
+-- bushes in large sparse clumps
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.0002,
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_bush_0"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+-- huge oak
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.0001,
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_huge_2"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })

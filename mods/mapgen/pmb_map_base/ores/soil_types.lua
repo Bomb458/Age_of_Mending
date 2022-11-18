@@ -27,7 +27,7 @@ minetest.register_ore({
 minetest.register_ore({
   ore_type	= "blob",
   ore		    = "pmb_soil:dirt",
-  wherein		= {"group:stone"},
+  wherein		= {"pmb_stone:stone"},
   clust_scarcity	= 550,
   clust_num_ores	= 10,
   clust_size	= 8,
