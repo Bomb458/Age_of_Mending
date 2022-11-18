@@ -140,6 +140,22 @@ function pmb_wood.register_log(name, tiles)
   pmb_util.register_post( 'pmb_wood:' .. node_name .. '_log')
 end
 
+local function leaf_decay(pos)
+  if minetest.get_node_timer(pos):is_started() then return
+  else minetest.get_node_timer(pos):stop() end
+
+  pmb_util.did_abm("leaf decay")
+
+  local n = minetest.find_node_near(pos, 3, {"group:wood_log"})
+  if n then return false end
+  n = minetest.find_node_near(pos, 3, {"group:leaf_decay"})
+  if n and not minetest.get_node_timer(n):is_started() then
+    minetest.get_node_timer(n):start(math.random()*10 + 2)
+  end
+  minetest.dig_node(pos)
+  return false
+end
+
 function pmb_wood.register_leaves(name, tiles, tiles_simple)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_leaves', {
@@ -164,11 +180,25 @@ function pmb_wood.register_leaves(name, tiles, tiles_simple)
         },
       },
     },
-  sounds = pmb_sounds.default_plant(), -- #TODO add leaf sounds
-  _on_node_update = break_me,
+    sounds = pmb_sounds.default_plant(), -- #TODO add leaf sounds
+    _on_node_update = function(pos)
+      local nt = minetest.get_node_timer(pos)
+      if nt:is_started() then return false end
+      nt:start(math.random()*10 + 2)
+    end,
+    on_timer = leaf_decay,
 })
 end
 
+minetest.register_abm({
+  nodenames = {"group:leaf_decay"},
+  neighbors = {'air'},
+  interval = 5.0,
+  chance = 500,
+  action = function(pos, node, active_object_count, active_object_count_wider)
+    leaf_decay(pos)
+  end
+})
 
 pmb_wood.register_log(   "Oak", {'pmb_wood_oak_log_top.png', 'pmb_wood_oak_log_top.png', 'pmb_wood_oak_log_side.png'})
 pmb_wood.register_leaves("Oak", {'pmb_wood_oak_leaves.png'}, {'pmb_wood_oak_leaves_opaque.png'})
@@ -230,14 +260,17 @@ minetest.register_node('pmb_wood:hot_coals', {
     and not minetest.find_node_near(pos, 2, "group:spreads_fire") then
       minetest.swap_node(pos, {name="pmb_wood:charcoal_block"})
       minetest.get_node_timer(pos):stop()
+      return false
     else
       minetest.get_node_timer(pos):set(10,0)
     end
   end,
   on_construct = function(pos)
-    minetest.get_node_timer(pos):start(5)
+    minetest.get_node_timer(pos):start(math.random(5, 60))
   end,
   _on_node_update = function(pos)
-    minetest.get_node_timer(pos):start(5)
+    local nt = minetest.get_node_timer(pos)
+    if nt:is_started() then return false end
+    nt:start(math.random(5, 60))
   end,
 })
