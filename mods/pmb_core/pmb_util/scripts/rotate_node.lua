@@ -66,7 +66,7 @@ function pmb_util.rotate_and_place_against(position, placer, itemstack, pointed_
     end
 
     -- if it's placed on the ground or above you then rotate horizontally
-    if not flags.no_yaw and (str == 0 or str == 20) then
+    if (not flags.no_yaw) and (str == 0 or str == 20) then
       facedir2 = (facedir2 + (minetest.dir_to_facedir(placer:get_look_dir()) + flags.offset) % 4 + flags.force_offset) % 24
     end
 
@@ -83,46 +83,34 @@ function pmb_util.rotate_and_place_against(position, placer, itemstack, pointed_
   minetest.set_node(position, {name = wield_name, param2 = facedir2})
 end
 
-local function int_vector(v)
-  v.x = math.round(v.x*2)
-  v.y = math.round(v.y*2)
-  v.z = math.round(v.z*2)
-  return v
-end
-
-local function get_corner_pos(itemstack, placer, pointed_thing)
+function pmb_util.rotate_and_place_stair(itemstack, placer, pointed_thing, flags)
   if not pointed_thing then return itemstack end
   if pointed_thing.type ~= "node" then return itemstack end
+  if not (minetest.registered_nodes[minetest.get_node(pointed_thing.above).name].buildable_to) then return itemstack end
   local lookdir = placer:get_look_dir()
   local pos = placer:get_pos()
   pos.y = pos.y + placer:get_properties().eye_height
-  -- pos = vector.add(pos, math.random()/1000)
-  lookdir = vector.multiply(lookdir, 6)
-  lookdir = vector.add(lookdir, pos)
-  -- lookdir = vector.add(lookdir, math.random()/1000)
-  local ray = minetest.raycast(pos, lookdir, false, false)
+  local lookpos = vector.multiply(lookdir, 4)
+  lookpos = vector.add(lookdir, pos)
+  local ray = minetest.raycast(pos, lookpos, false, false)
   for pt in ray do
-    if pointed_thing.type == "node" then
+    if pt.type == "node" then
       pointed_thing = pt
-      break
-    end
-  end
-  -- find the relative point on the node
-  minetest.add_particle({
-    pos = pointed_thing.intersection_point,
-    node = {name = "pmb_wood:oak_log", param2 = 0},
-    velocity = vector.offset(vector.multiply(placer:get_look_dir(), -2), math.random()-0.5, math.random()-0.5, math.random()-0.5)
-  })
+      break end end
   if (not pointed_thing) or not pointed_thing.intersection_point then return itemstack end
-  local point_pos = vector.subtract(pointed_thing.under, pointed_thing.intersection_point)
-  -- find the corner by inting the value
-  point_pos = int_vector(point_pos)
-  return point_pos
-end
-
-function pmb_util.place_on_corner(itemstack, placer, pointed_thing)
-  local point_pos = get_corner_pos(itemstack, placer, pointed_thing)
-  minetest.log(dump(point_pos))
+  local facedir = 0
+  if ((pointed_thing.intersection_point.y % 1) >= 0.5 and pointed_thing.intersection_point.y+0.1 % 1 ~= 0.1)
+  or pointed_thing.intersection_point.y+0.1 % 1 == 0.1 then
+    facedir = 20
+  end
+  if flags and not flags.no_yaw then
+    facedir = facedir + (minetest.dir_to_facedir(lookdir)%4)
+  end
+  minetest.log(dump(pointed_thing))
+  minetest.set_node(pointed_thing.above, {name = itemstack:get_name(), param2 = facedir})
+  if placer:is_player() and not minetest.is_creative_enabled(placer:get_player_name()) then
+    itemstack:take_item()
+  end
   return itemstack
 end
 
