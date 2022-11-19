@@ -29,9 +29,11 @@ minetest.register_node('pmb_soil:dirt', {
     if cause ~= "dig" and cause ~= "place" then return false end
     local nt = minetest.get_node_timer(pos)
     if nt:is_started() then return false end
+    if minetest.get_item_group(minetest.get_node(vector.offset(pos, 0, 1, 0)).name, "full_solid") > 0 then return end
     local n = minetest.find_node_near(pos, 2, {"group:spreads_to_dirt"})
     if n == nil then return false end
     nt:start(math.random()*pmb_soil.grass_grow_time)
+    pmb_soil.timer_add(1)
     return false
   end,
   on_timer = function(pos, elapsed)

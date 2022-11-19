@@ -11,8 +11,9 @@ minetest.register_node('pmb_nodes_surface:water_source', {
   groups = { water_source = 1, liquid = 3, water = 3, flowing = 0, dynamic_source=1 },
 
   tiles = { {
-      name = 'pmb_surface_water.png',
+      name = 'pmb_surface_water_animated.png',
       backface_culling = false,
+      animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
   } },
   use_texture_alpha = 'blend',
   drawtype = 'liquid',
@@ -43,15 +44,21 @@ minetest.register_node('pmb_nodes_surface:water_flowing', {
 
   special_tiles = {
     {
-      name = 'pmb_surface_water.png',
+      name = 'pmb_surface_water_animated.png',
       backface_culling = false,
+      animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
     },
     {
-      name = 'pmb_surface_water.png',
+      name = 'pmb_surface_water_animated.png',
       backface_culling = false,
+      animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
     }
   },
-  tiles = {'pmb_surface_water.png'},
+  tiles = {
+    name = 'pmb_surface_water_animated.png',
+    backface_culling = false,
+    animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
+  },
   use_texture_alpha = 'blend',
 	drawtype = "flowingliquid",
 
@@ -83,8 +90,9 @@ minetest.register_node('pmb_nodes_surface:river_water_source', {
   groups = { water_source = 1, liquid = 3, water = 3, flowing = 0 },
 
   tiles = { {
-      name = 'pmb_surface_water.png',
-      backface_culling = false,
+    name = 'pmb_surface_water_animated.png',
+    backface_culling = false,
+    animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
   } },
   use_texture_alpha = 'blend',
   drawtype = 'liquid',
@@ -112,15 +120,21 @@ minetest.register_node('pmb_nodes_surface:river_water_flowing', {
 
   special_tiles = {
     {
-      name = 'pmb_surface_water.png',
+      name = 'pmb_surface_water_animated.png',
       backface_culling = false,
+      animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
     },
     {
-      name = 'pmb_surface_water.png',
+      name = 'pmb_surface_water_animated.png',
       backface_culling = false,
+      animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
     }
   },
-  tiles = {'pmb_surface_water.png'},
+  tiles = {
+    name = 'pmb_surface_water_animated.png',
+    backface_culling = false,
+    animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
+  },
   use_texture_alpha = 'blend',
 	drawtype = "flowingliquid",
 

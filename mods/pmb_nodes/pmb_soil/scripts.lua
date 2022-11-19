@@ -1,11 +1,19 @@
 
+pmb_soil.timercount = 0
+function pmb_soil.timer_add(n)
+    pmb_soil.timercount = pmb_soil.timercount + (n)
+end
+
 function pmb_soil.trigger_nearby_dirt(pos, group_growing_to)
     local nodes = minetest.find_nodes_in_area_under_air(
         vector.offset(pos, -1, -1, -1),
         vector.offset(pos,  1,  1,  1),
         {group_growing_to or "group:grass_can_grow"})
     for index, value in pairs(nodes) do
-        minetest.get_node_timer(value):start(math.random()*pmb_soil.grass_grow_time)
+        if not minetest.get_node_timer(value):is_started() then
+            minetest.get_node_timer(value):start(math.random()*pmb_soil.grass_grow_time)
+            pmb_soil.timer_add(1)
+        end
         break
     end
 end
@@ -13,6 +21,7 @@ end
 -- pmb_soil
 function pmb_soil.spread_to(pos, cause, node_type_replace, group_growing_from)
     pmb_util.did_abm("grass spread")
+    pmb_soil.timer_add(-1)
     if cause ~= "timer" then
         return
     end
