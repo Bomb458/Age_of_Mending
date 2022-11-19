@@ -24,7 +24,7 @@ minetest.register_globalstep(function(dtime)
     local total = 0
     for trace, callcount in pairs(abm_calls) do
         total = total + callcount
-        if output_next then minetest.log(trace.." : "..callcount) end
+        if output_next then minetest.chat_send_all(trace.." : "..callcount) end
         abm_calls[trace] = 0
     end
     if output_next then output_next = false end
