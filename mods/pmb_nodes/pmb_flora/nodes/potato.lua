@@ -69,7 +69,7 @@ local function register_potato(node_name)
         local name = string.lower(node_name)
         local drop = (i == 4 and drops["full"]) or drops["partial"]
         local tiles = {"pmb_potato_" .. i .. ".png"}
-        local growing = ((i ~= 4) and i) or 0
+        local growing = ((i ~= 4) and i + 1) or 0
         potato_variants[#potato_variants+1] = 'pmb_flora:potato_' .. i
         minetest.register_node('pmb_flora:potato_' .. i, {
         description = pmb_util.desc(S("Potato Plant"), "grey"),

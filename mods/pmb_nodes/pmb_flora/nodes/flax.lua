@@ -80,7 +80,7 @@ local function register_flax()
   for i=0, 4 do
     local drop = (i == 4 and drops["full"]) or drops["partial"]
     local tiles = {"pmb_flax_" .. i .. ".png"}
-    local growing = ((i ~= 4) and i) or 0
+    local growing = ((i ~= 4) and i + 1) or 0
     flax_variants[#flax_variants+1] = 'pmb_flora:flax_' .. i
     minetest.register_node('pmb_flora:flax_' .. i, {
       description = pmb_util.desc(S("Flax Plant"), "grey"),
