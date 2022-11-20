@@ -175,7 +175,7 @@ minetest.register_entity("pmb_underworld:coral_bug", {
                         coral_bug.do_particles(self)
                         self.object:punch(self.object, 1.0, {
                             full_punch_interval = 1.0,
-                            damage_groups = {fleshy = 20}
+                            damage_groups = {fleshy = 100, projectile = 100, magic = 0}
                         }, nil)
                         return "die"
                     end -- remove it because it used up
@@ -185,7 +185,7 @@ minetest.register_entity("pmb_underworld:coral_bug", {
     },
     _default_state = "idle",
     on_activate = function(self, staticdata, dtime_s)
-        self.object:set_armor_groups({fleshy=30})
+        self.object:set_armor_groups({fleshy=100, cracky=100, projectile=100, magic=100, blunt=50, sharp=500})
         pmb_entity_api.on_activate(self, staticdata, dtime_s)
     end,
     get_staticdata = function(self)
@@ -236,7 +236,6 @@ if pmb_mob_spawn then
         biomes = {},
         on_spawn = function(self, pos) end,
         can_spawn = function(pos)
-            
             if minetest.find_node_near(pos, 1, "pmb_underworld:lava_coral")
             and pmb_entity_api.has_mobs_in_radius(pos, 40, {"pmb_underworld:coral_bug"}, 0, 3) then
                 return true

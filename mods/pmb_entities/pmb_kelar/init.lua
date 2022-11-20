@@ -21,7 +21,7 @@ minetest.register_entity("pmb_kelar:kelar", {
         textures = {"kelar.png"},
         use_texture_alpha = false,
         stepheight = 0.5,
-        hp_max = 10,
+        hp_max = 20,
         physical = true,
         collisionbox = {-0.3, -0.5, -0.3, 0.3, 1, 0.3},
         selectionbox = {-0.3, -0.5, -0.3, 0.3, 1, 0.3},
@@ -100,7 +100,7 @@ minetest.register_entity("pmb_kelar:kelar", {
                 if self._pmb_since_attack >= 1 and dist and dist < 2 then
                     self._pmb_target:punch(self.object, 1.0, {
                         full_punch_interval = 1.0,
-                        damage_groups = {fleshy = 2}
+                        damage_groups = { fleshy = 0, blunt = 2 }
                     }, nil)
                     self._pmb_since_attack = 0
                 end
@@ -167,7 +167,7 @@ minetest.register_entity("pmb_kelar:kelar", {
                 if self._pmb_since_attack >= 1 and dist and dist < 2 then
                     self._pmb_target:punch(self.object, 1.0, {
                         full_punch_interval = 1.0,
-                        damage_groups = {fleshy = 2}
+                        damage_groups = { fleshy = 0, blunt = 4 }
                     }, nil)
                     self._pmb_since_attack = 0
                 end
@@ -176,7 +176,7 @@ minetest.register_entity("pmb_kelar:kelar", {
     },
     _default_state = "idle",
     on_activate = function(self, staticdata, dtime_s)
-        self.object:set_armor_groups({fleshy=70, cracky=100})
+        self.object:set_armor_groups({fleshy=70, cracky=100, projectile=100, magic=100, blunt=50, sharp=100})
         pmb_entity_api.on_activate(self, staticdata, dtime_s)
     end,
     get_staticdata = function(self)

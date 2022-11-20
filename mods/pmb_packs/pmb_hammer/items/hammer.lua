@@ -13,6 +13,7 @@ minetest.register_tool("pmb_hammer:iron_hammer", {
     _tt_uses = uses,
     _uses = uses,
     tool_capabilities = {
+        full_punch_interval = 2,
         groupcaps = {
             cracky = {
                 maxlevel = 3,
@@ -31,6 +32,7 @@ minetest.register_tool("pmb_hammer:iron_hammer", {
                 uses = uses,
             },
         },
+		damage_groups = { fleshy = 4, cracky = 6, sharp = 4 },
     },
     groups = { hammer = 2 },
     on_use = pmb_hammer.get_paint_node_from_pointed,

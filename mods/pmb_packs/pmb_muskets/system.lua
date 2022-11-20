@@ -50,7 +50,7 @@ minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
     _dir = nil,
     _speed = 200,
     _lifetime = 1,
-    _damage = {fleshy = 1},
+    _damage = {projectile = 1},
     _flags = {init = true},
     _bullet_drop = 0,
     on_step = function(self, dtime, moveresult)
@@ -92,7 +92,7 @@ minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
         end
 
         if obj then
-            obj:punch(self.object, 1.0, {
+            obj:punch(self._shooter, 1.0, {
                 full_punch_interval = 1.0,
                 damage_groups = self._damage
             }, vector.normalize(vel))

@@ -120,7 +120,7 @@ minetest.register_entity("pmb_elementals:magma", {
                     if dist and dist < 3.0 then
                         self._pmb_target:punch(self.object, 1.0, {
                             full_punch_interval = 1.0,
-                            damage_groups = {fleshy = 4*self._damagemult}
+                            damage_groups = { fleshy = 0, blunt = 8 }
                         }, nil)
                         self._pmb_since_attack = 0
                         pmb_elemental.magma.do_sound(self, "hurt_1")
@@ -236,7 +236,7 @@ minetest.register_entity("pmb_elementals:magma", {
                     if dist and dist < 2.3 then
                         self._pmb_target:punch(self.object, 1.0, {
                             full_punch_interval = 1.0,
-                            damage_groups = {fleshy = 4*self._damagemult}
+                            damage_groups = {fleshy = 0, blunt = 8 }
                         }, nil)
                         self._pmb_since_attack = 0
                     end
@@ -290,7 +290,7 @@ minetest.register_entity("pmb_elementals:magma", {
                     if dist and dist < 4 then
                         self._pmb_target:punch(self.object, 1.0, {
                             full_punch_interval = 1.0,
-                            damage_groups = {fleshy = 6*self._damagemult}
+                            damage_groups = {fleshy = 0, blunt = 12 }
                         }, nil)
                     end
                     self._pmb_substate = nil
@@ -336,7 +336,7 @@ minetest.register_entity("pmb_elementals:magma", {
     _knockbackmult = 2,
     _no_despawn = true,
     on_activate = function(self, staticdata, dtime_s)
-        self.object:set_armor_groups({fleshy=70, cracky=100})
+        self.object:set_armor_groups({fleshy=70, cracky=100, projectile=20, magic=200, blunt=50, sharp=0})
         pmb_entity_api.on_activate(self, staticdata, dtime_s)
     end,
     get_staticdata = function(self)

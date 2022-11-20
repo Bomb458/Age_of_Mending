@@ -322,7 +322,7 @@ minetest.register_entity("pmb_elementals:stone", {
     _knockback = 0.1,
     _no_despawn = true,
     on_activate = function(self, staticdata, dtime_s)
-        self.object:set_armor_groups({fleshy=70, cracky=100})
+        self.object:set_armor_groups({fleshy=70, cracky=100, projectile=20, magic=100, blunt=50, sharp=0})
         pmb_entity_api.on_activate(self, staticdata, dtime_s)
     end,
     get_staticdata = function(self)

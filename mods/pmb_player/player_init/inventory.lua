@@ -23,4 +23,5 @@ minetest.register_on_joinplayer(function(player)
     color = "#ffffff50",
     bgcolor = "#ffffff00"
   })
+  player:set_armor_groups({fleshy=100, sharp=100, blunt=100, projectile=100, magic=100,})
 end)

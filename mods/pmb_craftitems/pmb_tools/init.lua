@@ -21,7 +21,7 @@ minetest.register_tool("pmb_tools:wooden_pickaxe", {
                 uses = 32,
             },
         },
-		damage_groups = { fleshy = 1, cracky = 1},
+		damage_groups = { fleshy = 1, cracky = 1, blunt = 1 },
     }),
     groups = { pickaxe = 1 },
 })
@@ -32,6 +32,7 @@ minetest.register_tool("pmb_tools:wooden_axe", {
     _tt_uses = 32,
     inventory_image = "pmb_wooden_axe.png",
     tool_capabilities = pmb_util.register_tool_cap("", {
+        full_punch_interval = 2,
         groupcaps = {
             choppy = {
                 max_drop_level = 3,
@@ -44,7 +45,7 @@ minetest.register_tool("pmb_tools:wooden_axe", {
                 uses = 0,
             },
         },
-		damage_groups = { fleshy = 1, choppy = 1},
+		damage_groups = { fleshy = 1, choppy = 1, blunt = 2 },
     }),
     groups = { axe = 1 },
 })
@@ -62,7 +63,7 @@ minetest.register_tool("pmb_tools:wooden_shovel", {
                 uses = 32,
             },
         },
-		damage_groups = { fleshy = 1, crumbly = 1},
+		damage_groups = { fleshy = 1, crumbly = 1, blunt = 1 },
     }),
     groups = { shovel = 1 },
 })
@@ -83,7 +84,7 @@ minetest.register_tool("pmb_tools:stone_pickaxe", {
                 uses = 64,
             },
         },
-		damage_groups = { fleshy = 1, cracky = 2},
+		damage_groups = { fleshy = 1, cracky = 2, blunt = 2 },
     }),
     groups = { pickaxe = 2 },
 })
@@ -93,6 +94,7 @@ minetest.register_tool("pmb_tools:stone_axe", {
     _tt_uses = 64,
     inventory_image = "pmb_stone_axe.png",
     tool_capabilities = pmb_util.register_tool_cap("", {
+        full_punch_interval = 2,
         groupcaps = {
             choppy = {
                 max_drop_level = 3,
@@ -105,7 +107,7 @@ minetest.register_tool("pmb_tools:stone_axe", {
                 uses = 0,
             },
         },
-		damage_groups = { fleshy = 2, choppy = 2},
+		damage_groups = { fleshy = 2, choppy = 2, blunt = 3 },
     }),
     groups = { axe = 2 },
 })
@@ -122,7 +124,7 @@ minetest.register_tool("pmb_tools:stone_shovel", {
                 uses = 64,
             },
         },
-		damage_groups = { fleshy = 1, crumbly = 2},
+		damage_groups = { fleshy = 1, crumbly = 2, blunt = 1 },
     }),
     groups = { shovel = 2 },
 })
@@ -143,7 +145,7 @@ minetest.register_tool("pmb_tools:iron_pickaxe", {
                 uses = 192,
             },
         },
-		damage_groups = { fleshy = 2, cracky = 3},
+		damage_groups = { fleshy = 2, cracky = 3, sharp = 3 },
     }),
     groups = { pickaxe = 3 },
 })
@@ -153,6 +155,7 @@ minetest.register_tool("pmb_tools:iron_axe", {
     _tt_uses = 192,
     inventory_image = "pmb_iron_axe.png",
     tool_capabilities = pmb_util.register_tool_cap("", {
+        full_punch_interval = 2,
         groupcaps = {
             choppy = {
                 max_drop_level = 3,
@@ -165,7 +168,7 @@ minetest.register_tool("pmb_tools:iron_axe", {
                 uses = 0,
             },
         },
-		damage_groups = { fleshy = 3, choppy = 3},
+		damage_groups = { fleshy = 3, choppy = 3, sharp = 5 },
     }),
     groups = { axe = 3 },
 })
@@ -182,7 +185,7 @@ minetest.register_tool("pmb_tools:iron_shovel", {
                 uses = 192,
             },
         },
-		damage_groups = { fleshy = 2, crumbly = 3},
+		damage_groups = { fleshy = 2, crumbly = 3, blunt = 1 },
     }),
     groups = { shovel = 3 },
 })
@@ -203,7 +206,7 @@ minetest.register_tool("pmb_tools:bronze_pickaxe", {
                 uses = 128,
             },
         },
-		damage_groups = { fleshy = 2, cracky = 3},
+		damage_groups = { fleshy = 2, cracky = 3, sharp = 3 },
     }),
     groups = { pickaxe = 3 },
 })
@@ -213,6 +216,7 @@ minetest.register_tool("pmb_tools:bronze_axe", {
     _tt_uses = 128,
     inventory_image = "pmb_bronze_axe.png",
     tool_capabilities = pmb_util.register_tool_cap("", {
+        full_punch_interval = 2,
         groupcaps = {
             choppy = {
                 max_drop_level = 3,
@@ -225,7 +229,7 @@ minetest.register_tool("pmb_tools:bronze_axe", {
                 uses = 0,
             },
         },
-		damage_groups = { fleshy = 3, choppy = 3},
+		damage_groups = { fleshy = 3, choppy = 3, sharp = 5 },
     }),
     groups = { axe = 3 },
 })
@@ -242,7 +246,7 @@ minetest.register_tool("pmb_tools:bronze_shovel", {
                 uses = 128,
             },
         },
-		damage_groups = { fleshy = 2, crumbly = 3},
+		damage_groups = { fleshy = 2, crumbly = 3, blunt = 1 },
     }),
     groups = { shovel = 3 },
 })
@@ -268,7 +272,7 @@ minetest.register_tool("pmb_tools:diamond_pickaxe", {
                 uses = 512,
             },
         },
-		damage_groups = { fleshy = 2, cracky = 4},
+		damage_groups = { fleshy = 2, cracky = 4, sharp = 4 },
     }),
     groups = { pickaxe = 4 },
 })
@@ -278,6 +282,7 @@ minetest.register_tool("pmb_tools:diamond_axe", {
     _tt_uses = 1024,
     inventory_image = "pmb_diamond_axe.png",
     tool_capabilities = pmb_util.register_tool_cap("", {
+        full_punch_interval = 2,
         groupcaps = {
             choppy = {
                 max_drop_level = 3,
@@ -290,7 +295,7 @@ minetest.register_tool("pmb_tools:diamond_axe", {
                 uses = 0,
             },
         },
-		damage_groups = { fleshy = 4, choppy = 4},
+		damage_groups = { fleshy = 4, choppy = 4, sharp = 6 },
     }),
     groups = { axe = 4 },
 })
@@ -307,7 +312,7 @@ minetest.register_tool("pmb_tools:diamond_shovel", {
                 uses = 1024,
             },
         },
-		damage_groups = { fleshy = 2, crumbly = 4},
+		damage_groups = { fleshy = 2, crumbly = 4, blunt = 2 },
     }),
     groups = { shovel = 4 },
 })

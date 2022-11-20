@@ -48,7 +48,7 @@ local function use_musket(itemstack, user, pointed_thing)
         end
         local ent = minetest.add_entity(bullet_pos, "pmb_muskets:musket_shot_ENTITY"):get_luaentity()
         ent._shooter = user
-        ent._damage = {fleshy = 4, cracky = 1}
+        ent._damage = {projectile = 4}
         ent._dir = bdir
         ent._bullet_drop = -40
         ent._speed = 400
