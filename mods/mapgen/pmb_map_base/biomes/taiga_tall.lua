@@ -32,7 +32,7 @@ pmb_biomes.register_biome({
 
     heat_point = 30,
     humidity_point = 32,
-}, {"cold", "ash", "overworld"})
+}, {"spruce", "overworld"})
 
 
 -------------------------------

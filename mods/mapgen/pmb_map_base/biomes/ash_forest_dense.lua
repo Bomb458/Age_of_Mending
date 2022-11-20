@@ -26,7 +26,7 @@ pmb_biomes.register_biome({
   y_min = sealevel,
   vertical_blend = 1,
 
-  heat_point = 35,
+  heat_point = 40,
   humidity_point = 50,
 }, {"forest", "ash", "overworld", "mushrooms"})
 

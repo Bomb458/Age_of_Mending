@@ -59,7 +59,7 @@ pmb_biomes.register_biome({
 
   heat_point = 20,
   humidity_point = 30,
-}, {"cold", "ash", "overworld", "shore"})
+}, {"cold", "spruce", "overworld", "shore"})
 
 -------------------------------
 --------- DECORATIONS ---------
