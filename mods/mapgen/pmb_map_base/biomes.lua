@@ -14,6 +14,8 @@ dofile(mod_path .. DIR_DELIM .. "biomes" .. DIR_DELIM .. "boulder_valley.lua")
 dofile(mod_path .. DIR_DELIM .. "biomes" .. DIR_DELIM .. "grasslands_valley.lua")
 dofile(mod_path .. DIR_DELIM .. "biomes" .. DIR_DELIM .. "grasslands.lua")
 dofile(mod_path .. DIR_DELIM .. "biomes" .. DIR_DELIM .. "desert_dunes.lua")
+dofile(mod_path .. DIR_DELIM .. "biomes" .. DIR_DELIM .. "taiga_tall.lua")
+dofile(mod_path .. DIR_DELIM .. "biomes" .. DIR_DELIM .. "taiga_tall_dense.lua")
 -- dofile(mod_path .. DIR_DELIM .. "biomes" .. DIR_DELIM .. "desert_hills.lua")
 -- dofile(mod_path .. DIR_DELIM .. "biomes" .. DIR_DELIM .. "beach_bridges.lua")
 
