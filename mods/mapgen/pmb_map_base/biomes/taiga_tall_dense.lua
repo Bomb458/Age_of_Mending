@@ -186,7 +186,7 @@ minetest.register_ore({
         octaves = 2,
     },
     np_stratum_thickness = {
-        offset = 80,
+        offset = 20,
         scale = 250,
         spread = {x = 20, y = 20, z = 20},
         seed = 453,
@@ -239,7 +239,7 @@ minetest.register_decoration({
     place_on = {"group:soil"},
     sidelen = 80,
     noise_params = {
-        offset = 0.01,
+        offset = 0.03,
         scale = 0.025,
         spread = {x = 500, y = 200, z = 500},
         seed = 354,
@@ -280,7 +280,7 @@ minetest.register_decoration({
     place_on = {"group:soil"},
     sidelen = 80,
     noise_params = {
-        offset = 0.02,
+        offset = 0.04,
         scale = 0.001,
         spread = {x = 500, y = 200, z = 500},
         seed = 65,
@@ -291,10 +291,9 @@ minetest.register_decoration({
     biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
-    schematic = sch("tree_spruce_tall_1"),
+    schematic = sch("tree_spruce_tall_2"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
-    place_offset_y = -2
 })
 minetest.register_decoration({
     deco_type = "schematic",
@@ -312,10 +311,9 @@ minetest.register_decoration({
     biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
-    schematic = sch("tree_spruce_tall_1"),
+    schematic = sch("tree_spruce_tall_3"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
-    place_offset_y = -1
 })
 
 minetest.register_decoration({
@@ -323,7 +321,7 @@ minetest.register_decoration({
     place_on = {"group:soil"},
     sidelen = 80,
     noise_params = {
-        offset = 0.09,
+        offset = 0.03,
         scale = 0.025,
         spread = {x = 500, y = 200, z = 500},
         seed = 654,
@@ -334,7 +332,7 @@ minetest.register_decoration({
     biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
-    schematic = sch("tree_spruce_tall_2"),
+    schematic = sch("tree_spruce_tall_4"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
 })

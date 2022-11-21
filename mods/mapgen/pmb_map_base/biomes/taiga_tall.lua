@@ -246,6 +246,26 @@ minetest.register_decoration({
     flags = "place_center_x, place_center_z",
     rotation = "random",
 })
+minetest.register_decoration({
+    deco_type = "schematic",
+    place_on = {"pmb_soil:forest_grass_2"},
+    sidelen = 80,
+    noise_params = {
+        offset = 0.01,
+        scale = 0.0025,
+        spread = {x = 50, y = 50, z = 50},
+        seed = 6564,
+        octaves = 3,
+        persistence = 0.7,
+        lacunarity = 2.0,
+    },
+    biomes = {this_biome},
+    y_max = alt_max,
+    y_min = sealevel,
+    schematic = sch("tree_spruce_tall_3"),
+    flags = "place_center_x, place_center_z",
+    rotation = "random",
+})
 
 
 minetest.register_decoration({
