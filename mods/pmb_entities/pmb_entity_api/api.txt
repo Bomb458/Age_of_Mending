@@ -78,3 +78,6 @@ pmb_entity_api.set_my_animation(self, animation_name, overrides, from_blacklist)
 Will set the current animation to the given one is conditions are met.
 overrides: A table of overrides to the given entry in _animations
 from_blacklist: The animation will not be updated if the name of the current animation is in this list.
+
+pmb_entity_api.check_jump(self, strength)
+Will try to step up one block if there is one in the way.
