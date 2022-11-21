@@ -43,10 +43,33 @@ local sch = pmb_sch.get_schematic_path
 
 
 local size = 20
+-- FOREST GRASS
+minetest.register_ore({
+    ore_type	= "blob",
+    ore		    = "pmb_soil:forest_grass",
+    wherein		= {"pmb_soil:forest_dirt"},
+    clust_scarcity	= 200,
+    clust_num_ores	= 6,
+    clust_size	= 5,
+    noise_params = {
+        offset = -0.05,
+        scale = 1,
+        spread = {x = size, y = size, z = size},
+        seed = 5433,
+        octaves = 2,
+        persistence = 0.2,
+        lacunarity = 2.0,
+    },
+    y_max = alt_max,
+    y_min = sealevel,
+    biomes = {this_biome},
+})
+
+size = 200
 minetest.register_ore({
     ore_type	= "stratum",
-    ore		        = "pmb_stone:cobble",
-    wherein		= {"group:soil"},
+    ore		    = "pmb_soil:forest_grass_1",
+    wherein		= {"group:topsoil"},
     y_min = sealevel-20,
     y_max = sealevel+200,
     clust_scarcity    = 1,
@@ -58,8 +81,8 @@ minetest.register_ore({
         octaves = 2,
     },
     np_stratum_thickness = {
-        offset = -80,
-        scale = 600,
+        offset = 0,
+        scale = 60,
         spread = {x = 20, y = 20, z = 20},
         seed = 900786,
         octaves = 4,
@@ -68,17 +91,107 @@ minetest.register_ore({
     stratum_thickness = 20,
     biomes = {this_biome},
 })
+minetest.register_ore({
+    ore_type	= "stratum",
+    ore		    = "pmb_soil:forest_grass_2",
+    wherein		= {"pmb_soil:forest_grass_1"},
+    y_min = sealevel-20,
+    y_max = sealevel+200,
+    clust_scarcity    = 1,
+    noise_params        = {
+        offset = sealevel+10,
+        scale = 200,
+        spread = {x = size, y = size, z = size},
+        seed = 5643,
+        octaves = 2,
+    },
+    np_stratum_thickness = {
+        offset = 0,
+        scale = 30,
+        spread = {x = 20, y = 20, z = 20},
+        seed = 900786,
+        octaves = 5,
+        persistence = 0.2
+    },
+    stratum_thickness = 20,
+    biomes = {this_biome},
+})
 
 
--- lots of bunched up trees
+
+
 minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
+    fill_ratio = 0.00002,
+    biomes = {this_biome},
+    y_min = -10,
+    y_max = 200,
+    schematic = sch("boulder_0"),
+    flags = "place_center_x, place_center_z, force_placement",
+    rotation = "random",
+    place_offset_y = -2
+})
+
+minetest.register_decoration({
+    deco_type = "schematic",
+    place_on = {"group:soil"},
+    sidelen = 80,
+    fill_ratio = 0.00002,
+    biomes = {this_biome},
+    y_min = -10,
+    y_max = 200,
+    schematic = sch("boulder_1"),
+    flags = "place_center_x, place_center_z, force_placement",
+    rotation = "random",
+    place_offset_y = 0
+})
+minetest.register_decoration({
+    deco_type = "schematic",
+    place_on = {"group:soil"},
+    sidelen = 80,
+    fill_ratio = 0.00002,
+    biomes = {this_biome},
+    y_min = -10,
+    y_max = 200,
+    schematic = sch("boulder_2"),
+    flags = "place_center_x, place_center_z, force_placement",
+    rotation = "random",
+    place_offset_y = -2
+})
+
+-- lots of bunched up trees
+minetest.register_decoration({
+    deco_type = "schematic",
+    place_on = {"pmb_soil:forest_grass_2"},
+    sidelen = 80,
     noise_params = {
-        offset = 0,
-        scale = 0.0025,
-        spread = {x = 500, y = 200, z = 500},
+        offset = 0.01,
+        scale = 0.0035,
+        spread = {x = 50, y = 50, z = 50},
+        seed = 354,
+        octaves = 3,
+        persistence = 0.7,
+        lacunarity = 2.0,
+    },
+    biomes = {this_biome},
+    y_max = alt_max,
+    y_min = sealevel,
+    schematic = sch("tree_spruce_giant_0"),
+    flags = "place_center_x, place_center_z",
+    rotation = "random",
+})
+
+-- lots of bunched up trees
+minetest.register_decoration({
+    deco_type = "schematic",
+    place_on = {"pmb_soil:forest_grass_2"},
+    sidelen = 80,
+    noise_params = {
+        offset = 0.01,
+        scale = 0.0035,
+        spread = {x = 50, y = 50, z = 50},
         seed = 354,
         octaves = 3,
         persistence = 0.7,
@@ -94,12 +207,12 @@ minetest.register_decoration({
 
 minetest.register_decoration({
     deco_type = "schematic",
-    place_on = {"group:soil"},
+    place_on = {"pmb_soil:forest_grass_2"},
     sidelen = 80,
     noise_params = {
-        offset = 0,
-        scale = 0.0025,
-        spread = {x = 500, y = 200, z = 500},
+        offset = 0.01,
+        scale = 0.0035,
+        spread = {x = 50, y = 50, z = 50},
         seed = 234,
         octaves = 3,
         persistence = 0.7,
@@ -115,12 +228,12 @@ minetest.register_decoration({
 
 minetest.register_decoration({
     deco_type = "schematic",
-    place_on = {"group:soil"},
+    place_on = {"pmb_soil:forest_grass_2"},
     sidelen = 80,
     noise_params = {
-        offset = 0,
-        scale = 0.0025,
-        spread = {x = 500, y = 200, z = 500},
+        offset = 0.01,
+        scale = 0.0035,
+        spread = {x = 50, y = 50, z = 50},
         seed = 654,
         octaves = 3,
         persistence = 0.7,
@@ -133,3 +246,123 @@ minetest.register_decoration({
     flags = "place_center_x, place_center_z",
     rotation = "random",
 })
+
+
+minetest.register_decoration({
+    deco_type = "schematic",
+    place_on = {"pmb_soil:forest_grass_2"},
+    sidelen = 80,
+    noise_params = {
+        offset = 0.0005,
+        scale = 0.0019,
+        spread = {x = 50, y = 50, z = 50},
+        seed = 765,
+        octaves = 3,
+        persistence = 0.7,
+        lacunarity = 2.0,
+    },
+    biomes = {this_biome},
+    y_max = alt_max,
+    y_min = sealevel,
+    schematic = sch("tree_spruce_2"),
+    flags = "place_center_x, place_center_z",
+    rotation = "random",
+})
+
+minetest.register_decoration({
+    deco_type = "schematic",
+    place_on = {"pmb_soil:forest_grass_1"},
+    sidelen = 80,
+    noise_params = {
+        offset = 0.01,
+        scale = 0.0025,
+        spread = {x = 50, y = 50, z = 50},
+        seed = 765,
+        octaves = 3,
+        persistence = 0.7,
+        lacunarity = 2.0,
+    },
+    biomes = {this_biome},
+    y_max = alt_max,
+    y_min = sealevel,
+    schematic = sch("tree_spruce_0"),
+    flags = "place_center_x, place_center_z",
+    rotation = "random",
+    place_offset_y = 1
+})
+minetest.register_decoration({
+    deco_type = "schematic",
+    place_on = {"pmb_soil:forest_grass_1"},
+    sidelen = 80,
+    noise_params = {
+        offset = 0.01,
+        scale = 0.0025,
+        spread = {x = 50, y = 50, z = 50},
+        seed = 5643,
+        octaves = 3,
+        persistence = 0.7,
+        lacunarity = 2.0,
+    },
+    biomes = {this_biome},
+    y_max = alt_max,
+    y_min = sealevel,
+    schematic = sch("tree_spruce_1"),
+    flags = "place_center_x, place_center_z",
+    rotation = "random",
+    place_offset_y = 1
+})
+
+
+
+
+size = 30
+minetest.register_ore({
+    ore_type	= "stratum",
+    ore		    = "pmb_soil:dirt_with_grass",
+    wherein		= {"pmb_soil:forest_dirt"},
+    y_min = sealevel-20,
+    y_max = sealevel+200,
+    clust_scarcity    = 1,
+    noise_params        = {
+        offset = sealevel+10,
+        scale = 200,
+        spread = {x = size, y = size, z = size},
+        seed = 765,
+        octaves = 2,
+    },
+    np_stratum_thickness = {
+        offset = -50,
+        scale = 190,
+        spread = {x = 20, y = 20, z = 20},
+        seed = 987,
+        octaves = 5,
+        persistence = 0.2
+    },
+    stratum_thickness = 20,
+    biomes = {this_biome},
+})
+
+local function do_fern_stuff(num, seed)
+    minetest.register_decoration({
+        deco_type = "simple",
+        place_on = {"pmb_soil:dirt_with_grass"},
+        noise_params = {
+            offset = 0.10,
+            scale = 0.03,
+            spread = {x = 20, y = 20, z = 20},
+            seed = seed,
+            octaves = 1,
+            persist = 1.2
+        },
+        biomes = {this_biome},
+        y_max = alt_max,
+        y_min = sealevel,
+        decoration = "pmb_flora:fern_"..num,
+    })
+end
+
+
+do_fern_stuff(0, 6546)
+do_fern_stuff(1, 6546)
+-- do_fern_stuff(1, 90)
+-- do_fern_stuff(2, 345)

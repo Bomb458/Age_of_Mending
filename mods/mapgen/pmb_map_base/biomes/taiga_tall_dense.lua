@@ -315,7 +315,7 @@ minetest.register_decoration({
     schematic = sch("tree_spruce_tall_1"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
-    place_offset_y = -4
+    place_offset_y = -1
 })
 
 minetest.register_decoration({

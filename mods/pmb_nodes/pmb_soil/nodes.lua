@@ -141,6 +141,24 @@ minetest.register_node('pmb_soil:forest_dirt', {
 pmb_util.register_slab("pmb_soil:forest_dirt", {drop="pmb_soil:dirt_slab", offset_textures=true})
 pmb_util.register_stair("pmb_soil:forest_dirt", {drop="pmb_soil:dirt_stair", offset_textures=true})
 
+for i = 1, 2 do
+  minetest.register_node('pmb_soil:forest_grass_'..i, {
+    description = pmb_util.desc(S("Forest Grass"), "grey"),
+    groups = { full_solid = 1, item_forest_grass = 1, solid = 1, suffocates = 2, topsoil = 1,
+      oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, silk_touchable = 1, },
+    tiles = {
+      'pmb_forest_grass_'..i..'.png',
+      'pmb_dirt.png',
+      'pmb_forest_grass_side_'..i..'.png',
+    },
+    drop = 'pmb_soil:dirt',
+    sounds = pmb_sounds.default_soil(),
+    _on_node_update = check_suffocate_grass,
+    on_construct = trigger_dirt_to_check_for_grass,
+  })
+  pmb_util.register_slab("pmb_soil:forest_grass_"..i, {drop="pmb_soil:dirt_slab", offset_textures=true})
+  pmb_util.register_stair("pmb_soil:forest_grass_"..i, {drop="pmb_soil:dirt_stair", offset_textures=true})
+end
 ---------------
 -- SNOW GRASS
 ---------------
