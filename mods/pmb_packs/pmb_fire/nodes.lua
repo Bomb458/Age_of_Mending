@@ -74,8 +74,8 @@ end
 minetest.register_abm({
   nodenames = {"group:spreads_fire"},
   neighbours = {"group:flammable"},
-  interval = 2.0,
-  chance = 10,
+  interval = 6.0,
+  chance = 20,
   action = pmb_fire.spread,
 })
 
@@ -83,8 +83,8 @@ minetest.register_abm({
 minetest.register_abm({
   nodenames = {"pmb_fire:fire"},
   neighbours = {"group:flammable"},
-  interval = 2.0,
-  chance = 10,
+  interval = 6.0,
+  chance = 20,
   action = function(pos, node)
     pmb_util.did_abm("fire")
     local below = minetest.get_node(vector.offset(pos, 0, -1, 0))

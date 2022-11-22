@@ -46,7 +46,7 @@ pmb_util.register_stair("pmb_underworld:arlioran", {drop="pmb_underworld:arlior_
 
 minetest.register_abm({
     nodenames = {"pmb_underworld:arlioran"},
-    interval = 2,
+    interval = 10,
     chance = 50,
     action = function(pos, node, active_object_count, active_object_count_wider)
         pmb_util.did_abm("grass spread")

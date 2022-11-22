@@ -73,8 +73,8 @@ minetest.register_node('pmb_underworld:arlior_fola', {
 
 minetest.register_abm({
     nodenames = {'pmb_underworld:arlior_fola'},
-    interval = 5.0,
-    chance = 20,
+    interval = 20.0,
+    chance = 5,
     action = function(pos, node, active_object_count, active_object_count_wider)
         local node_below = minetest.get_node(vector.offset(pos, 0, -1, 0))
         local light = minetest.get_node_light(pos, 0.5)

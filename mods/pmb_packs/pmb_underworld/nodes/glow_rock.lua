@@ -39,21 +39,6 @@ function pmb_underworld.glow_rock_move(pos, node)
   end
 end
 
--- move
--- minetest.register_abm({
---   nodenames = {"pmb_underworld:glow_rock"},
---   -- neighbours = {"air"},
---   interval = 1.0,
---   chance = 10,
---   action = function(pos)
---     if pos.y <= pmb_underworld.sea_level then return end
---     local node = minetest.get_node(pos)
---     -- minetest.set_node(pos, {name="air"})
---     pmb_underworld.glow_rock_move(pos, node)
---   end,
--- })
-
-
 local level = tonumber(minetest.settings:get("light_level")) or 4
 
 

@@ -193,7 +193,7 @@ end
 minetest.register_abm({
   nodenames = {"group:leaf_decay"},
   neighbors = {'air'},
-  interval = 5.0,
+  interval = 40.0,
   chance = 500,
   action = function(pos, node, active_object_count, active_object_count_wider)
     leaf_decay(pos)

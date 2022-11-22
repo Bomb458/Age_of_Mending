@@ -82,9 +82,6 @@ minetest.register_node('pmb_nodes_surface:water_flowing', {
 	post_effect_color = {a=150, r=0x23, g=0x3E, b=0x6C},
 })
 
-pmb_fluid_api.register_flow_down("pmb_nodes_surface:water_source", "pmb_nodes_surface:water_flowing")
-
-
 minetest.register_node('pmb_nodes_surface:river_water_source', {
   description = 'River Water Source',
   groups = { water_source = 1, liquid = 3, water = 3, flowing = 0 },
@@ -114,6 +111,7 @@ minetest.register_node('pmb_nodes_surface:river_water_source', {
   liquid_alternative_source = "pmb_nodes_surface:river_water_source",
   liquid_alternative_flowing = "pmb_nodes_surface:river_water_flowing",
 })
+
 minetest.register_node('pmb_nodes_surface:river_water_flowing', {
   description = 'River Water Flowing',
   groups = { water_flowing = 1, liquid = 3, water = 3, flowing = 1 },
@@ -157,9 +155,6 @@ minetest.register_node('pmb_nodes_surface:river_water_flowing', {
   liquid_alternative_source = "pmb_nodes_surface:river_water_source",
   liquid_alternative_flowing = "pmb_nodes_surface:river_water_flowing",
 })
-
-pmb_fluid_api.register_flow_down("pmb_nodes_surface:river_water_source", "pmb_nodes_surface:river_water_flowing")
-
 
 minetest.register_node('pmb_nodes_surface:lava_source', {
   description = 'Lava Source',
@@ -225,4 +220,8 @@ minetest.register_node('pmb_nodes_surface:lava_flowing', {
   liquid_alternative_flowing = "pmb_nodes_surface:lava_flowing",
 })
 
-pmb_fluid_api.register_flow_down("pmb_nodes_surface:lava_source", "pmb_nodes_surface:lava_flowing")
+if pmb_fluid_api.enabled then
+  pmb_fluid_api.register_flow_down("pmb_nodes_surface:water_source", "pmb_nodes_surface:water_flowing")
+  pmb_fluid_api.register_flow_down("pmb_nodes_surface:river_water_source", "pmb_nodes_surface:river_water_flowing")
+  pmb_fluid_api.register_flow_down("pmb_nodes_surface:lava_source", "pmb_nodes_surface:lava_flowing")
+end
