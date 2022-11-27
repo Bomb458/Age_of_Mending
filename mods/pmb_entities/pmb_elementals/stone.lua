@@ -151,16 +151,28 @@ minetest.register_entity("pmb_elementals:stone", {
                     self._pmb_to_pos = self._pmb_target:get_pos()
                     self._pmb_path = {self._pmb_to_pos}
                 end
-                pmb_entity_api.get_target(self)
+                if not self._pmb_target then
+                    pmb_entity_api.get_target(self)
+                end
+
                 pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
                 pmb_entity_api.do_path(self)
+                pmb_entity_api.decelerate(self, 0.96)
                 pmb_entity_api.check_jump(self, 4)
-                if self._pmb_path and #self._pmb_path > 2 then
-                    pmb_entity_api.rotate_to_path(self, dtime*8)
+
+                local dist = pmb_entity_api.get_target_dist(self)
+
+                if dist and dist < 5 then
+                    pmb_entity_api.rotate_to_target(self, dtime*8)
                 else
-                    pmb_entity_api.rotate_to_target(self, dtime*3)
+                    pmb_entity_api.rotate_to_path(self, dtime*8)
                 end
+
                 if (not self._pmb_to_pos) and (not self._pmb_target) then return "idle" end
+
+                if (dist and dist > 50) or self._pmb_state_time > 1 then
+                    pmb_entity_api.get_target(self)
+                end
 
                 if self._pmb_target and self._pmb_to_pos and self._pmb_attack_cooldown <= 0 then
                     local dist = pmb_entity_api.get_target_dist(self)
@@ -297,6 +309,9 @@ minetest.register_entity("pmb_elementals:stone", {
             and self._states.defend.fromstates[self._state] == 1 then
                 pmb_entity_api.set_state(self, "defend")
                 return true
+            elseif puncher and not self._pmb_target then
+                self._pmb_target = puncher
+                pmb_entity_api.set_state(self, "follow")
             end
             pmb_elemental.stone.do_sound(self, "hurt_"..(math.random(0,2)))
         end

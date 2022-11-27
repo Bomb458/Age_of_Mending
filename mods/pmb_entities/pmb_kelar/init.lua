@@ -84,25 +84,33 @@ minetest.register_entity("pmb_kelar:kelar", {
                 if self._pmb_target and not self._pmb_to_pos then
                     self._pmb_to_pos = self._pmb_target:get_pos()
                     self._pmb_path = {self._pmb_to_pos}
+                elseif not self._pmb_target then
+                    pmb_entity_api.get_target(self)
                 end
-                pmb_entity_api.get_target(self)
                 pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
                 pmb_entity_api.do_path(self)
                 pmb_entity_api.check_jump(self, 5)
-                if self._pmb_path and #self._pmb_path > 2 then
-                    pmb_entity_api.rotate_to_path(self, dtime*3)
-                else
-                    pmb_entity_api.rotate_to_target(self, dtime*3)
-                end
+
                 if (not self._pmb_to_pos) and (not self._pmb_target) then return "idle" end
 
                 local dist = pmb_entity_api.get_target_dist(self)
+
+                if dist and dist < 5 then
+                    pmb_entity_api.rotate_to_target(self, dtime*8)
+                else
+                    pmb_entity_api.rotate_to_path(self, dtime*8)
+                end
+
                 if self._pmb_since_attack >= 1 and dist and dist < 2 then
                     self._pmb_target:punch(self.object, 1.0, {
                         full_punch_interval = 1.0,
                         damage_groups = { fleshy = 0, blunt = 2 }
                     }, nil)
                     self._pmb_since_attack = 0
+                end
+
+                if (dist and dist > 50) or self._pmb_state_time > 1 then
+                    pmb_entity_api.get_target(self)
                 end
 
                 if self._pmb_to_pos and self._pmb_attack_cooldown <= 0 and dist and dist < 6 then
@@ -188,6 +196,10 @@ minetest.register_entity("pmb_kelar:kelar", {
     on_punch = function(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
         if damage and damage > 0 then
             pmb_kelar.do_sound(self, "hurt_0", 1)
+            if puncher and not self._pmb_target then
+                self._pmb_target = puncher
+                pmb_entity_api.set_state(self, "charge")
+            end
         end
         return pmb_entity_api.damage.on_punch(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
     end,
