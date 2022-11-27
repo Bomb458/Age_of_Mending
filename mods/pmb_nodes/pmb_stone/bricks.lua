@@ -4,7 +4,7 @@ local S = minetest.get_translator(mod_name)
 
 minetest.register_node('pmb_stone:stone_brick', {
     description = pmb_util.desc(S("Stone Brick"), "grey"),
-    groups = { full_solid = 1, item_stone_brick = 1, underworld = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, item_stone_brick = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"pmb_stone_brick.png"},
     sounds = pmb_sounds.default_stone(),
 })
@@ -23,7 +23,7 @@ pmb_util.register_all_shapes("pmb_stone:stone_brick")
 
 minetest.register_node('pmb_stone:stone_brick_fine', {
     description = pmb_util.desc(S("Fine Stone Brick"), "grey"),
-    groups = { full_solid = 1, item_stone_brick_fine = 1, underworld = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, item_stone_brick_fine = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"pmb_stone_brick_fine.png"},
     sounds = pmb_sounds.default_stone(),
 })
@@ -44,7 +44,7 @@ pmb_util.register_all_shapes("pmb_stone:stone_brick_fine")
 
 minetest.register_node('pmb_stone:stone_brick_ornate', {
     description = pmb_util.desc(S("Stone Brick Pillar"), "grey"),
-    groups = { full_solid = 1, item_stone_brick_ornate = 1, underworld = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, item_stone_brick_ornate = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"pmb_stone_brick_ornate_top.png", "pmb_stone_brick_ornate_top.png", "pmb_stone_brick_ornate.png"},
     sounds = pmb_sounds.default_stone(),
     paramtype2 = "facedir",
@@ -63,3 +63,75 @@ if true then
         },
     })
 end
+pmb_util.register_all_shapes("pmb_stone:stone_brick_ornate")
+
+
+minetest.register_node('pmb_stone:stone_brick_left', {
+    description = pmb_util.desc(S("Stone Brick Pillar"), "grey"),
+    groups = { full_solid = 1, item_stone_brick_long = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    tiles = {
+        -- top (front)
+        "pmb_stone_brick_long_end_left.png^[transform6",
+        -- bottom (behind)
+        "pmb_stone_brick_long_end_left.png^[transform",
+        -- front (down)
+        "pmb_stone_brick_long_end_left.png^[transform1",
+        -- behind (up)
+        "pmb_stone_brick_long_end_left.png^[transform7",
+        -- right
+        "pmb_stone_brick_long_top.png^[transform4",
+        -- left
+        "pmb_stone_brick_long_top.png^[transform6",
+    },
+    inventory_image = "pmb_stone_brick_long_inv.png^pmb_stone_brick_long_inv_L.png",
+    sounds = pmb_sounds.default_stone(),
+    paramtype2 = "facedir",
+    on_place = function(itemstack, placer, pointed_thing)
+        return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_wall=true}, nil)
+    end,
+})
+if true then
+    local g = "pmb_stone:stone_brick"
+    minetest.register_craft({
+        output = "pmb_stone:stone_brick_left 2",
+        recipe = {
+        {g, g},
+        },
+    })
+end
+minetest.register_node('pmb_stone:stone_brick_right', {
+    description = pmb_util.desc(S("Stone Brick Pillar"), "grey"),
+    groups = { full_solid = 1, item_stone_brick_long = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    tiles = {
+        -- top (front when placed)
+        "pmb_stone_brick_long_end.png",
+        -- bottom (behind)
+        "pmb_stone_brick_long_end.png^[transform6",
+        -- front (down)
+        "pmb_stone_brick_long_end.png^[transform7",
+        -- behind (up)
+        "pmb_stone_brick_long_end.png^[transform1",
+        -- right
+        "pmb_stone_brick_long_top.png^[transform4",
+        -- left
+        "pmb_stone_brick_long_top.png^[transform6",
+    },
+    inventory_image = "pmb_stone_brick_long_inv.png^pmb_stone_brick_long_inv_R.png",
+    sounds = pmb_sounds.default_stone(),
+    paramtype2 = "facedir",
+    on_place = function(itemstack, placer, pointed_thing)
+        return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_wall=true}, nil)
+    end,
+})
+minetest.register_craft({
+    output = "pmb_stone:stone_brick_right",
+    recipe = {
+    {"pmb_stone:stone_brick_left"},
+    },
+})
+minetest.register_craft({
+    output = "pmb_stone:stone_brick_left",
+    recipe = {
+    {"pmb_stone:stone_brick_right"},
+    },
+})
