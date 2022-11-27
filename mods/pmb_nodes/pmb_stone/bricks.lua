@@ -85,7 +85,7 @@ minetest.register_node('pmb_stone:stone_brick_left', {
         -- top (front)
         "pmb_stone_brick_long_end_left.png^[transform6",
         -- bottom (behind)
-        "pmb_stone_brick_long_end_left.png^[transform",
+        "pmb_stone_brick_long_end.png^[transform",
         -- front (down)
         "pmb_stone_brick_long_end_left.png^[transform1",
         -- behind (up)
@@ -117,7 +117,7 @@ minetest.register_node('pmb_stone:stone_brick_right', {
         -- top (front when placed)
         "pmb_stone_brick_long_end.png",
         -- bottom (behind)
-        "pmb_stone_brick_long_end.png^[transform6",
+        "pmb_stone_brick_long_end_left.png^[transform6",
         -- front (down)
         "pmb_stone_brick_long_end.png^[transform7",
         -- behind (up)
