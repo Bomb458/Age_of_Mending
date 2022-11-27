@@ -22,6 +22,7 @@ local function use_musket(itemstack, user)
             gain = 1.5,
             pos = user:get_pos(),
             object = user,
+            max_hear_distance = 100,
             pitch = (math.random()*0.1) + 0.90
         })
         return itemstack
@@ -55,6 +56,7 @@ local function use_musket(itemstack, user)
         gain = 1.5,
         pos = bullet_pos,
         object = user,
+        max_hear_distance = 100,
         pitch = (math.random()*0.1) + 0.90
     })
 

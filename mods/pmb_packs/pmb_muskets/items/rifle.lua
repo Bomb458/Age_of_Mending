@@ -55,12 +55,14 @@ local function use_musket(itemstack, user)
         gain = 0.5,
         -- pos = object:get_pos(),
         object = user,
+        max_hear_distance = 200,
         pitch = (math.random()*0.1) + 0.60
     })
     minetest.sound_play(("pmb_muskets_pistol"), {
         gain = 1.5,
         pos = bullet_pos,
         object = user,
+        max_hear_distance = 100,
         pitch = (math.random()*0.1) + 1.9
     })
 
