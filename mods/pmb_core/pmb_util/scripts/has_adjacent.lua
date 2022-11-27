@@ -10,33 +10,42 @@ local adjacent = {
 
 function pmb_util.has_adjacent(pos, group)
     local count = 0
+    local node
     for i, offset in pairs(adjacent) do
     local p = vector.add(pos, offset)
-    if minetest.get_item_group(minetest.get_node(p).name, group) ~= 0 then
+    local n = minetest.get_node(p).name
+    if n == group or minetest.get_item_group(n, group) ~= 0 then
         count = count + 1
+        node = minetest.get_node(p)
     end
     end
-    return count
+    return count, node
 end
 
 function pmb_util.has_to_side(pos, group)
     local count = 0
+    local node
     for i=2, #adjacent do
     local p = vector.add(pos, adjacent[i])
-    if minetest.get_item_group(minetest.get_node(p).name, group) ~= 0 then
+    local n = minetest.get_node(p).name
+    if n == group or minetest.get_item_group(n, group) ~= 0 then
         count = count + 1
+        node = minetest.get_node(p)
     end
     end
-    return count
+    return count, node
 end
 
 function pmb_util.has_vertically(pos, group)
     local count = 0
+    local node
     for i=0, 1 do
     local p = vector.add(pos, adjacent[i])
-    if minetest.get_item_group(minetest.get_node(p).name, group) ~= 0 then
+    local n = minetest.get_node(p).name
+    if n == group or minetest.get_item_group(n, group) ~= 0 then
         count = count + 1
+        node = minetest.get_node(p)
     end
     end
-    return count
+    return count, node
 end

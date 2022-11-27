@@ -65,6 +65,18 @@ if true then
 end
 pmb_util.register_all_shapes("pmb_stone:stone_brick_ornate")
 
+local function place_long_brick(itemstack, placer, pointed_thing)
+    local name = itemstack:get_name()
+    local def = minetest.registered_nodes[name]
+    if minetest.get_node(pointed_thing.under).name == name then
+        itemstack:set_name(def._alternate)
+        itemstack = minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_wall=true}, nil)
+        itemstack:set_name(name)
+    else
+        itemstack = minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_wall=true}, nil)
+    end
+    return itemstack
+end
 
 minetest.register_node('pmb_stone:stone_brick_left', {
     description = pmb_util.desc(S("Stone Brick Pillar"), "grey"),
@@ -86,9 +98,8 @@ minetest.register_node('pmb_stone:stone_brick_left', {
     inventory_image = "pmb_stone_brick_long_inv.png^pmb_stone_brick_long_inv_L.png",
     sounds = pmb_sounds.default_stone(),
     paramtype2 = "facedir",
-    on_place = function(itemstack, placer, pointed_thing)
-        return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_wall=true}, nil)
-    end,
+    _alternate = "pmb_stone:stone_brick_right",
+    on_place = place_long_brick,
 })
 if true then
     local g = "pmb_stone:stone_brick"
@@ -119,9 +130,8 @@ minetest.register_node('pmb_stone:stone_brick_right', {
     inventory_image = "pmb_stone_brick_long_inv.png^pmb_stone_brick_long_inv_R.png",
     sounds = pmb_sounds.default_stone(),
     paramtype2 = "facedir",
-    on_place = function(itemstack, placer, pointed_thing)
-        return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_wall=true}, nil)
-    end,
+    _alternate = "pmb_stone:stone_brick_left",
+    on_place = place_long_brick,
 })
 minetest.register_craft({
     output = "pmb_stone:stone_brick_right",
