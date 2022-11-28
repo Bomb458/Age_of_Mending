@@ -133,6 +133,7 @@ minetest.register_node('pmb_stone:stone_brick_right', {
     sounds = pmb_sounds.default_stone(),
     paramtype2 = "facedir",
     _alternate = "pmb_stone:stone_brick_left",
+    drop = "pmb_stone:stone_brick_left",
     on_place = place_long_brick,
 })
 minetest.register_craft({
