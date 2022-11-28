@@ -158,6 +158,16 @@ function pmb_entity_api.min_cost(pos1, pos2)
     return vector.distance(pos1, pos2)
 end
 
+function pmb_entity_api.is_valid_target(self, object, targets, get_all)
+    if not targets then targets = self._pmb_hostile end
+    local ent = object:get_luaentity()
+    if object ~= self.object and (object:is_player() and targets["player"]) or ((ent and ent.name ~= "__builtin:item")
+    and get_all or (targets[ent.name])) then
+        return true
+    end
+    return false
+end
+
 function pmb_entity_api.get_target(self, targets, flags)
     if not flags then flags = {} end
     local p = self.object:get_pos()
@@ -174,14 +184,13 @@ function pmb_entity_api.get_target(self, targets, flags)
 
     if not self._pmb_target or (not tpos) or (vector.distance(tpos, p) > self._pmb_range) then
         self._pmb_target = nil
-        for _, obj in ipairs(minetest.get_objects_inside_radius(p, self._pmb_range)) do
-            local ent = obj:get_luaentity()
-            if obj ~= self.object and ((ent and targets[ent.name]) or
-                (obj:is_player() and targets["player"])) then
-                local op = vector.offset(obj:get_pos(), 0, (ent and ent._eye_height) or 0.9, 0)
+        for _, object in ipairs(minetest.get_objects_inside_radius(p, self._pmb_range)) do
+            if pmb_entity_api.is_valid_target(self, object, targets) then
+                local ent = object:get_luaentity()
+                local op = vector.offset(object:get_pos(), 0, (ent and ent._eye_height) or 1.7, 0)
                 p = vector.offset(p, 0, self._eye_height or 0.9, 0)
                 if flags.no_los or minetest.line_of_sight(p, op) then
-                    self._pmb_target = obj
+                    self._pmb_target = object
                     break
                 end
             end
@@ -315,12 +324,14 @@ end
 
 function pmb_entity_api.do_states()
     return function(self, dtime, moveresult)
-        if self._pmb_state_time == nil then self._pmb_state_time = 0 end
-        if not self._age then self._age = 0 end
-        self._age = self._age + dtime
-        if not self._pmb_since_attack then self._pmb_since_attack = 0 end
-        self._pmb_since_attack = (self._pmb_since_attack or 0) + dtime
-        self._pmb_state_time = (self._pmb_state_time or 0) + dtime
+        -- make sure all the timers are set
+        if self._pmb_state_time == nil then self._pmb_state_time = 0
+        else self._pmb_state_time = (self._pmb_state_time or 0) + dtime end
+        if self._age == nil then self._age = 0
+        else self._age = self._age + dtime end
+        if self._pmb_since_attack == nil then self._pmb_since_attack = 0
+        else self._pmb_since_attack = (self._pmb_since_attack or 0) + dtime end
+
         pmb_entity_api.on_step(self, dtime, moveresult)
 
         if not self._state then
@@ -349,7 +360,7 @@ function pmb_entity_api.do_states()
         end
 
         local last_vel = self.object:get_velocity()
-        if not self._pmb_gravity then self._pmb_gravity = 9 end
+        if self._pmb_gravity == nil then self._pmb_gravity = 9 end
         self.object:set_velocity(vector.offset(last_vel, 0, -self._pmb_gravity * dtime, 0))
     end
 end

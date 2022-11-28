@@ -58,6 +58,17 @@ minetest.register_entity("pmb_kelar:kelar", {
     on_death = function(self, killer)
         if killer then
             pmb_entity_api.do_drops(self)
+            for i=1, 10 do
+                minetest.add_particle({
+                    pos = self.object:get_pos(),
+                    velocity = vector.new((math.random()-0.5)*3, (math.random())*2, (math.random()-0.5)*3),
+                    expirationtime = math.random(),
+                    size = math.random() * 2 + 2,
+                    collisiondetection = false,
+                    vertical = false,
+                    texture = "kelar_particle.png",
+                })
+            end
         end
     end,
 
@@ -81,14 +92,7 @@ minetest.register_entity("pmb_kelar:kelar", {
                 if not self._pmb_attack_cooldown then self._pmb_attack_cooldown = 2 end
                 if self._pmb_attack_cooldown > 0 then self._pmb_attack_cooldown = self._pmb_attack_cooldown - dtime end
 
-                if self._pmb_target and not self._pmb_to_pos then
-                    self._pmb_to_pos = self._pmb_target:get_pos()
-                    self._pmb_path = {self._pmb_to_pos}
-                elseif not self._pmb_target then
-                    pmb_entity_api.get_target(self)
-                end
-                pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
-                pmb_entity_api.do_path(self)
+                pmb_entity_api.get_and_follow_target(self)
                 pmb_entity_api.check_jump(self, 5)
 
                 if (not self._pmb_to_pos) and (not self._pmb_target) then return "idle" end
@@ -101,13 +105,7 @@ minetest.register_entity("pmb_kelar:kelar", {
                     pmb_entity_api.rotate_to_path(self, dtime*8)
                 end
 
-                if self._pmb_since_attack >= 1 and dist and dist < 2 then
-                    self._pmb_target:punch(self.object, 1.0, {
-                        full_punch_interval = 1.0,
-                        damage_groups = { fleshy = 0, blunt = 2 }
-                    }, nil)
-                    self._pmb_since_attack = 0
-                end
+                pmb_entity_api.punch_in_radius(self, 1, 3)
 
                 if (dist and dist > 50) or self._pmb_state_time > 1 then
                     pmb_entity_api.get_target(self)
@@ -147,6 +145,8 @@ minetest.register_entity("pmb_kelar:kelar", {
             animation = "lunge",
             on_state_start = function(self)
                 pmb_kelar.do_sound(self, "lunge_"..(math.random(0,3)), 1)
+                self._pmb_path = nil
+                self._pmb_to_pos = nil
             end,
             step = function(self, dtime, moveresult)
                 if not self._pmb_attack_time then self._pmb_attack_time = 1
@@ -185,6 +185,7 @@ minetest.register_entity("pmb_kelar:kelar", {
     _default_state = "idle",
     on_activate = function(self, staticdata, dtime_s)
         self.object:set_armor_groups({fleshy=70, cracky=100, projectile=100, magic=100, blunt=50, sharp=100})
+        self.object:set_hp(self._pmb_max_health)
         pmb_entity_api.on_activate(self, staticdata, dtime_s)
     end,
     get_staticdata = function(self)
@@ -206,7 +207,9 @@ minetest.register_entity("pmb_kelar:kelar", {
     _pmb_speed = 5,
     _pmb_acceleration = 20,
     _pmb_gravity = 9,
+    _pmb_max_health = 20,
     _pmb_hostile = {player=1},
+    _pmb_damage_groups = { fleshy = 0, blunt = 4 },
     _animations = {
         idle = {frames={x=0, y=39}},
         charge = {frames={x=50, y=69}},

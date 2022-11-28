@@ -133,9 +133,9 @@ function pmb_entity_api.find_roam_target(self, distance)
     local target = vector.offset(pos, math.random()*distance, 5, math.random()*distance)
     target = pmb_entity_api.find_ground_at(target)
     if not target then return false end
-    -- to be continued
+    self._pmb_to_pos = target
+    pmb_entity_api.get_path(self)
 end
-
 
 function pmb_entity_api.get_target_dist(self)
     if not self._pmb_target then return false end
@@ -143,7 +143,7 @@ function pmb_entity_api.get_target_dist(self)
 end
 
 function pmb_entity_api.check_jump(self, strength)
-    if not self._pmb_jump_cooldown then
+    if self._pmb_jump_cooldown == nil then
         self._pmb_jump_cooldown = 0
     elseif self._pmb_jump_cooldown > 0 then
         return false
@@ -165,3 +165,41 @@ function pmb_entity_api.check_jump(self, strength)
     end
 end
 
+function pmb_entity_api.get_is_moving(self)
+    local v = self.object:get_velocity()
+    v = vector.round(v)
+    if v.x == 0 and v.y == 0 and v.z == 0 then
+        self._pmb_is_moving = true
+        return true
+    end
+    return false
+end
+
+function pmb_entity_api.get_and_follow_target(self)
+    if self._pmb_target and not self._pmb_to_pos then
+        self._pmb_to_pos = self._pmb_target:get_pos()
+        self._pmb_path = {self._pmb_to_pos}
+    elseif not self._pmb_target then
+        pmb_entity_api.get_target(self)
+    end
+    pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
+    pmb_entity_api.do_path(self)
+end
+
+function pmb_entity_api.punch_in_radius(self, interval, radius, flag)
+    if self._pmb_since_attack <= (interval) then return false end
+    if flag == nil then flag = {} end
+    local pos = self.object:get_pos()
+    for i, object in pairs(minetest.get_objects_inside_radius(pos, radius)) do
+        if pmb_entity_api.is_valid_target(self, object, (flag.targets or self._pmb_hostile), flag.get_all) then
+            local dist = pmb_entity_api.get_target_dist(self)
+            if dist and dist < 2 then
+                self._pmb_target:punch(self.object, 1.0, {
+                    full_punch_interval = 1.0,
+                    damage_groups = flag.damage_groups or self._pmb_damage_groups or { fleshy = 1, blunt = 1, }
+                }, nil)
+                self._pmb_since_attack = 0
+            end
+        end
+    end
+end
