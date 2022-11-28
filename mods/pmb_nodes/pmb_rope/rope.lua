@@ -98,6 +98,7 @@ end
 
 minetest.register_node('pmb_rope:rope', {
     description = S('Rope'),
+    _tt_long_desc = S("Can be climbed on"),
     groups = { item_rope = 1, solid = 0, snappy = 3, oddly_breakable_by_hand = 1, rope = 1 },
     tiles = { 'pmb_rope.png' },
     drawtype = "plantlike",

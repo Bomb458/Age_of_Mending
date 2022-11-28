@@ -79,7 +79,8 @@ local function place_long_brick(itemstack, placer, pointed_thing)
 end
 
 minetest.register_node('pmb_stone:stone_brick_left', {
-    description = pmb_util.desc(S("Stone Brick Pillar"), "grey"),
+    _tt_long_desc = S("The Left side of a long stone brick."),
+    description = pmb_util.desc(S("Double Stone Brick (left)"), "grey"),
     groups = { full_solid = 1, item_stone_brick_long = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
         -- top (front)
@@ -111,7 +112,8 @@ if true then
     })
 end
 minetest.register_node('pmb_stone:stone_brick_right', {
-    description = pmb_util.desc(S("Stone Brick Pillar"), "grey"),
+    description = pmb_util.desc(S("Double Stone Brick (right)"), "grey"),
+    _tt_long_desc = S("The right side of a long stone brick."),
     groups = { full_solid = 1, item_stone_brick_long = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
         -- top (front when placed)
