@@ -126,10 +126,23 @@ local adjacent = {
 function pmb_util.rotate_to_any_walkable(pos)
   local node = minetest.get_node(pos)
   for i=0, #adjacent do
-    local p = vector.add(pos, adjacent[i])
+    local p = vector.subtract(pos, adjacent[i])
     if minetest.registered_nodes[minetest.get_node(p).name].walkable then
-      node.param2 = (minetest.dir_to_facedir(adjacent[i]))
+      node.param2 = (pmb_util.node_dirs[tostring(vector.multiply(adjacent[i], 1))])
       minetest.swap_node(pos, node)
+      return true
+    end
+  end
+end
+
+function pmb_util.rotate_to_group(pos, group)
+  local node = minetest.get_node(pos)
+  for i=1, #adjacent+1 do
+    local p = vector.subtract(pos, adjacent[i%6])
+    if minetest.get_item_group(minetest.get_node(p).name, group) ~= 0 then
+      node.param2 = (pmb_util.node_dirs[tostring(vector.multiply(adjacent[i%6], 1))])
+      minetest.swap_node(pos, node)
+      return true
     end
   end
 end
