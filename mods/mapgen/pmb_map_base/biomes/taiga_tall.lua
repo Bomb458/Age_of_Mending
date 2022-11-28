@@ -26,12 +26,12 @@ pmb_biomes.register_biome({
 
 
     -- TODO: more calculated mapgen, less magic numbers
-    y_max = alt_max,
+    y_max = sealevel + 30,
     y_min = sealevel + 1,
     vertical_blend = 1,
 
-    heat_point = 30,
-    humidity_point = 32,
+    heat_point = 20,
+    humidity_point = 30,
 }, {"spruce", "overworld"})
 
 
@@ -65,7 +65,7 @@ minetest.register_ore({
     biomes = {this_biome},
 })
 
-size = 200
+size = 30
 minetest.register_ore({
     ore_type	= "stratum",
     ore		    = "pmb_soil:forest_grass_1",
@@ -82,7 +82,7 @@ minetest.register_ore({
     },
     np_stratum_thickness = {
         offset = 0,
-        scale = 60,
+        scale = 140,
         spread = {x = 20, y = 20, z = 20},
         seed = 900786,
         octaves = 4,
@@ -107,7 +107,7 @@ minetest.register_ore({
     },
     np_stratum_thickness = {
         offset = 0,
-        scale = 30,
+        scale = 90,
         spread = {x = 20, y = 20, z = 20},
         seed = 900786,
         octaves = 5,

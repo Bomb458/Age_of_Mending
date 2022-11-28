@@ -26,8 +26,8 @@ pmb_biomes.register_biome({
   y_min = sealevel - 4,
   vertical_blend = 1,
 
-  heat_point = 70,
-  humidity_point = 70,
+  heat_point = 60,
+  humidity_point = 90,
 }, {"beach", "overworld", "civilisation"})
 
 -------------------------------
