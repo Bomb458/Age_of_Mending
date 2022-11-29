@@ -8,31 +8,33 @@ local function compare(a,b)
     return a < b
 end
 
-function pmb_util.output_node_list()
+function pmb_util.output_item_list()
     local mod = {}
-    local file = io.open(save_path..DIR_DELIM.."node_list.txt", "w")
+    local file = io.open(save_path..DIR_DELIM.."item_list.txt", "w")
     file:write("") -- flush the file
     file:close()
-    file = io.open(save_path..DIR_DELIM.."node_list.txt", "a")
+    file = io.open(save_path..DIR_DELIM.."item_list.txt", "a")
     local c = 0
-    for name, def in pairs(minetest.registered_nodes) do
+    for name, def in pairs(minetest.registered_items) do
         local tmpmod = string.split(name, ":")[1]
-        if not mod[tmpmod] then mod[tmpmod] = {} end
-        local m = mod[tmpmod]
-        m[#m+1] = name
+        if tmpmod ~= nil then
+            if not mod[tmpmod] then mod[tmpmod] = {} end
+            local m = mod[tmpmod]
+            m[#m+1] = name
+        end
     end
     for modname, list in pairs(mod) do
         table.sort(list, compare)
         file:write("\n\n\n"..
         "      "..modname.."\n"..
         "===============================\n")
-        for i, node_name in pairs(list) do
-            file:write(node_name.."\n")
+        for i, item_name in pairs(list) do
+            file:write(item_name.."\n")
         end
     end
-    minetest.log("\n\nFinished compiling a list of all nodes. Output to "..save_path..DIR_DELIM.."node_list.txt")
+    minetest.log("\n\nFinished compiling a list of all nodes. Output to "..save_path..DIR_DELIM.."item_list.txt")
 end
 
 if false then
-    minetest.register_on_mods_loaded(pmb_util.output_node_list)
+    minetest.register_on_mods_loaded(pmb_util.output_item_list)
 end

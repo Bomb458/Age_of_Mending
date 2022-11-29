@@ -14,7 +14,7 @@ function pmb_kelar.do_sound(self, name, gain)
     })
 end
 
-minetest.register_entity("pmb_kelar:kelar", {
+local kelar = {
     initial_properties = {
         visual = "mesh",
         mesh = "kelar.b3d",
@@ -27,8 +27,6 @@ minetest.register_entity("pmb_kelar:kelar", {
         selectionbox = {-0.3, -0.5, -0.3, 0.3, 1, 0.3},
         pointable = true,
         damage_texture_modifier = "^[colorize:#ff9999:50",
-        -- automatic_face_movement_dir = 90.0,
-        -- automatic_face_movement_max_rotation_per_sec = 360,
     },
     _name = "pmb_kelar:kelar",
 
@@ -161,7 +159,7 @@ minetest.register_entity("pmb_kelar:kelar", {
                     local dir = vector.direction(pos, target_pos)
                     local yaw = minetest.dir_to_yaw(dir)
                     self.object:set_yaw(yaw)
-                    dir = vector.multiply(dir, 5)
+                    dir = vector.multiply(dir, self._pmb_speed * 1.5)
                     dir.y = 4
                     self.object:set_velocity(dir)
                 end
@@ -192,7 +190,7 @@ minetest.register_entity("pmb_kelar:kelar", {
         pmb_entity_api.get_staticdata(self)
     end,
     on_deactivate = function(self, removal)
-        pmb_entity_api.on_remove(self, removal)
+        pmb_entity_api.on_deactivate(self, removal)
     end,
     on_punch = function(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
         if damage and damage > 0 then
@@ -204,6 +202,11 @@ minetest.register_entity("pmb_kelar:kelar", {
         end
         return pmb_entity_api.damage.on_punch(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
     end,
+    _pmb_staticdata_load_list = {
+        "_pmb_speed",
+        "_pmb_damage_groups",
+        "_pmb_hostile",
+    },
     _pmb_speed = 5,
     _pmb_acceleration = 20,
     _pmb_gravity = 9,
@@ -217,7 +220,39 @@ minetest.register_entity("pmb_kelar:kelar", {
     },
     _pmb_wander = 3,
     _pmb_range = 20,
-})
+}
+
+
+minetest.register_entity("pmb_kelar:kelar", kelar)
+
+
+kelar.initial_properties.textures = {"kelar.png^[multiply:#ffb9b780"}
+kelar.initial_properties.glow = 2
+kelar._pmb_speed = 8
+kelar._pmb_did_variant_check = true
+kelar._drop = {
+    max_items = 3,
+    items = {
+        {
+            rarity = 2,
+            items = {"pmb_underworld:lava_brick"},
+        },
+        {
+            rarity = 4,
+            items = {"pmb_underworld:ash"},
+        },
+        {
+            rarity = 8,
+            items = {"pmb_underworld:mythril_strand"},
+        },
+        {
+            rarity = 8,
+            items = {"pmb_underworld:mythril_strand 2"},
+        },
+    }
+}
+minetest.register_entity("pmb_kelar:kelar_underworld", kelar)
+
 
 minetest.register_craftitem("pmb_kelar:kelar_spawn",
 {

@@ -192,7 +192,7 @@ minetest.register_entity("pmb_underworld:coral_bug", {
         pmb_entity_api.get_staticdata(self)
     end,
     on_deactivate = function(self, removal)
-        pmb_entity_api.on_remove(self, removal)
+        pmb_entity_api.on_deactivate(self, removal)
     end,
     on_punch = function(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
         if damage and damage > 0 then

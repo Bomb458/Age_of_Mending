@@ -2,9 +2,15 @@
 function pmb_entity_api.on_activate(self, staticdata, dtime_s)
 	local data = minetest.deserialize(staticdata)
 	if type(data) == "table" then
-		self._itemstring = data.itemstring
-        self._flags = data.flags
-        self._age = data.age
+        minetest.log("it actually deserialized")
+        if self._pmb_staticdata_load_list ~= nil then
+            for i, key in pairs(self._pmb_staticdata_load_list) do
+                self[key] = data[key]
+            end
+        end
+		self._itemstring = data._itemstring
+        self._flags = data._flags
+        self._age = data._age
         self._name = data._name
         if not data._name then self.object:remove()
             minetest.log("Removed an entity with no name set")
@@ -14,17 +20,22 @@ function pmb_entity_api.on_activate(self, staticdata, dtime_s)
     if pmb_mob_spawn ~= nil then pmb_mob_spawn.add_to_cap(self._name) end
 end
 
-function pmb_entity_api.on_remove(self, removed)
+function pmb_entity_api.on_deactivate(self, removed)
     if pmb_mob_spawn ~= nil then pmb_mob_spawn.take_from_cap(self._name) end
 end
 
 function pmb_entity_api.get_staticdata(self)
-	return minetest.serialize({
-		itemstring = self._itemstring,
-        flags = self._flags,
-        age = self._age,
-        _name = self._name
-	})
+    local data = {}
+    if self._pmb_staticdata_load_list ~= nil then
+        for i, key in pairs(self._pmb_staticdata_load_list) do
+            data[key] = self[key]
+        end
+    end
+    data._itemstring = self._itemstring
+    data._flags = self._flags
+    data._age = self._age
+    data._name = self._name
+	return minetest.serialize(data)
 end
 
 

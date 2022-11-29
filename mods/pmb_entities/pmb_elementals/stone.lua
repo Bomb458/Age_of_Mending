@@ -344,7 +344,7 @@ minetest.register_entity("pmb_elementals:stone", {
         pmb_entity_api.get_staticdata(self)
     end,
     on_deactivate = function(self, removal)
-        pmb_entity_api.on_remove(self, removal)
+        pmb_entity_api.on_deactivate(self, removal)
     end,
 })
 
