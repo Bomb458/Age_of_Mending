@@ -12,7 +12,7 @@ local this_biome = 'ash_forest_dense'
 pmb_biomes.register_biome({
   name = this_biome,
 
-  node_top = 'pmb_soil:forest_dirt',
+  node_top = 'pmb_soil:forest_grass_2',
   depth_top = 1,
 
   node_filler = 'pmb_soil:dirt',
@@ -26,8 +26,8 @@ pmb_biomes.register_biome({
   y_min = sealevel,
   vertical_blend = 1,
 
-  heat_point = 60,
-  humidity_point = 70,
+  heat_point = 28,
+  humidity_point = 83,
 }, {"forest", "ash", "overworld", "mushrooms"})
 
 -------------------------------
@@ -36,9 +36,91 @@ pmb_biomes.register_biome({
 
 local sch = pmb_sch.get_schematic_path
 
-
+-- pmb_biomes.add_boulders({this_biome}, 0.01)
 
 -- FOREST GRASS
+local size = 20
+local off = 0
+local sca = 300
+
+
+minetest.register_ore({
+  ore_type	= "stratum",
+  ore		    = "pmb_stone:stone",
+  wherein		= {"pmb_soil:forest_grass_2"},
+  y_min = sealevel-20,
+  y_max = sealevel+200,
+  clust_scarcity    = 1,
+  noise_params        = {
+      offset = sealevel+10,
+      scale = 200,
+      spread = {x = size, y = size, z = size},
+      seed = 438,
+      octaves = 2,
+  },
+  np_stratum_thickness = {
+      offset = off,
+      scale = sca/2,
+      spread = {x = 10, y = 10, z = 10},
+      seed = 654,
+      octaves = 2,
+      persistence = 0.2
+  },
+  stratum_thickness = 20,
+  biomes = {this_biome},
+})
+
+minetest.register_ore({
+  ore_type	= "stratum",
+  ore		    = "pmb_soil:forest_grass_1",
+  wherein		= {"pmb_soil:forest_grass_2"},
+  y_min = sealevel-20,
+  y_max = sealevel+200,
+  clust_scarcity    = 1,
+  noise_params        = {
+      offset = sealevel+10,
+      scale = 200,
+      spread = {x = size, y = size, z = size},
+      seed = 5643,
+      octaves = 2,
+  },
+  np_stratum_thickness = {
+      offset = off,
+      scale = sca,
+      spread = {x = 10, y = 10, z = 10},
+      seed = 900786,
+      octaves = 2,
+      persistence = 0.2
+  },
+  stratum_thickness = 20,
+  biomes = {this_biome},
+})
+minetest.register_ore({
+  ore_type	= "stratum",
+  ore		    = "pmb_soil:forest_dirt",
+  wherein		= {"pmb_soil:forest_grass_1"},
+  y_min = sealevel-20,
+  y_max = sealevel+200,
+  clust_scarcity    = 1,
+  noise_params        = {
+      offset = sealevel+10,
+      scale = 200,
+      spread = {x = size, y = size, z = size},
+      seed = 5643,
+      octaves = 2,
+  },
+  np_stratum_thickness = {
+      offset = off - 20,
+      scale = sca - 90,
+      spread = {x = 10, y = 10, z = 10},
+      seed = 900786,
+      octaves = 3,
+      persistence = 0.2
+  },
+  stratum_thickness = 20,
+  biomes = {this_biome},
+})
+
 minetest.register_ore({
   ore_type	= "blob",
   ore		    = "pmb_soil:forest_grass",
@@ -67,7 +149,7 @@ if true then
 -- HUGE ASH
 minetest.register_decoration({
   deco_type = "schematic",
-  place_on = {"group:soil"},
+  place_on = {"pmb_soil:forest_grass_2"},
   sidelen = 80,
   noise_params = {
     offset = 0.004,
@@ -88,7 +170,7 @@ minetest.register_decoration({
 -- GIANT ash
 minetest.register_decoration({
   deco_type = "schematic",
-  place_on = {"group:soil"},
+  place_on = {"pmb_soil:forest_grass_2"},
   sidelen = 80,
   noise_params = {
     offset = 0.009,
@@ -110,7 +192,7 @@ minetest.register_decoration({
 
 minetest.register_decoration({
   deco_type = "schematic",
-  place_on = {"group:soil"},
+  place_on = {"pmb_soil:forest_grass_2"},
   sidelen = 80,
   fill_ratio = 0.02,
   biomes = {this_biome},
@@ -124,7 +206,7 @@ minetest.register_decoration({
 
 minetest.register_decoration({
   deco_type = "schematic",
-  place_on = {"group:soil"},
+  place_on = {"pmb_soil:forest_grass_2"},
   sidelen = 80,
   noise_params = {
     offset = 0.006,
@@ -145,7 +227,7 @@ minetest.register_decoration({
 
 minetest.register_decoration({
   deco_type = "schematic",
-  place_on = {"group:soil"},
+  place_on = {"pmb_soil:forest_grass_2"},
   sidelen = 80,
   noise_params = {
     offset = 0.009,
@@ -166,7 +248,7 @@ minetest.register_decoration({
 
 minetest.register_decoration({
   deco_type = "schematic",
-  place_on = {"group:soil"},
+  place_on = {"pmb_soil:forest_grass_2"},
   sidelen = 80,
   noise_params = {
     offset = 0.006,
@@ -188,7 +270,7 @@ minetest.register_decoration({
 -- oaks
 minetest.register_decoration({
   deco_type = "schematic",
-  place_on = {"group:soil"},
+  place_on = {"pmb_soil:forest_grass_2"},
   sidelen = 80,
   fill_ratio = 0.002,
   biomes = {this_biome},
@@ -230,3 +312,6 @@ minetest.register_decoration({
 })
 
 end
+
+-- pmb_biomes.add_boulders({this_biome}, 0.01)
+

@@ -2,13 +2,14 @@ local sch = pmb_sch.get_schematic_path
 
 
 
-if pmb_biomes.boulders then
+function pmb_biomes.add_boulders(biome, boulder_chance_mult)
+  boulder_chance_mult = boulder_chance_mult or 0.4
   minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
     fill_ratio = 0.0006,
-    biomes = pmb_biomes.boulders,
+    biomes = biome,
     y_min = -10,
     y_max = 200,
     schematic = sch("boulder_0"),
@@ -21,7 +22,7 @@ if pmb_biomes.boulders then
     place_on = {"group:soil"},
     sidelen = 80,
     fill_ratio = 0.0006,
-    biomes = pmb_biomes.boulders,
+    biomes = biome,
     y_min = -10,
     y_max = 200,
     schematic = sch("boulder_1"),
@@ -34,7 +35,7 @@ if pmb_biomes.boulders then
     place_on = {"group:soil"},
     sidelen = 80,
     fill_ratio = 0.0006,
-    biomes = pmb_biomes.boulders,
+    biomes = biome,
     y_min = -10,
     y_max = 200,
     schematic = sch("boulder_2"),
@@ -47,7 +48,7 @@ if pmb_biomes.boulders then
     place_on = {"group:soil"},
     sidelen = 80,
     fill_ratio = 0.006,
-    biomes = pmb_biomes.boulders,
+    biomes = biome,
     y_min = -10,
     y_max = 200,
     schematic = sch("boulder_2"),
@@ -60,7 +61,7 @@ if pmb_biomes.boulders then
     place_on = {"group:soil"},
     sidelen = 80,
     fill_ratio = 0.0009,
-    biomes = pmb_biomes.boulders,
+    biomes = biome,
     y_min = -10,
     y_max = 200,
     schematic = sch("boulder_3"),

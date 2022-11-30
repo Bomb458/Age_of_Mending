@@ -26,8 +26,8 @@ pmb_biomes.register_biome({
   y_min = sealevel,
   vertical_blend = 9,
 
-  heat_point = 40,
-  humidity_point = 60,
+  heat_point = 23,
+  humidity_point = 62,
 }, {"light_scrub", "ash", "boulders", "overworld"})
 
 -------------------------------
@@ -36,6 +36,7 @@ pmb_biomes.register_biome({
 
 local sch = pmb_sch.get_schematic_path
 
+pmb_biomes.add_boulders({this_biome}, 0.5)
 
 -- ORES
 

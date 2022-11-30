@@ -28,8 +28,8 @@ pmb_biomes.register_biome({
     y_min = sealevel - 13,
     vertical_blend = 1,
 
-    heat_point = 80,
-    humidity_point = 20,
+    heat_point = 940,
+    humidity_point = 7,
 }, {"desert", "overworld"})
 
 local sch = pmb_sch.get_schematic_path

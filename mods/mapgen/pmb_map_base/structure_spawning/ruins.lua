@@ -3,8 +3,9 @@ local sch = pmb_sch.get_schematic_path
 
 local ruins_max_alt = 10
 -- ruins
-local ruins_chance_mult = 0.1
-if #pmb_biomes.ruin >= 0 then
+function pmb_biomes.add_ruins(biome, ruins_chance_mult)
+  ruins_chance_mult = ruins_chance_mult or 0.4
+
   minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
@@ -18,7 +19,7 @@ if #pmb_biomes.ruin >= 0 then
       persist = 0,
       lacunarity = 1,
     },
-    biomes = pmb_biomes.ruin,
+    biomes = biome,
     y_min = 0,
     y_max = ruins_max_alt,
     schematic = sch("ruin_bridge_0"),
@@ -40,7 +41,7 @@ if #pmb_biomes.ruin >= 0 then
       persist = 0,
       lacunarity = 1,
     },
-    biomes = pmb_biomes.ruin,
+    biomes = biome,
     y_min = 0,
     y_max = ruins_max_alt,
     schematic = sch("ruin_house_1"),
@@ -62,7 +63,7 @@ if #pmb_biomes.ruin >= 0 then
       persist = 0,
       lacunarity = 1,
     },
-    biomes = pmb_biomes.ruin,
+    biomes = biome,
     y_min = 0,
     y_max = ruins_max_alt,
     schematic = sch("ruin_house_0"),
@@ -84,7 +85,7 @@ if #pmb_biomes.ruin >= 0 then
       persist = 0,
       lacunarity = 1,
     },
-    biomes = pmb_biomes.ruin,
+    biomes = biome,
     y_min = 0,
     y_max = ruins_max_alt,
     schematic = sch("ruin_overgrown_bridge_0"),
@@ -106,7 +107,7 @@ if #pmb_biomes.ruin >= 0 then
       persist = 0,
       lacunarity = 1,
     },
-    biomes = pmb_biomes.ruin,
+    biomes = biome,
     y_min = -10,
     y_max = ruins_max_alt,
     schematic = sch("ruin_overgrown_bridge_1"),

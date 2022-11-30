@@ -27,11 +27,11 @@ pmb_biomes.register_biome({
 
   -- TODO: more calculated mapgen, less magic numbers
   y_max = alt_max,
-  y_min = sealevel + 1,
+  y_min = sealevel,
   vertical_blend = 1,
 
-  heat_point = 30,
-  humidity_point = 60,
+  heat_point = 7,
+  humidity_point = 82,
 }, {"cold", "ash", "overworld"})
 
 
