@@ -30,10 +30,13 @@ function pmb_doors.on_update(pos, cause, user)
     local node = minetest.get_node(pos)
     if minetest.registered_nodes[node.name]._pmb_doors_top == nil
     and minetest.get_item_group(minetest.get_node(vector.offset(pos, 0, -1, 0)).name, "door") == 0 then
-        minetest.dig_node(pos)
-    elseif minetest.registered_nodes[node.name]._pmb_doors_top ~= nil
-    and minetest.get_item_group(minetest.get_node(vector.offset(pos, 0, 1, 0)).name, "door") == 0 then
-        minetest.dig_node(pos)
+        minetest.set_node(pos, {name="air"})
+    elseif minetest.registered_nodes[node.name]._pmb_doors_top ~= nil then
+        if minetest.get_item_group(minetest.get_node(vector.offset(pos, 0, 1, 0)).name, "door") == 0 then
+            minetest.set_node(pos, {name="air"})
+        elseif minetest.get_item_group(minetest.get_node(vector.offset(pos, 0, -1, 0)).name, "full_solid") == 0 then
+            minetest.dig_node(pos)
+        end
     end
 end
 function pmb_doors.on_place(itemstack, placer, pointed_thing)
@@ -66,8 +69,8 @@ end
 
 
 local door_box = {
-    -8/16,   -8/16,  -7/16,
-     8/16,    8/16,  -5/16
+    -8/16,   -8/16,  -8/16,
+     8/16,    8/16,  -6/16
 }
 local door_box_open = {
     -8/16,   -8/16,  -8/16,
@@ -134,8 +137,8 @@ function pmb_doors.register_standard_door(name)
             "pmb_doors_" .. node_name .. "_trim.png^[verticalframe:2:1",
             "pmb_doors_" .. node_name .. ".png^[verticalframe:2:1",
             "pmb_doors_" .. node_name .. ".png^[transform4^[verticalframe:2:1",
-            "pmb_doors_" .. node_name .. "_trim.png^[verticalframe:2:1",
-            "pmb_doors_" .. node_name .. "_trim.png^[verticalframe:2:1",
+            "pmb_doors_" .. node_name .. "_trim.png^[transform4^[verticalframe:2:1",
+            "pmb_doors_" .. node_name .. "_trim.png^[transform4^[verticalframe:2:1",
         },
         sounds = pmb_sounds and pmb_sounds.default_wood(),
         on_place = pmb_doors.on_place,
@@ -152,7 +155,7 @@ function pmb_doors.register_standard_door(name)
         paramtype = "light",
         sunlight_propagates = true,
         paramtype2 = "facedir",
-        drop = "",
+        drop = 'pmb_doors:' .. node_name .. '_door_bottom',
         node_box = {
             type = "fixed",
             fixed = door_box,
@@ -177,7 +180,7 @@ function pmb_doors.register_standard_door(name)
         paramtype = "light",
         sunlight_propagates = true,
         paramtype2 = "facedir",
-        drop = "",
+        drop = 'pmb_doors:' .. node_name .. '_door_bottom',
         node_box = {
             type = "fixed",
             fixed = door_box_open,
@@ -187,15 +190,15 @@ function pmb_doors.register_standard_door(name)
             "pmb_doors_" .. node_name .. "_trim.png^[verticalframe:2:0",
             "pmb_doors_" .. node_name .. ".png^[verticalframe:2:0",
             "pmb_doors_" .. node_name .. ".png^[transform4^[verticalframe:2:0",
-            "pmb_doors_" .. node_name .. "_trim.png^[verticalframe:2:0",
-            "pmb_doors_" .. node_name .. "_trim.png^[verticalframe:2:0",
+            "pmb_doors_" .. node_name .. "_trim.png^[transform4^[verticalframe:2:0",
+            "pmb_doors_" .. node_name .. "_trim.png^[transform4^[verticalframe:2:0",
         },
         sounds = pmb_sounds and pmb_sounds.default_wood(),
         on_rightclick = pmb_doors.open_door,
         _pmb_doors_alt_state = 'pmb_doors:' .. node_name .. '_door_top',
         _on_node_update = pmb_doors.on_update,
     })
-    local c = 'pmb_doors:' .. node_name .. '_planks'
+    local c = 'pmb_wood:' .. node_name .. '_planks'
     minetest.register_craft({
         output = 'pmb_doors:' .. node_name .. '_door_bottom',
         recipe = {
@@ -208,5 +211,7 @@ end
 
 
 pmb_doors.register_standard_door("Oak")
+pmb_doors.register_standard_door("Ash")
+pmb_doors.register_standard_door("Spruce")
 
 
