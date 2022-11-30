@@ -159,7 +159,7 @@ local kelar = {
                     local dir = vector.direction(pos, target_pos)
                     local yaw = minetest.dir_to_yaw(dir)
                     self.object:set_yaw(yaw)
-                    dir = vector.multiply(dir, self._pmb_speed * 1.5)
+                    dir = vector.multiply(dir, self._pmb_speed * 1.3)
                     dir.y = 4
                     self.object:set_velocity(dir)
                 end
@@ -225,12 +225,12 @@ local kelar = {
 
 minetest.register_entity("pmb_kelar:kelar", kelar)
 
-
-kelar.initial_properties.textures = {"kelar.png^[multiply:#ffb9b780"}
-kelar.initial_properties.glow = 2
-kelar._pmb_speed = 8
-kelar._pmb_did_variant_check = true
-kelar._drop = {
+local underkelar = table.copy(kelar)
+underkelar.initial_properties.textures = {"underkelar.png^[multiply:#ffb9b780"}
+underkelar.initial_properties.glow = 2
+underkelar._pmb_speed = 8
+underkelar._pmb_did_variant_check = true
+underkelar._drop = {
     max_items = 3,
     items = {
         {
@@ -251,7 +251,7 @@ kelar._drop = {
         },
     }
 }
-minetest.register_entity("pmb_kelar:kelar_underworld", kelar)
+minetest.register_entity("pmb_kelar:kelar_underworld", underkelar)
 
 
 minetest.register_craftitem("pmb_kelar:kelar_spawn",
