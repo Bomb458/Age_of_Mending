@@ -119,7 +119,7 @@ function pmb_doors.register_standard_door(name, options)
         on_rightclick = options.on_rightclick or pmb_doors.open_door,
         _pmb_doors_alt_state = 'pmb_doors:' .. node_name .. '_door_bottom_open',
         _pmb_doors_top = 'pmb_doors:' .. node_name .. '_door_top',
-        _pmb_door_sounds = options._pmb_door_sounds.close or wood_door_sound_close,
+        _pmb_door_sounds = options._pmb_door_sounds and options._pmb_door_sounds.close or wood_door_sound_close,
         _on_node_update = options._on_node_update or pmb_doors.on_update,
     })
     minetest.register_node('pmb_doors:' .. node_name .. '_door_bottom_open', {
@@ -147,7 +147,7 @@ function pmb_doors.register_standard_door(name, options)
         on_rightclick = options.on_rightclick or pmb_doors.open_door,
         _pmb_doors_alt_state = 'pmb_doors:' .. node_name .. '_door_bottom',
         _pmb_doors_top = 'pmb_doors:' .. node_name .. '_door_top_open',
-        _pmb_door_sounds = options._pmb_door_sounds.open or wood_door_sound_open,
+        _pmb_door_sounds = options._pmb_door_sounds and options._pmb_door_sounds.open or wood_door_sound_open,
         _on_node_update = options._on_node_update or pmb_doors.on_update,
     })
     minetest.register_node('pmb_doors:' .. node_name .. '_door_top', {
