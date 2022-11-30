@@ -8,6 +8,9 @@ local function compare(a,b)
     return a < b
 end
 
+local nodecount = 0
+local itemcount = 0
+
 function pmb_util.output_item_list()
     local mod = {}
     local file = io.open(save_path..DIR_DELIM.."item_list.txt", "w")
@@ -21,6 +24,8 @@ function pmb_util.output_item_list()
             if not mod[tmpmod] then mod[tmpmod] = {} end
             local m = mod[tmpmod]
             m[#m+1] = name
+            itemcount = itemcount + 1
+            if minetest.registered_nodes[name] then nodecount = nodecount + 1 end
         end
     end
     for modname, list in pairs(mod) do
@@ -32,6 +37,7 @@ function pmb_util.output_item_list()
             file:write(item_name.."\n")
         end
     end
+    file:write("\n\nTotal nodes: "..(nodecount).."\nTotal items: "..(itemcount-nodecount))
     minetest.log("\n\nFinished compiling a list of all nodes. Output to "..save_path..DIR_DELIM.."item_list.txt")
 end
 
