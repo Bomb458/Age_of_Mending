@@ -38,6 +38,7 @@ function pmb_util.output_item_list()
         end
     end
     file:write("\n\nTotal nodes: "..(nodecount).."\nTotal items: "..(itemcount-nodecount))
+    file:close()
     minetest.log("\n\nFinished compiling a list of all nodes. Output to "..save_path..DIR_DELIM.."item_list.txt")
 end
 
