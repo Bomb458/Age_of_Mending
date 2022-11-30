@@ -89,17 +89,19 @@ local wood_door_sound_close = {
     pitch = (math.random()*0.1) + 1
 }
 
-function pmb_doors.register_standard_door(name)
-    local node_name = string.lower(name)
+function pmb_doors.register_standard_door(name, options)
+    if options == nil then options = {} end
+    local node_name = options.node_name or string.lower(name)
     minetest.register_node('pmb_doors:' .. node_name .. '_door_bottom', {
         description = pmb_util.desc(S(name.." Door"), "grey"),
-        groups = { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_plank"] = 1, flammable = 1, wire = 1, door = 1},
+        groups = options.groups or { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_plank"] = 1, flammable = 1, wire = 1, door = 1},
         drawtype = "nodebox",
         paramtype = "light",
         wield_image = "pmb_doors_" .. node_name .. ".png^[verticalframe:2:0",
         inventory_image = "pmb_doors_" .. node_name .. ".png^[verticalframe:2:0",
         sunlight_propagates = true,
         paramtype2 = "facedir",
+        drop = options.drop or ('pmb_doors:' .. node_name .. '_door_bottom'),
         node_box = {
             type = "fixed",
             fixed = door_box,
@@ -112,22 +114,22 @@ function pmb_doors.register_standard_door(name)
             "pmb_doors_" .. node_name .. ".png^[transform4^[verticalframe:2:1",
             "pmb_doors_" .. node_name .. ".png^[verticalframe:2:1",
         },
-        sounds = pmb_sounds and pmb_sounds.default_wood(),
-        on_place = pmb_doors.on_place,
-        on_rightclick = pmb_doors.open_door,
+        sounds = options.sounds or pmb_sounds and pmb_sounds.default_wood(),
+        on_place = options.on_place or pmb_doors.on_place,
+        on_rightclick = options.on_rightclick or pmb_doors.open_door,
         _pmb_doors_alt_state = 'pmb_doors:' .. node_name .. '_door_bottom_open',
         _pmb_doors_top = 'pmb_doors:' .. node_name .. '_door_top',
-        _pmb_door_sounds = wood_door_sound_close,
-        _on_node_update = pmb_doors.on_update,
+        _pmb_door_sounds = options._pmb_door_sounds.close or wood_door_sound_close,
+        _on_node_update = options._on_node_update or pmb_doors.on_update,
     })
     minetest.register_node('pmb_doors:' .. node_name .. '_door_bottom_open', {
         description = pmb_util.desc(S(name.." Door"), "grey"),
-        groups = { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_plank"] = 1, flammable = 1, wire = 1, door = 1},
+        groups = options.groups or { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_plank"] = 1, flammable = 1, wire = 1, door = 1},
         drawtype = "nodebox",
         paramtype = "light",
         sunlight_propagates = true,
         paramtype2 = "facedir",
-        drop = 'pmb_doors:' .. node_name .. '_door_bottom',
+        drop = options.drop or ('pmb_doors:' .. node_name .. '_door_bottom'),
         node_box = {
             type = "fixed",
             fixed = door_box_open,
@@ -140,22 +142,22 @@ function pmb_doors.register_standard_door(name)
             "pmb_doors_" .. node_name .. "_trim.png^[transform4^[verticalframe:2:1",
             "pmb_doors_" .. node_name .. "_trim.png^[transform4^[verticalframe:2:1",
         },
-        sounds = pmb_sounds and pmb_sounds.default_wood(),
-        on_place = pmb_doors.on_place,
-        on_rightclick = pmb_doors.open_door,
+        sounds = options.sounds or pmb_sounds and pmb_sounds.default_wood(),
+        on_place = options.on_place or pmb_doors.on_place,
+        on_rightclick = options.on_rightclick or pmb_doors.open_door,
         _pmb_doors_alt_state = 'pmb_doors:' .. node_name .. '_door_bottom',
         _pmb_doors_top = 'pmb_doors:' .. node_name .. '_door_top_open',
-        _pmb_door_sounds = wood_door_sound_open,
-        _on_node_update = pmb_doors.on_update,
+        _pmb_door_sounds = options._pmb_door_sounds.open or wood_door_sound_open,
+        _on_node_update = options._on_node_update or pmb_doors.on_update,
     })
     minetest.register_node('pmb_doors:' .. node_name .. '_door_top', {
         description = pmb_util.desc(S(name.." Door"), "grey"),
-        groups = { oddly_breakable_by_hand = 1, not_in_creative_inventory = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_plank"] = 1, flammable = 1, wire = 1, door = 1},
+        groups = options.groups or { oddly_breakable_by_hand = 1, not_in_creative_inventory = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_plank"] = 1, flammable = 1, wire = 1, door = 1},
         drawtype = "nodebox",
         paramtype = "light",
         sunlight_propagates = true,
         paramtype2 = "facedir",
-        drop = 'pmb_doors:' .. node_name .. '_door_bottom',
+        drop = options.drop or ('pmb_doors:' .. node_name .. '_door_bottom'),
         node_box = {
             type = "fixed",
             fixed = door_box,
@@ -168,19 +170,19 @@ function pmb_doors.register_standard_door(name)
             "pmb_doors_" .. node_name .. ".png^[transform4^[verticalframe:2:0",
             "pmb_doors_" .. node_name .. ".png^[verticalframe:2:0",
         },
-        sounds = pmb_sounds and pmb_sounds.default_wood(),
-        on_rightclick = pmb_doors.open_door,
+        sounds = options.sounds or pmb_sounds and pmb_sounds.default_wood(),
+        on_rightclick = options.on_rightclick or pmb_doors.open_door,
         _pmb_doors_alt_state = 'pmb_doors:' .. node_name .. '_door_top_open',
-        _on_node_update = pmb_doors.on_update,
+        _on_node_update = options._on_node_update or pmb_doors.on_update,
     })
     minetest.register_node('pmb_doors:' .. node_name .. '_door_top_open', {
         description = pmb_util.desc(S(name.." Door"), "grey"),
-        groups = { oddly_breakable_by_hand = 1, not_in_creative_inventory = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_plank"] = 1, flammable = 1, wire = 1, door = 1},
+        groups = options.groups or { oddly_breakable_by_hand = 1, not_in_creative_inventory = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_plank"] = 1, flammable = 1, wire = 1, door = 1},
         drawtype = "nodebox",
         paramtype = "light",
         sunlight_propagates = true,
         paramtype2 = "facedir",
-        drop = 'pmb_doors:' .. node_name .. '_door_bottom',
+        drop = options.drop or ('pmb_doors:' .. node_name .. '_door_bottom'),
         node_box = {
             type = "fixed",
             fixed = door_box_open,
@@ -193,10 +195,10 @@ function pmb_doors.register_standard_door(name)
             "pmb_doors_" .. node_name .. "_trim.png^[transform4^[verticalframe:2:0",
             "pmb_doors_" .. node_name .. "_trim.png^[transform4^[verticalframe:2:0",
         },
-        sounds = pmb_sounds and pmb_sounds.default_wood(),
-        on_rightclick = pmb_doors.open_door,
+        sounds = options.sounds or pmb_sounds and pmb_sounds.default_wood(),
+        on_rightclick = options.on_rightclick or pmb_doors.open_door,
         _pmb_doors_alt_state = 'pmb_doors:' .. node_name .. '_door_top',
-        _on_node_update = pmb_doors.on_update,
+        _on_node_update = options._on_node_update or pmb_doors.on_update,
     })
     local c = 'pmb_wood:' .. node_name .. '_planks'
     minetest.register_craft({
