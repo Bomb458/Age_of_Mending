@@ -40,7 +40,7 @@ minetest.register_craftitem("pmb_items:wooden_bucket", {
     _filled = {
         ["pmb_nodes_surface:water_source"] = "pmb_items:wooden_bucket_water",
     },
-    stack_max = 16,
+    stack_max = 8,
     on_place = function(itemstack, user, pointed_thing)
         return pmb_items.bucket.get_liquid(itemstack, user, pointed_thing)
     end,
@@ -49,10 +49,18 @@ minetest.register_craftitem("pmb_items:wooden_bucket_water", {
 	description = S("Wooden Bucket of Water"),
 	inventory_image = "pmb_wooden_bucket_water.png",
 	groups = { item_wooden_bucket_water = 1, craftitem = 1, wooden_bucket = 1, water_bucket = 1},
-    stack_max = 16,
+    stack_max = 1,
     _empty = "pmb_items:wooden_bucket",
     on_place = function(itemstack, user, pointed_thing)
         return pmb_items.bucket.put_liquid(itemstack, user, pointed_thing, "pmb_nodes_surface:water_source")
     end,
 })
 
+minetest.register_craft({
+    output = "pmb_items:wooden_bucket",
+    recipe = {
+        {"",             "group:stick",  ""},
+        {"group:planks", "",             "group:planks"},
+        {"group:planks", "group:planks", "group:planks"},
+    },
+})
