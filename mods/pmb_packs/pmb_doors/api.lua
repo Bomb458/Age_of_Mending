@@ -103,6 +103,10 @@ function pmb_doors.register_standard_door(name, options)
             type = "fixed",
             fixed = door_box,
         },
+        collision_box = {
+            type = "fixed",
+            fixed = door_box,
+        },
         mesh = "pmb_doors_closed.b3d",
         use_texture_alpha = "clip",
         tiles = {
@@ -127,6 +131,10 @@ function pmb_doors.register_standard_door(name, options)
         paramtype2 = "facedir",
         drop = options.drop or ('pmb_doors:' .. node_name .. '_door'),
         selection_box = {
+            type = "fixed",
+            fixed = door_box_open,
+        },
+        collision_box = {
             type = "fixed",
             fixed = door_box_open,
         },
