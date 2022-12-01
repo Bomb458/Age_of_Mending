@@ -32,6 +32,7 @@ minetest.register_node('pmb_fire:fire', {
   selection_box = fire_size,
   walkable = false,
   -- pointable = false,
+  damage_per_second = 4, -- #TODO damage
   buildable_to = true,
 	mesh = "pmb_fire.b3d",
   light_source = 12,
