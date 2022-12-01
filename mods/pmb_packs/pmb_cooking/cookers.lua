@@ -116,13 +116,6 @@ function pmb_cooking.cooker_node_timer(pos, elapsed)
     if has_cooked then
         inv:add_item("output", cooked)
         inv:set_stack("input", 1, itemstack)
-        -- if itemstack:get_count() == 0 then
-        --     minetest.sound_play("pmb_cooking_finished_all", {
-        --     gain = 0.5,
-        --     pos = pos,
-        --     max_hear_distance = 5,
-        --     })
-        -- end
         node._on_cook(pos, node)
     end
     return true

@@ -8,22 +8,17 @@ local furnace_size = {
 minetest.register_node('pmb_cooking:furnace', {
   description = pmb_util.desc(S("Furnace"), "grey"),
   _tt_long_desc = S("Can help provide heat to crucibles."),
-  groups = { item_furnace = 1, solid = 1, suffocates = 1, oddly_breakable_by_hand = 3, },
+  groups = { item_furnace = 1, solid = 1, suffocates = 1, oddly_breakable_by_hand = 3, cracky = 2, },
 	drawtype = "mesh",
   use_texture_alpha = "opaque",
 	tiles = {
     "pmb_furnace.png^[colorize:#222222:40", -- make the base not as glowy
     {
 			name = "pmb_furnace_fire_off.png", -- this is the flame texture
-			-- animation = {
-			-- 	type = "vertical_frames",
-			-- 	aspect_w = 16,
-			-- 	aspect_h = 16,
-			-- 	length = 0.5,
-			-- },
-		},},
+		},
+  },
 	mesh = "pmb_furnace.b3d",
-  sounds = (pmb_sounds and pmb_sounds.default_stone and pmb_sounds.default_stone()) or {},
+  sounds = (pmb_sounds and pmb_sounds.default_stone()) or {},
   _custom_sounds = {
     passive = {
       name = "pmb_furnace_fire_cc0",
@@ -80,7 +75,7 @@ minetest.register_abm({
 
 minetest.register_node('pmb_cooking:furnace_active', {
   description = 'A pit for fires. Wait how are you carrying around a burning fireplace in your pocket?',
-  groups = { item_furnace = 1, solid = 1, suffocates = 1, oddly_breakable_by_hand = 3, melter = 1, cooker_sound = 1, },
+  groups = { item_furnace = 1, solid = 1, suffocates = 1, oddly_breakable_by_hand = 3, melter = 1, cooker_sound = 1, cracky = 2, },
 	drawtype = "mesh",
   use_texture_alpha = "opaque",
 	tiles = {
@@ -93,11 +88,12 @@ minetest.register_node('pmb_cooking:furnace_active', {
 				aspect_h = 14,
 				length = 1,
 			},
-		},},
+		},
+  },
   drop = "pmb_cooking:furnace",
 	mesh = "pmb_furnace.b3d",
   light_source = 12,
-  sounds = (pmb_sounds and pmb_sounds.default_stone and pmb_sounds.default_stone()) or {},
+  sounds = (pmb_sounds and pmb_sounds.default_stone()) or {},
   _fuel_use = 2,
   _custom_sounds = {
     passive = {

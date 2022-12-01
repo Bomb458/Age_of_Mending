@@ -10,14 +10,14 @@ minetest.register_node('pmb_cooking:pot', {
   description = pmb_util.desc(S("Cooking Pot"), "grey"),
   _tt_long_desc = S("Cooks food when placed above a lit fire.")..
     S("Cooks ores when placed above a lit furnace."),
-  groups = { item_cooking_pot = 1, solid = 1, oddly_breakable_by_hand = 2, iron = 1, cooker = 1, cooker_boil = 1 },
+  groups = { item_cooking_pot = 1, solid = 1, oddly_breakable_by_hand = 2, cracky = 1, iron = 1, cooker = 1, cooker_boil = 1 },
 	drawtype = "mesh",
   use_texture_alpha = "opaque",
   paramtype = "light",
   paramtype2 = "facedir",
 	tiles = {"pmb_cooking_pot.png"},
 	mesh = "pmb_cooking_pot.b3d",
-  sounds = (pmb_sounds and pmb_sounds.default and pmb_sounds.default()) or {},
+  sounds = (pmb_sounds and pmb_sounds.default_stone()) or {},
 	collision_box = pot_size,
 	selection_box = pot_size,
   _on_node_update = function(pos, cause, user, count)
@@ -26,13 +26,22 @@ minetest.register_node('pmb_cooking:pot', {
         timer:start(1.0)
     end
   end,
-  _on_cook = function(pos, node)
-    for x=0, 3 do
-      minetest.sound_play("pmb_cooking_finished_boil", {
-        gain = 0.05,
+  _on_cook = function(pos, node, cooked_item)
+    local meta = minetest.get_meta(pos)
+    local itemstack = meta:get_inventory():get_stack("input", 1)
+    if itemstack:get_count() == 0 then
+        minetest.sound_play("pmb_cooking_finished_all", {
+        gain = 0.5,
         pos = pos,
         max_hear_distance = 5,
-      })
+        })
+    end
+    minetest.sound_play("pmb_cooking_finished_boil", {
+      gain = 0.9,
+      pos = pos,
+      max_hear_distance = 10,
+    })
+    for x=0, 3 do
       minetest.add_particle({
         pos = vector.offset(pos, math.random()-0.5, math.random()-0.5, math.random()-0.5),
         velocity = vector.new(0,math.random(),0),
