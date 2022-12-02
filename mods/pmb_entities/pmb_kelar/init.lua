@@ -226,7 +226,7 @@ local kelar = {
 minetest.register_entity("pmb_kelar:kelar", kelar)
 
 local underkelar = table.copy(kelar)
-underkelar.initial_properties.textures = {"underkelar.png^[multiply:#ffb9b780"}
+underkelar.initial_properties.textures = {"kelar.png^[multiply:#ffb9b780"}
 underkelar.initial_properties.glow = 2
 underkelar._pmb_speed = 8
 underkelar._pmb_did_variant_check = true
