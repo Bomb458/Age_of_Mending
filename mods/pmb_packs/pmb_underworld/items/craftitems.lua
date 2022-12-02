@@ -27,9 +27,18 @@ minetest.register_craftitem("pmb_underworld:mythril_strand", {
 if true then
     local s = "pmb_underworld:mythril"
     minetest.register_craft({
-        output = "pmb_underworld:mythril_strand 8",
+        output = "pmb_underworld:mythril_strand 9",
         recipe = {
         {s},
+        },
+    })
+    s = "pmb_underworld:mythril_strand"
+    minetest.register_craft({
+        output = "pmb_underworld:mythril",
+        recipe = {
+        {s, s, s},
+        {s, s, s},
+        {s, s, s},
         },
     })
 end

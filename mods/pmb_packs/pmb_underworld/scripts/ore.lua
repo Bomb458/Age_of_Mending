@@ -8,9 +8,9 @@ minetest.register_ore({
     ore_type       = "scatter",
     ore            = "pmb_underworld:lava_rock_mythril",
     wherein        = {"pmb_stone:obsidian"},
-    clust_scarcity = 3000 / ore_mult,
+    clust_scarcity = 600 / ore_mult,
     clust_num_ores = 2,
-    clust_size     = 2,
+    clust_size     = 5,
     y_min = alt_min,
     y_max = alt_max,
 })

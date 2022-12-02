@@ -20,7 +20,7 @@ for i = -1, c do
     -- fill_ratio = 0.0005,
     noise_params = {
       offset  = 0,
-      scale   = 0.002 / c,
+      scale   = 0.001 / c,
       spread  = {x=3, y=3, z=3},
       seed    = 543+i*43,
       octaves = 4,
@@ -43,7 +43,7 @@ for i = -1, c do
     -- fill_ratio = 0.0005,
     noise_params = {
       offset  = 0,
-      scale   = 0.002 / c,
+      scale   = 0.001 / c,
       spread  = {x=3, y=3, z=3},
       seed    = 322+i*65,
       octaves = 4,

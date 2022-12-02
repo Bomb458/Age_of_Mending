@@ -20,8 +20,8 @@ minetest.register_ore({
   },
   np_stratum_thickness = {
     offset = -200,
-    scale = 700,
-    spread = {x = 100, y = 100, z = 100},
+    scale = 900,
+    spread = {x = 50, y = 50, z = 50},
     seed = 3242,
     octaves = 3,
     persistence = 0.7
