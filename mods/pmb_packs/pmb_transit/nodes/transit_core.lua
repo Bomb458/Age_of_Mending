@@ -15,6 +15,15 @@ local structure_nodes = {
     [6] = {v = vector.new(-1, 0,-1), n = "pmb_stone:obsidian"},
     [7] = {v = vector.new( 0, 0, 1), n = "pmb_stone:obsidian"},
     [8] = {v = vector.new( 0, 0,-1), n = "pmb_stone:obsidian"},
+    -- ends and dais
+    [9]  = {v = vector.new( 2, 0, 0), n = "pmb_stone:obsidian"},
+    [10] = {v = vector.new( 2, 1, 0), n = "pmb_transit:obsidian_dais"},
+    [11] = {v = vector.new( 0, 0, 2), n = "pmb_stone:obsidian"},
+    [12] = {v = vector.new( 0, 1, 2), n = "pmb_transit:obsidian_dais"},
+    [13] = {v = vector.new(-2, 0, 0), n = "pmb_stone:obsidian"},
+    [14] = {v = vector.new(-2, 1, 0), n = "pmb_transit:obsidian_dais"},
+    [15] = {v = vector.new( 0, 0,-2), n = "pmb_stone:obsidian"},
+    [16] = {v = vector.new( 0, 1,-2), n = "pmb_transit:obsidian_dais"},
 }
 
 local function test_for_structure(pos)
@@ -116,7 +125,7 @@ end
 
 minetest.register_node("pmb_transit:transit_core", {
     description = pmb_util.desc(S("Transit Core"), "purple"),
-    groups = { full_solid = 1, item_transit_core = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2, pmb_transit_core = 1 },
+    groups = { full_solid = 1, item_transit_core = 1, oddly_breakable_by_hand = 3, cracky = 3, solid = 1, suffocates = 2, pmb_transit_core = 1 },
     tiles = {"pmb_transit_core.png"},
     sounds = pmb_sounds.default_stone(),
     light_source = 6,
@@ -127,3 +136,15 @@ minetest.register_node("pmb_transit:transit_core", {
         pmb_inventory.drop_contents(pos)
     end,
 })
+if true then
+    local m = "pmb_underworld:mythril"
+    local o = "pmb_stone:obsidian"
+    minetest.register_craft({
+        output = "pmb_transit:transit_core",
+        recipe = {
+            { m, o, m },
+            { o, o, o },
+            { m, o, m },
+        },
+    })
+end
