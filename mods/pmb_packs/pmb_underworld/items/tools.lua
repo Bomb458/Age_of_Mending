@@ -14,7 +14,7 @@ minetest.register_tool("pmb_underworld:mythril_pickaxe", {
                 uses = 2048,
             },
             magicky = {
-                max_drop_level = 3,
+                max_drop_level = 4,
                 times = { 0.2, 0.25, 2, 3 },
                 uses = 2048,
             },

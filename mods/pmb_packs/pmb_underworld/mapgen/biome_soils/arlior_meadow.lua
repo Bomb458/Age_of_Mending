@@ -3,6 +3,9 @@ local alt_max = pmb_underworld.alt_max
 local alt_min = pmb_underworld.alt_min
 local sch = pmb_underworld.get_schematic_path
 
+
+local this_biome = "underworld_arlior_meadow"
+
 ---------------
 -- FOG CANYONS
 ---------------
@@ -33,7 +36,7 @@ minetest.register_ore({
     noise_params         = noise_params,
     np_stratum_thickness = np_stratum_thickness,
     stratum_thickness = 20,
-    biomes = {"underworld_arlior_meadow"},
+    biomes = { this_biome },
 })
 minetest.register_ore({
     ore_type       = "stratum",
@@ -45,7 +48,7 @@ minetest.register_ore({
     noise_params         = noise_params,
     np_stratum_thickness = np_stratum_thickness,
     stratum_thickness = 20,
-    biomes = {"underworld_arlior_meadow"},
+    biomes = { this_biome },
 })
 minetest.register_ore({
     ore_type       = "stratum",
@@ -57,7 +60,7 @@ minetest.register_ore({
     noise_params         = noise_params,
     np_stratum_thickness = np_stratum_thickness,
     stratum_thickness = 20,
-    biomes = {"underworld_arlior_meadow"},
+    biomes = { this_biome },
 })
 
 
@@ -85,7 +88,7 @@ minetest.register_ore({
       persistence = 0.7
     },
     stratum_thickness = 20,
-    biomes = {"underworld_arlior_meadow"},
+    biomes = { this_biome },
   })
 
 
@@ -96,7 +99,7 @@ minetest.register_ore({
     wherein  = {"pmb_underworld:worknode_topsoil"},
     y_min = pmb_underworld.alt_min,
     y_max = pmb_underworld.alt_max,
-    biomes = {"underworld_arlior_meadow"}
+    biomes = { this_biome }
 })
 
 minetest.register_ore({
@@ -105,5 +108,5 @@ minetest.register_ore({
     wherein  = {"pmb_underworld:worknode_soil", "pmb_underworld:lava_rock", "pmb_underworld:worknode_ceiling",},
     y_min = pmb_underworld.alt_min,
     y_max = pmb_underworld.alt_max,
-    biomes = {"underworld_arlior_meadow"}
+    biomes = { this_biome }
 })

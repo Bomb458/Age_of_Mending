@@ -27,7 +27,7 @@ if true then
     local m = "pmb_underworld:mythril"
     local o = "pmb_stone:obsidian"
     minetest.register_craft({
-        output = "pmb_transit:transit_core",
+        output = "pmb_transit:obsidian_dais 4",
         recipe = {
             {"", m,"" },
             { o, o, o },

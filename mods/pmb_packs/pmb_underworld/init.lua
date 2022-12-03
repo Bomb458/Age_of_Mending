@@ -46,6 +46,7 @@ dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "fog.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "arlior.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "arlior_plants.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "arlior_brick.lua")
+dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "arlior_growth.lua")
 
 -- items
 dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "craftitems.lua")
@@ -56,24 +57,19 @@ dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "cortite_sceptre.lua")
 dofile(mod_path .. DIR_DELIM .. "mobs" .. DIR_DELIM .. "coral_bug.lua")
 
 -- mapgen
--- dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "clearer_v2.lua")
-dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "biomes.lua")
-dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "caverns.lua")
-dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "columns.lua")
-dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "overworld_blend.lua")
--- dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "hellmouth.lua")
-dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "base_terrain.lua")
-dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "soils.lua")
--- dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "bridges.lua")
+dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "biomes.lua")
+dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "caverns.lua")
+dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "columns.lua")
+dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "overworld_blend.lua")
+dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "base_terrain.lua")
+dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "soils.lua")
 
 -- do this after everything else in mapgen so you know which nodes are topsoil and which are ceiling
-dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "cleaner.lua")
+dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "cleaner.lua")
 
 -- do decorations and ores last
-dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "decorations.lua")
-dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "ore.lua")
-
-
+dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "decorations.lua")
+dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "ore.lua")
 
 local set_light = function(minp, maxp, seed)
 	local vm = minetest.get_voxel_manip(minp, maxp)

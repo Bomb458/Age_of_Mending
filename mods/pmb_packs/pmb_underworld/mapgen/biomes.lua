@@ -12,8 +12,8 @@ pmb_biomes.register_biome({
   node_dungeon_alt = "pmb_stone:obsidian",
 
 
-  heat_point = 1,
-  humidity_point = 2,
+  heat_point = 80,
+  humidity_point = 83,
 }, {"underworld"})
 
 
@@ -29,8 +29,8 @@ pmb_biomes.register_biome({
   y_min = pmb_underworld.alt_min,
   vertical_blend = 10,
 
-  heat_point = 40,
-  humidity_point = 50,
+  heat_point = 42,
+  humidity_point = 57,
 }, {"underworld", "coral"})
 
 pmb_biomes.register_biome({
@@ -45,8 +45,8 @@ pmb_biomes.register_biome({
   y_min = pmb_underworld.alt_min,
   vertical_blend = 10,
 
-  heat_point = 40,
-  humidity_point = 20,
+  heat_point = 42,
+  humidity_point = 21,
 }, {"underworld", "bridges"})
 
 
@@ -79,6 +79,24 @@ pmb_biomes.register_biome({
   y_min = pmb_underworld.alt_min,
   vertical_blend = 10,
 
-  heat_point = 42,
-  humidity_point = 70,
+  heat_point = 13,
+  humidity_point = 9,
 }, {"underworld", "arlior"})
+
+
+pmb_biomes.register_biome({
+  name = 'underworld_arlior_growth',
+
+  node_cave_liquid = "air",
+  node_dungeon = "pmb_stone:obsidian",
+  node_dungeon_stair = "pmb_stone:obsidian",
+  node_dungeon_alt = "pmb_stone:obsidian",
+
+  y_max = pmb_underworld.alt_max,
+  y_min = pmb_underworld.alt_min,
+  vertical_blend = 10,
+
+  heat_point = 18,
+  humidity_point = 8,
+}, {"underworld", "arlior"})
+

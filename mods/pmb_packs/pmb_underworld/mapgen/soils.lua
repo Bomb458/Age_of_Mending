@@ -285,4 +285,5 @@ minetest.register_ore({
 
 
 -- biome soil lists
-dofile(mod_path .. DIR_DELIM .. "biome_soils" .. DIR_DELIM .. "arlior_meadow.lua")
+dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "biome_soils" .. DIR_DELIM .. "arlior_meadow.lua")
+dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "biome_soils" .. DIR_DELIM .. "arlior_growth.lua")
