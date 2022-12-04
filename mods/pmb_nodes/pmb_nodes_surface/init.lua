@@ -8,7 +8,7 @@ pmb_nodes_surface.drowning = 2
 
 minetest.register_node('pmb_nodes_surface:water_source', {
   description = 'Water Source',
-  groups = { water_source = 1, liquid = 3, water = 3, flowing = 0, dynamic_source=1 },
+  groups = { nature = 1, water_source = 1, liquid = 3, water = 3, flowing = 0, dynamic_source=1 },
 
   tiles = { {
       name = 'pmb_surface_water_animated.png',
@@ -40,7 +40,7 @@ minetest.register_node('pmb_nodes_surface:water_source', {
 
 minetest.register_node('pmb_nodes_surface:water_flowing', {
   description = 'Water Flowing',
-  groups = { water_flowing = 1, liquid = 3, water = 3, flowing = 1, dynamic_flow=1 },
+  groups = { nature = 1, water_flowing = 1, liquid = 3, water = 3, flowing = 1, dynamic_flow=1 },
 
   special_tiles = {
     {
@@ -84,7 +84,7 @@ minetest.register_node('pmb_nodes_surface:water_flowing', {
 
 minetest.register_node('pmb_nodes_surface:river_water_source', {
   description = 'River Water Source',
-  groups = { water_source = 1, liquid = 3, water = 3, flowing = 0 },
+  groups = { nature = 1, water_source = 1, liquid = 3, water = 3, flowing = 0 },
 
   tiles = { {
     name = 'pmb_surface_water_animated.png',
@@ -114,7 +114,7 @@ minetest.register_node('pmb_nodes_surface:river_water_source', {
 
 minetest.register_node('pmb_nodes_surface:river_water_flowing', {
   description = 'River Water Flowing',
-  groups = { water_flowing = 1, liquid = 3, water = 3, flowing = 1 },
+  groups = { nature = 1, water_flowing = 1, liquid = 3, water = 3, flowing = 1 },
 
   special_tiles = {
     {
@@ -158,7 +158,7 @@ minetest.register_node('pmb_nodes_surface:river_water_flowing', {
 
 minetest.register_node('pmb_nodes_surface:lava_source', {
   description = 'Lava Source',
-  groups = { lava_source = 1, liquid = 1, lava = 1, flowing = 0 },
+  groups = { nature = 1, lava_source = 1, liquid = 1, lava = 1, flowing = 0 },
 
   tiles = {'pmb_surface_lava.png'},
   use_texture_alpha = 'blend',
@@ -185,7 +185,7 @@ minetest.register_node('pmb_nodes_surface:lava_source', {
 
 minetest.register_node('pmb_nodes_surface:lava_flowing', {
   description = 'Lava Flowing',
-  groups = { lava_flowing = 1, liquid = 1, lava = 1, flowing = 1 },
+  groups = { nature = 1, lava_flowing = 1, liquid = 1, lava = 1, flowing = 1 },
 
   special_tiles = {
     {

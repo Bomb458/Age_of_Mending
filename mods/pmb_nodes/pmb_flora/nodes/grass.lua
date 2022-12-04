@@ -22,7 +22,7 @@ local function register_grass(node_name, tiles)
     is_ground_content = true,
     sunlight_propagates = true,
     selection_box = grass_box,
-    groups = { attached_node = 1, item_grass = 1, dig_immediate = 3, flora = 1, },
+    groups = { nature = 1, attached_node = 1, item_grass = 1, dig_immediate = 3, flora = 1, },
     drop = "",
     tiles = tiles,
     buildable_to = true,

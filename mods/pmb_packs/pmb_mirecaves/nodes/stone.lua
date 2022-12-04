@@ -3,7 +3,7 @@ local S = minetest.get_translator(mod_name)
 
 minetest.register_node("pmb_mirecaves:stone", {
     description = pmb_util.desc(S("Mirestone"), "grey"),
-    groups = { item_mirestone = 1, full_solid = 1, mirecaves = 1, stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { nature = 1, item_mirestone = 1, full_solid = 1, mirecaves = 1, stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"pmb_mirecaves_stone.png"},
     sounds = pmb_sounds.default_stone(),
 })
@@ -12,7 +12,7 @@ pmb_util.register_all_shapes("pmb_mirecaves:stone")
 
 minetest.register_node("pmb_mirecaves:stone_moss", {
     description = pmb_util.desc(S("Stone_moss"), "grey"),
-    groups = { item_stone_moss = 1, full_solid = 1, mirecaves = 1, stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { nature = 1, item_stone_moss = 1, full_solid = 1, mirecaves = 1, stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
         "pmb_mirecaves_stone_moss_top.png",
         "pmb_mirecaves_stone.png",
@@ -33,7 +33,7 @@ minetest.register_node("pmb_mirecaves:stone_moss", {
 
 minetest.register_node("pmb_mirecaves:stone_moss_glow", {
     description = pmb_util.desc(S("Glowing Stone Moss"), "grey"),
-    groups = { item_stone_moss = 1, full_solid = 1, mirecaves = 1, stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { nature = 1, item_stone_moss = 1, full_solid = 1, mirecaves = 1, stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
         "pmb_mirecaves_stone_moss_top.png",
         "pmb_mirecaves_stone.png",

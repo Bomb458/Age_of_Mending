@@ -127,7 +127,7 @@ function pmb_wood.register_log(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_log', {
     description = pmb_util.desc(S(name.." Log"), "grey"),
-    groups = { full_solid = 1, oddly_breakable_by_hand = 2, choppy = 1, solid = 1, suffocates = 2, wood = 1, ["item_"..name.."_log"] = 1, wood_log = 1, flammable = 1, fuel = log_fuel },
+    groups = { full_solid = 1, nature = 1, oddly_breakable_by_hand = 2, choppy = 1, solid = 1, suffocates = 2, wood = 1, ["item_"..name.."_log"] = 1, wood_log = 1, flammable = 1, fuel = log_fuel },
     tiles = tiles,
     sounds = pmb_sounds.default_wood(),
     paramtype2 = "facedir",
@@ -165,7 +165,7 @@ function pmb_wood.register_leaves(name, tiles, tiles_simple)
     tiles = tiles,
     special_tiles = tiles_simple,
     paramtype = "light",
-    groups = { oddly_breakable_by_hand = 1, snappy = 1, solid = 0, suffocates = 0, leaves = 1, leaf_decay = 1, ["item_"..name.."_leaves"] = 1, flammable = 1 },
+    groups = { oddly_breakable_by_hand = 1, nature = 1, snappy = 1, solid = 0, suffocates = 0, leaves = 1, leaf_decay = 1, ["item_"..name.."_leaves"] = 1, flammable = 1 },
     is_ground_content = false,
     drop = {
       max_items = 1,
@@ -231,14 +231,14 @@ pmb_util.register_all_shapes("pmb_wood:spruce_planks")
 -- CHARCOAL
 minetest.register_node('pmb_wood:charcoal_block', {
   description = pmb_util.desc(S("Block of Charcoal"), "grey"),
-  groups = { full_solid = 1, item_charcoal_block = 1, oddly_breakable_by_hand = 3, cracky = 1, solid = 1, suffocates = 2, flammable = 1, fuel = 60 },
+  groups = { full_solid = 1, nature = 1, item_charcoal_block = 1, oddly_breakable_by_hand = 3, cracky = 1, solid = 1, suffocates = 2, flammable = 1, fuel = 60 },
   tiles = {"pmb_charcoal_block.png"},
   sounds = pmb_sounds.default_stone(),
 })
 
 minetest.register_node('pmb_wood:hot_coals', {
   description = pmb_util.desc(S("Hot Coals"), "grey"),
-  groups = { full_solid = 1, item_hot_coals = 1, oddly_breakable_by_hand = 3, cracky = 1, solid = 1, suffocates = 2, flammable = 1, fuel = 60 },
+  groups = { full_solid = 1, nature = 1, item_hot_coals = 1, oddly_breakable_by_hand = 3, cracky = 1, solid = 1, suffocates = 2, flammable = 1, fuel = 60 },
   tiles = {"pmb_hot_coals.png"},
   drop = {
     max_items = 4,

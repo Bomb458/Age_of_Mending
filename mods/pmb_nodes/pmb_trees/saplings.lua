@@ -20,7 +20,7 @@ function pmb_trees.register_sapling(name)
     sunlight_propagates = true,
     walkable = false,
     buildable_to = true,
-    groups = { ["item_"..node_name.."_sapling"] = 1, dig_immediate = 3, sapling = 1,},
+    groups = { nature = 1, ["item_"..node_name.."_sapling"] = 1, dig_immediate = 3, sapling = 1,},
     -- drop = {"pmb_trees:" .. node_name .. "_sapling"},
     -- sounds = {},
     selection_box = {

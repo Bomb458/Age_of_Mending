@@ -83,7 +83,7 @@ local function register_potato(node_name)
         is_ground_content = true,
         sunlight_propagates = true,
         selection_box = potato_box,
-        groups = { attached_node = 1, item_potato_plant = 1, dig_immediate = 3, flora = 1, growth_stage = i, potato_growing = growing },
+        groups = { nature = 1, attached_node = 1, item_potato_plant = 1, dig_immediate = 3, flora = 1, growth_stage = i, potato_growing = growing },
         _growth_stage = i,
         drop = drop,
         tiles = tiles,

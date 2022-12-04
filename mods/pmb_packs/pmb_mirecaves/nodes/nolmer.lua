@@ -8,7 +8,7 @@ local nolmer = {
 
 minetest.register_node("pmb_mirecaves:nolmer", {
     description = pmb_util.desc(S("Nolmer"), "green"),
-    groups = { full_solid = 1, item_nolmer = 1, mirecaves = 1, nolmer = 1, oddly_breakable_by_hand = 1, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, nature = 1, item_nolmer = 1, mirecaves = 1, nolmer = 1, oddly_breakable_by_hand = 1, solid = 1, suffocates = 2 },
     tiles = {"pmb_mirecaves_nolmer.png"},
     drawtype = "normal",
     -- use_texture_alpha = "blend", -- causes issues with water
@@ -21,7 +21,7 @@ pmb_util.register_all_shapes("pmb_mirecaves:nolmer")
 
 minetest.register_node("pmb_mirecaves:nolmer_stem", {
     description = pmb_util.desc(S("Nolmer Stem"), "green"),
-    groups = { full_solid = 1, item_nolmer_stem = 1, mirecaves = 1, nolmer = 1, oddly_breakable_by_hand = 1, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, nature = 1, item_nolmer_stem = 1, mirecaves = 1, nolmer = 1, oddly_breakable_by_hand = 1, solid = 1, suffocates = 2 },
     tiles = {
         "pmb_mirecaves_nolmer_stem_top.png",
         "pmb_mirecaves_nolmer_stem_top.png",
@@ -71,7 +71,7 @@ for i=1, c do
         is_ground_content = true,
         sunlight_propagates = true,
         selection_box = nolmera_box,
-        groups = { attached_node = 1, item_nolmer = 1, nolmer = 1, dig_immediate = 3, flora = 1, },
+        groups = { nature = 1, attached_node = 1, item_nolmer = 1, nolmer = 1, dig_immediate = 3, flora = 1, },
         drop = "pmb_mirecaves:nolmera_1",
         tiles = {"pmb_mirecaves_nolmera_"..i..".png"},
         sounds = pmb_sounds.default_plant(),
@@ -111,7 +111,7 @@ for i=1, c do
         is_ground_content = false,
         sunlight_propagates = true,
         selection_box = nolmera_box,
-        groups = {  item_nolmer = 1, nolmer = 1, dig_immediate = 3, flora = 1, },
+        groups = { nature = 1, item_nolmer = 1, nolmer = 1, dig_immediate = 3, flora = 1, },
         drop = "pmb_mirecaves:nolmera_vine_1",
         tiles = {"pmb_mirecaves_nolmera_vine_"..i..".png"},
         use_texture_alpha = "blend",
@@ -140,7 +140,7 @@ local cave_water_color = "#9f6fd5".."80"
 
 minetest.register_node('pmb_mirecaves:river_cave_water_source', {
     description = 'River Water Source',
-    groups = { water_source = 1, oddly_breakable_by_hand = 3, liquid = 1, water = 1, cave_water = 1, flowing = 0 },
+    groups = { nature = 1, water_source = 1, oddly_breakable_by_hand = 3, liquid = 1, water = 1, cave_water = 1, flowing = 0 },
 
     tiles = { {
         name = "pmb_mirecaves_nolmer.png^[colorize:"..cave_water_color..":255",
@@ -169,7 +169,7 @@ minetest.register_node('pmb_mirecaves:river_cave_water_source', {
 
 minetest.register_node('pmb_mirecaves:river_cave_water_flowing', {
     description = 'River Water Flowing',
-    groups = { water_flowing = 1, oddly_breakable_by_hand = 3, liquid = 1, water = 1, cave_water = 1, flowing = 1 },
+    groups = { nature = 1, water_flowing = 1, oddly_breakable_by_hand = 3, liquid = 1, water = 1, cave_water = 1, flowing = 1 },
 
     special_tiles = {
       {
@@ -237,7 +237,7 @@ for i=1, c do
         walkable = true,
         is_ground_content = true,
         sunlight_propagates = true,
-        groups = {  item_nolmer = 1, nolmer = 1, dig_immediate = 3, flora = 1, },
+        groups = { nature = 1, item_nolmer = 1, nolmer = 1, dig_immediate = 3, flora = 1, },
         drop = "pmb_mirecaves:cave_lily_1",
         tiles = {"pmb_mirecaves_cave_lily_"..i..".png"},
         use_texture_alpha = "blend",

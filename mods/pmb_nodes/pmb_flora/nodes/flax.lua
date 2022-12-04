@@ -67,7 +67,7 @@ minetest.register_node("pmb_flora:flax_seeds", {
     fixed = {-0.1, -0.1, -0.1, 0.1, 0.1, 0.1},},
   is_ground_content = true,
   sunlight_propagates = true,
-	groups = { item_copper_nugget = 1, craftitem = 1, copper = 1, nugget = 1, copper_nugget = 1, },
+	groups = { item_flax_seeds = 1, craftitem = 1, copper = 1, nugget = 1, copper_nugget = 1, },
   after_place_node = function(pos, placer, itemstack, pointed_thing)
     minetest.set_node(pos, {name=flax_variants[1], param2 = 8})
   end,
@@ -95,7 +95,7 @@ local function register_flax()
       is_ground_content = true,
       sunlight_propagates = true,
       selection_box = flax_box,
-      groups = { attached_node = 1, item_flax_plant = 1, dig_immediate = 3, flora = 1, growth_stage = i, flax_growing = growing },
+      groups = { nature = 1, attached_node = 1, item_flax_plant = 1, dig_immediate = 3, flora = 1, growth_stage = i, flax_growing = growing },
       _growth_stage = i,
       drop = drop,
       tiles = tiles,
