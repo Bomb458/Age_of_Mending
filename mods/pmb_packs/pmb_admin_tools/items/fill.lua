@@ -33,7 +33,7 @@ minetest.register_tool("pmb_admin_tools:fill", {
         pl[player].pos1 = vector.copy(pointed_thing.above)
     end,
     on_place = function(itemstack, player, pointed_thing)
-        pl[player].node = minetest.get_node(pointed_thing.under)
+        pl[player].node = table.copy(minetest.get_node(pointed_thing.under))
         minetest.log(minetest.get_node(pointed_thing.under).name)
     end,
     on_secondary_use = function(itemstack, player, pointed_thing)
