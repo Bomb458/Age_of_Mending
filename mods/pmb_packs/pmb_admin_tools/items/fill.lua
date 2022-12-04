@@ -24,13 +24,18 @@ minetest.register_tool("pmb_admin_tools:fill", {
     },
     groups = { admin_tools = 1 },
     on_use = function (itemstack, player, pointed_thing)
+        local pi = player_info and player_info.get(player)
         if pointed_thing.type ~= "node" then
             local feetpos = player:get_pos()
             feetpos.y = feetpos.y + 1
             pl[player].pos1 = feetpos
             return
         end
-        pl[player].pos1 = vector.copy(pointed_thing.above)
+        if pi and pi.ctrl.aux1 then
+            pl[player].pos1 = vector.copy(pointed_thing.under)
+        else
+            pl[player].pos1 = vector.copy(pointed_thing.above)
+        end
     end,
     on_place = function(itemstack, player, pointed_thing)
         pl[player].node = table.copy(minetest.get_node(pointed_thing.under))
@@ -79,7 +84,11 @@ pmb_util.register_on_wield({
             local ray = minetest.raycast(eyepos, vector.add(eyepos, vector.multiply(player:get_look_dir(), 7)), false, false)
             for pointed_thing in ray do
                 if pointed_thing.type == "node" then
-                    pl[player].pos2 = vector.copy(pointed_thing.above)
+                    if pi.ctrl.aux1 then
+                        pl[player].pos2 = vector.copy(pointed_thing.under)
+                    else
+                        pl[player].pos2 = vector.copy(pointed_thing.above)
+                    end
                     break
                 end
             end
