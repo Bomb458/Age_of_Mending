@@ -86,7 +86,7 @@ minetest.register_entity("pmb_underworld:coral_bug", {
         -- automatic_face_movement_dir = 90.0,
         -- automatic_face_movement_max_rotation_per_sec = 360,
     },
-    glow = 8,
+    glow = 2,
     _name = "pmb_underworld:coral_bug",
 
 

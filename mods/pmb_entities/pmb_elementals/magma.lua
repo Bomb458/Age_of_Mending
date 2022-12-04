@@ -21,7 +21,7 @@ minetest.register_entity("pmb_elementals:magma", {
         collisionbox = {-0.3, -0.5, -0.3, 0.3, 2.1, 0.3},
         selectionbox = {-0.3, -0.5, -0.3, 0.3, 2.1, 0.3},
         pointable = true,
-        glow = 8,
+        glow = 2,
         damage_texture_modifier = "^[colorize:#ff9999:50",
         -- automatic_face_movement_dir = 90.0,
         -- automatic_face_movement_max_rotation_per_sec = 360,
