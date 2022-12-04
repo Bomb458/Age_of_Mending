@@ -35,7 +35,7 @@ minetest.register_privilege("pmb_kits", {
 	give_to_singleplayer = false
 })
 
-minetest.register_chatcommand("pmb_kit", {
+minetest.register_chatcommand("kit", {
 	params = "(give [kit name] (player name))",
 	description = S("Gives kits"),
 	privs = {pmb_kits = true},
