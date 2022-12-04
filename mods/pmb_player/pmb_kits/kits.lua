@@ -21,3 +21,7 @@ pmb_kits.add_to_kit("lights", {
     {name="pmb_underworld:cortite_sceptre"},
     {name="pmb_underworld:glow_rock", count=80},
 })
+
+pmb_kits.add_to_kit("admin", {
+    {name="pmb_admin_tools:teleport_to"},
+})
