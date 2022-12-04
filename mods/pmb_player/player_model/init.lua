@@ -202,7 +202,7 @@ local tpv_camera_offset = vector.new(4, 0, 4)
 local collisionbox = function()
     return {
     -0.3,  0.0, -0.3,
-     0.3,  1.75,  0.3}
+     0.3,  1.8,  0.3}
 end
 
 function player_model.do_animations(player, dtime)
@@ -254,15 +254,15 @@ function player_model.do_animations(player, dtime)
     local fpo, tpo = player:get_eye_offset()
     if changed_animation and is_sneaking then
         local cbox = collisionbox()
-        cbox[5] = cbox[5] - 0.25
+        cbox[5] = cbox[5] - (5/16)
         player:set_properties({
             collisionbox = cbox
         })
-        player:set_eye_offset({x=0, y=-2, z=0}, vector.add(tpv_camera_offset, vector.new(0, 0, 0)))
-    else
-        -- player:set_properties({
-        --     collisionbox = collisionbox()
-        -- })
+        player:set_eye_offset({x=0, y=-(5/16)*10, z=0}, vector.add(tpv_camera_offset, vector.new(0, 0, 0)))
+    elseif changed_animation then
+        player:set_properties({
+            collisionbox = collisionbox()
+        })
         player:set_eye_offset(nil, tpv_camera_offset)
     end
 end
