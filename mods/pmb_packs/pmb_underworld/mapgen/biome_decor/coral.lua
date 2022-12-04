@@ -8,6 +8,8 @@ local alt_min = pmb_underworld.alt_min
 
 local sch = pmb_underworld.get_schematic_path
 
+local this_biome = "underworld_coral"
+
 local c = 3
 -------------------------------
 ------- CORAL CRYSTALS --------
@@ -28,7 +30,7 @@ for i = -1, c do
       lacunarity = 1,
       flags = "defaults",
     },
-    biomes = {"underworld_coral"},
+    biomes =  this_biome ,
     y_min		= sealevel,
     y_max		= alt_max,
     schematic = sch("coral_crystal_1"),
@@ -51,7 +53,7 @@ for i = -1, c do
       lacunarity = 1,
       flags = "defaults",
     },
-    biomes = {"underworld_coral"},
+    biomes =  this_biome ,
     y_min		= sealevel,
     y_max		= alt_max,
     schematic = sch("coral_crystal_2"),
@@ -76,7 +78,7 @@ minetest.register_decoration({
     lacunarity = 1,
     flags = "defaults",
   },
-  biomes = {"underworld_coral"},
+  biomes =  this_biome ,
   y_min		= sealevel,
   y_max		= alt_max,
   schematic = sch("struct_1"),

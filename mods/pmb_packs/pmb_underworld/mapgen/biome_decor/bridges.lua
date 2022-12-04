@@ -8,6 +8,8 @@ local alt_min = pmb_underworld.alt_min
 
 local sch = pmb_underworld.get_schematic_path
 
+local this_biome = "underworld_bridges"
+
 -------------------------------
 ----------- BRIDGES -----------
 -------------------------------
@@ -29,7 +31,7 @@ for i = 0, c do
       lacunarity = 1,
       flags = "defaults",
     },
-    biomes = {"underworld_bridges"},
+    biomes = { this_biome },
     y_min		= sealevel,
     y_max		= alt_max,
     schematic = sch("bridge_1"),
@@ -52,7 +54,7 @@ for i = 0, c do
       lacunarity = 1,
       flags = "defaults",
     },
-    biomes = {"underworld_bridges"},
+    biomes = { this_biome },
     y_min		= sealevel,
     y_max		= alt_max,
     schematic = sch("bridge_2"),
@@ -75,7 +77,7 @@ for i = 0, c do
       lacunarity = 1,
       flags = "defaults",
     },
-    biomes = {"underworld_bridges"},
+    biomes = { this_biome },
     y_min		= sealevel,
     y_max		= alt_max,
     schematic = sch("struct_1"),
@@ -98,7 +100,7 @@ for i = 0, c do
       lacunarity = 1,
       flags = "defaults",
     },
-    biomes = {"underworld_bridges"},
+    biomes = { this_biome },
     y_min		= sealevel,
     y_max		= alt_max,
     schematic = sch("struct_2"),
@@ -115,5 +117,5 @@ end
 --   wherein        = {"pmb_underworld:lava_rock"},
 --   y_min = vmin,
 --   y_max = vmax,
---   biomes = {"underworld_bridges"},
+--   biomes = { this_biome },
 -- })
