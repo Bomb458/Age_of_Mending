@@ -24,6 +24,10 @@ local drops = {
                 rarity = 2
             },
             {
+                items = {'pmb_flora:potato_seeds 1'},
+                rarity = 2
+            },
+            {
                 items = {'pmb_flora:potato_seeds 2'},
                 rarity = 2
             },

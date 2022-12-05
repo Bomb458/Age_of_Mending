@@ -13,7 +13,7 @@ minetest.register_tool("pmb_tools:wooden_pickaxe", {
     description = pmb_util.desc(S("Wooden Pickaxe"), "grey"),
     _tt_uses = 32,
     inventory_image = "pmb_wooden_pickaxe.png",
-	tool_capabilities = pmb_util.register_tool_cap("", {
+	tool_capabilities = pmb_util.register_tool_cap("pmb_tools:wooden_pickaxe", {
         groupcaps = {
             cracky = {
                 max_drop_level = 1,
@@ -31,7 +31,7 @@ minetest.register_tool("pmb_tools:wooden_axe", {
     description = pmb_util.desc(S("Wooden Axe"), "grey"),
     _tt_uses = 32,
     inventory_image = "pmb_wooden_axe.png",
-    tool_capabilities = pmb_util.register_tool_cap("", {
+    tool_capabilities = pmb_util.register_tool_cap("pmb_tools:wooden_axe", {
         full_punch_interval = 2,
         groupcaps = {
             choppy = {
@@ -55,7 +55,7 @@ minetest.register_tool("pmb_tools:wooden_shovel", {
     description = pmb_util.desc(S("Wooden Shovel"), "grey"),
     _tt_uses = 32,
     inventory_image = "pmb_wooden_shovel.png",
-    tool_capabilities = pmb_util.register_tool_cap("", {
+    tool_capabilities = pmb_util.register_tool_cap("pmb_tools:wooden_shovel", {
         groupcaps = {
             crumbly = {
                 max_drop_level = 3,
@@ -76,7 +76,7 @@ minetest.register_tool("pmb_tools:stone_pickaxe", {
     description = pmb_util.desc(S("Stone Pickaxe"), "grey"),
     _tt_uses = 64,
     inventory_image = "pmb_stone_pickaxe.png",
-    tool_capabilities = pmb_util.register_tool_cap("", {
+    tool_capabilities = pmb_util.register_tool_cap("pmb_tools:stone_pickaxe", {
         groupcaps = {
             cracky = {
                 max_drop_level = 2,
@@ -93,7 +93,7 @@ minetest.register_tool("pmb_tools:stone_axe", {
     description = pmb_util.desc(S("Stone Axe"), "grey"),
     _tt_uses = 64,
     inventory_image = "pmb_stone_axe.png",
-    tool_capabilities = pmb_util.register_tool_cap("", {
+    tool_capabilities = pmb_util.register_tool_cap("pmb_tools:stone_axe", {
         full_punch_interval = 2,
         groupcaps = {
             choppy = {
@@ -116,7 +116,7 @@ minetest.register_tool("pmb_tools:stone_shovel", {
     description = pmb_util.desc(S("Stone Shovel"), "grey"),
     _tt_uses = 64,
     inventory_image = "pmb_stone_shovel.png",
-    tool_capabilities = pmb_util.register_tool_cap("", {
+    tool_capabilities = pmb_util.register_tool_cap("pmb_tools:stone_shovel", {
         groupcaps = {
             crumbly = {
                 max_drop_level = 3,
@@ -137,7 +137,7 @@ minetest.register_tool("pmb_tools:iron_pickaxe", {
     description = pmb_util.desc(S("Iron Pickaxe"), "grey"),
     _tt_uses = 192,
     inventory_image = "pmb_iron_pickaxe.png",
-    tool_capabilities = pmb_util.register_tool_cap("", {
+    tool_capabilities = pmb_util.register_tool_cap("pmb_tools:iron_pickaxe", {
         groupcaps = {
             cracky = {
                 max_drop_level = 3,
@@ -154,7 +154,7 @@ minetest.register_tool("pmb_tools:iron_axe", {
     description = pmb_util.desc(S("Iron Axe"), "grey"),
     _tt_uses = 192,
     inventory_image = "pmb_iron_axe.png",
-    tool_capabilities = pmb_util.register_tool_cap("", {
+    tool_capabilities = pmb_util.register_tool_cap("pmb_tools:iron_axe", {
         full_punch_interval = 2,
         groupcaps = {
             choppy = {
@@ -177,7 +177,7 @@ minetest.register_tool("pmb_tools:iron_shovel", {
     description = pmb_util.desc(S("Iron Shovel"), "grey"),
     _tt_uses = 192,
     inventory_image = "pmb_iron_shovel.png",
-    tool_capabilities = pmb_util.register_tool_cap("", {
+    tool_capabilities = pmb_util.register_tool_cap("pmb_tools:iron_shovel", {
         groupcaps = {
             crumbly = {
                 max_drop_level = 3,
@@ -198,7 +198,7 @@ minetest.register_tool("pmb_tools:bronze_pickaxe", {
     description = pmb_util.desc(S("Bronze Pickaxe"), "grey"),
     _tt_uses = 128,
     inventory_image = "pmb_bronze_pickaxe.png",
-    tool_capabilities = pmb_util.register_tool_cap("", {
+    tool_capabilities = pmb_util.register_tool_cap("pmb_tools:bronze_pickaxe", {
         groupcaps = {
             cracky = {
                 max_drop_level = 3,
@@ -215,7 +215,7 @@ minetest.register_tool("pmb_tools:bronze_axe", {
     description = pmb_util.desc(S("Bronze Axe"), "grey"),
     _tt_uses = 128,
     inventory_image = "pmb_bronze_axe.png",
-    tool_capabilities = pmb_util.register_tool_cap("", {
+    tool_capabilities = pmb_util.register_tool_cap("pmb_tools:bronze_axe", {
         full_punch_interval = 2,
         groupcaps = {
             choppy = {
@@ -238,7 +238,7 @@ minetest.register_tool("pmb_tools:bronze_shovel", {
     description = pmb_util.desc(S("Bronze Shovel"), "grey"),
     _tt_uses = 128,
     inventory_image = "pmb_bronze_shovel.png",
-    tool_capabilities = pmb_util.register_tool_cap("", {
+    tool_capabilities = pmb_util.register_tool_cap("pmb_tools:bronze_shovel", {
         groupcaps = {
             crumbly = {
                 max_drop_level = 3,
@@ -259,7 +259,7 @@ minetest.register_tool("pmb_tools:diamond_pickaxe", {
     description = pmb_util.desc(S("Diamond Pickaxe"), "blue"),
     _tt_uses = 1024,
     inventory_image = "pmb_diamond_pickaxe.png",
-    tool_capabilities = pmb_util.register_tool_cap("", {
+    tool_capabilities = pmb_util.register_tool_cap("pmb_tools:diamond_pickaxe", {
         groupcaps = {
             cracky = {
                 max_drop_level = 4,
@@ -281,7 +281,7 @@ minetest.register_tool("pmb_tools:diamond_axe", {
     description = pmb_util.desc(S("Diamond Axe"), "blue"),
     _tt_uses = 1024,
     inventory_image = "pmb_diamond_axe.png",
-    tool_capabilities = pmb_util.register_tool_cap("", {
+    tool_capabilities = pmb_util.register_tool_cap("pmb_tools:diamond_axe", {
         full_punch_interval = 2,
         groupcaps = {
             choppy = {
@@ -304,7 +304,7 @@ minetest.register_tool("pmb_tools:diamond_shovel", {
     description = pmb_util.desc(S("Diamond Shovel"), "blue"),
     _tt_uses = 1024,
     inventory_image = "pmb_diamond_shovel.png",
-    tool_capabilities = pmb_util.register_tool_cap("", {
+    tool_capabilities = pmb_util.register_tool_cap("pmb_tools:diamond_shovel", {
         groupcaps = {
             crumbly = {
                 max_drop_level = 3,
