@@ -15,3 +15,11 @@ pmb_cooking.register_cooking({
   cook_time = 2, -- optional or 5, how long it takes to cook (if not instant). -1 for instant.
   groups = {"cooker_boil"},
 })
+pmb_cooking.register_cooking({
+  raw = "pmb_stone:cobble",
+  cooked = "pmb_stone:stone",
+  input_count = 1, -- optional or 1
+  output_count = 1, -- optional or 1
+  cook_time = 1,
+  groups = {"cooker_crucible"},
+})
