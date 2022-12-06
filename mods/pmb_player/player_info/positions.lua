@@ -50,11 +50,10 @@ end
 function player_info.do_raycasts(player)
   local name = player:get_player_name()
   local pli = player_info.p[name]
-  local eye_height = player:get_eye_offset()[1]
+  local eye_height = player:get_properties().collisionbox[5]
   local spos = player:get_pos()
-  spos = vector.offset(spos, 0, 1.1, 0)
-  -- spos = vector.add(spos, eye_height)
-  local epos = vector.offset(spos, 0, 0.05, 0)
+  spos = vector.offset(spos, 0, eye_height, 0)
+  local epos = vector.offset(spos, 0, 0.01, 0)
 
   local pointed_thing = player_info.get_first_from_raycast(spos, epos, is_node)
 
@@ -70,7 +69,7 @@ function player_info.do_raycasts(player)
   end
   if true then
     if pointed_node ~= pli.head_node then
-      -- minetest.log("FOUND NODE "..(pointed_node or ""))
+      minetest.log("FOUND NODE "..(pointed_node or ""))
       player_info.on_enter_node(player, "eyes", pointed_node, pli.head_node)
     end
     pli.head_node = pointed_node
