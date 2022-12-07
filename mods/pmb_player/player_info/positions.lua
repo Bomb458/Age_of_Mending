@@ -69,7 +69,7 @@ function player_info.do_raycasts(player)
   end
   if true then
     if pointed_node ~= pli.head_node then
-      minetest.log("FOUND NODE "..(pointed_node or ""))
+      -- minetest.log("FOUND NODE "..(pointed_node or ""))
       player_info.on_enter_node(player, "eyes", pointed_node, pli.head_node)
     end
     pli.head_node = pointed_node
