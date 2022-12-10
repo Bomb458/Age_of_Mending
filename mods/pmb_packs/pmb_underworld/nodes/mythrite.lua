@@ -58,7 +58,7 @@ if true then
         output = "pmb_underworld:mythrite_lamp 6",
         recipe = {
         {s, s, s},
-        {m, g, m},
+        {s, g, s},
         {s, s, s},
         },
     })
