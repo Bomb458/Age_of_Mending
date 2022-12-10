@@ -52,7 +52,6 @@ minetest.register_node('pmb_underworld:mythrite_lamp', {
 })
 if true then
     local s = "pmb_underworld:mythrite_brick"
-    local m = "pmb_underworld:mythril_strand"
     local g = "pmb_underworld:glow_rock"
     minetest.register_craft({
         output = "pmb_underworld:mythrite_lamp 6",

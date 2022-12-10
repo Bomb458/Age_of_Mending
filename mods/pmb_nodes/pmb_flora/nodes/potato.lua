@@ -17,11 +17,7 @@ local drops = {
         max_items = 4,
         items = {
             {
-            items = {'pmb_flora:potato_seeds 1'},
-            },
-            {
                 items = {'pmb_flora:potato_seeds 1'},
-                rarity = 2
             },
             {
                 items = {'pmb_flora:potato_seeds 1'},
@@ -29,17 +25,16 @@ local drops = {
             },
             {
                 items = {'pmb_flora:potato_seeds 2'},
-                rarity = 2
+                rarity = 3
             },
         },
     },
     partial = {
         max_items = 1,
         items = {
-        {
-            items = {'pmb_flora:potato_seeds'},
-            rarity = 2
-        },
+            {
+                items = {'pmb_flora:potato_seeds'},
+            },
         },
     },
 }
