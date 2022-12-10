@@ -309,7 +309,7 @@ minetest.register_entity("pmb_elementals:stone", {
             and self._states.defend.fromstates[self._state] == 1 then
                 pmb_entity_api.set_state(self, "defend")
                 return true
-            elseif puncher and not self._pmb_target then
+            elseif puncher and puncher ~= self.object and not self._pmb_target then
                 self._pmb_target = puncher
                 pmb_entity_api.set_state(self, "follow")
             end

@@ -214,3 +214,38 @@ function pmb_entity_api.punch_in_radius(self, interval, radius, flag)
         end
     end
 end
+
+-- return_only makes this not apply the damage but only return how far was fallen
+function pmb_entity_api.test_fall_damage(self, dtime, return_only)
+    local vel = self.object:get_velocity()
+    local pos = self.object:get_pos()
+    if vel.y < -dtime * 0.1 then -- is falling
+        if not self._is_falling then
+            self._is_falling = true
+            self._fall_y = pos.y
+        end
+        self._last_fall_vel_y = vel.y
+    else -- not falling
+        if self._is_falling then -- not falling now but it was before
+            if self._last_fall_vel_y < -dtime * 5 then
+                local falldist = math.abs(self._fall_y - pos.y)
+                if return_only then
+                    return falldist
+                elseif falldist >= 4 then
+                    local damage_groups = { fall = (falldist-3) * 1 }
+                    if not self.object:get_armor_groups().fall then
+                        damage_groups = { fleshy = (falldist-3) * 1 }
+                    end
+                    self.object:punch(self.object, 1, {
+                        full_punch_interval = 1.0,
+                        damage_groups = damage_groups
+                    }, nil)
+                end
+            end
+            self._is_falling = false
+        end
+        return
+    end
+end
+
+

@@ -350,7 +350,11 @@ function pmb_entity_api.do_states()
 
 
         local new_state
-        if self._states[self._state].step then
+
+        if self._states.on_step then
+            new_state = self._states.on_step(self, dtime, moveresult)
+        end
+        if new_state ~= "die" and self._states[self._state].step then
             new_state = self._states[self._state].step(self, dtime, moveresult)
         end
         if new_state == "die" then return false end
@@ -361,6 +365,7 @@ function pmb_entity_api.do_states()
 
         local last_vel = self.object:get_velocity()
         if self._pmb_gravity == nil then self._pmb_gravity = 9 end
+        if not last_vel then return end
         self.object:set_velocity(vector.offset(last_vel, 0, -self._pmb_gravity * dtime, 0))
     end
 end

@@ -71,6 +71,12 @@ local kelar = {
     end,
 
     _states = {
+        on_step = function(self, dtime, moveresult)
+            pmb_entity_api.test_fall_damage(self, dtime, false)
+            if not self.object:get_pos() then
+                return "die"
+            end
+        end,
         idle = {
             animation = "idle",
             step = function(self, dtime, moveresult)
@@ -195,7 +201,7 @@ local kelar = {
     on_punch = function(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
         if damage and damage > 0 then
             pmb_kelar.do_sound(self, "hurt_0", 1)
-            if puncher and not self._pmb_target then
+            if puncher and puncher ~= self.object and not self._pmb_target then
                 self._pmb_target = puncher
                 pmb_entity_api.set_state(self, "charge")
             end
