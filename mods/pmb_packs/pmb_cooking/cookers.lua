@@ -53,12 +53,28 @@ function pmb_cooking.cooker_take_item(pos, node, clicker, itemstack, pointed_thi
     -- take stuff from the inv and give to player
     local clicker_inv = clicker:get_inventory()
     if not inv:is_empty('output') then
+        local count = output:get_count()
         output = clicker_inv:add_item('main', output)
         inv:set_stack("output", 1, output)
+        if count ~= output:get_count() then
+            minetest.sound_play("pmb_sounds_pickup", {
+              gain = 0.2,
+              pos = pos,
+              max_hear_distance = 5,
+            })
+        end
         return itemstack
     elseif not inv:is_empty('input') then
+        local count = input:get_count()
         input = clicker_inv:add_item('main', input)
         inv:set_stack("input", 1, input)
+        if count ~= input:get_count() then
+            minetest.sound_play("pmb_sounds_pickup", {
+              gain = 0.2,
+              pos = pos,
+              max_hear_distance = 5,
+            })
+        end
         return itemstack
     end
 end
