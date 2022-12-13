@@ -17,6 +17,7 @@ function pmb_hammer.get_paint_node_from_pointed(itemstack, player, pointed_thing
     if (not pointed_thing) or (pointed_thing.type ~= "node") then return end
     local node = minetest.get_node(pointed_thing.under)
     pl[player].node = node.name
+    pl[player].param2 = node.param2
 end
 
 local function find_item_index_in_inv(inv, stack_name)
@@ -89,6 +90,7 @@ function pmb_hammer.paint_node(itemstack, player, pointed_thing)
         end
         if group then itemstack = wear_tool(itemstack, group) end
         node.name = pl[player].node
+        node.param2 = pl[player].param2
         minetest.set_node(pointed_thing.under, node)
         do_node_sound(pointed_thing.under, node)
     end
