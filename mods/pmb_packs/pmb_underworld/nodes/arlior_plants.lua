@@ -78,7 +78,8 @@ minetest.register_abm({
     action = function(pos, node, active_object_count, active_object_count_wider)
         local node_below = minetest.get_node(vector.offset(pos, 0, -1, 0))
         local light = minetest.get_node_light(pos, 0.5)
-        if light >= 10 and node_below.name == "pmb_underworld:arlior" then
+        local daylight = minetest.get_natural_light(pos, 0.5)
+        if light >= 10 and daylight <= 10 and node_below.name == "pmb_underworld:arlior" then
             minetest.set_node(vector.offset(pos, 0, -1, 0), {name="pmb_underworld:arlioran"})
         end
     end,
@@ -123,7 +124,8 @@ minetest.register_abm({
     action = function(pos, node, active_object_count, active_object_count_wider)
         pmb_util.did_abm("crop")
         local light = minetest.get_node_light(pos, 0.5)
-        if light < 9 then return false end
+        local daylight = minetest.get_natural_light(pos, 0.5)
+        if light < 9 or daylight > 9 then return false end
 
         local sp1 = vector.subtract(pos, mushroom_searchsize)
         local sp2 = vector.add(pos, mushroom_searchsize)
@@ -131,7 +133,7 @@ minetest.register_abm({
         local mushrooms = minetest.find_nodes_in_area(sp1, sp2, node.name)
         if #mushrooms > 10 then return end
 
-        local nodes = minetest.find_nodes_in_area_under_air(sp1, sp2, "group:solid")
+        local nodes = minetest.find_nodes_in_area_under_air(sp1, sp2, "group:full_solid")
         local index = math.random(1, #nodes -1)
         if not nodes[index] then return end
         local place_pos = vector.offset(nodes[index], 0, 1, 0)
