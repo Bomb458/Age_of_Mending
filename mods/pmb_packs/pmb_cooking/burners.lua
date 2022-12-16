@@ -23,7 +23,7 @@ function pmb_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thin
       pmb_node_update.update_node_propagate(pos, "interaction", clicker, 2)
     end
 
-    local fuel_time = minetest.get_item_group(wielditem, "fuel")
+    local fuel_time = math.ceil(minetest.get_item_group(wielditem, "fuel"))
     local meta = minetest.get_meta(pos)
     local timer_elapsed = meta:get_int("time_left") or 0
     meta:set_int("time_left", timer_elapsed + fuel_time)
