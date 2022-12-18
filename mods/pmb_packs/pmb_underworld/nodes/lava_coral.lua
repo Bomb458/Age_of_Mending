@@ -3,8 +3,9 @@ local S = minetest.get_translator(mod_name)
 
 minetest.register_node("pmb_underworld:lava_rock_coral", {
     description = pmb_util.desc(S("Coral Covered Lava Rock"), "grey"),
-    groups = { full_solid = 1, nature = 1, item_lava_rock_coral = 1, underworld = 1, lava_coral = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, nature = 1, item_lava_rock_coral = 1, underworld = 1, lava_coral = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2, silk_touchable = 1, },
     tiles = {"pmb_underworld_lava_rock_coral.png"},
+    drop = "pmb_underworld:lava_rock",
     sounds = pmb_sounds.default_stone(),
     light_source = pmb_underworld.lava_rock_light,
 })

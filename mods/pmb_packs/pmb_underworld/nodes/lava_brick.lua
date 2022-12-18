@@ -63,6 +63,28 @@ end
 pmb_util.register_all_shapes("pmb_underworld:lava_brick_ornate")
 
 
+minetest.register_node('pmb_underworld:lava_brick_lamp', {
+    description = pmb_util.desc(S("Lava Brick Lamp"), "grey"),
+    groups = { full_solid = 1, item_lava_brick_lamp = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
+    tiles = pmb_util.node_light_unfck("pmb_underworld_lava_brick_lamp.png"),
+    sounds = pmb_sounds.default_stone(),
+    light_source = 14,
+})
+if true then
+    local s = "pmb_underworld:lava_brick"
+    local l = "pmb_underworld:glow_rock"
+    minetest.register_craft({
+        output = "pmb_underworld:lava_brick_lamp 8",
+        recipe = {
+        {s, s, s},
+        {s, l, s},
+        {s, s, s},
+        },
+    })
+end
+pmb_util.register_all_shapes("pmb_underworld:lava_brick_lamp")
+
+
 minetest.register_node('pmb_underworld:lava_brick_pillar', {
     description = pmb_util.desc(S("Lava Brick Pillar"), "grey"),
     groups = { full_solid = 1, item_lava_brick_pillar = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
