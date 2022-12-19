@@ -12,7 +12,10 @@ local function on_load(itemstack, user)
     })
 end
 
-local function use_musket(itemstack, user)
+local function use_musket(itemstack, user, pointed_thing)
+    if not pmb_muskets.on_fire(itemstack, user, pointed_thing) then
+        return itemstack
+    end
     if not user:is_player() then return itemstack end
 
     pmb_muskets.start_reload(user)

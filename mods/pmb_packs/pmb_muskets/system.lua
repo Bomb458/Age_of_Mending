@@ -1,4 +1,23 @@
 
+function pmb_muskets.on_fire(itemstack, user, pointed_thing)
+
+    local ct = player_info and player_info.get(user)
+    local pos = user:get_pos()
+    pos = vector.add(pos, ct.eye_offset or vector.new(0, 1.75, 0))
+
+    if (not pointed_thing) or pointed_thing.type ~= "node" then
+        local ray = minetest.raycast(pos, vector.add(pos, vector.multiply(user:get_look_dir(), 4)), false, false)
+        pointed_thing = ray:next()
+    end
+    if (not pointed_thing) or pointed_thing.type ~= "node" then return true end
+    local on_rightclick = minetest.registered_nodes[minetest.get_node(pointed_thing.under).name].on_rightclick
+    if on_rightclick == nil then
+        return true
+    end
+    local node = minetest.get_node(pointed_thing.under)
+    on_rightclick(pointed_thing.under, node, user, itemstack, pointed_thing)
+    return false
+end
 
 function pmb_muskets.do_particles(pos, n)
     local va = 0.2
