@@ -5,7 +5,8 @@ local on_move = pmb_util.on_move_item
 on_move.def = {}
 
 function pmb_util.on_move_item.register_on_move_item(name, func)
-    on_move.def[name] = func
+    if not on_move.def[name] then on_move.def[name] = {} end
+    on_move.def[name][#on_move.def[name]+1] = func
 end
 
 
@@ -32,9 +33,15 @@ minetest.register_on_player_inventory_action(function(player, action, inventory,
             stack = item.stack}
     end
     if item.name and on_move.def[item.name] then
-        on_move.def[item.name](player, info)
+        pmb_util.on_move_item.on_moved(player, item.name, info, item)
     end
 end)
+
+function pmb_util.on_move_item.on_moved(player, name, info)
+    for i, func in pairs(on_move.def[name]) do
+        func(player, info)
+    end
+end
 
 minetest.register_on_joinplayer(function(iplayer, last_login)
     minetest.after(0.1, function(player)
@@ -44,7 +51,7 @@ minetest.register_on_joinplayer(function(iplayer, last_login)
             local stack = inv:get_stack(listname, i)
             local name = stack:get_name()
             if name and on_move.def[name] then
-                on_move.def[name](player, {
+                pmb_util.on_move_item.on_moved(player, name, {
                     to_list = listname,
                     to_index = i,
                     stack = stack
@@ -54,5 +61,3 @@ minetest.register_on_joinplayer(function(iplayer, last_login)
     end
 end, iplayer)
 end)
-
--- MAKE THINGS RUN ON START
