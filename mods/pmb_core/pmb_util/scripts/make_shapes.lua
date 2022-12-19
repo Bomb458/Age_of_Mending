@@ -12,8 +12,6 @@ local function texture_align_world(tiles)
         r[i].align_style = "world"
         r[i].scale = 1
     end
-    if tiles[1] == "pmb_stone_brick_fine.png" then
-        minetest.log(dump(r)) end
     return r
 end
 
