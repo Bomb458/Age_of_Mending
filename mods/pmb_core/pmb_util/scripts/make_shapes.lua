@@ -1,6 +1,21 @@
 
 
 
+local function texture_align_world(tiles)
+    local r = {}
+    for i, t in pairs(tiles) do
+        if t.name then
+            r[i] = {name = t.name}
+        else
+            r[i] = {name = t}
+        end
+        r[i].align_style = "world"
+        r[i].scale = 1
+    end
+    if tiles[1] == "pmb_stone_brick_fine.png" then
+        minetest.log(dump(r)) end
+    return r
+end
 
 local slab_box = {
     -8/16,  -8/16, -8/16,
@@ -23,6 +38,8 @@ function pmb_util.register_slab(node_name, flags)
     if flags.drop then def.drop = flags.drop end
     if flags.offset_textures == true then
         def.tiles[3] = "[combine:16x16:0,8="..def.tiles[3]
+    else
+        def.tiles = texture_align_world(def.tiles)
     end
     def.node_box = {
         type = "fixed",
@@ -62,7 +79,6 @@ local function get_stair_textures(t)
     return r
 end
 
-
 local stair_box = {
     {-8/16,-8/16, -8/16,
       8/16,    0,  8/16},
@@ -85,7 +101,9 @@ function pmb_util.register_stair(node_name, flags)
     def.paramtype2 = "facedir"
     if flags.drop then def.drop = flags.drop end
     if flags.offset_textures == true then
-        def.tiles = get_stair_textures(def.tiles)
+        def.tiles = texture_align_world(get_stair_textures(def.tiles))
+    else
+        def.tiles = texture_align_world(def.tiles)
     end
     def.node_box = {
         type = "fixed",
@@ -136,6 +154,8 @@ function pmb_util.register_quarter(node_name, flags)
     if flags.drop then def.drop = flags.drop end
     if flags.offset_textures == true then
         def.tiles[3] = "[combine:16x16:0,8="..def.tiles[3]
+    else
+        def.tiles = texture_align_world(def.tiles)
     end
     def.node_box = {
         type = "fixed",
@@ -177,6 +197,7 @@ function pmb_util.register_post(node_name, flags)
     def.paramtype = "light"
     def.paramtype2 = "facedir"
     if flags.drop then def.drop = flags.drop end
+    def.tiles = texture_align_world(def.tiles)
     def.node_box = {
         type = "fixed",
         fixed = post_box
