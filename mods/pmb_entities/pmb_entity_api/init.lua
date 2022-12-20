@@ -371,7 +371,9 @@ function pmb_entity_api.do_states()
             else
                 self._state, _ = next(self._states, nil)
             end
-            pmb_entity_api.set_my_animation(self, self._states[self._state].animation)
+            if self._pmb_state_time == 0 then
+                pmb_entity_api.set_my_animation(self, self._states[self._state].animation)
+            end
         end
 
         if not self._pmb_path_timer then

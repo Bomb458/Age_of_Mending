@@ -183,6 +183,7 @@ function pmb_entity_api.get_is_moving(self)
         self._pmb_is_moving = true
         return true
     end
+    self._pmb_is_moving = false
     return false
 end
 
