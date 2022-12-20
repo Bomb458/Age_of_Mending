@@ -31,12 +31,21 @@ function pmb_entity_api.smooth_path(path)
     return ret_path
 end
 
+
+function pmb_entity_api.default_cost(pos1, pos2)
+    local c = vector.distance(pos1, pos2)
+    if minetest.get_item_group(minetest.get_node(pos2).name, "liquid") > 0 then
+        c = c * 1.2
+    end
+    return c
+end
+
 -- Position format:
 -- { pos = vector,
 --   prev_pos = vector,
 --   cost = float,
 -- }
-function pmb_entity_api.astar(s_pos, e_pos, min_cost, max_tries, max_queue, valid_node)
+function pmb_entity_api.astar(s_pos, e_pos, min_cost, max_tries, max_queue, valid_node, cost)
     if not max_tries then
         max_tries = 500
     end
@@ -84,6 +93,8 @@ function pmb_entity_api.astar(s_pos, e_pos, min_cost, max_tries, max_queue, vali
             return vector.distance(pos1, pos2)
         end
     end
+    -- this will determine how much it should seek this terrain or avoid it
+    cost = cost or pmb_entity_api.default_cost
     local stack = { { pos = s_pos,
         prev_pos = nil,
         cost = 0, } }
@@ -106,7 +117,7 @@ function pmb_entity_api.astar(s_pos, e_pos, min_cost, max_tries, max_queue, vali
                     local nodepos = vector.offset(from.pos, dx, dy, dz)
                     if valid_node(nodepos, from.pos) then
                         table.insert(to_add,
-                            { pos = nodepos, prev_pos = from, cost = from.cost + min_cost(from.pos, nodepos) })
+                            { pos = nodepos, prev_pos = from, cost = from.cost + cost(from.pos, nodepos) })
                     end
                 end
             end
@@ -218,10 +229,30 @@ function pmb_entity_api.get_wander(self, freq)
     end
 
     if not self._pmb_to_pos then
-        local r = math.random() * self._pmb_range
-        local ang = math.random() * 6.29
-        self._pmb_to_pos = vector.new(r * math.cos(ang) + p.x, p.y, r * math.sin(ang) + p.z)
-        self._pmb_wander_timer = 0
+        local r = self._pmb_range
+        local tpos = vector.new((math.random()*2-1)*r + p.x, p.y, (math.random()*2-1)*r + p.z)
+        local dir = 1
+        -- if in air, look down
+        if not minetest.registered_nodes[minetest.get_node(tpos).name].walkable then
+            dir = -1
+        end
+        for i = 0, 20 do
+            local ipos = vector.offset(tpos, 0, dir * i, 0)
+            local walkable = minetest.registered_nodes[minetest.get_node(ipos).name].walkable
+            if (dir == -1 and walkable) or (dir == 1 and not walkable) then
+                tpos = ipos
+                if dir == -1 then
+                    tpos = vector.offset(ipos, 0, -dir, 0)
+                end
+                break
+            end
+        end
+        if self._water_mob or minetest.get_item_group(minetest.get_node(tpos).name, "liquid") == 0 then
+            self._pmb_to_pos = tpos
+            self._pmb_path = {}
+            self._pmb_wander_timer = 0
+            pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
+        end
     end
 end
 
