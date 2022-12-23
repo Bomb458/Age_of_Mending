@@ -9,3 +9,4 @@ pmb_stone = {}
 dofile(mod_path .. DIR_DELIM .. "stone.lua")
 dofile(mod_path .. DIR_DELIM .. "stone_bricks.lua")
 dofile(mod_path .. DIR_DELIM .. "obsidian_bricks.lua")
+dofile(mod_path .. DIR_DELIM .. "limestone_bricks.lua")

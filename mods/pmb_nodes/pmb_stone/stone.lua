@@ -26,6 +26,16 @@ minetest.register_node('pmb_stone:limestone', {
   tiles = { 'pmb_stone_limestone.png' },
   sounds = pmb_sounds.default_stone(),
 })
+minetest.register_node('pmb_stone:limestone_cobble', {
+  description = pmb_util.desc(S("Cobbled Limestone"), "grey"),
+  groups = { full_solid = 1, nature = 1, item_limestone_cobble = 1, oddly_breakable_by_hand = 3, solid = 1, suffocates = 2, cracky = 1,  stone = 1,  },
+  tiles = { 'pmb_stone_limestone_cobble.png' },
+  sounds = pmb_sounds.default_stone(),
+})
+minetest.register_craft({
+    output = "pmb_stone:limestone_cobble",
+    recipe = {{"pmb_stone:limestone"}},
+})
 minetest.register_node('pmb_stone:cobble', {
   description = pmb_util.desc(S("Cobblestone"), "grey"),
   groups = { full_solid = 1, nature = 1, item_cobble = 1, oddly_breakable_by_hand = 3, solid = 1, suffocates = 2, cracky = 1,  stone = 1,  },

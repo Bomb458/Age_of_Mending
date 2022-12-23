@@ -100,6 +100,8 @@ pmb_util.register_on_wield({
         end
     end,
     on_change_from_item = function(player)
-        pl[player] = nil
+        -- pl[player] = nil
+        pl[player].pos2 = nil
+        pl[player].pos1 = nil
     end,
 })
