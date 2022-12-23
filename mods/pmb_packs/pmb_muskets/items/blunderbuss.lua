@@ -42,7 +42,7 @@ local function use_musket(itemstack, user, pointed_thing)
     -- pos = vector.add(pos, dir)
     local yawoffset = minetest.yaw_to_dir(user:get_look_horizontal() - 1)
     yawoffset = vector.multiply(yawoffset, 0.2)
-    local bullet_pos = vector.add(pos, yawoffset)
+    local bullet_pos = pos --vector.add(pos, yawoffset)
     local d = 0.18
     for i = 1, 5 do
         local bdir
