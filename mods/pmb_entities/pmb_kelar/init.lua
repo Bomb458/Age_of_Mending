@@ -93,12 +93,6 @@ local kelar = {
         charge = {
             animation = "charge",
             step = function(self, dtime, moveresult)
-                pmb_entity_api.get_is_moving(self)
-                if self._pmb_is_moving then
-                    pmb_entity_api.set_my_animation(self, "charge")
-                else
-                    pmb_entity_api.set_my_animation(self, "idle")
-                end
                 if not self._pmb_attack_cooldown then self._pmb_attack_cooldown = 2 end
                 if self._pmb_attack_cooldown > 0 then self._pmb_attack_cooldown = self._pmb_attack_cooldown - dtime end
 

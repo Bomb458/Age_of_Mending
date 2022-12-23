@@ -176,10 +176,9 @@ function pmb_entity_api.check_jump(self, strength)
     end
 end
 
-function pmb_entity_api.get_is_moving(self)
+function pmb_entity_api.get_is_moving(self, horiz)
     local v = self.object:get_velocity()
-    v = vector.round(v)
-    if v.x == 0 and v.y == 0 and v.z == 0 then
+    if math.floor(v.x) == 0 and (horiz or math.floor(v.y) == 0) and math.floor(v.z) == 0 then
         self._pmb_is_moving = true
         return true
     end
