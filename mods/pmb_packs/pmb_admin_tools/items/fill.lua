@@ -29,6 +29,14 @@ local function get_pointed_thing(player, eyepos, liquids)
     return nil
 end
 
+local function remove_all_ents(player)
+    for i=1, 2 do
+        if pl[player].ent[i] then
+            pl[player].ent[i].object:remove()
+        end
+    end
+end
+
 local function tex(name)
     return {name,name,name,name,name,name}
 end
@@ -164,14 +172,12 @@ pmb_util.register_on_wield({
             local nodelist = all_nodes_in(pl[player].pos1, pl[player].pos2)
             minetest.bulk_set_node(nodelist, pl[player].node)
             pl[player].pos1, pl[player].pos2 = nil, nil
-            pl[player].ent[1].object:remove()
-            pl[player].ent[2].object:remove()
+            remove_all_ents(player)
         end
         pl[player].pos2 = nil
     end,
     on_change_from_item = function(player)
-        pl[player].ent[1].object:remove()
-        pl[player].ent[2].object:remove()
+        remove_all_ents(player)
         pl[player].pos2 = nil
         pl[player].pos1 = nil
     end,
