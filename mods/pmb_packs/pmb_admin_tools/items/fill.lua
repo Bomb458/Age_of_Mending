@@ -18,9 +18,9 @@ local function get_eyepos(player)
     return eyepos
 end
 
-local function get_pointed_thing(player, eyepos)
+local function get_pointed_thing(player, eyepos, liquids)
     if not eyepos then eyepos = get_eyepos(player) end
-    local ray = minetest.raycast(eyepos, vector.add(eyepos, vector.multiply(player:get_look_dir(), 4)), false, false)
+    local ray = minetest.raycast(eyepos, vector.add(eyepos, vector.multiply(player:get_look_dir(), 4)), false, (liquids == true))
     for pointed_thing in ray do
         if pointed_thing.type == "node" then
             return pointed_thing
@@ -80,6 +80,7 @@ minetest.register_tool("pmb_admin_tools:fill", {
     wield_image = "pmb_admin_tools_fill.png",
     wield_scale = {x=0.5, y=0.5, z=5},
     groups = { admin_tools = 1 },
+    -- liquids_pointable = true,
     on_use = function (itemstack, player, pointed_thing)
         local pi = player_info and player_info.get(player)
         if (not pointed_thing) or pointed_thing.type ~= "node" then
@@ -98,9 +99,16 @@ minetest.register_tool("pmb_admin_tools:fill", {
         pl[player].node = table.copy(minetest.get_node(pointed_thing.under))
         minetest.log(minetest.get_node(pointed_thing.under).name)
     end,
-    on_secondary_use = function(itemstack, player, pointed_thing)
+    on_secondary_use = function(itemstack, player)
+        local pt = get_pointed_thing(player, nil, true)
+        if pt then
+            pl[player].node = table.copy(minetest.get_node(pt.under))
+            minetest.log(pl[player].node.name)
+            return itemstack
+        end
         pl[player].node = {name="air"}
         minetest.log("air")
+        return itemstack
     end,
 })
 
@@ -162,7 +170,8 @@ pmb_util.register_on_wield({
         pl[player].pos2 = nil
     end,
     on_change_from_item = function(player)
-        -- pl[player] = nil
+        pl[player].ent[1].object:remove()
+        pl[player].ent[2].object:remove()
         pl[player].pos2 = nil
         pl[player].pos1 = nil
     end,
