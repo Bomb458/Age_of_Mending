@@ -8,9 +8,68 @@ local function get_shell()
     return {
         name = "",
         node = {name="air"},
+        ent = {}
     }
 end
 
+local function get_eyepos(player)
+    local eyepos = vector.add(player:get_pos(), player:get_eye_offset())
+    eyepos.y = eyepos.y + 1.6
+    return eyepos
+end
+
+local function get_pointed_thing(player, eyepos)
+    if not eyepos then eyepos = get_eyepos(player) end
+    local ray = minetest.raycast(eyepos, vector.add(eyepos, vector.multiply(player:get_look_dir(), 4)), false, false)
+    for pointed_thing in ray do
+        if pointed_thing.type == "node" then
+            return pointed_thing
+        end
+    end
+    return nil
+end
+
+local function tex(name)
+    return {name,name,name,name,name,name}
+end
+local entity = {
+	physical = false,
+	textures = tex("pmb_admin_tools_fill_ENTITY.png^[colorize:#04f:100"),
+    visual = "cube",
+	visual_size = {x=1.1, y=1.1},
+	collisionbox = {-0.2, -0.2, -0.2, 0.2, 0.2, 0.2,},
+    use_texture_alpha = true,
+	pointable = false,
+    _parent = false,
+    _timer = 1,
+    _type = 1,
+    glow = 14,
+    on_step = function(self, dtime, moveresult)
+        if self._timer < 0 then self._timer = 1
+        else self._timer = self._timer - dtime return end
+
+        if (not self._parent) or (not pl[self._parent]) or (not pl[self._parent]["pos"..self._type]) then
+            self.object:remove()
+            return
+        end
+    end,
+}
+minetest.register_entity("pmb_admin_tools:fill_ENTITY_1", entity)
+entity = table.copy(entity)
+entity.textures = tex("pmb_admin_tools_fill_ENTITY.png^[colorize:#ff0:100")
+minetest.register_entity("pmb_admin_tools:fill_ENTITY_2", entity)
+
+
+local function add_entity(pos, ent_type, player)
+    local object = minetest.add_entity(pos, "pmb_admin_tools:fill_ENTITY_"..ent_type)
+    local self = object:get_luaentity()
+    if not self then object:remove() end
+    self._parent = player
+    if pl[player].ent[ent_type] then
+        pl[player].ent[ent_type].object:remove()
+    end
+    pl[player].ent[ent_type] = self
+end
 
 
 minetest.register_tool("pmb_admin_tools:fill", {
@@ -19,22 +78,20 @@ minetest.register_tool("pmb_admin_tools:fill", {
     _tt_how_to_use = S("Right click to select a node, left click drag to fill between points"),
     inventory_image = "pmb_admin_tools_fill.png",
     wield_image = "pmb_admin_tools_fill.png",
-    tool_capabilities = {
-		damage_groups = { fleshy = 999, cracky = 999 },
-    },
+    wield_scale = {x=0.5, y=0.5, z=5},
     groups = { admin_tools = 1 },
     on_use = function (itemstack, player, pointed_thing)
         local pi = player_info and player_info.get(player)
-        if pointed_thing.type ~= "node" then
-            local feetpos = player:get_pos()
-            feetpos.y = feetpos.y + 1
-            pl[player].pos1 = feetpos
-            return
-        end
-        if pi and pi.ctrl.aux1 then
+        if (not pointed_thing) or pointed_thing.type ~= "node" then
+            pl[player].pos1 = vector.floor(vector.offset(get_eyepos(player), 0.5, 0.5, 0.5))
+        elseif pi and pi.ctrl.aux1 then
             pl[player].pos1 = vector.copy(pointed_thing.under)
         else
             pl[player].pos1 = vector.copy(pointed_thing.above)
+        end
+        if pl[player].pos1 then
+            add_entity(pl[player].pos1, 1, player)
+            add_entity(pl[player].pos1, 2, player)
         end
     end,
     on_place = function(itemstack, player, pointed_thing)
@@ -74,30 +131,35 @@ end
 pmb_util.register_on_wield({
     name = "pmb_admin_tools:fill",
     on_step = function(player, dtime, itemstack)
-        if not pl[player] then pl[player] = get_shell() end
+        if not pl[player] then pl[player] = get_shell() return end
+        if not pl[player].pos1 then return end
 
+        local eyepos = get_eyepos(player)
+        local pointed_thing = get_pointed_thing(player, eyepos)
         local pi = player_info and player_info.get(player)
-        if pi and pi.just_released.dig then
-            if not pl[player].pos1 then return end
-            local eyepos = vector.add(player:get_pos(), player:get_eye_offset())
-            eyepos.y = eyepos.y + 1.6
-            local ray = minetest.raycast(eyepos, vector.add(eyepos, vector.multiply(player:get_look_dir(), 7)), false, false)
-            for pointed_thing in ray do
-                if pointed_thing.type == "node" then
-                    if pi.ctrl.aux1 then
-                        pl[player].pos2 = vector.copy(pointed_thing.under)
-                    else
-                        pl[player].pos2 = vector.copy(pointed_thing.above)
-                    end
-                    break
-                end
-            end
-            if not pl[player].pos2 then pl[player].pos2 = eyepos end
+        -- allow player to fill solid blocks too when pressing aux1
+        if pointed_thing and pi and pi.ctrl.aux1 then
+            pl[player].pos2 = vector.copy(pointed_thing.under)
+        elseif pointed_thing then
+            pl[player].pos2 = vector.copy(pointed_thing.above)
+        end
+        -- if not pointing at a node, just use the eyepos
+        if not pl[player].pos2 then pl[player].pos2 = eyepos end
+        -- move the end marker
+        if pl[player].ent[2] then
+            pl[player].ent[2].object:set_pos(vector.floor(vector.offset(pl[player].pos2, 0.5, 0.5, 0.5)))
+        end
+
+        -- actually place nodes
+        if pi and (pi.just_released.dig) then
             pl[player].pos1, pl[player].pos2 = sort_positions(pl[player].pos1, pl[player].pos2)
             local nodelist = all_nodes_in(pl[player].pos1, pl[player].pos2)
             minetest.bulk_set_node(nodelist, pl[player].node)
             pl[player].pos1, pl[player].pos2 = nil, nil
+            pl[player].ent[1].object:remove()
+            pl[player].ent[2].object:remove()
         end
+        pl[player].pos2 = nil
     end,
     on_change_from_item = function(player)
         -- pl[player] = nil
