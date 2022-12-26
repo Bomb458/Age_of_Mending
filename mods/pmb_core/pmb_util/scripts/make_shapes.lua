@@ -99,7 +99,7 @@ function pmb_util.register_stair(node_name, flags)
     def.paramtype2 = "facedir"
     if flags.drop then def.drop = flags.drop end
     if flags.offset_textures == true then
-        def.tiles = texture_align_world(get_stair_textures(def.tiles))
+        def.tiles = (get_stair_textures(def.tiles))
     else
         def.tiles = texture_align_world(def.tiles)
     end
