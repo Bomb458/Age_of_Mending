@@ -10,7 +10,7 @@ local function texture_align_world(tiles)
             r[i] = {name = t}
         end
         r[i].align_style = "world"
-        r[i].scale = 1
+        r[i].scale = t.scale or 1
     end
     return r
 end
