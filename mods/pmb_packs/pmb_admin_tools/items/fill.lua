@@ -90,6 +90,7 @@ minetest.register_tool("pmb_admin_tools:fill", {
     groups = { admin_tools = 1 },
     -- liquids_pointable = true,
     on_use = function (itemstack, player, pointed_thing)
+        if not pl[player] then pl[player] = get_shell() end
         local pi = player_info and player_info.get(player)
         if (not pointed_thing) or pointed_thing.type ~= "node" then
             pl[player].pos1 = vector.floor(vector.offset(get_eyepos(player), 0.5, 0.5, 0.5))
@@ -104,10 +105,12 @@ minetest.register_tool("pmb_admin_tools:fill", {
         end
     end,
     on_place = function(itemstack, player, pointed_thing)
+        if not pl[player] then pl[player] = get_shell() end
         pl[player].node = table.copy(minetest.get_node(pointed_thing.under))
         minetest.log(minetest.get_node(pointed_thing.under).name)
     end,
     on_secondary_use = function(itemstack, player)
+        if not pl[player] then pl[player] = get_shell() end
         local pt = get_pointed_thing(player, nil, true)
         if pt then
             pl[player].node = table.copy(minetest.get_node(pt.under))
