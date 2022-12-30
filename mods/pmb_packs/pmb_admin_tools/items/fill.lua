@@ -165,8 +165,9 @@ pmb_util.register_on_wield({
         -- if not pointing at a node, just use the eyepos
         if not pl[player].pos2 then pl[player].pos2 = eyepos end
         -- move the end marker
+        pl[player].pos2 = vector.floor(vector.offset(pl[player].pos2, 0.5, 0.5, 0.5))
         if pl[player].ent[2] then
-            pl[player].ent[2].object:set_pos(vector.floor(vector.offset(pl[player].pos2, 0.5, 0.5, 0.5)))
+            pl[player].ent[2].object:set_pos(pl[player].pos2)
         end
 
         -- actually place nodes
