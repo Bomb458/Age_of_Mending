@@ -20,7 +20,9 @@ end
 
 local function get_pointed_thing(player, eyepos, liquids)
     if not eyepos then eyepos = get_eyepos(player) end
-    local ray = minetest.raycast(eyepos, vector.add(eyepos, vector.multiply(player:get_look_dir(), 4)), false, (liquids == true))
+    local range = (minetest.registered_tools[player:get_wielded_item():get_name()].range
+    or minetest.registered_items[""].range or 0)
+    local ray = minetest.raycast(eyepos, vector.add(eyepos, vector.multiply(player:get_look_dir(), range)), false, (liquids == true))
     for pointed_thing in ray do
         if pointed_thing.type == "node" then
             return pointed_thing
