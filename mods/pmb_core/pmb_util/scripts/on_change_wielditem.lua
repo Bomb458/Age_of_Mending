@@ -31,7 +31,10 @@ function pmb_util.on_change_wield_item(player, fromstack, tostack)
     if fromitem and pmb_util.wield[fromitem] then
         for i = 1, #pmb_util.wield[fromitem] do
             if pmb_util.wield[fromitem][i].on_change_from_item then
-                pmb_util.wield[fromitem][i].on_change_from_item(player, fromstack)
+                local stack = pmb_util.wield[fromitem][i].on_change_from_item(player, fromstack)
+                if stack and pl[player].last_wield_index then
+                    player:get_inventory():set_stack("main", pl[player].last_wield_index, stack)
+                end
             end
         end
     end
@@ -78,6 +81,7 @@ minetest.register_globalstep(function (dtime)
             pmb_util.on_change_wield_item(player, fromstack, tostack)
         end
         pmb_util.on_wield_step(player, dtime)
+        pl[player].last_wield_index = player:get_wield_index()
     end
 end)
 
