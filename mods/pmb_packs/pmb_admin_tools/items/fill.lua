@@ -94,6 +94,11 @@ minetest.register_tool("pmb_admin_tools:fill", {
     on_use = function (itemstack, player, pointed_thing)
         if not pl[player] then pl[player] = get_shell() end
         local pi = player_info and player_info.get(player)
+        minetest.sound_play(("pmb_admin_tools_click"), {
+            gain = 0.1,
+            pitch = 0.6,
+            object = player,
+        })
         if (not pointed_thing) or pointed_thing.type ~= "node" then
             pl[player].pos1 = vector.floor(vector.offset(get_eyepos(player), 0.5, 0.5, 0.5))
         elseif pi and pi.ctrl.aux1 then
@@ -107,11 +112,21 @@ minetest.register_tool("pmb_admin_tools:fill", {
         end
     end,
     on_place = function(itemstack, player, pointed_thing)
+        minetest.sound_play(("pmb_admin_tools_click"), {
+            gain = 0.1,
+            pitch = 0.8,
+            object = player,
+        })
         if not pl[player] then pl[player] = get_shell() end
         pl[player].node = table.copy(minetest.get_node(pointed_thing.under))
         minetest.log(minetest.get_node(pointed_thing.under).name)
     end,
     on_secondary_use = function(itemstack, player)
+        minetest.sound_play(("pmb_admin_tools_click"), {
+            gain = 0.1,
+            pitch = 0.8,
+            object = player,
+        })
         if not pl[player] then pl[player] = get_shell() end
         local pt = get_pointed_thing(player, nil, true)
         if pt then
@@ -177,6 +192,11 @@ pmb_util.register_on_wield({
             pl[player].pos1, pl[player].pos2 = sort_positions(pl[player].pos1, pl[player].pos2)
             local nodelist = all_nodes_in(pl[player].pos1, pl[player].pos2)
             minetest.bulk_set_node(nodelist, pl[player].node)
+            minetest.sound_play(("pmb_admin_tools_click"), {
+                gain = 0.1,
+                pitch = 0.95,
+                object = player,
+            })
             pl[player].pos1, pl[player].pos2 = nil, nil
             remove_all_ents(player)
         end
