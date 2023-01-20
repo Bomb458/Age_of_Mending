@@ -13,7 +13,7 @@ local function get_shell()
 end
 
 local function get_eyepos(player)
-    local eyepos = vector.add(player:get_pos(), player:get_eye_offset())
+    local eyepos = vector.add(player:get_pos(), vector.multiply(player:get_eye_offset(), 0.1))
     eyepos.y = eyepos.y + 1.6
     return eyepos
 end
