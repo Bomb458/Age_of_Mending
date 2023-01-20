@@ -14,9 +14,11 @@ local itemcount = 0
 function pmb_util.output_item_list()
     local mod = {}
     local file = io.open(save_path..DIR_DELIM.."item_list.txt", "w")
+    if not file then return end
     file:write("") -- flush the file
     file:close()
     file = io.open(save_path..DIR_DELIM.."item_list.txt", "a")
+    if not file then return end
     local c = 0
     for name, def in pairs(minetest.registered_items) do
         local tmpmod = string.split(name, ":")[1]
@@ -39,7 +41,7 @@ function pmb_util.output_item_list()
     end
     file:write("\n\nTotal nodes: "..(nodecount).."\nTotal items: "..(itemcount-nodecount))
     file:close()
-    minetest.log("\n\nFinished compiling a list of all nodes. Output to "..save_path..DIR_DELIM.."item_list.txt")
+    minetest.chat_send_all("\n\nFinished compiling a list of all nodes. Output to "..save_path..DIR_DELIM.."item_list.txt")
 end
 
 if false then

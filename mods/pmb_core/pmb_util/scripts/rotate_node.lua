@@ -106,7 +106,7 @@ function pmb_util.rotate_and_place_stair(itemstack, placer, pointed_thing, flags
   if flags and not flags.no_yaw then
     facedir = facedir + (minetest.dir_to_facedir(lookdir)%4)
   end
-  minetest.log(dump(pointed_thing))
+  minetest.log("action", dump(pointed_thing))
   minetest.set_node(pointed_thing.above, {name = itemstack:get_name(), param2 = facedir})
   if placer:is_player() and not minetest.is_creative_enabled(placer:get_player_name()) then
     itemstack:take_item()

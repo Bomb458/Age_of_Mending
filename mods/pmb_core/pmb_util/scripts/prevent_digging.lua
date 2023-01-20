@@ -6,7 +6,7 @@ local empty_cap = {
 }
 
 minetest.register_on_mods_loaded(function()
-    if not pmb_vars then return false end
+    if not minetest.get_modpath("pmb_vars") then return false end
     if pmb_vars.prevent_digging then
         minetest.override_item("", {
             tool_capabilities = {

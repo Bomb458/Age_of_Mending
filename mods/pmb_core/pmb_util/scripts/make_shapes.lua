@@ -36,7 +36,7 @@ function pmb_util.register_slab(node_name, flags)
     if flags.drop then def.drop = flags.drop end
     if flags.offset_textures == true then
         def.tiles[3] = "[combine:16x16:0,8="..def.tiles[3]
-    else
+    elseif not flags.no_world_align then
         def.tiles = texture_align_world(def.tiles)
     end
     def.node_box = {
@@ -175,7 +175,7 @@ function pmb_util.register_quarter(node_name, flags)
     })
 end
 
-local w = 4.1
+local w = 4
 local post_box = {
     {-w/16, -8/16, -w/16,
       w/16,  8/16,  w/16},
@@ -218,10 +218,16 @@ function pmb_util.register_post(node_name, flags)
 end
 
 
-
+local shapes = {
+    slab = pmb_util.register_slab,
+    stair = pmb_util.register_stair,
+    post = pmb_util.register_post,
+}
 function pmb_util.register_all_shapes(node_name, exclude)
-    pmb_util.register_slab(node_name)
-    pmb_util.register_stair(node_name)
-    -- pmb_util.register_quarter(node_name)
-    pmb_util.register_post(node_name)
+    exclude = exclude or {}
+    for shape, func in pairs(shapes) do
+        if not exclude[shape] then
+            func(node_name)
+        end
+    end
 end

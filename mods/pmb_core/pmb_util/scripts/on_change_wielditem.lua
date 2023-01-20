@@ -32,8 +32,10 @@ function pmb_util.on_change_wield_item(player, fromstack, tostack)
         for i = 1, #pmb_util.wield[fromitem] do
             if pmb_util.wield[fromitem][i].on_change_from_item then
                 local stack = pmb_util.wield[fromitem][i].on_change_from_item(player, fromstack)
-                if stack and pl[player].last_wield_index then
-                    player:get_inventory():set_stack("main", pl[player].last_wield_index, stack)
+                local inv = player:get_inventory()
+                if stack and pl[player].last_wield_index
+                and inv:get_stack("main", pl[player].last_wield_index):get_name() == fromitem then
+                    inv:set_stack("main", pl[player].last_wield_index, stack)
                 end
             end
         end

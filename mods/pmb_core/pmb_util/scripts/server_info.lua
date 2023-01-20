@@ -16,7 +16,7 @@ minetest.register_chatcommand("serverinfo", {
         local player = minetest.get_player_by_name(name)
 		local parse = string.split(param, " ")
 		pmb_util.get_abm_calls()
-        return true, ("  Server step avg\n"..tostring(serverinfo.dtimeavg).."\nWorld Path: "..save_path.."\nGrass timer count: "..pmb_soil.timercount)
+        return true, ("  Server step avg\n"..tostring(serverinfo.dtimeavg).."\nWorld Path: "..save_path)
 	end
 })
 
