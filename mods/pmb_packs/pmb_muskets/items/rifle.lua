@@ -41,7 +41,7 @@ local function use_musket(itemstack, user, pointed_thing)
 
     local ct = player_info and player_info.get(user)
 
-    pos = vector.add(pos, ct.eye_offset or vector.new(0, 1.75, 0))
+    pos = pmb_muskets.get_eyepos(user)
     -- pos = vector.add(pos, dir)
     local yawoffset = minetest.yaw_to_dir(user:get_look_horizontal() - 1)
     yawoffset = vector.multiply(yawoffset, 0.2)
@@ -186,7 +186,7 @@ pmb_util.register_on_wield({
         elseif pmb_util.has_fov(player, "pmb_muskets:rifle_zoom") ~= nil then
             pmb_util.unset_fov(player, "pmb_muskets:rifle_zoom")
         end
-        if ct.just_released.place and ct.ctrl.sneak then
+        if ct and ct.just_released.place and ct.ctrl.sneak then
             player:set_wielded_item(use_musket(player:get_wielded_item(), player))
         end
     end,

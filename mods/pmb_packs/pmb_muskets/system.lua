@@ -1,7 +1,13 @@
+function pmb_muskets.get_eyepos(player)
+    local eyepos = vector.add(player:get_pos(), vector.multiply(player:get_eye_offset(), 0.1))
+    eyepos.y = eyepos.y + 1.6
+    return eyepos
+end
 
 function pmb_muskets.on_fire(itemstack, user, pointed_thing)
 
     local ct = player_info and player_info.get(user)
+    if not ct then return end
     local pos = user:get_pos()
     pos = vector.add(pos, ct.eye_offset or vector.new(0, 1.75, 0))
 

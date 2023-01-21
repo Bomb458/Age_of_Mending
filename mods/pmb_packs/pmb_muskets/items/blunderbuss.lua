@@ -38,7 +38,7 @@ local function use_musket(itemstack, user, pointed_thing)
 
     local ct = player_info and player_info.get(user)
 
-    pos = vector.add(pos, ct.eye_offset or vector.new(0, 1.75, 0))
+    pos = pmb_muskets.get_eyepos(user)
     -- pos = vector.add(pos, dir)
     local yawoffset = minetest.yaw_to_dir(user:get_look_horizontal() - 1)
     yawoffset = vector.multiply(yawoffset, 0.2)
