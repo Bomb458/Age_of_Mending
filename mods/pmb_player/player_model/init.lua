@@ -102,14 +102,29 @@ local bone_defaults = {
     legL = {},
     torso = {},
 }
+
+-- note: allow saving this in future
+local texture_colors = {
+    "#81808f", "#4c4a5e", "#4d4878", "#8f8480", "#66504d",
+    "#764b38", "#ab453f", "#a76763", "#c4bbbb", "#756052",
+    "#999191", "#607e57", "#326643", "#667855", "#40883f"
+}
+local tex_offset = math.random(#texture_colors)
+local function get_texture()
+    tex_offset = (tex_offset) % #texture_colors + 1
+    return texture_colors[tex_offset]
+end
+
+local player_height_mult = 1
+
 minetest.register_on_joinplayer(function(player)
     player_model.pl[player] = get_player_default()
     -- player:set_eye_offset(vector.new(0, 0, 0), vector.new(4, 5, 0)) -- enable for slightly more usable 3rd person
     player:set_properties({
         mesh = 'humanoid.b3d',
-        textures = {'clive.png'},
+        textures = {'clive.png^(clive_overlay.png^[multiply:'..get_texture()..")"},
         visual = "mesh",
-        visual_size = {x=1, y=1},
+        visual_size = {x=(player_height_mult-1)*0.5+1, y=player_height_mult},
         damage_texture_modifier = "^[colorize:red:130",
         zoom_fov = 72.0,
     })
@@ -197,12 +212,12 @@ function player_model.do_move_checks(player, dtime)
     else player_model.unset_anim(player, "builtinpunch") end
 end
 
-local tpv_camera_offset = vector.new(4, 0, 4)
+local tpv_camera_offset = vector.new(4, 0 + ((player_height_mult-1)*16), 4)
 
 local collisionbox = function()
     return {
     -0.3,  0.0, -0.3,
-     0.3,  1.8,  0.3}
+     0.3,  1.65*player_height_mult,  0.3}
 end
 
 function player_model.do_animations(player, dtime)
@@ -242,7 +257,7 @@ function player_model.do_animations(player, dtime)
         end
     elseif not non_existant_animations[ani] then
         non_existant_animations[ani] = true
-        minetest.log("Animation \""..ani.."\" doesn't exist, oops")
+        minetest.log("warning", "Animation \""..ani.."\" doesn't exist, oops")
         local p = anim.idle
         if not pl[player].anim == "idle" then
             changed_animation = true
@@ -258,12 +273,12 @@ function player_model.do_animations(player, dtime)
         player:set_properties({
             collisionbox = cbox
         })
-        player:set_eye_offset({x=0, y=-(5/16)*10, z=0}, vector.add(tpv_camera_offset, vector.new(0, 0, 0)))
+        player:set_eye_offset({x=0, y=-(5/16)*10 + ((player_height_mult-1)*16), z=0}, vector.add(tpv_camera_offset, vector.new(0, 0, 0)))
     elseif changed_animation then
         player:set_properties({
             collisionbox = collisionbox()
         })
-        player:set_eye_offset(nil, tpv_camera_offset)
+        player:set_eye_offset(vector.new(0, 0 + ((player_height_mult-1)*16), 0), tpv_camera_offset)
     end
 end
 
