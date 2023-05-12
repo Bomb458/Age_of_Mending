@@ -6,7 +6,7 @@ function pmb_util.get_product(player)
     for tag, def in pairs(pl[player].set_fov) do
         product = product * def.fov
     end
-    return product
+    return (product ~= 1 and product) or 0
 end
 
 -- player (objectref), def (table)
