@@ -90,6 +90,7 @@ minetest.register_tool("pmb_admin_tools:fill", {
     wield_image = "pmb_admin_tools_fill.png",
     wield_scale = {x=0.5, y=0.5, z=5},
     groups = { admin_tools = 1 },
+    range = 10,
     -- liquids_pointable = true,
     on_use = function (itemstack, player, pointed_thing)
         if not pl[player] then pl[player] = get_shell() end
