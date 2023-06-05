@@ -1,2 +1,4 @@
 .vscode/settings.json
 copy.sh
+*.blend*
+*.xcf
