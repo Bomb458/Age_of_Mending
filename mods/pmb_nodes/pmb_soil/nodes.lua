@@ -88,7 +88,7 @@ pmb_util.register_stair("pmb_soil:dirt_with_grass", {drop="pmb_soil:dirt_stair",
 ---------------
 -- GRASS VARIANTS
 ---------------
-for i=1, 3 do
+for i=1, 4 do
   minetest.register_node('pmb_soil:grass_variant_'..i, {
     description = pmb_util.desc(S("Grassy Dirt"), "grey"),
     _tt_long_desc = S("Spreads to dirt"),

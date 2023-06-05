@@ -39,26 +39,33 @@ local sch = pmb_sch.get_schematic_path
 
 -- ORES
 
-local size = 20
--- FOREST GRASS
+local size = 100
+-- GRASS VAR 4
 minetest.register_ore({
-    ore_type	= "blob",
-    ore		    = "pmb_soil:forest_grass",
-    wherein		= {"pmb_soil:forest_dirt"},
-    clust_scarcity	= 200,
-    clust_num_ores	= 6,
-    clust_size	= 5,
-    noise_params = {
-        offset = -0.05,
-        scale = 1,
+    ore_type	= "stratum",
+    ore		    = "pmb_soil:grass_variant_4",
+    wherein		= {"group:topsoil"},
+    y_min = sealevel-20,
+    y_max = sealevel+200,
+    clust_scarcity    = 1,
+    noise_params        = {
+        offset = sealevel+10,
+        scale = 200,
         spread = {x = size, y = size, z = size},
-        seed = 5433,
-        octaves = 2,
-        persistence = 0.2,
-        lacunarity = 2.0,
+        seed = 354387,
+        octaves = 4,
+        lacunarity = 3,
     },
-    y_max = alt_max,
-    y_min = sealevel,
+    np_stratum_thickness = {
+        offset = 20,
+        scale = 240,
+        spread = {x = 100, y = 100, z = 100},
+        seed = 89567864,
+        octaves = 4,
+        lacunarity = 3,
+        persistence = 0.2
+    },
+    stratum_thickness = 20,
     biomes = {this_biome},
 })
 
