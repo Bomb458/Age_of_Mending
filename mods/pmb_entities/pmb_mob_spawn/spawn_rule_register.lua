@@ -21,7 +21,7 @@ pmb_mob_spawn.register_mob({
     groups = {"hostile", "pmb_kelar"},
     biomes = {},
     on_spawn = function(self, pos) end,
-    can_spawn = function(pos)
+    can_spawn = function(pos, spawn_info)
         if pmb_mob_spawn.has_head_room(pos, 2)
         and pmb_mob_spawn.has_light(pos, 0, 7) then
             return true
@@ -47,7 +47,7 @@ function pmb_mob_spawn.default_register_mob(name)
         groups = {"passive"},
         biomes = {},
         on_spawn = function(self, pos) end,
-        can_spawn = function(pos) return true end,
+        can_spawn = function(pos, spawn_info) return true end,
         can_despawn = function(pos) return true end,
     })
 end

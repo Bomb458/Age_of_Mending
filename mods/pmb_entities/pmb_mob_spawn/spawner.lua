@@ -19,18 +19,34 @@ end
 function me.get_spawn_mob(pos, choosefrom)
     if not me.has_player_in_range(pos, me.spawn_dist.min, me.spawn_dist.max) then return false end
     local test_in = choosefrom or pmb_mob_spawn.mob_index
-    for try=0, 10 do
+
+    local biome_data = minetest.get_biome_data(pos)
+    local spawn_info = {
+        biome_name = minetest.get_biome_name(biome_data.biome),
+        biome_data = biome_data,
+    }
+
+    for try=0, 4 do
         local i = math.random(1, #test_in)
         local mob_name = test_in[i]
         local mob_reg = pmb_mob_spawn.mob[mob_name]
-        if not mob_reg then break end
+        if not mob_reg then goto continue end
+        if (mob_reg.biomes and #mob_reg.biomes > 0
+        and mob_reg.biomes[spawn_info.biome_name] == nil) then
+            -- minetest.chat_send_all("could not spawn " .. tostring(mob_name) .. ", biome " .. tostring(spawn_info.biome_name) .. " not allowed.")
+            return end
 
-        if me.is_cap_exceded(mob_name) then break end
+        if me.is_cap_exceded(mob_name) then goto continue end
 
-        if mob_reg.can_spawn and not mob_reg.can_spawn(pos) then
-            break
+        if mob_reg.can_spawn and not mob_reg.can_spawn(pos, spawn_info) then
+            goto continue
         end
-        return mob_name
+
+        if true then
+            return mob_name
+        end
+
+        ::continue::
     end
     return false
 end

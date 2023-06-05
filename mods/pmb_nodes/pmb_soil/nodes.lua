@@ -3,7 +3,8 @@ local S = minetest.get_translator(mod_name)
 
 minetest.register_node('pmb_soil:sand', {
   description = pmb_util.desc(S("Sand"), "grey"),
-  groups = { full_solid = 1, nature = 1, item_sand = 1, solid = 1, suffocates = 2, oddly_breakable_by_hand = 2, crumbly = 1, falling_node = 1, },
+  groups = { full_solid = 1, nature = 1, item_sand = 1, sand = 1, solid = 1, suffocates = 2,
+            oddly_breakable_by_hand = 2, crumbly = 1, falling_node = 1, },
   tiles = { 'pmb_sand.png' },
   sounds = pmb_sounds.default_soil(),
 })
@@ -12,7 +13,8 @@ pmb_util.register_stair("pmb_soil:sand", {drop="pmb_soil:dirt_stair"})
 
 minetest.register_node('pmb_soil:gravel', {
   description = pmb_util.desc(S("Gravel"), "grey"),
-  groups = { full_solid = 1, nature = 1, item_gravel = 1, solid = 1, suffocates = 2, oddly_breakable_by_hand = 2, crumbly = 1, falling_node = 1, },
+  groups = { full_solid = 1, nature = 1, item_gravel = 1, solid = 1, suffocates = 2,
+            oddly_breakable_by_hand = 2, crumbly = 1, falling_node = 1, },
   tiles = { 'pmb_gravel.png' },
   sounds = pmb_sounds.default_soil(),
 })
@@ -22,7 +24,8 @@ pmb_util.register_stair("pmb_soil:gravel", {drop="pmb_soil:dirt_stair"})
 minetest.register_node('pmb_soil:dirt', {
   description = pmb_util.desc(S("Dirt"), "grey"),
   _tt_long_desc = S("Dirty."),
-  groups = { full_solid = 1, nature = 1, item_dirt = 1, solid = 1, suffocates = 2, oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, grass_can_grow = 1, },
+  groups = { full_solid = 1, nature = 1, item_dirt = 1, solid = 1, suffocates = 2, oddly_breakable_by_hand = 2,
+            crumbly = 1, soil = 1, dirt = 1, grass_can_grow = 1, },
   tiles = { 'pmb_dirt.png' },
   sounds = pmb_sounds.default_soil(),
   _on_node_update = function(pos, cause)
@@ -68,7 +71,7 @@ minetest.register_node('pmb_soil:dirt_with_grass', {
   description = pmb_util.desc(S("Grassy Dirt"), "grey"),
   _tt_long_desc = S("Spreads to dirt"),
   groups = { full_solid = 1, nature = 1, item_dirt_with_grass = 1, solid = 1, suffocates = 2, topsoil = 1, grass_block = 1,
-    oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, silk_touchable = 1, spreads_to_dirt = 1, },
+    oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, grass = 1, silk_touchable = 1, spreads_to_dirt = 1, },
   tiles = {
     'pmb_grass.png',
     'pmb_dirt.png',
@@ -90,7 +93,7 @@ for i=1, 3 do
     description = pmb_util.desc(S("Grassy Dirt"), "grey"),
     _tt_long_desc = S("Spreads to dirt"),
     groups = { full_solid = 1, nature = 1, ["item_grass_"..i] = 1, solid = 1, suffocates = 2, topsoil = 1, grass_block = 1,
-      oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, silk_touchable = 1, spreads_to_dirt = 1, },
+      oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, grass = 1, silk_touchable = 1, spreads_to_dirt = 1, },
     tiles = {
       'pmb_grass_variant_'..i..'.png',
       'pmb_dirt.png',
@@ -109,7 +112,7 @@ end
 ---------------
 minetest.register_node('pmb_soil:forest_grass', {
   description = pmb_util.desc(S("Forest Grass"), "grey"),
-  groups = { full_solid = 1, nature = 1, item_forest_grass = 1, solid = 1, suffocates = 2, topsoil = 1,
+  groups = { full_solid = 1, nature = 1, item_forest_grass = 1, solid = 1, suffocates = 2, topsoil = 1, forest = 1,
     oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, silk_touchable = 1, },
   tiles = {
     'pmb_forest_grass.png',
@@ -126,7 +129,7 @@ pmb_util.register_stair("pmb_soil:forest_grass", {drop="pmb_soil:dirt_stair", of
 
 minetest.register_node('pmb_soil:forest_dirt', {
   description = pmb_util.desc(S("Forest Dirt"), "grey"),
-  groups = { full_solid = 1, nature = 1, item_forest_dirt = 1, solid = 1, suffocates = 2, topsoil = 1,
+  groups = { full_solid = 1, nature = 1, item_forest_dirt = 1, solid = 1, suffocates = 2, topsoil = 1, forest = 1,
     oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, silk_touchable = 1, spreads_to_dirt = 1, },
   tiles = {
     'pmb_forest_dirt.png',
@@ -144,7 +147,7 @@ pmb_util.register_stair("pmb_soil:forest_dirt", {drop="pmb_soil:dirt_stair", off
 for i = 1, 2 do
   minetest.register_node('pmb_soil:forest_grass_'..i, {
     description = pmb_util.desc(S("Forest Grass"), "grey"),
-    groups = { full_solid = 1, nature = 1, item_forest_grass = 1, solid = 1, suffocates = 2, topsoil = 1,
+    groups = { full_solid = 1, nature = 1, item_forest_grass = 1, solid = 1, suffocates = 2, topsoil = 1, forest = 1,
       oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, silk_touchable = 1, },
     tiles = {
       'pmb_forest_grass_'..i..'.png',
@@ -164,7 +167,7 @@ end
 ---------------
 minetest.register_node('pmb_soil:grass_snow', {
   description = pmb_util.desc(S("Snowy Grass"), "grey"),
-  groups = { full_solid = 1, nature = 1, item_grass_snow = 1, solid = 1, suffocates = 2, topsoil = 1,
+  groups = { full_solid = 1, nature = 1, item_grass_snow = 1, solid = 1, suffocates = 2, topsoil = 1, snow = 1,
     oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, spreads_to_dirt = 1 },
   tiles = {
     'pmb_snow.png',

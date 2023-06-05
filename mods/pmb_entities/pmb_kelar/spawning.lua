@@ -7,7 +7,7 @@ if pmb_mob_spawn then
         biomes = {},
         on_spawn = function(self, pos)
         end,
-        can_spawn = function(pos)
+        can_spawn = function(pos, spawn_info)
             if not pmb_dimensions.is_in("overworld", pos) then return false end
             if not pmb_mob_spawn.has_head_room(pos, 2) then return false end
             if (pmb_mob_spawn.has_light(pos, 0, 7) and (math.random()<0.2 or pmb_mob_spawn.has_natural_light(pos, 0, 7))) then
@@ -33,7 +33,7 @@ if pmb_mob_spawn then
         biomes = {},
         on_spawn = function(self, pos)
         end,
-        can_spawn = function(pos)
+        can_spawn = function(pos, spawn_info)
             if math.random() < 0.90 then return false end
             if not pmb_dimensions.is_in("underworld", pos) then return false end
             if not biomes[minetest.get_biome_name(minetest.get_biome_data(pos).biome)] then return false end

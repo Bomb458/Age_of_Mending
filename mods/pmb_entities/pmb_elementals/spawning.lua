@@ -7,7 +7,7 @@ if pmb_mob_spawn then
         groups = {"hostile", "pmb_stone_elemental"},
         biomes = {},
         on_spawn = function(self, pos) end,
-        can_spawn = function(pos)
+        can_spawn = function(pos, spawn_info)
             if math.random() > 0.01 and math.random() > 0.01 then return false end
             if not pmb_dimensions.is_in("overworld", pos) then return false end
             if pmb_mob_spawn.has_head_room(pos, 3)
@@ -38,7 +38,7 @@ if pmb_mob_spawn then
         groups = {"hostile", "pmb_magma_elemental"},
         biomes = {},
         on_spawn = function(self, pos) end,
-        can_spawn = function(pos)
+        can_spawn = function(pos, spawn_info)
             -- if math.random() > 0.01 and math.random() > 0.01 then return false end
             local below_node = minetest.get_node(vector.offset(pos, 0, -1, 0))
             if pmb_mob_spawn.has_head_room(pos, 3)

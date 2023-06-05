@@ -22,8 +22,8 @@ local wolf = {
         stepheight = 0.5,
         hp_max = 20,
         physical = true,
-        collisionbox = {-0.3, -0.5, -0.3, 0.3, 1, 0.3},
-        selectionbox = {-0.3, -0.5, -0.3, 0.3, 1, 0.3},
+        collisionbox = {-0.3, -0.5, -0.3, 0.3, 0.5, 0.3},
+        selectionbox = {-0.3, -0.5, -0.3, 0.3, 0.5, 0.3},
         pointable = true,
         damage_texture_modifier = "^[colorize:#ff9999:50",
     },
@@ -291,29 +291,49 @@ minetest.register_craftitem("pmb_animals:wolf_spawn",
 })
 
 
+local _biomes = { ["taiga_tall"]=1, ["taiga_tall_dense"]=1, ["ruined_valley"]=1, ["ash_forest_dense"]=1 }
 
--- if pmb_mob_spawn then
---     pmb_mob_spawn.register_mob({
---         name = "pmb_animals:wolf",
---         groups = {"hostile", "nature", "pmb_animals_wolf"},
---         biomes = {},
---         on_spawn = function(self, pos)
---         end,
---         can_spawn = function(pos)
---             if not pmb_dimensions.is_in("overworld", pos) then return false end
---             if not pmb_mob_spawn.has_head_room(pos, 2) then return false end
---             if pmb_mob_spawn.has_natural_light(pos, 9, 15) then
---                 if pmb_entity_api.has_mobs_in_radius(pos, 40, {"pmb_animals:wolf"}, 0, 1) then
---                     return true
---                 end
---             end
---             return false
---         end,
---         can_despawn = function(self)
---             if self._age and self._age < 20 then return false end
---             return true
---         end,
---     })
---     pmb_mob_spawn.cap.pmb_animals_wolf.max = 20
---     pmb_mob_spawn.cap.nature.max = 40
--- end
+if pmb_mob_spawn then
+    pmb_mob_spawn.register_mob({
+        name = "pmb_animals:wolf",
+        groups = {"hostile", "nature", "pmb_animals_wolf"},
+        biomes = {},
+        on_spawn = function(self, pos)
+            for i = 0, (math.random(0,3)) do
+                local spos = vector.offset(
+                    pos,
+                    math.random()*2-1,
+                    0.8,
+                    math.random()*2-1
+                )
+                minetest.add_entity(spos, "pmb_animals:wolf")
+            end
+        end,
+        can_spawn = function(pos, spawn_info)
+            if math.random() > 0.1 then return false end
+            if not pmb_dimensions.is_in("overworld", pos) then return false end
+            if not pmb_mob_spawn.has_head_room(pos, 2) then return false end
+            local node_below = minetest.get_node(vector.offset(
+                pos, 0, -1, 0
+            ))
+            if minetest.get_item_group(node_below.name, "forest") == 0
+            and _biomes[spawn_info.biome_name] == nil then
+                return false
+            end
+
+            if pmb_mob_spawn.has_natural_light(pos, 9, 15) then
+                if pmb_entity_api.has_mobs_in_radius(pos, 100, {"pmb_animals:wolf"}, 0, 0) then
+                    -- minetest.chat_send_all("spawned wolf")
+                    return true
+                end
+            end
+            return false
+        end,
+        can_despawn = function(self)
+            if self._age and self._age < 20 then return false end
+            return true
+        end,
+    })
+    pmb_mob_spawn.cap.pmb_animals_wolf.max = 20
+    pmb_mob_spawn.cap.nature.max = 40
+end

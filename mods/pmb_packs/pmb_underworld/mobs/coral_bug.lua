@@ -235,7 +235,7 @@ if pmb_mob_spawn then
         groups = {"passive", "pmb_underworld_coral_bug"},
         biomes = {},
         on_spawn = function(self, pos) end,
-        can_spawn = function(pos)
+        can_spawn = function(pos, spawn_info)
             if minetest.find_node_near(pos, 1, "pmb_underworld:lava_coral")
             and pmb_entity_api.has_mobs_in_radius(pos, 40, {"pmb_underworld:coral_bug"}, 0, 3) then
                 return true
