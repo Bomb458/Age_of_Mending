@@ -65,6 +65,21 @@ local anim = {
         loop = true,
         blend = 0.2,
     },
+    sit = {
+        frames = {x=475, y=484},
+        loop = true,
+        blend = 0.2,
+    },
+    sitpunch = {
+        frames = {x=490, y=499},
+        loop = true,
+        blend = 0.2,
+    },
+    sitaim = {
+        frames = {x=505, y=514},
+        loop = true,
+        blend = 0.2,
+    },
 }
 
 
@@ -204,6 +219,8 @@ function player_model.do_move_checks(player, dtime)
     local ct = player_info.get(player)
     if not ct then return end
     -- check movement stuff for basic anims
+    if player:get_attach() ~= nil then player_model.set_anim(player, {tag="builtinsit", actions={"sit", "sit"}})
+    else player_model.unset_anim(player, "builtinsit") end
     if ct.is_moving then player_model.set_anim(player, {tag="builtinwalk", actions={"walk", "walk"}})
     else player_model.unset_anim(player, "builtinwalk") end
     if ct.is_sneaking then player_model.set_anim(player, {tag="builtinsneak", actions={"sneak", "sneak"}})
@@ -237,8 +254,8 @@ function player_model.do_animations(player, dtime)
 
         -- check tag list for animation requests
         if a.sneak > 0 and a.sneak > a.sit then ani = ani.."sneak" is_sneaking = true
-        elseif a.sit > 0 then ani = ani.."" end -- sit disabled
-        if a.walk > 0 then ani = ani.."walk" end
+        elseif a.sit > 0 then ani = ani.."sit" end
+        if a.sit <= 0 and a.walk > 0 then ani = ani.."walk" end
         if a.punch > 0 and a.punch > a.aim then ani = ani.."punch"
         elseif a.aim > 0 then ani = ani.."aim" end
 
