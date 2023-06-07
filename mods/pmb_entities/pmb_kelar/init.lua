@@ -80,28 +80,50 @@ local kelar = {
         idle = {
             animation = "idle",
             step = function(self, dtime, moveresult)
-                if not self._pmb_idle_time then self._pmb_idle_time = 0
-                else self._pmb_idle_time = self._pmb_idle_time + dtime end
+
                 pmb_entity_api.get_target(self)
                 pmb_entity_api.get_wander(self, 300)
-                if self._pmb_to_pos and self._pmb_idle_time > 1 then
-                    self._pmb_idle_time = nil
+                pmb_entity_api.decelerate(self, 0.8)
+
+                if self._pmb_to_pos and self._pmb_state_time > 1 then
                     return "charge"
                 end
             end,
         },
         charge = {
-            animation = "charge",
+            -- animation = "charge",
             step = function(self, dtime, moveresult)
                 if not self._pmb_attack_cooldown then self._pmb_attack_cooldown = 2 end
                 if self._pmb_attack_cooldown > 0 then self._pmb_attack_cooldown = self._pmb_attack_cooldown - dtime end
 
-                pmb_entity_api.get_and_follow_target(self)
+                pmb_entity_api.decelerate(self, 0.8)
+
+                local tmp_vel = self.object:get_velocity()
+                tmp_vel.y = 0
+                if vector.length(tmp_vel) > 0.2 then
+                    pmb_entity_api.set_my_animation(self, "charge")
+                else
+                    pmb_entity_api.set_my_animation(self, "idle")
+                end
+
+                -- no target or target pos
+                if (not self._pmb_path) and (not self._pmb_target) then
+                    return "idle"
+                elseif not pmb_entity_api.path_reachable(self) then
+                    self._pmb_path = {}
+                    return "idle"
+                end
+
+                local dist = pmb_entity_api.get_target_dist(self)
+                if (self._pmb_target and dist and dist > 5) then
+                    pmb_entity_api.get_and_follow_target(self, 1)
+                elseif not self._pmb_target then
+                    pmb_entity_api.get_and_follow_target(self)
+                end
+
                 pmb_entity_api.check_jump(self, 5)
 
                 if (not self._pmb_to_pos) and (not self._pmb_target) then return "idle" end
-
-                local dist = pmb_entity_api.get_target_dist(self)
 
                 if dist and dist < 5 then
                     pmb_entity_api.rotate_to_target(self, dtime*8)
@@ -109,13 +131,13 @@ local kelar = {
                     pmb_entity_api.rotate_to_path(self, dtime*8)
                 end
 
-                pmb_entity_api.punch_in_radius(self, 1, 3)
+                pmb_entity_api.punch_in_radius(self, 1, 2)
 
                 if (dist and dist > 50) or self._pmb_state_time > 1 then
                     pmb_entity_api.get_target(self)
                 end
 
-                if self._pmb_to_pos and self._pmb_attack_cooldown <= 0 and dist and dist < 6 then
+                if self._pmb_attack_cooldown <= 0 and dist and dist < 7 then
                     -- pmb_entity_api.do_path(self, 0)
                     self._pmb_attack_cooldown = nil
                     local vel = self.object:get_velocity()
@@ -128,6 +150,8 @@ local kelar = {
         },
         pre_lunge = {
             animation = "idle",
+            on_state_start = function(self)
+            end,
             step = function(self, dtime, moveresult)
                 if not self._pmb_target then
                     pmb_entity_api.get_target(self)

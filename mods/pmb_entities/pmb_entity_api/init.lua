@@ -45,6 +45,42 @@ end
 --   prev_pos = vector,
 --   cost = float,
 -- }
+
+function pmb_entity_api.valid_node(nodepos, frompos)
+    local offset = vector.subtract(nodepos, frompos)
+    if offset.x == 0 and offset.z == 0 then
+        return false
+    end
+    local node = minetest.get_node(nodepos)
+    local nodedef = minetest.registered_nodes[node.name]
+    if nodedef.walkable then
+        return false
+    end
+    node = minetest.get_node(vector.offset(nodepos, 0, -1, 0))
+    nodedef = minetest.registered_nodes[node.name]
+    if not nodedef.walkable then
+        return false
+    end
+    node = minetest.get_node(vector.offset(nodepos, 0, 1, 0))
+    nodedef = minetest.registered_nodes[node.name]
+    if nodedef.walkable then
+        return false
+    end
+    if offset.x ~= 0 and offset.z ~= 0 then
+        node = minetest.get_node(vector.offset(nodepos, -offset.x, 0, 0))
+        nodedef = minetest.registered_nodes[node.name]
+        if nodedef.walkable then
+            return false
+        end
+        node = minetest.get_node(vector.offset(nodepos, 0, 0, -offset.z))
+        nodedef = minetest.registered_nodes[node.name]
+        if nodedef.walkable then
+            return false
+        end
+    end
+    return true
+end
+
 function pmb_entity_api.astar(s_pos, e_pos, min_cost, max_tries, max_queue, valid_node, cost)
     if not max_tries then
         max_tries = 500
@@ -53,40 +89,7 @@ function pmb_entity_api.astar(s_pos, e_pos, min_cost, max_tries, max_queue, vali
         max_queue = 1000
     end
     if not valid_node then
-        function valid_node(nodepos, frompos)
-            local offset = vector.subtract(nodepos, frompos)
-            if offset.x == 0 and offset.z == 0 then
-                return false
-            end
-            local node = minetest.get_node(nodepos)
-            local nodedef = minetest.registered_nodes[node.name]
-            if nodedef.walkable then
-                return false
-            end
-            node = minetest.get_node(vector.offset(nodepos, 0, -1, 0))
-            nodedef = minetest.registered_nodes[node.name]
-            if not nodedef.walkable then
-                return false
-            end
-            node = minetest.get_node(vector.offset(nodepos, 0, 1, 0))
-            nodedef = minetest.registered_nodes[node.name]
-            if nodedef.walkable then
-                return false
-            end
-            if offset.x ~= 0 and offset.z ~= 0 then
-                node = minetest.get_node(vector.offset(nodepos, -offset.x, 0, 0))
-                nodedef = minetest.registered_nodes[node.name]
-                if nodedef.walkable then
-                    return false
-                end
-                node = minetest.get_node(vector.offset(nodepos, 0, 0, -offset.z))
-                nodedef = minetest.registered_nodes[node.name]
-                if nodedef.walkable then
-                    return false
-                end
-            end
-            return true
-        end
+        valid_node = pmb_entity_api.valid_node
     end
     if not min_cost then
         function min_cost(pos1, pos2)
@@ -434,11 +437,17 @@ function pmb_entity_api.set_my_animation(self, animation_name, overrides, from_b
         object:set_properties({ textures = overrides.textures })
     end
 
+    if overrides.speed == nil then overrides.speed = anim.speed end
+    if overrides.speed == nil then overrides.speed = 24 end
+
+    if overrides.loop == nil then overrides.loop = anim.loop end
+    if overrides.loop == nil then overrides.loop = true end
+
     object:set_animation(
         overrides.frames or anim.frames or { x = 0, y = 0 },
-        overrides.speed or anim.speed or 24,
+        overrides.speed,
         overrides.blend or anim.blend or 0,
-        overrides.loop or anim.loop or true
+        overrides.loop
     )
     return true
 end

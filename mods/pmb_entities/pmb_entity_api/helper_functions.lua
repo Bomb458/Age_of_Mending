@@ -78,6 +78,14 @@ function pmb_entity_api.rotate_to_target(self, amount)
     self.object:set_yaw(yaw)
 end
 
+function pmb_entity_api.path_reachable(self)
+    local pos = self.object:get_pos()
+    if self._pmb_path and #self._pmb_path > 0 and self._pmb_path[#self._pmb_path].y > pos.y + 2  then
+        return false
+    end
+    return true
+end
+
 function pmb_entity_api.rotate_to_path(self, amount)
     local tpos
     if self._pmb_path then tpos = self._pmb_path[1]
@@ -148,6 +156,12 @@ function pmb_entity_api.find_roam_target(self, distance)
     pmb_entity_api.get_path(self)
 end
 
+function pmb_entity_api.safe_get_pos(self)
+    if not self then return end
+    if minetest.is_player(self) then return self:get_pos() end
+    return self.object:get_pos()
+end
+
 function pmb_entity_api.get_target_dist(self)
     if not self._pmb_target then return false end
     return (vector.distance(self.object:get_pos(), self._pmb_target:get_pos()))
@@ -186,15 +200,40 @@ function pmb_entity_api.get_is_moving(self, horiz)
     return false
 end
 
-function pmb_entity_api.get_and_follow_target(self)
-    if self._pmb_target and not self._pmb_to_pos then
-        self._pmb_to_pos = self._pmb_target:get_pos()
-        self._pmb_path = {self._pmb_to_pos}
-    elseif not self._pmb_target then
-        pmb_entity_api.get_target(self)
-    end
+function pmb_entity_api.follow_target(self)
     pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
     pmb_entity_api.do_path(self)
+end
+
+function pmb_entity_api.get_and_follow_target(self, velocity_factor)
+    if not velocity_factor then velocity_factor = 0 end
+
+    if not self._pmb_target then
+        pmb_entity_api.get_target(self)
+    end
+
+    if self._pmb_target and not self._pmb_to_pos then
+        local tpos = self._pmb_target:get_pos()
+        -- anticipate movement
+        if velocity_factor > 0 then
+            local target_vel
+            if minetest.is_player(self._pmb_target) then
+                target_vel = self._pmb_target:get_velocity()
+            else
+                target_vel = self._pmb_target.object:get_velocity()
+             end
+
+            target_vel = vector.multiply((target_vel), velocity_factor)
+            self._pmb_to_pos = vector.add(tpos, target_vel)
+
+            self._pmb_path = {self._pmb_to_pos}
+        -- don't anticipate movement
+        else
+            self._pmb_to_pos = tpos
+        end
+    end
+
+    pmb_entity_api.follow_target(self)
 end
 
 function pmb_entity_api.punch_in_radius(self, interval, radius, flag)
