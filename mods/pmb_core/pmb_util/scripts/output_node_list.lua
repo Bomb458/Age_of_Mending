@@ -41,9 +41,18 @@ function pmb_util.output_item_list()
     end
     file:write("\n\nTotal nodes: "..(nodecount).."\nTotal items: "..(itemcount-nodecount))
     file:close()
-    minetest.chat_send_all("\n\nFinished compiling a list of all nodes. Output to "..save_path..DIR_DELIM.."item_list.txt")
+    minetest.chat_send_all("\n\nFinished compiling a list of all items. Output to "..save_path..DIR_DELIM.."item_list.txt")
 end
 
 if false then
     minetest.register_on_mods_loaded(pmb_util.output_item_list)
 end
+
+minetest.register_chatcommand("get_item_list", {
+    params = "",
+    description = ("Outputs list of all items"),
+    privs = { server = 1 },
+    func = function(name, param)
+        pmb_util.output_item_list()
+    end
+})
