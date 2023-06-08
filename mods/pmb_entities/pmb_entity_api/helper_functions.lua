@@ -205,6 +205,30 @@ function pmb_entity_api.follow_target(self)
     pmb_entity_api.do_path(self)
 end
 
+function pmb_entity_api.get_objects_of_type(position, distance, object_list)
+    local ret_list = {}
+    for _, object in ipairs(minetest.get_objects_inside_radius(position, distance)) do
+        local luaent = object:get_luaentity()
+        if (object_list[object.name] ~= nil) then
+            ret_list[#ret_list+1] = object
+        end
+    end
+    return ret_list
+end
+
+function pmb_entity_api.run_from(self, from_pos, flag)
+    if flag == nil then flag = {} end
+    if not self._pmb_to_pos then
+        local pos = self.object:get_pos()
+        local dir = vector.normalize(vector.subtract(from_pos, pos))
+        pos = vector.add(pos, vector.multiply(dir, -(flag.distance or 30)))
+        self._pmb_to_pos = pos
+        -- minetest.chat_send_all("blah "..dump(pos))
+    end
+    pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
+    pmb_entity_api.do_path(self)
+end
+
 function pmb_entity_api.get_and_follow_target(self, velocity_factor)
     if not velocity_factor then velocity_factor = 0 end
 

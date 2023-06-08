@@ -26,6 +26,19 @@ local function alert_nearby_wolves(self, dist)
     end
 end
 
+local function should_attack_target(self, obj)
+    if true then return true end
+    -- DISABLED FOR NOW because it's broken
+    local dist = vector.distance(self.object:get_pos(), obj:get_pos())
+    -- in attack range
+    if dist < 20 then
+        return true
+    elseif self._pmb_wolf_pack and #self._pmb_wolf_pack > 2 then
+        return true
+    end
+    return false
+end
+
 local wolf = {
     initial_properties = {
         visual = "mesh",
@@ -52,22 +65,11 @@ local wolf = {
             },
         }
     },
-    -- on_death = function(self, killer)
-    --     if killer then
-    --         pmb_entity_api.do_drops(self)
-    --         for i=1, 10 do
-    --             minetest.add_particle({
-    --                 pos = self.object:get_pos(),
-    --                 velocity = vector.new((math.random()-0.5)*3, (math.random())*2, (math.random()-0.5)*3),
-    --                 expirationtime = math.random(),
-    --                 size = math.random() * 2 + 2,
-    --                 collisiondetection = false,
-    --                 vertical = false,
-    --                 texture = "wolf_particle.png",
-    --             })
-    --         end
-    --     end
-    -- end,
+    on_death = function(self, killer)
+        if killer then
+            -- pmb_entity_api.do_drops(self)
+        end
+    end,
 
     _states = {
         on_step = function(self, dtime, moveresult)
@@ -85,6 +87,15 @@ local wolf = {
                 self._pmb_time_since_target = self._pmb_time_since_target + dtime
             end
 
+            if self._pmb_wolf_pack_recalc_timer and self._pmb_wolf_pack_recalc_timer > 0 then
+                self._pmb_wolf_pack_recalc_timer = self._pmb_wolf_pack_recalc_timer - dtime
+            else
+                self._pmb_wolf_pack_recalc_timer = 10
+            end
+            if self._pmb_wolf_pack_recalc_timer <= 0 then
+                self._pmb_wolf_pack_recalc_timer = 10
+                self._pmb_wolf_pack = pmb_entity_api.get_objects_of_type(self.object:get_pos(), 50, {["pmb_animals:wolf"]=true})
+            end
         end,
         idle = {
             animation = "idle",
@@ -96,14 +107,14 @@ local wolf = {
             end,
             step = function(self, dtime, moveresult)
                 pmb_entity_api.decelerate(self, 0.5)
-                pmb_entity_api.get_target(self)
-                pmb_entity_api.get_wander(self, 300)
+                pmb_entity_api.get_target(self, nil, {no_to_pos=false})
+                pmb_entity_api.get_wander(self, 170)
                 if self._pmb_state_time > 5 and self._pmb_can_sit then
                     self._pmb_can_sit = false
                     return "sit"
                 end
-                if self._pmb_to_pos and self._pmb_state_time > 1 then
-                    if self._pmb_target then
+                if self._pmb_state_time > 1 then
+                    if self._pmb_target and should_attack_target(self, self._pmb_target) then
                         return "charge"
                     else
                         return "roam"
@@ -118,8 +129,8 @@ local wolf = {
             end,
             step = function(self, dtime, moveresult)
                 pmb_entity_api.decelerate(self, 0.2)
-                pmb_entity_api.get_target(self)
-                if self._pmb_target and self._pmb_state_time > 1 then
+                pmb_entity_api.get_target(self, nil, {no_to_pos=true})
+                if self._pmb_target and self._pmb_state_time > 1 and should_attack_target(self, self._pmb_target) then
                     return "charge"
                 elseif self._pmb_state_time > 60 then
                     return "idle"
@@ -129,10 +140,14 @@ local wolf = {
         roam = {
             animation = "walk",
             on_state_start = function(self)
+                self._pmb_roam_check_timer = 0
             end,
             step = function(self, dtime, moveresult)
                 if not self._pmb_attack_cooldown then self._pmb_attack_cooldown = 2 end
                 if self._pmb_attack_cooldown > 0 then self._pmb_attack_cooldown = self._pmb_attack_cooldown - dtime end
+                self._pmb_roam_check_timer = self._pmb_roam_check_timer - dtime
+
+                pmb_entity_api.get_wander(self, 700)
 
                 local tmp_vel = self.object:get_velocity()
                 tmp_vel.y = 0
@@ -142,37 +157,50 @@ local wolf = {
                     pmb_entity_api.set_my_animation(self, "idle")
                 end
 
+                pmb_entity_api.get_target(self, nil, {no_to_pos=false})
+                pmb_entity_api.get_path(self)
+                pmb_entity_api.do_path(self)
+                pmb_entity_api.check_jump(self, 5)
+
                 if not pmb_entity_api.path_reachable(self) then
                     self._pmb_to_pos = nil
                 end
-
-                pmb_entity_api.get_and_follow_target(self)
-                pmb_entity_api.check_jump(self, 5)
-
                 -- no target or target pos
                 if (not self._pmb_to_pos) and (not self._pmb_target) then
                     return "idle"
                 end
 
                 -- found target, so chase them
-                if self._pmb_target then
+                if self._pmb_target and should_attack_target(self, self._pmb_target) then
                     return "charge"
+                end
+
+                if self._pmb_roam_check_timer <= 0 and self._pmb_to_pos then
+                    self._pmb_roam_check_timer = 4
+                    local pos = self.object:get_pos()
+                    local list = self._pmb_wolf_pack
+                    local avg_pos = vector.copy(pos)
+                    for i,obj in pairs(list) do
+                        avg_pos = vector.add(avg_pos, obj:get_pos())
+                    end
+                    avg_pos = vector.divide(avg_pos, #list + 1)
+
+                    self._pmb_to_pos = vector.copy(avg_pos)
+                    self._pmb_path = nil
+                    self._pmb_path_timer = 30947
+                    pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
+                    -- minetest.chat_send_all("corrected to pack " .. dump(self._pmb_path ~= nil))
                 end
 
                 pmb_entity_api.rotate_to_path(self, dtime*8)
             end,
         },
-        charge = {
+        flee = {
             animation = nil,
             on_state_start = function(self)
-                if self._pmb_target then
-                    self._pmb_time_since_target = 0
-                end
+                self._pmb_to_pos = nil
             end,
             step = function(self, dtime, moveresult)
-                if not self._pmb_attack_cooldown then self._pmb_attack_cooldown = 5 end
-                if self._pmb_attack_cooldown > 0 then self._pmb_attack_cooldown = self._pmb_attack_cooldown - dtime end
-
                 local tmp_vel = self.object:get_velocity()
                 tmp_vel.y = 0
                 if vector.length(tmp_vel) > 4 then
@@ -183,7 +211,48 @@ local wolf = {
                     pmb_entity_api.set_my_animation(self, "idle")
                 end
 
+                pmb_entity_api.get_target(self, nil, {no_to_pos=true})
+                if not self._pmb_target then return "roam" end
+                local run_from_pos = self._pmb_target:get_pos()
+
+                pmb_entity_api.run_from(self, run_from_pos, {})
+                if not self._pmb_to_pos then return "idle" end
+
+                pmb_entity_api.check_jump(self, 3)
+
+                pmb_entity_api.rotate_to_path(self, dtime*8)
+            end,
+        },
+        charge = {
+            animation = nil,
+            on_state_start = function(self)
+                if self._pmb_target then
+                    self._pmb_time_since_target = 0
+                end
+                self._pmb_flee_check_timer = 0
+            end,
+            step = function(self, dtime, moveresult)
+                if not self._pmb_attack_cooldown then self._pmb_attack_cooldown = 5 end
+                if self._pmb_attack_cooldown > 0 then self._pmb_attack_cooldown = self._pmb_attack_cooldown - dtime end
+                self._pmb_flee_check_timer = self._pmb_flee_check_timer - dtime
+
+                if self._pmb_flee_check_timer <= 0 then
+                    self._pmb_flee_check_timer = 5
+                    if (not pmb_entity_api.has_mobs_in_radius(self.object:get_pos(), 50, {"pmb_animals:wolf"}, 2, 1000)) then
+                        return "flee"
+                    end
+                end
                 local dist = pmb_entity_api.get_target_dist(self)
+
+                local tmp_vel = self.object:get_velocity()
+                tmp_vel.y = 0
+                if vector.length(tmp_vel) > 4 then
+                    pmb_entity_api.set_my_animation(self, "run")
+                elseif vector.length(tmp_vel) > 1 then
+                    pmb_entity_api.set_my_animation(self, "walk")
+                else
+                    pmb_entity_api.set_my_animation(self, "idle")
+                end
 
                 if dist and dist > 5 then
                     pmb_entity_api.get_and_follow_target(self, 2.5)
@@ -208,11 +277,11 @@ local wolf = {
 
                 local has_los, pos
                 if self._pmb_target ~= nil then
-                    local p = pmb_entity_api.safe_get_pos(self._pmb_target)
+                    local p = self._pmb_target:get_pos()
                     has_los, pos = minetest.line_of_sight(self.object:get_pos(), p)
                 end
 
-                if (dist and dist > 80 or not has_los) and self._pmb_state_time > 5 then
+                if (dist and dist > 80 or not has_los) and self._pmb_state_time > 9 then
                     self._pmb_target = nil
                     pmb_entity_api.get_target(self)
                 end
@@ -342,6 +411,8 @@ local wolf = {
     _pmb_acceleration = 20,
     _pmb_gravity = 9,
     _pmb_max_health = 20,
+    _pmb_wolf_pack = {},
+    _pmb_wolf_pack_recalc_timer = 0,
     _pmb_hostile = {player=1},
     _pmb_damage_groups = { fleshy = 2, blunt = 0 },
     _animations = {
@@ -354,7 +425,7 @@ local wolf = {
         die = {frames={x=100, y=110}, blend=0.2, loop=false},
     },
     _pmb_wander = 3,
-    _pmb_range = 20,
+    _pmb_range = 30,
 }
 
 
@@ -382,7 +453,7 @@ if pmb_mob_spawn then
         groups = {"hostile", "nature", "pmb_animals_wolf"},
         biomes = {},
         on_spawn = function(self, pos)
-            for i = 0, (math.random(0,3)) do
+            for i = 0, (math.random(0,5)) do
                 local spos = vector.offset(
                     pos,
                     math.random()*2-1,
@@ -416,7 +487,7 @@ if pmb_mob_spawn then
                 if pmb_entity_api.has_mobs_in_radius(pos, 20, {"pmb_animals:wolf"}, 2, 1000) then
                     return false
                 end
-                if pmb_entity_api.has_mobs_in_radius(pos, 250, {"pmb_animals:wolf"}, 0, 1) then
+                if pmb_entity_api.has_mobs_in_radius(pos, 300, {"pmb_animals:wolf"}, 0, 1) then
                     return true
                 end
             end

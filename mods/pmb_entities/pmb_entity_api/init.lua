@@ -182,8 +182,8 @@ function pmb_entity_api.is_valid_target(self, object, targets, get_all)
     return false
 end
 
-function pmb_entity_api.get_target(self, targets, flags)
-    if not flags then flags = {} end
+function pmb_entity_api.get_target(self, targets, flag)
+    if not flag then flag = {} end
     local p = self.object:get_pos()
 
     if not targets then
@@ -203,14 +203,14 @@ function pmb_entity_api.get_target(self, targets, flags)
                 local ent = object:get_luaentity()
                 local op = vector.offset(object:get_pos(), 0, (ent and ent._eye_height) or 1.7, 0)
                 p = vector.offset(p, 0, self._eye_height or 0.9, 0)
-                if flags.no_los or minetest.line_of_sight(p, op) then
+                if flag.no_los or minetest.line_of_sight(p, op) then
                     self._pmb_target = object
                     break
                 end
             end
         end
     end
-    if self._pmb_target then
+    if self._pmb_target and not flag.no_to_pos then
         self._pmb_to_pos = self._pmb_target:get_pos()
         if self._pmb_path_timer and self._pmb_path_timer > 70 then
             self._pmb_path = nil
@@ -329,7 +329,7 @@ function pmb_entity_api.get_path(self, cost)
         self._pmb_path_timer = 70
     end
 
-    if (not self._pmb_path or #self._pmb_path == 0) and self._pmb_path_timer > 70 then
+    if (not self._pmb_path or #self._pmb_path == 0) and self._pmb_path_timer >= 70 then
         if self._pmb_to_pos then
             self._pmb_path = pmb_entity_api.astar(p, self._pmb_to_pos, cost, nil)
             self._pmb_path_timer = 0
