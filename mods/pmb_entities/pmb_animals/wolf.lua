@@ -371,7 +371,10 @@ minetest.register_craftitem("pmb_animals:wolf_spawn",
 })
 
 
+
+
 local _biomes = { ["taiga_tall"]=0.3, ["ruined_valley"]=0.2, ["tundra"]=1, }
+local _nodes = { ["pmb_soil:forest_grass"]=1, ["pmb_soil:forest_grass_1"]=1, ["pmb_soil:forest_grass_2"]=1, }
 
 if pmb_mob_spawn then
     pmb_mob_spawn.register_mob({
@@ -399,7 +402,7 @@ if pmb_mob_spawn then
 
             local spawnable = false
 
-            if (minetest.get_item_group(node_below.name, "forest") > 0) and (math.random() < 0.3) then
+            if (_nodes[node_below.name] ~= nil) and (math.random() < 0.3) then
                 spawnable = true
             end
 
