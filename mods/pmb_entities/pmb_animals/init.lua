@@ -6,3 +6,7 @@ pmb_animals = {}
 
 dofile(mod_path .. DIR_DELIM .. "wolf.lua")
 
+-- set mobcap
+if pmb_mob_spawn and pmb_mob_spawn.cap.nature then
+    pmb_mob_spawn.cap.nature.max = 40
+end

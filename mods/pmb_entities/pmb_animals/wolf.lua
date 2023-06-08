@@ -373,7 +373,7 @@ minetest.register_craftitem("pmb_animals:wolf_spawn",
 
 
 
-local _biomes = { ["taiga_tall"]=0.3, ["ruined_valley"]=0.2, ["tundra"]=1, }
+local _biomes = { ["taiga_tall"]=0.08, ["ruined_valley"]=0.05, ["tundra"]=0.1, }
 local _nodes = { ["pmb_soil:forest_grass"]=1, ["pmb_soil:forest_grass_1"]=1, ["pmb_soil:forest_grass_2"]=1, }
 
 if pmb_mob_spawn then
@@ -393,36 +393,39 @@ if pmb_mob_spawn then
             end
         end,
         can_spawn = function(pos, spawn_info)
-            -- if math.random() > 0.1 then return false end
+            -- do cheap tests first
             if not pmb_dimensions.is_in("overworld", pos) then return false end
             if not pmb_mob_spawn.has_head_room(pos, 2) then return false end
             local node_below = minetest.get_node(vector.offset(
                 pos, 0, -1, 0
             ))
+            -- only spawn under sky
+            if not pmb_mob_spawn.has_natural_light(pos, 9, 15) then return false end
+            -- don't spawn if lights around
+            if pmb_mob_spawn.has_light(pos, 7, 15, 0) then return false end
 
             local spawnable = false
-
-            if (_nodes[node_below.name] ~= nil) and (math.random() < 0.3) then
-                spawnable = true
-            end
-
             if (_biomes[spawn_info.biome_name] ~= nil) and (math.random() < _biomes[spawn_info.biome_name]) then
                 spawnable = true
+            elseif (_nodes[node_below.name] ~= nil) and (math.random() < 0.3) then
+                spawnable = true
             end
 
-            if spawnable and pmb_mob_spawn.has_natural_light(pos, 9, 15) then
-                if pmb_entity_api.has_mobs_in_radius(pos, 150, {"pmb_animals:wolf"}, 0, 4) then
-                    -- minetest.chat_send_all("spawned wolf")
+            -- do expensive tests last
+            if spawnable then
+                if pmb_entity_api.has_mobs_in_radius(pos, 20, {"pmb_animals:wolf"}, 2, 1000) then
+                    return false
+                end
+                if pmb_entity_api.has_mobs_in_radius(pos, 250, {"pmb_animals:wolf"}, 0, 1) then
                     return true
                 end
             end
             return false
         end,
         can_despawn = function(self)
-            if self._age and self._age < 20 then return false end
+            if self._age and self._age < 60 then return false end
             return true
         end,
     })
     pmb_mob_spawn.cap.pmb_animals_wolf.max = 20
-    pmb_mob_spawn.cap.nature.max = 40
 end
