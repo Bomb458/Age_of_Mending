@@ -68,13 +68,15 @@ function world_storage:get_key(domain, key)
     return (self.domain[domain] and self.domain[domain][key])
 end
 
-function world_storage:set_key(domain, key, val)
+function world_storage:set_key(domain, key, val, flags)
+    if not flags then flags = {} end
     if not self.domain[domain] then
         self.domain[domain] = {}
         self.domain_list[domain] = true
         world_storage:set_key("world_storage", "domain_list", self.domain_list)
     end
-    self.domain[domain].time = 5
+
+    self.domain[domain].time = flags.timeout or 5
     self.domain[domain].changes_made = true
 
     self.domain[domain][key] = val
