@@ -23,7 +23,7 @@ local function register_fern(node_name, tiles)
     sunlight_propagates = true,
     selection_box = fern_box,
     groups = { nature = 1, attached_node = 1, item_fern = 1, dig_immediate = 3, flora = 1, },
-    drop = "",
+    drop = pmb_flora.grass_drops,
     tiles = tiles,
     buildable_to = true,
     sounds = pmb_sounds.default_plant(),
