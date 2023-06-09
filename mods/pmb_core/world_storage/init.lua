@@ -28,7 +28,8 @@ world_storage = {
 
 function world_storage:get_file(mode, filename)
     local folder_path = save_path..DIR_DELIM.."pmb_world_storage"
-    local file_path = folder_path..DIR_DELIM..(filename or "world_storage")..".txt"
+    if not filename then minetest.log("error", "World Storage: no filename given when getting file") return false end
+    local file_path = folder_path..DIR_DELIM..(filename)..".txt"
     local file = io.open(file_path, mode)
     if not file then
         minetest.mkdir(folder_path)
@@ -43,11 +44,11 @@ function world_storage:save(domain)
     local datastring = minetest.serialize(self.domain[domain])
     if file then
         file:write(datastring)
-        minetest.log("warning", "saving storage for " .. dump(domain))
+        file:close()
+        minetest.log("action", "saving storage for " .. dump(domain))
     else
         minetest.log("warning", "saving storage failed")
     end
-    file:close()
 end
 
 function world_storage:load(domain)
@@ -61,7 +62,7 @@ function world_storage:load(domain)
     if data then self.domain[domain] = table.copy(data)
     else
         self:save(domain)
-        minetest.log("warning", "CANNOT READ world_storage FILE "..domain)
+        minetest.log("error", "CANNOT READ world_storage FILE "..domain)
     end
 end
 
@@ -84,16 +85,17 @@ function world_storage:set_key(domain, key, val, flags)
 end
 
 
+world_storage:load("world_storage")
+world_storage.domain_list = world_storage:get_key("world_storage", "domain_list")
+
 if backend == "dummy" then
     world_storage.domain = {}
-    world_storage:load("world_storage")
     for i, d in pairs(world_storage.domain_list) do
-        world_storage:save(world_storage.domain_list[i])
+        world_storage:save(i)
     end
 else
-    world_storage:load("world_storage")
     for i, d in pairs(world_storage.domain_list) do
-        world_storage:load(world_storage.domain_list[i])
+        world_storage:load(i)
     end
 end
 
