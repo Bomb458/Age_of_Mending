@@ -21,62 +21,90 @@ local function find_backend()
 end
 local backend = find_backend()
 
-local changes_made = false
 world_storage = {
-    data = {},
-    get_file = function(self, mode)
-        local file = io.open(save_path..DIR_DELIM.."_world_storage.txt", mode)
-        return file
-    end,
-    save = function(self)
-        local file = self:get_file("w")
-        local datastring = minetest.serialize(self.data)
-        changes_made = false
-        file:write(datastring)
-        file:close()
-        minetest.log("action", "saving storage")
-    end,
-    load = function(self)
-        local file = self:get_file("r")
-        if not file then
-            self:save()
-            return
-        end
-        local data = minetest.deserialize(file:read("*a"))
-        file:close()
-        if data then self.data = table.copy(data)
-        else
-            self:save()
-            minetest.log("warning", "CANNOT READ world_storage FILE!")
-        end
-    end,
-    get_key = function(self, key)
-        -- self:load()
-        return self.data[key]
-    end,
-    set_key = function(self, key, val)
-        self.data[key] = val
-        changes_made = true
-        -- self:save()
-    end,
+    domain = {},
+    domain_list = {},
 }
+
+function world_storage:get_file(mode, filename)
+    local folder_path = save_path..DIR_DELIM.."pmb_world_storage"
+    local file_path = folder_path..DIR_DELIM..(filename or "world_storage")..".txt"
+    local file = io.open(file_path, mode)
+    if not file then
+        minetest.mkdir(folder_path)
+        file = io.open(file_path, mode)
+    end
+    return file
+end
+
+function world_storage:save(domain)
+    local file = self:get_file("w", domain)
+    local datastring = minetest.serialize(self.domain[domain])
+    if file then
+        file:write(datastring)
+        minetest.log("warning", "saving storage for " .. domain)
+    else
+        minetest.log("warning", "saving storage failed")
+    end
+    file:close()
+end
+
+function world_storage:load(domain)
+    local file = self:get_file("r", domain)
+    if not file then
+        self:save()
+        return
+    end
+    local data = minetest.deserialize(file:read("*a"))
+    file:close()
+    if data then self.domain[domain] = table.copy(data)
+    else
+        self:save(domain)
+        minetest.log("warning", "CANNOT READ world_storage FILE "..domain)
+    end
+end
+
+function world_storage:get_key(domain, key)
+    return (self.domain[domain] and self.domain[domain][key])
+end
+
+function world_storage:set_key(domain, key, val)
+    if not self.domain[domain] then
+        self.domain[domain] = {}
+        self.domain_list[domain] = true
+        world_storage:set_key("world_storage", "domain_list", self.domain_list)
+    end
+    self.domain[domain].time = 5
+    self.domain[domain].changes_made = true
+
+    self.domain[domain][key] = val
+end
+
+
 if backend == "dummy" then
-    world_storage.data = {}
-    world_storage:save()
+    world_storage.domain = {}
+    world_storage:load("world_storage")
+    for i, d in pairs(world_storage.domain_list) do
+        world_storage:save(world_storage.domain_list[i])
+    end
 else
-    world_storage:load()
+    world_storage:load("world_storage")
+    for i, d in pairs(world_storage.domain_list) do
+        world_storage:load(world_storage.domain_list[i])
+    end
 end
 
 local timer = 0
 minetest.register_globalstep(function(dtime)
-    if not changes_made then return end
-    if timer < 5 then timer = timer + dtime return
-    else timer = 0 end
-    world_storage:save()
-end)
-
-world_storage:set_key("yay", 2987)
-
-minetest.register_on_leaveplayer(function(ObjectRef, timed_out)
-    world_storage:save()
+    for d, val in pairs(world_storage.domain) do
+        if world_storage.domain[d].changes_made then
+            if world_storage.domain[d].time > 0 then
+                world_storage.domain[d].time = world_storage.domain[d].time - dtime
+            else
+                world_storage.domain[d].changes_made = false
+                world_storage.domain[d].time = 0
+                world_storage:save(d)
+            end
+        end
+    end
 end)
