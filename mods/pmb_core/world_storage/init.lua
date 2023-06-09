@@ -53,7 +53,7 @@ end
 function world_storage:load(domain)
     local file = self:get_file("r", domain)
     if not file then
-        self:save()
+        self:save(domain)
         return
     end
     local data = minetest.deserialize(file:read("*a"))
