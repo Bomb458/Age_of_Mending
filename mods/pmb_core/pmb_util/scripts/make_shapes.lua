@@ -39,6 +39,7 @@ function pmb_util.register_slab(node_name, flags)
     elseif not flags.no_world_align then
         def.tiles = texture_align_world(def.tiles)
     end
+    def.use_texture_alpha = "clip"
     def.node_box = {
         type = "fixed",
         fixed = slab_box
@@ -103,6 +104,7 @@ function pmb_util.register_stair(node_name, flags)
     else
         def.tiles = texture_align_world(def.tiles)
     end
+    def.use_texture_alpha = "clip"
     def.node_box = {
         type = "fixed",
         fixed = stair_box
@@ -151,10 +153,11 @@ function pmb_util.register_quarter(node_name, flags)
     def.paramtype2 = "facedir"
     if flags.drop then def.drop = flags.drop end
     if flags.offset_textures == true then
-        def.tiles[3] = "[combine:16x16:0,8="..def.tiles[3]
+        def.tiles[3] = {name="[combine:16x16:0,8="..def.tiles[3]}
     else
         def.tiles = texture_align_world(def.tiles)
     end
+    def.use_texture_alpha = "clip"
     def.node_box = {
         type = "fixed",
         fixed = quarter_box
@@ -200,6 +203,7 @@ function pmb_util.register_post(node_name, flags)
         type = "fixed",
         fixed = post_box
     }
+    def.use_texture_alpha = "clip"
     def.on_place = function(itemstack, placer, pointed_thing)
         return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_facedir=true})
     end
