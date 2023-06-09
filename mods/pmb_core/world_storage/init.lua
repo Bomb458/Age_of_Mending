@@ -38,11 +38,12 @@ function world_storage:get_file(mode, filename)
 end
 
 function world_storage:save(domain)
+    if not domain then return end
     local file = self:get_file("w", domain)
     local datastring = minetest.serialize(self.domain[domain])
     if file then
         file:write(datastring)
-        minetest.log("warning", "saving storage for " .. domain)
+        minetest.log("warning", "saving storage for " .. dump(domain))
     else
         minetest.log("warning", "saving storage failed")
     end
