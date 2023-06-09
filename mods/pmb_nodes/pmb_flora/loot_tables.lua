@@ -3,11 +3,11 @@ pmb_flora.grass_drops = {
     items = {
         {
             items = {'pmb_flora:flax_seeds 1'},
-            rarity = 18
+            rarity = 32
         },
         {
             items = {'pmb_flora:potato_seeds 1'},
-            rarity = 18
+            rarity = 32
         },
     },
 }
