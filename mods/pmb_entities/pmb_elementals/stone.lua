@@ -37,20 +37,20 @@ minetest.register_entity("pmb_elementals:stone", {
                 items = {"pmb_items:copper_nugget"},
             },
             {
-                rarity = 3,
-                items = {"pmb_items:iron_nugget"},
+                rarity = 2,
+                items = {"pmb_elementals:elemental_core_stone"},
             },
             {
                 rarity = 3,
                 items = {"pmb_items:tin_nugget"},
             },
             {
-                rarity = 1,
+                rarity = 2,
                 items = {"pmb_stone:cobble"},
             },
             {
                 rarity = 2,
-                items = {"pmb_stone:cobble"},
+                items = {"pmb_stone:cobble 2"},
             },
         }
     },

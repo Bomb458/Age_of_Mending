@@ -60,22 +60,29 @@ local wolf = {
         max_items = 2,
         items = {
             {
-                rarity = 4,
-                items = {"pmb_stone:cobble"},
+                rarity = 8,
+                items = {"pmb_animals:wolf_fang"},
+            },
+            {
+                rarity = 1,
+                items = {"pmb_animals:animal_meat"},
+            },
+            {
+                rarity = 2,
+                items = {"pmb_animals:wolf_pelt"},
             },
         }
     },
     on_death = function(self, killer)
-        if killer then
-            -- pmb_entity_api.do_drops(self)
-        end
+        -- if killer then
+        -- end
     end,
 
     _states = {
         on_step = function(self, dtime, moveresult)
             pmb_entity_api.test_fall_damage(self, dtime, false)
             if not self.object:get_pos() then
-                return "die"
+                return "death"
             end
             if self._pmb_target then
                 self._pmb_speed = 7
@@ -360,9 +367,10 @@ local wolf = {
                 end
             end,
         },
-        die = {
-            animation = "die",
+        death = {
+            animation = "death",
             on_state_start = function(self)
+                pmb_entity_api.do_drops(self)
             end,
             step = function(self, dtime, moveresult)
                 pmb_entity_api.decelerate(self, 0.2)
@@ -394,7 +402,7 @@ local wolf = {
             end
             local hp = self.object:get_hp() - damage
             if hp <= 0 then
-                pmb_entity_api.set_state(self, "die")
+                pmb_entity_api.set_state(self, "death")
                 self.object:set_hp(self._pmb_max_health)
                 self.object:set_armor_groups({fleshy=0})
                 return true
@@ -422,7 +430,7 @@ local wolf = {
         lunge = {frames={x=40, y=54}, blend=0.1},
         pre_lunge = {frames={x=60, y=70}, blend=0.1},
         sit = {frames={x=80, y=90}, blend=0.4},
-        die = {frames={x=100, y=110}, blend=0.2, loop=false},
+        death = {frames={x=100, y=110}, blend=0.2, loop=false},
     },
     _pmb_wander = 3,
     _pmb_range = 30,

@@ -33,10 +33,14 @@ minetest.register_entity("pmb_elementals:magma", {
 
 
     _drop = {
-        max_items = 5,
+        max_items = 8,
         items = {
             {
-                rarity = 3,
+                rarity = 2,
+                items = {"pmb_elementals:elemental_core_magma"},
+            },
+            {
+                rarity = 5,
                 items = {"pmb_underworld:lava_coral"},
             },
             {
@@ -60,7 +64,7 @@ minetest.register_entity("pmb_elementals:magma", {
                 items = {"pmb_underworld:cortite"},
             },
             {
-                rarity = 100,
+                rarity = 50,
                 items = {"pmb_underworld:mythril"},
             },
         }

@@ -6,6 +6,7 @@ local S = minetest.get_translator(mod_name)
 pmb_elemental = {}
 
 
+dofile(mod_path .. DIR_DELIM .. "items.lua")
 dofile(mod_path .. DIR_DELIM .. "effects.lua")
 
 dofile(mod_path .. DIR_DELIM .. "stone.lua")
