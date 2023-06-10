@@ -30,6 +30,7 @@ function world_storage:get_file(mode, filename)
     local folder_path = save_path..DIR_DELIM.."pmb_world_storage"
     if not filename then minetest.log("error", "World Storage: no filename given when getting file") return false end
     local file_path = folder_path..DIR_DELIM..(filename)..".txt"
+
     local file = io.open(file_path, mode)
     if not file then
         minetest.mkdir(folder_path)
@@ -61,8 +62,12 @@ function world_storage:load(domain)
     file:close()
     if data then self.domain[domain] = table.copy(data)
     else
-        self:save(domain)
-        minetest.log("error", "CANNOT READ world_storage FILE "..domain)
+        -- self:save(domain)
+        minetest.log("warning", "CANNOT READ world_storage FILE: "..dump(domain)..". This file will no longer be tracked.\
+        \nSet a key with this domain in order to start tracking again")
+        -- remove it from the list too
+        world_storage.domain_list[domain] = nil
+        world_storage:set_key("world_storage", "domain_list", self.domain_list, {timeout = 1})
     end
 end
 
@@ -78,7 +83,10 @@ function world_storage:set_key(domain, key, val, flags)
         world_storage:set_key("world_storage", "domain_list", self.domain_list)
     end
 
-    self.domain[domain].time = flags.timeout or 5
+    -- don't increase the time
+    if (not self.domain[domain].time) or self.domain[domain].time > (flags.timeout or 10) then
+        self.domain[domain].time = flags.timeout or 10
+    end
     self.domain[domain].changes_made = true
 
     self.domain[domain][key] = val
@@ -99,17 +107,14 @@ else
     end
 end
 
-local timer = 0
 minetest.register_globalstep(function(dtime)
     for d, val in pairs(world_storage.domain) do
-        if world_storage.domain[d].changes_made then
-            if world_storage.domain[d].time > 0 then
-                world_storage.domain[d].time = world_storage.domain[d].time - dtime
-            else
-                world_storage.domain[d].changes_made = false
-                world_storage.domain[d].time = 0
-                world_storage:save(d)
-            end
+        if world_storage.domain[d].time > 0 then
+            world_storage.domain[d].time = world_storage.domain[d].time - dtime
+        elseif world_storage.domain[d].changes_made then
+            world_storage.domain[d].changes_made = false
+            world_storage.domain[d].time = 10
+            world_storage:save(d)
         end
     end
 end)
