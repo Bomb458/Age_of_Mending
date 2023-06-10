@@ -48,7 +48,7 @@ function world_storage:save(domain)
         file:close()
         minetest.log("action", "saving storage for " .. dump(domain))
     else
-        minetest.log("warning", "saving storage failed")
+        minetest.log("warning", "saving storage failed for " .. dump(domain))
     end
 end
 
@@ -60,11 +60,12 @@ function world_storage:load(domain)
     end
     local data = minetest.deserialize(file:read("*a"))
     file:close()
-    if data then self.domain[domain] = table.copy(data)
+    if data then
+        self.domain[domain] = table.copy(data)
     else
         -- self:save(domain)
         minetest.log("warning", "CANNOT READ world_storage FILE: "..dump(domain)..". This file will no longer be tracked.\
-        \nSet a key with this domain in order to start tracking again")
+        Set a key with this domain in order to start tracking again")
         -- remove it from the list too
         world_storage.domain_list[domain] = nil
         world_storage:set_key("world_storage", "domain_list", self.domain_list, {timeout = 1})
@@ -80,7 +81,7 @@ function world_storage:set_key(domain, key, val, flags)
     if not self.domain[domain] then
         self.domain[domain] = {}
         self.domain_list[domain] = true
-        world_storage:set_key("world_storage", "domain_list", self.domain_list)
+        world_storage:set_key("world_storage", "domain_list", self.domain_list, {timeout = 1})
     end
 
     -- don't increase the time
@@ -94,11 +95,12 @@ end
 
 
 world_storage:load("world_storage")
-world_storage.domain_list = world_storage:get_key("world_storage", "domain_list")
+world_storage.domain_list = world_storage:get_key("world_storage", "domain_list") or {}
 
 if backend == "dummy" then
     world_storage.domain = {}
     for i, d in pairs(world_storage.domain_list) do
+        world_storage.domain[i] = {time=1}
         world_storage:save(i)
     end
 else
@@ -109,7 +111,7 @@ end
 
 minetest.register_globalstep(function(dtime)
     for d, val in pairs(world_storage.domain) do
-        if world_storage.domain[d].time > 0 then
+        if world_storage.domain[d].time and world_storage.domain[d].time > 0 then
             world_storage.domain[d].time = world_storage.domain[d].time - dtime
         elseif world_storage.domain[d].changes_made then
             world_storage.domain[d].changes_made = false
