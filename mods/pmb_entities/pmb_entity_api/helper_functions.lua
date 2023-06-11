@@ -167,7 +167,8 @@ function pmb_entity_api.get_target_dist(self)
     return (vector.distance(self.object:get_pos(), self._pmb_target:get_pos()))
 end
 
-function pmb_entity_api.check_jump(self, strength)
+function pmb_entity_api.check_jump(self, strength, flags)
+    if not flags then flags = {} end
     if self._pmb_jump_cooldown == nil then
         self._pmb_jump_cooldown = 0
     elseif self._pmb_jump_cooldown > 0 then
@@ -177,7 +178,13 @@ function pmb_entity_api.check_jump(self, strength)
     local pos = self.object:get_pos()
     local floor = vector.offset(pos, 0, -0.6, 0)
     if not minetest.registered_nodes[minetest.get_node(floor).name].walkable then return false end
-    local dir = vector.multiply(minetest.yaw_to_dir(self.object:get_yaw()), 0.7)
+    -- local dir = vector.multiply(minetest.yaw_to_dir(self.object:get_yaw()), 0.7)
+    local dir = self.object:get_velocity()
+    dir.y = 0
+    dir = vector.multiply(dir, flags.look_ahead_multiplier or 0.4)
+    local look_dir = vector.multiply(minetest.yaw_to_dir(self.object:get_yaw()), 0.7)
+    dir = vector.add(look_dir, dir)
+
     local in_front = vector.add(pos, dir)
     local in_front_above = vector.add(pos, vector.offset(dir, 0, 1, 0))
     in_front = minetest.registered_nodes[minetest.get_node(in_front).name]
@@ -209,7 +216,7 @@ function pmb_entity_api.get_objects_of_type(position, distance, object_list)
     local ret_list = {}
     for _, object in ipairs(minetest.get_objects_inside_radius(position, distance)) do
         local luaent = object:get_luaentity()
-        if (object_list[object.name] ~= nil) then
+        if luaent and luaent._name and (object_list[luaent._name] ~= nil) then
             ret_list[#ret_list+1] = object
         end
     end
@@ -223,21 +230,28 @@ function pmb_entity_api.run_from(self, from_pos, flag)
         local dir = vector.normalize(vector.subtract(from_pos, pos))
         pos = vector.add(pos, vector.multiply(dir, -(flag.distance or 30)))
         self._pmb_to_pos = pos
-        -- minetest.chat_send_all("blah "..dump(pos))
     end
     pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
     pmb_entity_api.do_path(self)
 end
 
-function pmb_entity_api.get_and_follow_target(self, velocity_factor)
+function pmb_entity_api.get_and_follow_target(self, velocity_factor, flags)
+    if not flags then flags = {} end
     if not velocity_factor then velocity_factor = 0 end
 
     if not self._pmb_target then
         pmb_entity_api.get_target(self)
+        if not self._pmb_target then return end
     end
 
-    if self._pmb_target and not self._pmb_to_pos then
-        local tpos = self._pmb_target:get_pos()
+    local tpos = self._pmb_target:get_pos()
+    local refresh = flags.force_update or false
+    if (not refresh) and (self._pmb_to_pos and math.random() < (flags.chance_to_refresh or 0.02)
+    and vector.distance(tpos, self._pmb_to_pos) > (flags.distance_to_refresh or 3)) then
+        refresh = true
+    end
+
+    if self._pmb_target and refresh or (not self._pmb_to_pos) then
         -- anticipate movement
         if velocity_factor > 0 then
             local target_vel
