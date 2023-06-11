@@ -4,15 +4,6 @@ local S = minetest.get_translator(mod_name)
 
 
 
-function pmb_animals.do_sound(self, name, gain)
-    minetest.sound_play(("pmb_animals_"..name), {
-        gain = gain or 1,
-        pos = self.object:get_pos(),
-        object = self.object,
-        pitch = (math.random()*0.2) + 0.9
-    })
-end
-
 local function alert_nearby_wolves(self, dist)
     if not dist then dist = 30 end
     local nearby_objects = minetest.get_objects_inside_radius(self.object:get_pos(), dist)
@@ -43,7 +34,7 @@ local wolf = {
     initial_properties = {
         visual = "mesh",
         mesh = "wolf.b3d",
-        textures = {"wolf.png"},
+        textures = {"pmb_wolf.png"},
         use_texture_alpha = false,
         stepheight = 0.5,
         hp_max = 20,
@@ -483,7 +474,7 @@ minetest.register_entity("pmb_animals:wolf", wolf)
 minetest.register_craftitem("pmb_animals:wolf_spawn",
 {
     description = "Wolf spawn egg",
-    inventory_image = "wolf.png",
+    inventory_image = "pmb_wolf.png",
     on_place = function(itemstack, placer, pointed_thing)
         local ent = minetest.add_entity(vector.offset(minetest.get_pointed_thing_position(pointed_thing), 0, 1, 0), "pmb_animals:wolf")
     end,
