@@ -148,9 +148,8 @@ function pmb_entity_api.find_ground_at(pos, max_search)
 end
 
 function pmb_entity_api.find_roam_target(self, distance)
-    local pos = self.object:get_pos()
-    local target = vector.offset(pos, math.random()*distance, 5, math.random()*distance)
-    target = pmb_entity_api.find_ground_at(target)
+    local target_pos = vector.offset(self.object:get_pos(), math.random()*distance, 5, math.random()*distance)
+    local target = pmb_entity_api.find_ground_at(target_pos)
     if not target then return false end
     self._pmb_to_pos = target
     pmb_entity_api.get_path(self)
