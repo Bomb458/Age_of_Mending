@@ -138,6 +138,7 @@ function pmb_entity_api.has_mobs_in_radius(pos, radius, names, min, max)
 end
 
 function pmb_entity_api.find_ground_at(pos, max_search)
+    if not pos then return false end
     for i=0, max_search or 20 do
         local p = vector.offset(pos, 0, -i, 0)
         if minetest.registered_nodes[minetest.get_node(p).name].walkable then
@@ -222,14 +223,62 @@ function pmb_entity_api.get_objects_of_type(position, distance, object_list)
     return ret_list
 end
 
+function pmb_entity_api.float_in_liquids(self, power, flags)
+    if not flags then flags = {} end
+    local pos = self.object:get_pos()
+    if flags.offset then
+        pos = vector.add(pos, flags.offset)
+    end
+
+    local cur_node = minetest.get_node(pos)
+    local below_node = minetest.get_node(vector.offset(pos, 0, -0.3, 0))
+    local in_water = (minetest.get_item_group(cur_node.name, "liquid") ~= 0)
+    local above_water = (minetest.get_item_group(below_node.name, "liquid") ~= 0)
+    if not in_water and not above_water then return end
+
+    local vel = self.object:get_velocity()
+
+    if in_water then
+        vel = vector.multiply(vel, flags.damping or 0.8)
+        vel.y = vel.y + (power)
+        self.object:set_velocity(vel)
+        return true
+    elseif above_water then
+        vel = vector.multiply(vel, flags.damping or 0.8)
+        self.object:set_velocity(vel)
+        return true
+    end
+end
+
+function pmb_entity_api.apply_gravity(self, dtime, flags)
+    if not flags then flags = {} end
+    local gravity = 9.8
+    if self._pmb_gravity then gravity = self._pmb_gravity end
+
+    local last_vel = self.object:get_velocity()
+    if not last_vel then return end
+    self.object:set_velocity(vector.offset(last_vel, 0, -gravity * dtime, 0))
+end
+
 function pmb_entity_api.run_from(self, from_pos, flag)
     if flag == nil then flag = {} end
     if not self._pmb_to_pos then
         local pos = self.object:get_pos()
         local dir = vector.normalize(vector.subtract(from_pos, pos))
         pos = vector.add(pos, vector.multiply(dir, -(flag.distance or 30)))
-        self._pmb_to_pos = pos
+
+        local ground = pmb_entity_api.find_ground_at(pos, 10) or pos
+
+        local node = minetest.get_node(ground)
+        if flag.allow_liquids or minetest.get_item_group(node.name, "liquid") ~= 0 then
+            pos = vector.add(pos, vector.multiply(dir, (flag.distance or 10)))
+            ground = pmb_entity_api.find_ground_at(pos, 10) or pos
+        end
+
+        self._pmb_to_pos = ground
     end
+
+
     pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
     pmb_entity_api.do_path(self)
 end

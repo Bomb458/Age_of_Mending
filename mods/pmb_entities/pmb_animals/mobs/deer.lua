@@ -70,6 +70,13 @@ local deer = {
                 self._pmb_deer_pack_recalc_timer = math.random() + 1
                 self:_get_deer_pack()
             end
+
+            if self._state ~= "death" then
+                local in_or_above_water = pmb_entity_api.float_in_liquids(self, dtime * 20, {offset=vector.new(0, 1.2, 0)})
+                if not in_or_above_water then
+                    pmb_entity_api.apply_gravity(self, dtime)
+                end
+            end
         end,
         idle = {
             animation = "idle",
@@ -287,8 +294,8 @@ minetest.register_craftitem("pmb_animals:deer_spawn",
 
 
 
-local _biomes = { ["taiga_tall"]=0.08, ["ruined_valley"]=0.05, ["tundra"]=0.1, }
-local _nodes = { ["pmb_soil:forest_grass"]=1, ["pmb_soil:forest_grass_1"]=1, ["pmb_soil:forest_grass_2"]=1, }
+local _biomes = { ["ash_forest_dense"]=0.08, ["ash_forest"]=0.05, ["taiga_tall_dense"]=0.1, }
+local _nodes = { ["pmb_soil:forest_dirt"]=1, ["pmb_soil:forest_grass_1"]=1, ["pmb_soil:forest_grass_2"]=1, }
 
 if pmb_mob_spawn then
     pmb_mob_spawn.register_mob({

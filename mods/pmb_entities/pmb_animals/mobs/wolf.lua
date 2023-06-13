@@ -95,6 +95,13 @@ local wolf = {
                 self._pmb_wolf_pack_recalc_timer = math.random() + 1
                 self:_get_wolf_pack()
             end
+
+            if self._state ~= "death" then
+                local in_or_above_water = pmb_entity_api.float_in_liquids(self, dtime * 20, {offset=vector.new(0, 1.2, 0)})
+                if not in_or_above_water then
+                    pmb_entity_api.apply_gravity(self, dtime)
+                end
+            end
         end,
         idle = {
             animation = "idle",

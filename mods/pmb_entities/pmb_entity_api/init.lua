@@ -399,10 +399,10 @@ function pmb_entity_api.do_states()
             pmb_entity_api.set_state(self, new_state)
         end
 
-        local last_vel = self.object:get_velocity()
-        if self._pmb_gravity == nil then self._pmb_gravity = 9 end
-        if not last_vel then return end
-        self.object:set_velocity(vector.offset(last_vel, 0, -self._pmb_gravity * dtime, 0))
+        -- local last_vel = self.object:get_velocity()
+        -- if self._pmb_gravity == nil then self._pmb_gravity = 9.8 end
+        -- if not last_vel then return end
+        -- self.object:set_velocity(vector.offset(last_vel, 0, -self._pmb_gravity * dtime, 0))
     end
 end
 

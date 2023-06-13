@@ -61,6 +61,14 @@ minetest.register_entity("pmb_elementals:stone", {
     end,
 
     _states = {
+        on_step = function (self, dtime, moveresult)
+            if self._state ~= "death" then
+                local in_or_above_water = pmb_entity_api.float_in_liquids(self, dtime * 20, {offset=vector.new(0, 1.2, 0)})
+                if not in_or_above_water then
+                    pmb_entity_api.apply_gravity(self, dtime)
+                end
+            end
+        end,
         idle = {
             animation = "idle",
             step = function(self, dtime, moveresult)
