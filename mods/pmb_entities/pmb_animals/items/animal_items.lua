@@ -22,7 +22,7 @@ pmb_cooking.register_cooking({
   input_count = 1,
   output_count = 1,
   cook_time = 4,
-  groups = {"cooker_boil"},
+  groups = {"cooker_boil", "cooker_spit"},
 })
 
 
