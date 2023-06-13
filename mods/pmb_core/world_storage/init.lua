@@ -73,7 +73,11 @@ function world_storage:load(domain)
 end
 
 function world_storage:get_key(domain, key)
-    return (self.domain[domain] and self.domain[domain][key])
+    if self.domain[domain] then
+        return self.domain[domain][key]
+    else
+        return false
+    end
 end
 
 function world_storage:set_key(domain, key, val, flags)
