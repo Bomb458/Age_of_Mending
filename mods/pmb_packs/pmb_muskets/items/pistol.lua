@@ -147,7 +147,7 @@ end
 
 pmb_muskets.register_musket_reloader({
     name = "pmb_muskets:pistol",
-    time = 4 * pmb_muskets.reload_time_mult,
+    time = 4,
     loaded = "pmb_muskets:pistol_loaded",
     on_load = on_load,
     on_step = nil,

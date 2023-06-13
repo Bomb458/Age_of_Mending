@@ -151,7 +151,7 @@ end
 
 pmb_muskets.register_musket_reloader({
     name = "pmb_muskets:rifle",
-    time = 5 * pmb_muskets.reload_time_mult,
+    time = 5,
     loaded = "pmb_muskets:rifle_loaded",
     on_load = on_load,
     on_step = function(player, dtime, itemstack)

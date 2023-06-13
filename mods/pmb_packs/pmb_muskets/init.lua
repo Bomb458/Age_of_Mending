@@ -2,11 +2,10 @@
 local mod_name = minetest.get_current_modname()
 local mod_path = minetest.get_modpath(mod_name)
 
-pmb_muskets = {
-    reload_time_mult = 1,
-}
+pmb_muskets = {}
 
-pmb_muskets.reload_time_mult = tonumber(minetest.settings:get("pmb_muskets_reload_time") or 1)
+if not world_setting.get("pmb_muskets_reload_time_mult") then
+    world_setting.set("pmb_muskets_reload_time_mult", 1) end
 
 dofile(mod_path .. DIR_DELIM .. "reloader.lua")
 dofile(mod_path .. DIR_DELIM .. "system.lua")
