@@ -47,7 +47,7 @@ function pmb_muskets.reload_musket(itemstack, dtime, player)
     local boost = 1
     if ct and ct.ctrl.sneak then boost = reloader.sneak_boost end
     if ct and ct.is_sprinting then boost = boost * reloader.sprint_boost end
-    local setting = world_setting.get("pmb_muskets_reload_time_mult")
+    local setting = world_storage:get_key("world_setting", "pmb_muskets_reload_time_mult")
     wear = math.max(wear - (wear_take*boost*setting), 0)
     if wear <= 0 then
         if reloader.loaded ~= nil then
