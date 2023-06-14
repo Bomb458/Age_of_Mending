@@ -51,12 +51,12 @@ function pmb_node_update.update_node_propagate(pos, cause, user, count, delay, p
   for i=0, #adjacent do
     local p = adjacent[(i + offset) % 6]
     local v = vector.add(pos, p)
-    if (not last_pos) or v ~= last_pos then
+    if (not last_pos) or not vector.equals(v, last_pos) then
       -- the first update should be instant, and if you set the delay to 0 then
       if count == 0 or delay == 0 then
         pmb_node_update.update_node(v, cause, user, count-1, delay, payload, pos)
       else
-        minetest.after(delay, pmb_node_update.update_node, v, cause, user, count+1, delay, payload, pos)
+        minetest.after(delay, pmb_node_update.update_node, v, cause, user, count-1, delay, payload, pos)
       end
     end
   end
@@ -84,7 +84,7 @@ function pmb_node_update.update_node(pos, cause, user, count, delay, payload, la
     end
 
     if updated then
-      pmb_node_update.update_node_propagate(pos, cause, user, count-1, delay, payload, last_pos)
+      pmb_node_update.update_node_propagate(pos, cause, user, count, delay, payload, last_pos)
       return true
     end
   end

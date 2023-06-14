@@ -1,4 +1,5 @@
 local mod_name = minetest.get_current_modname()
+local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
 local can_tree_fell = minetest.settings:get_bool("pmb_tree_fell") or false
@@ -274,3 +275,5 @@ minetest.register_node('pmb_wood:hot_coals', {
     nt:start(math.random(5, 60))
   end,
 })
+
+dofile(mod_path .. DIR_DELIM .. "scaffolding.lua")
