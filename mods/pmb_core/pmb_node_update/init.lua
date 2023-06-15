@@ -15,6 +15,9 @@ local function reset_calls(dtime)
   -- if calls ~= 0 then
   --   minetest.log(calls)
   -- end
+  if calls > call_limit then
+    minetest.log("WARNING! TOO MANY NODE UPDATES ARE HAPPENING.")
+  end
   calls = 0
 end
 
@@ -38,7 +41,6 @@ function pmb_node_update.update_node_propagate(pos, cause, user, count, delay, p
   -- only allow a certain limit on total updates per server step
   calls = calls + 1
   if calls > call_limit then
-    minetest.log("WARNING! TOO MANY NODE UPDATES ARE HAPPENING.")
     return false end
 
   -- only allow 15 recursions per update
