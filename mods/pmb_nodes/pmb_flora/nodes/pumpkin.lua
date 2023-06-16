@@ -259,6 +259,7 @@ minetest.register_node("pmb_flora:pumpkin_seeds", {
         "pmb_pumpkin_plant.png",
     },
     inventory_image = "pmb_pumpkin_seed.png",
+    wield_image = "pmb_pumpkin_seed.png",
     backface_culling = true,
     use_texture_alpha = "clip",
     sounds = pmb_sounds.default_wood(),
