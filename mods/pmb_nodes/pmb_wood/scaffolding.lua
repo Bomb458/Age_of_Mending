@@ -8,7 +8,7 @@ local box = {
             8/16, 8/16, 8/16, -8/16, 7/16, -8/16,
         },
         {
-            8/16, 7/16, 8/16, -8/16, -8/16, -8/16,
+            8/16, 1/16, 8/16, -8/16, -8/16, -8/16,
         },
     }
 }
@@ -29,21 +29,20 @@ minetest.register_node("pmb_wood:scaffolding", {
     description = pmb_util.desc(S("scaffolding"), "grey"),
     _tt_long_desc = S("Normal scaffolding, inconspicuously made of sand"),
     groups = { item_scaffolding = 1, dig_immediate = 3, solid = 1, scaffolding = 1 },
-    drawtype = "nodebox",
-    node_box = box,
-    sunlight_propagates = true,
-    paramtype = "light",
+    paramtype2 = "4dir",
     tiles = {
         "pmb_scaffolding_top.png",
-        "pmb_scaffolding_top.png",
+        "pmb_scaffolding_side.png",
         "pmb_scaffolding_side.png",
     },
-    backface_culling = false,
-    use_texture_alpha = "clip",
+    backface_culling = true,
+    use_texture_alpha = "opaque",
     sounds = pmb_sounds.default_wood(),
     on_place = function(itemstack, placer, pointed_thing)
         local below_pos = placer:get_pos()
         below_pos.y = below_pos.y - 1
+
+        local facedir = minetest.dir_to_fourdir((minetest.is_player(placer) and placer:get_look_dir()) or vector.new(0,0,0))
 
         local should_place_normally = false
         if not (pointed_thing.above.y >= pointed_thing.under.y + 1) then
@@ -52,10 +51,11 @@ minetest.register_node("pmb_wood:scaffolding", {
         if not should_place_normally then
             local ctrl = (minetest.is_player(placer) and placer:get_player_control()) or {}
             local node_under = minetest.get_node(pointed_thing.under)
-            should_place_normally = should_place_normally or (ctrl.sneak) or node_under.name ~= "pmb_wood:scaffolding"
+            should_place_normally = should_place_normally or (not ctrl.aux1) or node_under.name ~= "pmb_wood:scaffolding"
         end
         if should_place_normally then
-            return minetest.item_place(itemstack, placer, pointed_thing)
+            local ret = minetest.rotate_and_place(itemstack, placer, pointed_thing, {force_floor=true})
+            return ret
         end
 
         local dir = placer:get_look_dir()
@@ -69,22 +69,25 @@ minetest.register_node("pmb_wood:scaffolding", {
             if minetest.registered_nodes[node.name].buildable_to then
                 minetest.dig_node(to_pos)
                 minetest.set_node(to_pos, {name=itemstack:get_name()})
+                local n = minetest.get_node(to_pos)
+                n.param2 = facedir
+                minetest.set_node(to_pos, n)
                 itemstack:take_item()
                 return itemstack
             end
         end
     end,
-    on_punch = function (pos, node, puncher, pointed_thing)
-        local ctrl = (minetest.is_player(puncher) and puncher:get_player_control()) or {}
-        if ctrl.sneak then
-            if pmb_node_update then
-                pmb_node_update.update_node_propagate(pos, "scaffold_collapse", puncher, 30)
-            end
-        end
-    end,
-    _on_node_update = function(pos, cause, user, count, payload)
-        return scaffold_collapse(pos, cause, user, count, payload)
-    end,
+    -- on_punch = function (pos, node, puncher, pointed_thing)
+    --     local ctrl = (minetest.is_player(puncher) and puncher:get_player_control()) or {}
+    --     if ctrl.sneak then
+    --         if pmb_node_update then
+    --             pmb_node_update.update_node_propagate(pos, "scaffold_collapse", puncher, 30)
+    --         end
+    --     end
+    -- end,
+    -- _on_node_update = function(pos, cause, user, count, payload)
+    --     return scaffold_collapse(pos, cause, user, count, payload)
+    -- end,
 })
 if true then
     local s = "pmb_items:stick"
