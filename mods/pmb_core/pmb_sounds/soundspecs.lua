@@ -11,7 +11,7 @@ function pmb_sounds.default()
 end
 function pmb_sounds.default_stone()
   return {
-    footstep =  {name = "pmb_stone_step", gain = pmb_sounds.tag("footstep", 0.9), pitch = 1.2},
+    footstep =  {name = "pmb_stone_step", gain = pmb_sounds.tag("footstep", 0.9), pitch = 1.0},
     dig =       {name = "pmb_stone_dig", gain = 1},
     dug =       {name = "pmb_stone_dug", gain = 1},
     place =     {name = "pmb_stone_place", gain = 1},}
