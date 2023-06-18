@@ -295,12 +295,12 @@ minetest.register_craftitem("pmb_animals:deer_spawn",
 
 
 local _biomes = { ["ash_forest_dense"]=0.08, ["ash_forest"]=0.05, ["taiga_tall_dense"]=0.1, }
-local _nodes = { ["pmb_soil:forest_dirt"]=1, ["pmb_soil:forest_grass_1"]=1, ["pmb_soil:forest_grass_2"]=1, }
+local _nodes = { ["pmb_soil:forest_dirt"]=0.05, ["pmb_soil:forest_grass_1"]=0.2, ["pmb_soil:forest_grass_2"]=0.3, }
 
 if pmb_mob_spawn then
     pmb_mob_spawn.register_mob({
         name = "pmb_animals:deer",
-        groups = {"hostile", "nature", "pmb_animals_deer"},
+        groups = {"passive", "nature", "pmb_animals_deer"},
         biomes = {},
         on_spawn = function(self, pos)
             for i = 0, (math.random(1,3)) do
@@ -317,28 +317,28 @@ if pmb_mob_spawn then
         can_spawn = function(pos, spawn_info)
             -- do cheap tests first
             if not pmb_dimensions.is_in("overworld", pos) then return false end
-            if not pmb_mob_spawn.has_head_room(pos, 2) then return false end
+            if not pmb_mob_spawn.has_head_room(pos, 1) then return false end
             local node_below = minetest.get_node(vector.offset(
                 pos, 0, -1, 0
             ))
             -- only spawn under sky
             if not pmb_mob_spawn.has_natural_light(pos, 9, 15) then return false end
-            -- don't spawn if lights around
+            -- don't spawn if artificial lights around
             if pmb_mob_spawn.has_light(pos, 7, 15, 0) then return false end
 
             local spawnable = false
             if (_biomes[spawn_info.biome_name] ~= nil) and (math.random() < _biomes[spawn_info.biome_name]) then
                 spawnable = true
-            elseif (_nodes[node_below.name] ~= nil) and (math.random() < 0.3) then
+            elseif (_nodes[node_below.name] ~= nil) and (math.random() < _nodes[node_below.name]) then
                 spawnable = true
             end
 
             -- do expensive tests last
             if spawnable then
-                if pmb_entity_api.has_mobs_in_radius(pos, 20, {"pmb_animals:deer"}, 2, 1000) then
+                if pmb_entity_api.has_mobs_in_radius(pos, 20, {"pmb_animals:deer"}, 1, 1000) then
                     return false
                 end
-                if pmb_entity_api.has_mobs_in_radius(pos, 100, {"pmb_animals:deer"}, 0, 1) then
+                if pmb_entity_api.has_mobs_in_radius(pos, 100, {"pmb_animals:deer"}, 0, 0) then
                     return true
                 end
             end
