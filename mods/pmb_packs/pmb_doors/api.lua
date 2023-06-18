@@ -40,24 +40,27 @@ function pmb_doors.on_place(itemstack, placer, pointed_thing)
     else
         return retstack
     end
-    if not minetest.registered_nodes[minetest.get_node(vector.offset(p, 0, 1, 0)).name].buildable_to then
+    if (not minetest.registered_nodes[minetest.get_node(vector.offset(p, 0, 1, 0)).name].buildable_to)
+    or (not minetest.registered_nodes[minetest.get_node(vector.offset(p, 0, 2, 0)).name].buildable_to) then
         minetest.set_node(p, {name="air"})
         return itemstack
     end
     p = vector.offset(p, 0, 1, 0)
+    local p2 = vector.offset(p, 0, 1, 0)
     node.name = "pmb_doors:blocking_node"
     minetest.set_node(p, node)
+    minetest.set_node(p2, node)
     return retstack
 end
 
 
 local door_box = {
     -8/16,   -8/16,  -8/16,
-     8/16,   24/16,  -6/16
+     8/16,   (24+16)/16,  -6/16
 }
 local door_box_open = {
     -8/16,   -8/16,  -8/16,
-    -6/16,   24/16,   8/16
+    -6/16,   (24+16)/16,   8/16
 }
 local wood_door_sound_open = {
     name = "pmb_door_opening_wood",
@@ -82,7 +85,8 @@ minetest.register_node('pmb_doors:blocking_node', {
     buildable_to = false,
     walkable = false,
     _on_node_update = function (pos, cause)
-        if minetest.get_item_group(minetest.get_node(vector.offset(pos, 0, -1, 0)).name, "door") == 0 then
+        if minetest.get_item_group(minetest.get_node(vector.offset(pos, 0, -1, 0)).name, "door") == 0
+        and minetest.get_item_group(minetest.get_node(vector.offset(pos, 0, -2, 0)).name, "door") == 0 then
             minetest.set_node(pos, {name="air"})
         end
     end,

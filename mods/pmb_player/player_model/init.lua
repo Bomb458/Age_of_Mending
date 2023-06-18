@@ -130,7 +130,7 @@ local function get_texture()
     return texture_colors[tex_offset]
 end
 
-local player_height_mult = 1
+local player_height_mult = 1.6
 
 minetest.register_on_joinplayer(function(player)
     player_model.pl[player] = get_player_default()
@@ -240,7 +240,6 @@ end
 function player_model.do_animations(player, dtime)
     local ct = player_info.get(player)
     if not ct then return end
-    local c = ct.ctrl
     local a = pl[player].actions
     local ani = ""
 
@@ -286,16 +285,16 @@ function player_model.do_animations(player, dtime)
     local fpo, tpo = player:get_eye_offset()
     if changed_animation and is_sneaking then
         local cbox = collisionbox()
-        cbox[5] = cbox[5] - (5/16)
+        cbox[5] = cbox[5] - (12/16)
         player:set_properties({
-            collisionbox = cbox
+            collisionbox = cbox,
         })
-        player:set_eye_offset({x=0, y=-(5/16)*10 + ((player_height_mult-1)*16), z=0}, vector.add(tpv_camera_offset, vector.new(0, 0, 0)))
+        player:set_eye_offset({x=0, y=-(12/16)*10 + ((player_height_mult-1)*16) - 1, z=0}, vector.add(tpv_camera_offset, vector.new(0, 0, 0)))
     elseif changed_animation then
         player:set_properties({
-            collisionbox = collisionbox()
+            collisionbox = collisionbox(),
         })
-        player:set_eye_offset(vector.new(0, 0 + ((player_height_mult-1)*16), 0), tpv_camera_offset)
+        player:set_eye_offset(vector.new(0, 0 + ((player_height_mult-1)*16) - 1, 0), tpv_camera_offset)
     end
 end
 
@@ -332,6 +331,16 @@ function player_model.on_step(dtime)
         player_model.do_move_checks(player, dtime)
         if pl[player].changed_this_step then
             player_model.do_animations(player, dtime)
+        end
+        local ct = player_info.get(player)
+        if ct and ct.just_pressed.aux1 then
+            player:set_properties({
+                stepheight = 1.2,
+            })
+        elseif ct and ct.just_released.aux1 then
+            player:set_properties({
+                stepheight = 0.7,
+            })
         end
         pl[player].changed_this_step = false
     end
