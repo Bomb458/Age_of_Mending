@@ -22,6 +22,8 @@ function wield3d.get_wield_def(item_name)
 	offset.rot   = def._wield3d_rotation or offset.rot
 	offset.bone  = def._wield3d_bone     or offset.bone
 	offset.tex   = def._wield3d_textures or offset.tex
+	offset.visual= def._wield3d_visual   or offset.tex
+	offset.mesh  = def._wield3d_mesh     or offset.tex
 	return offset
 end
 
@@ -35,6 +37,8 @@ function wield3d.update(player)
 		pl[player].ent.object:set_properties({
 			textures = {o.tex or wield},
 			visual_size = o.scale,
+			visual = o.visual or "wielditem",
+			mesh = o.mesh or nil,
 		})
 		pl[player].ent.object:set_attach(player, o.bone, o.off, o.rot, nil)
 	end
