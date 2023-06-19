@@ -59,11 +59,17 @@ Free and open source. Free as in freedom, not free as in "free but you do as we 
 
 As a general design philosophy:
 > **all player activity in the game** should contain reward which is **inherent** to the activity itself, and not injected by the designer
+
 or:
+
 > a reward that is not given by the designer, but **inherent** to the activity itself is good
+
 > a reward given by the designer and **never** inherent to the activity is bad
+
 > a reward given is often able to **overshadow** inherent reward
+
 This could also be phrased as hypotheticals. There are a few levels, 1 being best:
+
 > 1. could I do this activity for some time, then delete the world and still feel like the whole thing was enjoyable?
 > 2. if I did this activity for a while, and then left it in the world and moved on to somewhere else without taking anything with me, would it still feel like it was an enjoyable time spent? (e.g. build a house and then leave)
 > 3. would I open the game to do specifically this activity, or is it just a necessary step to another thing which itself is the real goal? (e.g. mining, but you don't open the game for mining, you open it to mine only to *get better tools*)
