@@ -44,7 +44,7 @@ minetest.register_tool("pmb_fenn:spear", {
 
 pmb_combat.cooldown.register_cooldown("pmb_fenn:spear", {
     cooldown = 3,
-    windup = 0.5,
+    windup = 1,
 })
 
 pmb_util.register_on_wield({

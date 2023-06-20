@@ -66,7 +66,7 @@ end
 -- tells the system to track this item
 function pmb_combat.cooldown.register_cooldown(name, def)
     has_registered_items = true
-    reg_items[name] = name
+    reg_items[name] = def
 end
 --[[ example:
 pmb_combat.cooldown.register_cooldown(name, {
