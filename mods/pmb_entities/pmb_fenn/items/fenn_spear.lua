@@ -45,6 +45,17 @@ minetest.register_tool("pmb_fenn:spear", {
 pmb_combat.cooldown.register_cooldown("pmb_fenn:spear", {
     cooldown = 3,
     windup = 1,
+    on_cooldown_complete = function(player, itemstack)
+        wield3d.update(player, {
+            _wield3d_visual = "mesh",
+            _wield3d_mesh = "pmb_fenn_spear.b3d",
+            _wield3d_textures = "pmb_fenn_spear.png",
+            _wield3d_rotation = {x=0, y=-60, z=-90},
+            _wield3d_offset = {x=0, y=9.0, z=1},
+            _wield3d_scale = {x=0.5, y=0.5, z=0.5}
+        })
+        return itemstack
+    end,
 })
 
 pmb_util.register_on_wield({
@@ -60,6 +71,9 @@ pmb_util.register_on_wield({
             allow_partial_throw = true
         })
         if just_thrown then
+            wield3d.update(player, {
+                _wield3d_textures = "blank.png",
+            })
             player_model.unset_anim(player, "pmb_fenn_spear_aim")
             minetest.sound_play(("pmb_fenn_spear_throw"), {
                 gain = 0.9,

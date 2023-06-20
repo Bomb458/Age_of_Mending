@@ -13,9 +13,9 @@ local loc = function() return {
 	scale = {x=wield_scale, y=wield_scale, z=wield_scale}}
 end
 
-function wield3d.get_wield_def(item_name)
+function wield3d.get_wield_def(item_name, override)
 	local offset = loc()
-	local def = minetest.registered_items[item_name]
+	local def = override or minetest.registered_items[item_name]
 	if not def then return offset end
 	offset.off   = def._wield3d_offset   or offset.off
 	offset.scale = def._wield3d_scale    or offset.scale
@@ -27,12 +27,12 @@ function wield3d.get_wield_def(item_name)
 	return offset
 end
 
-function wield3d.update(player)
+function wield3d.update(player, override)
 	local wield = player:get_wielded_item()
 	wield = (wield and wield:get_name()) or "wield3d:empty"
-	if pl[player].last_wield ~= wield then
+	if (pl[player].last_wield ~= wield) or (override ~= nil) then
 		pl[player].last_wield = wield
-		local o = wield3d.get_wield_def(wield)
+		local o = wield3d.get_wield_def(wield, override)
 		if wield == "" then wield = "wield3d:empty" end
 		pl[player].ent.object:set_properties({
 			textures = {o.tex or wield},
