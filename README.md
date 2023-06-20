@@ -5,8 +5,10 @@ A game about worldbuilding, homeliness, exploration and more.
 This game is **in development**; expect **sporadic**, game-breaking, **world corrupting** updates to happen **indesciminately and at random**. Assume that updating to the next version will **corrupt all worlds irreversably**. The entire design and structure of the game may change without warning.
 You have been warned.
 
+Until it reaches a releasable state, you can readily assume **any** individual part of the game is a **placeholder** and many things will be unpolished and jank.
+
 ### Compatible with mte 5.6+. Other versions unknown. Definitely doesn't work on 4.x
-Always using the newest version, assume no backwards compat.
+Always using the newest version, assume no backwards compatibility.
 
 ## What is the game's scope?
 It is a sandbox, mechanic-centred world building game. The style or setting is early gunpowder era with low fantasy elements (think LoTR level magic at most). The focus is on the player building, exploring and defending their own home and world. World building and creating a place for yourself is what it should be best at.
@@ -17,14 +19,14 @@ Yes it's a stand-in don't worry. No "not cringe" name has been found yet.
 
 
 # Contributing
-Approval for PRs is extremely strict in game design and direction requirements, in licensing and in code structure. That said, more ideas is good, and if you have ideas that fit the design principles below, talk about it on the discord or open an issue (make sure someone hasn't made one about the same thing before).
+Approval for PRs is **extremely strict in game design and direction requirements**, in **licensing** and in **code structure**. That said, more ideas is good, and if you have ideas that fit the design principles below, talk about it on the discord or open an issue (make sure someone hasn't made one about the same thing before).
 
 If you *do* add to the repo and make a PR:
 - include a `LICENSE` file which itself you have read and understand the implications of.
 - declare and list in `LICENSE` file any media files you didn't create, preferrably list your own assets and their licenses too. Alternatively add this information to the metadata of the files themselves, so that it never is separated from the files.
 - read through the design principles below, and for every feature you added, mentally interrogate those and whether they actually fit the principles
 - all changes made to existing files are to be offered under 0BSD license; if you make changes to some files, you must declare these changes are offered with no licensing requirements (under 0BSD or CC0), including attribution.
-- if you make a new module entirely, rather than editing an existing one, you may license it under MIT or another attribution only license.
+- if you make a new module entirely, rather than editing an existing one, you may license it under MIT or another attribution only license if you like.
 
 ## Contribution Template
 ```md
