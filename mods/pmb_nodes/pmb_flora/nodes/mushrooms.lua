@@ -10,7 +10,7 @@ local mushroom_box = {
 }
 
 
-function pmb_flora.register_mushroom(name)
+function pmb_flora.register_mushroom(name, params)
     local node_name = string.lower(name)
     minetest.register_node('pmb_flora:mushroom_'..node_name, {
         description = pmb_util.desc(S(name.." Mushroom"), "grey"),
@@ -35,12 +35,21 @@ function pmb_flora.register_mushroom(name)
             node.param2 = 8 -- this makes it randomly offset horizontally
             minetest.swap_node(pos, node, true)
         end,
+	    on_secondary_use = params and params.on_secondary_use,
     })
 end
 
-pmb_flora.register_mushroom("Brown")
-pmb_flora.register_mushroom("Red")
-pmb_flora.register_mushroom("White")
+pmb_flora.register_mushroom("Brown", {on_secondary_use = pmb_food.eat({
+    ["poison"] = 9+1,
+})})
+pmb_flora.register_mushroom("Red", {on_secondary_use = pmb_food.eat({
+    ["poison"] = 9+1,
+    ["woozy"] = 30,
+})})
+pmb_flora.register_mushroom("White", {on_secondary_use = pmb_food.eat({
+    ["poison"] = 9+1,
+    ["featherfalling"] = 2,
+})})
 
 
 -- grow mushrooms

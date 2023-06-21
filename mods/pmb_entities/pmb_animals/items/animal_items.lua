@@ -6,15 +6,17 @@ minetest.register_craftitem("pmb_animals:animal_meat", {
 	description = S("Animal Meat"),
 	inventory_image = "pmb_animal_meat.png",
 	groups = { item_animal_meat = 1, craftitem = 1, },
-  -- on_secondary_use = minetest.item_eat(1),
-  -- on_place = minetest.item_eat(1)
 })
 minetest.register_craftitem("pmb_animals:cooked_animal_meat", {
 	description = S("Animal Meat"),
 	inventory_image = "pmb_cooked_animal_meat.png",
 	groups = { item_cooked_animal_meat = 1, craftitem = 1, },
-  on_secondary_use = minetest.item_eat(4),
-  on_place = minetest.item_eat(4)
+	on_secondary_use = pmb_food.eat({
+	  ["regeneration_3"] = 9+1,
+	}),
+	on_place = pmb_food.eat({
+	  ["regeneration_3"] = 9+1,
+	})
 })
 pmb_cooking.register_cooking({
   raw = "pmb_animals:animal_meat",

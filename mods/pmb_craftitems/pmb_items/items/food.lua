@@ -7,8 +7,12 @@ minetest.register_craftitem("pmb_items:baked_potato", {
 	description = S("Baked potato"),
 	inventory_image = "pmb_baked_potato.png",
 	groups = { item_baked_potato = 1, craftitem = 1, },
-  on_secondary_use = minetest.item_eat(3),
-  on_place = minetest.item_eat(3)
+  on_secondary_use = pmb_food.eat({
+    ["regeneration_3"] = 9+1
+  }),
+  on_place = pmb_food.eat({
+    ["regeneration_3"] = 9+1
+  })
 })
 pmb_cooking.register_cooking({
   raw = "pmb_flora:potato_seeds",
@@ -39,8 +43,12 @@ minetest.register_craftitem("pmb_items:wooden_bowl_mushroom_soup", {
 	description = S("Mushroom Soup"),
 	inventory_image = "wooden_bowl_mushroom_soup.png",
 	groups = { item_wooden_bowl_mushroom_soup = 1, craftitem = 1, soup = 1, },
-  on_secondary_use = minetest.item_eat(5, "pmb_items:wooden_bowl"),
-  on_place = minetest.item_eat(5, "pmb_items:wooden_bowl")
+  on_secondary_use = pmb_food.eat({
+    ["regeneration_3"] = 9+1,
+  }, "pmb_items:wooden_bowl"),
+  on_place = pmb_food.eat({
+    ["regeneration_3"] = 9+1,
+  }, "pmb_items:wooden_bowl")
 })
 minetest.register_craft({
   output = "pmb_items:wooden_bowl_mushroom_soup",
