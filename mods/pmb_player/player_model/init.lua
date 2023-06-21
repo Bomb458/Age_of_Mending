@@ -132,8 +132,36 @@ end
 
 local player_height_mult = 1.6
 
+local sneak_offset = -(12/16)*10
+
+local tpv_camera_offset = vector.new(4, 0 + ((player_height_mult-1)*16), 4)
+
+local collisionbox = function()
+    return {
+    -0.3,  0.0, -0.3,
+     0.3,  1.65*player_height_mult,  0.3}
+end
+
+local function to_standing(player)
+    pl[player].was_sneaking = false
+    player:set_properties({
+        collisionbox = collisionbox(),
+    })
+    player:set_eye_offset(vector.new(0, 0 + ((player_height_mult-1)*16) - 1, 0), tpv_camera_offset)
+end
+local function to_sneaking(player)
+    pl[player].was_sneaking = true
+    local cbox = collisionbox()
+    cbox[5] = cbox[5] - (12/16)
+    player:set_properties({
+        collisionbox = cbox,
+    })
+    player:set_eye_offset({x=0, y= sneak_offset + ((player_height_mult-1)*16) - 1, z=0}, vector.add(tpv_camera_offset, vector.new(0, 0, 0)))
+end
+
 minetest.register_on_joinplayer(function(player)
     player_model.pl[player] = get_player_default()
+    to_standing(player)
     -- player:set_eye_offset(vector.new(0, 0, 0), vector.new(4, 5, 0)) -- enable for slightly more usable 3rd person
     player:set_properties({
         mesh = 'humanoid.b3d',
@@ -223,18 +251,39 @@ function player_model.do_move_checks(player, dtime)
     else player_model.unset_anim(player, "builtinsit") end
     if ct.is_moving then player_model.set_anim(player, {tag="builtinwalk", actions={"walk", "walk"}})
     else player_model.unset_anim(player, "builtinwalk") end
-    if ct.is_sneaking then player_model.set_anim(player, {tag="builtinsneak", actions={"sneak", "sneak"}})
+    if pl[player].was_sneaking then player_model.set_anim(player, {tag="builtinsneak", actions={"sneak", "sneak"}})
     else player_model.unset_anim(player, "builtinsneak") end
     if ct.is_punching then player_model.set_anim(player, {tag="builtinpunch", actions={"punch", "punch"}})
     else player_model.unset_anim(player, "builtinpunch") end
 end
 
-local tpv_camera_offset = vector.new(4, 0 + ((player_height_mult-1)*16), 4)
+local function get_eyepos(player)
+    local eyepos = vector.add(player:get_pos(), vector.multiply(player:get_eye_offset(), 0.1))
+    eyepos.y = eyepos.y + 1.6
+    return eyepos
+end
 
-local collisionbox = function()
-    return {
-    -0.3,  0.0, -0.3,
-     0.3,  1.65*player_height_mult,  0.3}
+local function can_stop_sneaking(player)
+    local pos = player:get_pos()
+    local eyepos_if_standing = vector.offset(pos,
+        0,
+        1.6 + ((player_height_mult-1)),
+        0
+    )
+    local eye_node = minetest.get_node(eyepos_if_standing)
+    if minetest.registered_nodes[eye_node.name].walkable then
+        return false
+    end
+    return true
+end
+
+local function do_stand_sneak_check(player)
+    local can_stand = can_stop_sneaking(player)
+    if pl[player].was_sneaking and can_stand then
+        to_standing(player)
+    elseif not pl[player].was_sneaking and not can_stand then
+        to_sneaking(player)
+    end
 end
 
 function player_model.do_animations(player, dtime)
@@ -284,17 +333,8 @@ function player_model.do_animations(player, dtime)
     end
     local fpo, tpo = player:get_eye_offset()
     if changed_animation and is_sneaking then
-        local cbox = collisionbox()
-        cbox[5] = cbox[5] - (12/16)
-        player:set_properties({
-            collisionbox = cbox,
-        })
-        player:set_eye_offset({x=0, y=-(12/16)*10 + ((player_height_mult-1)*16) - 1, z=0}, vector.add(tpv_camera_offset, vector.new(0, 0, 0)))
-    elseif changed_animation then
-        player:set_properties({
-            collisionbox = collisionbox(),
-        })
-        player:set_eye_offset(vector.new(0, 0 + ((player_height_mult-1)*16) - 1, 0), tpv_camera_offset)
+        to_sneaking(player)
+    -- elseif changed_animation and ((not pl[player].was_sneaking) or can_stop_sneaking(player)) then
     end
 end
 
@@ -332,15 +372,23 @@ function player_model.on_step(dtime)
         if pl[player].changed_this_step then
             player_model.do_animations(player, dtime)
         end
+
         local ct = player_info.get(player)
-        if ct and ct.just_pressed.aux1 then
-            player:set_properties({
-                stepheight = 1.2,
-            })
-        elseif ct and ct.just_released.aux1 then
-            player:set_properties({
-                stepheight = 0.7,
-            })
+        if ct then
+            if ct.just_pressed.aux1 then
+                player:set_properties({
+                    stepheight = 1.2,
+                })
+            elseif ct.just_released.aux1 then
+                player:set_properties({
+                    stepheight = 0.7,
+                })
+            end
+            if ct.just_pressed.sneak then
+                pl[player].was_sneaking = true
+            elseif not ct.ctrl.sneak then
+                do_stand_sneak_check(player)
+            end
         end
         pl[player].changed_this_step = false
     end
