@@ -2,8 +2,7 @@
 
 
 local damage_groups = {
-    fleshy = 8,
-    projectile = 8,
+    pierce=11,
 }
 
 local csize = 0.3
@@ -39,7 +38,12 @@ minetest.register_entity("pmb_fenn:spear_ENTITY", {
         end
     end,
     _prj_can_collide = function(self, pointed_thing)
-        if self._age > 0.1 and pointed_thing and pointed_thing.type == "object" or pointed_thing.type == "node" then
+        if pointed_thing.type == "node" then
+            local node = minetest.get_node(pointed_thing.under)
+            if minetest.registered_nodes[node.name].walkable then
+                return true
+            end
+        else
             return true
         end
     end,

@@ -32,7 +32,9 @@ minetest.register_tool("pmb_hammer:iron_hammer", {
                 uses = uses,
             },
         },
-		damage_groups = { fleshy = 4, cracky = 6, sharp = 4 },
+		damage_groups = {
+            blunt=5,
+        },
     },
     groups = { hammer = 2 },
     on_use = pmb_hammer.get_paint_node_from_pointed,

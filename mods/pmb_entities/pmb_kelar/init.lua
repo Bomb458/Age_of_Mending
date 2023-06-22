@@ -209,7 +209,9 @@ local kelar = {
                 if self._pmb_since_attack >= 1 and dist and dist < 2 then
                     self._pmb_target:punch(self.object, 1.0, {
                         full_punch_interval = 1.0,
-                        damage_groups = { fleshy = 0, blunt = 4 }
+                        damage_groups = {
+                            blunt=4,
+                        }
                     }, nil)
                     self._pmb_since_attack = 0
                 end
@@ -218,7 +220,13 @@ local kelar = {
     },
     _default_state = "idle",
     on_activate = function(self, staticdata, dtime_s)
-        self.object:set_armor_groups({fleshy=70, cracky=100, projectile=100, magic=100, blunt=50, sharp=100})
+        self.object:set_armor_groups({
+            pierce=200,
+            slash=100,
+            blunt=100,
+            magic=200,
+            poison=100,
+        })
         self.object:set_hp(self._pmb_max_health)
         pmb_entity_api.on_activate(self, staticdata, dtime_s)
     end,
@@ -248,7 +256,11 @@ local kelar = {
     _pmb_gravity = 9,
     _pmb_max_health = 20,
     _pmb_hostile = {player=1},
-    _pmb_damage_groups = { fleshy = 0, blunt = 4 },
+    _pmb_damage_groups = {
+        pierce=2,
+        slash=2,
+        blunt=1,
+    },
     _animations = {
         idle = {frames={x=0, y=39}},
         charge = {frames={x=50, y=69}},

@@ -36,7 +36,9 @@ minetest.register_tool("pmb_underworld:mythril_hammer", {
                 uses = uses,
             },
         },
-		damage_groups = { fleshy = 4, cracky = 6, sharp = 4 },
+		damage_groups = {
+            blunt=5,
+        },
     },
     groups = { hammer = 3 },
     on_use = pmb_hammer.get_paint_node_from_pointed,

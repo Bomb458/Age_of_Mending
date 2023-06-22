@@ -6,7 +6,14 @@ local S = minetest.get_translator(mod_name)
 pmb_combat.projectile = {}
 
 function pmb_combat.projectile.is_node_or_hostile(self, pointed_thing)
-    return true
+    if pointed_thing.type == "node" then
+        local node = minetest.get_node(pointed_thing.under)
+        if minetest.registered_nodes[node.name].walkable then
+            return true
+        end
+    else
+        return true
+    end
 end
 
 local function retnil(...)

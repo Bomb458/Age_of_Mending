@@ -4,7 +4,6 @@ local S = minetest.get_translator(mod_name)
 
 local sfx = pmb_statusfx.registered_status_effects
 local pl = pmb_statusfx.player_effects
-local ol = pmb_statusfx.object_effects
 
 local function is_valid_player(name)
     if minetest.player_exists(name) then
@@ -70,7 +69,7 @@ pmb_statusfx.register_status("awakening", {
     ----
 })
 
-local function check_status_effect(name, status_name)
+local function check_player_status_effect(name, status_name)
     if not pl[name] then pl[name] = {} end
     if not pl[name][status_name] then
         pl[name][status_name] = {
@@ -91,7 +90,7 @@ function pmb_statusfx.apply_status(object, status_name, duration, params)
     }
     if minetest.is_player(object) then
         local name = object:get_player_name()
-        check_status_effect(name, status_name)
+        check_player_status_effect(name, status_name)
         local stack = pl[name][status_name].stack
         stack[#stack+1] = husk
 
@@ -111,6 +110,35 @@ function pmb_statusfx.apply_status(object, status_name, duration, params)
             pmb_statusfx.hud.add_hud(object, status_name)
         end
     else
+        local ent = object:get_luaentity()
+        local can_save_static = (ent._pmb_staticdata_load_list ~= nil)
+        if can_save_static then
+            ent._pmb_staticdata_load_list[#ent._pmb_staticdata_load_list+1] = "_pmb_status_effects"
+        end
+
+        if not ent._pmb_status_effects then ent._pmb_status_effects = {} end
+        if not ent._pmb_status_effects[status_name] then
+            ent._pmb_status_effects[status_name] = {longest_duration = 0, stack={}}
+        end
+
+        local stack = ent._pmb_status_effects[status_name].stack
+        stack[#stack+1] = husk
+
+        local no_apply
+        local meta = ((#stack > 0) and stack[1]) or {}
+        if #stack == 1 or not sdef.fx_only_apply_once then
+            no_apply = sdef.on_apply_player(object, #stack, meta)
+            if no_apply then
+                stack[#stack] = nil
+            end
+        end
+
+        if not no_apply then
+            if ent._pmb_status_effects[status_name].longest_duration < duration then
+                ent._pmb_status_effects[status_name].longest_duration = duration
+            end
+        end
+
         minetest.log("warning", "Effects on non-player entities not implemented.")
     end
 end
@@ -200,9 +228,66 @@ function pmb_statusfx.on_step(dtime)
     end
 end
 
+local function tick_entities(dtime)
+    for j, object in ipairs(minetest.get_objects_in_area(vector.new(-30912,-30912,-30912), vector.new(30927,30927,30927))) do
+        local ent = object:get_luaentity()
+        if ent and ent._pmb_status_effects then
+            for status_name, status_data in pairs(ent._pmb_status_effects) do
+                local stack = status_data.stack
+                local count = #stack
+                local sdef = sfx[status_name]
+                if not sdef then
+                    ent._pmb_status_effects[status_name] = nil
+                    minetest.log("warning", "Removing status effect save data for "..status_name.." because there is no definition for it")
+                    goto continue
+                end
+
+                local meta = ((#stack > 0) and stack[1]) or {}
+
+                local to_remove
+                if sdef.on_step_object and count > 0 then
+                    to_remove = sdef.on_step_object(object, count, meta, dtime)
+                end
+
+                local rem = {}
+                for i=1, #stack do
+                    if sdef.fx_only_tick_once == true and i > 1 then break end
+
+                    stack[i].time = stack[i].time - dtime
+                    if stack[i].time <= 0 then
+                        if i == 1 and stack[2] ~= nil then
+                            local t = stack[2].time
+                            stack[2] = table.copy(meta)
+                            stack[2].time = t
+                        end
+                        rem[#rem+1] = i
+                        if sdef.fx_timeout_individual then
+                            sdef.on_timeout_object(object, count, meta)
+                        end
+                    end
+                end
+
+                for k,i in ipairs(rem) do
+                    table.remove(stack, i)
+                    if #stack == 0 then
+                    end
+                end
+
+                if (not sdef.fx_timeout_individual) and count ~= #stack and #stack == 0 then
+                    sdef.on_timeout_object(object, count, meta)
+                    pmb_statusfx.hud.remove_hud(object, status_name)
+                end
+
+                ent._pmb_status_effects[status_name] = status_data
+                ::continue::
+            end
+        end
+    end
+end
 
 minetest.register_globalstep(function(dtime)
     pmb_statusfx.on_step(dtime)
+    tick_entities(dtime)
     -- error(dump(pl))
 end)
 

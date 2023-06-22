@@ -12,10 +12,12 @@ minetest.register_craftitem("pmb_animals:cooked_animal_meat", {
 	inventory_image = "pmb_cooked_animal_meat.png",
 	groups = { item_cooked_animal_meat = 1, craftitem = 1, },
 	on_secondary_use = pmb_food.eat({
-	  ["regeneration_3"] = 9+1,
+	  ["regeneration_3"] = 3*4+1,
+	  ["regeneration_8"] = 8*4+1,
 	}),
 	on_place = pmb_food.eat({
-	  ["regeneration_3"] = 9+1,
+	  ["regeneration_3"] = 3*4+1,
+	  ["regeneration_8"] = 8*4+1,
 	})
 })
 pmb_cooking.register_cooking({

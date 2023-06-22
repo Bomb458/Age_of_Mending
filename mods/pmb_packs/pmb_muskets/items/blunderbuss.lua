@@ -51,7 +51,7 @@ local function use_musket(itemstack, user, pointed_thing)
         end
         local ent = minetest.add_entity(bullet_pos, "pmb_muskets:musket_shot_ENTITY"):get_luaentity()
         ent._shooter = user
-        ent._damage = {projectile = 6}
+        ent._damage = {pierce = 8}
         ent._dir = bdir
         ent._bullet_drop = -40
         ent._speed = 400
@@ -94,7 +94,9 @@ minetest.register_tool("pmb_muskets:blunderbuss", {
     wield_image = "pmb_muskets_blunderbuss.png^[transform3",
 	wield_scale = {x=8.0/3,y=5.0/3,z=4.0},
     tool_capabilities = {
-		damage_groups = { fleshy = 1 },
+		damage_groups = {
+            blunt=2,
+        },
     },
     groups = { musket = 1 },
     on_secondary_use = use_musket,
@@ -115,7 +117,9 @@ minetest.register_tool("pmb_muskets:blunderbuss_loaded", {
     wield_image = "pmb_muskets_blunderbuss_wield.png",
 	wield_scale = {x=8.0,y=5.0,z=6.0},
     tool_capabilities = {
-		damage_groups = { fleshy = 1 },
+		damage_groups = {
+            blunt=2,
+        },
     },
     groups = { musket = 1 },
     on_secondary_use = use_musket,

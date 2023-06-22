@@ -19,7 +19,9 @@ minetest.register_tool("pmb_underworld:mythril_pickaxe", {
                 uses = 2048,
             },
         },
-		damage_groups = { fleshy = 4, cracky = 6, sharp = 4 },
+		damage_groups = {
+            pierce=4,
+        },
     }),
     groups = { pickaxe = 5 },
 })

@@ -175,7 +175,7 @@ minetest.register_entity("pmb_underworld:coral_bug", {
                         coral_bug.do_particles(self)
                         self.object:punch(self.object, 1.0, {
                             full_punch_interval = 1.0,
-                            damage_groups = {fleshy = 100, projectile = 100, magic = 0}
+                            damage_groups = {magic = 100}
                         }, nil)
                         return "die"
                     end -- remove it because it used up
@@ -185,7 +185,13 @@ minetest.register_entity("pmb_underworld:coral_bug", {
     },
     _default_state = "idle",
     on_activate = function(self, staticdata, dtime_s)
-        self.object:set_armor_groups({fleshy=100, cracky=100, projectile=100, magic=100, blunt=50, sharp=500})
+        self.object:set_armor_groups({
+            pierce=200,
+            slash=200,
+            blunt=200,
+            magic=200,
+            poison=900,
+        })
         pmb_entity_api.on_activate(self, staticdata, dtime_s)
     end,
     get_staticdata = function(self)

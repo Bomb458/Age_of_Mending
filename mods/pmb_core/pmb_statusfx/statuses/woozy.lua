@@ -9,7 +9,7 @@ pmb_statusfx.register_status("woozy", {
     fx_timeout_individual = false,
     ----
     on_apply_player = function(object, count, meta)
-        meta.next_time = math.floor(meta.time-1)
+        meta.next_time = math.floor(meta.time)
         return false -- true to prevent apply
     end,
     on_remove_player = function(object, count, meta)
@@ -19,6 +19,9 @@ pmb_statusfx.register_status("woozy", {
         return false -- true to reset timer
     end,
     on_step_player = function(object, count, meta, dtime)
+        if meta.next_time and meta.next_time < meta.time - 1 then
+            meta.next_time = meta.time - math.random()*0.2 - 0.1
+        end
         if meta.next_time > meta.time then
             meta.next_time = meta.time - math.random()*0.2 - 0.1
         else

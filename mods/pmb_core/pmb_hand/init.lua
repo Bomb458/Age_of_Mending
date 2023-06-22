@@ -28,7 +28,7 @@ local hand_groupcap = {
 }
 
 local hand_damage_groups = {
-	fleshy = 1,
+	blunt=1,
 }
 
 if minetest.is_creative_enabled("") then

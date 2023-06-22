@@ -98,10 +98,13 @@ minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
         local obj
         for pointed_thing in ray do
             if pointed_thing.type == "node" then
-                collided = true
-                pos = pointed_thing.intersection_point
-                self.object:set_pos(pos)
-                break
+                local node = minetest.get_node(pointed_thing.under)
+                if minetest.registered_nodes[node.name].walkable then
+                    collided = true
+                    pos = pointed_thing.intersection_point
+                    self.object:set_pos(pos)
+                    break
+                end
             elseif pointed_thing.type == "object" and pointed_thing.ref ~= self._shooter then
                 obj = pointed_thing.ref
                 local ent = obj:get_luaentity()

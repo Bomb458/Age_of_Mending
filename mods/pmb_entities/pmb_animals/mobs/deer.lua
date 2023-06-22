@@ -226,7 +226,13 @@ local deer = {
     },
     _default_state = "idle",
     on_activate = function(self, staticdata, dtime_s)
-        self.object:set_armor_groups({fleshy=200, cracky=100, projectile=200, magic=100, blunt=100, sharp=200})
+        self.object:set_armor_groups({
+            pierce=200,
+            slash=100,
+            blunt=100,
+            magic=100,
+            poison=100,
+        })
         -- self.object:set_hp(self._pmb_max_health)
         pmb_entity_api.on_activate(self, staticdata, dtime_s)
         self._pmb_deer_pack_recalc_timer = 0
@@ -267,7 +273,11 @@ local deer = {
     _pmb_deer_pack = {},
     _pmb_deer_pack_recalc_timer = 0,
     _pmb_hostile = {player=1},
-    _pmb_damage_groups = { fleshy = 2, blunt = 0 },
+    _pmb_damage_groups = {
+        pierce=1,
+        slash=1,
+        blunt=2,
+    },
     _animations = {
         idle = {frames={x=0, y=174}, blend=0.2, speed=40},
         walk = {frames={x=181, y=219}, blend=0.1, speed=40},

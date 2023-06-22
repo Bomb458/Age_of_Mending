@@ -316,7 +316,10 @@ local wolf = {
                 pmb_entity_api.rotate_to_path(self, dtime*8)
 
                 pmb_entity_api.punch_in_radius(self, 1, 3, {
-                    damage_groups = { fleshy = 2 }
+                    damage_groups = {
+                        pierce=2,
+                        slash=1,
+                    }
                 })
 
                 local has_los, pos
@@ -398,7 +401,10 @@ local wolf = {
                 if self._pmb_since_attack >= 1 and dist and dist < 2 then
                     self._pmb_target:punch(self.object, 1.0, {
                         full_punch_interval = 1.0,
-                        damage_groups = { fleshy = 2, blunt = 0 }
+                        damage_groups = {
+                            pierce=2,
+                            slash=1,
+                        }
                     }, nil)
                     self._pmb_since_attack = 0
                 end
@@ -419,7 +425,13 @@ local wolf = {
     },
     _default_state = "idle",
     on_activate = function(self, staticdata, dtime_s)
-        self.object:set_armor_groups({fleshy=200, cracky=100, projectile=200, magic=100, blunt=100, sharp=200})
+        self.object:set_armor_groups({
+            pierce=200,
+            slash=100,
+            blunt=200,
+            magic=100,
+            poison=100,
+        })
         -- self.object:set_hp(self._pmb_max_health)
         pmb_entity_api.on_activate(self, staticdata, dtime_s)
         self._pmb_wolf_pack_recalc_timer = 0
@@ -460,7 +472,10 @@ local wolf = {
     _pmb_wolf_pack = {},
     _pmb_wolf_pack_recalc_timer = 0,
     _pmb_hostile = {player=1},
-    _pmb_damage_groups = { fleshy = 2, blunt = 0 },
+    _pmb_damage_groups = {
+        pierce=2,
+        slash=1,
+    },
     _animations = {
         idle = {frames={x=0, y=9}, blend=0.1},
         walk = {frames={x=10, y=29}, blend=0.1},

@@ -332,7 +332,11 @@ function pmb_entity_api.punch_in_radius(self, interval, radius, flag)
             if dist and dist < 2 then
                 self._pmb_target:punch(self.object, 1.0, {
                     full_punch_interval = 1.0,
-                    damage_groups = flag.damage_groups or self._pmb_damage_groups or { fleshy = 1, blunt = 1, }
+                    damage_groups = flag.damage_groups or self._pmb_damage_groups or {
+                        pierce=1,
+                        slash=1,
+                        blunt=1,
+                    }
                 }, nil)
                 self._pmb_since_attack = 0
             end
@@ -359,7 +363,7 @@ function pmb_entity_api.test_fall_damage(self, dtime, return_only)
                 elseif falldist >= 4 then
                     local damage_groups = { fall = (falldist-3) * 1 }
                     if not self.object:get_armor_groups().fall then
-                        damage_groups = { fleshy = (falldist-3) * 1 }
+                        damage_groups = { blunt = (falldist-3) * 1 }
                     end
                     self.object:punch(self.object, 1, {
                         full_punch_interval = 1.0,

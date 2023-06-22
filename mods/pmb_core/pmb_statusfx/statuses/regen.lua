@@ -1,13 +1,5 @@
 local function reg_regen(interval, hud_image)
-    pmb_statusfx.register_status("regeneration_"..tostring(interval), {
-        ----
-        fx_allow_player = true,
-        fx_allow_object = true,
-        -- if true, counts down one stack then the next, rather than all of them, allows stacking time up infinitely
-        fx_only_tick_once = false,
-        fx_only_apply_once = true,
-        fx_timeout_individual = false,
-        ----
+    local r = {
         on_apply_player = function(object, count, meta)
             meta.next_time = meta.time - interval
             return false -- true to prevent apply
@@ -38,6 +30,25 @@ local function reg_regen(interval, hud_image)
         on_step_object = function(object, count, meta, dtime)
             return false -- true to remove
         end,
+    }
+    pmb_statusfx.register_status("regeneration_"..tostring(interval), {
+        ----
+        fx_allow_player = true,
+        fx_allow_object = true,
+        -- if true, counts down one stack then the next, rather than all of them, allows stacking time up infinitely
+        fx_only_tick_once = false,
+        fx_only_apply_once = true,
+        fx_timeout_individual = false,
+        ----
+        on_apply_player = r.on_apply_player,
+        on_remove_player = r.on_remove_player,
+        on_timeout_player = r.on_timeout_player,
+        on_step_player = r.on_step_player,
+        ----
+        on_apply_object = r.on_apply_player,
+        on_remove_object = r.on_remove_player,
+        on_timeout_object = r.on_timeout_player,
+        on_step_object = r.on_step_player,
         ----
         hud = (hud_image and pmb_statusfx.hud.make_effect(hud_image)) or nil
         ----
@@ -47,7 +58,7 @@ end
 
 reg_regen(1, "pmb_status_regeneration_1.png")
 reg_regen(3, "pmb_status_regeneration_3.png")
-reg_regen(8, "pmb_status_regeneration.png")
+reg_regen(8, "pmb_status_regeneration.png^[opacity:100")
 reg_regen(20)
 
 -- minetest.register_on_joinplayer(function(player, last_login)
