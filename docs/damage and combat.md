@@ -18,5 +18,7 @@ self.object:set_armor_groups({
     blunt=100,
     magic=100,
     poison=100,
-    })
+})
 ```
+
+
