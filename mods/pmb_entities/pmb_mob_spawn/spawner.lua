@@ -53,7 +53,7 @@ end
 
 function me.add_to_cap(mob_name)
     if not pmb_mob_spawn.mob[mob_name] then
-        minetest.log(mob_name)
+        -- minetest.log(mob_name)
         return false
     end
     for _, groupname in pairs(pmb_mob_spawn.mob[mob_name].groups) do
@@ -62,7 +62,7 @@ function me.add_to_cap(mob_name)
 end
 function me.take_from_cap(mob_name)
     if not pmb_mob_spawn.mob[mob_name] then
-        minetest.log(mob_name)
+        -- minetest.log(mob_name)
         return false
     end
     for _, groupname in pairs(pmb_mob_spawn.mob[mob_name].groups) do

@@ -18,7 +18,6 @@ minetest.register_entity("pmb_fenn:spear_ENTITY", {
             -csize, -csize/4, -csize, csize, csize/4, csize,
         },
     },
-    _age = 0,
     on_step = function(self, dtime)
         self._age = self._age + dtime
         if not self._pmb_disabled then
@@ -89,6 +88,21 @@ minetest.register_entity("pmb_fenn:spear_ENTITY", {
             return false
         end
     end,
+    on_activate = function(self, staticdata, dtime_s)
+        self.object:set_armor_groups({
+            pierce=200,
+            slash=100,
+            blunt=100,
+            magic=200,
+            poison=100,
+        })
+    end,
+    _pmb_staticdata_load_list = {
+        "_age",
+        "_prj_skip_objects",
+        "_pmb_hostile",
+    },
+    _age = 0,
     _prj_gravity = 19.8,
     _prj_damage_groups = table.copy(damage_groups),
 })
