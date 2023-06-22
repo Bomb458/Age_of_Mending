@@ -1,34 +1,31 @@
 
 function pmb_entity_api.on_activate(self, staticdata, dtime_s)
 	local data = minetest.deserialize(staticdata)
-	if type(data) == "table" then
-        minetest.log("it actually deserialized")
-        if self._pmb_staticdata_load_list ~= nil then
-            for i, key in pairs(self._pmb_staticdata_load_list) do
-                self[key] = data[key]
+	if data then
+        for key, val in pairs(data) do
+            if key then
+                self[key] = val
             end
         end
-		self._itemstring = data._itemstring
-        self._flags = data._flags
-        self._age = data._age
-        self._name = data._name
-        if not data._name then self.object:remove()
-            minetest.log("Removed an entity with no name set")
-            return
-        end
+        if pmb_mob_spawn ~= nil and self._name then pmb_mob_spawn.add_to_cap(self._name) end
+    else
+        -- minetest.chat_send_all(dump(data))
 	end
-    if pmb_mob_spawn ~= nil then pmb_mob_spawn.add_to_cap(self._name) end
 end
 
 function pmb_entity_api.on_deactivate(self, removed)
-    if pmb_mob_spawn ~= nil then pmb_mob_spawn.take_from_cap(self._name) end
+    if pmb_mob_spawn ~= nil and self._name then pmb_mob_spawn.take_from_cap(self._name) end
 end
 
 function pmb_entity_api.get_staticdata(self)
     local data = {}
     if self._pmb_staticdata_load_list ~= nil then
         for i, key in pairs(self._pmb_staticdata_load_list) do
-            data[key] = self[key]
+            if key then
+                if minetest.is_player(self[key]) or (type(self[key]) == "table" and self[key].object) then
+                    error("NO, YOU CANNOT SERIALIZE AN OBJECT!!! from: " .. key) end
+                data[key] = self[key]
+            end
         end
     end
     data._itemstring = self._itemstring

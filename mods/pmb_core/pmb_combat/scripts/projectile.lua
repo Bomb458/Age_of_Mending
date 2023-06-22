@@ -67,7 +67,7 @@ function pmb_combat.projectile.on_step(self, dtime, flags)
 end
 
 function pmb_combat.projectile.rotate_to_trajectory(self, amount)
-    if not self._prj_init then return end
+    if (not self._prj_init) or (not self._avg_vel) then pmb_combat.projectile.init(self) return end
     self._avg_vel = vector.divide(vector.add(vector.multiply(self._avg_vel, amount), self.object:get_velocity()), 1 + amount)
     self.object:set_rotation(vector.dir_to_rotation(self._avg_vel))
 end
@@ -77,6 +77,7 @@ function pmb_combat.projectile.add_projectile(from_user, entity_name, pos, dir, 
     object:set_rotation(vector.dir_to_rotation(dir))
     local ent = object:get_luaentity()
     ent._prj_dir = dir
+    ent._prj_init = true
     ent._prj_owner = from_user
     object:set_velocity(vector.multiply(dir, speed))
     return ent

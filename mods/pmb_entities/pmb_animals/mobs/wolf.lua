@@ -437,7 +437,7 @@ local wolf = {
         self._pmb_wolf_pack_recalc_timer = 0
     end,
     get_staticdata = function(self)
-        pmb_entity_api.get_staticdata(self)
+        return pmb_entity_api.get_staticdata(self)
     end,
     on_deactivate = function(self, removal)
         pmb_entity_api.on_deactivate(self, removal)

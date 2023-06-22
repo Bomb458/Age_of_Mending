@@ -195,7 +195,7 @@ minetest.register_entity("pmb_underworld:coral_bug", {
         pmb_entity_api.on_activate(self, staticdata, dtime_s)
     end,
     get_staticdata = function(self)
-        pmb_entity_api.get_staticdata(self)
+        return pmb_entity_api.get_staticdata(self)
     end,
     on_deactivate = function(self, removal)
         pmb_entity_api.on_deactivate(self, removal)

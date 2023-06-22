@@ -20,12 +20,20 @@ minetest.register_entity("pmb_fenn:spear_ENTITY", {
     },
     on_step = function(self, dtime)
         self._age = self._age + dtime
-        if not self._pmb_disabled then
+        if not self._pmb_stuck then
+            self._rotation = self.object:get_rotation()
             pmb_combat.projectile.on_step(self, dtime, {})
 
             pmb_combat.projectile.rotate_to_trajectory(self, dtime)
         else
             self.object:set_velocity(vector.new(0,0,0))
+            local checkpos = vector.add(
+                self.object:get_pos(),
+                vector.multiply(vector.normalize(self._prj_dir or vector.new(0,0,0)), 0.01))
+            local node = minetest.get_node(checkpos)
+            if not minetest.registered_nodes[node.name].walkable then
+                self._pmb_stuck = false
+            end
         end
         if self._pmb_pop_off_timer and self._pmb_pop_off_timer > 0 then
             self._pmb_pop_off_timer = self._pmb_pop_off_timer - dtime
@@ -50,7 +58,7 @@ minetest.register_entity("pmb_fenn:spear_ENTITY", {
         if pointed_thing.type == "node" then
             self.object:set_velocity(vector.new(0,0,0))
             self._pmb_pop_off_timer = 20
-            self._pmb_disabled = true
+            self._pmb_stuck = true
             if pointed_thing.intersection_point then
                 self.object:set_pos(pointed_thing.intersection_point)
             end
@@ -68,7 +76,7 @@ minetest.register_entity("pmb_fenn:spear_ENTITY", {
         elseif (not self._prj_skip_objects) and pointed_thing.type == "object" and pointed_thing.ref ~= self._prj_owner then
             local tar = pointed_thing.ref
             tar:punch(
-                self._prj_owner or self,
+                self._prj_owner or self.object,
                 1,
                 {
                     damage_groups = self._prj_damage_groups,
@@ -88,6 +96,9 @@ minetest.register_entity("pmb_fenn:spear_ENTITY", {
             return false
         end
     end,
+    -- on_punch = function(self)
+    --     self.object:remove()
+    -- end,
     on_activate = function(self, staticdata, dtime_s)
         self.object:set_armor_groups({
             pierce=200,
@@ -96,13 +107,35 @@ minetest.register_entity("pmb_fenn:spear_ENTITY", {
             magic=200,
             poison=100,
         })
+        local data = minetest.deserialize(staticdata)
+        if data then
+            for key, val in pairs(data) do
+                self[key] = val
+            end
+            if data._rotation then
+                self.object:set_rotation(data._rotation)
+            end
+        end
+    end,
+    get_staticdata = function(self)
+        local data = {}
+        for i, key in pairs(self._pmb_staticdata_load_list) do
+            if key and self[key] ~= nil then
+                data[key] = self[key]
+            end
+        end
+        data._age = self._age
+        data.vel = self.object:get_velocity()
+        return minetest.serialize(data)
     end,
     _pmb_staticdata_load_list = {
         "_age",
-        "_prj_skip_objects",
-        "_pmb_hostile",
+        "_pmb_stuck",
+        "_rotation",
+        "_prj_dir",
     },
     _age = 0,
     _prj_gravity = 19.8,
     _prj_damage_groups = table.copy(damage_groups),
 })
+
