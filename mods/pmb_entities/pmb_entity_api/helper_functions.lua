@@ -1,13 +1,13 @@
 
 function pmb_entity_api.on_activate(self, staticdata, dtime_s)
 	local data = minetest.deserialize(staticdata)
+    if pmb_mob_spawn ~= nil and self._name then pmb_mob_spawn.add_to_cap(self._name) end
 	if data then
         for key, val in pairs(data) do
             if key then
                 self[key] = val
             end
         end
-        if pmb_mob_spawn ~= nil and self._name then pmb_mob_spawn.add_to_cap(self._name) end
     else
         -- minetest.chat_send_all(dump(data))
 	end
