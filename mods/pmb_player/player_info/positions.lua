@@ -47,6 +47,12 @@ function player_info.get_first_from_raycast(spos, epos, condition)
   end
 end
 
+function player_info.get_eyepos(player)
+  local eyepos = vector.add(player:get_pos(), vector.multiply(player:get_eye_offset(), 0.1))
+  eyepos.y = eyepos.y + 1.6
+  return eyepos
+end
+
 function player_info.do_raycasts(player)
   local name = player:get_player_name()
   local pli = player_info.p[name]
@@ -79,6 +85,7 @@ end
 function player_info.positions_on_step(player, dtime)
   local name = player:get_player_name()
   local pli = player_info.p[name]
+  pli.eyepos = player_info.get_eyepos(player)
   player_info.do_node_checks(player)
   player_info.do_raycasts(player)
 end

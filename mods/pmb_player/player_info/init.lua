@@ -48,7 +48,9 @@ local function get_shell()
     can_sprint = true,
     creative = false,
     height = 1.7,
+    raydar_avg = 10,
     eye_offset = vector.new(),
+    eye_pos = vector.new(),
     hud_effect = {},
     head_node = false,
     nodes = {
@@ -71,6 +73,7 @@ dofile(mod_path .. DIR_DELIM .. "head_in_node.lua")
 dofile(mod_path .. DIR_DELIM .. "positions.lua")
 dofile(mod_path .. DIR_DELIM .. "debug.lua")
 dofile(mod_path .. DIR_DELIM .. "damage.lua")
+dofile(mod_path .. DIR_DELIM .. "radar.lua")
 
 function player_info.get(player_ref)
   if player_ref.is_player and player_ref:is_player() then
@@ -86,6 +89,7 @@ function player_info.on_step(dtime)
     if not player_info.p[name] then player_info.p[name] = get_shell() end
     player_info.controls_on_step(player, dtime)
     player_info.positions_on_step(player, dtime)
+    player_info.do_radar(player)
     player_info.p[name].eye_offset = player:get_eye_offset()
     player_info.p[name].eye_offset = vector.offset(vector.multiply(player_info.p[name].eye_offset, 0.1), 0, 1.7, 0)
   end
