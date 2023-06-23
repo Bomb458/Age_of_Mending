@@ -13,22 +13,22 @@ pmb_biomes.register_biome({
     name = this_biome,
 
     node_top = "pmb_soil:sand",
-    depth_top = 1,
+    depth_top = 5,
 
     -- node_dust = "pmb_soil:clay",
     -- depth_dust = 1,
 
-    node_filler = "pmb_soil:sand",
-    depth_filler = 5,
+    node_filler = "pmb_stone:sandstone",
+    depth_filler = 15,
 
     node_riverbed = "pmb_soil:sand",
     depth_riverbed = 3,
 
-    y_max = sealevel + 10,
+    y_max = sealevel + 40,
     y_min = sealevel - 13,
     vertical_blend = 1,
 
-    heat_point = 940,
+    heat_point = 100,
     humidity_point = 7,
 }, {"desert", "overworld"})
 

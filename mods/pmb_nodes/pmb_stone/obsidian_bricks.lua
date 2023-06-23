@@ -114,10 +114,10 @@ local function place_long_brick(itemstack, placer, pointed_thing)
     local def = minetest.registered_nodes[name]
     if minetest.get_node(pointed_thing.under).name == name then
         itemstack:set_name(def._alternate)
-        itemstack = minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_wall=true}, nil)
+        itemstack = minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true}, nil)
         itemstack:set_name(name)
     else
-        itemstack = minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_wall=true}, nil)
+        itemstack = minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true}, nil)
     end
     return itemstack
 end
@@ -127,18 +127,18 @@ minetest.register_node('pmb_stone:obsidian_brick_left', {
     description = pmb_util.desc(S("Double Obsidian Brick (left)"), "grey"),
     groups = { full_solid = 1, item_obsidian_brick_long = 1, oddly_breakable_by_hand = 3, cracky = 4, solid = 1, suffocates = 2 },
     tiles = {
-        -- top (front)
-        "pmb_stone_obsidian_brick_long_end_left.png^[transform6",
-        -- bottom (behind)
-        "pmb_stone_obsidian_brick_long_end.png^[transform",
-        -- front (down)
-        "pmb_stone_obsidian_brick_long_end_left.png^[transform1",
-        -- behind (up)
-        "pmb_stone_obsidian_brick_long_end_left.png^[transform7",
-        -- right
-        "pmb_stone_obsidian_brick_long_top.png^[transform4",
-        -- left
-        "pmb_stone_obsidian_brick_long_top.png^[transform6",
+        -- top
+        "pmb_stone_obsidian_brick_long_end_left.png",
+        -- bottom
+        "pmb_stone_obsidian_brick_long_end_left.png",
+        -- right / east
+        "pmb_stone_obsidian_brick_long_top.png",
+        -- left / west
+        "pmb_stone_obsidian_brick_long_top.png",
+        -- behind / north (facedir)
+        "pmb_stone_obsidian_brick_long_end_right.png",
+        -- front / south (pointing at player)
+        "pmb_stone_obsidian_brick_long_end_left.png",
     },
     inventory_image = "pmb_stone_obsidian_brick_long_inv.png^pmb_stone_brick_long_inv_L.png",
     sounds = pmb_sounds.default_stone(),
@@ -160,18 +160,18 @@ minetest.register_node('pmb_stone:obsidian_brick_right', {
     _tt_long_desc = S("The right side of a long obsidian brick."),
     groups = { full_solid = 1, item_obsidian_brick_long = 1, oddly_breakable_by_hand = 3, cracky = 4, solid = 1, suffocates = 2 },
     tiles = {
-        -- top (front when placed)
-        "pmb_stone_obsidian_brick_long_end.png",
-        -- bottom (behind)
-        "pmb_stone_obsidian_brick_long_end_left.png^[transform6",
-        -- front (down)
-        "pmb_stone_obsidian_brick_long_end.png^[transform7",
-        -- behind (up)
-        "pmb_stone_obsidian_brick_long_end.png^[transform1",
-        -- right
-        "pmb_stone_obsidian_brick_long_top.png^[transform4",
-        -- left
-        "pmb_stone_obsidian_brick_long_top.png^[transform6",
+        -- top
+        "pmb_stone_obsidian_brick_long_end_right.png",
+        -- bottom
+        "pmb_stone_obsidian_brick_long_end_right.png",
+        -- right / east
+        "pmb_stone_obsidian_brick_long_top.png",
+        -- left / west
+        "pmb_stone_obsidian_brick_long_top.png",
+        -- behind / north (facedir)
+        "pmb_stone_obsidian_brick_long_end_left.png",
+        -- front / south (pointing at player)
+        "pmb_stone_obsidian_brick_long_end_right.png",
     },
     inventory_image = "pmb_stone_obsidian_brick_long_inv.png^pmb_stone_brick_long_inv_R.png",
     sounds = pmb_sounds.default_stone(),

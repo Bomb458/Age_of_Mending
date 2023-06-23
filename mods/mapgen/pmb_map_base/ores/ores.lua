@@ -42,10 +42,20 @@ minetest.register_ore({
   ore_type       = "scatter",
   ore            = "pmb_stone:stone_iron_ore",
   wherein        = {"pmb_stone:stone"},
-  clust_scarcity = 2000 / ore_mult,
+  clust_scarcity = 1000 / ore_mult,
   clust_num_ores = 2,
   clust_size     = 2,
-  y_min = alt_min,
+  y_min = sealevel,
+  y_max = alt_max,
+})
+minetest.register_ore({
+  ore_type       = "scatter",
+  ore            = "pmb_stone:stone_iron_ore",
+  wherein        = {"pmb_stone:stone"},
+  clust_scarcity = 1600 / ore_mult,
+  clust_num_ores = 4,
+  clust_size     = 2,
+  y_min = sealevel + 50,
   y_max = alt_max,
 })
 -- lower is more ores?
@@ -53,11 +63,11 @@ minetest.register_ore({
   ore_type       = "scatter",
   ore            = "pmb_stone:stone_iron_ore",
   wherein        = {"pmb_stone:stone"},
-  clust_scarcity = 2000 / ore_mult,
-  clust_num_ores = 6,
+  clust_scarcity = 1000 / ore_mult,
+  clust_num_ores = 8,
   clust_size     = 3,
   y_min = alt_min,
-  y_max = sealevel + 20,
+  y_max = sealevel,
 })
 
 
@@ -71,7 +81,7 @@ minetest.register_ore({
   clust_num_ores = 8,
   clust_size     = 4,
   y_min = alt_min,
-  y_max = sealevel + 50,
+  y_max = sealevel + 10,
 })
 minetest.register_ore({
   ore_type       = "scatter",
@@ -94,7 +104,7 @@ minetest.register_ore({
   clust_num_ores = 8,
   clust_size     = 4,
   y_min = alt_min,
-  y_max = sealevel + 50,
+  y_max = sealevel + 20,
 })
 minetest.register_ore({
   ore_type       = "scatter",
