@@ -34,4 +34,15 @@ minetest.register_craft({
   },
 })
 
-
+minetest.register_craftitem("pmb_items:wooden_bowl", {
+	description = S("Wooden Bowl"),
+	inventory_image = "pmb_wooden_bowl.png",
+	groups = { item_wooden_bowl = 1, craftitem = 1, bowl = 1, },
+})
+minetest.register_craft({
+  output = "pmb_items:wooden_bowl 3",
+  recipe = {
+    {"group:planks", "", "group:planks"},
+    {"", "group:planks", ""},
+  },
+})

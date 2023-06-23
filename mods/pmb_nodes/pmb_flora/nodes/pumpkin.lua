@@ -251,7 +251,7 @@ minetest.register_node("pmb_flora:pumpkin_seeds", {
     drawtype = "signlike",
     node_box = plant_box,
     buildable_to = false,
-    walkable = true,
+    walkable = false,
     sunlight_propagates = true,
     paramtype = "light",
     drop = "pmb_flora:pumpkin_seeds",
@@ -276,6 +276,13 @@ minetest.register_node("pmb_flora:pumpkin_seeds", {
             return false
         end
     end,
+})
+minetest.register_craft({
+    output = "pmb_flora:pumpkin_seeds 2",
+    type = "shapeless",
+    recipe = {
+        "pmb_flora:pumpkin"
+    },
 })
 
 

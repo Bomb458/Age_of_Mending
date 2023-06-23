@@ -13,7 +13,7 @@ local function default_soundspec() return {
 }
 end
 
-function pmb_food.eat(effects, leftover, soundspec)
+function pmb_food.eat(effects, leftover_itemstring, soundspec)
     return function(itemstack, user, pointed_thing)
         local name = user:get_player_name()
         for effect, duration in pairs(effects) do
@@ -21,8 +21,13 @@ function pmb_food.eat(effects, leftover, soundspec)
         end
         if not minetest.is_creative_enabled(name) then
             itemstack:take_item(1)
+            local leftover = ItemStack(leftover_itemstring)
+            if itemstack:get_count() == 0 then
+                itemstack = leftover
+                leftover = nil
+            end
             if leftover then
-                leftover = ItemStack(leftover)
+                leftover = leftover
                 leftover = user:get_inventory():add_item("main", leftover)
             end
             if leftover then
@@ -35,4 +40,8 @@ function pmb_food.eat(effects, leftover, soundspec)
         return itemstack
     end
 end
+
+
+dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "just_cooked.lua")
+dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "soups.lua")
 

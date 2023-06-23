@@ -7,6 +7,8 @@ pmb_items.bucket = {}
 
 function pmb_items.bucket.put_liquid(itemstack, user, pointed_thing, liquid_node_name)
     if not itemstack then return nil end
+
+    -- check to make sure it can be placed here
     local pos
     if minetest.registered_nodes[minetest.get_node(pointed_thing.under).name].buildable_to then
         pos = pointed_thing.under
@@ -15,9 +17,29 @@ function pmb_items.bucket.put_liquid(itemstack, user, pointed_thing, liquid_node
     else
         return itemstack
     end
-    minetest.place_node(pos, {name=liquid_node_name})
+
+    -- deal with items
+    local name = user:get_player_name()
     local sdef = minetest.registered_items[itemstack:get_name()]
-    return ItemStack(sdef._empty)
+    if not minetest.is_creative_enabled(name) then
+        local leftover = ItemStack(sdef._empty)
+        itemstack:take_item(1)
+        if itemstack:get_count() == 0 then
+            itemstack = leftover
+            leftover = nil
+        end
+        if leftover then
+            leftover = leftover
+            leftover = user:get_inventory():add_item("main", leftover)
+        end
+        if leftover then
+            minetest.add_item(user:get_pos(), leftover)
+        end
+    end
+
+    minetest.place_node(pos, {name=liquid_node_name})
+
+    return itemstack
 end
 
 function pmb_items.bucket.get_liquid(itemstack, user, pointed_thing)
@@ -29,7 +51,25 @@ function pmb_items.bucket.get_liquid(itemstack, user, pointed_thing)
     if not filled then return itemstack end
 
     minetest.set_node(pointed_thing.under, {name="air"})
-    return ItemStack(filled)
+
+    local name = user:get_player_name()
+    if not minetest.is_creative_enabled(name) then
+        local leftover = ItemStack(filled)
+        itemstack:take_item(1)
+        if itemstack:get_count() == 0 then
+            itemstack = leftover
+            leftover = nil
+        end
+        if leftover then
+            leftover = leftover
+            leftover = user:get_inventory():add_item("main", leftover)
+        end
+        if leftover then
+            minetest.add_item(user:get_pos(), leftover)
+        end
+    end
+
+    return itemstack
 end
 
 minetest.register_craftitem("pmb_items:wooden_bucket", {
@@ -60,6 +100,43 @@ minetest.register_craft({
     output = "pmb_items:wooden_bucket",
     recipe = {
         {"",             "group:stick",  ""},
+        {"group:planks", "",             "group:planks"},
+        {"group:planks", "group:planks", "group:planks"},
+    },
+})
+
+
+minetest.register_craftitem("pmb_items:wooden_cup", {
+	description = S("Wooden cup"),
+	inventory_image = "pmb_wooden_cup.png",
+	groups = { item_wooden_cup = 1, craftitem = 1, wooden_cup = 1, },
+    liquids_pointable = true,
+    _filled = {
+        ["pmb_nodes_surface:water_source"] = "pmb_items:wooden_cup_water",
+    },
+    stack_max = 64,
+    on_place = function(itemstack, user, pointed_thing)
+        return pmb_items.bucket.get_liquid(itemstack, user, pointed_thing)
+    end,
+})
+
+minetest.register_craftitem("pmb_items:wooden_cup_water", {
+	description = S("Wooden cup"),
+	inventory_image = "pmb_wooden_cup_water.png",
+	groups = { item_wooden_cup = 1, craftitem = 1, wooden_cup = 1, food = 1 },
+    liquids_pointable = true,
+    stack_max = 64,
+    on_secondary_use = pmb_food.eat({
+        ["regeneration_8"] = 8*2+1,
+    }, "pmb_items:wooden_cup"),
+    on_place = pmb_food.eat({
+        ["regeneration_8"] = 8*2+1,
+    }, "pmb_items:wooden_cup"),
+})
+minetest.register_craft({
+    output = "pmb_items:wooden_cup 8",
+    recipe = {
+        {"group:planks", "",             "group:planks"},
         {"group:planks", "",             "group:planks"},
         {"group:planks", "group:planks", "group:planks"},
     },
