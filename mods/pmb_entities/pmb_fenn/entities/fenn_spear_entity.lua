@@ -125,6 +125,7 @@ minetest.register_entity("pmb_fenn:spear_ENTITY", {
             end
         end
         data._age = self._age
+        if not data._pmb_pop_off_timer then self._pmb_pop_off_timer = 1 end
         data.vel = self.object:get_velocity()
         return minetest.serialize(data)
     end,
@@ -133,6 +134,7 @@ minetest.register_entity("pmb_fenn:spear_ENTITY", {
         "_pmb_stuck",
         "_rotation",
         "_prj_dir",
+        "_pmb_pop_off_timer",
     },
     _age = 0,
     _prj_gravity = 19.8,

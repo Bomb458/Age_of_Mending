@@ -42,7 +42,7 @@ function pmb_items.bucket.put_liquid(itemstack, user, pointed_thing, liquid_node
     return itemstack
 end
 
-function pmb_items.bucket.get_liquid(itemstack, user, pointed_thing)
+function pmb_items.bucket.get_liquid(itemstack, user, pointed_thing, no_dig)
     if not pointed_thing then return nil end
     local node = minetest.get_node(pointed_thing.under)
     local sdef = minetest.registered_items[itemstack:get_name()]
@@ -50,7 +50,9 @@ function pmb_items.bucket.get_liquid(itemstack, user, pointed_thing)
     local filled = sdef._filled[node.name]
     if not filled then return itemstack end
 
-    minetest.set_node(pointed_thing.under, {name="air"})
+    if not no_dig then
+        minetest.set_node(pointed_thing.under, {name="air"})
+    end
 
     local name = user:get_player_name()
     if not minetest.is_creative_enabled(name) then
@@ -116,22 +118,29 @@ minetest.register_craftitem("pmb_items:wooden_cup", {
     },
     stack_max = 64,
     on_place = function(itemstack, user, pointed_thing)
-        return pmb_items.bucket.get_liquid(itemstack, user, pointed_thing)
+        return pmb_items.bucket.get_liquid(itemstack, user, pointed_thing, true)
     end,
 })
 
 minetest.register_craftitem("pmb_items:wooden_cup_water", {
-	description = S("Wooden cup"),
+	description = S("Cup of water"),
 	inventory_image = "pmb_wooden_cup_water.png",
-	groups = { item_wooden_cup = 1, craftitem = 1, wooden_cup = 1, food = 1 },
+	groups = { item_wooden_cup = 1, craftitem = 1, wooden_cup = 1, food = 1, provides_water = 1 },
     liquids_pointable = true,
     stack_max = 64,
-    on_secondary_use = pmb_food.eat({
+})
+pmb_util.register_wield_use_delay("pmb_items:wooden_cup_water", {
+    windup = 2,
+    sound = {
+        name = "pmb_food_gulp",
+        gain = 0.1,
+        max_hear_distance = 20,
+        pitch = 1
+    },
+    sound_per_sec = 2,
+    on_use = pmb_food.eat({
         ["regeneration_8"] = 8*2+1,
-    }, "pmb_items:wooden_cup"),
-    on_place = pmb_food.eat({
-        ["regeneration_8"] = 8*2+1,
-    }, "pmb_items:wooden_cup"),
+    }, "pmb_items:wooden_cup", pmb_food.sound.gulp())
 })
 minetest.register_craft({
     output = "pmb_items:wooden_cup 8",

@@ -4,18 +4,28 @@ local S = minetest.get_translator(mod_name)
 
 
 pmb_food = {}
+pmb_food.sound = {}
 
-local function default_soundspec() return {
-    name = "pmb_food_munch",
-    gain = 0.8,
-    max_hear_distance = 100,
-    pitch = (math.random()*0.1) + 0.90
-}
+local function default_soundspec(def) if not def then def = {} end
+    return {
+        name = "pmb_food_munch",
+        gain = def.gain or 0.8,
+        max_hear_distance = def.max_hear_distance or 10,
+        pitch = def.pitch or 1
+    }
+end
+function pmb_food.sound.gulp(def) if not def then def = {} end
+    return {
+        name = "pmb_food_gulp",
+        gain = def.gain or 0.8,
+        max_hear_distance = def.max_hear_distance or 10,
+        pitch = def.pitch or 1
+    }
 end
 
 function pmb_food.eat(effects, leftover_itemstring, soundspec)
     return function(itemstack, user, pointed_thing)
-        local name = user:get_player_name()
+        local name = user and user:get_player_name()
         for effect, duration in pairs(effects) do
             pmb_statusfx.apply_status(user, effect, duration, {})
         end
@@ -34,7 +44,8 @@ function pmb_food.eat(effects, leftover_itemstring, soundspec)
                 minetest.add_item(user:get_pos(), leftover)
             end
         end
-        if not soundspec then soundspec = default_soundspec() end
+        if not soundspec then soundspec = default_soundspec()
+        else soundspec = table.copy(soundspec) end
         soundspec.object = user
         minetest.sound_play(soundspec.name, soundspec)
         return itemstack
