@@ -157,3 +157,14 @@ minetest.register_node('pmb_wood:crude_ladder', {
         else return false end
     end,
 })
+if true then
+    local s = "pmb_items:stick"
+    minetest.register_craft({
+      output = "pmb_wood:crude_ladder 16",
+      recipe = {
+        {s,"", s},
+        {s, s, s},
+        {s,"", s},
+      },
+    })
+end
