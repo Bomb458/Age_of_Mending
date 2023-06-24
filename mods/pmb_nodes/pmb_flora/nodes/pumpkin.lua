@@ -15,7 +15,7 @@ local chance_to_expand = 1
 local chance_for_bonus_expand = 0.5
 local grow_time = {x=12, y=20}
 local pumpkin_time = 120
-local die_time = 600
+local die_time = 1200
 local die_time_rand = 20
 local chance_to_die = 0.2
 
@@ -151,6 +151,10 @@ minetest.register_node("pmb_flora:pumpkin_plant_dead", {
     backface_culling = true,
     use_texture_alpha = "clip",
     sounds = pmb_sounds.default_wood(),
+    _on_node_update = function(pos, cause, user, count, payload)
+        minetest.set_node(pos, {name="air"})
+        return true
+    end,
 })
 
 minetest.register_node("pmb_flora:pumpkin", {
