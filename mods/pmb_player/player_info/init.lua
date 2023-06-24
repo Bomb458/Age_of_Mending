@@ -78,8 +78,6 @@ dofile(mod_path .. DIR_DELIM .. "radar.lua")
 function player_info.get(player_ref)
   if player_ref.is_player and player_ref:is_player() then
     return player_info.p[player_ref:get_player_name()]
-  else
-    return nil
   end
 end
 

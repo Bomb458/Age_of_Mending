@@ -55,7 +55,7 @@ function player_info.controls_on_step(player, dtime)
 
   player_info.reset_just_pressed(name)
 
-  local pli = player_info.get(player)
+  local pli = player_info.get(player) or {}
   pli.just_moved = pli.is_moving
   pli.is_moving = false
 
@@ -75,7 +75,7 @@ function player_info.controls_on_step(player, dtime)
       and ctrl[key] then
         -- player_info.hold(name, key, dtime)
       end
-      if ctrl[key] and not pli.is_moving and move_key[key] then
+      if ctrl[key] and pli and not pli.is_moving and move_key[key] then
         pli.is_moving = ctrl[key]
         pli.just_moved = pli.is_moving and not pli.just_moved
       end
