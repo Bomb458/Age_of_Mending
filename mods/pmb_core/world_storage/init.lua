@@ -46,9 +46,9 @@ function world_storage:save(domain)
     if file then
         file:write(datastring)
         file:close()
-        minetest.log("action", "saving storage for " .. dump(domain))
+        -- minetest.log("action", "saving storage for " .. dump(domain))
     else
-        minetest.log("warning", "saving storage failed for " .. dump(domain))
+        -- minetest.log("warning", "saving storage failed for " .. dump(domain))
     end
 end
 

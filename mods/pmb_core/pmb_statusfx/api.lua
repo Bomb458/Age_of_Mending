@@ -222,7 +222,7 @@ function pmb_statusfx.on_step(dtime)
 
     if _timer < 0 then
         world_storage:set_key("pmb_statusfx", "playerdata", pl, {timeout=0})
-        _timer = 1
+        _timer = 5
     else
         _timer = _timer - dtime
     end

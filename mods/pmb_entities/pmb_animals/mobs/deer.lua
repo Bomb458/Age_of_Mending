@@ -218,6 +218,9 @@ local deer = {
             end,
             step = function(self, dtime, moveresult)
                 pmb_entity_api.decelerate(self, 0.2)
+                local vel = self.object:get_velocity()
+                vel.y = vel.y - self._pmb_gravity * dtime
+                self.object:set_velocity(vel)
                 if self._pmb_state_time > 1 then
                     self.object:remove()
                 end

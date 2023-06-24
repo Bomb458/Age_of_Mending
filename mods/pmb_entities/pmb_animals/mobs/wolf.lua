@@ -276,6 +276,7 @@ local wolf = {
                 self._pmb_flee_check_timer = 0
             end,
             step = function(self, dtime, moveresult)
+                if not self then return end
                 if not self._pmb_attack_cooldown then self._pmb_attack_cooldown = 5 end
                 if self._pmb_attack_cooldown > 0 then self._pmb_attack_cooldown = self._pmb_attack_cooldown - dtime end
                 self._pmb_flee_check_timer = self._pmb_flee_check_timer - dtime
@@ -417,6 +418,9 @@ local wolf = {
             end,
             step = function(self, dtime, moveresult)
                 pmb_entity_api.decelerate(self, 0.2)
+                local vel = self.object:get_velocity()
+                vel.y = vel.y - self._pmb_gravity * dtime
+                self.object:set_velocity(vel)
                 if self._pmb_state_time > 1 then
                     self.object:remove()
                 end
