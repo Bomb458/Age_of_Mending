@@ -7,7 +7,7 @@ pmb_fire = {}
 function pmb_fire.spread(pos, node)
   pmb_util.did_abm("fire")
   if not node then node = minetest.get_node(pos) end
-  if math.random() < 0.2 then -- random chance to go out
+  if math.random() < 0.1 then -- random chance to go out
     minetest.dig_node(pos)
     return nil
   end
@@ -33,12 +33,13 @@ end
 
 function pmb_fire.burn_up_node(pos)
   pmb_util.did_abm("fire")
+  if math.random() > 0.8 then return end
   local below = minetest.get_node(vector.offset(pos, 0, -1, 0))
   local is_above_flammable = (minetest.get_item_group(below.name, "flammable") ~= 0)
   if not is_above_flammable then
     minetest.dig_node(pos)
   elseif is_above_flammable then
-    if below.name == "pmb_wood:hot_coals" and math.random() < 0.6 then
+    if below.name == "pmb_wood:hot_coals" and math.random() < 0.1 then
       minetest.set_node(vector.offset(pos, 0, -1, 0), {name = "pmb_fire:fire"})
       minetest.dig_node(pos)
     elseif minetest.get_item_group(below.name, "wood_log") == 0
@@ -46,7 +47,7 @@ function pmb_fire.burn_up_node(pos)
     and math.random() < 0.7 then
       minetest.set_node(vector.offset(pos, 0, -1, 0), {name = "pmb_fire:fire"})
       minetest.dig_node(pos)
-    else
+    elseif math.random() < 0.4 then
       minetest.set_node(vector.offset(pos, 0, -1, 0), {name = "pmb_wood:hot_coals"}) -- pmb_wood:charcoal_block
     end
   end

@@ -241,7 +241,7 @@ function player_model.unset_anim(player, tagname)
     pl[player].tags[tagname] = nil
 end
 
-local non_existant_animations = {}
+local non_existent_animations = {}
 
 function player_model.do_move_checks(player, dtime)
     local ct = player_info.get(player)
@@ -251,7 +251,7 @@ function player_model.do_move_checks(player, dtime)
     else player_model.unset_anim(player, "builtinsit") end
     if ct.is_moving then player_model.set_anim(player, {tag="builtinwalk", actions={"walk", "walk"}})
     else player_model.unset_anim(player, "builtinwalk") end
-    if pl[player].was_sneaking then player_model.set_anim(player, {tag="builtinsneak", actions={"sneak", "sneak"}})
+    if ct.is_sneaking then player_model.set_anim(player, {tag="builtinsneak", actions={"sneak", "sneak"}})
     else player_model.unset_anim(player, "builtinsneak") end
     if ct.is_punching then player_model.set_anim(player, {tag="builtinpunch", actions={"punch", "punch"}})
     else player_model.unset_anim(player, "builtinpunch") end
@@ -279,11 +279,21 @@ end
 
 local function do_stand_sneak_check(player)
     local can_stand = can_stop_sneaking(player)
-    if pl[player].was_sneaking and can_stand then
-        to_standing(player)
-    elseif not pl[player].was_sneaking and not can_stand then
+    local pli = player_info.get(player)
+    if not pli then return end
+    pli.is_sneaking = (not can_stand) or pli.ctrl.sneak
+    pli.can_sprint = can_stand
+
+    if (not pl[player].was_sneaking) and (not can_stand) then
         to_sneaking(player)
+        -- minetest.chat_send_all("sneaking under roof now")
+    elseif pl[player].was_sneaking and can_stand and not pli.ctrl.sneak then
+        to_standing(player)
+        -- minetest.chat_send_all("standing up now")
+    else
+        return false
     end
+    return true
 end
 
 function player_model.do_animations(player, dtime)
@@ -310,6 +320,8 @@ function player_model.do_animations(player, dtime)
         if ani == "" then ani = "idle" end
     end
 
+    -- minetest.chat_send_all(dump(is_sneaking))
+
     local changed_animation = false
 
     if anim[ani] then
@@ -320,8 +332,8 @@ function player_model.do_animations(player, dtime)
             pl[player].anim = ani
             player:set_animation(p.frames, p.fps or 24, p.blend or 0)
         end
-    elseif not non_existant_animations[ani] then
-        non_existant_animations[ani] = true
+    elseif not non_existent_animations[ani] then
+        non_existent_animations[ani] = true
         minetest.log("warning", "Animation \""..ani.."\" doesn't exist, oops")
         local p = anim.idle
         if not pl[player].anim == "idle" then
@@ -334,7 +346,6 @@ function player_model.do_animations(player, dtime)
     local fpo, tpo = player:get_eye_offset()
     if changed_animation and is_sneaking then
         to_sneaking(player)
-    -- elseif changed_animation and ((not pl[player].was_sneaking) or can_stop_sneaking(player)) then
     end
 end
 
@@ -384,13 +395,9 @@ function player_model.on_step(dtime)
                     stepheight = 0.7,
                 })
             end
-            if ct.just_pressed.sneak then
-                pl[player].was_sneaking = true
-            elseif not ct.ctrl.sneak then
-                do_stand_sneak_check(player)
-            end
         end
-        pl[player].changed_this_step = false
+
+        pl[player].changed_this_step = do_stand_sneak_check(player)
     end
 end
 

@@ -28,7 +28,7 @@ minetest.register_craftitem("pmb_items:charcoal", {
 	groups = { item_charcoal = 1, craftitem = 1, fuel = 30, coal = 1 },
 })
 minetest.register_craft({
-  output = "pmb_items:charcoal 4",
+  output = "pmb_items:charcoal",
   recipe = {
     {"pmb_wood:charcoal_block"},
   },

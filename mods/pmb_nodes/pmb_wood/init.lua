@@ -19,7 +19,7 @@ end
 
 pmb_wood = {}
 
-local log_fuel = 30
+local log_fuel = 10
 
 local planks_per_log = 4
 function pmb_wood.register_planks(name, tiles)
@@ -232,20 +232,26 @@ pmb_util.register_all_shapes("pmb_wood:spruce_planks")
 -- CHARCOAL
 minetest.register_node('pmb_wood:charcoal_block', {
   description = pmb_util.desc(S("Block of Charcoal"), "grey"),
-  groups = { full_solid = 1, nature = 1, item_charcoal_block = 1, oddly_breakable_by_hand = 3, cracky = 1, solid = 1, suffocates = 2, flammable = 1, fuel = 60 },
+  groups = {
+    full_solid = 1, nature = 1, item_charcoal_block = 1, oddly_breakable_by_hand = 3,
+    cracky = 1, solid = 1, suffocates = 2, flammable = 1, fuel = 60 },
   tiles = {"pmb_charcoal_block.png"},
+  drop = "pmb_items:charcoal",
   sounds = pmb_sounds.default_stone(),
 })
 
 minetest.register_node('pmb_wood:hot_coals', {
   description = pmb_util.desc(S("Hot Coals"), "grey"),
-  groups = { full_solid = 1, nature = 1, item_hot_coals = 1, oddly_breakable_by_hand = 3, cracky = 1, solid = 1, suffocates = 2, flammable = 1, fuel = 60 },
+  groups = {
+    full_solid = 1, nature = 1, item_hot_coals = 1, oddly_breakable_by_hand = 3,
+    cracky = 1, solid = 1, suffocates = 2, flammable = 1, fuel = 60 },
   tiles = {"pmb_hot_coals.png"},
   drop = {
-    max_items = 4,
+    max_items = 1,
     items = {
       {
         items = {'pmb_items:charcoal 1'},
+        rarity = 2
       },
       {
         items = {'pmb_items:charcoal 1'},

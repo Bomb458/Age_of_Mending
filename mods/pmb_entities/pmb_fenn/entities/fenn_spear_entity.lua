@@ -41,6 +41,8 @@ minetest.register_entity("pmb_fenn:spear_ENTITY", {
                 -- local drop_pos = vector.subtract(self.object:get_pos(), self._prj_dir)
                 -- minetest.add_item(drop_pos, ItemStack("pmb_fenn:spear"))
                 self.object:remove()
+            else
+                self._pmb_pop_off_timer = 2
             end
         end
     end,
@@ -57,7 +59,7 @@ minetest.register_entity("pmb_fenn:spear_ENTITY", {
     _prj_on_collide = function(self, pointed_thing)
         if pointed_thing.type == "node" then
             self.object:set_velocity(vector.new(0,0,0))
-            self._pmb_pop_off_timer = 20
+            self._pmb_pop_off_timer = 10
             self._pmb_stuck = true
             if pointed_thing.intersection_point then
                 self.object:set_pos(pointed_thing.intersection_point)
@@ -125,7 +127,6 @@ minetest.register_entity("pmb_fenn:spear_ENTITY", {
             end
         end
         data._age = self._age
-        if not data._pmb_pop_off_timer then self._pmb_pop_off_timer = 1 end
         data.vel = self.object:get_velocity()
         return minetest.serialize(data)
     end,

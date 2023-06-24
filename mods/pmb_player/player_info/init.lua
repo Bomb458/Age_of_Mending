@@ -53,6 +53,7 @@ local function get_shell()
     eye_pos = vector.new(),
     hud_effect = {},
     head_node = false,
+    is_sneaking = false,
     nodes = {
       feet = "",
       head = "",
