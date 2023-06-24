@@ -7,7 +7,7 @@ pmb_vars.overworld = {}
 ---------------------------------
 
 pmb_vars.overworld.alt_min = -500
-pmb_vars.overworld.alt_max = 1000
+pmb_vars.overworld.alt_max = 2000
 pmb_vars.overworld.sea_level = 0
 
 pmb_vars.overworld.ore_multiplier = 1
