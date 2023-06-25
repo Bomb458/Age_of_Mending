@@ -7,7 +7,7 @@ pmb_statusfx = {}
 
 pmb_statusfx.registered_status_effects = {}
 
-local version = "3"
+local version = "4"
 if world_storage:get_key("pmb_statusfx", "playerdata_version") == version then
     pmb_statusfx.player_effects = world_storage:get_key("pmb_statusfx", "playerdata") or {}
 else

@@ -59,7 +59,7 @@ local function check_player_status_effect(name, status_name)
     if not pl[name] then pl[name] = {} end
     if not pl[name][status_name] then
         pl[name][status_name] = {
-            longest_duration = 0,
+            meta = {time=0},
             stack = {}
         }
     end
@@ -86,7 +86,7 @@ function pmb_statusfx.apply_status(object, status_name, duration, params)
 
         local no_apply
         -- contains persistent information about the effect, such as the total time / longest duration
-        local meta = ((#stack > 0) and stack[1]) or {}
+        local meta = pl[name][status_name].meta
         if #stack == 1 or not sdef.fx_only_apply_once then
             no_apply = sdef.on_apply_player(object, #stack, meta)
             if no_apply then
@@ -95,8 +95,8 @@ function pmb_statusfx.apply_status(object, status_name, duration, params)
         end
 
         if not no_apply then
-            if pl[name][status_name].longest_duration < duration then
-                pl[name][status_name].longest_duration = duration
+            if meta.time < duration then
+                meta.time = duration
             end
             -- show the effect on the hud if it has a hud defined
             pmb_statusfx.hud.add_hud(object, status_name)
@@ -113,7 +113,7 @@ function pmb_statusfx.apply_status(object, status_name, duration, params)
 
         if not ent._pmb_status_effects then ent._pmb_status_effects = {} end
         if not ent._pmb_status_effects[status_name] then
-            ent._pmb_status_effects[status_name] = {longest_duration = duration, stack={}}
+            ent._pmb_status_effects[status_name] = {stack={}, meta={time=duration}}
         end
 
         -- the stack contains all effects and their timeouts {time=3}. Could contain more info in future like source
@@ -122,8 +122,7 @@ function pmb_statusfx.apply_status(object, status_name, duration, params)
 
         local no_apply
         -- contains persistent information about the effect, such as the total time / longest duration
-        local meta = ((#stack > 0) and stack[1]) or {}
-        meta.longest_duration = ent._pmb_status_effects[status_name].longest_duration
+        local meta = ent._pmb_status_effects[status_name].meta
 
         if #stack == 1 or not sdef.fx_only_apply_once then
             -- ask the effect whether it should affect this mob, and do its init stuff
@@ -138,8 +137,8 @@ function pmb_statusfx.apply_status(object, status_name, duration, params)
         end
 
         if not no_apply then
-            if ent._pmb_status_effects[status_name].longest_duration < duration then
-                ent._pmb_status_effects[status_name].longest_duration = duration
+            if meta.time < duration then
+                meta.time = duration
             end
         end
     end
@@ -169,7 +168,9 @@ function pmb_statusfx.on_step(dtime)
         local player = minetest.get_player_by_name(player_name)
         if not player then goto continue end
         for status_name, status_data in pairs(pl[player_name]) do
-            pl[player_name][status_name].longest_duration = pl[player_name][status_name].longest_duration - dtime
+            local meta = pl[player_name][status_name].meta
+            meta.time = meta.time - dtime
+
             local stack = status_data.stack
             local count = #stack
             local sdef = sfx[status_name]
@@ -178,8 +179,6 @@ function pmb_statusfx.on_step(dtime)
                 minetest.log("warning", "Removing status effect save data for "..status_name.." because there is no definition for it")
                 goto continue2
             end
-
-            local meta = ((#stack > 0) and stack[1]) or {}
 
             local to_remove
             if sdef.on_step_player and count > 0 then

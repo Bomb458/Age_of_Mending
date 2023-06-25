@@ -59,7 +59,7 @@ function pmb_statusfx.hud.update_hud(player)
         local name = player:get_player_name()
         local i = 0
         for status_name, hud_id in pairs(pl[player].stack) do
-            local time_left = epl[name][status_name].longest_duration
+            local time_left = epl[name][status_name].meta.time
             local blink = epl[name][status_name].blink
             local was_blinking = epl[name][status_name].was_blinking or false
 
