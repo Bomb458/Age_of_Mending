@@ -1,6 +1,8 @@
 # Possible Minetest Blockgame
 A game about worldbuilding, homeliness, exploration and more.
 
+![](https://codeberg.org/Possible_MT_Blockgame/Possible_MT_Blockgame/src/branch/master/menu/warning.png)
+
 ## WARNING
 This game is **in development**; expect **sporadic**, game-breaking, **world corrupting** updates to happen **indesciminately and at random**. Assume that updating to the next version will **corrupt all worlds irreversably**. The entire design and structure of the game may change without warning.
 You have been warned.
