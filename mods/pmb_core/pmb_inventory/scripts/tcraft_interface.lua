@@ -18,22 +18,26 @@ function pmb_inventory.tcraft_get_formspec(player)
         "style_type[image_button;bgcolor=#ffffff;textcolor=#8c3f5d;border=false;bgcolor_pressed=#cccccc;bgcolor_hovered=#dddddd]"
 
         local c = 0
-        fs = fs .. "style_type[image_button;bgimg=pmb_tcraft_bg.png;bgimg_hovered=pmb_tcraft_bg.png]"
+        fs = fs .. "style_type[item_image_button;bgimg=pmb_tcraft_bg.png;bgimg_hovered=pmb_tcraft_bg.png]"
         for k, recipe in pairs(pli.craftable) do
             local dims = "-0.3,"..tostring(c+0.0)..";1,1;"
 
             fs = fs .. "item_image_button["..dims..recipe.output..";".."tcraftid_"..tostring(recipe.uid).."_1".."; ]"
 
+            c = c + 1
+        end
 
+        fs = fs .. "style_type[item_image_button;bgimg=blank.png;bgimg_hovered=blank.png]"
+        c = 0
+        for k, recipe in pairs(pli.craftable) do
             local l = 0.7
             for name, count in pairs(recipe.items) do
-                fs = fs .. "item_image["..tostring(l)..","..tostring(c+0.4)..";0.5,0.5;"
-                ..name..(count > 1 and " " or "")..tostring(count > 1 and count or "").."]"
+                fs = fs .. "item_image_button["..tostring(l)..","..tostring(c+0.4)..";0.5,0.5;"
+                ..name..(count > 1 and " " or "")..tostring(count > 1 and count or "")..";;]"
                 l = l + 0.4
             end
             c = c + 1
         end
-
 
         fs = fs .. "style_type[image_button;bgimg=pmb_tcraft_x10.png;bgimg_hovered=pmb_tcraft_x10_hover.png]"
         fs = fs .. "style_type[image_button;border=false]"
