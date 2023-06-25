@@ -36,13 +36,11 @@ minetest.register_entity("pmb_fenn:spear_ENTITY", {
             end
             if self._pmb_pop_off_timer and self._pmb_pop_off_timer > 0 then
                 self._pmb_pop_off_timer = self._pmb_pop_off_timer - dtime
-            elseif self._pmb_pop_off_timer then
+            else
                 self._pmb_pop_off_timer = nil
                 -- local drop_pos = vector.subtract(self.object:get_pos(), self._prj_dir)
                 -- minetest.add_item(drop_pos, ItemStack("pmb_fenn:spear"))
                 self.object:remove()
-            else
-                self._pmb_pop_off_timer = 2
             end
         end
     end,
