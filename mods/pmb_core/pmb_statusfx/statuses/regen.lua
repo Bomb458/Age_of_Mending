@@ -10,13 +10,16 @@ local function reg_regen(interval, hud_image)
         fx_use_player_functions_for_objects = true,
         ----
         on_apply_player = function(object, count, meta)
-            meta.next_time = meta.time - interval
+            meta.next_time = 0
             return false -- true to prevent apply
         end,
         on_remove_player = function(object, count, meta, not_timeout)
             return false -- true to prevent remove
         end,
         on_step_player = function(object, count, meta, dtime)
+            if meta.next_time < meta.time - interval then
+                meta.next_time = meta.time - interval
+            end
             if meta.next_time and meta.time < meta.next_time then
                 meta.next_time = meta.next_time - interval
                 object:set_hp(object:get_hp() + 1, "regeneration")
