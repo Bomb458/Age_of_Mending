@@ -102,11 +102,11 @@ minetest.register_globalstep(function(dtime)
 
   for i, player in pairs(minetest.get_connected_players()) do
     local new_spec = pmb_inventory.player.get_craft_menu(player)
-    if new_spec ~= pl[player] then
+    if string.len(new_spec) ~= string.len(pl[player] or "") then
+      pl[player] = new_spec
       player:set_inventory_formspec(new_spec)
     end
   end
-
 end)
 
 minetest.register_on_joinplayer(function(player, last_login)

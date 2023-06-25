@@ -35,6 +35,7 @@ local function check_player(player, force)
             item_quantity = {},
             cur_item_i = 1,
             cur_able_i = 1,
+            timer = 1
         }
     end
 end
@@ -79,20 +80,20 @@ local function iterate_all_registered_crafts(player, force_all)
 end
 
 -- every step
-local __t = 1
 local function on_step(dtime)
-    __t = __t - dtime
-    if __t > 0 then return end
-    __t = 2
-    local _start = os.clock()
     for _, player in pairs(minetest.get_connected_players()) do
         check_player(player)
-        get_inv(player)
-        iterate_craftable_list(player, true)
-        iterate_all_registered_crafts(player, true)
-        -- minetest.log(dump(pl[player].craftable))
+        pl[player].timer = (pl[player].timer or 1) - dtime
+        if pl[player].timer <= 0 then
+            get_inv(player)
+            iterate_craftable_list(player, true)
+            iterate_all_registered_crafts(player, true)
+        end
     end
-    -- minetest.log("[pmb_tcraft] getting all craftable took: " .. tostring(os.clock() - _start))
+end
+
+function pmb_tcraft.delay_recalc(player)
+    pl[player].timer = 1
 end
 
 minetest.register_globalstep(on_step)

@@ -68,12 +68,18 @@ minetest.register_on_player_receive_fields(function(player, formname, fields)
             local uid = tonumber(_split[2] or "-1")
             local count = tonumber(_split[3] or "1")
             local success = pmb_tcraft.try_to_craft_uid(player, uid, count)
+            pmb_tcraft.delay_recalc(player)
 
             if success then
                 minetest.sound_play("pmb_pickup_item", {
                     gain = 0.3 + math.random() * 0.1,
                     to_player = player:get_player_name(),
                     pitch = 0.8 + math.random() * 0.2
+                })
+            else
+                minetest.sound_play("pmb_not_allowed", {
+                    gain = 0.2,
+                    to_player = player:get_player_name(),
                 })
             end
         end
