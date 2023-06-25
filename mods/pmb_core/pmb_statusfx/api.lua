@@ -144,14 +144,6 @@ function pmb_statusfx.apply_status(object, status_name, duration, params)
     end
 end
 
-local function fix_stack_meta(stack, meta)
-    if #stack > 0 and stack[1] ~= nil then
-        local time = stack[1].time
-        stack[1] = meta
-        stack[1].time = time
-    end
-end
-
 function pmb_statusfx.player_has_status(player, status_name)
     local pi = pl[player:get_player_name()]
     if pi and pi[status_name] and #pi[status_name].stack > 0 then
@@ -191,11 +183,6 @@ function pmb_statusfx.on_step(dtime)
 
                 stack[i].time = stack[i].time - dtime
                 if stack[i].time <= 0 then
-                    if i == 1 and stack[2] ~= nil then
-                        local t = stack[2].time
-                        stack[2] = table.copy(meta)
-                        stack[2].time = t
-                    end
                     rem[#rem+1] = i
                     if sdef.fx_timeout_individual then
                         sdef.on_remove_player(player, count, meta)
@@ -205,13 +192,15 @@ function pmb_statusfx.on_step(dtime)
 
             for k,i in ipairs(rem) do
                 table.remove(stack, i)
-                if #stack == 0 then
-                end
             end
 
             if (not sdef.fx_timeout_individual) and count ~= #stack and #stack == 0 then
                 sdef.on_remove_player(player, count, meta)
                 pmb_statusfx.hud.remove_hud(player, status_name)
+            end
+
+            if #stack == 0 then
+                pl[player_name][status_name] = nil
             end
             ::continue2::
         end
