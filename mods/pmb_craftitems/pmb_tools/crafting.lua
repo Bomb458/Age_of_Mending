@@ -1,5 +1,4 @@
 local materials = {
-    wooden = "group:planks",
     stone = "pmb_stone:cobble",
     bronze = "pmb_items:bronze_bar",
     iron = "pmb_items:iron_bar",
@@ -8,39 +7,55 @@ local materials = {
 
 -- Pickaxes
 for mat, item in pairs(materials) do
-    minetest.register_craft({
+
+    pmb_tcraft.register_craft({
         output = "pmb_tools:" .. mat .. "_pickaxe",
-        recipe = {
-            { item, item, item },
-            { "", "pmb_items:stick", "" },
-            { "", "pmb_items:stick", "" },
+        items = {
+            [item..""] = 3,
+            ["pmb_items:stick"] = 2,
         },
     })
 
-    minetest.register_craft({
+    pmb_tcraft.register_craft({
         output = "pmb_tools:" .. mat .. "_axe",
-        recipe = {
-            { item, item },
-            { item, "pmb_items:stick" },
-            { "", "pmb_items:stick" },
+        items = {
+            [item..""] = 3,
+            ["pmb_items:stick"] = 2,
         },
     })
 
-    minetest.register_craft({
-        output = "pmb_tools:" .. mat .. "_axe",
-        recipe = {
-            { item, item },
-            { "pmb_items:stick", item },
-            { "pmb_items:stick", "" },
-        },
-    })
-
-    minetest.register_craft({
-        output = "pmb_tools:"..mat.."_shovel",
-        recipe = {
-            { item },
-            { "pmb_items:stick" },
-            { "pmb_items:stick" },
+    pmb_tcraft.register_craft({
+        output = "pmb_tools:" .. mat .. "_shovel",
+        items = {
+            [item..""] = 3,
+            ["pmb_items:stick"] = 2,
         },
     })
 end
+
+pmb_tcraft.register_group_craft({
+    output = "pmb_tools:" .. "wooden" .. "_pickaxe",
+    items = {
+        ["pmb_items:stick"] = 2,
+    },
+    group = "planks",
+    group_count = 3
+})
+
+pmb_tcraft.register_group_craft({
+    output = "pmb_tools:" .. "wooden" .. "_shovel",
+    items = {
+        ["pmb_items:stick"] = 2,
+    },
+    group = "planks",
+    group_count = 3
+})
+
+pmb_tcraft.register_group_craft({
+    output = "pmb_tools:" .. "wooden" .. "_axe",
+    items = {
+        ["pmb_items:stick"] = 2,
+    },
+    group = "planks",
+    group_count = 3
+})

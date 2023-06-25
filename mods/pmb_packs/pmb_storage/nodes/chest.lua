@@ -43,13 +43,10 @@ minetest.register_node('pmb_storage:chest', {
 
 
 if true then
-  local w = "group:planks"
-  minetest.register_craft({
-    output = "pmb_storage:chest",
-    recipe = {
-      {w, w, w},
-      {w,"", w},
-      {w, w, w},
-    },
+  pmb_tcraft.register_group_craft({
+      output = "pmb_storage:chest",
+      items = {},
+      group = "planks",
+      group_count = 8
   })
 end

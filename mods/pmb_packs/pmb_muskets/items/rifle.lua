@@ -137,7 +137,7 @@ minetest.register_tool("pmb_muskets:rifle_loaded", {
 })
 if pmb_vars.technology_level >= 4 then
     local g = "pmb_muskets:pistol_loaded"
-    local b = "group:item_iron_bar"
+    local b = "pmb_items:iron_bar"
     minetest.register_craft({
         output = "pmb_muskets:rifle_loaded",
         recipe = {

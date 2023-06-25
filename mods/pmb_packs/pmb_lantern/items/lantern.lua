@@ -247,7 +247,7 @@ end)
 
 
 if true then
-    local g = "group:glass"
+    local g = "pmb_glass:glass"
     local s = "pmb_lights:torch"
     local d = "pmb_items:iron_sheet"
     minetest.register_craft({
@@ -258,11 +258,10 @@ if true then
         {d, d, d},
         },
     })
-    minetest.register_craft({
-        type = "shapeless",
+    pmb_tcraft.register_group_craft({
         output = "pmb_lantern:iron",
-        recipe = {
-            "pmb_lantern:iron", "group:coal",
-        },
+        items = {["pmb_lantern:iron"]=1},
+        group = "coal",
+        group_count = 1
     })
 end

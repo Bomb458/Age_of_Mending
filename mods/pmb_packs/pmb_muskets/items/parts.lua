@@ -12,9 +12,9 @@ minetest.register_craftitem("pmb_muskets:flintlock_mechanism", {
 })
 
 if pmb_vars.technology_level >= 4 then
-    local m = "group:item_bronze_sheet"
-    local g = "group:item_iron_sheet"
-    local b = "group:item_iron_bar"
+    local m = "pmb_items:bronze_sheet"
+    local g = "pmb_items:iron_sheet"
+    local b = "pmb_items:iron_bar"
     minetest.register_craft({
         output = "pmb_muskets:flintlock_mechanism",
         recipe = {

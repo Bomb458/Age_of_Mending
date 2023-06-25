@@ -19,7 +19,6 @@ local slab_box = {
     -8/16,  -8/16, -8/16,
      8/16,   0,     8/16
 }
-local slab_count = 6
 function pmb_util.register_slab(node_name, flags)
     if not flags then flags = {} end
     local def = table.copy(minetest.registered_nodes[node_name])
@@ -52,11 +51,11 @@ function pmb_util.register_slab(node_name, flags)
 
     minetest.register_node(node_name .. '_slab', def)
 
-    minetest.register_craft({
-        output = node_name..'_slab'.." "..slab_count,
-        recipe = {
-            {node_name, node_name, node_name}
-        },
+    pmb_tcraft.register_craft({
+        output = node_name..'_slab'.." ".."8",
+        items = {
+            [node_name] = 4,
+        }
     })
 end
 
@@ -84,7 +83,6 @@ local stair_box = {
     {-8/16,    0,     0,
       8/16, 8/16,  8/16},
 }
-local stair_count = 6
 function pmb_util.register_stair(node_name, flags)
     if not flags then flags = {} end
     local def = table.copy(minetest.registered_nodes[node_name])
@@ -116,13 +114,11 @@ function pmb_util.register_stair(node_name, flags)
 
     minetest.register_node(node_name .. '_stair', def)
 
-    minetest.register_craft({
-        output = node_name..'_stair'.." "..stair_count,
-        recipe = {
-            {"",               "", node_name},
-            {"",        node_name, node_name},
-            {node_name, node_name, node_name},
-        },
+    pmb_tcraft.register_craft({
+        output = node_name..'_stair'.." ".."6",
+        items = {
+            [node_name] = 4,
+        }
     })
 end
 
@@ -137,7 +133,6 @@ local quarter_box = {
     {    0, -8/16,     0,
       8/16,  8/16,  8/16},
 }
-local quarter_count = 2
 function pmb_util.register_quarter(node_name, flags)
     if not flags then flags = {} end
     local def = table.copy(minetest.registered_nodes[node_name])
@@ -169,12 +164,11 @@ function pmb_util.register_quarter(node_name, flags)
 
     minetest.register_node(node_name .. '_quarter', def)
 
-    minetest.register_craft({
-        output = node_name..'_quarter'.." "..quarter_count,
-        recipe = {
-            {node_name},
-            {node_name},
-        },
+    pmb_tcraft.register_craft({
+        output = node_name..'_quarter'.." ".."16",
+        items = {
+            [node_name] = 4,
+        }
     })
 end
 
@@ -211,13 +205,11 @@ function pmb_util.register_post(node_name, flags)
 
     minetest.register_node(node_name .. '_post', def)
 
-    minetest.register_craft({
-        output = node_name..'_post'.." "..post_count,
-        recipe = {
-            {node_name, "", ""},
-            {"",node_name,""},
-            {"", "", node_name},
-        },
+    pmb_tcraft.register_craft({
+        output = node_name..'_post'.." ".."8",
+        items = {
+            [node_name] = 4,
+        }
     })
 end
 

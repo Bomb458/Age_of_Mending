@@ -22,14 +22,29 @@ pmb_util.register_wield_use_delay("pmb_food:wooden_bowl_mushroom_soup", {
     }, "pmb_items:wooden_bowl", pmb_food.sound.gulp())
 })
 
-minetest.register_craft({
+pmb_tcraft.register_craft({
     output = "pmb_food:wooden_bowl_mushroom_soup",
-    type = "shapeless",
-    recipe = {
-        "pmb_items:wooden_bowl",
-        "group:mushroom",
-        "group:mushroom",
-    },
+    items = {
+        ["pmb_items:wooden_bowl"] = 1,
+        ["pmb_flora:mushroom_white"] = 1,
+        ["pmb_flora:mushroom_red"] = 1,
+    }
+})
+pmb_tcraft.register_craft({
+    output = "pmb_food:wooden_bowl_mushroom_soup",
+    items = {
+        ["pmb_items:wooden_bowl"] = 1,
+        ["pmb_flora:mushroom_white"] = 1,
+        ["pmb_flora:mushroom_brown"] = 1,
+    }
+})
+pmb_tcraft.register_craft({
+    output = "pmb_food:wooden_bowl_mushroom_soup",
+    items = {
+        ["pmb_items:wooden_bowl"] = 1,
+        ["pmb_flora:mushroom_brown"] = 1,
+        ["pmb_flora:mushroom_red"] = 1,
+    }
 })
 
 minetest.register_alias("pmb_items:wooden_bowl_mushroom_soup", "pmb_food:wooden_bowl_mushroom_soup")
@@ -55,12 +70,12 @@ pmb_util.register_wield_use_delay("pmb_food:wooden_bowl_pumpkin_soup", {
         ["regeneration_8"] = 8*4+1,
     }, "pmb_items:wooden_bowl", pmb_food.sound.gulp())
 })
-minetest.register_craft({
-    output = "pmb_food:wooden_bowl_pumpkin_soup",
-    recipe = {
-        {"pmb_food:pumpkin_cooked"},
-        {"pmb_items:wooden_bowl"},
-    },
+pmb_tcraft.register_craft({
+    output = "pmb_food:wooden_bowl_wooden_bowl_pumpkin_soupmushroom_soup",
+    items = {
+        ["pmb_items:wooden_bowl"] = 1,
+        ["pmb_flora:pumpkin_cooked"] = 1,
+    }
 })
 
 

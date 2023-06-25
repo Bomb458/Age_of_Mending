@@ -84,10 +84,10 @@ function pmb_inventory.player.get_craft_menu(player)
     pmb_inventory.player.get_armor({x=o_.x+0,y=o_.y+0})..
     pmb_inventory.player.get_accessories({x=o_.x+1,y=o_.y+0})..
     "list[current_player;accessories;1,0;1,4;]"..
-    pmb_inventory.get_itemslot_array(o_.x+4, o_.y+0.5, 3, 3)..
-    "list[current_player;craft;"..p(4,0.5)..";3,3;]"..
-    "image["..p(7,1.5)..";2,1;pmb_inv_arrow.png]"..
-    pmb_inventory.get_itemslot_array(o_.x+8, o_.y+1.5, 1, 1)..
+    -- pmb_inventory.get_itemslot_array(o_.x+4, o_.y+0.5, 3, 3)..
+    -- "list[current_player;craft;"..p(4,0.5)..";3,3;]"..
+    -- "image["..p(7,1.5)..";2,1;pmb_inv_arrow.png]"..
+    -- pmb_inventory.get_itemslot_array(o_.x+8, o_.y+1.5, 1, 1)..
     "list[current_player;craftpreview;"..p(8,1.5)..";1,1;]"..
     pmb_inventory.player.get_formspec({x=o_.x+0,y=o_.y+4.5})..
     pmb_inventory.tcraft_get_formspec(player))
@@ -109,3 +109,6 @@ minetest.register_globalstep(function(dtime)
 
 end)
 
+minetest.register_on_joinplayer(function(player, last_login)
+  player:set_inventory_formspec("")
+end)

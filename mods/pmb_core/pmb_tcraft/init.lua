@@ -141,12 +141,44 @@ function pmb_tcraft.register_craft(_def)
         all_craft_recipes[_index] = {}
         index_of_item[item_name] = _index
         all_crafts_size = all_crafts_size + 1
-    -- else
-    --     minetest.log(dump(_index))
     end
     def.uid = cur_uid
     all_craft_recipes[_index][#all_craft_recipes[_index]+1] = def
     recipe_index[def.uid] = all_craft_recipes[_index][#all_craft_recipes[_index]]
+end
+
+local _group_crafts = {}
+local _tracked_groups = {}
+function pmb_tcraft.register_group_craft(_def)
+    _group_crafts[#_group_crafts+1] = _def
+end
+
+local function do_all_group_crafts()
+    local group_items = {}
+    -- group_items is a list of [name] = {all items in this group}
+    for l, def in pairs(_group_crafts) do
+        _tracked_groups[def.group] = {}
+    end
+    for name, idef in pairs(minetest.registered_items) do
+        for group, val in pairs(idef.groups or {}) do
+            if _tracked_groups[group] then
+                _tracked_groups[group][#_tracked_groups[group]+1] = name
+            end
+        end
+    end
+
+    -- finally, we can actually do the recipes
+    for l, def in pairs(_group_crafts) do
+        for i, item_alt in ipairs(_tracked_groups[def.group] or {}) do
+            local items = table.copy(def.items)
+            items[item_alt] = def.group_count
+            pmb_tcraft.register_craft({
+                output = def.output,
+                items = items
+            })
+        end
+    end
+    _group_crafts = nil
 end
 
 minetest.register_on_mods_loaded(function()
@@ -173,6 +205,9 @@ minetest.register_on_mods_loaded(function()
     end
     -- minetest.log("warning", "[pmb_tcraft] getting all crafting recipes took: " .. tostring(os.clock() - _start))
     -- minetest.log(dump(all_craft_recipes))
+
+
+    do_all_group_crafts()
 end)
 
 function pmb_tcraft.get_player_craftable(player)
@@ -223,9 +258,19 @@ function pmb_tcraft.try_to_craft_uid(player, uid, count)
     return true
 end
 
-pmb_tcraft.register_craft({
+-- pmb_tcraft.register_craft({
+--     output = "pmb_items:stick 4",
+--     items = {
+--         ["pmb_wood:oak_planks"] = 2,
+--     }
+-- })
+
+-- use SPARINGLY
+-- can cause HUGE amounts of registrations
+-- limited to 20, because NO.
+pmb_tcraft.register_group_craft({
     output = "pmb_items:stick 4",
-    items = {
-        ["pmb_wood:oak_planks"] = 2,
-    }
+    items = {},
+    group = "planks",
+    group_count = 2,
 })
