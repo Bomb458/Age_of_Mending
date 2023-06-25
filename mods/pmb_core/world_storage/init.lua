@@ -76,7 +76,7 @@ function world_storage:get_key(domain, key)
     if self.domain[domain] then
         return self.domain[domain][key]
     else
-        return false
+        return nil
     end
 end
 
