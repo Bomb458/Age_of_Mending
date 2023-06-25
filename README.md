@@ -1,4 +1,4 @@
-# Possible Minetest Blockgame
+# Parity of the Minor Bearing
 A game about worldbuilding, homeliness, exploration and more.
 
 ![](https://codeberg.org/Possible_MT_Blockgame/Possible_MT_Blockgame/raw/branch/master/menu/warning.png)
@@ -14,10 +14,6 @@ Always using the newest version, assume no backwards compatibility.
 
 ## What is the game's scope?
 It is a sandbox, mechanic-centred world building game. The style or setting is early gunpowder era with low fantasy elements (think LoTR level magic at most). The focus is on the player building, exploring and defending their own home and world. World building and creating a place for yourself is what it should be best at.
-
-## What about the name?
-Yes it's a stand-in don't worry. No "not cringe" name has been found yet.
-
 
 
 # Contributing
@@ -76,9 +72,9 @@ This could also be phrased as hypotheticals. There are a few levels, 1 being bes
 
 > 1. could I do this activity for some time, then delete the world and still feel like the whole thing was enjoyable?
 > 2. if I did this activity for a while, and then left it in the world and moved on to somewhere else without taking anything with me, would it still feel like it was an enjoyable time spent? (e.g. build a house and then leave)
-> 3. would I open the game to do specifically this activity, or is it just a necessary step to another thing which itself is the real goal? (e.g. mining, but you don't open the game for mining, you open it to mine only to *get better tools*)
+> 3. would I open the game to do specifically this activity rather than it being just a necessary step to another thing which itself is the real goal? (e.g. mining, but you don't open the game for mining, you open it to mine only to *get better tools*)
 
-If it fails (3) then it's not good enough. Passing (1) is best.
+If it fails (3) then it's not good enough. Passing (1) is best. If at any stage of playtesting we think (3) and the answer is no, we should remove or redesign whatever activity it is.
 
 For example, solving a puzzle is fun in its own right and fits this principle, but solving a puzzle because it gives you a better item does not fit this principle.
 Do not reward the player extrinsically; the playing of the game **_is_** the reward. The activities in the game **are** *the reason to play it*.
