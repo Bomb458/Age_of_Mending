@@ -8,3 +8,4 @@ pmb_inventory = {}
 
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "drop_contents.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "player.lua")
+dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "tcraft_interface.lua")

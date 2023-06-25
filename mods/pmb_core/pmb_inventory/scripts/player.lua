@@ -25,6 +25,11 @@ inv.p = {}
 inv.width = 10
 inv.height = 4
 
+local o_ = {x=6, y=1}
+local function p(x,y)
+  return tostring(x+o_.x) .. "," .. tostring(y + o_.y)
+end
+
 function pmb_inventory.player.init_hotbar(player)
   player:hud_set_hotbar_itemcount(inv.width)
   player:hud_set_hotbar_selected_image("pmb_inv_hotbar_select.png^[colorize:#603866:256")
@@ -47,12 +52,11 @@ function pmb_inventory.player.get_formspec(offset, size)
     "list[current_player;main;"..tostring(offset.x)..","..tostring(offset.y)..     ";"..(inv.width)..","..(inv.height-1)..";10]"..
     "list[current_player;main;"..tostring(offset.x)..","..tostring(0.3+offset.y+inv.height-1)..";"..(inv.width)..","..(1)..";]"..
     "listcolors[#66504f00;#554a6440]"..
-    "background[0,0;10,9;pmb_inv_bg.png^[opacity:200;true]"
+    "background["..p(-0.5,-0.3)..";12,10;pmb_inv_bg.png^[opacity:200]"
   )
 end
 
-function pmb_inventory.player.get_armor(offset)
-  local o = offset
+function pmb_inventory.player.get_armor(o)
   return (
     pmb_inventory.get_itemslot_array(o.x, o.y, 1, 4)..
     "list[current_player;armor;"..(o.x)..","..(o.y)..";1,4;]"..
@@ -63,8 +67,7 @@ function pmb_inventory.player.get_armor(offset)
   )
 end
 
-function pmb_inventory.player.get_accessories(offset)
-  local o = offset
+function pmb_inventory.player.get_accessories(o)
   return (
     pmb_inventory.get_itemslot_array(o.x, o.y, 1, 1)..
     "list[current_player;accessories;"..(o.x)..","..(o.y)..";1,1;]"..
@@ -75,16 +78,34 @@ function pmb_inventory.player.get_accessories(offset)
   )
 end
 
-function pmb_inventory.player.get_craft_menu()
+function pmb_inventory.player.get_craft_menu(player)
   return (
-    "size[10,9]"..
-    pmb_inventory.player.get_armor({x=0,y=0})..
-    pmb_inventory.player.get_accessories({x=1,y=0})..
-    -- "list[current_player;accessories;1,0;1,4;]"..
-    pmb_inventory.get_itemslot_array(4, 0.5, 3, 3)..
-    "list[current_player;craft;4,0.5;3,3;]"..
-    "image[7,1.5;2,1;pmb_inv_arrow.png]"..
-    pmb_inventory.get_itemslot_array(8, 1.5, 1, 1)..
-    "list[current_player;craftpreview;8,1.5;1,1;]"..
-    pmb_inventory.player.get_formspec({x=0,y=4.5}))
+    "size[22.00,10.0]"..
+    pmb_inventory.player.get_armor({x=o_.x+0,y=o_.y+0})..
+    pmb_inventory.player.get_accessories({x=o_.x+1,y=o_.y+0})..
+    "list[current_player;accessories;1,0;1,4;]"..
+    pmb_inventory.get_itemslot_array(o_.x+4, o_.y+0.5, 3, 3)..
+    "list[current_player;craft;"..p(4,0.5)..";3,3;]"..
+    "image["..p(7,1.5)..";2,1;pmb_inv_arrow.png]"..
+    pmb_inventory.get_itemslot_array(o_.x+8, o_.y+1.5, 1, 1)..
+    "list[current_player;craftpreview;"..p(8,1.5)..";1,1;]"..
+    pmb_inventory.player.get_formspec({x=o_.x+0,y=o_.y+4.5})..
+    pmb_inventory.tcraft_get_formspec(player))
 end
+
+local pl = {}
+local _t = 0.1
+minetest.register_globalstep(function(dtime)
+  _t = _t - dtime
+  if _t > 0 then return end
+  _t = 1
+
+  for i, player in pairs(minetest.get_connected_players()) do
+    local new_spec = pmb_inventory.player.get_craft_menu(player)
+    if new_spec ~= pl[player] then
+      player:set_inventory_formspec(new_spec)
+    end
+  end
+
+end)
+

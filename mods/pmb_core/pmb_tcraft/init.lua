@@ -1,0 +1,231 @@
+local mod_name = minetest.get_current_modname()
+
+
+pmb_tcraft = {}
+
+
+local pl = {}
+
+pmb_tcraft.checks_per_step = 100
+
+local all_crafts_size = 0
+local all_craft_recipes = {}
+local recipe_index = {}
+local index_of_item = {}
+
+local function get_all_recipes_of_item(name)
+    if not index_of_item[name] then return nil end
+    return (all_craft_recipes[index_of_item[name]])
+end
+
+local function get_inv(player)
+    local inv = player:get_inventory():get_list("main") or {}
+    pl[player].item_quantity = {}
+    for i, itemstack in pairs(inv) do
+        local name = itemstack:get_name()
+        pl[player].item_quantity[name] = (pl[player].item_quantity[name] or 0) + itemstack:get_count()
+    end
+    inv = nil
+end
+
+local function check_player(player, force)
+    if force or not pl[player] then
+        pl[player] = {
+            craftable = {},
+            item_quantity = {},
+            cur_item_i = 1,
+            cur_able_i = 1,
+        }
+    end
+end
+
+-- check things you think you can craft to make sure you still can craft them
+local function player_has_items(player, items)
+    local has = pl[player].item_quantity
+    for name, count in pairs(items) do
+        if (not has[name]) or has[name] < count then
+            return false
+        end
+    end
+    return true
+end
+-- allow this to be called externally
+pmb_tcraft.player_has_items = player_has_items
+
+-- check things you think you can craft to make sure you still can craft them
+local function iterate_craftable_list(player, clear_all)
+    if clear_all then
+        pl[player].craftable = {}
+    end
+end
+
+-- check new things from the list of recipes to see if there are any new items you can craft
+local function iterate_all_registered_crafts(player, force_all)
+    local start_i = (force_all and 1) or pl[player].cur_item_i
+    local end_i = (force_all and all_crafts_size) or start_i + pmb_tcraft.checks_per_step
+    pl[player].cur_item_i = end_i
+
+    local craftable = pl[player].craftable
+
+    for i = start_i, end_i do
+        local recipe_list = all_craft_recipes[i]
+        for k, recipe in pairs(recipe_list) do
+            local this_craftable = player_has_items(player, recipe.items)
+            if this_craftable then
+                craftable[#craftable+1] = recipe
+            end
+        end
+    end
+end
+
+-- every step
+local __t = 1
+local function on_step(dtime)
+    __t = __t - dtime
+    if __t > 0 then return end
+    __t = 2
+    local _start = os.clock()
+    for _, player in pairs(minetest.get_connected_players()) do
+        check_player(player)
+        get_inv(player)
+        iterate_craftable_list(player, true)
+        iterate_all_registered_crafts(player, true)
+        -- minetest.log(dump(pl[player].craftable))
+    end
+    -- minetest.log("[pmb_tcraft] getting all craftable took: " .. tostring(os.clock() - _start))
+end
+
+minetest.register_globalstep(on_step)
+
+-- for a recipe in minetest's format, return the list of items and their quantity needed to craft it
+local function get_ingedients_from_recipe(recipe)
+    local list = {}
+    for i, itemstring in pairs(recipe.items or {}) do
+        if string.find(itemstring, "group:") then return nil end
+        list[itemstring] = (list[itemstring] or 0) + 1
+    end
+    return list
+end
+
+--[[
+all_craft_recipes[7] = {
+	{ -- way to craft this
+		output = "pmb_tools:iron_pickaxe",
+		items = {
+			["pmb_items:iron_bar"] = 3,
+			["pmb_items:stick"] = 2
+		}
+	},
+    { -- another way to craft this
+        --blah
+    }
+}
+
+all_craft_recipes
+    index
+        ways to craft this item
+            output = output from crafting
+            items = items needed for crafting
+
+all_craft_recipes[i][1].output
+all_craft_recipes[i][1].items
+]]
+local cur_uid = 1
+function pmb_tcraft.register_craft(_def)
+    cur_uid = cur_uid + 1
+    local def = table.copy(_def)
+    local item_name = string.split(def.output, " ", true)[1] or "nil"
+    local _index = index_of_item[item_name]
+    if _index == nil then
+        _index = #all_craft_recipes+1
+        all_craft_recipes[_index] = {}
+        index_of_item[item_name] = _index
+        all_crafts_size = all_crafts_size + 1
+    -- else
+    --     minetest.log(dump(_index))
+    end
+    def.uid = cur_uid
+    all_craft_recipes[_index][#all_craft_recipes[_index]+1] = def
+    recipe_index[def.uid] = all_craft_recipes[_index][#all_craft_recipes[_index]]
+end
+
+minetest.register_on_mods_loaded(function()
+    local _start = os.clock()
+    for item_name, def in pairs(minetest.registered_items) do
+
+        local all_recipes_for_this_item = minetest.get_all_craft_recipes(item_name)
+        -- if item_name == "pmb_items:stick" then minetest.log(dump(all_recipes_for_this_item)) end
+
+        if all_recipes_for_this_item then
+
+            for k, recipe in pairs(all_recipes_for_this_item) do
+                if recipe.method == "normal" then
+                    local ingreds = get_ingedients_from_recipe(recipe)
+                    if ingreds then
+                        pmb_tcraft.register_craft({
+                            output = recipe.output,
+                            items = ingreds
+                        })
+                    end
+                end
+            end
+        end
+    end
+    -- minetest.log("warning", "[pmb_tcraft] getting all crafting recipes took: " .. tostring(os.clock() - _start))
+    -- minetest.log(dump(all_craft_recipes))
+end)
+
+function pmb_tcraft.get_player_craftable(player)
+    check_player(player)
+    return pl[player]
+end
+
+function pmb_tcraft.get_recipe_from_index(index)
+    return recipe_index[index]
+end
+
+function pmb_tcraft.try_to_craft_uid(player, uid, count)
+    local recipe = recipe_index[uid]
+    if not recipe then minetest.log("no recipe "..tostring(uid))
+        return false end
+    local to_take = table.copy(recipe.items)
+    local to_give = ItemStack(recipe.output)
+    -- allow for a custom number of crafts
+    if count and count > 1 then
+        for i,v in pairs(to_take) do to_take[i] = v * count end
+        to_give:set_count(to_give:get_count() * count)
+    end
+
+    if not player_has_items(player, to_take) then return false end
+    -- hardcore make certain it's not created but at cost of cpu:
+    get_inv(player)
+    if not player_has_items(player, to_take) then return false end
+
+    -- we can be sure the player can craft this now, so we just need to subtract the items and add the crafted ones
+    local inv = player:get_inventory()
+    for i = 0, inv:get_size("main") do
+        local stack = inv:get_stack("main", i)
+        local name = stack:get_name()
+        if to_take[name] and to_take[name] > 0 then
+            local tmp_count = to_take[name]
+            to_take[name] = to_take[name] - stack:get_count()
+            stack:take_item(tmp_count)
+            inv:set_stack("main", i, stack)
+        elseif to_take[name] then
+            to_take[name] = nil
+        end
+    end
+
+    to_give = inv:add_item("main", to_give)
+    if to_give then
+        minetest.add_item(player:get_pos(), to_give)
+    end
+    return true
+end
+
+pmb_tcraft.register_craft({
+    output = "pmb_items:stick 4",
+    items = {
+        ["pmb_wood:oak_planks"] = 2,
+    }
+})
