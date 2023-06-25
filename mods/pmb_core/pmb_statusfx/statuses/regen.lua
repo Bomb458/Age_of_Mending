@@ -1,36 +1,4 @@
 local function reg_regen(interval, hud_image)
-    local r = {
-        on_apply_player = function(object, count, meta)
-            meta.next_time = meta.time - interval
-            return false -- true to prevent apply
-        end,
-        on_remove_player = function(object, count, meta)
-            return false -- true to prevent remove
-        end,
-        on_timeout_player = function(object, count, meta)
-            return false -- true to reset timer
-        end,
-        on_step_player = function(object, count, meta, dtime)
-            if meta.next_time and meta.time < meta.next_time then
-                meta.next_time = meta.next_time - interval
-                object:set_hp(object:get_hp() + 1, "regeneration")
-            end
-            return false -- true to remove
-        end,
-        ----
-        on_apply_object = function(object, count, meta)
-            return false -- true to prevent apply
-        end,
-        on_remove_object = function(object, count, meta)
-            return false -- true to prevent remove
-        end,
-        on_timeout_object = function(object, count, meta)
-            return false -- true to reset timer
-        end,
-        on_step_object = function(object, count, meta, dtime)
-            return false -- true to remove
-        end,
-    }
     pmb_statusfx.register_status("regeneration_"..tostring(interval), {
         ----
         fx_allow_player = true,
@@ -39,16 +7,22 @@ local function reg_regen(interval, hud_image)
         fx_only_tick_once = false,
         fx_only_apply_once = true,
         fx_timeout_individual = false,
+        fx_use_player_functions_for_objects = true,
         ----
-        on_apply_player = r.on_apply_player,
-        on_remove_player = r.on_remove_player,
-        on_timeout_player = r.on_timeout_player,
-        on_step_player = r.on_step_player,
-        ----
-        on_apply_object = r.on_apply_player,
-        on_remove_object = r.on_remove_player,
-        on_timeout_object = r.on_timeout_player,
-        on_step_object = r.on_step_player,
+        on_apply_player = function(object, count, meta)
+            meta.next_time = meta.time - interval
+            return false -- true to prevent apply
+        end,
+        on_remove_player = function(object, count, meta, not_timeout)
+            return false -- true to prevent remove
+        end,
+        on_step_player = function(object, count, meta, dtime)
+            if meta.next_time and meta.time < meta.next_time then
+                meta.next_time = meta.next_time - interval
+                object:set_hp(object:get_hp() + 1, "regeneration")
+            end
+            return false -- true to remove
+        end,
         ----
         hud = (hud_image and pmb_statusfx.hud.make_effect(hud_image)) or nil
         ----

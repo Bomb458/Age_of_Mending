@@ -7,16 +7,14 @@ pmb_statusfx.register_status("featherfalling", {
     fx_only_tick_once = false,
     fx_only_apply_once = true,
     fx_timeout_individual = false,
+    fx_use_player_functions_for_objects = true,
     ----
     on_apply_player = function(object, count, meta)
         meta.next_time = math.floor(meta.time-1)
         return false -- true to prevent apply
     end,
-    on_remove_player = function(object, count, meta)
+    on_remove_player = function(object, count, meta, not_timeout)
         return false -- true to prevent remove
-    end,
-    on_timeout_player = function(object, count, meta)
-        return false -- true to reset timer
     end,
     on_step_player = function(object, count, meta, dtime)
         local vel = object:get_velocity()
@@ -27,19 +25,6 @@ pmb_statusfx.register_status("featherfalling", {
             vel.y = -vel.y * 0.07
         end
         object:add_velocity(vel)
-        return false -- true to remove
-    end,
-    ----
-    on_apply_object = function(object, count, meta)
-        return false -- true to prevent apply
-    end,
-    on_remove_object = function(object, count, meta)
-        return false -- true to prevent remove
-    end,
-    on_timeout_object = function(object, count, meta)
-        return false -- true to reset timer
-    end,
-    on_step_object = function(object, count, meta, dtime)
         return false -- true to remove
     end,
     ----

@@ -3,11 +3,8 @@ local r = {
         meta.next_time = meta.time - 3
         return false -- true to prevent apply
     end,
-    on_remove_player = function(object, count, meta)
+    on_remove_player = function(object, count, meta, not_timeout)
         return false -- true to prevent remove
-    end,
-    on_timeout_player = function(object, count, meta)
-        return false -- true to reset timer
     end,
     on_step_player = function(object, count, meta, dtime)
         if meta.next_time and meta.next_time < meta.time - 3 then
@@ -32,11 +29,8 @@ local r = {
         meta.next_time = meta.time - 1
         return false -- true to prevent apply
     end,
-    on_remove_object = function(object, count, meta)
+    on_remove_object = function(object, count, meta, not_timeout)
         return false -- true to prevent remove
-    end,
-    on_timeout_object = function(object, count, meta)
-        return false -- true to reset timer
     end,
     on_step_object = function(object, count, meta, dtime)
         if meta.next_time and meta.next_time < meta.time - 1 then
@@ -69,12 +63,10 @@ pmb_statusfx.register_status("poison", {
     ----
     on_apply_player = r.on_apply_player,
     on_remove_player = r.on_remove_player,
-    on_timeout_player = r.on_timeout_player,
     on_step_player = r.on_step_player,
     ----
     on_apply_object = r.on_apply_object,
     on_remove_object = r.on_remove_object,
-    on_timeout_object = r.on_timeout_object,
     on_step_object = r.on_step_object,
     ----
     hud = pmb_statusfx.hud.make_effect("pmb_status_poison.png")

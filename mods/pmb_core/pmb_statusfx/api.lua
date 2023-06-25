@@ -12,6 +12,11 @@ local function is_valid_player(name)
 end
 
 function pmb_statusfx.register_status(name, def)
+    if def.fx_use_player_functions_for_objects then
+        def.on_apply_object = def.on_apply_player
+        def.on_timeout_object = def.on_timeout_player
+        def.on_remove_object = def.on_remove_player
+    end
     sfx[name] = def
 end
 
@@ -24,46 +29,27 @@ local messages = {
 pmb_statusfx.register_status("awakening", {
     ----
     fx_allow_player = true,
-    fx_allow_object = true,
+    fx_allow_object = false,
     -- if true, counts down one stack then the next, rather than all of them, allows stacking time up infinitely
     fx_only_tick_once = false,
     fx_only_apply_once = true,
     fx_timeout_individual = true,
     ----
     on_apply_player = function(object, count, meta)
-        minetest.chat_send_all("started")
         meta.next_trigger = meta.time - 1
         meta.next_message = (meta.next_message or 1)
         return true -- false to prevent apply
     end,
     on_remove_player = function(object, count, meta)
-        return false -- true to prevent remove
-    end,
-    on_timeout_player = function(object, count, meta)
-        minetest.chat_send_all("hmmm ended yes yes")
         return false -- true to reset timer
     end,
     on_step_player = function(object, count, meta, dtime)
-        minetest.chat_send_all(dump(meta))
         if meta.next_trigger and meta.time
         and meta.time < meta.next_trigger then
             minetest.chat_send_player(object:get_player_name(), messages[meta.next_message or 1] or "")
             meta.next_trigger = meta.next_trigger - 1
             meta.next_message = (meta.next_message or 1) + 1
         end
-        return false -- true to remove
-    end,
-    ----
-    on_apply_object = function(object, count, meta)
-        return true -- false to prevent apply
-    end,
-    on_remove_object = function(object, count, meta)
-        return false -- true to prevent remove
-    end,
-    on_timeout_object = function(object, count, meta)
-        return false -- true to reset timer
-    end,
-    on_step_object = function(object, count, meta, dtime)
         return false -- true to remove
     end,
     ----
@@ -88,13 +74,18 @@ function pmb_statusfx.apply_status(object, status_name, duration, params)
     local husk = {
         time = duration or 1
     }
+
     if minetest.is_player(object) then
         local name = object:get_player_name()
+        -- make sure the player is in the system and has this status_name as a key so you don't `nil[status_name]` later
         check_player_status_effect(name, status_name)
+
+        -- the stack contains all effects and their timeouts {time=3}. Could contain more info in future like source
         local stack = pl[name][status_name].stack
         stack[#stack+1] = husk
 
         local no_apply
+        -- contains persistent information about the effect, such as the total time / longest duration
         local meta = ((#stack > 0) and stack[1]) or {}
         if #stack == 1 or not sdef.fx_only_apply_once then
             no_apply = sdef.on_apply_player(object, #stack, meta)
@@ -107,10 +98,14 @@ function pmb_statusfx.apply_status(object, status_name, duration, params)
             if pl[name][status_name].longest_duration < duration then
                 pl[name][status_name].longest_duration = duration
             end
+            -- show the effect on the hud if it has a hud defined
             pmb_statusfx.hud.add_hud(object, status_name)
         end
     else
         local ent = object:get_luaentity()
+        -- only apply to mobs that allow it explicitly
+        if ent and not ent._pmb_statusfx_enable then return false end
+
         local can_save_static = (ent._pmb_staticdata_load_list ~= nil)
         if can_save_static then
             ent._pmb_staticdata_load_list[#ent._pmb_staticdata_load_list+1] = "_pmb_status_effects"
@@ -118,16 +113,25 @@ function pmb_statusfx.apply_status(object, status_name, duration, params)
 
         if not ent._pmb_status_effects then ent._pmb_status_effects = {} end
         if not ent._pmb_status_effects[status_name] then
-            ent._pmb_status_effects[status_name] = {longest_duration = 0, stack={}}
+            ent._pmb_status_effects[status_name] = {longest_duration = duration, stack={}}
         end
 
+        -- the stack contains all effects and their timeouts {time=3}. Could contain more info in future like source
         local stack = ent._pmb_status_effects[status_name].stack
         stack[#stack+1] = husk
 
         local no_apply
+        -- contains persistent information about the effect, such as the total time / longest duration
         local meta = ((#stack > 0) and stack[1]) or {}
+        meta.longest_duration = ent._pmb_status_effects[status_name].longest_duration
+
         if #stack == 1 or not sdef.fx_only_apply_once then
-            no_apply = sdef.on_apply_player(object, #stack, meta)
+            -- ask the effect whether it should affect this mob, and do its init stuff
+            no_apply = sdef.on_apply_object(object, #stack, meta)
+            -- if the mob has a function deciding if it should allow statuses, then check that
+            if (not no_apply) and ent._pmb_statusfx_on_apply then
+                no_apply = ent._pmb_statusfx_on_apply(ent, status_name, meta)
+            end
             if no_apply then
                 stack[#stack] = nil
             end
@@ -138,8 +142,6 @@ function pmb_statusfx.apply_status(object, status_name, duration, params)
                 ent._pmb_status_effects[status_name].longest_duration = duration
             end
         end
-
-        minetest.log("warning", "Effects on non-player entities not implemented.")
     end
 end
 
@@ -197,7 +199,7 @@ function pmb_statusfx.on_step(dtime)
                     end
                     rem[#rem+1] = i
                     if sdef.fx_timeout_individual then
-                        sdef.on_timeout_player(player, count, meta)
+                        sdef.on_remove_player(player, count, meta)
                     end
                 end
             end
@@ -209,7 +211,7 @@ function pmb_statusfx.on_step(dtime)
             end
 
             if (not sdef.fx_timeout_individual) and count ~= #stack and #stack == 0 then
-                sdef.on_timeout_player(player, count, meta)
+                sdef.on_remove_player(player, count, meta)
                 pmb_statusfx.hud.remove_hud(player, status_name)
             end
             ::continue2::
@@ -262,7 +264,7 @@ local function tick_entities(dtime)
                         end
                         rem[#rem+1] = i
                         if sdef.fx_timeout_individual then
-                            sdef.on_timeout_object(object, count, meta)
+                            sdef.on_remove_object(object, count, meta)
                         end
                     end
                 end
@@ -274,7 +276,7 @@ local function tick_entities(dtime)
                 end
 
                 if (not sdef.fx_timeout_individual) and count ~= #stack and #stack == 0 then
-                    sdef.on_timeout_object(object, count, meta)
+                    sdef.on_remove_object(object, count, meta)
                     pmb_statusfx.hud.remove_hud(object, status_name)
                 end
 

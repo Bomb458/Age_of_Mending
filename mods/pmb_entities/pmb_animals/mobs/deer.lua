@@ -289,6 +289,7 @@ local deer = {
     },
     _pmb_wander = 3,
     _pmb_range = 50,
+    _pmb_statusfx_enable = true,
 }
 
 

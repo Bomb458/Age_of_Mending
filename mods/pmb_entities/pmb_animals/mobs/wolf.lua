@@ -491,6 +491,7 @@ local wolf = {
     },
     _pmb_wander = 3,
     _pmb_range = 30,
+    _pmb_statusfx_enable = true,
 }
 
 

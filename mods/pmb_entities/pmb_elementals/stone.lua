@@ -366,6 +366,7 @@ minetest.register_entity("pmb_elementals:stone", {
     on_deactivate = function(self, removal)
         pmb_entity_api.on_deactivate(self, removal)
     end,
+    _pmb_statusfx_enable = true,
 })
 
 minetest.register_craftitem("pmb_elementals:stone_spawn",

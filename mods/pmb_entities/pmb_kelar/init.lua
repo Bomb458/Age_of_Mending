@@ -268,6 +268,7 @@ local kelar = {
     },
     _pmb_wander = 3,
     _pmb_range = 20,
+    _pmb_statusfx_enable = true,
 }
 
 
