@@ -56,9 +56,9 @@ local function on_update(pos, cause, user, count, payload)
         if (adjcountbelow == 0) and (adjcount <= 2 or math.random() < 0.1) then
             minetest.get_node_timer(pos):start(0.5)
             pmb_node_update.update_node(pos, "cavein", nil, 0, 0.1, {pos=pos, time=0})
-            return payload
+            return false
         end
-        return true
+        return payload
     end
 end
 

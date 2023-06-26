@@ -75,25 +75,30 @@ minetest.register_tool("pmb_tools:stone_axe", {
 
 minetest.register_tool("pmb_tools:iron_pickaxe", {
     description = pmb_util.desc(S("Iron Pickaxe"), "grey"),
-    _tt_uses = 192,
+    _tt_uses = 600,
     inventory_image = "pmb_iron_pickaxe.png",
     tool_capabilities = pmb_util.register_tool_cap("pmb_tools:iron_pickaxe", {
         full_punch_interval = 1,
         groupcaps = {
             cracky = {
                 max_drop_level = 3,
-                times = { 0.5, 0.7, 1 },
-                uses = 128,
+                times = { 0.25, 0.5, 1 },
+                uses = 600,
             },
             choppy = {
                 max_drop_level = 3,
-                times = { 0.25 },
-                uses = 128,
+                times = { 0.3 },
+                uses = 600,
             },
             snappy = {
                 max_drop_level = 3,
-                times = { 0.15 },
+                times = { 0.3 },
                 uses = 0,
+            },
+            crumbly = {
+                max_drop_level = 3,
+                times = { 0.2 },
+                uses = 600,
             },
         },
 		damage_groups = {
@@ -113,7 +118,7 @@ minetest.register_tool("pmb_tools:iron_axe", {
             choppy = {
                 max_drop_level = 3,
                 times = { 6 },
-                uses = 192,
+                uses = 600,
             },
             snappy = {
                 max_drop_level = 3,
@@ -135,25 +140,30 @@ minetest.register_tool("pmb_tools:iron_axe", {
 
 minetest.register_tool("pmb_tools:bronze_pickaxe", {
     description = pmb_util.desc(S("Bronze Pickaxe"), "grey"),
-    _tt_uses = 128,
+    _tt_uses = 400,
     inventory_image = "pmb_bronze_pickaxe.png",
     tool_capabilities = pmb_util.register_tool_cap("pmb_tools:bronze_pickaxe", {
         full_punch_interval = 1,
         groupcaps = {
             cracky = {
                 max_drop_level = 3,
-                times = { 0.5, 0.7, 1 },
-                uses = 128,
+                times = { 0.3, 0.5, 1 },
+                uses = 400,
             },
             choppy = {
                 max_drop_level = 3,
-                times = { 0.25 },
-                uses = 128,
+                times = { 0.3 },
+                uses = 400,
             },
             snappy = {
                 max_drop_level = 3,
-                times = { 0.15 },
+                times = { 0.3 },
                 uses = 0,
+            },
+            crumbly = {
+                max_drop_level = 3,
+                times = { 0.2 },
+                uses = 400,
             },
         },
 		damage_groups = {
@@ -195,30 +205,35 @@ minetest.register_tool("pmb_tools:bronze_axe", {
 
 minetest.register_tool("pmb_tools:diamond_pickaxe", {
     description = pmb_util.desc(S("Diamond Pickaxe"), "blue"),
-    _tt_uses = 1024,
+    _tt_uses = 5000,
     inventory_image = "pmb_diamond_pickaxe.png",
     tool_capabilities = pmb_util.register_tool_cap("pmb_tools:diamond_pickaxe", {
         full_punch_interval = 1,
         groupcaps = {
             magicky = {
                 max_drop_level = 1,
-                times = { 0.3, 1, 5, },
-                uses = 512,
+                times = { 0.3, 0.5, 4, },
+                uses = 5000,
             },
             cracky = {
-                max_drop_level = 4,
-                times = { 0.2, 0.3, 0.7, 3.0 },
-                uses = 1024,
+                max_drop_level = 3,
+                times = { 0.2, 0.25, 1, 2 },
+                uses = 5000,
             },
             choppy = {
                 max_drop_level = 3,
-                times = { 0.2 },
-                uses = 128,
+                times = { 0.1 },
+                uses = 5000,
             },
             snappy = {
                 max_drop_level = 3,
-                times = { 0.2 },
+                times = { 0.1 },
                 uses = 0,
+            },
+            crumbly = {
+                max_drop_level = 3,
+                times = { 0.1 },
+                uses = 5000,
             },
         },
 		damage_groups = {

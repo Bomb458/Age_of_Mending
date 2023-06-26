@@ -71,10 +71,10 @@ pmb_util.register_wield_use_delay("pmb_food:wooden_bowl_pumpkin_soup", {
     }, "pmb_items:wooden_bowl", pmb_food.sound.gulp())
 })
 pmb_tcraft.register_craft({
-    output = "pmb_food:wooden_bowl_wooden_bowl_pumpkin_soupmushroom_soup",
+    output = "pmb_food:wooden_bowl_pumpkin_soup",
     items = {
         ["pmb_items:wooden_bowl"] = 1,
-        ["pmb_flora:pumpkin_cooked"] = 1,
+        ["pmb_food:pumpkin_cooked"] = 1,
     }
 })
 
