@@ -6,7 +6,7 @@ local S = minetest.get_translator(mod_name)
 pmb_food = {}
 pmb_food.sound = {}
 
-local function default_soundspec(def) if not def then def = {} end
+function pmb_food.sound.munch(def) if not def then def = {} end
     return {
         name = "pmb_food_munch",
         gain = def.gain or 0.8,
@@ -44,7 +44,7 @@ function pmb_food.eat(effects, leftover_itemstring, soundspec)
                 minetest.add_item(user:get_pos(), leftover)
             end
         end
-        if not soundspec then soundspec = default_soundspec()
+        if not soundspec then soundspec = pmb_food.sound.munch()
         else soundspec = table.copy(soundspec) end
         soundspec.object = user
         minetest.sound_play(soundspec.name, soundspec)

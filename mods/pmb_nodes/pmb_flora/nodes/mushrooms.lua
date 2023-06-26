@@ -39,18 +39,36 @@ function pmb_flora.register_mushroom(name, params)
     })
 end
 
-pmb_flora.register_mushroom("Brown", {on_secondary_use = pmb_food.eat({
-    ["poison"] = 9+1,
-})})
-pmb_flora.register_mushroom("Red", {on_secondary_use = pmb_food.eat({
-    ["poison"] = 9+1,
-    ["woozy"] = 30,
-})})
-pmb_flora.register_mushroom("White", {on_secondary_use = pmb_food.eat({
-    ["poison"] = 9+1,
-    ["featherfalling"] = 2,
-})})
+pmb_flora.register_mushroom("Brown")
+pmb_flora.register_mushroom("Red")
+pmb_flora.register_mushroom("White")
 
+pmb_util.register_wield_use_delay("pmb_flora:mushroom_red", {
+    windup = 2,
+    sound = pmb_food.sound.munch({gain=0.2}),
+    sound_per_sec = 2,
+    on_use = pmb_food.eat({
+        ["poison"] = 9+1,
+        ["woozy"] = 2,
+    })
+})
+pmb_util.register_wield_use_delay("pmb_flora:mushroom_white", {
+    windup = 2,
+    sound = pmb_food.sound.munch({gain=0.2}),
+    sound_per_sec = 2,
+    on_use = pmb_food.eat({
+        ["poison"] = 9+1,
+        ["featherfalling"] = 2,
+    })
+})
+pmb_util.register_wield_use_delay("pmb_flora:mushroom_brown", {
+    windup = 2,
+    sound = pmb_food.sound.munch({gain=0.2}),
+    sound_per_sec = 2,
+    on_use = pmb_food.eat({
+        ["regeneration_8"] = 8+1,
+    })
+})
 
 -- grow mushrooms
 local mushroom_searchsize = vector.new(3,2,3)

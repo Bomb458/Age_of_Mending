@@ -9,12 +9,7 @@ minetest.register_craftitem("pmb_food:wooden_bowl_mushroom_soup", {
 })
 pmb_util.register_wield_use_delay("pmb_food:wooden_bowl_mushroom_soup", {
     windup = 2,
-    sound = {
-        name = "pmb_food_gulp",
-        gain = 0.1,
-        max_hear_distance = 10,
-        pitch = 1
-    },
+    sound = pmb_food.sound.gulp({gain=0.2}),
     sound_per_sec = 2,
     on_use = pmb_food.eat({
         ["regeneration_3"] = 3*4+1,
@@ -58,12 +53,7 @@ minetest.register_craftitem("pmb_food:wooden_bowl_pumpkin_soup", {
 })
 pmb_util.register_wield_use_delay("pmb_food:wooden_bowl_pumpkin_soup", {
     windup = 2,
-    sound = {
-        name = "pmb_food_gulp",
-        gain = 0.1,
-        max_hear_distance = 10,
-        pitch = 1
-    },
+    sound = pmb_food.sound.gulp({gain=0.2}),
     sound_per_sec = 2,
     on_use = pmb_food.eat({
         ["regeneration_3"] = 3*4+1,
