@@ -39,7 +39,14 @@ return {
 end
 function pmb_sounds.default_soil()
 return {
-    footstep =  {name = "pmb_plant_dig", gain = pmb_sounds.tag("footstep", 0.0)},
+    footstep =  {name = "pmb_grass_step", gain = pmb_sounds.tag("footstep", 0.0)},
+    dig =       {name = "pmb_soil_place", gain = 0.6},
+    dug =       {name = "pmb_soil_dug", gain = 1},
+    place =     {name = "pmb_soil_place", gain = 1},}
+end
+function pmb_sounds.default_topsoil()
+return {
+    footstep =  {name = "pmb_grass_step", gain = pmb_sounds.tag("footstep", 0.0)},
     dig =       {name = "pmb_soil_place", gain = 0.6},
     dug =       {name = "pmb_soil_dug", gain = 1},
     place =     {name = "pmb_soil_place", gain = 1},}
