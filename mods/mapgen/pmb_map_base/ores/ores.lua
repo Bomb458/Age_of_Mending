@@ -8,7 +8,7 @@ local ore_mult = pmb_vars.overworld.ore_multiplier
 minetest.register_ore({
   ore_type       = "scatter",
   ore            = "pmb_stone:stone_coal_ore",
-  wherein        = {"pmb_stone:stone"},
+  wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
   clust_scarcity = 309050 / ore_mult,
   clust_num_ores = 100,
   clust_size     = 8,
@@ -18,7 +18,7 @@ minetest.register_ore({
 minetest.register_ore({
   ore_type       = "scatter",
   ore            = "pmb_stone:stone_coal_ore", --"pmb_lights:torch", -- use this for testing
-  wherein        = {"pmb_stone:stone"},
+  wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
   clust_scarcity = 109050 / ore_mult,
   clust_num_ores = 20,
   clust_size     = 9,
@@ -29,7 +29,7 @@ minetest.register_ore({
 minetest.register_ore({
   ore_type       = "scatter",
   ore            = "pmb_stone:stone_coal_ore",
-  wherein        = {"pmb_stone:stone"},
+  wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
   clust_scarcity = 650 / ore_mult,
   clust_num_ores = 3,
   clust_size     = 3,
@@ -41,7 +41,7 @@ minetest.register_ore({
 minetest.register_ore({
   ore_type       = "scatter",
   ore            = "pmb_stone:stone_iron_ore",
-  wherein        = {"pmb_stone:stone"},
+  wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
   clust_scarcity = 1000 / ore_mult,
   clust_num_ores = 2,
   clust_size     = 2,
@@ -51,7 +51,7 @@ minetest.register_ore({
 minetest.register_ore({
   ore_type       = "scatter",
   ore            = "pmb_stone:stone_iron_ore",
-  wherein        = {"pmb_stone:stone"},
+  wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
   clust_scarcity = 1600 / ore_mult,
   clust_num_ores = 4,
   clust_size     = 2,
@@ -62,7 +62,7 @@ minetest.register_ore({
 minetest.register_ore({
   ore_type       = "scatter",
   ore            = "pmb_stone:stone_iron_ore",
-  wherein        = {"pmb_stone:stone"},
+  wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
   clust_scarcity = 1000 / ore_mult,
   clust_num_ores = 8,
   clust_size     = 3,
@@ -76,7 +76,7 @@ minetest.register_ore({
 minetest.register_ore({
   ore_type       = "scatter",
   ore            = "pmb_stone:stone_tin_ore",
-  wherein        = {"pmb_stone:stone"},
+  wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
   clust_scarcity = 6650 / ore_mult,
   clust_num_ores = 8,
   clust_size     = 4,
@@ -86,7 +86,7 @@ minetest.register_ore({
 minetest.register_ore({
   ore_type       = "scatter",
   ore            = "pmb_stone:stone_tin_ore",
-  wherein        = {"pmb_stone:stone"},
+  wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
   clust_scarcity = 3650 / ore_mult,
   clust_num_ores = 4,
   clust_size     = 3,
@@ -99,7 +99,7 @@ minetest.register_ore({
 minetest.register_ore({
   ore_type       = "scatter",
   ore            = "pmb_stone:stone_copper_ore",
-  wherein        = {"pmb_stone:stone"},
+  wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
   clust_scarcity = 2650 / ore_mult,
   clust_num_ores = 8,
   clust_size     = 4,
@@ -109,7 +109,7 @@ minetest.register_ore({
 minetest.register_ore({
   ore_type       = "scatter",
   ore            = "pmb_stone:stone_copper_ore",
-  wherein        = {"pmb_stone:stone"},
+  wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
   clust_scarcity = 3650 / ore_mult,
   clust_num_ores = 4,
   clust_size     = 3,
@@ -122,7 +122,7 @@ minetest.register_ore({
 minetest.register_ore({
   ore_type       = "scatter",
   ore            = "pmb_stone:stone_lapis_ore",
-  wherein        = {"pmb_stone:stone"},
+  wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
   clust_scarcity = 6000 / ore_mult,
   clust_num_ores = 5,
   clust_size     = 4,
@@ -132,7 +132,7 @@ minetest.register_ore({
 minetest.register_ore({
   ore_type       = "scatter",
   ore            = "pmb_stone:stone_lapis_ore",
-  wherein        = {"pmb_stone:stone"},
+  wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
   clust_scarcity = 3500 / ore_mult,
   clust_num_ores = 2,
   clust_size     = 4,
@@ -146,7 +146,7 @@ minetest.register_ore({
 minetest.register_ore({
   ore_type       = "scatter",
   ore            = "pmb_stone:stone_diamond_ore",
-  wherein        = {"pmb_stone:stone"},
+  wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
   clust_scarcity = 2650 / ore_mult,
   clust_num_ores = 4,
   clust_size     = 4,
@@ -156,7 +156,7 @@ minetest.register_ore({
 minetest.register_ore({
   ore_type       = "scatter",
   ore            = "pmb_stone:stone_diamond_ore",
-  wherein        = {"pmb_stone:stone"},
+  wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
   clust_scarcity = 200000 / ore_mult,
   clust_num_ores = 1,
   clust_size     = 1,
@@ -166,7 +166,7 @@ minetest.register_ore({
 minetest.register_ore({
   ore_type       = "scatter",
   ore            = "pmb_stone:stone_diamond_ore",
-  wherein        = {"pmb_stone:stone"},
+  wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
   clust_scarcity = 3650 / ore_mult,
   clust_num_ores = 4,
   clust_size     = 3,

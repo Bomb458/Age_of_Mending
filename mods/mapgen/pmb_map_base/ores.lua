@@ -8,7 +8,7 @@ dofile(mod_path .. DIR_DELIM .. "ores" .. DIR_DELIM .. "flax.lua")
 dofile(mod_path .. DIR_DELIM .. "ores" .. DIR_DELIM .. "potato.lua")
 dofile(mod_path .. DIR_DELIM .. "ores" .. DIR_DELIM .. "flowers.lua")
 dofile(mod_path .. DIR_DELIM .. "ores" .. DIR_DELIM .. "pumpkins.lua")
--- dofile(mod_path .. DIR_DELIM .. "ores" .. DIR_DELIM .. "loose_stone.lua")
+dofile(mod_path .. DIR_DELIM .. "ores" .. DIR_DELIM .. "loose_stone.lua")
 
 
 
