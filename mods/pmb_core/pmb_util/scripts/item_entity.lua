@@ -8,13 +8,13 @@ local new_item_ent = {
 	end,
     on_step = function(self, dtime, ...)
 		builtin_item.on_step(self, dtime, ...)
-		local stack = ItemStack(self.itemstring)
-		local def = minetest.registered_items[stack:get_name()]
+		-- local stack = ItemStack(self.itemstring)
+		-- local def = minetest.registered_items[stack:get_name()]
     end,
 	_get_custom_params = function(self)
 		local stack = ItemStack(self.itemstring)
 		local def = minetest.registered_items[stack:get_name()]
-        if def._override_item_entity then
+        if def and def._override_item_entity then
             local ov = def._override_item_entity
             self.object:set_properties(def._override_item_entity)
         end
