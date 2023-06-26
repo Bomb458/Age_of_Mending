@@ -151,6 +151,9 @@ end
 local _group_crafts = {}
 local _tracked_groups = {}
 function pmb_tcraft.register_group_craft(_def)
+    if _group_crafts == nil then
+        minetest.log("error", "You may not register tcraft recipes after mods are loaded! Dump:\n"..dump(_def))
+    end
     _group_crafts[#_group_crafts+1] = _def
 end
 
@@ -180,6 +183,7 @@ local function do_all_group_crafts()
         end
     end
     _group_crafts = nil
+    _tracked_groups = nil
 end
 
 minetest.register_on_mods_loaded(function()

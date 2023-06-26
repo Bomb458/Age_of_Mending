@@ -22,11 +22,17 @@ local slab_box = {
 function pmb_util.register_slab(node_name, flags)
     if not flags then flags = {} end
     local def = table.copy(minetest.registered_nodes[node_name])
+    def.groups = table.copy(def.groups)
     if not def then error(node_name.." is not a real node! Cannot make a slab!") end
     local name = string.split(node_name, ":")[1]
     def.groups.slab = 1
     def.groups["item_"..name.."_slab"] = 1
     def.groups.full_solid = 0
+    for i, group in pairs(flags and flags.remove_groups or {}) do
+        if def.groups[group] then
+            def.groups[group] = nil
+        end
+    end
     def.description = (def.description .. ' slab')
     if def.groups.fuel then def.groups.fuel = math.floor(def.groups.fuel * 0.5) end
     def.drawtype = "nodebox"
@@ -86,11 +92,17 @@ local stair_box = {
 function pmb_util.register_stair(node_name, flags)
     if not flags then flags = {} end
     local def = table.copy(minetest.registered_nodes[node_name])
+    def.groups = table.copy(def.groups)
     if not def then error(node_name.." is not a real node! Cannot make a stair!") end
     local name = string.split(node_name, ":")[1]
     def.groups.stair = 1
     def.groups["item_"..name.."_stair"] = 1
     def.groups.full_solid = 0
+    for i, group in pairs(flags and flags.remove_groups or {}) do
+        if def.groups[group] then
+            def.groups[group] = nil
+        end
+    end
     def.description = (def.description .. ' stair')
     if def.groups.fuel then def.groups.fuel = math.floor(def.groups.fuel * 0.75) end
     def.drawtype = "nodebox"
@@ -136,11 +148,17 @@ local quarter_box = {
 function pmb_util.register_quarter(node_name, flags)
     if not flags then flags = {} end
     local def = table.copy(minetest.registered_nodes[node_name])
+    def.groups = table.copy(def.groups)
     if not def then error(node_name.." is not a real node! Cannot make a quarter!") end
     local name = string.split(node_name, ":")[1]
     def.groups.quarter = 1
     def.groups["item_"..name.."_quarter"] = 1
     def.groups.full_solid = 0
+    for i, group in pairs(flags and flags.remove_groups or {}) do
+        if def.groups[group] then
+            def.groups[group] = nil
+        end
+    end
     def.description = (def.description .. ' quarter')
     if def.groups.fuel then def.groups.fuel = math.floor(def.groups.fuel * 0.25) end
     def.drawtype = "nodebox"
@@ -181,11 +199,17 @@ local post_count = 3
 function pmb_util.register_post(node_name, flags)
     if not flags then flags = {} end
     local def = table.copy(minetest.registered_nodes[node_name])
+    def.groups = table.copy(def.groups)
     if not def then error(node_name.." is not a real node! Cannot make a post!") end
     local name = string.split(node_name, ":")[1]
     def.groups.post = 1
     def.groups["item_"..name.."_post"] = 1
     def.groups.full_solid = 0
+    for i, group in pairs(flags and flags.remove_groups or {}) do
+        if def.groups[group] then
+            def.groups[group] = nil
+        end
+    end
     if def.groups.fuel then def.groups.fuel = math.floor(def.groups.fuel * 0.25) end
     def.description = (def.description .. ' post')
     def.drawtype = "nodebox"
@@ -219,11 +243,11 @@ local shapes = {
     stair = pmb_util.register_stair,
     post = pmb_util.register_post,
 }
-function pmb_util.register_all_shapes(node_name, exclude)
+function pmb_util.register_all_shapes(node_name, exclude, flags)
     exclude = exclude or {}
     for shape, func in pairs(shapes) do
         if not exclude[shape] then
-            func(node_name)
+            func(node_name, flags)
         end
     end
 end

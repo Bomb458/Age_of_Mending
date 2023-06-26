@@ -22,7 +22,7 @@ minetest.register_tool("pmb_tools:stone_pickaxe", {
             },
             choppy = {
                 max_drop_level = 3,
-                times = { 0.25 },
+                times = { 0.3 },
                 uses = 128,
             },
             snappy = {

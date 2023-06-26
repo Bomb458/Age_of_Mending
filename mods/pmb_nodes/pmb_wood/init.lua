@@ -231,7 +231,7 @@ pmb_wood.register_planks("Oak", {'pmb_wood_oak_planks.png'})
 pmb_wood.register_beam(  "Oak", {'pmb_wood_oak_plank.png'})
 pmb_wood.register_plank( "Oak", {'pmb_wood_oak_plank.png'})
 
-pmb_util.register_all_shapes("pmb_wood:oak_planks")
+pmb_util.register_all_shapes("pmb_wood:oak_planks", {}, {remove_groups={"planks"}})
 
 
 pmb_wood.register_log(   "Ash", {'pmb_wood_ash_log_top.png', 'pmb_wood_ash_log_top.png', 'pmb_wood_ash_log_side.png'})
@@ -240,7 +240,7 @@ pmb_wood.register_planks("Ash", {'pmb_wood_ash_planks.png'})
 pmb_wood.register_plank( "Ash", {'pmb_wood_ash_plank.png'})
 pmb_wood.register_beam(  "Ash", {'pmb_wood_ash_plank.png'})
 
-pmb_util.register_all_shapes("pmb_wood:ash_planks")
+pmb_util.register_all_shapes("pmb_wood:ash_planks", {}, {remove_groups={"planks"}})
 
 
 pmb_wood.register_log(   "Spruce", {'pmb_wood_spruce_log_top.png', 'pmb_wood_spruce_log_top.png', 'pmb_wood_spruce_log_side.png'})
@@ -249,7 +249,7 @@ pmb_wood.register_planks("Spruce", {'pmb_wood_spruce_planks.png'})
 pmb_wood.register_plank( "Spruce", {'pmb_wood_spruce_plank.png'})
 pmb_wood.register_beam(  "Spruce", {'pmb_wood_spruce_plank.png'})
 
-pmb_util.register_all_shapes("pmb_wood:spruce_planks")
+pmb_util.register_all_shapes("pmb_wood:spruce_planks", {}, {remove_groups={"planks"}})
 
 
 

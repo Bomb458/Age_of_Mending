@@ -10,8 +10,8 @@ minetest.register_node("pmb_stone:stone", {
     description = pmb_util.desc(S("Stone"), "grey"),
     _tt_long_desc = S("What type of stone? Yes."),
     groups = {
-        full_solid = 1, nature = 1, item_stone = 1, oddly_breakable_by_hand = 3,
-        solid = 1, suffocates = 2, cracky = 1, stone = 1, silk_touchable = 1 },
+        full_solid = 1, nature = 1, stone = 1, oddly_breakable_by_hand = 3,
+        solid = 1, suffocates = 2, cracky = 1, silk_touchable = 1 },
     tiles = { "pmb_stone_stone.png" },
     drop = "pmb_stone:cobble",
     sounds = pmb_sounds.default_stone(),
@@ -21,7 +21,7 @@ minetest.register_node("pmb_stone:sandstone", {
     description = pmb_util.desc(S("Sandstone"), "grey"),
     _tt_long_desc = S(""),
     groups = {
-        full_solid = 1, nature = 1, item_sandstone = 1, oddly_breakable_by_hand = 3,
+        full_solid = 1, nature = 1, sandstone = 1, oddly_breakable_by_hand = 3,
         solid = 1, suffocates = 2, cracky = 1, stone = 1 },
     tiles = { "pmb_stone_sandstone.png" },
     sounds = pmb_sounds.default_stone(),
@@ -30,7 +30,7 @@ minetest.register_node("pmb_stone:sandstone", {
 minetest.register_node("pmb_stone:granite", {
     description = pmb_util.desc(S("Granite"), "grey"),
     groups = {
-        full_solid = 1, nature = 1, item_granite = 1, oddly_breakable_by_hand = 3,
+        full_solid = 1, nature = 1, granite = 1, oddly_breakable_by_hand = 3,
         solid = 1, suffocates = 2, cracky = 1, stone = 1, },
     tiles = { "pmb_stone_granite.png" },
     sounds = pmb_sounds.default_stone(),
@@ -39,7 +39,7 @@ minetest.register_node("pmb_stone:granite", {
 minetest.register_node("pmb_stone:limestone", {
     description = pmb_util.desc(S("Limestone"), "grey"),
     groups = {
-        full_solid = 1, nature = 1, item_limestone = 1, oddly_breakable_by_hand = 3,
+        full_solid = 1, nature = 1, limestone = 1, oddly_breakable_by_hand = 3,
         solid = 1, suffocates = 2, cracky = 1,    stone = 1,    },
     tiles = { "pmb_stone_limestone.png" },
     sounds = pmb_sounds.default_stone(),
@@ -48,7 +48,7 @@ minetest.register_node("pmb_stone:limestone", {
 minetest.register_node("pmb_stone:limestone_cobble", {
     description = pmb_util.desc(S("Cobbled Limestone"), "grey"),
     groups = {
-        full_solid = 1, nature = 1, item_limestone_cobble = 1, oddly_breakable_by_hand = 3,
+        full_solid = 1, nature = 1, limestone_cobble = 1, oddly_breakable_by_hand = 3,
         solid = 1, suffocates = 2, cracky = 1, stone = 1, },
     tiles = { "pmb_stone_limestone_cobble.png" },
     sounds = pmb_sounds.default_stone(),
@@ -61,16 +61,16 @@ minetest.register_craft({
 minetest.register_node("pmb_stone:cobble", {
     description = pmb_util.desc(S("Cobblestone"), "grey"),
     groups = {
-        full_solid = 1, nature = 1, item_cobble = 1, oddly_breakable_by_hand = 3,
+        full_solid = 1, nature = 1, cobble = 1, oddly_breakable_by_hand = 3,
         solid = 1, suffocates = 2, cracky = 1, stone = 1, },
     tiles = { "pmb_stone_cobble.png" },
     sounds = pmb_sounds.default_stone(),
-}) pmb_util.register_all_shapes("pmb_stone:cobble")
+}) pmb_util.register_all_shapes("pmb_stone:cobble", {}, {remove_groups={"cobble"}})
 
 minetest.register_node("pmb_stone:cobble_moss_1", {
     description = pmb_util.desc(S("Slightly Mossy Cobble"), "grey"),
     groups = {
-        full_solid = 1, nature = 1, item_cobble_moss_1 = 1, oddly_breakable_by_hand = 3,
+        full_solid = 1, nature = 1, cobble_moss_1 = 1, oddly_breakable_by_hand = 3,
         solid = 1, suffocates = 2, cracky = 1, stone = 1, mossy_stone = 1, },
     tiles = { "pmb_stone_cobble_moss_1.png" },
     drop = "pmb_stone:cobble_moss_1",
@@ -80,7 +80,7 @@ minetest.register_node("pmb_stone:cobble_moss_1", {
 minetest.register_node("pmb_stone:cobble_moss_2", {
     description = pmb_util.desc(S("Very Mossy Cobble"), "grey"),
     groups = {
-        full_solid = 1, nature = 1, item_cobble_moss_2 = 1, oddly_breakable_by_hand = 3,
+        full_solid = 1, nature = 1, cobble_moss_2 = 1, oddly_breakable_by_hand = 3,
         solid = 1, suffocates = 2, cracky = 1,    stone = 1, mossy_stone = 1, },
     tiles = { "pmb_stone_cobble_moss_2.png" },
     drop = "pmb_stone:cobble_moss_2",
@@ -90,11 +90,11 @@ minetest.register_node("pmb_stone:cobble_moss_2", {
 minetest.register_node("pmb_stone:obsidian", {
     description = pmb_util.desc(S("Obsidian"), "grey"),
     groups = {
-        full_solid = 1, nature = 1, item_obsidian = 1, oddly_breakable_by_hand = 3,
+        full_solid = 1, nature = 1, obsidian = 1, oddly_breakable_by_hand = 3,
         cracky = 4, solid = 1, suffocates = 2, },
     tiles = {"pmb_obsidian.png"},
     sounds = pmb_sounds.default_stone(),
-}) pmb_util.register_all_shapes("pmb_stone:obsidian")
+}) pmb_util.register_all_shapes("pmb_stone:obsidian", {}, {remove_groups={"obsidian"}})
 
 
 
@@ -102,7 +102,7 @@ minetest.register_node("pmb_stone:obsidian", {
 minetest.register_node("pmb_stone:stone_iron_ore", {
     description = pmb_util.desc(S("Iron Ore"), "grey"),
     groups = {
-        full_solid = 1, nature = 1, item_iron_ore = 1, solid = 1, oddly_breakable_by_hand = 3,
+        full_solid = 1, nature = 1, iron_ore = 1, solid = 1, oddly_breakable_by_hand = 3,
         suffocates = 2, cracky = 2, stone = 1, silk_touchable = 1 },
     tiles = { "pmb_stone_stone.png^pmb_iron_overlay.png" },
     sounds = pmb_sounds.default_stone(),
@@ -119,7 +119,7 @@ minetest.register_node("pmb_stone:stone_iron_ore", {
 minetest.register_node("pmb_stone:stone_tin_ore", {
     description = pmb_util.desc(S("Tin Ore"), "grey"),
     groups = {
-        full_solid = 1, nature = 1, item_tin_ore = 1, solid = 1, oddly_breakable_by_hand = 3,
+        full_solid = 1, nature = 1, tin_ore = 1, solid = 1, oddly_breakable_by_hand = 3,
         suffocates = 2, cracky = 2, stone = 1, silk_touchable = 1 },
     tiles = { "pmb_stone_stone.png^pmb_tin_overlay.png" },
     sounds = pmb_sounds.default_stone(),
@@ -136,7 +136,7 @@ minetest.register_node("pmb_stone:stone_tin_ore", {
 minetest.register_node("pmb_stone:stone_copper_ore", {
     description = pmb_util.desc(S("Copper Ore"), "grey"),
     groups = {
-        full_solid = 1, nature = 1, item_copper_ore = 1, solid = 1, oddly_breakable_by_hand = 3,
+        full_solid = 1, nature = 1, copper_ore = 1, solid = 1, oddly_breakable_by_hand = 3,
         suffocates = 2, cracky = 2, stone = 1, silk_touchable = 1 },
     tiles = { "pmb_stone_stone.png^pmb_copper_overlay.png" },
     sounds = pmb_sounds.default_stone(),
@@ -153,7 +153,7 @@ minetest.register_node("pmb_stone:stone_copper_ore", {
 minetest.register_node("pmb_stone:stone_lapis_ore", {
     description = pmb_util.desc(S("Lapis Lazuli Ore"), "grey"),
     groups = {
-        full_solid = 1, nature = 1, item_lapis_ore = 1, solid = 1, oddly_breakable_by_hand = 3,
+        full_solid = 1, nature = 1, lapis_ore = 1, solid = 1, oddly_breakable_by_hand = 3,
         suffocates = 2, cracky = 3, stone = 1, silk_touchable = 1 },
     tiles = { "pmb_stone_stone.png^pmb_lapis_overlay.png" },
     sounds = pmb_sounds.default_stone(),
@@ -178,7 +178,7 @@ minetest.register_node("pmb_stone:stone_lapis_ore", {
 minetest.register_node("pmb_stone:stone_diamond_ore", {
     description = pmb_util.desc(S("Diamond Ore"), "grey"),
     groups = {
-        full_solid = 1, nature = 1, item_diamond_ore = 1, solid = 1, oddly_breakable_by_hand = 3,
+        full_solid = 1, nature = 1, diamond_ore = 1, solid = 1, oddly_breakable_by_hand = 3,
         suffocates = 2, cracky = 3, stone = 1, silk_touchable = 1 },
     tiles = { "pmb_stone_stone.png^pmb_diamond_overlay.png" },
     sounds = pmb_sounds.default_stone(),
@@ -195,7 +195,7 @@ minetest.register_node("pmb_stone:stone_diamond_ore", {
 minetest.register_node("pmb_stone:stone_coal_ore", {
     description = pmb_util.desc(S("Coal ore"), "grey"),
     groups = {
-        full_solid = 1, nature = 1, item_coal_ore = 1, solid = 1, oddly_breakable_by_hand = 3,
+        full_solid = 1, nature = 1, coal_ore = 1, solid = 1, oddly_breakable_by_hand = 3,
         suffocates = 2, cracky = 2, stone = 1, silk_touchable = 1 },
     tiles = { "pmb_stone_stone.png^pmb_coal_overlay.png" },
     sounds = pmb_sounds.default_stone(),
