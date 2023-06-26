@@ -177,6 +177,34 @@ minetest.register_decoration({
   deco_type = "schematic",
   place_on = {"group:soil"},
   sidelen = 80,
+  fill_ratio = 0.002,
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_small_0"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+  place_offset_y = 0
+})
+-- smaller trees
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
+  fill_ratio = 0.002,
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_small_1"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+  place_offset_y = 0
+})
+-- smaller trees
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"group:soil"},
+  sidelen = 80,
   fill_ratio = 0.01,
   biomes = {this_biome},
   y_max = alt_max,

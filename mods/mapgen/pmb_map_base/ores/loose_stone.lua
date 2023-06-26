@@ -4,11 +4,11 @@ local alt_max = pmb_vars.overworld.alt_max
 local alt_min = pmb_vars.overworld.alt_min
 local ore_mult = pmb_vars.overworld.ore_multiplier
 
-local size = 200
+local size = 100
 
 local max = 8
-local band_size = 60
-local thickness = 20
+local band_size = 50
+local thickness = 10
 local offset = 300
 for i=0, max do
     minetest.register_ore({
@@ -36,6 +36,22 @@ for i=0, max do
             persistence = 0.2,
             lacunarity = 1.15,
         },
+        biomes = {
+            "underworld_bridges",
+            "ocean",
+            "ash_forest",
+            "oak_forest_dense_1",
+            "ruined_valley",
+            "oak_forest",
+            "taiga_tall",
+            "taiga_tall_dense",
+            -- "grasslands_valley",
+            "oak_forest_dense",
+            "grasslands",
+            "ash_forest_dense",
+            "desert_dunes",
+            "boulder_valley",
+        }
     })
 end
 

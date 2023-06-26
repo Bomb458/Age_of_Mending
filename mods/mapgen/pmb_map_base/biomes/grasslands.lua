@@ -36,6 +36,36 @@ pmb_biomes.register_biome({
 
 local sch = pmb_sch.get_schematic_path
 
+local size = 100
+-- GRASS VAR 4
+minetest.register_ore({
+    ore_type	= "stratum",
+    ore		    = "pmb_soil:grass_variant_4",
+    wherein		= {"group:topsoil"},
+    y_min = sealevel-20,
+    y_max = sealevel+200,
+    clust_scarcity    = 1,
+    noise_params        = {
+        offset = sealevel+10,
+        scale = 200,
+        spread = {x = size, y = size, z = size},
+        seed = 354387,
+        octaves = 3,
+        lacunarity = 3,
+    },
+    np_stratum_thickness = {
+        offset = -20,
+        scale = 250,
+        spread = {x = 100, y = 100, z = 100},
+        seed = 89567864,
+        octaves = 2,
+        lacunarity = 3,
+        persistence = 0.2
+    },
+    stratum_thickness = 20,
+    biomes = {this_biome},
+})
+
 -- huge oak
 minetest.register_decoration({
   deco_type = "schematic",

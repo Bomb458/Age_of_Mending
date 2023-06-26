@@ -12,7 +12,7 @@ local alt_min = pmb_vars.overworld.alt_min
 pmb_biomes.register_biome({
   name = this_biome,
 
-  node_top = 'pmb_soil:dirt_with_grass',
+  node_top = 'pmb_soil:grass_variant_4',
   depth_top = 1,
 
   node_filler = 'pmb_soil:dirt',

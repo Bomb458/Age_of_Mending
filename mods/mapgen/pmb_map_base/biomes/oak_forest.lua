@@ -125,7 +125,7 @@ minetest.register_decoration({
   deco_type = "schematic",
   place_on = {"pmb_soil:grass_variant_2", "pmb_soil:grass_variant_1"},
   sidelen = 80,
-  fill_ratio = 0.003,
+  fill_ratio = 0.002,
   biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
@@ -139,7 +139,7 @@ minetest.register_decoration({
   deco_type = "schematic",
   place_on = {"pmb_soil:grass_variant_2", "pmb_soil:grass_variant_1"},
   sidelen = 80,
-  fill_ratio = 0.02,
+  fill_ratio = 0.01,
   biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
@@ -153,11 +153,53 @@ minetest.register_decoration({
   deco_type = "schematic",
   place_on = {"pmb_soil:grass_variant_2", "pmb_soil:grass_variant_1"},
   sidelen = 80,
-  fill_ratio = 0.02,
+  fill_ratio = 0.01,
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_1"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+
+-- sparse trees
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"pmb_soil:grass_variant_2", "pmb_soil:grass_variant_1"},
+  sidelen = 80,
+  fill_ratio = 0.01,
   biomes = {this_biome},
   y_max = alt_max,
   y_min = sealevel,
   schematic = sch("tree_oak_0"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+
+-- sparse trees
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"pmb_soil:grass_variant_2", "pmb_soil:grass_variant_1"},
+  sidelen = 80,
+  fill_ratio = 0.01,
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_small_0"),
+  flags = "place_center_x, place_center_z",
+  rotation = "random",
+})
+
+-- sparse trees
+minetest.register_decoration({
+  deco_type = "schematic",
+  place_on = {"pmb_soil:grass_variant_2", "pmb_soil:grass_variant_1"},
+  sidelen = 80,
+  fill_ratio = 0.01,
+  biomes = {this_biome},
+  y_max = alt_max,
+  y_min = sealevel,
+  schematic = sch("tree_oak_small_1"),
   flags = "place_center_x, place_center_z",
   rotation = "random",
 })
