@@ -86,7 +86,7 @@ local function on_step(dtime)
         check_player(player)
         pl[player].timer = (pl[player].timer or 1) - dtime
         if pl[player].timer <= 0 and pl[player].changes_made then
-            pl[player].timer = 0.5
+            pl[player].timer = 1
             -- minetest.chat_send_all("Iterating everything")
             get_inv(player)
             iterate_craftable_list(player, true)
