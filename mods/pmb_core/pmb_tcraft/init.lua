@@ -35,7 +35,8 @@ local function check_player(player, force)
             item_quantity = {},
             cur_item_i = 1,
             cur_able_i = 1,
-            timer = 1
+            timer = 1,
+            changes_made = true,
         }
     end
 end
@@ -84,16 +85,19 @@ local function on_step(dtime)
     for _, player in pairs(minetest.get_connected_players()) do
         check_player(player)
         pl[player].timer = (pl[player].timer or 1) - dtime
-        if pl[player].timer <= 0 then
+        if pl[player].timer <= 0 and pl[player].changes_made then
+            pl[player].timer = 0.5
+            -- minetest.chat_send_all("Iterating everything")
             get_inv(player)
             iterate_craftable_list(player, true)
             iterate_all_registered_crafts(player, true)
+            pl[player].changes_made = false
         end
     end
 end
 
 function pmb_tcraft.delay_recalc(player)
-    pl[player].timer = 1
+    pl[player].timer = 0.5
 end
 
 minetest.register_globalstep(on_step)
@@ -260,6 +264,7 @@ function pmb_tcraft.try_to_craft_uid(player, uid, count)
     if to_give then
         minetest.add_item(player:get_pos(), to_give)
     end
+    pl[player].changes_made = true
     return true
 end
 
@@ -279,3 +284,18 @@ pmb_tcraft.register_group_craft({
     group = "planks",
     group_count = 2,
 })
+
+minetest.register_on_player_inventory_action(function(player, action, inventory, inventory_info)
+    if action == "move" and inventory_info.from_list == inventory_info.to_list then return end
+    check_player(player)
+    pl[player].changes_made = true
+end)
+minetest.register_on_item_pickup(function(itemstack, picker, pointed_thing, time_from_last_punch,  ...)
+    if not minetest.is_player(picker) then return end
+    check_player(picker)
+    pl[picker].changes_made = true
+end)
+minetest.register_on_craft(function(itemstack, player, old_craft_grid, craft_inv)
+    check_player(player)
+    pl[player].changes_made = true
+end)
