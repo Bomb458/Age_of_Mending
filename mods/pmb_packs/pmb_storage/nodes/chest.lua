@@ -15,9 +15,11 @@ local function set_up_inventory(pos)
   inv:set_size("main", 10*3)
   meta:set_string("formspec",
     "size[10,8]"..
+    "background["..(-0.5)..","..(-0.5)..";"..(11)..","..(4)..";pmb_inv_bg.png^[opacity:100]"..
     bgs..
     "list[context;main;0,0;10,3;]"..
-    pmb_inventory.player.get_formspec({x=0,y=3.5}))
+    pmb_inventory.player.get_formspec({x=0,y=3.5})
+  )
   meta:set_string("infotext", "Chest");
 end
 
@@ -39,6 +41,12 @@ minetest.register_node('pmb_storage:chest', {
   on_destruct = function(pos)
     pmb_inventory.drop_contents(pos)
   end,
+  _on_node_update = function(pos, cause)
+    if cause == "place" then
+      set_up_inventory(pos)
+      return true
+    end
+  end
 })
 
 
