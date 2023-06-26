@@ -131,16 +131,14 @@ minetest.register_tool("pmb_muskets:blunderbuss_loaded", {
     },
 })
 if pmb_vars.technology_level >= 4 then
-    local m = "group:planks"
-    local b = "group:item_iron_bar"
-    local f = "pmb_muskets:pistol_loaded"
-    minetest.register_craft({
+    pmb_tcraft.register_group_craft({
         output = "pmb_muskets:blunderbuss_loaded",
-        recipe = {
-        {"","",b},
-        {f, b, b},
-        {m, m, b},
+        items = {
+            ["pmb_muskets:pistol_loaded"]=1,
+            ["pmb_items:iron_bar"]=5,
         },
+        group = "planks",
+        group_count = 4
     })
     local s = "pmb_muskets:blunderbuss"
     minetest.register_craft({

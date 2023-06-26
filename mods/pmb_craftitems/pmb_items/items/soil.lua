@@ -8,9 +8,9 @@ minetest.register_craftitem("pmb_items:clay_ball", {
 	inventory_image = "pmb_clay_ball.png",
 	groups = { item_clay_ball = 1, craftitem = 1, clay = 1, clay_ball = 1, },
 })
-minetest.register_craft({
+pmb_tcraft.register_craft({
     output = "pmb_items:clay_ball 8",
-    recipe = {
-    {"pmb_soil:clay"},
+    items = {
+        ["pmb_soil:clay"] = 1,
     },
 })

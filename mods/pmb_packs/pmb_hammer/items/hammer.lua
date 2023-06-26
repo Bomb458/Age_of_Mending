@@ -42,7 +42,7 @@ minetest.register_tool("pmb_hammer:iron_hammer", {
 })
 if true then
     local m = "pmb_items:stick"
-    local b = "group:item_iron_bar"
+    local b = "pmb_items:iron_bar"
     minetest.register_craft({
         output = "pmb_hammer:iron_hammer",
         recipe = {

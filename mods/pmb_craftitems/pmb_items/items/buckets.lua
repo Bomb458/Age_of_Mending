@@ -98,13 +98,19 @@ minetest.register_craftitem("pmb_items:wooden_bucket_water", {
     end,
 })
 
-minetest.register_craft({
+-- minetest.register_craft({
+--     output = "pmb_items:wooden_bucket",
+--     recipe = {
+--         {"",             "group:stick",  ""},
+--         {"group:planks", "",             "group:planks"},
+--         {"group:planks", "group:planks", "group:planks"},
+--     },
+-- })
+pmb_tcraft.register_group_craft({
     output = "pmb_items:wooden_bucket",
-    recipe = {
-        {"",             "group:stick",  ""},
-        {"group:planks", "",             "group:planks"},
-        {"group:planks", "group:planks", "group:planks"},
-    },
+    items = {},
+    group = "planks",
+    group_count = 5
 })
 
 
@@ -142,11 +148,17 @@ pmb_util.register_wield_use_delay("pmb_items:wooden_cup_water", {
         ["regeneration_8"] = 8*2+1,
     }, "pmb_items:wooden_cup", pmb_food.sound.gulp())
 })
-minetest.register_craft({
-    output = "pmb_items:wooden_cup 8",
-    recipe = {
-        {"group:planks", "",             "group:planks"},
-        {"group:planks", "",             "group:planks"},
-        {"group:planks", "group:planks", "group:planks"},
-    },
+-- minetest.register_craft({
+--     output = "pmb_items:wooden_cup 8",
+--     recipe = {
+--         {"group:planks", "",             "group:planks"},
+--         {"group:planks", "",             "group:planks"},
+--         {"group:planks", "group:planks", "group:planks"},
+--     },
+-- })
+pmb_tcraft.register_group_craft({
+    output = "pmb_items:wooden_cup",
+    items = {},
+    group = "planks",
+    group_count = 1
 })

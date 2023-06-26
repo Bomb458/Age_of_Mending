@@ -39,10 +39,11 @@ minetest.register_node("pmb_lights:torch", {
     end
 })
 
-minetest.register_craft({
+pmb_tcraft.register_group_craft({
   output = "pmb_lights:torch 4",
-  recipe = {
-    {"group:coal"},
-    {"pmb_items:stick"},
+  items = {
+    ["pmb_items:stick"] = 4
   },
+  group = "coal",
+  group_count = 1
 })

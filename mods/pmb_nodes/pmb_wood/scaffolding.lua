@@ -89,19 +89,12 @@ minetest.register_node("pmb_wood:scaffolding", {
     --     return scaffold_collapse(pos, cause, user, count, payload)
     -- end,
 })
-if true then
-    local s = "pmb_items:stick"
-    local w = "group:planks"
-    minetest.register_craft({
-      output = "pmb_wood:scaffolding 16",
-      recipe = {
-        {s, w, s},
-        {s,"", s},
-        {s, w, s},
-      },
-    })
-end
-
+pmb_tcraft.register_craft({
+    output = "pmb_wood:scaffolding 4",
+    items = {
+        ["pmb_items:stick"] = 8,
+    },
+})
 
 
 
