@@ -196,11 +196,11 @@ function pmb_wood.register_leaves(name, tiles, tiles_simple)
       items = {
         {
         	items = {'pmb_trees:' .. node_name .. '_sapling'},
-        	rarity = 20,
+        	rarity = 35,
         },
         {
         	items = {'pmb_items:stick'},
-        	rarity = 10,
+        	rarity = 30,
         },
       },
     },
@@ -218,8 +218,8 @@ end
 minetest.register_abm({
   nodenames = {"group:leaf_decay"},
   neighbors = {'air'},
-  interval = 20.0,
-  chance = 500,
+  interval = 40.0,
+  chance = 200,
   action = function(pos, node, active_object_count, active_object_count_wider)
     leaf_decay(pos)
   end
