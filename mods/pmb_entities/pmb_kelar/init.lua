@@ -139,6 +139,8 @@ local kelar = {
 
                 if pmb_entity_api.has_los_to_object(self, self._pmb_target) then
                     pmb_entity_api.punch_in_radius(self, 1, 2)
+                elseif self._pmb_state_time > 1 then
+                    return "idle"
                 end
 
                 if (dist and dist > 50) or self._pmb_state_time > 1 then
