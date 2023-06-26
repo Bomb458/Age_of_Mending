@@ -30,7 +30,8 @@ function pmb_soil.spread_to(pos, cause, node_type_replace, group_growing_from)
     local n = minetest.find_node_near(pos, 2, {group_growing_from})
     if n == nil then return false end
     -- don't grow if it's dark / solid block or if it would suffocate anyway
-    if minetest.get_node_light(vector.offset(pos, 0, 1, 0)) <=1
+    local light = minetest.get_node_light(vector.offset(pos, 0, 1, 0))
+    if (light and light <= 1)
     or pmb_soil.check_for_grass_suffocate(pos, true) then
         return
     end
