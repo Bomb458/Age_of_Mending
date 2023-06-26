@@ -88,6 +88,7 @@ minetest.register_node('pmb_doors:blocking_node', {
         if minetest.get_item_group(minetest.get_node(vector.offset(pos, 0, -1, 0)).name, "door") == 0
         and minetest.get_item_group(minetest.get_node(vector.offset(pos, 0, -2, 0)).name, "door") == 0 then
             minetest.set_node(pos, {name="air"})
+            return true
         end
     end,
 })
