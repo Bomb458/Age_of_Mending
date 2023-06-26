@@ -7,3 +7,4 @@ pmb_combat = {}
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "projectile.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "throwable.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "cooldown.lua")
+dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "telegraph.lua")
