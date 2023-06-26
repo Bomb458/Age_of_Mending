@@ -4,13 +4,33 @@ local S = minetest.get_translator(mod_name)
 
 local can_tree_fell = minetest.settings:get_bool("pmb_tree_fell") or false
 
-local function break_me(pos, cause, user, count)
-  if not can_tree_fell then return false end
-  if cause == "dig" then
-    local ct = player_info.get(user)
-    if ct and ct.ctrl.sneak and ct.ctrl.aux1 then
-      minetest.dig_node(pos)
-      return true
+local function test_for_break_me(pos, cause, user, count, payload)
+  -- if not can_tree_fell then return false end
+  if cause == "treefeller" and payload and payload.start_pos then
+    local cpos = vector.new(pos.x,payload.start_pos.y,pos.z)
+    if vector.distance(cpos, payload.start_pos) < 4.4 then
+      local node = minetest.get_node(pos)
+      local drops = minetest.get_node_drops(node, payload.tool_name)
+      minetest.set_node(pos, {name="air"})
+      for i, stack in pairs(drops) do
+        local p = vector.offset(pos,
+          (math.random()*2-1) * 0.5,
+          (math.random()*2-1) * 0.5,
+          (math.random()*2-1) * 0.5
+        )
+        minetest.add_item(p, stack)
+      end
+      return payload
+    end
+  elseif cause == "treefeller_start" and minetest.is_player(user) then
+    local wieldstack = user:get_wielded_item()
+    local wieldname = wieldstack:get_name()
+    if minetest.get_item_group(wieldname, "treefeller") > 0 then
+      pmb_node_update.update_node_propagate(pos, "treefeller", user, 30, 0.2, {
+        start_pos = pos,
+        tool_name = wieldname
+      })
+      return false
     end
   end
 end
@@ -135,7 +155,10 @@ function pmb_wood.register_log(name, tiles)
     after_place_node = function(pos, placer, itemstack, pointed_thing)
         pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0})
     end,
-    _on_node_update = break_me,
+    _on_node_update = test_for_break_me,
+    after_dig_node = function(pos, oldnode, oldmetadata, digger)
+      test_for_break_me(pos, "treefeller_start", digger, 1)
+    end,
   })
   pmb_util.register_slab( 'pmb_wood:' .. node_name .. '_log')
   pmb_util.register_post( 'pmb_wood:' .. node_name .. '_log')
@@ -182,10 +205,11 @@ function pmb_wood.register_leaves(name, tiles, tiles_simple)
       },
     },
     sounds = pmb_sounds.default_plant(), -- #TODO add leaf sounds
-    _on_node_update = function(pos)
+    _on_node_update = function(pos, cause, user, count, payload)
       local nt = minetest.get_node_timer(pos)
       if nt:is_started() then return false end
       nt:start(math.random()*10 + 2)
+      return test_for_break_me(pos, cause, user, count, payload)
     end,
     on_timer = leaf_decay,
 })
@@ -194,7 +218,7 @@ end
 minetest.register_abm({
   nodenames = {"group:leaf_decay"},
   neighbors = {'air'},
-  interval = 40.0,
+  interval = 20.0,
   chance = 500,
   action = function(pos, node, active_object_count, active_object_count_wider)
     leaf_decay(pos)
