@@ -338,7 +338,7 @@ if pmb_mob_spawn then
             -- only spawn under sky
             if not pmb_mob_spawn.has_natural_light(pos, 9, 15) then return false end
             -- don't spawn if artificial lights around
-            if pmb_mob_spawn.has_light(pos, 7, 15, 0) then return false end
+            if pmb_mob_spawn.has_light(pos, 2, 15, 0) then return false end
 
             local spawnable = false
             if (_biomes[spawn_info.biome_name] ~= nil) and (math.random() < _biomes[spawn_info.biome_name]) then

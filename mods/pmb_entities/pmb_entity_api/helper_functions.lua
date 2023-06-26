@@ -341,6 +341,18 @@ function pmb_entity_api.punch_in_radius(self, interval, radius, flag)
     end
 end
 
+-- tells if has line of sight to some object, incl assumed eye height
+function pmb_entity_api.has_los_to_object(self, object)
+    if not object then return end
+    local ent = object:get_luaentity()
+
+    local op = vector.offset(object:get_pos(), 0, (ent and ent._eye_height) or 1.7, 0)
+    local p = vector.offset(self.object:get_pos(), 0, self._eye_height or 0.9, 0)
+    if minetest.line_of_sight(p, op) then
+        return true
+    end
+end
+
 -- return_only makes this not apply the damage but only return how far was fallen
 function pmb_entity_api.test_fall_damage(self, dtime, return_only)
     local vel = self.object:get_velocity()

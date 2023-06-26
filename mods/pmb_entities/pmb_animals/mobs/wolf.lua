@@ -39,7 +39,7 @@ local wolf = {
         stepheight = 0.5,
         hp_max = 20,
         physical = true,
-        collisionbox = {-0.3, -0.5, -0.3, 0.3, 0.5, 0.3},
+        collisionbox = {-0.4, -0.5, -0.4, 0.4, 0.5, 0.4},
         selectionbox = {-0.3, -0.5, -0.3, 0.3, 0.5, 0.3},
         pointable = true,
         damage_texture_modifier = "^[colorize:#ff9999:50",
@@ -316,17 +316,18 @@ local wolf = {
                 end
                 pmb_entity_api.rotate_to_path(self, dtime*8)
 
-                pmb_entity_api.punch_in_radius(self, 1, 3, {
-                    damage_groups = {
-                        pierce=2,
-                        slash=1,
-                    }
-                })
+                if pmb_entity_api.has_los_to_object(self, self._pmb_target) then
+                    pmb_entity_api.punch_in_radius(self, 1, 3, {
+                        damage_groups = {
+                            pierce=2,
+                            slash=1,
+                        }
+                    })
+                end
 
-                local has_los, pos
+                local has_los
                 if self._pmb_target ~= nil then
-                    local p = self._pmb_target:get_pos()
-                    has_los, pos = minetest.line_of_sight(self.object:get_pos(), p)
+                    has_los = pmb_entity_api.has_los_to_object(self, self._pmb_target)
                 end
 
                 if (dist and dist > 80 or not has_los) and self._pmb_state_time > 9 then
@@ -399,7 +400,8 @@ local wolf = {
                 end
 
                 local dist = pmb_entity_api.get_target_dist(self)
-                if self._pmb_since_attack >= 1 and dist and dist < 2 then
+                if self._pmb_since_attack >= 1 and dist and dist < 2
+                and pmb_entity_api.has_los_to_object(self, self._pmb_target) then
                     self._pmb_target:punch(self.object, 1.0, {
                         full_punch_interval = 1.0,
                         damage_groups = {
@@ -540,7 +542,7 @@ if pmb_mob_spawn then
             -- only spawn under sky
             if not pmb_mob_spawn.has_natural_light(pos, 9, 15) then return false end
             -- don't spawn if lights around
-            if pmb_mob_spawn.has_light(pos, 7, 15, 0) then return false end
+            if pmb_mob_spawn.has_light(pos, 2, 15, 0) then return false end
 
             local spawnable = false
             if (_biomes[spawn_info.biome_name] ~= nil) and (math.random() < _biomes[spawn_info.biome_name]) then

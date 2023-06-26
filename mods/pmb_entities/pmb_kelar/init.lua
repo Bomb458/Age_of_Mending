@@ -102,7 +102,7 @@ local kelar = {
                 if not self._pmb_attack_cooldown then self._pmb_attack_cooldown = 2 end
                 if self._pmb_attack_cooldown > 0 then self._pmb_attack_cooldown = self._pmb_attack_cooldown - dtime end
 
-                pmb_entity_api.decelerate(self, 0.8)
+                pmb_entity_api.decelerate(self, 0.9)
 
                 local tmp_vel = self.object:get_velocity()
                 tmp_vel.y = 0
@@ -137,7 +137,9 @@ local kelar = {
                     pmb_entity_api.rotate_to_path(self, dtime*8)
                 end
 
-                pmb_entity_api.punch_in_radius(self, 1, 2)
+                if pmb_entity_api.has_los_to_object(self, self._pmb_target) then
+                    pmb_entity_api.punch_in_radius(self, 1, 2)
+                end
 
                 if (dist and dist > 50) or self._pmb_state_time > 1 then
                     pmb_entity_api.get_target(self)
@@ -206,7 +208,8 @@ local kelar = {
                 end
 
                 local dist = pmb_entity_api.get_target_dist(self)
-                if self._pmb_since_attack >= 1 and dist and dist < 2 then
+                if self._pmb_since_attack >= 1 and dist and dist < 2
+                and pmb_entity_api.has_los_to_object(self, self._pmb_target) then
                     self._pmb_target:punch(self.object, 1.0, {
                         full_punch_interval = 1.0,
                         damage_groups = {
