@@ -307,7 +307,6 @@ underkelar._drop = {
 }
 minetest.register_entity("pmb_kelar:kelar_underworld", underkelar)
 
-
 minetest.register_craftitem("pmb_kelar:kelar_spawn",
 {
     description = "Golem spawn egg",
@@ -315,3 +314,7 @@ minetest.register_craftitem("pmb_kelar:kelar_spawn",
         local ent = minetest.add_entity(vector.offset(minetest.get_pointed_thing_position(pointed_thing), 0, 1, 0), "pmb_kelar:kelar")
     end,
 })
+
+-- get rid of unused vars
+underkelar = nil
+kelar = nil

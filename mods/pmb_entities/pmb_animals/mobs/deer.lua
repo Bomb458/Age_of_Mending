@@ -365,3 +365,6 @@ if pmb_mob_spawn then
     })
     pmb_mob_spawn.cap.pmb_animals_deer.max = 20
 end
+
+
+deer = nil

@@ -569,3 +569,5 @@ if pmb_mob_spawn then
     })
     pmb_mob_spawn.cap.pmb_animals_wolf.max = 20
 end
+
+wolf = nil
