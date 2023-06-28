@@ -233,11 +233,17 @@ function pmb_tcraft.try_to_craft_uid(player, uid, count)
     if not recipe then minetest.log("no recipe "..tostring(uid))
         return false end
     local to_take = table.copy(recipe.items)
-    local to_give = ItemStack(recipe.output)
+    local give_list = {ItemStack(recipe.output)}
+    for i, itemstring in ipairs(recipe.extra_items or {}) do
+        give_list[#give_list+1] = ItemStack(itemstring)
+    end
     -- allow for a custom number of crafts
     if count and count > 1 then
         for i,v in pairs(to_take) do to_take[i] = v * count end
-        to_give:set_count(to_give:get_count() * count)
+        for i,v in pairs(give_list) do
+            v:set_count(v:get_count() * count)
+            give_list[i] = v
+        end
     end
 
     if not player_has_items(player, to_take) then return false end
@@ -260,11 +266,13 @@ function pmb_tcraft.try_to_craft_uid(player, uid, count)
         end
     end
 
-    to_give = inv:add_item("main", to_give)
-    if to_give then
-        minetest.add_item(player:get_pos(), to_give)
+    for i, stack in pairs(give_list) do
+        stack = inv:add_item("main", stack)
+        if stack:get_count() > 0 then
+            minetest.add_item(player:get_pos(), stack)
+        end
+        pl[player].changes_made = true
     end
-    pl[player].changes_made = true
     return true
 end
 
