@@ -8,7 +8,9 @@ local new_meta = function() return {
     age = 0,
 } end
 
-local wbiome = {}
+local wbiome = {
+    default = "clear"
+}
 
 local chance_total = 0
 
@@ -71,17 +73,17 @@ end)
 local function do_player_weather(player, dtime)
     check_player(player)
     local pos = player:get_pos()
-    local biomemeta = minetest.get_biome_data(pos)
-    local this_biome_weather = wbiome[minetest.get_biome_name(biomemeta.biome)].name or "clear"
-    local new_weatherdef = assert(regw[this_biome_weather], "ERROR: No weather def with name "..this_biome_weather)
+    local biomemeta = minetest.get_biome_data(pos) or {}
+    local biome_weather_name = wbiome[minetest.get_biome_name(biomemeta.biome)] or "clear"
+    local new_weatherdef = assert(regw[biome_weather_name], "ERROR: No weather def with name "..biome_weather_name)
     local old_weatherdef = regw[pl[player].weather]
 
-    if this_biome_weather ~= pl[player].weather then
+    if biome_weather_name ~= pl[player].weather then
         if old_weatherdef then
             pmb_weather.on_player_leave_weather(player, old_weatherdef)
         end
         pmb_weather.on_player_enter_weather(player, new_weatherdef)
-        pl[player].weather = this_biome_weather
+        pl[player].weather = biome_weather_name
     else
         pmb_weather.on_player_step_weather(player, new_weatherdef, dtime)
     end
@@ -106,7 +108,7 @@ end
 local function propagate_biomes()
     for biome_name, old_weather_name in pairs(wbiome) do
         if (#current_def.biomes == 0) or table.indexof(current_def.biomes, biome_name) then
-            wbiome[biome_name] = current_weather_instance
+            wbiome[biome_name] = current_weather_instance.name
         else
             for k, fallback in pairs(current_def.fallbacks) do
                 if biome_name == fallback then
@@ -213,7 +215,7 @@ pmb_weather.register_weather("clear", {
 
 local function get_biomes()
     for name, def in pairs(minetest.registered_biomes) do
-        wbiome[name] = "clear"
+        wbiome[name] = {}
     end
 end
 
