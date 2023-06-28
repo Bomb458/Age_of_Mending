@@ -241,3 +241,33 @@ minetest.register_on_mods_loaded(function()
 end)
 
 
+
+minetest.register_chatcommand("weather", {
+    params = "",
+    description = "weather [weather name]",
+    privs = { server = 1 },
+    func = function(name, param)
+
+        local splitparam = string.split(param, " ", true)
+        local weather_name = splitparam[1]
+
+        local def = regw[weather_name]
+        if def then
+            pmb_weather.set_weather(weather_name)
+            if #splitparam > 1 then
+                local time = tonumber(splitparam[2])
+                if time then
+                    current_weather_instance.time = time
+                    return true, "Weather set to "..weather_name.." for "..tostring(time).." seconds"
+                end
+            end
+            return true, "Weather set to "..weather_name
+        end
+
+        local list = ""
+        for wname, wdef in pairs(regw) do
+            list = list..wname.."\n"
+        end
+        return false, "Weather list: \n"..list
+    end
+})
