@@ -12,6 +12,22 @@ local flax_box = {
 
 local flax_variants = {}
 
+local function random_grow_time()
+  return (math.random() * 10 + 120)
+end
+
+local function grow_flax(pos, node, active_object_count, active_object_count_wider)
+  pmb_util.did_abm("crop")
+  local light = minetest.get_node_light(pos, 0.5)
+  if light > 8 then
+    local next_stage = minetest.registered_nodes[node.name]._growth_stage + 1
+    node.name = "pmb_flora:flax_" .. next_stage
+    if not minetest.registered_nodes[node.name] then return false end
+
+    minetest.set_node(pos, node)
+  end
+end
+
 local drops = {
   full = {
     max_items = 4,
@@ -57,19 +73,21 @@ minetest.register_craft({
 minetest.register_node("pmb_flora:flax_seeds", {
   description = pmb_util.desc(S("Flax Seed"), "grey"),
   _tt_long_desc = S("Can be planted"),
-	inventory_image = "pmb_flax_seeds.png",
-	wield_image = "pmb_flax_seeds.png",
+  inventory_image = "pmb_flax_seeds.png",
+  wield_image = "pmb_flax_seeds.png",
   drawtype = "airlike",
   walkable = false,
   paramtype = "light",
   selection_box = {
-    type = "fixed",
-    fixed = {-0.1, -0.1, -0.1, 0.1, 0.1, 0.1},},
+  type = "fixed",
+  fixed = {-0.1, -0.1, -0.1, 0.1, 0.1, 0.1},},
   is_ground_content = true,
   sunlight_propagates = true,
-	groups = { item_flax_seeds = 1, craftitem = 1, copper = 1, nugget = 1, copper_nugget = 1, },
+  groups = { item_flax_seeds = 1, },
   after_place_node = function(pos, placer, itemstack, pointed_thing)
-    minetest.set_node(pos, {name=flax_variants[1], param2 = 8})
+      minetest.set_node(pos, {name=flax_variants[1], param2 = 8})
+      local timer = minetest.get_node_timer(pos)
+      timer:start(random_grow_time())
   end,
   on_place = function(itemstack, placer, pointed_thing)
     return pmb_util.only_place_above(itemstack, placer, pointed_thing, {"soil"})
@@ -105,6 +123,20 @@ local function register_flax()
         local variant = flax_variants[math.random(1, #flax_variants)]
         minetest.swap_node(pos, {name=variant, param2 = 8})
       end,
+      on_timer = function(pos, elapsed)
+          grow_flax(pos, minetest.get_node(pos))
+          local timer = minetest.get_node_timer(pos)
+          timer:start(random_grow_time())
+      end,
+      _on_node_update = function(pos, cause, user, count, payload)
+          local timer = minetest.get_node_timer(pos)
+          if timer:is_started() then
+              return false
+          else
+              timer:start(random_grow_time())
+              return true
+          end
+      end,
     })
   end
 end
@@ -112,18 +144,6 @@ end
 -- 4 growth stages
 register_flax()
 
-
-local function grow_flax(pos, node, active_object_count, active_object_count_wider)
-  pmb_util.did_abm("crop")
-  local light = minetest.get_node_light(pos, 0.5)
-  if light > 8 then
-    local next_stage = minetest.registered_nodes[node.name]._growth_stage + 1
-    node.name = "pmb_flora:flax_" .. next_stage
-    if not minetest.registered_nodes[node.name] then return false end
-
-    minetest.set_node(pos, node)
-  end
-end
 
 -- grow flax
 minetest.register_abm({
