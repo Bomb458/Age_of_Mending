@@ -85,7 +85,7 @@ local function on_step(dtime)
     for _, player in pairs(minetest.get_connected_players()) do
         check_player(player)
         pl[player].timer = (pl[player].timer or 1) - dtime
-        if pl[player].timer <= 0 and pl[player].changes_made then
+        if pl[player].timer <= 0 and (pl[player].changes_made or pl[player].timer < -5) then
             pl[player].timer = 1
             -- minetest.chat_send_all("Iterating everything")
             get_inv(player)
