@@ -69,4 +69,29 @@ pmb_tcraft.register_craft({
 })
 
 
+minetest.register_craftitem("pmb_food:glowroot_soup", {
+    description = S("Glowroot Soup"),
+	inventory_image = "pmb_wooden_bowl.png^pmb_glowroot_soup.png",
+    groups = { item_baked_potato = 1, craftitem = 1, },
+})
+pmb_util.register_wield_use_delay("pmb_food:glowroot_soup", {
+    windup = 2,
+    sound = pmb_food.sound.gulp({gain=0.2}),
+    sound_per_sec = 2,
+    on_use = pmb_food.eat({
+        ["regeneration_8"] = 8*4+1,
+        ["glowing_12"] = 120,
+    }, nil, pmb_food.sound.gulp({gain=0.2}))
+})
 
+pmb_tcraft.register_craft({
+    output = "pmb_food:glowroot_soup",
+    extra_items = {
+        "pmb_items:wooden_cup",
+    },
+    items = {
+        ["pmb_items:wooden_bowl"] = 1,
+        ["pmb_items:wooden_cup_water"] = 1,
+        ["pmb_flora:glowroot"] = 1,
+    }
+})
