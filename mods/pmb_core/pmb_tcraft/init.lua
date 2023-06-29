@@ -239,7 +239,6 @@ function pmb_tcraft.try_to_craft_uid(player, uid, count)
     local recipe = recipe_index[uid]
     if not recipe then minetest.log("no recipe "..tostring(uid))
         return false end
-    minetest.log(dump(recipe.method))
     local to_take = table.copy(recipe.items)
     local give_list = {ItemStack(recipe.output)}
     for i, itemstring in ipairs(recipe.extra_items or {}) do
