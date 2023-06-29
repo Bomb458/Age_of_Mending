@@ -81,7 +81,7 @@ pmb_util.register_wield_use_delay("pmb_food:glowroot_soup", {
     on_use = pmb_food.eat({
         ["regeneration_8"] = 8*4+1,
         ["glowing_12"] = 120,
-    }, nil, pmb_food.sound.gulp({gain=0.2}))
+    }, "pmb_items:wooden_bowl", pmb_food.sound.gulp({gain=0.2}))
 })
 
 pmb_tcraft.register_craft({

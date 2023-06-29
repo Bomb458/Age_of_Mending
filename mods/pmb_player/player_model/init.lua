@@ -134,7 +134,7 @@ local player_height_mult = 1.6
 
 local sneak_offset = -(12/16)*10
 
-local tpv_camera_offset = vector.new(4, 0 + ((player_height_mult-1)*16), 4)
+local tpv_camera_offset = vector.new(13, 12 + ((player_height_mult-1)*16), -5)
 
 local collisionbox = function()
     return {
