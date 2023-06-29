@@ -150,6 +150,9 @@ function pmb_tcraft.register_craft(_def)
     end
     -- set the uid so you can find it later
     def.uid = cur_uid
+    if not def.method then
+        def.method = {"normal"}
+    end
     -- add them to the list
     all_craft_recipes[_index][#all_craft_recipes[_index]+1] = def
     recipe_index[def.uid] = all_craft_recipes[_index][#all_craft_recipes[_index]]
@@ -186,7 +189,6 @@ local function do_all_group_crafts()
             pmb_tcraft.register_craft({
                 output = def.output,
                 items = items,
-                method = def.method or "normal",
             })
         end
     end
@@ -196,20 +198,21 @@ end
 
 minetest.register_on_mods_loaded(function()
     local _start = os.clock()
+
     for item_name, def in pairs(minetest.registered_items) do
 
         local all_recipes_for_this_item = minetest.get_all_craft_recipes(item_name)
         -- if item_name == "pmb_items:stick" then minetest.log(dump(all_recipes_for_this_item)) end
 
         if all_recipes_for_this_item then
-
             for k, recipe in pairs(all_recipes_for_this_item) do
                 if recipe.method == "normal" then
                     local ingreds = get_ingedients_from_recipe(recipe)
                     if ingreds then
                         pmb_tcraft.register_craft({
                             output = recipe.output,
-                            items = ingreds
+                            items = ingreds,
+                            method = recipe._pmb_tcraft_method
                         })
                     end
                 end
@@ -236,6 +239,7 @@ function pmb_tcraft.try_to_craft_uid(player, uid, count)
     local recipe = recipe_index[uid]
     if not recipe then minetest.log("no recipe "..tostring(uid))
         return false end
+    minetest.log(dump(recipe.method))
     local to_take = table.copy(recipe.items)
     local give_list = {ItemStack(recipe.output)}
     for i, itemstring in ipairs(recipe.extra_items or {}) do
