@@ -32,11 +32,10 @@ local drops = {
         items = {
             {
                 items = {'pmb_flora:glowroot 1'},
-                rarity = 2,
             },
             {
-                items = {'pmb_flora:glowroot 1'},
-                rarity = 4,
+                items = {'pmb_flora:glowroot_seeds 1'},
+                rarity = 2,
             },
             {
                 items = {'pmb_flora:glowroot_seeds 1'},
