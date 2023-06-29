@@ -141,13 +141,16 @@ function pmb_tcraft.register_craft(_def)
     local def = table.copy(_def)
     local item_name = string.split(def.output, " ", true)[1] or "nil"
     local _index = index_of_item[item_name]
+    -- if there is no list for this item, make one
     if _index == nil then
         _index = #all_craft_recipes+1
         all_craft_recipes[_index] = {}
         index_of_item[item_name] = _index
         all_crafts_size = all_crafts_size + 1
     end
+    -- set the uid so you can find it later
     def.uid = cur_uid
+    -- add them to the list
     all_craft_recipes[_index][#all_craft_recipes[_index]+1] = def
     recipe_index[def.uid] = all_craft_recipes[_index][#all_craft_recipes[_index]]
 end
@@ -182,7 +185,8 @@ local function do_all_group_crafts()
             items[item_alt] = def.group_count
             pmb_tcraft.register_craft({
                 output = def.output,
-                items = items
+                items = items,
+                method = def.method or "normal",
             })
         end
     end

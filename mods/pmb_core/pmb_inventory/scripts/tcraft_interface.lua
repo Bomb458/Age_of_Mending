@@ -5,7 +5,7 @@ local _offset = {x=1, y=0}
 local function p(x,y)
     return tostring(x+_offset.x) .. "," .. tostring(y + _offset.y)
 end
-function pmb_inventory.tcraft_get_formspec(player)
+function pmb_inventory.tcraft_get_formspec(player, method)
     -- if true then return "" end
     if not pl[player] then pl[player] = {scroll = 0} end
 
@@ -13,6 +13,12 @@ function pmb_inventory.tcraft_get_formspec(player)
 
     local fs = ""
     local pli = pmb_tcraft.get_player_craftable(player)
+    local craftable = {}
+    for i, def in pairs(pli.craftable) do
+        if (not def.method) or def.method == method or "normal" then
+            craftable[#craftable+1] = def
+        end
+    end
 
     fs = fs ..
         "image["..p(0.25,0.15)..";1.425,12.25;pmb_tcraft_panel.png]"..
@@ -24,7 +30,7 @@ function pmb_inventory.tcraft_get_formspec(player)
 
         local c = 0
         fs = fs .. "style_type[item_image_button;bgimg=pmb_tcraft_bg.png;bgimg_hovered=pmb_tcraft_bg.png]"
-        for k, recipe in pairs(pli.craftable) do
+        for k, recipe in pairs(craftable) do
             local dims = "-0.1,"..tostring(c+0.0)..";1,1;"
 
             fs = fs .. "item_image_button["..dims..recipe.output..";".."tcraftid_"..tostring(recipe.uid).."_1".."; ]"
@@ -35,7 +41,7 @@ function pmb_inventory.tcraft_get_formspec(player)
         fs = fs .. "style_type[item_image_button;bgimg=blank.png;bgimg_hovered=blank.png]"
         c = 0
         local id = 0
-        for k, recipe in pairs(pli.craftable) do
+        for k, recipe in pairs(craftable) do
             local l = 0.9
             for name, count in pairs(recipe.items) do
                 fs = fs .. "item_image_button["..tostring(l)..","..tostring(c+0.1)..";0.5,0.5;"
@@ -49,7 +55,7 @@ function pmb_inventory.tcraft_get_formspec(player)
         fs = fs .. "style_type[image_button;bgimg=pmb_tcraft_x10.png;bgimg_hovered=pmb_tcraft_x10_hover.png]"
         fs = fs .. "style_type[image_button;border=false]"
         c = 0
-        for k, recipe in pairs(pli.craftable) do
+        for k, recipe in pairs(craftable) do
             local dims = ".70,"..tostring(c+0.6)..";0.4,0.4;"
 
             fs = fs .. "image_button["..dims.."blank.png;".."tcraftid_"..tostring(recipe.uid).."_10".."; ]"

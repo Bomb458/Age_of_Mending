@@ -81,10 +81,10 @@ function pmb_inventory.player.get_accessories(o)
   )
 end
 
-function pmb_inventory.player.get_craft_menu(player)
+function pmb_inventory.player.get_craft_menu(player, method)
   return (
     "size[24.00,12.0]"..
-    pmb_inventory.tcraft_get_formspec(player)..
+    pmb_inventory.tcraft_get_formspec(player, method or "normal")..
     pmb_inventory.player.get_formspec({x=o_.x+0,y=o_.y+-0.0}))
 end
 
@@ -105,5 +105,5 @@ minetest.register_globalstep(function(dtime)
 end)
 
 minetest.register_on_joinplayer(function(player, last_login)
-  player:set_inventory_formspec(pmb_inventory.player.get_craft_menu(player))
+  player:set_inventory_formspec(pmb_inventory.player.get_craft_menu(player, "normal"))
 end)
