@@ -3,6 +3,7 @@
 
 local damage_groups = {
     pierce=11,
+    projectile=1,
 }
 
 local csize = 0.3

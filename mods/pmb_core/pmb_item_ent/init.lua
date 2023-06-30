@@ -76,6 +76,36 @@ local new_item_ent = {
 	on_activate = function(self, staticdata, dtime_s)
 		builtin_item.on_activate(self, staticdata, dtime_s)
 	end,
+    on_punch = function(self, puncher, time_from_last_punch, tool_capabilities, dir, damage, ...)
+		-- just delete empty ones
+		if self.itemstring == "" then
+			self.object:remove()
+			return
+		end
+
+		if tool_capabilities and tool_capabilities.damage_groups.projectile then
+			return
+		end
+
+		local itemstack = ItemStack(self.itemstring)
+		local itemname = itemstack:get_name()
+
+		-- if the item has an on_pickup function, use it
+		local def = minetest.registered_items[itemname]
+		if def and def.on_pickup then
+			local ret = def.on_pickup(itemstack, puncher, {type = "object", ref = self.object}, ...)
+			itemstack = ItemStack(ret)
+		end
+
+		-- if nothing left, delete
+		if itemstack:is_empty() then
+			self.itemstring = ""
+			self.object:remove()
+		else
+			-- otherwise set this to the new stack
+			self:set_item(itemstack)
+		end
+	end,
 	get_staticdata = function(self)
 		local data = {
 			itemstring = self.itemstring,
