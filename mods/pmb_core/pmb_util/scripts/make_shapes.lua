@@ -50,8 +50,12 @@ function pmb_util.register_slab(node_name, flags)
         fixed = slab_box
     }
     def.on_place = function(itemstack, placer, pointed_thing)
-        -- return pmb_util.rotate_and_place_stair(itemstack, placer, pointed_thing, {no_yaw=true})
-        return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_facedir=true})
+        local pi = player_info.get(placer)
+        if pi and not (pi.ctrl.sneak and pi.ctrl.aux1) then
+            return pmb_util.rotate_and_place_stair(itemstack, placer, pointed_thing, {no_yaw=true})
+        else
+            return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_facedir=true})
+        end
     end
     def._full_block = node_name
 
@@ -120,7 +124,12 @@ function pmb_util.register_stair(node_name, flags)
         fixed = stair_box
     }
     def.on_place = function(itemstack, placer, pointed_thing)
-        return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_facedir=nil,})
+        local pi = player_info.get(placer)
+        if pi and not (pi.ctrl.sneak and pi.ctrl.aux1) then
+            return pmb_util.rotate_and_place_stair(itemstack, placer, pointed_thing, {no_yaw=false})
+        else
+            return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_facedir=nil,})
+        end
     end
     def._full_block = node_name
 
