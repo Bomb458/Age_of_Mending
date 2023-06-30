@@ -24,7 +24,7 @@ minetest.register_node("pmb_crafters:crafting_bench", {
 })
 
 minetest.register_on_player_receive_fields(function(player, formname, fields)
-    if not formname == "pmb_crafting_bench" then return end
+    if formname ~= "pmb_crafting_bench" then return end
     pmb_inventory.on_fields_tcraft(player, formname, fields)
 
     if fields.quit then
