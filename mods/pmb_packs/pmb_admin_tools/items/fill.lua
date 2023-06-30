@@ -72,7 +72,7 @@ minetest.register_entity("pmb_admin_tools:fill_ENTITY_2", entity)
 local function add_entity(pos, ent_type, player)
     local object = minetest.add_entity(pos, "pmb_admin_tools:fill_ENTITY_"..ent_type)
     local self = object:get_luaentity()
-    if not self then object:remove() end
+    if not self then object:remove() return end
     self._parent = player
     if pl[player].ent[ent_type] then
         pl[player].ent[ent_type].object:remove()
