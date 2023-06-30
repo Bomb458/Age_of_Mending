@@ -10,13 +10,28 @@ minetest.register_tool("pmb_underworld:mythril_pickaxe", {
         groupcaps = {
             cracky = {
                 max_drop_level = 6,
-                times = { 0.3, 0.3, 0.3, 0.6, 0.8, 10 },
-                uses = 2048,
+                times = { 0.01, 0.02, 0.3, 0.6, 0.8, 10 },
+                uses = 0,
             },
             magicky = {
                 max_drop_level = 4,
                 times = { 0.2, 0.25, 2, 3 },
-                uses = 2048,
+                uses = 0,
+            },
+            choppy = {
+                max_drop_level = 3,
+                times = { 0.01 },
+                uses = 0,
+            },
+            snappy = {
+                max_drop_level = 3,
+                times = { 0.1 },
+                uses = 0,
+            },
+            crumbly = {
+                max_drop_level = 3,
+                times = { 0.01 },
+                uses = 0,
             },
         },
 		damage_groups = {
