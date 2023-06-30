@@ -112,6 +112,7 @@ minetest.register_tool("pmb_admin_tools:fill", {
         end
     end,
     on_place = function(itemstack, player, pointed_thing)
+        if not minetest.is_player(player) then return itemstack end
         minetest.sound_play(("pmb_admin_tools_click"), {
             gain = 0.1,
             pitch = 0.8,

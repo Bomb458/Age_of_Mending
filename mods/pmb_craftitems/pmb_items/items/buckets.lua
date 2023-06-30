@@ -43,6 +43,7 @@ function pmb_items.bucket.put_liquid(itemstack, user, pointed_thing, liquid_node
 end
 
 function pmb_items.bucket.get_liquid(itemstack, user, pointed_thing, no_dig)
+    if (not user) or (not minetest.is_player(user)) then return end
     if not pointed_thing then return nil end
     local node = minetest.get_node(pointed_thing.under)
     local sdef = minetest.registered_items[itemstack:get_name()]

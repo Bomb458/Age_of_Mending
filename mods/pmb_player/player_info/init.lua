@@ -76,9 +76,9 @@ dofile(mod_path .. DIR_DELIM .. "debug.lua")
 dofile(mod_path .. DIR_DELIM .. "damage.lua")
 dofile(mod_path .. DIR_DELIM .. "radar.lua")
 
-function player_info.get(player_ref)
-  if player_ref.is_player and player_ref:is_player() then
-    return player_info.p[player_ref:get_player_name()]
+function player_info.get(object)
+  if minetest.is_player(object) then
+    return player_info.p[object:get_player_name()]
   end
 end
 

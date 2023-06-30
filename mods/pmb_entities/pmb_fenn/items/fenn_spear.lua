@@ -27,6 +27,7 @@ minetest.register_tool("pmb_fenn:spear", {
         return itemstack
     end,
     on_place = function(itemstack, user, pointed_thing)
+        if (not user) or (not minetest.is_player(user)) then return end
         if pmb_combat.cooldown.is_ready(itemstack) then
             player_model.set_anim(user, {tag="pmb_fenn_spear_aim", actions={"aim"}})
             return use_spear(itemstack, user, pointed_thing)

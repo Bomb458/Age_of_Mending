@@ -41,15 +41,16 @@ minetest.register_node("pmb_wood:scaffolding", {
     on_place = function(itemstack, placer, pointed_thing)
         local below_pos = placer:get_pos()
         below_pos.y = below_pos.y - 1
+        local is_player = minetest.is_player(placer)
 
-        local facedir = minetest.dir_to_fourdir((minetest.is_player(placer) and placer:get_look_dir()) or vector.new(0,0,0))
+        local facedir = minetest.dir_to_fourdir((minetest.is_player(placer) and placer:get_look_dir()) or vector.new(0,0,1))
 
         local should_place_normally = false
         if not (pointed_thing.above.y >= pointed_thing.under.y + 1) then
             should_place_normally = true
         end
         if not should_place_normally then
-            local ctrl = (minetest.is_player(placer) and placer:get_player_control()) or {}
+            local ctrl = (is_player and placer:get_player_control()) or {}
             local node_under = minetest.get_node(pointed_thing.under)
             should_place_normally = should_place_normally or (not ctrl.aux1) or node_under.name ~= "pmb_wood:scaffolding"
         end
@@ -58,7 +59,7 @@ minetest.register_node("pmb_wood:scaffolding", {
             return ret
         end
 
-        local dir = placer:get_look_dir()
+        local dir = is_player and placer:get_look_dir() or vector.new(0,0,1)
         dir.y = 0
 
         local to_pos = vector.copy(pointed_thing.under)

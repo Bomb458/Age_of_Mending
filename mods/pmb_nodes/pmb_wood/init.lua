@@ -61,7 +61,7 @@ end
 
 function pmb_wood.on_place_plank(pos, placer, itemstack, pointed_thing)
   local ct = player_info.get(placer)
-  if placer:is_player() and ct and ct.ctrl.sneak then
+  if ct and ct.ctrl.sneak then
     pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false, vflip = true})
   else
     pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = true,})
@@ -107,7 +107,7 @@ end
 -- BEAMS
 function pmb_wood.on_place_beam(pos, placer, itemstack, pointed_thing)
   local ct = player_info.get(placer)
-  if placer:is_player() and ct and ct.ctrl.sneak then
+  if ct and ct.ctrl.sneak then
     pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false, vflip = true})
   else
     pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = true,})

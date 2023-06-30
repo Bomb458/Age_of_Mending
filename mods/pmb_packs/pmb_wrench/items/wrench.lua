@@ -88,6 +88,7 @@ minetest.register_tool("pmb_wrench:wrench", {
         end
     end,
     on_place = function(itemstack, player, pointed_thing)
+        if not minetest.is_player(player) then return itemstack end
         minetest.sound_play(("pmb_wrench_plip"), {
             gain = 0.1,
             pitch = 0.8,
