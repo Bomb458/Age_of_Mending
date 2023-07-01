@@ -190,7 +190,7 @@ local function do_building(player, dtime, itemstack)
             end
             -- actually place the node
             -- TODO: add call for node update or figure out a safe way to do place_node
-            minetest.set_node(build_pos, pl[player].node)
+            minetest.place_node(build_pos, pl[player].node)
             local def = minetest.registered_nodes[node.name]
             minetest.sound_play(("pmb_wrench_plip"), {
                 gain = 0.1,
