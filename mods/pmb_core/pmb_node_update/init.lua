@@ -55,7 +55,7 @@ function pmb_node_update.update_node_propagate(pos, cause, user, count, delay, p
     local v = vector.add(pos, p)
     if (not last_pos) or not vector.equals(v, last_pos) then
       -- the first update should be instant, and if you set the delay to 0 then
-      if count == 0 or delay == 0 then
+      if delay == 0 then
         pmb_node_update.update_node(v, cause, user, count-1, delay, payload, pos)
       else
         minetest.after(delay, pmb_node_update.update_node, v, cause, user, count-1, delay, payload, pos)

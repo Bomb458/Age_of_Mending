@@ -1,6 +1,107 @@
 local mod_name = minetest.get_current_modname()
 local S = minetest.get_translator(mod_name)
 
+local function node_to_dirt_timeout()
+  return math.random(4, 6)
+end
+
+local function dirt_to_grass_timeout()
+  return math.random(6, 60)
+end
+
+function pmb_soil.can_be_grass_suffocated(pos)
+  local anode = minetest.get_node(vector.offset(pos, 0, 1, 0))
+  if minetest.get_item_group(anode.name, "full_solid") > 0 then
+    return true
+  end
+  if minetest.get_item_group(anode.name, "slab") + minetest.get_item_group(anode.name, "stair") > 0
+  and anode.param2 <= 4 then
+    return true
+  end
+  return false
+end
+
+local function get_name_if_i_were_dirt(node_name, to_dirt_type)
+  local grtype = minetest.registered_nodes[node_name]._grass_type or to_dirt_type
+  local if_dirt = string.gsub(node_name, grtype, to_dirt_type, 1)
+  if minetest.registered_nodes[if_dirt] ~= nil then
+    return if_dirt
+  else
+    return node_name
+  end
+end
+
+local function get_name_if_i_were_grass(dirt_node_name, grass_node_name)
+  local grtype = minetest.registered_nodes[grass_node_name]._grass_type or ""
+  local dirttype = minetest.registered_nodes[dirt_node_name]._grass_type or "dirt"
+  local if_grass = string.gsub(dirt_node_name, dirttype, grtype, 1)
+  -- minetest.log("ifgrass: "..if_grass.."   grtype: ".. grtype .. "   grname" .. grass_node_name .. "   fromdirt: ".. grass_node_name)
+  if minetest.registered_nodes[if_grass] ~= nil then
+    return if_grass
+  else
+    return dirt_node_name
+  end
+end
+
+local function set_me_to_dirt(pos, elapsed)
+  if not pmb_soil.can_be_grass_suffocated(pos) then return end
+  local node = minetest.get_node(pos)
+  node.name = get_name_if_i_were_dirt(node.name, "dirt")
+  minetest.set_node(pos, node)
+end
+
+local function check_and_do_suffocate_grass(pos, cause)
+  if cause ~= "place" then return false end
+  local nt = minetest.get_node_timer(pos)
+  if not nt:is_started() then
+    if pmb_soil.can_be_grass_suffocated(pos) then
+      nt:start(node_to_dirt_timeout())
+    end
+  end
+end
+
+local near_nodes = {}
+
+for x = - 1, 1 do
+  for y = - 1, 1 do
+    for z = - 1, 1 do
+      near_nodes[#near_nodes+1] = vector.new(x,y,z)
+    end
+  end
+end
+
+local function get_node_near(pos, group)
+  local offset = math.random(#near_nodes)
+  for i = 1, #near_nodes do
+    local p = vector.add(pos, near_nodes[(i + offset) % #near_nodes + 1])
+    local n = minetest.get_node(p)
+    if minetest.get_item_group(n.name, group) > 0 then
+      return n
+    end
+  end
+end
+
+local function dirt_check_and_start_grass_spread(pos)
+  local nt = minetest.get_node_timer(pos)
+  if nt:is_started() then return end
+  local grass_node = get_node_near(pos, "spreads_to_dirt")
+  if (not grass_node) or pmb_soil.can_be_grass_suffocated(pos) then return end
+  nt:start(dirt_to_grass_timeout())
+  return {}
+end
+
+local function finish_grass_spread(pos)
+  local grass_node = get_node_near(pos, "spreads_to_dirt")
+  if (not grass_node) or pmb_soil.can_be_grass_suffocated(pos) then return end
+  local node = minetest.get_node(pos)
+  local if_grass = get_name_if_i_were_grass(node.name, grass_node.name)
+  node.name = if_grass
+  minetest.swap_node(pos, node)
+
+  pmb_node_update.update_node_propagate(pos, "pmb_grass_spread", nil, 5)
+end
+
+
 minetest.register_node('pmb_soil:sand', {
   description = pmb_util.desc(S("Sand"), "grey"),
   groups = { full_solid = 1, nature = 1, item_sand = 1, sand = 1, solid = 1, suffocates = 2,
@@ -24,24 +125,24 @@ pmb_util.register_stair("pmb_soil:gravel", {drop="pmb_soil:dirt_stair"})
 minetest.register_node('pmb_soil:dirt', {
   description = pmb_util.desc(S("Dirt"), "grey"),
   _tt_long_desc = S("Dirty."),
+  _grass_type = "dirt",
   groups = { full_solid = 1, nature = 1, item_dirt = 1, solid = 1, suffocates = 2, oddly_breakable_by_hand = 2,
             crumbly = 1, soil = 1, dirt = 1, grass_can_grow = 1, },
   tiles = { 'pmb_dirt.png' },
   sounds = pmb_sounds.default_soil(),
-  _on_node_update = function(pos, cause)
-    if cause ~= "dig" and cause ~= "place" then return false end
-    local nt = minetest.get_node_timer(pos)
-    if nt:is_started() then return false end
-    if minetest.get_item_group(minetest.get_node(vector.offset(pos, 0, 1, 0)).name, "full_solid") > 0 then return end
-    local n = minetest.find_node_near(pos, 2, {"group:spreads_to_dirt"})
-    if n == nil then return false end
-    nt:start(math.random()*pmb_soil.grass_grow_time)
-    pmb_soil.timer_add(1)
-    return false
+  _on_node_update = function(pos, cause, user, count, payload)
+    if cause == "place" or cause == "dig" or cause == "pmb_grass_spread" then
+      local ret = dirt_check_and_start_grass_spread(pos)
+      if ret and cause == "pmb_grass_spread" then
+        return ret
+      elseif not (payload and payload.stop) then
+        payload = {stop = true}
+        return payload
+      end
+    end
   end,
   on_timer = function(pos, elapsed)
-    pmb_soil.spread_to(pos, "timer", "dirt", "group:spreads_to_dirt")
-    pmb_soil.trigger_nearby_dirt(pos, "group:grass_can_grow")
+    finish_grass_spread(pos)
   end
 })
 pmb_util.register_slab("pmb_soil:dirt", {drop="pmb_soil:dirt_slab"})
@@ -54,22 +155,13 @@ minetest.register_node('pmb_soil:clay', {
   sounds = pmb_sounds.default_soil(),
 })
 
-
-local function check_suffocate_grass(pos, cause)
-  if cause ~= "place" then return false end
-  return pmb_soil.check_for_grass_suffocate(pos)
-end
-
-local function trigger_dirt_to_check_for_grass(pos)
-  pmb_soil.trigger_nearby_dirt(pos, "group:grass_can_grow")
-end
-
 ---------------
 -- NORMAL GRASS
 ---------------
-minetest.register_node('pmb_soil:dirt_with_grass', {
+minetest.register_node("pmb_soil:grass", {
   description = pmb_util.desc(S("Grassy Dirt"), "grey"),
   _tt_long_desc = S("Spreads to dirt"),
+  _grass_type = "grass",
   groups = { full_solid = 1, nature = 1, item_dirt_with_grass = 1, solid = 1, suffocates = 2, topsoil = 1, grass_block = 1,
     oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, grass = 1, silk_touchable = 1, spreads_to_dirt = 1, },
   tiles = {
@@ -79,11 +171,14 @@ minetest.register_node('pmb_soil:dirt_with_grass', {
   },
   drop = 'pmb_soil:dirt',
   sounds = pmb_sounds.default_soil(),
-  _on_node_update = check_suffocate_grass,
-  on_construct = trigger_dirt_to_check_for_grass,
+  on_timer = set_me_to_dirt,
+  _on_node_update = check_and_do_suffocate_grass,
+  -- on_construct = trigger_dirt_to_check_for_grass,
 })
-pmb_util.register_slab("pmb_soil:dirt_with_grass", {drop="pmb_soil:dirt_slab", offset_textures=true})
-pmb_util.register_stair("pmb_soil:dirt_with_grass", {drop="pmb_soil:dirt_stair", offset_textures=true})
+pmb_util.register_slab("pmb_soil:grass", {drop="pmb_soil:dirt_slab", offset_textures=true})
+pmb_util.register_stair("pmb_soil:grass", {drop="pmb_soil:dirt_stair", offset_textures=true})
+
+minetest.register_alias("pmb_soil:dirt_with_grass", "pmb_soil:grass")
 
 ---------------
 -- GRASS VARIANTS
@@ -92,6 +187,7 @@ for i=1, 4 do
   minetest.register_node('pmb_soil:grass_variant_'..i, {
     description = pmb_util.desc(S("Grassy Dirt"), "grey"),
     _tt_long_desc = S("Spreads to dirt"),
+    _grass_type = 'grass_variant_'..i,
     groups = { full_solid = 1, nature = 1, ["item_grass_"..i] = 1, solid = 1, suffocates = 2, topsoil = 1, grass_block = 1,
       oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, grass = 1, silk_touchable = 1, spreads_to_dirt = 1, },
     tiles = {
@@ -101,8 +197,9 @@ for i=1, 4 do
     },
     drop = 'pmb_soil:dirt',
     sounds = pmb_sounds.default_soil(),
-    _on_node_update = check_suffocate_grass,
-    on_construct = trigger_dirt_to_check_for_grass,
+    on_timer = set_me_to_dirt,
+    _on_node_update = check_and_do_suffocate_grass,
+    -- on_construct = trigger_dirt_to_check_for_grass,
   })
   pmb_util.register_slab("pmb_soil:grass_variant_"..i, {drop="pmb_soil:dirt_slab", offset_textures=true})
   pmb_util.register_stair("pmb_soil:grass_variant_"..i, {drop="pmb_soil:dirt_stair", offset_textures=true})
@@ -112,8 +209,9 @@ end
 ---------------
 minetest.register_node('pmb_soil:forest_grass', {
   description = pmb_util.desc(S("Forest Grass"), "grey"),
+  _grass_type = 'forest_grass',
   groups = { full_solid = 1, nature = 1, item_forest_grass = 1, solid = 1, suffocates = 2, topsoil = 1, forest = 1,
-    oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, silk_touchable = 1, },
+    oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, silk_touchable = 1, spreads_to_dirt = 1 },
   tiles = {
     'pmb_forest_grass.png',
     'pmb_dirt.png',
@@ -121,14 +219,16 @@ minetest.register_node('pmb_soil:forest_grass', {
   },
   drop = 'pmb_soil:dirt',
   sounds = pmb_sounds.default_soil(),
-  _on_node_update = check_suffocate_grass,
-  on_construct = trigger_dirt_to_check_for_grass,
+  on_timer = set_me_to_dirt,
+  _on_node_update = check_and_do_suffocate_grass,
+  -- on_construct = trigger_dirt_to_check_for_grass,
 })
 pmb_util.register_slab("pmb_soil:forest_grass", {drop="pmb_soil:dirt_slab", offset_textures=true})
 pmb_util.register_stair("pmb_soil:forest_grass", {drop="pmb_soil:dirt_stair", offset_textures=true})
 
 minetest.register_node('pmb_soil:forest_dirt', {
   description = pmb_util.desc(S("Forest Dirt"), "grey"),
+  _grass_type = 'forest_dirt',
   groups = { full_solid = 1, nature = 1, item_forest_dirt = 1, solid = 1, suffocates = 2, topsoil = 1, forest = 1,
     oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, silk_touchable = 1, spreads_to_dirt = 1, },
   tiles = {
@@ -138,8 +238,9 @@ minetest.register_node('pmb_soil:forest_dirt', {
   },
   drop = 'pmb_soil:dirt',
   sounds = pmb_sounds.default_soil(),
-  _on_node_update = check_suffocate_grass,
-  on_construct = trigger_dirt_to_check_for_grass,
+  on_timer = set_me_to_dirt,
+  _on_node_update = check_and_do_suffocate_grass,
+  -- on_construct = trigger_dirt_to_check_for_grass,
 })
 pmb_util.register_slab("pmb_soil:forest_dirt", {drop="pmb_soil:dirt_slab", offset_textures=true})
 pmb_util.register_stair("pmb_soil:forest_dirt", {drop="pmb_soil:dirt_stair", offset_textures=true})
@@ -147,8 +248,9 @@ pmb_util.register_stair("pmb_soil:forest_dirt", {drop="pmb_soil:dirt_stair", off
 for i = 1, 2 do
   minetest.register_node('pmb_soil:forest_grass_'..i, {
     description = pmb_util.desc(S("Forest Grass"), "grey"),
+    _grass_type = 'forest_grass_'..i,
     groups = { full_solid = 1, nature = 1, item_forest_grass = 1, solid = 1, suffocates = 2, topsoil = 1, forest = 1,
-      oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, silk_touchable = 1, },
+      oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, silk_touchable = 1, spreads_to_dirt = 1 },
     tiles = {
       'pmb_forest_grass_'..i..'.png',
       'pmb_dirt.png',
@@ -156,8 +258,9 @@ for i = 1, 2 do
     },
     drop = 'pmb_soil:dirt',
     sounds = pmb_sounds.default_soil(),
-    _on_node_update = check_suffocate_grass,
-    on_construct = trigger_dirt_to_check_for_grass,
+    on_timer = set_me_to_dirt,
+    _on_node_update = check_and_do_suffocate_grass,
+    -- on_construct = trigger_dirt_to_check_for_grass,
   })
   pmb_util.register_slab("pmb_soil:forest_grass_"..i, {drop="pmb_soil:dirt_slab", offset_textures=true})
   pmb_util.register_stair("pmb_soil:forest_grass_"..i, {drop="pmb_soil:dirt_stair", offset_textures=true})
@@ -167,6 +270,7 @@ end
 ---------------
 minetest.register_node('pmb_soil:grass_snow', {
   description = pmb_util.desc(S("Snowy Grass"), "grey"),
+  _grass_type = 'grass_snow',
   groups = { full_solid = 1, nature = 1, item_grass_snow = 1, solid = 1, suffocates = 2, topsoil = 1, snow = 1,
     oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, spreads_to_dirt = 1 },
   tiles = {
@@ -176,8 +280,9 @@ minetest.register_node('pmb_soil:grass_snow', {
   },
   drop = 'pmb_soil:dirt',
   sounds = pmb_sounds.default_snow(),
-  _on_node_update = check_suffocate_grass,
-  on_construct = trigger_dirt_to_check_for_grass,
+  on_timer = set_me_to_dirt,
+  _on_node_update = check_and_do_suffocate_grass,
+  -- on_construct = trigger_dirt_to_check_for_grass,
 })
 pmb_util.register_slab("pmb_soil:grass_snow", {drop="pmb_soil:dirt_slab", offset_textures=true})
 pmb_util.register_stair("pmb_soil:grass_snow", {drop="pmb_soil:dirt_stair", offset_textures=true})

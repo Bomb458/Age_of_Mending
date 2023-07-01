@@ -80,6 +80,7 @@ function pmb_util.rotate_and_place_against(position, placer, itemstack, pointed_
         end
     end
 
+    minetest.place_node(position, {name = wield_name, param2 = facedir2})
     minetest.set_node(position, {name = wield_name, param2 = facedir2})
 end
 
@@ -144,6 +145,7 @@ function pmb_util.rotate_and_place_stair(itemstack, placer, pointed_thing, flags
         facedir = (facedir + to_facedir) % 25
     end
 
+    minetest.place_node(pointed_thing.above, {name = itemstack:get_name(), param2 = facedir})
     minetest.set_node(pointed_thing.above, {name = itemstack:get_name(), param2 = facedir})
     if placer:is_player() and not minetest.is_creative_enabled(placer:get_player_name()) then
         itemstack:take_item()
