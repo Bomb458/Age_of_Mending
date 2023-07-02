@@ -5,6 +5,15 @@ pmb_transit.transit_core = {}
 local me = pmb_transit.transit_core
 me.pl = {} -- player data
 
+--[[
+
+[ ][ ][S][ ][ ]
+[ ][ ][ ][ ][ ]
+[S][ ][X][ ][S]
+[ ][ ][ ][ ][ ]
+[ ][ ][S][ ][ ]
+
+]]
 
 local structure_nodes = {
     [1] = {v = vector.new( 1, 0, 0), n = "pmb_stone:obsidian"},
