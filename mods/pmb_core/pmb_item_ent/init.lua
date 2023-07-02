@@ -41,12 +41,21 @@ local new_item_ent = {
 			local dist = vector.distance(vector.new(pos.x, target.y, pos.z), target)
 
 			if dist < 0.2 then
-                minetest.sound_play("pmb_pickup_item", {
-                    gain = 0.3 + math.random() * 0.1,
-                    to_player = player:get_player_name(),
-                    pitch = 0.8 + math.random() * 0.2
-                })
-				return self.on_punch(self, player)
+				local inv = player:get_inventory()
+				local stack = ItemStack(self.itemstring)
+				stack:set_count(1)
+				if inv:room_for_item("main", stack) then
+					minetest.sound_play("pmb_pickup_item", {
+						gain = 0.3 + math.random() * 0.1,
+						to_player = player:get_player_name(),
+						pitch = 0.8 + math.random() * 0.2
+					})
+					return self.on_punch(self, player)
+				else
+					self._picking_up_by = nil
+					self:enable_physics()
+					self.object:set_velocity(vector.new(0,0,0))
+				end
 			elseif dist < pmb_item_ent.magnet_radius then
 				local dir = vector.direction(pos, target)
 				dir.y = dir.y + (0.1)
@@ -94,7 +103,9 @@ local new_item_ent = {
 		local def = minetest.registered_items[itemname]
 		if def and def.on_pickup then
 			local ret = def.on_pickup(itemstack, puncher, {type = "object", ref = self.object}, ...)
-			itemstack = ItemStack(ret)
+			if ret then
+				itemstack = ItemStack(ret)
+			end
 		end
 
 		-- if nothing left, delete
@@ -125,6 +136,11 @@ local pl = {}
 local function process_item_ent(self, player)
 	if self._picking_up_by then return end
 	if self.age < pmb_item_ent.grace_period then return end
+
+	local inv = player:get_inventory()
+	local stack = ItemStack(self.itemstring)
+	stack:set_count(1)
+	if not inv:room_for_item("main", stack) then return end
 
 	self._set_magnet(self, player)
 end
