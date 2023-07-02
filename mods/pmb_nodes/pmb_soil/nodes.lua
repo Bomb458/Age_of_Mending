@@ -6,7 +6,7 @@ local function node_to_dirt_timeout()
 end
 
 local function dirt_to_grass_timeout()
-  return math.random(6, 60)
+  return math.random(1, 1)
 end
 
 function pmb_soil.can_be_grass_suffocated(pos)
@@ -60,15 +60,18 @@ local function check_and_do_suffocate_grass(pos, cause)
   end
 end
 
+-- get a list of offsets to check, this being the 3x3x3 around the center being checked
 local near_nodes = {}
-
 for x = - 1, 1 do
   for y = - 1, 1 do
     for z = - 1, 1 do
+      -- if x == 0 and y == 0 and z == 0 then minetest.log(#near_nodes+1) end
       near_nodes[#near_nodes+1] = vector.new(x,y,z)
     end
   end
 end
+-- remove the reference pos, since you don't neeed it. This is (0,0,0)
+table.remove(near_nodes, 14)
 
 local function get_node_near(pos, group)
   local offset = math.random(#near_nodes)
@@ -90,6 +93,20 @@ local function dirt_check_and_start_grass_spread(pos)
   return {}
 end
 
+local function check_nearby_dirt_to_spread_to(pos)
+  for i = 1, #near_nodes do
+    local p = vector.add(pos, near_nodes[i])
+    local n = minetest.get_node(p)
+    if minetest.get_item_group(n.name, "grass_can_grow") > 0
+    and not pmb_soil.can_be_grass_suffocated(p) then
+      local nt = minetest.get_node_timer(p)
+      if not nt:is_started() then
+        nt:start(dirt_to_grass_timeout())
+      end
+    end
+  end
+end
+
 local function finish_grass_spread(pos)
   local grass_node = get_node_near(pos, "spreads_to_dirt")
   if (not grass_node) or pmb_soil.can_be_grass_suffocated(pos) then return end
@@ -98,9 +115,8 @@ local function finish_grass_spread(pos)
   node.name = if_grass
   minetest.swap_node(pos, node)
 
-  pmb_node_update.update_node_propagate(pos, "pmb_grass_spread", nil, 5)
+  check_nearby_dirt_to_spread_to(pos)
 end
-
 
 minetest.register_node('pmb_soil:sand', {
   description = pmb_util.desc(S("Sand"), "grey"),
