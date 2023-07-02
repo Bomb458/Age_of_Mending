@@ -21,6 +21,28 @@ local function do_rain_sound(player, meta)
     minetest.sound_fade(meta.sound_rain, 0.5, meta.light_gain)
 end
 
+local function do_lightning(player, meta)
+    local pos = player:get_pos()
+    local yaw = math.random() * math.pi * 2
+    local lpos = vector.add(pos, vector.multiply(minetest.yaw_to_dir(yaw), 30))
+
+    -- minetest.log("lighting!")
+
+    local dist = math.random() * 0.3 + 0.7
+
+    pmb_weather.force_set_lighting(player, 0.7 * dist)
+    pmb_weather.request_lighting(player, 0.05)
+    pmb_weather.fix_timeofday(player, 4 * dist, true)
+
+    minetest.after(0.5, pmb_weather.fix_timeofday, player, 1, true)
+    minetest.after(math.max(dist * 3 - 2, 0.1), minetest.sound_play, "pmb_weather_thunder", {
+        gain = 4 * dist * meta.light_gain,
+        pitch = (math.random() * 0.3 + 0.8) * dist * (meta.light_gain),
+        pos = lpos,
+        max_hear_distance = 100,
+    })
+end
+
 local rain_spawn_size = 30
 
 local function start_weather(player, meta, from_weather)
@@ -93,39 +115,42 @@ local function start_weather(player, meta, from_weather)
         minsize = 8,
         maxsize = 8,
     })
-    player:set_sky({
+    pmb_weather.request_sky(player, {
         base_color = "#e3e3e3",
         type = "regular",
         clouds = true,
         sky_color = {
-            day_sky = "#777777" ,
-            day_horizon = "#333333",
-            dawn_sky = "#5d5d5f" ,
-            dawn_horizon = "#6e5766",
-            night_sky = "#fff" ,
-            night_horizon = "#fff",
-            indoors = "#3b3b3b",
-            fog_sun_tint = "#263965",
-            fog_moon_tint = "#263965",
+            day_sky = pmb_weather.color(51, 51, 51),
+            day_horizon = pmb_weather.color(51, 51, 51),
+            dawn_sky = {a=255, r=95, g=95, b=95},
+            dawn_horizon = {a=255, r=110, g=87, b=102},
+            night_sky = pmb_weather.color(50, 41, 72),
+            night_horizon = pmb_weather.color(50, 41, 71),
+            indoors = pmb_weather.color(59, 59, 59),
+            fog_sun_tint = pmb_weather.color(38, 57, 101),
+            fog_moon_tint = pmb_weather.color(38, 57, 101),
             fog_tint_type = "custom",
         }
     })
+    -- player:set_sky()
     player:set_clouds({
-        density = 0.8,
+        density = 0.6,
         thickness = 20,
-        ambient = "#111111",
-        color = "#88888880",
+        ambient = "#000",
+        color = "#555555ff",
         height = 100,
         speed = {x=4, z=2}
     })
     player:set_sun({
-        visible = false,
+        visible = true,
         texture = "blank.png",
         sunrise_visible = true,
     })
     player:set_moon({
-        visible = false,
+        visible = true,
+        texture = "blank.png",
     })
+    pmb_weather.request_lighting(player, 0.05)
     do_rain_sound(player, meta)
     minetest.sound_fade(meta.sound_rain, 0.4, light_gain(player))
 end
@@ -142,7 +167,28 @@ local function stop_weather(player, meta, to_weather)
 end
 
 pmb_weather.register_weather("heavy_rain", {
-    biomes = {},
+    biomes = {
+        -- "tundra",
+        -- "underworld_bridges",
+        "ocean",
+        "ash_forest",
+        "oak_forest_dense_1",
+        "ruined_valley",
+        "oak_forest",
+        "taiga_tall",
+        -- "underworld_arlior_growth",
+        "taiga_tall_dense",
+        "grasslands_valley",
+        "oak_forest_dense",
+        "grasslands",
+        -- "underworld",
+        "ash_forest_dense",
+        -- "desert_dunes",
+        -- "underworld_coral",
+        "boulder_valley",
+        -- "underworld_arlior_meadow",
+        -- "tundra_shore",
+    },
     chance = 10,
     min_duration = 120, -- sec
     max_duration = 340,
@@ -164,7 +210,12 @@ pmb_weather.register_weather("heavy_rain", {
             meta.update_tick = 1
             local light = light_gain(player)
             if light < 0.1 then stop_weather(player, meta, "nil") return
-            else start_weather(player, meta, "nil") end
+            else
+                if math.random() < 0.1 then
+                    do_lightning(player, meta)
+                end
+                start_weather(player, meta, "nil")
+            end
             if light ~= meta.light_gain then
                 do_rain_sound(player, meta)
             end

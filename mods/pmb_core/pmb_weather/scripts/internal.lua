@@ -19,7 +19,41 @@ local pl = {}
 local current_weather_instance = nil
 local current_def = nil
 
-local function fix_timeofday(player, factor)
+--------------------------------------------
+-- biomes
+--------------------------------------------
+
+local _to_add_biomes = {}
+
+-- allow for biomes to set their own weathers
+function pmb_weather.allow_biome_weathers(biome, weathers, remove)
+    _to_add_biomes[#_to_add_biomes+1] = {biome=biome, weathers=weathers, remove=remove}
+end
+
+local function assign_extra_biome_weathers()
+    for j, task in ipairs(_to_add_biomes) do
+        for i, weather_name in ipairs(task.weathers) do
+            local wdef = regw[weather_name]
+            if wdef then
+                if not task.remove then
+                    wdef.biomes[#wdef.biomes+1] = weather_name
+                elseif task.remove then
+                    local index = table.indexof(wdef.biomes, weather_name)
+                    if index > 0 then
+                        table.remove(wdef.biomes, index)
+                    end
+                end
+            end
+        end
+    end
+    _to_add_biomes = nil
+end
+
+--------------------------------------------
+-- extra
+--------------------------------------------
+
+function pmb_weather.fix_timeofday(player, factor, force)
     local real_time = minetest.get_timeofday()
     local bullshit_time = 0
     -- don't ask.
@@ -28,12 +62,21 @@ local function fix_timeofday(player, factor)
     else
         bullshit_time = (real_time - 0.15) / 0.1
     end
-    pl[player].light_factor = (pl[player].light_factor) * 0.95 + (factor or 1) * 0.05
+    if not force then
+        pl[player].light_factor = (pl[player].light_factor) * 0.95 + (factor or 1) * 0.05
+    else
+        pl[player].light_factor = factor
+    end
     bullshit_time = clamp(bullshit_time, 0.2, 1) * pl[player].light_factor
     bullshit_time = clamp(bullshit_time, 0.1, 1)
     if math.abs(bullshit_time - pl[player].last_bullshit_time) > 0.01 then
         player:override_day_night_ratio(bullshit_time)
     end
+end
+
+function pmb_weather.color(r,g,b,a)
+    if not a then a = 256 end
+    return {a=a,r=r,g=g,b=b}
 end
 
 --------------------------------------------
@@ -44,13 +87,44 @@ local function check_player(player)
     if not pl[player] then
         pl[player] = {
             weather = "",
+            to_sky = nil,
+            time_until_can_change_sky = 1,
             particlespawners = {},
             sounds = {},
+            shadow_intensity = 0.33,
+            shadow_last_target = 0.33,
+            shadow_target = 0.33,
+            shadow_update = 0.2,
             light_factor = 0.5,
             last_bullshit_time = 0.5
         }
-        player:set_lighting({ shadows = { intensity = tonumber(minetest.settings:get("pmb_shadow_intensity") or 0.33) } })
+        player:set_lighting({ shadows = { intensity = pl[player].shadow_intensity} })
     end
+end
+
+function pmb_weather.request_sky(player, sky_table)
+    check_player(player)
+    if pl[player].time_until_can_change_sky > 0 then
+        pl[player].to_sky = sky_table
+    else
+        pl[player].to_sky = sky_table
+        player:set_sky(pl[player].to_sky)
+        pl[player].time_until_can_change_sky = 1
+    end
+end
+
+function pmb_weather.request_lighting(player, intensity)
+    check_player(player)
+    pl[player].shadow_last_target = pl[player].shadow_target
+    pl[player].shadow_target = intensity
+end
+
+function pmb_weather.force_set_lighting(player, intensity)
+    check_player(player)
+    pl[player].shadow_target = intensity
+    pl[player].shadow_intensity = intensity
+    pl[player].shadow_last_target = intensity
+    player:set_lighting({ shadows = { intensity = pl[player].shadow_intensity} })
 end
 
 function pmb_weather.on_player_enter_weather(player, weatherdef)
@@ -59,19 +133,43 @@ end
 function pmb_weather.on_player_leave_weather(player, weatherdef)
     weatherdef.on_leave_weather(player, pl[player], pl[player].weather)
 end
+
 local update_tick = 0.1
 function pmb_weather.on_player_step_weather(player, weatherdef, dtime)
     weatherdef.on_step(player, pl[player], dtime)
     if update_tick > 0 then update_tick = update_tick - dtime return else update_tick = 0.1 end
-    fix_timeofday(player, weatherdef.light_factor)
+    pmb_weather.fix_timeofday(player, weatherdef.light_factor)
 end
 
 minetest.register_on_leaveplayer(function(player, timed_out)
     pmb_weather.on_player_leave_weather(player, regw[pl[player].weather])
 end)
 
+local function shadow_intensity_interpolate(player, dtime)
+    if pl[player].shadow_update > 0 then pl[player].shadow_update = pl[player].shadow_update - dtime return
+    else pl[player].shadow_update = 0.2 end
+
+    local l = pl[player].shadow_intensity
+    local t = pl[player].shadow_target
+
+    if math.abs(l - t) < 0.06 then return end
+
+    local dir = (t > l and 1) or -1
+
+    pl[player].shadow_intensity = pl[player].shadow_intensity + (dir * 0.05)
+
+    player:set_lighting({ shadows = { intensity = pl[player].shadow_intensity} })
+end
+
 local function do_player_weather(player, dtime)
     check_player(player)
+    shadow_intensity_interpolate(player, dtime)
+    if pl[player].time_until_can_change_sky > 0 then
+        pl[player].time_until_can_change_sky = pl[player].time_until_can_change_sky - dtime
+    elseif pl[player].to_sky then
+        player:set_sky(pl[player].to_sky)
+        pl[player].time_until_can_change_sky = 2
+    end
     local pos = player:get_pos()
     local biomemeta = minetest.get_biome_data(pos) or {}
     local biome_weather_name = wbiome[minetest.get_biome_name(biomemeta.biome)] or "clear"
@@ -107,11 +205,12 @@ end
 
 local function propagate_biomes()
     for biome_name, old_weather_name in pairs(wbiome) do
-        if (#current_def.biomes == 0) or table.indexof(current_def.biomes, biome_name) then
+        if (#current_def.biomes == 0) or (table.indexof(current_def.biomes, biome_name) > 0) then
             wbiome[biome_name] = current_weather_instance.name
         else
             for k, fallback in pairs(current_def.fallbacks) do
-                if biome_name == fallback then
+                local fallback_def = regw[fallback]
+                if fallback_def and (#fallback_def.biomes == 0) or (table.indexof(fallback_def.biomes, biome_name) > 0) then
                     wbiome[biome_name] = fallback
                     break
                 end
@@ -185,24 +284,40 @@ pmb_weather.register_weather("clear", {
     min_duration = 240, -- sec
     max_duration = 600,
     on_enter_weather = function(player, meta, from_weather)
-        player:set_sky({
+        pmb_weather.request_sky(player, {
             base_color = "#ffffff",
             type = "regular",
             clouds = true,
             sky_color = {
-                day_sky = "#61b5f5" ,
-                day_horizon = "#90d3f6",
-                dawn_sky = "#b4bafa" ,
-                dawn_horizon = "#bac1f0",
-                night_sky = "#006bff" ,
-                night_horizon = "#4090ff",
-                indoors = "#263965",
-                fog_sun_tint = "#f47d1d",
-                fog_moon_tint = "#7f99cc",
+                day_sky = pmb_weather.color(97, 181, 245),
+                day_horizon = pmb_weather.color(144, 211, 246),
+                dawn_sky = pmb_weather.color(180, 186, 250),
+                dawn_horizon = pmb_weather.color(186, 193, 240),
+                night_sky = pmb_weather.color(50, 41, 72),
+                night_horizon = pmb_weather.color(50, 41, 71),
+                indoors = pmb_weather.color(59, 59, 59),
+                fog_sun_tint = pmb_weather.color(244, 125, 29),
+                fog_moon_tint = pmb_weather.color(127, 153, 204),
                 fog_tint_type = "custom",
             }
         })
-        player:set_clouds()
+        player:set_clouds({
+            density = 0.5,
+            thickness = 20,
+            ambient = "#111111",
+            color = "#88888880",
+            height = 100,
+            speed = {x=4, z=2}
+        })
+        player:set_sun({
+            visible = true,
+            texture = "blank.png",
+            sunrise_visible = true,
+        })
+        player:set_moon({
+            visible = false,
+        })
+        pmb_weather.request_lighting(player, 0.33)
     end,
     on_leave_weather = function(player, meta, to_weather)
         -- do nothing I guess?
@@ -214,9 +329,12 @@ pmb_weather.register_weather("clear", {
 })
 
 local function get_biomes()
+    -- local ret = ""
     for name, def in pairs(minetest.registered_biomes) do
         wbiome[name] = {}
+        -- ret = ret..name.."\n"
     end
+    -- error(ret)
 end
 
 
@@ -235,6 +353,7 @@ end
 
 minetest.register_on_mods_loaded(function()
     get_biomes()
+    assign_extra_biome_weathers()
     load_weather_from_storage()
     -- pmb_weather.set_weather("heavy_rain")
     -- pmb_weather.set_weather("light_rain")

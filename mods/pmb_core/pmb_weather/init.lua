@@ -12,3 +12,4 @@ dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "internal.lua")
 
 dofile(mod_path .. DIR_DELIM .. "weathers" .. DIR_DELIM .. "light_rain.lua")
 dofile(mod_path .. DIR_DELIM .. "weathers" .. DIR_DELIM .. "heavy_rain.lua")
+dofile(mod_path .. DIR_DELIM .. "weathers" .. DIR_DELIM .. "snow.lua")

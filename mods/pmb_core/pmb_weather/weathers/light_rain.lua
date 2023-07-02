@@ -49,20 +49,20 @@ local function start_weather(player, meta, from_weather)
         minsize = 4,
         maxsize = 4,
     })
-    player:set_sky({
+    pmb_weather.request_sky(player, {
         base_color = "#e3e3e3",
         type = "regular",
         clouds = true,
         sky_color = {
-            day_sky = "#7784a0" ,
-            day_horizon = "#7784a0",
-            dawn_sky = "#5d5d5f" ,
-            dawn_horizon = "#6e5766",
-            night_sky = "#fff" ,
-            night_horizon = "#fff",
-            indoors = "#3b3b3b",
-            fog_sun_tint = "#263965",
-            fog_moon_tint = "#263965",
+            day_sky = pmb_weather.color(105, 110, 115),
+            day_horizon = pmb_weather.color(105, 110, 115),
+            dawn_sky = pmb_weather.color(93, 93, 95),
+            dawn_horizon = pmb_weather.color(110, 87, 102),
+            night_sky = pmb_weather.color(50, 41, 72),
+            night_horizon = pmb_weather.color(50, 41, 71),
+            indoors = pmb_weather.color(59, 59, 59),
+            fog_sun_tint = pmb_weather.color(38, 57, 101),
+            fog_moon_tint = pmb_weather.color(38, 57, 101),
             fog_tint_type = "custom",
         }
     })
@@ -75,13 +75,15 @@ local function start_weather(player, meta, from_weather)
         speed = {x=4, z=2}
     })
     player:set_sun({
-        visible = false,
+        visible = true,
         texture = "blank.png",
         sunrise_visible = true,
     })
     player:set_moon({
-        visible = false,
+        visible = true,
+        texture = "blank.png",
     })
+    pmb_weather.request_lighting(player, 0.1)
     do_rain_sound(player, meta)
     minetest.sound_fade(meta.sound_rain, 0.4, light_gain(player))
 end
@@ -98,7 +100,28 @@ local function stop_weather(player, meta, to_weather)
 end
 
 pmb_weather.register_weather("light_rain", {
-    biomes = {},
+    biomes = {
+        -- "tundra",
+        -- "underworld_bridges",
+        "ocean",
+        "ash_forest",
+        "oak_forest_dense_1",
+        "ruined_valley",
+        "oak_forest",
+        "taiga_tall",
+        -- "underworld_arlior_growth",
+        "taiga_tall_dense",
+        "grasslands_valley",
+        "oak_forest_dense",
+        "grasslands",
+        -- "underworld",
+        "ash_forest_dense",
+        -- "desert_dunes",
+        -- "underworld_coral",
+        "boulder_valley",
+        -- "underworld_arlior_meadow",
+        -- "tundra_shore",
+    },
     chance = 100,
     min_duration = 60, -- sec
     max_duration = 120,
