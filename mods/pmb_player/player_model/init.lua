@@ -247,9 +247,10 @@ function player_model.do_move_checks(player, dtime)
     local ct = player_info.get(player)
     if not ct then return end
     -- check movement stuff for basic anims
-    if player:get_attach() ~= nil then player_model.set_anim(player, {tag="builtinsit", actions={"sit", "sit"}})
+    local attached = player:get_attach() ~= nil
+    if attached then player_model.set_anim(player, {tag="builtinsit", actions={"sneak", "sneak"}})
     else player_model.unset_anim(player, "builtinsit") end
-    if ct.is_moving then player_model.set_anim(player, {tag="builtinwalk", actions={"walk", "walk"}})
+    if (not attached) and ct.is_moving then player_model.set_anim(player, {tag="builtinwalk", actions={"walk", "walk"}})
     else player_model.unset_anim(player, "builtinwalk") end
     if ct.is_sneaking then player_model.set_anim(player, {tag="builtinsneak", actions={"sneak", "sneak"}})
     else player_model.unset_anim(player, "builtinsneak") end

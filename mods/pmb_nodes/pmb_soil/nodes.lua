@@ -6,7 +6,7 @@ local function node_to_dirt_timeout()
 end
 
 local function dirt_to_grass_timeout()
-  return math.random(1, 1)
+  return math.random(10, 90)
 end
 
 function pmb_soil.can_be_grass_suffocated(pos)
@@ -149,12 +149,6 @@ minetest.register_node('pmb_soil:dirt', {
   _on_node_update = function(pos, cause, user, count, payload)
     if cause == "place" or cause == "dig" or cause == "pmb_grass_spread" then
       local ret = dirt_check_and_start_grass_spread(pos)
-      if ret and cause == "pmb_grass_spread" then
-        return ret
-      elseif (not payload) or not payload.stop then
-        payload = {stop = true}
-        return payload
-      end
     end
   end,
   on_timer = function(pos, elapsed)
