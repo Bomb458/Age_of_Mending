@@ -145,8 +145,8 @@ function pmb_util.rotate_and_place_stair(itemstack, placer, pointed_thing, flags
         facedir = (facedir + to_facedir) % 25
     end
 
-    minetest.place_node(pointed_thing.above, {name = itemstack:get_name(), param2 = facedir})
     minetest.set_node(pointed_thing.above, {name = itemstack:get_name(), param2 = facedir})
+    pmb_node_update.update_node_propagate(pointed_thing.above, "place", placer, 15)
     if placer:is_player() and not minetest.is_creative_enabled(placer:get_player_name()) then
         itemstack:take_item()
     end
