@@ -42,8 +42,32 @@ function pmb_items.bucket.put_liquid(itemstack, user, pointed_thing, liquid_node
     return itemstack
 end
 
+local function get_eyepos(player)
+    local eyepos = vector.add(player:get_pos(), vector.multiply(player:get_eye_offset(), 0.1))
+    eyepos.y = eyepos.y + 1.6
+    return eyepos
+end
+local function get_pointed_liquid(player, eyepos)
+    if not eyepos then eyepos = get_eyepos(player) end
+    local itemdef = minetest.registered_tools[player:get_wielded_item():get_name()]
+    local range = ((itemdef and itemdef.range) or 4)
+    local ray = minetest.raycast(eyepos, vector.add(eyepos, vector.multiply(player:get_look_dir(), range)), false, true)
+    for pointed_thing in ray do
+        if pointed_thing.type == "node" then
+            local nd = minetest.registered_nodes[minetest.get_node(pointed_thing.under).name]
+            if nd and nd.drawtype == "liquid" then
+                return pointed_thing
+            end
+        end
+    end
+    return nil
+end
+
 function pmb_items.bucket.get_liquid(itemstack, user, pointed_thing, no_dig)
-    if (not user) or (not minetest.is_player(user)) then return end
+    if (not minetest.is_player(user)) then return end
+
+    pointed_thing = get_pointed_liquid(user)
+
     if not pointed_thing then return nil end
     local node = minetest.get_node(pointed_thing.under)
     local sdef = minetest.registered_items[itemstack:get_name()]
@@ -79,11 +103,15 @@ minetest.register_craftitem("pmb_items:wooden_bucket", {
 	description = S("Wooden Bucket"),
 	inventory_image = "pmb_wooden_bucket.png",
 	groups = { item_wooden_bucket = 1, craftitem = 1, wooden_bucket = 1, },
-    liquids_pointable = true,
+    -- liquids_pointable = true,
     _filled = {
         ["pmb_nodes_surface:water_source"] = "pmb_items:wooden_bucket_water",
+        ["pmb_nodes_surface:river_water_source"] = "pmb_items:wooden_bucket_river_water",
     },
     stack_max = 8,
+    on_secondary_use = function(itemstack, user, pointed_thing)
+        return pmb_items.bucket.get_liquid(itemstack, user, pointed_thing)
+    end,
     on_place = function(itemstack, user, pointed_thing)
         return pmb_items.bucket.get_liquid(itemstack, user, pointed_thing)
     end,
@@ -96,6 +124,16 @@ minetest.register_craftitem("pmb_items:wooden_bucket_water", {
     _empty = "pmb_items:wooden_bucket",
     on_place = function(itemstack, user, pointed_thing)
         return pmb_items.bucket.put_liquid(itemstack, user, pointed_thing, "pmb_nodes_surface:water_source")
+    end,
+})
+minetest.register_craftitem("pmb_items:wooden_bucket_river_water", {
+	description = S("Wooden Bucket of River Water"),
+	inventory_image = "pmb_wooden_bucket_water.png",
+	groups = { item_wooden_bucket_water = 1, craftitem = 1, wooden_bucket = 1, water_bucket = 1},
+    stack_max = 1,
+    _empty = "pmb_items:wooden_bucket",
+    on_place = function(itemstack, user, pointed_thing)
+        return pmb_items.bucket.put_liquid(itemstack, user, pointed_thing, "pmb_nodes_surface:river_water_source")
     end,
 })
 
@@ -119,11 +157,15 @@ minetest.register_craftitem("pmb_items:wooden_cup", {
 	description = S("Wooden cup"),
 	inventory_image = "pmb_wooden_cup.png",
 	groups = { item_wooden_cup = 1, craftitem = 1, wooden_cup = 1, },
-    liquids_pointable = true,
+    -- liquids_pointable = true,
     _filled = {
         ["pmb_nodes_surface:water_source"] = "pmb_items:wooden_cup_water",
+        ["pmb_nodes_surface:river_water_source"] = "pmb_items:wooden_cup_water",
     },
     stack_max = 64,
+    on_secondary_use = function(itemstack, user, pointed_thing)
+        return pmb_items.bucket.get_liquid(itemstack, user, pointed_thing)
+    end,
     on_place = function(itemstack, user, pointed_thing)
         return pmb_items.bucket.get_liquid(itemstack, user, pointed_thing, true)
     end,
@@ -133,7 +175,6 @@ minetest.register_craftitem("pmb_items:wooden_cup_water", {
 	description = S("Cup of water"),
 	inventory_image = "pmb_wooden_cup_water.png",
 	groups = { item_wooden_cup = 1, craftitem = 1, wooden_cup = 1, food = 1, provides_water = 1 },
-    liquids_pointable = true,
     stack_max = 64,
 })
 pmb_util.register_wield_use_delay("pmb_items:wooden_cup_water", {

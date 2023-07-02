@@ -38,6 +38,7 @@ minetest.register_node('pmb_nodes_surface:water_source', {
 	post_effect_color = {a=200, r=0x23, g=0x3E, b=0x6C},
 })
 
+local flowing_selectionbox = { -0.01, -0.01, -0.01, 0.01, 0.01, 0.01 }
 minetest.register_node('pmb_nodes_surface:water_flowing', {
   description = 'Water Flowing',
   groups = { nature = 1, water_flowing = 1, liquid = 3, water = 3, flowing = 1, dynamic_flow=1 },
@@ -61,6 +62,8 @@ minetest.register_node('pmb_nodes_surface:water_flowing', {
   },
   use_texture_alpha = 'blend',
 	drawtype = "flowingliquid",
+
+  selectionbox = flowing_selectionbox,
 
   paramtype = 'light',
 	paramtype2 = "flowingliquid",
@@ -136,6 +139,8 @@ minetest.register_node('pmb_nodes_surface:river_water_flowing', {
   use_texture_alpha = 'blend',
 	drawtype = "flowingliquid",
 
+  selectionbox = flowing_selectionbox,
+
   paramtype = 'light',
 	paramtype2 = "flowingliquid",
   waving = 3,
@@ -200,6 +205,9 @@ minetest.register_node('pmb_nodes_surface:lava_flowing', {
   tiles = {'pmb_surface_lava.png'},
   -- use_texture_alpha = 'blend',
 	drawtype = "flowingliquid",
+
+  selectionbox = flowing_selectionbox,
+
   paramtype = 'light',
 	paramtype2 = "flowingliquid",
 	light_source = 13,
