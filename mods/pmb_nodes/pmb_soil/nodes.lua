@@ -51,7 +51,7 @@ local function set_me_to_dirt(pos, elapsed)
 end
 
 local function check_and_do_suffocate_grass(pos, cause)
-  if cause ~= "place" then return false end
+  if cause ~= "place" then return end
   local nt = minetest.get_node_timer(pos)
   if not nt:is_started() then
     if pmb_soil.can_be_grass_suffocated(pos) then
@@ -151,7 +151,7 @@ minetest.register_node('pmb_soil:dirt', {
       local ret = dirt_check_and_start_grass_spread(pos)
       if ret and cause == "pmb_grass_spread" then
         return ret
-      elseif not (payload and payload.stop) then
+      elseif (not payload) or not payload.stop then
         payload = {stop = true}
         return payload
       end

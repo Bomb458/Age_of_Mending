@@ -80,8 +80,8 @@ function pmb_util.rotate_and_place_against(position, placer, itemstack, pointed_
         end
     end
 
-    minetest.place_node(position, {name = wield_name, param2 = facedir2})
     minetest.set_node(position, {name = wield_name, param2 = facedir2})
+    pmb_node_update.update_node_propagate(pointed_thing.above, "place", placer, 15)
 end
 
 local function get_eyepos(player)
