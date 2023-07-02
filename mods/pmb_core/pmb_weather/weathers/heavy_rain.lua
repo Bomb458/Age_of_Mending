@@ -28,7 +28,7 @@ local function start_weather(player, meta, from_weather)
     meta.active = true
 
     meta.particlespawners[#meta.particlespawners+1] = minetest.add_particlespawner({
-        amount = 300,
+        amount = 100,
         time = 0,
         collisiondetection = true,
         collision_removal = true,
@@ -46,8 +46,52 @@ local function start_weather(player, meta, from_weather)
         maxacc = {x=0, y=0, z=0},
         minexptime = 3,
         maxexptime = 5,
-        minsize = 40,
-        maxsize = 40,
+        minsize = 50,
+        maxsize = 50,
+    })
+    meta.particlespawners[#meta.particlespawners+1] = minetest.add_particlespawner({
+        amount = 200,
+        time = 0,
+        collisiondetection = true,
+        collision_removal = true,
+        object_collision = false,
+        attached = player, -- to object ref
+        vertical = true, -- If true face player using y axis only:-- If true face player using y axis only:
+        texture = "pmb_weather_rain_medium.png",
+        playername = player:get_player_name(), -- only to this player
+        glow = 0,
+        minpos = vector.new(-rain_spawn_size*0.5, 15, -rain_spawn_size*0.5),
+        maxpos = vector.new(rain_spawn_size*0.5, 20, rain_spawn_size*0.5),
+        minvel = vector.new(-1, -20, -1),
+        maxvel = vector.new(1, -10, 1),
+        minacc = {x=0, y=0, z=0},
+        maxacc = {x=0, y=0, z=0},
+        minexptime = 3,
+        maxexptime = 5,
+        minsize = 10,
+        maxsize = 10,
+    })
+    meta.particlespawners[#meta.particlespawners+1] = minetest.add_particlespawner({
+        amount = 100,
+        time = 0,
+        collisiondetection = true,
+        collision_removal = true,
+        object_collision = false,
+        attached = player, -- to object ref
+        vertical = true, -- If true face player using y axis only:-- If true face player using y axis only:
+        texture = "pmb_weather_rain.png",
+        playername = player:get_player_name(), -- only to this player
+        glow = 0,
+        minpos = vector.new(-rain_spawn_size*0.2, 15, -rain_spawn_size*0.2),
+        maxpos = vector.new(rain_spawn_size*0.2, 20, rain_spawn_size*0.2),
+        minvel = vector.new(-1, -20, -1),
+        maxvel = vector.new(1, -10, 1),
+        minacc = {x=0, y=0, z=0},
+        maxacc = {x=0, y=0, z=0},
+        minexptime = 3,
+        maxexptime = 5,
+        minsize = 8,
+        maxsize = 8,
     })
     player:set_sky({
         base_color = "#e3e3e3",
@@ -89,7 +133,6 @@ end
 local function stop_weather(player, meta, to_weather)
     if not meta.active then return end
     meta.active = false
-    minetest.log("stopping")
     for i, id in ipairs(meta.particlespawners) do
         minetest.delete_particlespawner(id)
     end
