@@ -132,7 +132,7 @@ function pmb_util.rotate_and_place_stair(itemstack, placer, pointed_thing, flags
     local place_node = minetest.get_node(pointed_thing.under)
     if flags.copy_same_node and place_node and place_node.param2 then
         facedir = place_node.param2
-    elseif flags and not flags.no_yaw then
+    elseif not (flags and flags.no_yaw) then
         -- local norm = vector.subtract(pointed_thing.under, pointed_thing.above)
         local look_dir = minetest.yaw_to_dir(placer:get_look_horizontal())
         look_dir = vector.round(pmb_util.get_face_dir_vector(look_dir))
