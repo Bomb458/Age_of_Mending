@@ -15,6 +15,7 @@ minetest.register_node("pmb_stone:stone", {
     tiles = { "pmb_stone_stone.png" },
     drop = "pmb_stone:cobble",
     sounds = pmb_sounds.default_stone(),
+    -- light_source = 10,
 }) pmb_util.register_all_shapes("pmb_stone:stone")
 
 minetest.register_node("pmb_stone:sandstone", {
