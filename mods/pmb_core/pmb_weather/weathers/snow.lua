@@ -103,7 +103,7 @@ pmb_weather.register_weather("snow", {
         -- "underworld_arlior_meadow",
         "tundra_shore",
     },
-    chance = 1000,
+    chance = 100,
     min_duration = 60, -- sec
     max_duration = 120,
     light_factor = 0.8,

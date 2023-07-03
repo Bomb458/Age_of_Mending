@@ -4,6 +4,8 @@ end
 
 local regw = pmb_weather.regisered_weathers
 
+pmb_weather.night_brightness = world_storage:get_key("world_setting", "pmb_weather_night_brightness") or 0.15
+
 local new_meta = function() return {
     age = 0,
 } end
@@ -67,8 +69,8 @@ function pmb_weather.fix_timeofday(player, factor, force)
     else
         pl[player].light_factor = factor
     end
-    bullshit_time = clamp(bullshit_time, 0.2, 1) * pl[player].light_factor
-    bullshit_time = clamp(bullshit_time, 0.1, 1)
+    bullshit_time = clamp(bullshit_time, pmb_weather.night_brightness, 1) * pl[player].light_factor
+    bullshit_time = clamp(bullshit_time, pmb_weather.night_brightness * 0.75, 1)
     if math.abs(bullshit_time - pl[player].last_bullshit_time) > 0.01 then
         player:override_day_night_ratio(bullshit_time)
     end
@@ -342,8 +344,17 @@ end
 -- global
 --------------------------------------------
 
+local _t = 1
+local function update_vars(dtime)
+    if _t > 0 then _t = _t - dtime return end
+    _t = 1
+
+    pmb_weather.night_brightness = world_storage:get_key("world_setting", "pmb_weather_night_brightness") or 0.15
+end
+
 local function on_step(dtime)
     if not current_weather_instance then return end
+    update_vars(dtime)
     tick_weather(dtime)
 
     for i, player in pairs(minetest.get_connected_players()) do

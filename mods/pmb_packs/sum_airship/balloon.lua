@@ -347,7 +347,7 @@ function ship.on_step(self, dtime, moveresult)
         v.y = v.y - dtime
     end
 
-	if sum_air_currents ~= nil then
+	if minetest.get_modpath("sum_air_currents") then
 		if self._driver or not is_on_floor then
             local wind_vel = sum_air_currents.get_wind(p)
             wind_vel = vector.multiply(wind_vel, dtime)
