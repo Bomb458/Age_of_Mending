@@ -41,7 +41,7 @@ pmb_dimensions.register_dimension({
     name = "overworld",
     is_full_strata = true,
     min_y = -500,
-    max_y = 1000,
+    max_y = 2000,
     sea_level = 0,
     ore_multiplier = 1,
 })
