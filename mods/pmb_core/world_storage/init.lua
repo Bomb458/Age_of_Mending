@@ -142,7 +142,7 @@ end
 -- allow users to set custom settings by command if admin; only supports numbers (n) or strings (s)
 minetest.register_chatcommand("wset", {
     params = "",
-    description = S("sets a world setting; wset s key nil, wset n key 38.2, wset s key key some long sentence"),
+    description = S("sets a world setting; wset s key_name nil, wset n key 38.2, wset s key_name some long sentence"),
     privs = { server = 1 },
     func = function(name, param)
         if not param then return false, "no" end
