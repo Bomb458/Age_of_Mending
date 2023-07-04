@@ -12,11 +12,11 @@ me = {
 local ship = {
 	physical = true,
 	pointable = true,
-	collisionbox = {-0.6, -0.2, -0.6, 0.6, 0.3, 0.6},
-	selectionbox = {-0.7, -0.35, -0.7, 0.7, 0.3, 0.7},
+	collisionbox = {-0.9, -0.0, -0.9, 0.9, 0.9, 0.9},
+	selectionbox = {-0.7, -0.0, -0.7, 0.7, 0.9, 0.7},
 	hp_max = 3,
 	visual = "mesh",
-    backface_culling = false,
+    backface_culling = true,
 	mesh = "sum_airship.b3d",
 	textures = {"sum_airship_texture.png"},
 	_animations = {
@@ -178,7 +178,7 @@ function me.attach(self, player)
     end
 	self._driver = player
     self._driver:set_attach(self.object, "",
-		{x = 0, y = -3.0, z = 0}, {x = 0, y = 0, z = 0})
+		{x = 0, y = -2.0, z = -2}, {x = 0, y = 0, z = 0})
     self._driver:set_look_horizontal(self.object:get_yaw())
 end
 
@@ -275,9 +275,9 @@ function me.get_balloon_collide(self)
 	return force
 end
 
-me.chimney_dist = -1.0
+me.chimney_dist = -0.8
 me.chimney_yaw = 0.13
-me.chimney_height = 0.9
+me.chimney_height = 1.5
 function me.get_chimney_pos(self)
 	local p = self.object:get_pos()
 	local yaw = self.object:get_yaw()
