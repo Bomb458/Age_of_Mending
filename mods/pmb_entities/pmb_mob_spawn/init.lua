@@ -16,7 +16,7 @@ pmb_mob_spawn = {
 
 pmb_mob_spawn.enabled = minetest.settings:get_bool("pmb_mob_spawning") or false
 
-local save_enabled = world_storage:get_key("pmb_mob_spawn", "enabled")
+local save_enabled = world_storage.get("pmb_mob_spawn", "enabled")
 if save_enabled ~= nil then
     pmb_mob_spawn.enabled = save_enabled
 end
@@ -39,10 +39,10 @@ minetest.register_chatcommand("mob_spawning", {
     func = function(name, param)
         if param == "off" then
             pmb_mob_spawn.enabled = false
-            world_storage:set_key("pmb_mob_spawn", "enabled", pmb_mob_spawn.enabled)
+            world_storage.set("pmb_mob_spawn", "enabled", pmb_mob_spawn.enabled)
         elseif param == "on" then
             pmb_mob_spawn.enabled = true
-            world_storage:set_key("pmb_mob_spawn", "enabled", pmb_mob_spawn.enabled)
+            world_storage.set("pmb_mob_spawn", "enabled", pmb_mob_spawn.enabled)
         else
             return true, "Mob spawning for this world is currently |" ..
             ((pmb_mob_spawn.enabled and "enabled") or "disabled") .. "|"

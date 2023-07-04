@@ -26,7 +26,7 @@ world_storage = {
     domain_list = {},
 }
 
-function world_storage:get_file(mode, filename)
+function world_storage.get_file(mode, filename)
     local folder_path = save_path..DIR_DELIM.."pmb_world_storage"
     if not filename then minetest.log("error", "World Storage: no filename given when getting file") return false end
     local file_path = folder_path..DIR_DELIM..(filename)..".txt"
@@ -39,10 +39,10 @@ function world_storage:get_file(mode, filename)
     return file
 end
 
-function world_storage:save(domain)
+function world_storage.save(domain)
     if not domain then return end
-    local file = self:get_file("w", domain)
-    local datastring = minetest.serialize(self.domain[domain])
+    local file = world_storage.get_file("w", domain)
+    local datastring = minetest.serialize(world_storage.domain[domain])
     if file then
         file:write(datastring)
         file:close()
@@ -52,66 +52,71 @@ function world_storage:save(domain)
     end
 end
 
-function world_storage:load(domain)
-    local file = self:get_file("r", domain)
+function world_storage.load(domain)
+    local file = world_storage.get_file("r", domain)
     if not file then
-        self:save(domain)
+        world_storage.save(domain)
         return
     end
     local data = minetest.deserialize(file:read("*a"))
     file:close()
     if data then
-        self.domain[domain] = table.copy(data)
+        world_storage.domain[domain] = table.copy(data)
     else
-        -- self:save(domain)
+        -- world_storage.save(domain)
         minetest.log("warning", "CANNOT READ world_storage FILE: "..dump(domain)..". This file will no longer be tracked.\
         Set a key with this domain in order to start tracking again")
         -- remove it from the list too
         world_storage.domain_list[domain] = nil
-        world_storage:set_key("world_storage", "domain_list", self.domain_list, {timeout = 1})
+        world_storage.set("world_storage", "domain_list", world_storage.domain_list, {timeout = 1})
     end
 end
 
+-- Deprecated funcs
 function world_storage:get_key(domain, key)
-    if self.domain[domain] then
-        return self.domain[domain][key]
-    else
-        return nil
+    return world_storage.get(domain, key)
+end
+function world_storage:set_key(domain, key, val, flags)
+    world_storage.set(domain, key, val)
+end
+
+
+function world_storage.get(domain, key)
+    if world_storage.domain[domain] then
+        return world_storage.domain[domain][key]
     end
 end
 
-function world_storage:set_key(domain, key, val, flags)
-    if not flags then flags = {} end
-    if not self.domain[domain] then
-        self.domain[domain] = {}
-        self.domain_list[domain] = true
-        world_storage:set_key("world_storage", "domain_list", self.domain_list, {timeout = 1})
+function world_storage.set(domain, key, val)
+    if not world_storage.domain[domain] then
+        world_storage.domain[domain] = {}
+        world_storage.domain_list[domain] = true
+        world_storage.set("world_storage", "domain_list", world_storage.domain_list, {timeout = 1})
     end
 
     -- don't increase the time
-    if (not self.domain[domain].time) or self.domain[domain].time > (flags.timeout or 10) then
-        self.domain[domain].time = flags.timeout or 10
+    if (not world_storage.domain[domain].time) or world_storage.domain[domain].time > (10) then
+        world_storage.domain[domain].time = 10
     end
-    if flags.timeout then world_storage.domain[domain].refresh_time = flags.timeout end
 
-    self.domain[domain].changes_made = true
+    world_storage.domain[domain].changes_made = true
 
-    self.domain[domain][key] = val
+    world_storage.domain[domain][key] = val
 end
 
 
-world_storage:load("world_storage")
-world_storage.domain_list = world_storage:get_key("world_storage", "domain_list") or {}
+world_storage.load("world_storage")
+world_storage.domain_list = world_storage.get("world_storage", "domain_list") or {}
 
 if backend == "dummy" then
     world_storage.domain = {}
     for i, d in pairs(world_storage.domain_list) do
         world_storage.domain[i] = {time=1}
-        world_storage:save(i)
+        world_storage.save(i)
     end
 else
     for i, d in pairs(world_storage.domain_list) do
-        world_storage:load(i)
+        world_storage.load(i)
     end
 end
 
@@ -122,11 +127,17 @@ minetest.register_globalstep(function(dtime)
         elseif world_storage.domain[d].changes_made then
             world_storage.domain[d].changes_made = false
             world_storage.domain[d].time = world_storage.domain[d].refresh_time or 10
-            world_storage:save(d)
+            world_storage.save(d)
         end
     end
 end)
 
+function world_storage.wget(setting_name)
+    return world_storage.domain._ws[setting_name]
+end
+function world_storage.wset(setting_name, value)
+    world_storage.set("_ws", setting_name, value)
+end
 
 -- allow users to set custom settings by command if admin; only supports numbers (n) or strings (s)
 minetest.register_chatcommand("wset", {
@@ -147,7 +158,7 @@ minetest.register_chatcommand("wset", {
         end
 
         if raw_val == "nil" then
-            world_storage:set_key("world_setting", key, nil)
+            world_storage.wset(key, nil)
         end
 
         local val
@@ -159,7 +170,7 @@ minetest.register_chatcommand("wset", {
             return false, "no"
         end
 
-        world_storage:set_key("world_setting", key, val)
+        world_storage.wset(key, val)
 
         return true, "Set key " .. key .. " to " .. tostring(val)
     end

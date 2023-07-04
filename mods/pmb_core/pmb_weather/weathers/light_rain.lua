@@ -85,7 +85,8 @@ local function start_weather(player, meta, from_weather)
     })
     pmb_weather.request_lighting(player, 0.1)
     do_rain_sound(player, meta)
-    minetest.sound_fade(meta.sound_rain, 0.4, light_gain(player))
+    local light = light_gain(player)
+    minetest.sound_fade(meta.sound_rain, 0.4, light)
 end
 
 local function stop_weather(player, meta, to_weather)

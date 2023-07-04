@@ -8,10 +8,10 @@ pmb_statusfx = {}
 pmb_statusfx.registered_status_effects = {}
 
 local version = "4"
-if world_storage:get_key("pmb_statusfx", "playerdata_version") == version then
-    pmb_statusfx.player_effects = world_storage:get_key("pmb_statusfx", "playerdata") or {}
+if world_storage.get("pmb_statusfx", "playerdata_version") == version then
+    pmb_statusfx.player_effects = world_storage.get("pmb_statusfx", "playerdata") or {}
 else
-    world_storage:set_key("pmb_statusfx", "playerdata_version", version)
+    world_storage.set("pmb_statusfx", "playerdata_version", version)
     pmb_statusfx.player_effects = {}
 end
 

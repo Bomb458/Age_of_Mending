@@ -4,7 +4,7 @@ end
 
 local regw = pmb_weather.regisered_weathers
 
-pmb_weather.night_brightness = world_storage:get_key("world_setting", "pmb_weather_night_brightness") or 0.15
+pmb_weather.night_brightness = world_storage.wget("pmb_weather_night_brightness") or 0.15
 
 local new_meta = function() return {
     age = 0,
@@ -226,7 +226,7 @@ function pmb_weather.set_weather(weather_name)
     local ins = new_weather_instance(weather_name)
     current_weather_instance = ins
     current_def = regw[weather_name]
-    world_storage:set_key("pmb_weather", "current_weather", current_weather_instance)
+    world_storage.set("pmb_weather", "current_weather", current_weather_instance)
     propagate_biomes()
 end
 
@@ -246,7 +246,7 @@ end
 
 -- try to get existing weather from world storage
 local function load_weather_from_storage(skip)
-    current_weather_instance = (not skip) and world_storage:get_key("pmb_weather", "current_weather")
+    current_weather_instance = (not skip) and world_storage.get("pmb_weather", "current_weather")
     if not current_weather_instance then
         pmb_weather.set_weather("clear")
     else
@@ -349,7 +349,7 @@ local function update_vars(dtime)
     if _t > 0 then _t = _t - dtime return end
     _t = 1
 
-    pmb_weather.night_brightness = world_storage:get_key("world_setting", "pmb_weather_night_brightness") or 0.15
+    pmb_weather.night_brightness = world_storage.wget("pmb_weather_night_brightness") or 0.15
 end
 
 local function on_step(dtime)
