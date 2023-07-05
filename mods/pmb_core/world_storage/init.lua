@@ -133,6 +133,7 @@ minetest.register_globalstep(function(dtime)
 end)
 
 function world_storage.wget(setting_name)
+    if not world_storage.domain._ws then return end
     return world_storage.domain._ws[setting_name]
 end
 function world_storage.wset(setting_name, value)
