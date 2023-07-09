@@ -8,4 +8,5 @@ dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "clay_crucible.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "fire_pit.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "furnace.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "anvil.lua")
+dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "oven.lua")
 
