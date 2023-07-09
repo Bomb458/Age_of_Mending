@@ -61,7 +61,6 @@ function pmb_dimensions.register_on_enter_dimension(dimension, func)
     if not _on_enter[dimension] then _on_enter[dimension] = {} end
     _on_enter[dimension][#_on_enter[dimension]+1] = func
 end
-
 function pmb_dimensions.register_on_leave_dimension(dimension, func)
     if not _on_leave[dimension] then _on_leave[dimension] = {} end
     _on_leave[dimension][#_on_leave[dimension]+1] = func
@@ -69,14 +68,13 @@ end
 
 
 function pmb_dimensions.on_enter_dimension(dimension, player)
-    for i, func in ipairs(_on_enter) do
-        func(player, dimension)
+    for i, func in ipairs(_on_enter[dimension] or {}) do
+        func(player)
     end
 end
-
 function pmb_dimensions.on_leave_dimension(dimension, player)
-    for i, func in ipairs(_on_leave) do
-        func(player, dimension)
+    for i, func in ipairs(_on_leave[dimension] or {}) do
+        func(player)
     end
 end
 

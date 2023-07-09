@@ -83,9 +83,10 @@ function pmb_inventory.player.get_accessories(o)
 end
 
 local function get_craft_menu(player, method)
+  local crafting_disabled = (minetest.get_modpath("pmb_gamemodes")) and not pmb_gamemodes.player_has_tag(player, "crafting")
   return (
     "size[24.00,12.0]"..
-    pmb_inventory.tcraft_get_formspec(player, method)..
+    ((crafting_disabled and "") or pmb_inventory.tcraft_get_formspec(player, method))..
     pmb_inventory.player.get_formspec({x=o_.x+0,y=o_.y+-0.0}))
 end
 pmb_inventory.player.get_craft_menu = get_craft_menu
@@ -99,12 +100,22 @@ minetest.register_globalstep(function(dtime)
   if _t > 0 then return end
   _t = 0.2
 
-  for i, player in pairs(minetest.get_connected_players()) do
-    local new_spec = pmb_inventory.player.get_craft_menu(player)
-    if string.len(new_spec) ~= string.len(pl[player] or "") then
-      pl[player] = new_spec
-      player:set_inventory_formspec(new_spec)
-    end
+  for i, player in ipairs(minetest.get_connected_players()) do
+    local new_spec = ""
+    repeat
+      if (minetest.get_modpath("pmb_gamemodes")) and not pmb_gamemodes.player_has_tag(player, "inventory") then
+        pl[player] = new_spec
+        player:set_inventory_formspec(new_spec)
+        break
+      end
+
+      new_spec = pmb_inventory.player.get_craft_menu(player)
+      if string.len(new_spec) ~= string.len(pl[player] or "") then
+        pl[player] = new_spec
+        player:set_inventory_formspec(new_spec)
+        break
+      end
+    until true
   end
 end)
 

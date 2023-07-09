@@ -63,6 +63,10 @@ end
 
 -- check new things from the list of recipes to see if there are any new items you can craft
 local function iterate_all_registered_crafts(player, force_all)
+    if minetest.get_modpath("pmb_gamemodes") and not pmb_gamemodes.player_has_tag(player, "crafting") then
+        pl[player].craftable = {}
+        return
+    end
     local start_i = (force_all and 1) or pl[player].cur_item_i
     local end_i = (force_all and all_crafts_size) or start_i + pmb_tcraft.checks_per_step
     pl[player].cur_item_i = end_i
