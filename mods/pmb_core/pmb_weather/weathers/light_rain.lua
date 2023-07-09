@@ -9,16 +9,16 @@ end
 local function do_rain_sound(player, meta)
     meta.light_gain = light_gain(player)
     if meta.sound_rain then
-        minetest.sound_fade(meta.sound_rain, 0.5, 0)
+        minetest.sound_fade(meta.sound_rain, 0.2, 0)
     end
     meta.sound_rain = minetest.sound_play("pmb_weather_rain_ambient", {
         gain = 0.0001,
         to_player = player:get_player_name(),
         loop = true,
-        pitch = (meta.light_gain or 1) * 0.5 + 0.5,
+        pitch = (meta.light_gain or 1) * 0.5 + 0.4,
         start_time = math.random() * 2 + 1
     })
-    minetest.sound_fade(meta.sound_rain, 0.5, meta.light_gain)
+    minetest.sound_fade(meta.sound_rain, 0.3, meta.light_gain)
 end
 
 local rain_spawn_size = 30
@@ -86,7 +86,7 @@ local function start_weather(player, meta, from_weather)
     pmb_weather.request_lighting(player, 0.1)
     do_rain_sound(player, meta)
     local light = light_gain(player)
-    minetest.sound_fade(meta.sound_rain, 0.4, light)
+    minetest.sound_fade(meta.sound_rain, 0.2, light)
 end
 
 local function stop_weather(player, meta, to_weather)
@@ -95,7 +95,7 @@ local function stop_weather(player, meta, to_weather)
     for i, id in ipairs(meta.particlespawners) do
         minetest.delete_particlespawner(id)
     end
-    minetest.sound_fade(meta.sound_rain, 0.2, 0)
+    minetest.sound_fade(meta.sound_rain, 0.1, 0)
     meta.particlespawners = {}
     meta.sound_rain = nil
 end
