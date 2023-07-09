@@ -115,12 +115,14 @@ function pmb_weather.request_sky(player, sky_table)
     end
 end
 
+-- lets the system smoothly interpolate lighting intensity instead of forcing it instantly
 function pmb_weather.request_lighting(player, intensity)
     check_player(player)
     pl[player].shadow_last_target = pl[player].shadow_target
     pl[player].shadow_target = intensity
 end
 
+-- forcibly sets the lighting intensity instantly
 function pmb_weather.force_set_lighting(player, intensity)
     check_player(player)
     pl[player].shadow_target = intensity
