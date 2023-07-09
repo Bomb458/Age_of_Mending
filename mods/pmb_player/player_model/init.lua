@@ -266,16 +266,15 @@ end
 
 local function can_stop_sneaking(player)
     local pos = player:get_pos()
+    pos.y = pos.y + 1
     local eyepos_if_standing = vector.offset(pos,
         0,
-        1.6 + ((player_height_mult-1)),
+        1.6 + ((player_height_mult-1)) - 1,
         0
     )
-    local eye_node = minetest.get_node(eyepos_if_standing)
-    if minetest.registered_nodes[eye_node.name].walkable then
-        return false
-    end
-    return true
+    local pointed = player_info.get_first_from_raycast(pos, eyepos_if_standing, player_info.is_solid_block)
+    -- minetest.log(dump(pointed))
+    return (pointed == nil)
 end
 
 local function do_stand_sneak_check(player)

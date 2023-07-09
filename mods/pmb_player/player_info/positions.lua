@@ -23,7 +23,7 @@ function player_info.do_node_checks(player)
 end
 
 
-local function is_solid_block(pointed_thing)
+function player_info.is_solid_block(pointed_thing)
   if pointed_thing.type == "node" then
     local node = minetest.get_node(pointed_thing.under)
     local def = minetest.registered_nodes[node.name]
@@ -32,7 +32,7 @@ local function is_solid_block(pointed_thing)
     end
   end
 end
-local function is_node(pointed_thing)
+function player_info.is_node(pointed_thing)
   if pointed_thing.type == "node" then
     return true
   end
@@ -41,7 +41,7 @@ end
 function player_info.get_first_from_raycast(spos, epos, condition)
   local ray = minetest.raycast(spos, epos, false, true)
   for pointed_thing in ray do
-    if condition(pointed_thing) then
+    if (condition) and condition(pointed_thing) then
       return pointed_thing
     end
   end
@@ -61,7 +61,7 @@ function player_info.do_raycasts(player)
   spos = vector.offset(spos, 0, eye_height, 0)
   local epos = vector.offset(spos, 0, 0.01, 0)
 
-  local pointed_thing = player_info.get_first_from_raycast(spos, epos, is_node)
+  local pointed_thing = player_info.get_first_from_raycast(spos, epos, player_info.is_node)
 
   local pointed_node
   if pointed_thing then
