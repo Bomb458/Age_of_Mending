@@ -8,7 +8,7 @@ This includes:
 - controls copy themselves
 - just_pressed
 - just_released
-- hold_time
+- since_released
 - since_pressed
 
 
@@ -18,7 +18,7 @@ player_info
     ctrl
     just_released
     just_pressed
-    hold_time
+    since_released
     since_pressed
 ```
 
