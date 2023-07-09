@@ -42,7 +42,7 @@ local function start_weather(player, meta, from_weather)
             day_sky = pmb_weather.color(105, 110, 115),
             day_horizon = pmb_weather.color(105, 110, 115),
             dawn_sky = pmb_weather.color(93, 93, 95),
-            dawn_horizon = pmb_weather.color(110, 87, 102),
+            dawn_horizon = pmb_weather.color(100, 87, 102),
             night_sky = pmb_weather.color(50, 41, 72),
             night_horizon = pmb_weather.color(50, 41, 71),
             indoors = pmb_weather.color(59, 59, 59),
@@ -52,10 +52,10 @@ local function start_weather(player, meta, from_weather)
         }
     })
     player:set_clouds({
-        density = 0.5,
+        density = 1.0,
         thickness = 20,
         ambient = "#111111",
-        color = "#88888880",
+        color = "#888888ee",
         height = 100,
         speed = {x=4, z=2}
     })
@@ -104,8 +104,8 @@ pmb_weather.register_weather("snow", {
         "tundra_shore",
     },
     chance = 100,
-    min_duration = 60, -- sec
-    max_duration = 120,
+    min_duration = 120, -- sec1
+    max_duration = 600,
     light_factor = 0.8,
     on_enter_weather = function(player, meta, from_weather)
         start_weather(player, meta, from_weather)

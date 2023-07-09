@@ -122,19 +122,19 @@ local function start_weather(player, meta, from_weather)
         sky_color = {
             day_sky = pmb_weather.color(51, 51, 51),
             day_horizon = pmb_weather.color(51, 51, 51),
-            dawn_sky = {a=255, r=95, g=95, b=95},
-            dawn_horizon = {a=255, r=110, g=87, b=102},
+            dawn_sky = pmb_weather.color(95, 95, 95),
+            dawn_horizon = pmb_weather.color(80, 70, 102),
             night_sky = pmb_weather.color(50, 41, 72),
             night_horizon = pmb_weather.color(50, 41, 71),
             indoors = pmb_weather.color(59, 59, 59),
             fog_sun_tint = pmb_weather.color(38, 57, 101),
-            fog_moon_tint = pmb_weather.color(38, 57, 101),
+            fog_moon_tint = pmb_weather.color(38, 57, 141),
             fog_tint_type = "custom",
         }
     })
     -- player:set_sky()
     player:set_clouds({
-        density = 0.6,
+        density = 0.9,
         thickness = 20,
         ambient = "#000",
         color = "#555555ff",
@@ -149,6 +149,9 @@ local function start_weather(player, meta, from_weather)
     player:set_moon({
         visible = true,
         texture = "blank.png",
+    })
+    player:set_stars({
+        visible = false,
     })
     pmb_weather.request_lighting(player, 0.05)
     do_rain_sound(player, meta)
@@ -189,9 +192,9 @@ pmb_weather.register_weather("heavy_rain", {
         -- "underworld_arlior_meadow",
         -- "tundra_shore",
     },
-    chance = 10,
+    chance = 100,
     min_duration = 120, -- sec
-    max_duration = 340,
+    max_duration = 600,
     light_factor = 0.3,
     on_enter_weather = function(player, meta, from_weather)
         local light = light_gain(player)
@@ -203,6 +206,7 @@ pmb_weather.register_weather("heavy_rain", {
         player:set_clouds()
         player:set_moon()
         player:set_sun()
+        player:set_stars()
     end,
     on_step = function(player, meta, dtime)
         meta.update_tick = (meta.update_tick or 1) - dtime

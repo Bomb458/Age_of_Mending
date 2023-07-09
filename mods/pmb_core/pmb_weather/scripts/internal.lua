@@ -284,9 +284,9 @@ end
 
 pmb_weather.register_weather("clear", {
     biomes = {},
-    chance = 100,
-    min_duration = 240, -- sec
-    max_duration = 600,
+    chance = 200,
+    min_duration = 120, -- sec
+    max_duration = 1200,
     on_enter_weather = function(player, meta, from_weather)
         pmb_weather.request_sky(player, {
             base_color = "#ffffff",
@@ -351,7 +351,7 @@ local function update_vars(dtime)
     if _t > 0 then _t = _t - dtime return end
     _t = 1
 
-    pmb_weather.night_brightness = world_storage.wget("pmb_weather_night_brightness") or 0.15
+    pmb_weather.night_brightness = world_storage.wget("pmb_weather_night_brightness") or 0.10
 end
 
 local function on_step(dtime)

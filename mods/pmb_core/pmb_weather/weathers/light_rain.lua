@@ -124,8 +124,8 @@ pmb_weather.register_weather("light_rain", {
         -- "tundra_shore",
     },
     chance = 100,
-    min_duration = 60, -- sec
-    max_duration = 120,
+    min_duration = 120, -- sec
+    max_duration = 600,
     light_factor = 0.8,
     on_enter_weather = function(player, meta, from_weather)
         start_weather(player, meta, from_weather)
@@ -152,7 +152,7 @@ pmb_weather.register_weather("light_rain", {
         ["heavy_rain"] = 0.3
     },
     fallbacks = {
-        "light_rain",
+        "snow",
         "clear",
     },
 })
