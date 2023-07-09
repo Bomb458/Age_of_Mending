@@ -43,7 +43,7 @@ function pmb_inventory.player.set_size(width, height)
   inv.height = height
 end
 
-function pmb_inventory.player.get_formspec(offset, size)
+local function get_formspec(offset, size)
   if offset==nil then offset = {x=0,y=0} end
   if size==nil then size = {x=13,y=5} end
   return (
@@ -57,6 +57,7 @@ function pmb_inventory.player.get_formspec(offset, size)
     "background["..(offset.x-0.5)..","..(offset.y-0.5)..";"..(size.x)..","..(size.y)..";pmb_inv_bg.png^[opacity:200]"
   )
 end
+pmb_inventory.player.get_formspec = get_formspec
 
 function pmb_inventory.player.get_armor(o)
   return (
@@ -81,12 +82,15 @@ function pmb_inventory.player.get_accessories(o)
   )
 end
 
-function pmb_inventory.player.get_craft_menu(player, method)
+local function get_craft_menu(player, method)
   return (
     "size[24.00,12.0]"..
     pmb_inventory.tcraft_get_formspec(player, method)..
     pmb_inventory.player.get_formspec({x=o_.x+0,y=o_.y+-0.0}))
 end
+pmb_inventory.player.get_craft_menu = get_craft_menu
+
+pmb_inventory.player.get_craft_menu = pmb_inventory.player.get_craft_menu
 
 local pl = {}
 local _t = 0.1
@@ -107,3 +111,22 @@ end)
 minetest.register_on_joinplayer(function(player, last_login)
   player:set_inventory_formspec(pmb_inventory.player.get_craft_menu(player, "normal"))
 end)
+
+
+-- represents the inventory WITH the crafting menu
+function pmb_inventory.player.set_craft_menu_builder(funcref)
+  pmb_inventory.player.get_craft_menu = funcref
+end
+-- represents the inventory WITH the crafting menu
+function pmb_inventory.player.unset_craft_menu_builder(funcref)
+  pmb_inventory.player.get_craft_menu = get_craft_menu
+end
+
+-- represents the inventory without the crafting menu
+function pmb_inventory.player.set_inventory_menu_builder(funcref)
+  pmb_inventory.player.get_formspec = funcref
+end
+-- represents the inventory without the crafting menu
+function pmb_inventory.player.unset_inventory_menu_builder(funcref)
+  pmb_inventory.player.get_formspec = get_formspec
+end
