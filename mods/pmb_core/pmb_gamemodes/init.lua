@@ -204,6 +204,16 @@ function pmb_gamemodes.player_has_tag(player, tag)
     return (gamemode_tags[gm] or {})[tag]
 end
 
+-- returns a list with gamemode = index list of players
+function pmb_gamemodes.get_all_player_gamemodes()
+    local ret = {}
+    for name, data in pairs(pl) do
+        if not ret[data.gamemode] then ret[data.gamemode] = {} end
+        ret[data.gamemode][#ret[data.gamemode]+1] = name
+    end
+    return ret
+end
+
 function pmb_gamemodes.get_gamemode_tags(gamemode)
     return gamemode_tags[gamemode] or {}
 end
