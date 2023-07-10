@@ -17,6 +17,7 @@ for i = 1, 14 do
         pointable = false,
         walkable = false,
         buildable_to = true,
+        sunlight_propagates = true,
         drop = "",
         light_source = i,
         on_timer = delme,
