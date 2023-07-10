@@ -68,7 +68,7 @@ function world_storage.load(domain)
         Set a key with this domain in order to start tracking again")
         -- remove it from the list too
         world_storage.domain_list[domain] = nil
-        world_storage.set("world_storage", "domain_list", world_storage.domain_list, {timeout = 1})
+        world_storage.set("world_storage", "domain_list", world_storage.domain_list)
     end
 end
 
@@ -91,7 +91,7 @@ function world_storage.set(domain, key, val)
     if not world_storage.domain[domain] then
         world_storage.domain[domain] = {}
         world_storage.domain_list[domain] = true
-        world_storage.set("world_storage", "domain_list", world_storage.domain_list, {timeout = 1})
+        world_storage.set("world_storage", "domain_list", world_storage.domain_list)
     end
 
     -- don't increase the time
@@ -104,6 +104,11 @@ function world_storage.set(domain, key, val)
     world_storage.domain[domain][key] = val
 end
 
+function world_storage.set_timeout(domain, timeout)
+    if not world_storage.domain[domain] then return end
+    world_storage.domain[domain].time = timeout
+    world_storage.domain[domain].refresh_time = timeout
+end
 
 world_storage.load("world_storage")
 world_storage.domain_list = world_storage.get("world_storage", "domain_list") or {}
