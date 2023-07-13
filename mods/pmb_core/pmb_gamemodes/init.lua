@@ -203,20 +203,21 @@ function pmb_gamemodes.set_gamemode(player, gamemode)
     -- VERY important to prevent destroying entire inventories
     if pl[name].gamemode == gamemode then return end
 
-    pmb_gamemodes.end_gamemode(pl[name].gamemode, player)
     handle_inventory_replacement(player, pl[name].gamemode, true)
+    pmb_gamemodes.end_gamemode(pl[name].gamemode, player)
     handle_stat_replacement(player, pl[name].gamemode, true)
 
     pl[name].gamemode = gamemode
 
-    pmb_gamemodes.start_gamemode(gamemode, player)
     handle_inventory_replacement(player, gamemode, false)
+    pmb_gamemodes.start_gamemode(gamemode, player)
     handle_stat_replacement(player, gamemode, false)
 
     save_player(name)
 end
 
 function pmb_gamemodes.get_gamemode(player)
+    if not player then return end
     local name = player:get_player_name()
     check_player(name)
     return pl[name].gamemode
