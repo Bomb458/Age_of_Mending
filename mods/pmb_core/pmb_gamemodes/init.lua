@@ -257,6 +257,7 @@ end)
 
 function pmb_gamemodes.player_has_tag(player, tag)
     local name = player:get_player_name()
+    check_player(name)
     local gm = pl[name].gamemode
     return (gamemode_tags[gm] or {})[tag]
 end
