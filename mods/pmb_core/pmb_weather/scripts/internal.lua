@@ -11,7 +11,7 @@ local new_meta = function() return {
 } end
 
 local wbiome = {
-    default = "clear"
+    default = "none"
 }
 
 local chance_total = 0
@@ -209,12 +209,12 @@ end
 
 local function propagate_biomes()
     for biome_name, old_weather_name in pairs(wbiome) do
-        if (#current_def.biomes == 0) or (table.indexof(current_def.biomes, biome_name) > 0) then
+        if (#current_def.biomes == 0 and biome_name ~= "default") or (table.indexof(current_def.biomes, biome_name) > 0) then
             wbiome[biome_name] = current_weather_instance.name
         else
             for k, fallback in pairs(current_def.fallbacks) do
                 local fallback_def = regw[fallback]
-                if fallback_def and (#fallback_def.biomes == 0) or (table.indexof(fallback_def.biomes, biome_name) > 0) then
+                if fallback_def and (#fallback_def.biomes == 0 and biome_name ~= "default") or (table.indexof(fallback_def.biomes, biome_name) > 0) then
                     wbiome[biome_name] = fallback
                     break
                 end
@@ -281,6 +281,22 @@ function pmb_weather.register_weather(name, def)
     chance_total = chance_total + def.chance
     regw[name] = def
 end
+
+pmb_weather.register_weather("none", {
+    biomes = {"default"},
+    chance = 0,
+    min_duration = 1200,
+    max_duration = 1200,
+    on_enter_weather = function(player, meta, from_weather)
+    end,
+    on_leave_weather = function(player, meta, to_weather)
+    end,
+    on_step = function(player, dtime, meta)
+    end,
+    fallbacks = {
+        "clear"
+    },
+})
 
 pmb_weather.register_weather("clear", {
     biomes = {},
