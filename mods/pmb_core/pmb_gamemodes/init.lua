@@ -4,12 +4,10 @@ local S = minetest.get_translator(mod_name)
 local save_path = minetest.get_worldpath()
 
 pmb_gamemodes = {}
-local pl = {} --world_storage.get("pmb_gamemodes", "playerdata") or {}
-world_storage.set("pmb_gamemodes", "playerdata", pl)
-world_storage.set_timeout("pmb_gamemodes", 20)
+local pl = {}
 
 if true then
-    local folder_path = save_path..DIR_DELIM.."pmb_world_storage"..DIR_DELIM.."pmb_gamemodes"
+    local folder_path = save_path..DIR_DELIM.."pmb_gamemodes"
     minetest.mkdir(folder_path)
 end
 
@@ -18,41 +16,59 @@ local _on_end = {}
 
 local gamemode_tags = {}
 
-
 local function player_filename(playername)
     local sha1 = minetest.sha1(playername)
     sha1 = string.sub(sha1, 1, 12)
-    return "pmb_gamemodes"..DIR_DELIM..sha1
+    return sha1
 end
 
-local function check_player(playername)
-    repeat
-        if pl[playername] then
-            break
-        end
+local function save_player(name)
+    local file_path = save_path..DIR_DELIM.."pmb_gamemodes"..DIR_DELIM..player_filename(name)..".txt"
+    local file = io.open(file_path, "w")
+    if not file then return end
 
-        -- store each player's data in its own file because otherwise it could get really nasty
-        local filename = player_filename(playername)
-        -- minetest.log(filename)
+    file:write(minetest.serialize(pl[name]))
+    file:close()
+end
 
-        local saved = world_storage.get(filename, "data")
-        if saved then
-            pl[playername] = saved
-            break
-        end
+local function load_player(name)
+    local file_path = save_path..DIR_DELIM.."pmb_gamemodes"..DIR_DELIM..player_filename(name)..".txt"
+    local file = io.open(file_path, "r")
+    if not file then return end
 
-        pl[playername] = {
-            gamemode = "survival",
-            inv = {--[[
-                survival = { -- example
-                    outside={}, -- what you had before this gamemode
-                    inside={}, -- what you had inside this gamemode
-                },]]
-            },
-        }
-        world_storage.set(filename, "data", pl[playername])
-        world_storage.save(filename)
-    until true
+    local data = minetest.deserialize(file:read("a"))
+    file:close()
+
+    if not data then minetest.log("no saved data") return end
+
+    pl[name] = data
+    return true
+end
+
+local function check_player(name)
+    if pl[name] then
+        return true
+    end
+
+    local saved = load_player(name)
+    if saved then
+        if not pl[name].stats then pl[name].stats = {} end
+        return true
+    end
+
+    -- nothing saved so give a blank slate
+    pl[name] = {
+        gamemode = "survival",
+        inv = {--[[
+            survival = { -- example
+                outside={}, -- what you had before this gamemode
+                inside={}, -- what you had inside this gamemode
+            },]]
+        },
+        stats = {},
+    }
+    save_player(name)
+    return false
 end
 
 function pmb_gamemodes.register_on_start_gamemode(gamemode, func)
@@ -124,6 +140,17 @@ local function load_inventory(player, invobj)
     end
 end
 
+local function get_stats(player)
+    return {
+        hp = player:get_hp(),
+    }
+end
+
+local function load_stats(player, data)
+    if not data then data = {} end
+    player:set_hp(data.hp or 20, "gamemode")
+end
+
 local function handle_inventory_replacement(player, gamemode, is_leaving_this_gamemode)
     local tags_for_gm = gamemode_tags[gamemode]
     if (not tags_for_gm) or (not tags_for_gm.replace_inventory) then return end
@@ -148,6 +175,28 @@ local function handle_inventory_replacement(player, gamemode, is_leaving_this_ga
     end
 end
 
+local function handle_stat_replacement(player, gamemode, is_leaving_this_gamemode)
+    local tags_for_gm = gamemode_tags[gamemode]
+    if (not tags_for_gm) or (not tags_for_gm.replace_stats) then return end
+    local name = player:get_player_name()
+
+    if not pl[name].stats[gamemode] then
+        pl[name].stats[gamemode] = {}
+    end
+
+    if is_leaving_this_gamemode then
+        pl[name].stats[gamemode].inside = get_stats(player)
+        load_stats(player, pl[name].stats[gamemode].outside)
+    elseif (not is_leaving_this_gamemode) then
+        pl[name].stats[gamemode].outside = get_stats(player)
+        if tags_for_gm.persistent_inside_stats then
+            load_stats(player, pl[name].stats[gamemode].inside)
+        else
+            load_stats(player, {})
+        end
+    end
+end
+
 function pmb_gamemodes.set_gamemode(player, gamemode)
     local name = player:get_player_name()
 
@@ -156,35 +205,37 @@ function pmb_gamemodes.set_gamemode(player, gamemode)
 
     pmb_gamemodes.end_gamemode(pl[name].gamemode, player)
     handle_inventory_replacement(player, pl[name].gamemode, true)
+    handle_stat_replacement(player, pl[name].gamemode, true)
+
     pl[name].gamemode = gamemode
+
     pmb_gamemodes.start_gamemode(gamemode, player)
     handle_inventory_replacement(player, gamemode, false)
-    local filename = player_filename(name)
-    world_storage.set(filename, "data", pl[name])
-    world_storage.save(filename) -- you REALLY don't want to have the server crash just after setting gamemode
-end
-function pmb_gamemodes.get_gamemode(player)
-    local name = player:get_player_name()
-    return pl[name].gamemode
+    handle_stat_replacement(player, gamemode, false)
+
+    save_player(name)
 end
 
-local function sha1_exists(name)
-    return world_storage.get(player_filename(name), "data") ~= nil
+function pmb_gamemodes.get_gamemode(player)
+    local name = player:get_player_name()
+    check_player(name)
+    return pl[name].gamemode
 end
 
 minetest.register_on_joinplayer(function(player, last_login)
     local name = player:get_player_name()
 
-    if (not last_login) and sha1_exists(name) then
-        minetest.kick_player(name, "Someone has already connected with the cryptographic signature of your name. Choose another name!\
+    if (not last_login) and load_player(name) then
+        minetest.kick_player(name, "Someone has already registered with the cryptographic signature of your name. Choose another name!\
             \nThis is hilariously unlikely, but I guess you're just super lucky.")
         minetest.remove_player(name)
         minetest.remove_player_auth(name)
     end
+
     check_player(name)
 
     -- delay because other functions will be using register_on_joinplayer
-    minetest.after(0.01, function ()
+    minetest.after(0.1, function ()
         pmb_gamemodes.start_gamemode(pl[name].gamemode, player)
     end)
 
@@ -197,6 +248,12 @@ minetest.register_on_joinplayer(function(player, last_login)
     -- end)
 end)
 
+-- don't OOM if 1000 players join over a week of uptime
+minetest.register_on_leaveplayer(function(player, timed_out)
+    local name = player:get_player_name()
+    save_player(name)
+    pl[name] = nil
+end)
 
 function pmb_gamemodes.player_has_tag(player, tag)
     local name = player:get_player_name()
@@ -242,6 +299,7 @@ pmb_gamemodes.add_gamemode_tags("deathmatch", {
     inventory = true,
     replace_inventory = true,
     persistent_inside_inventory = true,
+    replace_stats = true,
     -- crafting = false,
     damage = true,
     visible_to_mobs = true,
