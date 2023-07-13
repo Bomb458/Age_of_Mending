@@ -20,7 +20,7 @@ local perlin = {
         np = {
             offset = 0.5,
             scale = 0.5,
-            spread = {x = 16, y = 4, z = 16},
+            spread = {x = 5, y = 4, z = 5},
             seed = 67549 + minetest.get_mapgen_setting("seed"),
             octaves = 2,
             persist = 0.1,
@@ -34,7 +34,7 @@ local perlin = {
         np = {
             offset = -0.0,
             scale = 1.0,
-            spread = {x = 8, y = 8, z = 8},
+            spread = {x = 8, y = 6, z = 8},
             seed = 7657 + minetest.get_mapgen_setting("seed"),
             octaves = 2,
             persist = 0.1,
@@ -71,6 +71,28 @@ local perlin = {
         perlin = nil,
         data = {},
     },
+    nmill = {
+        name = "nmill",
+        np = {
+            offset = 0.0,
+            scale = 1.0,
+            spread = {x = 1, y = 1, z = 1},
+            seed = 8757 + minetest.get_mapgen_setting("seed"),
+            octaves = 1,
+            persist = 0.0,
+            lacunarity = 1.0,
+        },
+        perlin = nil,
+        data = {},
+    },
+}
+
+local decorations = {
+    "tree_oak_0",
+    "tree_oak_1",
+    "tree_oak_2",
+    "tree_oak_small_0",
+    "tree_oak_small_1",
 }
 
 
@@ -95,6 +117,7 @@ function gm_windmills.generate_islands(seed)
         dirt = minetest.get_content_id("pmb_soil:dirt"),
         grass = minetest.get_content_id("pmb_soil:grass"),
         barrier = minetest.get_content_id("pmb_util:barrier"),
+        lamp = minetest.get_content_id("pmb_stone:stone_brick_lamp"),
     }
 
     local permapdims3d = {
@@ -111,6 +134,7 @@ function gm_windmills.generate_islands(seed)
     end
 
     local schems_to_place = {}
+    -- local mills_to_place = {}
 
     local _size = vector.subtract(gm_windmills.maxp, gm_windmills.minp)
     for z=1, _size.z do
@@ -136,6 +160,7 @@ function gm_windmills.generate_islands(seed)
             local nv1 = perlin.np1.data3d[z][y][x] or 0
             local nv2 = perlin.np2.data3d[z][y][x] or 0
             local nvgrass = perlin.ngrass.data3d[z][y][x] or 0
+            local nvmill = perlin.nmill.data3d[z][y][x] or 0
 
             local total_nv = (nv1 + nv2) * d
 
@@ -150,7 +175,7 @@ function gm_windmills.generate_islands(seed)
                 if since_air <= 1 then
                     data[vi] = cid.grass
 
-                    if nvgrass > 0.19 then
+                    if nvgrass > 0.195 then
                         schems_to_place[#schems_to_place+1] = absp
                     end
                     break
@@ -167,9 +192,40 @@ function gm_windmills.generate_islands(seed)
     end
 
     vm:set_data(data)
+
+    if not perlin.ngrass.perlin_direct then
+        perlin.ngrass.perlin_direct = PerlinNoise(perlin.ngrass.np)
+    end
+    if not perlin.nmill.perlin_direct then
+        perlin.nmill.perlin_direct = PerlinNoise(perlin.nmill.np)
+    end
     for i, pos in pairs(schems_to_place) do
-        local nv = perlin.ngrass.perlin:get_3d(pos) % 1
-        minetest.place_schematic_on_vmanip(vm, pos, sch("tree_oak_1"), "random", nil, false, "place_center_x, place_center_z")
+        local nv = perlin.ngrass.perlin_direct:get_3d(pos) % 1
+        local variant = math.ceil(nv * #decorations)
+        local name = decorations[variant]
+        if name then
+            minetest.place_schematic_on_vmanip(vm, pos, sch(name), "random", nil, false, "place_center_x, place_center_z")
+        end
+    end
+    local rot = math.random() * math.pi * 2
+    for i = 1, 3 do
+        local o = gm_windmills.game_origin
+        local yaw = (math.pi * 2 / 3) * (i-1)
+        local dir = minetest.yaw_to_dir(yaw)
+        local nvmill1 = perlin.ngrass.perlin_direct:get_3d({x=i,y=0,z=0}) % 1
+        local pos = vector.add(o, vector.multiply(dir, 20 * (nvmill1 + 0.3)))
+        local nvmill2 = perlin.ngrass.perlin_direct:get_3d(pos) % 1
+        pos.y = pos.y + nvmill2 * 9 - 16
+        pos.x = pos.x + nvmill2 * -8 + 4
+        pos.z = pos.z + nvmill2 *  8 - 4
+
+        pos = vector.round(pos)
+
+        minetest.place_schematic_on_vmanip(vm, pos, gm_windmills.sch("gm_windmills_"..math.random(1,3)), "random", nil, true, "place_center_x, place_center_z")
+        pos.y = pos.y + 16
+        minetest.place_schematic_on_vmanip(vm, pos, gm_windmills.sch("gm_windmills_windmill"), "random", nil, true, nil)
+        local obj = minetest.add_entity(pos, "gm_windmills:windmill_head_ENTITY")
+        obj:set_rotation(vector.new(0, rot, 0))
     end
     vm:write_to_map()
 end
@@ -183,7 +239,7 @@ function gm_windmills.on_generate_block(blockpos, action, calls_remaining, param
 end
 
 function gm_windmills.regenerate(seed, callback)
-    minetest.log("regenerating")
+    minetest.log("action", "regenerating for gm_windmills")
     callback_on_complete = callback
     minetest.delete_area(gm_windmills.minp, gm_windmills.maxp)
     minetest.emerge_area(gm_windmills.minp, gm_windmills.maxp, gm_windmills.on_generate_block, {seed=seed})

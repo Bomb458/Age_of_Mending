@@ -5,8 +5,9 @@ local active_players = {}
 pmb_gamemodes.add_gamemode_tags("gm_windmills", {
     inventory = true,
     replace_inventory = true,
-    persistent_inside_inventory = true,
-    -- crafting = false,
+    persistent_inside_inventory = false,
+    replace_stats = true,
+    crafting = true,
     damage = true,
     visible_to_mobs = true,
 })
@@ -71,6 +72,7 @@ function gm_windmills.move_player_to_outside_gamemode(player)
     pl[name] = nil
     active_players[player] = nil
     world_storage.set("gm_windmills", "playerdata", pl)
+    world_storage.save("gm_windmills")
 end
 
 function gm_windmills.move_player_to_start(name)
@@ -112,6 +114,7 @@ end
 function gm_windmills.progress_game_state()
     if gm_windmills.gamestate == "waiting" then
         gm_windmills.gamestate = "generating"
+        minetest.delete_area(gm_windmills.minp, gm_windmills.maxp)
         gm_windmills.regenerate(math.random(30000), gm_windmills.progress_game_state)
     elseif gm_windmills.gamestate == "generating" then
         gm_windmills.gamestate = "lobby"
@@ -125,12 +128,15 @@ function gm_windmills.progress_game_state()
     check_has_players()
 end
 
+
+
 pmb_util.formspec_actions.register_on_form_fields("gm_windmills:confirm_start", function(player, formname, fields)
     if fields and fields.start then
         local name = player:get_player_name()
         pl[name] = {}
         active_players[player] = {}
         world_storage.set("gm_windmills", "playerdata", pl)
+        world_storage.save("gm_windmills")
 
         minetest.chat_send_player(name, "Joining...")
         if gm_windmills.gamestate == "waiting" then
@@ -156,15 +162,31 @@ pmb_util.formspec_actions.register_on_form_fields("gm_windmills:end_of_game", fu
     end
 end)
 
+
+
 minetest.register_on_joinplayer(function(player, last_login)
-    -- gm_windmills.request_joinplayer(player)
+
+    if pmb_gamemodes.get_gamemode(player) == "gm_windmills" then
+        gm_windmills.move_player_to_outside_gamemode(player)
+        check_has_players()
+        return
+    end
+
     local name = player:get_player_name()
     if pl[name] then
         gm_windmills.move_player_to_outside_gamemode(player)
         check_has_players()
     end
 end)
+
 minetest.register_on_respawnplayer(function(player, reason)
+
+    if pmb_gamemodes.get_gamemode(player) == "gm_windmills" then
+        gm_windmills.move_player_to_outside_gamemode(player)
+        check_has_players()
+        return true
+    end
+
     local name = player:get_player_name()
     if pl[name] then
         gm_windmills.move_player_to_outside_gamemode(player)
@@ -194,3 +216,38 @@ minetest.register_chatcommand("windmills", {
     end
 })
 
+local function sqdist(p, o)
+    return (
+        (o.x - p.x) ^ 2 +
+        (o.y - p.y) ^ 2 +
+        (o.z - p.z) ^ 2
+    )
+end
+
+-- minetest.register_globalstep(function(dtime)
+--     for name, def in pairs(pl) do
+--         repeat
+--             local player = minetest.get_player_by_name(name)
+--             if pmb_gamemodes.get_gamemode(player) == "gm_windmills" then break end
+--             if not player then break end
+--             local pos = player:get_pos()
+--             local dist = sqdist(pos, gm_windmills.game_origin)
+--             if dist < 100 * 100 then
+                
+--             end
+--         until true
+--     end
+-- end)
+
+pmb_gamemodes.register_on_start_gamemode("gm_windmills", function(player)
+    player:set_clouds({
+        height = gm_windmills.game_origin.y - 40,
+        thickness = 20,
+        color = "#ffffffaa",
+        speed = {x=6, z=4}
+    })
+end)
+
+pmb_gamemodes.register_on_end_gamemode("gm_windmills", function(player)
+    player:set_clouds()
+end)
