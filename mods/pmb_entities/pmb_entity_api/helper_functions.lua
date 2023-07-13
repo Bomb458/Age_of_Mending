@@ -62,17 +62,43 @@ local function angleLerp(a0, a1, t)
     return a0 + shortAngleDist(a0, a1) * t
 end
 
-function pmb_entity_api.rotate_to_target(self, amount)
+local function dir_to_pitch(dir)
+    ---@diagnostic disable-next-line: deprecated
+    return math.atan2(dir.y, math.sqrt(dir.x * dir.x + dir.z * dir.z))
+end
+
+local function dir_to_yaw(dir)
+---@diagnostic disable-next-line: deprecated
+    return -math.atan2(dir.x, dir.z)-- + math.pi * 0.5
+end
+
+local function dir_to_rotation(dir)
+    return vector.new(
+        dir_to_pitch(dir),
+        dir_to_yaw(dir),
+        0
+    )
+end
+
+function pmb_entity_api.rotate_to_target(self, amount, do_vertical)
     if not self._pmb_target then return false end
     local pos = self.object:get_pos()
     local tpos = self._pmb_target:get_pos()
     if not tpos then return false end
+
     local dir = vector.direction(pos, tpos)
-    local yaw = minetest.dir_to_yaw(dir)
+    local from_rot = self.object:get_rotation()
+    local to_rot = dir_to_rotation(dir)
     if amount ~= 1 then
-        yaw = angleLerp(self.object:get_yaw(), yaw, amount)
+        to_rot.y = angleLerp(from_rot.y, to_rot.y, amount)
     end
-    self.object:set_yaw(yaw)
+    if do_vertical then
+        to_rot.x = angleLerp(from_rot.x, to_rot.x, amount)
+    else
+        to_rot.x = from_rot.x
+    end
+
+    self.object:set_rotation(to_rot)
 end
 
 function pmb_entity_api.path_reachable(self)
