@@ -20,6 +20,9 @@ minetest.register_node('gm_windmills:windmill', {
         local obj = minetest.add_entity(pos, "gm_windmills:windmill_head_ENTITY")
         -- local ent = obj:get_luaentity()
     end,
+    _pmb_on_explode = function(pos)
+        gm_windmills.on_windmill_destroyed(pos)
+    end,
 })
 
 
@@ -40,6 +43,7 @@ minetest.register_entity("gm_windmills:windmill_head_ENTITY", {
             -csize, -csize/4, -csize, csize, csize/4, csize,
         },
     },
+    _name = "gm_windmills:windmill_head_ENTITY",
     on_step = function(self, dtime)
         local node = minetest.get_node(self.object:get_pos())
         if node.name ~= "gm_windmills:windmill" then

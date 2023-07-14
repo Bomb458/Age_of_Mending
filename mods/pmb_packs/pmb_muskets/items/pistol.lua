@@ -154,7 +154,7 @@ pmb_muskets.register_musket_reloader({
     loaded = "pmb_muskets:pistol_loaded",
     on_load = on_load,
     on_step = nil,
-    require_wield = true,
+    require_wield = false,
     sneak_boost = 1,
     sprint_boost = 1,
     auto_reload = true,

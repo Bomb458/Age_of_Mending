@@ -1,6 +1,7 @@
 
 local pl = world_storage.get("gm_windmills", "playerdata") or {}
 local active_players = {}
+local num_players = 0
 
 pmb_gamemodes.add_gamemode_tags("gm_windmills", {
     inventory = true,
@@ -11,6 +12,8 @@ pmb_gamemodes.add_gamemode_tags("gm_windmills", {
     damage = true,
     visible_to_mobs = true,
 })
+
+gm_windmills.until_next_state = 30
 
 local formspec_get = {
     ["confirm_start"] = function(player)
@@ -47,22 +50,55 @@ function gm_windmills.request_leaveplayer(player)
     local name = player:get_player_name()
     minetest.show_formspec(name, "gm_windmills:confirm_leave", formspec_get.confirm_leave(player))
 end
+function gm_windmills.to_end_of_game()
+    for i, player in ipairs(minetest.get_connected_players()) do
+        local name = player:get_player_name()
+        minetest.show_formspec(name, "gm_windmills:end_of_game", formspec_get.confirm_leave(player))
+    end
+end
+
+local function clear_obj()
+    for i, obj in ipairs(minetest.get_objects_in_area(gm_windmills.extra_minp, gm_windmills.extra_maxp)) do
+    repeat
+        if minetest.is_player(obj) then break end
+        local ent = obj:get_luaentity()
+        if ent and ent.name == "gm_windmills:windmill_head_ENTITY" then break end
+
+        obj:remove()
+    until true
+    end
+end
+
+local function clear_fallen()
+    local above_floor_maxp = vector.copy(gm_windmills.extra_maxp)
+    above_floor_maxp.y = gm_windmills.minp.y + 4
+
+    for i, obj in ipairs(minetest.get_objects_in_area(gm_windmills.extra_minp, above_floor_maxp)) do
+    repeat
+        if minetest.is_player(obj) then break end
+        local ent = obj:get_luaentity()
+        if not ent then break end
+
+        if ent.name ~= "__builtin:item" then return end
+
+        obj:remove()
+    until true
+    end
+end
 
 function gm_windmills.move_player_to_outside_gamemode(player)
     local name = player:get_player_name()
     repeat
-        if not pl[name] then
+        if pl[name] and pl[name].outside_pos then
+            player:set_pos(pl[name].outside_pos)
+            pmb_statusfx.apply_status(player, "featherfalling", 3)
+            break
+        else
             minetest.chat_send_player(name, "Uhoh, there's a problem. We don't have your starting position, so when leaving\
             this gamemode, you're likely to end up somewhere unsafe. Good luck!")
             player:set_pos(vector.new(0, 40, 0))
             -- pmb_gamemodes.set_gamemode(player, "survival")
-            pmb_statusfx.apply_status(player, "featherfalling", 30)
-            break
-        end
-
-        if pl[name] and pl[name].outside_pos then
-            player:set_pos(pl[name].outside_pos)
-            pmb_statusfx.apply_status(player, "featherfalling", 3)
+            pmb_statusfx.apply_status(player, "featherfalling", 10)
             break
         end
     until true
@@ -102,38 +138,71 @@ end
 
 local function check_has_players()
     local has_players = false
+    num_players = 0
     for player, info in pairs(active_players) do
         has_players = true
-        break
+        num_players = num_players + 1
     end
     if not has_players then
         gm_windmills.gamestate = "waiting"
     end
 end
 
+function gm_windmills.on_windmill_destroyed(pos)
+    gm_windmills.windmill_count = gm_windmills.windmill_count - 1
+    if gm_windmills.windmill_count <= 0 then
+        gm_windmills.gamestate = "end_of_game"
+        gm_windmills.to_end_of_game()
+    end
+end
+
 function gm_windmills.progress_game_state()
     if gm_windmills.gamestate == "waiting" then
         gm_windmills.gamestate = "generating"
+        gm_windmills.windmill_count = 3
         minetest.delete_area(gm_windmills.minp, gm_windmills.maxp)
         gm_windmills.regenerate(math.random(30000), gm_windmills.progress_game_state)
+        gm_windmills.until_next_state = 5
     elseif gm_windmills.gamestate == "generating" then
         gm_windmills.gamestate = "lobby"
         gm_windmills.move_all_players_to_start()
+        gm_windmills.until_next_state = 10
+        clear_obj()
     elseif gm_windmills.gamestate == "lobby" then
         gm_windmills.gamestate = "active"
+        gm_windmills.until_next_state = 600
+
+        minetest.sound_play("gm_windmills_start_horn", {
+            gain = 1,
+            pos = gm_windmills.game_origin,
+            max_hear_distance = 100,
+        })
     elseif gm_windmills.gamestate == "active" then
         gm_windmills.gamestate = "end_of_game"
+        gm_windmills.to_end_of_game()
+        gm_windmills.until_next_state = 30
+    elseif gm_windmills.gamestate == "end_of_game" then
+        gm_windmills.gamestate = "waiting"
+        clear_obj()
+        for player, i in pairs(active_players) do
+            gm_windmills.move_player_to_outside_gamemode(player)
+        end
+        gm_windmills.until_next_state = 0
+    end
+
+    for player, def in pairs(active_players) do
+        minetest.log(gm_windmills.gamestate)
     end
 
     check_has_players()
 end
 
-
-
 pmb_util.formspec_actions.register_on_form_fields("gm_windmills:confirm_start", function(player, formname, fields)
     if fields and fields.start then
+        minetest.close_formspec(player:get_player_name(), formname)
+
         local name = player:get_player_name()
-        pl[name] = {}
+        pl[name] = {outside_pos=player:get_pos()}
         active_players[player] = {}
         world_storage.set("gm_windmills", "playerdata", pl)
         world_storage.save("gm_windmills")
@@ -142,7 +211,6 @@ pmb_util.formspec_actions.register_on_form_fields("gm_windmills:confirm_start", 
         if gm_windmills.gamestate == "waiting" then
             gm_windmills.progress_game_state()
         end
-        minetest.close_formspec(player:get_player_name(), formname)
     end
 end)
 
@@ -155,7 +223,7 @@ pmb_util.formspec_actions.register_on_form_fields("gm_windmills:confirm_leave", 
 end)
 
 pmb_util.formspec_actions.register_on_form_fields("gm_windmills:end_of_game", function(player, formname, fields)
-    if fields and fields.leave then
+    if fields and fields.leave or fields.quit then
         gm_windmills.move_player_to_outside_gamemode(player)
         minetest.close_formspec(player:get_player_name(), formname)
         check_has_players()
@@ -224,30 +292,93 @@ local function sqdist(p, o)
     )
 end
 
--- minetest.register_globalstep(function(dtime)
---     for name, def in pairs(pl) do
---         repeat
---             local player = minetest.get_player_by_name(name)
---             if pmb_gamemodes.get_gamemode(player) == "gm_windmills" then break end
---             if not player then break end
---             local pos = player:get_pos()
---             local dist = sqdist(pos, gm_windmills.game_origin)
---             if dist < 100 * 100 then
-                
---             end
---         until true
---     end
--- end)
+local t = 1
+local game_time = 0
+local next_spawn = 0
+minetest.register_globalstep(function(dtime)
+    if t > 0 then t = t - dtime return end t = 1
+    if gm_windmills.gamestate ~= "waiting" and gm_windmills.until_next_state > 0 then
+        gm_windmills.until_next_state = gm_windmills.until_next_state - 1
+        if gm_windmills.until_next_state <= 0 then
+            gm_windmills.progress_game_state()
+        end
+    end
+
+    game_time = game_time + 1
+
+    if gm_windmills.gamestate == "active" then
+        -- make sure there are still players, and also get the count
+        check_has_players()
+
+        -- spawn a wave
+        if gm_windmills.gamestate == "active"
+        and game_time > next_spawn then
+            next_spawn = game_time + math.random(10, 15)
+            local dir = vector.normalize(vector.new(
+                math.random() - 0.5,
+                math.random() * 0.6 - 0.3,
+                math.random() - 0.5
+            ))
+            local dist = 80
+            local pos = vector.add(gm_windmills.game_origin, vector.multiply(dir, dist))
+
+            minetest.sound_play("gm_windmills_start_horn", {
+                gain = 1,
+                pos = pos,
+                max_hear_distance = 200,
+                pitch = 0.8
+            })
+
+            -- spawn more if more players
+            for i=1, math.random(1, 2 * num_players + game_time * 0.01) do
+                local p = vector.offset(pos,
+                    (math.random()*2-0.5) * 10,
+                    (math.random()*2-0.5) * 10,
+                    (math.random()*2-0.5) * 10
+                )
+                local obj = minetest.add_entity(p, "gm_windmills:rockethead_ENTITY")
+            end
+        end
+
+        clear_fallen()
+    end
+end)
 
 pmb_gamemodes.register_on_start_gamemode("gm_windmills", function(player)
+    local name = player:get_player_name()
+    if not pl[name] then
+        gm_windmills.move_player_to_outside_gamemode(player)
+        check_has_players()
+    end
     player:set_clouds({
-        height = gm_windmills.game_origin.y - 40,
+        height = gm_windmills.game_origin.y - 90,
         thickness = 20,
         color = "#ffffffaa",
         speed = {x=6, z=4}
     })
+
+    local inv = player:get_inventory()
+    inv:add_item("main", ItemStack("pmb_muskets:rifle_loaded"))
+    inv:add_item("main", ItemStack("pmb_muskets:pistol_loaded"))
+    inv:add_item("main", ItemStack("pmb_muskets:pistol_loaded"))
+    inv:add_item("main", ItemStack("pmb_wood:oak_planks 80"))
 end)
 
 pmb_gamemodes.register_on_end_gamemode("gm_windmills", function(player)
     player:set_clouds()
 end)
+
+-- minetest.register_chatcommand("boom", {
+--     params = "",
+--     description = "",
+--     privs = { interact = 1 },
+--     func = function(name, param)
+--         local player = minetest.get_player_by_name(name)
+
+--         pmb_combat.explosions.explode(player:get_pos(), {
+--             radius = 4
+--         })
+
+--         return false, "no"
+--     end
+-- })

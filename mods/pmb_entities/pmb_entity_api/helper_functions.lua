@@ -80,15 +80,12 @@ local function dir_to_rotation(dir)
     )
 end
 
-function pmb_entity_api.rotate_to_target(self, amount, do_vertical)
-    if not self._pmb_target then return false end
+function pmb_entity_api.rotate_to_pos(self, to_pos, amount, do_vertical)
     local pos = self.object:get_pos()
-    local tpos = self._pmb_target:get_pos()
-    if not tpos then return false end
-
-    local dir = vector.direction(pos, tpos)
+    local dir = vector.direction(pos, to_pos)
     local from_rot = self.object:get_rotation()
     local to_rot = dir_to_rotation(dir)
+
     if amount ~= 1 then
         to_rot.y = angleLerp(from_rot.y, to_rot.y, amount)
     end
@@ -99,6 +96,14 @@ function pmb_entity_api.rotate_to_target(self, amount, do_vertical)
     end
 
     self.object:set_rotation(to_rot)
+end
+
+function pmb_entity_api.rotate_to_target(self, amount, do_vertical)
+    if not self._pmb_target then return false end
+    local pos = self.object:get_pos()
+    local tpos = self._pmb_target:get_pos()
+    if not tpos then return false end
+    pmb_entity_api.rotate_to_pos(self, tpos, amount, do_vertical)
 end
 
 function pmb_entity_api.path_reachable(self)

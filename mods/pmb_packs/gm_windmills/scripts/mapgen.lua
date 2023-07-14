@@ -34,7 +34,7 @@ local perlin = {
         np = {
             offset = -0.0,
             scale = 1.0,
-            spread = {x = 8, y = 6, z = 8},
+            spread = {x = 9, y = 9, z = 9},
             seed = 7657 + minetest.get_mapgen_setting("seed"),
             octaves = 2,
             persist = 0.1,
@@ -48,7 +48,7 @@ local perlin = {
         np = {
             offset = 0.2,
             scale = 0.8,
-            spread = {x = 4, y = 3, z = 4},
+            spread = {x = 4, y = 9, z = 4},
             seed = 7657 + minetest.get_mapgen_setting("seed"),
             octaves = 2,
             persist = 0.0,
@@ -110,7 +110,7 @@ function gm_windmills.generate_islands(seed)
     }
     local data = vm:get_data()
 
-    local dist_factor = 30*10
+    local dist_factor = 30*20
 
     local cid = {
         stone = minetest.get_content_id("pmb_stone:stone"),
@@ -154,7 +154,7 @@ function gm_windmills.generate_islands(seed)
 
             local d = math.max(math.min(dist_factor / (
                 (p.x - _size.x*0.5) * (p.x - _size.x*0.5) +
-                (p.y - _size.y*0.5) * (p.y - _size.y*0.5) * 10 +
+                (p.y - _size.y*0.5) * (p.y - _size.y*0.5) * 30 +
                 (p.z - _size.z*0.5) * (p.z - _size.z*0.5)), 1), 0)
 
             local nv1 = perlin.np1.data3d[z][y][x] or 0
@@ -164,7 +164,7 @@ function gm_windmills.generate_islands(seed)
 
             local total_nv = (nv1 + nv2) * d
 
-            if total_nv < 0.8 then
+            if total_nv < 0.9 then
                 since_air = 0
                 break
             end
@@ -208,14 +208,14 @@ function gm_windmills.generate_islands(seed)
         end
     end
     local rot = math.random() * math.pi * 2
-    for i = 1, 3 do
+    for i = 1, gm_windmills.windmill_count do
         local o = gm_windmills.game_origin
         local yaw = (math.pi * 2 / 3) * (i-1)
         local dir = minetest.yaw_to_dir(yaw)
         local nvmill1 = perlin.ngrass.perlin_direct:get_3d({x=i,y=0,z=0}) % 1
-        local pos = vector.add(o, vector.multiply(dir, 20 * (nvmill1 + 0.3)))
+        local pos = vector.add(o, vector.multiply(dir, 30 * (nvmill1 + 0.3)))
         local nvmill2 = perlin.ngrass.perlin_direct:get_3d(pos) % 1
-        pos.y = pos.y + nvmill2 * 9 - 16
+        pos.y = pos.y + nvmill2 * 4 - 12
         pos.x = pos.x + nvmill2 * -8 + 4
         pos.z = pos.z + nvmill2 *  8 - 4
 
