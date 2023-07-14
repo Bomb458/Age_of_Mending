@@ -156,7 +156,9 @@ function pmb_weather.on_player_step_weather(player, weatherdef, dtime)
 end
 
 minetest.register_on_leaveplayer(function(player, timed_out)
-    pmb_weather.on_player_leave_weather(player, regw[pl[player].weather])
+    if pl[player] then
+        pmb_weather.on_player_leave_weather(player, regw[pl[player].weather])
+    end
 end)
 
 local function shadow_intensity_interpolate(player, dtime)

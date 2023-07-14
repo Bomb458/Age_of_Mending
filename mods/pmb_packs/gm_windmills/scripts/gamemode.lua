@@ -42,21 +42,6 @@ local formspec_get = {
     end,
 }
 
-function gm_windmills.request_joinplayer(player)
-    local name = player:get_player_name()
-    minetest.show_formspec(name, "gm_windmills:confirm_start", formspec_get.confirm_start(player))
-end
-function gm_windmills.request_leaveplayer(player)
-    local name = player:get_player_name()
-    minetest.show_formspec(name, "gm_windmills:confirm_leave", formspec_get.confirm_leave(player))
-end
-function gm_windmills.to_end_of_game()
-    for i, player in ipairs(minetest.get_connected_players()) do
-        local name = player:get_player_name()
-        minetest.show_formspec(name, "gm_windmills:end_of_game", formspec_get.confirm_leave(player))
-    end
-end
-
 local function clear_obj()
     for i, obj in ipairs(minetest.get_objects_in_area(gm_windmills.extra_minp, gm_windmills.extra_maxp)) do
     repeat
@@ -83,6 +68,23 @@ local function clear_fallen()
 
         obj:remove()
     until true
+    end
+end
+
+function gm_windmills.request_joinplayer(player)
+    local name = player:get_player_name()
+    minetest.show_formspec(name, "gm_windmills:confirm_start", formspec_get.confirm_start(player))
+end
+function gm_windmills.request_leaveplayer(player)
+    local name = player:get_player_name()
+    minetest.show_formspec(name, "gm_windmills:confirm_leave", formspec_get.confirm_leave(player))
+end
+function gm_windmills.to_end_of_game()
+    clear_obj()
+    clear_fallen()
+    for i, player in ipairs(minetest.get_connected_players()) do
+        local name = player:get_player_name()
+        minetest.show_formspec(name, "gm_windmills:end_of_game", formspec_get.confirm_leave(player))
     end
 end
 
@@ -167,10 +169,15 @@ function gm_windmills.progress_game_state()
         gm_windmills.gamestate = "lobby"
         gm_windmills.move_all_players_to_start()
         gm_windmills.until_next_state = 10
+
+        minetest.load_area(gm_windmills.extra_minp, gm_windmills.extra_maxp)
         clear_obj()
     elseif gm_windmills.gamestate == "lobby" then
         gm_windmills.gamestate = "active"
         gm_windmills.until_next_state = 600
+
+        minetest.load_area(gm_windmills.extra_minp, gm_windmills.extra_maxp)
+        clear_obj()
 
         minetest.sound_play("gm_windmills_start_horn", {
             gain = 1,
@@ -210,6 +217,8 @@ pmb_util.formspec_actions.register_on_form_fields("gm_windmills:confirm_start", 
         minetest.chat_send_player(name, "Joining...")
         if gm_windmills.gamestate == "waiting" then
             gm_windmills.progress_game_state()
+        else
+            gm_windmills.move_player_to_start(name)
         end
     end
 end)
@@ -330,7 +339,7 @@ minetest.register_globalstep(function(dtime)
             })
 
             -- spawn more if more players
-            for i=1, math.random(1, 2 * num_players + game_time * 0.01) do
+            for i=1, math.random(1, 1 + 2 * num_players * 0.8 + game_time * 0.01) do
                 local p = vector.offset(pos,
                     (math.random()*2-0.5) * 10,
                     (math.random()*2-0.5) * 10,

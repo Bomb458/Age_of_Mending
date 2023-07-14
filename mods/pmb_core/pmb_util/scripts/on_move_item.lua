@@ -46,6 +46,7 @@ end
 minetest.register_on_joinplayer(function(iplayer, last_login)
     minetest.after(0.1, function(player)
     local inv = player:get_inventory()
+    if not inv then return end
     for listname, list in pairs(inv:get_lists()) do
         for i = 1, inv:get_size(listname) do
             local stack = inv:get_stack(listname, i)

@@ -32,16 +32,24 @@ local function save_player(name)
 end
 
 local function load_player(name)
+    -- error(player_filename(name))
     local file_path = save_path..DIR_DELIM.."pmb_gamemodes"..DIR_DELIM..player_filename(name)..".txt"
     local file = io.open(file_path, "r")
-    if not file then return end
+    if not file then
+        -- error("NO FILE")
+        return false end
 
-    local data = minetest.deserialize(file:read("a"))
+    local text = file:read("a")
+    local data = minetest.deserialize(text)
     file:close()
+    -- minetest.log(dump(data))
 
-    if not data then minetest.log("no saved data") return end
+    if (not data) or (text == "return nil") then
+        -- error("NO DATA")
+        minetest.log("no saved data") return false end
 
     pl[name] = data
+    -- error(dump(data))
     return true
 end
 
@@ -67,7 +75,7 @@ local function check_player(name)
         },
         stats = {},
     }
-    save_player(name)
+    -- save_player(name)
     return false
 end
 
@@ -226,18 +234,22 @@ end
 minetest.register_on_joinplayer(function(player, last_login)
     local name = player:get_player_name()
 
-    if (not last_login) and load_player(name) then
+    if load_player(name) and (not last_login) then
         minetest.kick_player(name, "Someone has already registered with the cryptographic signature of your name. Choose another name!\
             \nThis is hilariously unlikely, but I guess you're just super lucky.")
         minetest.remove_player(name)
         minetest.remove_player_auth(name)
+        minetest.log(player_filename(name))
+        return
     end
 
     check_player(name)
 
     -- delay because other functions will be using register_on_joinplayer
     minetest.after(0.1, function ()
-        pmb_gamemodes.start_gamemode(pl[name].gamemode, player)
+        if pl[name] then
+            pmb_gamemodes.start_gamemode(pl[name].gamemode, player)
+        end
     end)
 
     -- testing
@@ -252,8 +264,10 @@ end)
 -- don't OOM if 1000 players join over a week of uptime
 minetest.register_on_leaveplayer(function(player, timed_out)
     local name = player:get_player_name()
-    save_player(name)
-    pl[name] = nil
+    if pl[name] then
+        save_player(name)
+        pl[name] = nil
+    end
 end)
 
 function pmb_gamemodes.player_has_tag(player, tag)
