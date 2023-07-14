@@ -48,6 +48,7 @@ local function clear_obj()
         if minetest.is_player(obj) then break end
         local ent = obj:get_luaentity()
         if ent and ent.name == "gm_windmills:windmill_head_ENTITY" then break end
+        if ent._sound_burn then minetest.sound_stop(ent._sound_burn) end
 
         obj:remove()
     until true

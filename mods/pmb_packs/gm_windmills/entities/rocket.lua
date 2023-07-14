@@ -236,7 +236,6 @@ minetest.register_entity("gm_windmills:rockethead_ENTITY", {
             gain = 1,
             object = self.object,
             max_hear_distance = 50,
-            loop = true,
         })
     end,
     _sound_timer = 4,
@@ -313,6 +312,7 @@ minetest.register_entity("gm_windmills:rockethead_ENTITY", {
         particles(self)
     end,
     get_staticdata = function(self)
+        if self._sound_burn then minetest.sound_stop(self._sound_burn) end
         -- delete_particles(self)
         local data = {}
         for i, key in pairs(self._pmb_staticdata_load_list) do
