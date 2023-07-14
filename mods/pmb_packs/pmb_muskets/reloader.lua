@@ -21,7 +21,7 @@ function pmb_muskets.register_musket_reloader(param)
         end,
         on_change_from_item = function(player, itemstack)
             local r = pmb_muskets.get_reload_params(itemstack)
-            if r.movement_speed then playerphysics.remove_physics_factor(player, "speed", "pmb_muskets") end
+            playerphysics.remove_physics_factor(player, "speed", "pmb_muskets")
         end,
         on_step = param.movement_speed and function(player, dtime, itemstack)
             local r = pmb_muskets.get_reload_params(itemstack)
@@ -29,7 +29,7 @@ function pmb_muskets.register_musket_reloader(param)
                 local v = player:get_velocity()
                 v.y = 0
                 player:add_velocity(vector.multiply(v, -0.2))
-                playerphysics.add_physics_factor(player, "speed", param.name, param.movement_speed)
+                playerphysics.add_physics_factor(player, "speed", "pmb_muskets", param.movement_speed)
             end
         end,
     })
@@ -63,6 +63,7 @@ end
 function pmb_muskets.reload_muskets_in_inventory(player, dtime)
     local found_musket = false
     local inv = player:get_inventory()
+    if not inv then return end
     for i = 1, inv:get_size("main") do
         local stack = inv:get_stack("main", i)
         local name = stack:get_name()
