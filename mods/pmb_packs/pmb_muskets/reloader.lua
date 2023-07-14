@@ -21,7 +21,7 @@ function pmb_muskets.register_musket_reloader(param)
         end,
         on_change_from_item = function(player, itemstack)
             local r = pmb_muskets.get_reload_params(itemstack)
-            if r.movement_speed then playerphysics.remove_physics_factor(player, "speed", param.name) end
+            if r.movement_speed then playerphysics.remove_physics_factor(player, "speed", "pmb_muskets") end
         end,
         on_step = param.movement_speed and function(player, dtime, itemstack)
             local r = pmb_muskets.get_reload_params(itemstack)
@@ -108,4 +108,5 @@ minetest.register_globalstep(pmb_muskets.on_step)
 
 minetest.register_on_joinplayer(function(player, last_login)
     pmb_muskets.start_reload(player)
+    playerphysics.remove_physics_factor(player, "speed", "pmb_muskets")
 end)
