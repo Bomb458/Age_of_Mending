@@ -1,6 +1,7 @@
 
 local function light_gain(player)
     local light = minetest.get_natural_light(player:get_pos(), 0.5)
+    if not light then return 0 end
     light = math.min(light, 14)
     light = math.max(light / 14, 0.0001)
     return light

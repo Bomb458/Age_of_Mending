@@ -323,7 +323,7 @@ minetest.register_globalstep(function(dtime)
             local pos = vector.add(gm_windmills.game_origin, vector.multiply(dir, dist))
 
             minetest.sound_play("gm_windmills_start_horn", {
-                gain = 1,
+                gain = 2,
                 pos = pos,
                 max_hear_distance = 200,
                 pitch = 0.8
@@ -350,12 +350,8 @@ pmb_gamemodes.register_on_start_gamemode("gm_windmills", function(player)
         gm_windmills.move_player_to_outside_gamemode(player)
         check_has_players()
     end
-    player:set_clouds({
-        height = gm_windmills.game_origin.y - 90,
-        thickness = 20,
-        color = "#ffffffaa",
-        speed = {x=6, z=4}
-    })
+
+    pmb_weather.override_player_weather(player, "windmills")
 
     local inv = player:get_inventory()
     inv:add_item("main", ItemStack("pmb_muskets:rifle_loaded"))
@@ -365,7 +361,7 @@ pmb_gamemodes.register_on_start_gamemode("gm_windmills", function(player)
 end)
 
 pmb_gamemodes.register_on_end_gamemode("gm_windmills", function(player)
-    player:set_clouds()
+    pmb_weather.unoverride_player_weather(player)
 end)
 
 -- minetest.register_chatcommand("boom", {
@@ -382,3 +378,60 @@ end)
 --         return false, "no"
 --     end
 -- })
+
+pmb_weather.register_weather("windmills", {
+    biomes = {},
+    chance = 0,
+    min_duration = 1200, -- sec
+    max_duration = 1200,
+    light_override = 1,
+    on_enter_weather = function(player, meta, from_weather)
+        pmb_weather.fix_timeofday(player, 1, true, 1)
+        pmb_weather.request_sky(player, {
+            base_color = "#ffffff",
+            type = "regular",
+            clouds = true,
+            sky_color = {
+                day_sky = pmb_weather.color(97, 181, 245),
+                day_horizon = pmb_weather.color(144, 211, 246),
+                dawn_sky = pmb_weather.color(180, 186, 250),
+                dawn_horizon = pmb_weather.color(186, 193, 240),
+                night_sky = pmb_weather.color(50, 41, 72),
+                night_horizon = pmb_weather.color(50, 41, 71),
+                indoors = pmb_weather.color(59, 59, 59),
+                fog_sun_tint = pmb_weather.color(244, 125, 29),
+                fog_moon_tint = pmb_weather.color(127, 153, 204),
+                fog_tint_type = "custom",
+            }
+        })
+        player:set_clouds({
+            height = gm_windmills.game_origin.y - 90,
+            thickness = 20,
+            color = "#ffffffaa",
+            speed = {x=6, z=4}
+        })
+        player:set_sun({
+            visible = true,
+            texture = "blank.png",
+            sunrise_visible = false,
+        })
+        player:set_moon({
+            visible = false,
+        })
+        player:set_stars({
+            visible = false
+        })
+        pmb_weather.request_lighting(player, 0.33)
+    end,
+    on_leave_weather = function(player, meta, to_weather)
+        player:set_sky()
+        player:set_clouds()
+        player:set_sun()
+        player:set_moon()
+        player:set_stars()
+    end,
+    on_step = function(player, dtime, meta)
+    end,
+    fallbacks = {
+    },
+})

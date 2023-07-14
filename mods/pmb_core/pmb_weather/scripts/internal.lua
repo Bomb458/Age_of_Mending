@@ -55,7 +55,7 @@ end
 -- extra
 --------------------------------------------
 
-function pmb_weather.fix_timeofday(player, factor, force)
+function pmb_weather.fix_timeofday(player, factor, force, override)
     local real_time = minetest.get_timeofday()
     local bullshit_time = 0
     -- don't ask.
@@ -64,15 +64,23 @@ function pmb_weather.fix_timeofday(player, factor, force)
     else
         bullshit_time = (real_time - 0.15) / 0.1
     end
+
     if not force then
         pl[player].light_factor = (pl[player].light_factor) * 0.95 + (factor or 1) * 0.05
     else
         pl[player].light_factor = factor
     end
-    bullshit_time = clamp(bullshit_time, pmb_weather.night_brightness, 1) * pl[player].light_factor
-    bullshit_time = clamp(bullshit_time, pmb_weather.night_brightness * 0.75, 1)
+
+    if override then
+        bullshit_time = override
+    else
+        bullshit_time = clamp(bullshit_time, pmb_weather.night_brightness, 1) * pl[player].light_factor
+        bullshit_time = clamp(bullshit_time, pmb_weather.night_brightness * 0.75, 1)
+    end
+
     if math.abs(bullshit_time - pl[player].last_bullshit_time) > 0.01 then
         player:override_day_night_ratio(bullshit_time)
+        pl[player].last_bullshit_time = bullshit_time
     end
 end
 
@@ -106,12 +114,13 @@ end
 
 function pmb_weather.request_sky(player, sky_table)
     check_player(player)
-    if pl[player].time_until_can_change_sky > 0 then
-        pl[player].to_sky = sky_table
+    local pli = pl[player]
+    if pli.time_until_can_change_sky > 0 then
+        pli.to_sky = sky_table
     else
-        pl[player].to_sky = sky_table
-        player:set_sky(pl[player].to_sky)
-        pl[player].time_until_can_change_sky = 1
+        pli.to_sky = sky_table
+        player:set_sky(pli.to_sky)
+        pli.time_until_can_change_sky = 1
     end
 end
 
@@ -125,10 +134,11 @@ end
 -- forcibly sets the lighting intensity instantly
 function pmb_weather.force_set_lighting(player, intensity)
     check_player(player)
-    pl[player].shadow_target = intensity
-    pl[player].shadow_intensity = intensity
-    pl[player].shadow_last_target = intensity
-    player:set_lighting({ shadows = { intensity = pl[player].shadow_intensity} })
+    local pli = pl[player]
+    pli.shadow_target = intensity
+    pli.shadow_intensity = intensity
+    pli.shadow_last_target = intensity
+    player:set_lighting({ shadows = { intensity = pli.shadow_intensity} })
 end
 
 function pmb_weather.on_player_enter_weather(player, weatherdef)
@@ -150,48 +160,72 @@ minetest.register_on_leaveplayer(function(player, timed_out)
 end)
 
 local function shadow_intensity_interpolate(player, dtime)
-    if pl[player].shadow_update > 0 then pl[player].shadow_update = pl[player].shadow_update - dtime return
-    else pl[player].shadow_update = 0.2 end
+    local pli = pl[player]
+    if pli.shadow_update > 0 then pli.shadow_update = pli.shadow_update - dtime return
+    else pli.shadow_update = 0.2 end
 
-    local l = pl[player].shadow_intensity
-    local t = pl[player].shadow_target
+    local l = pli.shadow_intensity
+    local t = pli.shadow_target
 
     if math.abs(l - t) < 0.06 then return end
 
     local dir = (t > l and 1) or -1
 
-    pl[player].shadow_intensity = pl[player].shadow_intensity + (dir * 0.05)
+    pli.shadow_intensity = pli.shadow_intensity + (dir * 0.05)
 
-    player:set_lighting({ shadows = { intensity = pl[player].shadow_intensity} })
+    player:set_lighting({ shadows = { intensity = pli.shadow_intensity} })
 end
 
 local function do_player_weather(player, dtime)
     check_player(player)
+    local pli = pl[player]
     shadow_intensity_interpolate(player, dtime)
-    if pl[player].time_until_can_change_sky > 0 then
-        pl[player].time_until_can_change_sky = pl[player].time_until_can_change_sky - dtime
-    elseif pl[player].to_sky then
-        player:set_sky(pl[player].to_sky)
-        pl[player].time_until_can_change_sky = 2
+    if pli.time_until_can_change_sky > 0 then
+        pli.time_until_can_change_sky = pli.time_until_can_change_sky - dtime
+    elseif pli.to_sky then
+        player:set_sky(pli.to_sky)
+        pli.time_until_can_change_sky = 2
     end
-    local pos = player:get_pos()
-    local biomemeta = minetest.get_biome_data(pos) or {}
-    local biome_weather_name = wbiome[minetest.get_biome_name(biomemeta.biome)] or "clear"
-    local new_weatherdef = assert(regw[biome_weather_name], "ERROR: No weather def with name "..biome_weather_name)
-    local old_weatherdef = regw[pl[player].weather]
 
-    if biome_weather_name ~= pl[player].weather then
+    if pli.weather_override then return end
+
+    local biome = minetest.get_biome_name((minetest.get_biome_data(player:get_pos()) or {}).biome)
+    local biome_weather_name = wbiome[biome]
+    local new_weatherdef = regw[biome_weather_name or "none"]
+    local old_weatherdef = regw[pli.weather]
+
+    if biome_weather_name ~= pli.weather then
         if old_weatherdef then
             pmb_weather.on_player_leave_weather(player, old_weatherdef)
         end
-        pmb_weather.on_player_enter_weather(player, new_weatherdef)
-        pl[player].weather = biome_weather_name
-    else
+        if new_weatherdef then
+            pmb_weather.on_player_enter_weather(player, new_weatherdef)
+        end
+        pli.weather = biome_weather_name or "none"
+    elseif new_weatherdef then
         pmb_weather.on_player_step_weather(player, new_weatherdef, dtime)
     end
 end
 
+function pmb_weather.override_player_weather(player, weather_name)
+    check_player(player)
+    local old_weatherdef = regw[pl[player].weather or "none"]
+    local new_weatherdef = regw[weather_name]
 
+    if old_weatherdef then
+        pmb_weather.on_player_leave_weather(player, old_weatherdef)
+    end
+    if new_weatherdef then
+        pmb_weather.on_player_enter_weather(player, new_weatherdef)
+    end
+
+    pl[player].weather = weather_name
+    pl[player].weather_override = true
+end
+function pmb_weather.unoverride_player_weather(player)
+    check_player(player)
+    pl[player].weather_override = false
+end
 
 --------------------------------------------
 -- weather ticks
