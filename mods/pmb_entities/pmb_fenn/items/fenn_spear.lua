@@ -73,7 +73,7 @@ pmb_util.register_on_wield({
     end,
     on_step = function(player, dtime, itemstack)
         local just_thrown = false
-        itemstack, just_thrown = pmb_combat.throwable.on_wield_throwable(player, itemstack, {
+        itemstack, just_thrown = pmb_combat.throwable.on_wield_throwable(player, "pmb_fenn:spear_ENTITY", itemstack, {
             allow_partial_throw = true
         })
         if just_thrown then

@@ -428,7 +428,7 @@ pmb_gamemodes.register_on_start_gamemode("gm_windmills", function(player)
     local inv = player:get_inventory()
     inv:add_item("main", ItemStack("pmb_muskets:rifle_loaded"))
     inv:add_item("main", ItemStack("pmb_muskets:pistol_loaded"))
-    inv:add_item("main", ItemStack("pmb_muskets:pistol_loaded"))
+    inv:add_item("main", ItemStack("pmb_bow:bow"))
     inv:add_item("main", ItemStack("pmb_wood:scaffolding 80"))
 end)
 
