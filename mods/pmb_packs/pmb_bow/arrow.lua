@@ -2,7 +2,7 @@
 
 
 local damage_groups = {
-    pierce=11,
+    pierce=5,
     projectile=1,
 }
 
@@ -32,7 +32,7 @@ minetest.register_entity("pmb_bow:arrow_ENTITY", {
             self.object:set_velocity(vector.new(0,0,0))
             local checkpos = vector.add(
                 self.object:get_pos(),
-                vector.multiply(vector.normalize(self._prj_dir or vector.new(0,0,0)), 0.01))
+                vector.multiply(vector.normalize(self._avg_vel or vector.new(0,-1,0)), 0.05))
             local node = minetest.get_node(checkpos)
             if not minetest.registered_nodes[node.name].walkable then
                 self._pmb_stuck = false
