@@ -10,6 +10,23 @@ end
 
 pmb_combat.explosions = {}
 
+local function hit_object(pos, obj, def, range)
+    -- minetest.log("hitting obj")
+
+    -- if minetest.is_player(obj) then minetest.log("player!") end
+
+    local p = obj:get_pos() or pos
+    local d = 1 - (vector.distance(p, pos) / range)
+    local dg = {}
+    for l, v in pairs(def.damage_groups) do
+        dg[l] = v * d
+    end
+    obj:punch(def.owner or obj, 1, {
+        full_punch_interval = 1,
+        damage_groups = dg,
+    }, vector.direction(pos, p))
+end
+
 function pmb_combat.explosions.explode(pos, def)
     def.radius = def.radius or 3
     local particles = def.particles
@@ -17,13 +34,21 @@ function pmb_combat.explosions.explode(pos, def)
     local minp = vector.offset(pos, -def.radius, -def.radius, -def.radius)
     local maxp = vector.offset(pos,  def.radius,  def.radius,  def.radius)
 
+    local damage_range = def.radius * (def.damage_range_factor or 1)
     if def.damage_groups then
-        for i, obj in ipairs(minetest.get_objects_inside_radius(pos, def.radius)) do
-            obj:punch(def.owner or obj, 1, {
-                damage_groups = def.damage_groups,
-            }, vector.direction(pos, obj:get_pos()))
+        for i, obj in ipairs(minetest.get_objects_inside_radius(pos, damage_range)) do
+            if obj ~= def.owner then
+                hit_object(pos, obj, def, damage_range)
+            end
+        end
+        for i, player in pairs(minetest.get_connected_players()) do
+            if vector.distance(player:get_pos(), pos) < damage_range then
+                hit_object(pos, player, def, damage_range)
+            end
         end
     end
+
+    if def.no_terrain_damage then return end
 
     for z = minp.z, maxp.z, 1 do
     for y = minp.y, maxp.y, 1 do

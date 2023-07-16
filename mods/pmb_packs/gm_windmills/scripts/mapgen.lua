@@ -224,8 +224,10 @@ function gm_windmills.generate_islands(seed)
         minetest.place_schematic_on_vmanip(vm, pos, gm_windmills.sch("gm_windmills_"..math.random(1,3)), "random", nil, true, "place_center_x, place_center_z")
         pos.y = pos.y + 16
         minetest.place_schematic_on_vmanip(vm, pos, gm_windmills.sch("gm_windmills_windmill"), "random", nil, true, nil)
-        local obj = minetest.add_entity(pos, "gm_windmills:windmill_head_ENTITY")
-        obj:set_rotation(vector.new(0, rot, 0))
+        minetest.after(0.2, function()
+            local obj = minetest.add_entity(pos, "gm_windmills:windmill_head_ENTITY")
+            obj:set_rotation(vector.new(0, rot, 0))
+        end)
     end
     vm:write_to_map()
 end

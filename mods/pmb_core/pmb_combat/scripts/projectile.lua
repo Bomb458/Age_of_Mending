@@ -67,6 +67,7 @@ function pmb_combat.projectile.on_step(self, dtime, flags)
 end
 
 function pmb_combat.projectile.rotate_to_trajectory(self, amount)
+    if (not self.object:get_pos()) then return end
     if (not self._prj_init) or (not self._avg_vel) then pmb_combat.projectile.init(self) return end
     self._avg_vel = vector.divide(vector.add(vector.multiply(self._avg_vel, amount), self.object:get_velocity()), 1 + amount)
     self.object:set_rotation(vector.dir_to_rotation(self._avg_vel))

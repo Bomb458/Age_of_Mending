@@ -361,7 +361,7 @@ function pmb_entity_api.punch_in_radius(self, interval, radius, flag)
         if pmb_entity_api.is_valid_target(self, object, (flag.targets or self._pmb_hostile), flag.get_all) then
             local dist = pmb_entity_api.get_target_dist(self)
             if dist and dist < 2 then
-                self._pmb_target:punch(self.object, 1.0, {
+                object:punch(self.object, 1.0, {
                     full_punch_interval = 1.0,
                     damage_groups = flag.damage_groups or self._pmb_damage_groups or {
                         pierce=1,

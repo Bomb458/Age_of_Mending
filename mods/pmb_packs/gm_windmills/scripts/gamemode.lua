@@ -383,7 +383,7 @@ minetest.register_globalstep(function(dtime)
         if gm_windmills.gamestate == "active"
         and game_time > next_spawn
         and pmb_entity_api.has_mobs_in_radius(gm_windmills.game_origin, 100, {"gm_windmills:rockethead_ENTITY"}, 0, 2 * num_players) then
-            next_spawn = game_time + 15
+            next_spawn = game_time + 10
             local dir = vector.normalize(vector.new(
                 math.random() - 0.5,
                 math.random() - 0.5,

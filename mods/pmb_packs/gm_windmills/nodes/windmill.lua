@@ -68,6 +68,9 @@ minetest.register_entity("gm_windmills:windmill_head_ENTITY", {
                 self.object:set_rotation(data._rotation)
             end
         end
+        self.object:set_armor_groups({
+            fleshy = 0
+        })
     end,
     get_staticdata = function(self)
         local data = {}

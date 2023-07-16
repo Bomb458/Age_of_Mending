@@ -34,32 +34,14 @@ minetest.register_tool("pmb_bow:bow", {
         end
         return itemstack
     end,
-    -- on_use = function(itemstack, user, pointed_thing)
-    --     if pointed_thing and pointed_thing.ref then
-    --         pmb_statusfx.apply_status(pointed_thing.ref, "poison", 8, {})
-    --     end
-    -- end,
+    wield_scale = vector.new(2, 2, 2),
     _prj_speed = 30,
-    -- _wield3d_visual = "mesh",
-    -- _wield3d_mesh = "pmb_bow_bow.b3d",
-    -- _wield3d_textures = "pmb_bow_bow.png",
-    -- _wield3d_rotation = {x=0, y=-60, z=-90},
-    -- _wield3d_offset = {x=0, y=9.0, z=1},
-    -- _wield3d_scale = {x=0.5, y=0.5, z=0.5}
 })
 
 pmb_combat.cooldown.register_cooldown("pmb_bow:bow", {
     cooldown = 0,
     windup = 1.5,
     on_cooldown_complete = function(player, itemstack)
-        -- wield3d.update(player, {
-        --     _wield3d_visual = "mesh",
-        --     _wield3d_mesh = "pmb_bow_bow.b3d",
-        --     _wield3d_textures = "pmb_bow_bow.png",
-        --     _wield3d_rotation = {x=0, y=-60, z=-90},
-        --     _wield3d_offset = {x=0, y=9.0, z=1},
-        --     _wield3d_scale = {x=0.5, y=0.5, z=0.5}
-        -- })
         return itemstack
     end,
     on_windup_complete = function(player, itemstack)

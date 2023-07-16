@@ -89,11 +89,21 @@ local function delete_particles(self)
 end
 
 local function explode(self, no_sound)
+    if self._exploded then return end
+    self._exploded = true
+
     local p = self.object:get_pos()
+    if not p then return end
     pmb_combat.explosions.explode(p, {
         radius = 4,
         owner = self.object,
         no_drops = false,
+        damage_range_factor = 2,
+        damage_groups = {
+            fleshy = 25,
+            sharp = 15,
+            blunt = 15,
+        }
     })
     delete_particles(self)
     if not no_sound then
@@ -275,9 +285,9 @@ minetest.register_entity("gm_windmills:rockethead_ENTITY", {
 
         if self._pmb_target then
             if not self._inaccurate then
-                pmb_entity_api.rotate_to_target(self, 0.01 * math.random(10), true)
+                pmb_entity_api.rotate_to_target(self, 0.005 * math.random(10), true)
             else
-                pmb_entity_api.rotate_to_pos(self, self._to_pos, 0.01 * math.random(10), true)
+                pmb_entity_api.rotate_to_pos(self, self._to_pos, 0.005 * math.random(10), true)
                 if vector.distance(self.object:get_pos(), self._to_pos) < 1 then
                     self._inaccurate = nil
                     self._to_pos = nil
@@ -289,8 +299,17 @@ minetest.register_entity("gm_windmills:rockethead_ENTITY", {
             explode(self, true)
         end
     end,
-    on_punch = function(self)
-        explode(self)
+    on_punch = function(self, puncher, time_from_last_punch, tool_capabilities, direction, damage)
+        if minetest.is_player(puncher) then
+            minetest.after(0.1, function()
+                explode(self)
+            end)
+        end
+    end,
+    on_deactivate = function(self, removal)
+        if removal then
+            explode(self)
+        end
     end,
     on_activate = function(self, staticdata, dtime_s)
 
@@ -315,6 +334,10 @@ minetest.register_entity("gm_windmills:rockethead_ENTITY", {
             explode(self, true)
             return
         end
+
+        self.object:set_armor_groups({
+            projectile = 1000
+        })
 
         particles(self)
     end,
