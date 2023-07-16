@@ -371,7 +371,7 @@ pmb_weather.register_weather("clear", {
             sunrise_visible = true,
         })
         player:set_moon({
-            visible = false,
+            visible = true,
         })
         pmb_weather.request_lighting(player, 0.33)
     end,
