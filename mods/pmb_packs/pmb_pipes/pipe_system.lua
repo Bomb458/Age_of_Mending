@@ -62,6 +62,7 @@ function pmb_pipes.move_item_to(from_pos, to_pos, amount, options)
     elseif to_inv:room_for_item("main", newstack) then
         from_inv:set_stack(invname, index, oldstack)
         minetest.after(0.001, function ()
+            if (not to_inv) then return end
             newstack = to_inv:add_item("main", newstack)
             if newstack:get_count() ~= 0 then
                 minetest.add_item(to_pos, newstack)

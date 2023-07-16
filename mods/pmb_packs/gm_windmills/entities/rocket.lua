@@ -89,7 +89,7 @@ local function delete_particles(self)
 end
 
 local function explode(self, no_sound)
-    if self._exploded then return end
+    if (not self) or self._exploded then return end
     self._exploded = true
 
     local p = self.object:get_pos()

@@ -247,18 +247,10 @@ minetest.register_on_joinplayer(function(player, last_login)
 
     -- delay because other functions will be using register_on_joinplayer
     minetest.after(0.1, function ()
-        if pl[name] then
+        if pl[name] and player then
             pmb_gamemodes.start_gamemode(pl[name].gamemode, player)
         end
     end)
-
-    -- testing
-    -- minetest.after(1, function ()
-    --     pmb_gamemodes.set_gamemode(player, "deathmatch")
-    -- end)
-    -- minetest.after(4, function ()
-    --     pmb_gamemodes.set_gamemode(player, "survival")
-    -- end)
 end)
 
 -- don't OOM if 1000 players join over a week of uptime

@@ -35,7 +35,10 @@ local function do_lightning(player, meta)
     pmb_weather.request_lighting(player, 0.05)
     pmb_weather.fix_timeofday(player, 4 * dist, true)
 
-    minetest.after(0.5, pmb_weather.fix_timeofday, player, 1, true)
+    minetest.after(0.5, function()
+        if not player then return end
+        pmb_weather.fix_timeofday(player, 1, true)
+    end)
     minetest.after(math.max(dist * 3 - 2, 0.1), minetest.sound_play, "pmb_weather_thunder", {
         gain = 5 * dist * (meta.light_gain ^ 2),
         pitch = (math.random() * 0.2 + 0.8) * dist * math.max(meta.light_gain, 0.7),

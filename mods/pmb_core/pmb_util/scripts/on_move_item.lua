@@ -45,20 +45,21 @@ end
 
 minetest.register_on_joinplayer(function(iplayer, last_login)
     minetest.after(0.1, function(player)
-    local inv = player:get_inventory()
-    if not inv then return end
-    for listname, list in pairs(inv:get_lists()) do
-        for i = 1, inv:get_size(listname) do
-            local stack = inv:get_stack(listname, i)
-            local name = stack:get_name()
-            if name and on_move.def[name] then
-                pmb_util.on_move_item.on_moved(player, name, {
-                    to_list = listname,
-                    to_index = i,
-                    stack = stack
-                })
+        if not player then return end
+        local inv = player:get_inventory()
+        if not inv then return end
+        for listname, list in pairs(inv:get_lists()) do
+            for i = 1, inv:get_size(listname) do
+                local stack = inv:get_stack(listname, i)
+                local name = stack:get_name()
+                if name and on_move.def[name] then
+                    pmb_util.on_move_item.on_moved(player, name, {
+                        to_list = listname,
+                        to_index = i,
+                        stack = stack
+                    })
+                end
             end
         end
-    end
-end, iplayer)
+    end, iplayer)
 end)
