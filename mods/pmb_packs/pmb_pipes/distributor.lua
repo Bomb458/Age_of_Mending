@@ -11,7 +11,7 @@ local function get_adjacent_outputs(pos, exclude)
     local out = {}
     for i=0, #adjacent do
         local p = vector.add(pos, adjacent[i])
-        if p ~= exclude then
+        if not vector.equals(p, exclude) then
             out[#out+1] = p
         end
     end
@@ -46,13 +46,20 @@ minetest.register_node('pmb_pipes:distributor', {
         pmb_pipes.set_meta_vector(pos, dir)
     end,
     on_timer = function(pos, elapsed)
-        local from_pos = vector.multiply(pmb_pipes.get_meta_vector(pos), 1)
+        local from_pos = pmb_pipes.get_dir_of_node(pos)
         from_pos = vector.add(pos, from_pos)
         local outputs = get_adjacent_outputs(pos, from_pos)
+        local ret = false
         for i=1, pmb_pipes.item_move_count*5 do
-            pmb_pipes.move_item_to(pos, outputs[i % (#outputs)+1], 1)
+            ret = pmb_pipes.move_item_to(pos, outputs[i % (#outputs)+1], 1) or ret
         end
-        return true
+        if ret then
+            local nt = minetest.get_node_timer(from_pos)
+            if not nt:is_started() then
+                nt:start(1)
+            end
+        end
+        return ret
     end,
     on_construct = function(pos)
         fix_formspec(pos)
@@ -64,6 +71,15 @@ minetest.register_node('pmb_pipes:distributor', {
     end,
     _on_node_update = function(pos)
         fix_formspec(pos)
+    end,
+    on_metadata_inventory_move = function(pos, from_list, from_index, to_list, to_index, count, player)
+        pmb_pipes.start_timer(pos)
+    end,
+    on_metadata_inventory_put = function(pos, listname, index, stack, player)
+        pmb_pipes.start_timer(pos)
+    end,
+    on_metadata_inventory_take = function(pos, listname, index, stack, player)
+        pmb_pipes.start_timer(pos)
     end,
 })
 

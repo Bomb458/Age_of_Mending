@@ -86,10 +86,19 @@ minetest.register_node('pmb_pipes:pipe', {
         pmb_pipes.set_meta_vector(pos, dir)
     end,
     on_timer = function(pos, elapsed)
-        local to_pos = vector.multiply(pmb_pipes.get_meta_vector(pos), -1)
+        local metavec = pmb_pipes.get_dir_of_node(pos)
+        local to_pos = vector.multiply(metavec, -1)
+        if not to_pos then return true end
         to_pos = vector.add(pos, to_pos)
-        minetest.after(0.01, pmb_pipes.move_item_to, pos, to_pos, pmb_pipes.item_move_count)
-        return true
+        local ret = pmb_pipes.move_item_to(pos, to_pos, pmb_pipes.item_move_count)
+        if ret then
+            local behind_pos = vector.add(pos, metavec)
+            local nt = minetest.get_node_timer(behind_pos)
+            if not nt:is_started() then
+                nt:start(1)
+            end
+        end
+        return ret
     end,
     on_construct = function(pos)
         -- set up the formspec and stuff
@@ -102,6 +111,19 @@ minetest.register_node('pmb_pipes:pipe', {
     end,
     _on_node_update = function(pos)
         fix_formspec(pos)
+        local nt = minetest.get_node_timer(pos)
+        if not nt:is_started() then
+            nt:start(1.0)
+        end
+    end,
+    on_metadata_inventory_move = function(pos, from_list, from_index, to_list, to_index, count, player)
+        pmb_pipes.start_timer(pos)
+    end,
+    on_metadata_inventory_put = function(pos, listname, index, stack, player)
+        pmb_pipes.start_timer(pos)
+    end,
+    on_metadata_inventory_take = function(pos, listname, index, stack, player)
+        pmb_pipes.start_timer(pos)
     end,
 })
 

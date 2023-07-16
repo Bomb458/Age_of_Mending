@@ -103,13 +103,20 @@ minetest.register_node('pmb_pipes:siphon', {
         pmb_pipes.set_meta_vector(pos, dir)
     end,
     on_timer = function(pos, elapsed)
-        local to_pos = vector.multiply(pmb_pipes.get_meta_vector(pos), -1)
-        local from_pos = vector.multiply(pmb_pipes.get_meta_vector(pos), 1)
-        to_pos = vector.add(pos, to_pos)
-        from_pos = vector.add(pos, from_pos)
+        local metavec = pmb_pipes.get_dir_of_node(pos)
+        local to_pos = vector.add(pos, vector.multiply(metavec, -1))
+        local from_pos = vector.add(pos, metavec)
+        if (not to_pos) or (not from_pos) then return true end
         local filter = get_filter(pos)
         if #filter == 0 then filter = nil end
-        pmb_pipes.move_item_to(from_pos, to_pos, pmb_pipes.item_move_count, {filter = filter})
+        local ret = pmb_pipes.move_item_to(from_pos, to_pos, pmb_pipes.item_move_count, {filter = filter})
+        if ret then
+            local nt = minetest.get_node_timer(from_pos)
+            if not nt:is_started() then
+                nt:start(1)
+            end
+        end
+        -- siphon must be always active
         return true
     end,
     on_construct = function(pos)
@@ -122,6 +129,19 @@ minetest.register_node('pmb_pipes:siphon', {
     end,
     _on_node_update = function(pos)
         fix_formspec(pos)
+        local nt = minetest.get_node_timer(pos)
+        if not nt:is_started() then
+            nt:start(1.0)
+        end
+    end,
+    on_metadata_inventory_move = function(pos, from_list, from_index, to_list, to_index, count, player)
+        pmb_pipes.start_timer(pos)
+    end,
+    on_metadata_inventory_put = function(pos, listname, index, stack, player)
+        pmb_pipes.start_timer(pos)
+    end,
+    on_metadata_inventory_take = function(pos, listname, index, stack, player)
+        pmb_pipes.start_timer(pos)
     end,
 })
 
