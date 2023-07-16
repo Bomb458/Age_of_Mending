@@ -84,7 +84,7 @@ pmb_util.register_on_wield({
         local just_thrown = false
         itemstack, just_thrown = pmb_combat.throwable.on_wield_throwable(player, "pmb_bow:arrow_ENTITY", itemstack, {
             allow_partial_throw = true,
-            min_windup = 0.2,
+            min_windup = 0.5,
         })
         if just_thrown then
             wield3d.update(player, {
