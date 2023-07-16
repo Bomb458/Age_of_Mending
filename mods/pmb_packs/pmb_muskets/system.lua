@@ -133,7 +133,7 @@ minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
             -- minetest.log("hit "..pos.x)
             minetest.sound_play(("pmb_muskets_hit_ricochet"), {
                 gain = 0.8,
-                pos = self.object:get_pos(),
+                pos = pos,
                 max_hear_distance = 20,
                 pitch = (math.random()*0.1) + 0.90
             })
