@@ -192,7 +192,10 @@ end
 
 function pmb_entity_api.get_target_dist(self)
     if not self._pmb_target then return false end
-    return (vector.distance(self.object:get_pos(), self._pmb_target:get_pos()))
+    local p = self.object:get_pos()
+    local tp = self._pmb_target:get_pos()
+    if (not tp) or not p then return false end
+    return (vector.distance(p, tp))
 end
 
 function pmb_entity_api.check_jump(self, strength, flags)
