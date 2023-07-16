@@ -74,7 +74,7 @@ pmb_util.register_wield_use_delay("pmb_flora:mushroom_brown", {
 local mushroom_searchsize = vector.new(3,2,3)
 minetest.register_abm({
     nodenames = {'group:mushroom'},
-    interval = 10.0,
+    interval = 30.0,
     chance = 50,
     action = function(pos, node, active_object_count, active_object_count_wider)
         pmb_util.did_abm("mushroom")

@@ -13,7 +13,7 @@ local flax_box = {
 local flax_variants = {}
 
 local function random_grow_time()
-  return (math.random() * 10 + 120)
+  return (math.random() * 100 + 300)
 end
 
 local function grow_flax(pos, node, active_object_count, active_object_count_wider)

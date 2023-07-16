@@ -14,7 +14,7 @@ local chance_to_grow_pumpkin = 0.3
 local chance_to_expand = 1
 local chance_for_bonus_expand = 0.5
 local grow_time = {x=12, y=20}
-local pumpkin_time = 120
+local pumpkin_time = 400
 local die_time = 1200
 local die_time_rand = 20
 local chance_to_die = 0.2

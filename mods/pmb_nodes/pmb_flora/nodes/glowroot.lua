@@ -21,7 +21,7 @@ local function grow_glowroot(pos, node, active_object_count, active_object_count
 end
 
 local function random_grow_time()
-    return (math.random() * 40 + 200)
+    return (math.random() * 200 + 300)
 end
 
 local glowroot_variants = {}
@@ -67,8 +67,9 @@ minetest.register_node("pmb_flora:glowroot_seeds", {
     walkable = false,
     paramtype = "light",
     selection_box = {
-    type = "fixed",
-    fixed = {-0.1, -0.5, -0.1, 0.1, 0.5, 0.1},},
+        type = "fixed",
+        fixed = {-0.1, -0.5, -0.1, 0.1, 0.5, 0.1},
+    },
     is_ground_content = true,
     sunlight_propagates = true,
 	groups = { item_glowroot_seeds = 1, seeds = 1, },
