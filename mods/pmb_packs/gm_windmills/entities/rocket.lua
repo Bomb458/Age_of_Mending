@@ -210,6 +210,7 @@ minetest.register_entity("gm_windmills:rockethead_ENTITY", {
             -csize, -csize, -csize, csize, csize, csize,
         },
     },
+    glow = 2,
     _get_target = function(self)
         local closestobj
         local closestdist = 110
@@ -233,9 +234,9 @@ minetest.register_entity("gm_windmills:rockethead_ENTITY", {
     _update_sounds = function(self)
         if self._sound_burn then minetest.sound_stop(self._sound_burn) end
         self._sound_burn = minetest.sound_play("gm_windmills_rocket_fire", {
-            gain = 1,
+            gain = 0.3,
             object = self.object,
-            max_hear_distance = 50,
+            max_hear_distance = 70,
         })
     end,
     _sound_timer = 4,
@@ -292,6 +293,12 @@ minetest.register_entity("gm_windmills:rockethead_ENTITY", {
         explode(self)
     end,
     on_activate = function(self, staticdata, dtime_s)
+
+        if gm_windmills.gamestate ~= "active" then
+            explode(self, true)
+            return
+        end
+
         local data = minetest.deserialize(staticdata)
         if data then
             for key, val in pairs(data) do
@@ -305,7 +312,7 @@ minetest.register_entity("gm_windmills:rockethead_ENTITY", {
         local pos = self.object:get_pos()
         local d = vector.distance(gm_windmills.game_origin, pos)
         if d > 160 then
-            self.object:remove()
+            explode(self, true)
             return
         end
 

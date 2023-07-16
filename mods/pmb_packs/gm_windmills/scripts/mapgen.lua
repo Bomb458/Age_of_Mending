@@ -213,7 +213,7 @@ function gm_windmills.generate_islands(seed)
         local yaw = (math.pi * 2 / 3) * (i-1)
         local dir = minetest.yaw_to_dir(yaw)
         local nvmill1 = perlin.ngrass.perlin_direct:get_3d({x=i,y=0,z=0}) % 1
-        local pos = vector.add(o, vector.multiply(dir, 30 * (nvmill1 + 0.3)))
+        local pos = vector.add(o, vector.multiply(dir, 15 * math.min(nvmill1 + 0.3, 1)))
         local nvmill2 = perlin.ngrass.perlin_direct:get_3d(pos) % 1
         pos.y = pos.y + nvmill2 * 4 - 12
         pos.x = pos.x + nvmill2 * -8 + 4
