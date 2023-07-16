@@ -9,6 +9,9 @@ function pmb_util.try_rightclick(itemstack, user, pointed_thing, dry)
     local pos = user:get_pos()
     pos = pmb_util.get_eyepos(user)
 
+    local ctrl = user:get_player_control()
+    if ctrl and ctrl.sneak then return false end
+
     if (not pointed_thing) or pointed_thing.type ~= "node" then
         local ray = minetest.raycast(pos, vector.add(pos, vector.multiply(user:get_look_dir(), 4)), false, false)
         pointed_thing = ray:next()

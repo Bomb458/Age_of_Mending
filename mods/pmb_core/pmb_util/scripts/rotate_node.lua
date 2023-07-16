@@ -43,6 +43,10 @@ end
 -- places the node so that the base of the node is attached to the face of the node you're pointing at
 function pmb_util.rotate_and_place_against(position, placer, itemstack, pointed_thing, flags)
     if not placer then return itemstack end
+    local ret = pmb_util.try_rightclick(itemstack, placer, nil, true)
+    if ret then
+        return ret
+    end
     -- make sure you don't index nil
     if flags == nil then flags = {} end
     flags.offset = flags.offset or 0
@@ -98,6 +102,10 @@ local stair_look_dir = {
 }
 
 function pmb_util.rotate_and_place_stair(itemstack, placer, pointed_thing, flags)
+    local ret = pmb_util.try_rightclick(itemstack, placer, nil)
+    if ret then
+        return ret
+    end
     if not pointed_thing then return itemstack end
     if pointed_thing.type ~= "node" then return itemstack end
     if not (minetest.registered_nodes[minetest.get_node(pointed_thing.above).name].buildable_to) then return itemstack end
