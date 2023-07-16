@@ -93,6 +93,13 @@ function pmb_util.register_wield_use_delay(item_name, def)
             if not ct then error("need player_info mod") return nil end
             local changes_made = false
 
+            if ct.ctrl.place then
+                local ret = pmb_util.try_rightclick(wieldstack, player, nil, true)
+                if ret then
+                    return ret
+                end
+            end
+
             if ct.just_pressed.place then
                 wield_use_delay_pl[player] = {}
                 wield_use_delay_pl[player].last_t = 99

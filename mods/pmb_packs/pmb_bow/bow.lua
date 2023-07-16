@@ -17,7 +17,8 @@ end
 
 minetest.register_tool("pmb_bow:bow", {
 	description = S("Bow"),
-	inventory_image = "pmb_bow.png",
+	wield_image = "pmb_bow.png",
+	inventory_image = "pmb_bow_bar.png",
 	groups = { weapon = 1 },
     on_secondary_use = function(itemstack, user, pointed_thing)
         if pmb_combat.cooldown.is_ready(itemstack) then
@@ -27,6 +28,15 @@ minetest.register_tool("pmb_bow:bow", {
         return itemstack
     end,
     on_place = function(itemstack, user, pointed_thing)
+        local ret = pmb_util.try_rightclick(itemstack, user, pointed_thing)
+        if ret then
+            player_model.unset_anim(user, "pmb_bow_bow_aim")
+            if ret:get_name() == itemstack:get_name() then
+                ret = pmb_combat.cooldown.wear_start(ret, "cooldown")
+            end
+            return ret
+        end
+
         if (not user) or (not minetest.is_player(user)) then return end
         if pmb_combat.cooldown.is_ready(itemstack) then
             player_model.set_anim(user, {tag="pmb_bow_bow_aim", actions={"aim"}})
@@ -82,4 +92,12 @@ pmb_util.register_on_wield({
         end
         return itemstack
     end,
+})
+
+pmb_tcraft.register_craft({
+    output = "pmb_bow:bow",
+    items = {
+        ["pmb_items:stick"] = 4,
+        ["pmb_items:plant_fibre"] = 10,
+    }
 })

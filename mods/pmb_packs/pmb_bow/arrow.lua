@@ -118,6 +118,9 @@ minetest.register_entity("pmb_bow:arrow_ENTITY", {
             if data._rotation then
                 self.object:set_rotation(data._rotation)
             end
+            if data._prj_owner then
+                self._prj_owner = minetest.get_player_by_name(data._prj_owner)
+            end
         end
         self._age = (self._age or 0) + dtime_s
     end,
@@ -130,6 +133,9 @@ minetest.register_entity("pmb_bow:arrow_ENTITY", {
         end
         data._age = self._age
         data.vel = self.object:get_velocity()
+        if self._prj_owner then
+            data._prj_owner = self._prj_owner:get_player_name()
+        end
         return minetest.serialize(data)
     end,
     _pmb_staticdata_load_list = {

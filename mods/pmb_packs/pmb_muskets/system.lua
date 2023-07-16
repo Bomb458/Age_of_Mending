@@ -5,11 +5,10 @@ function pmb_muskets.get_eyepos(player)
 end
 
 function pmb_muskets.on_fire(itemstack, user, pointed_thing)
-
     local ct = player_info and player_info.get(user)
     if not ct then return end
     local pos = user:get_pos()
-    pos = vector.add(pos, ct.eye_offset or vector.new(0, 1.75, 0))
+    pos = pmb_muskets.get_eyepos(user)
 
     if (not pointed_thing) or pointed_thing.type ~= "node" then
         local ray = minetest.raycast(pos, vector.add(pos, vector.multiply(user:get_look_dir(), 4)), false, false)

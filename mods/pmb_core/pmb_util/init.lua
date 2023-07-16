@@ -25,6 +25,7 @@ dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "nodelight_unfck.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "manual_wield_image.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "item_use.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "formspec_actions.lua")
+dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "try_rightclick.lua")
 
 -- nodes
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "air_lights.lua")
