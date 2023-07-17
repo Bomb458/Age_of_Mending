@@ -123,6 +123,13 @@ minetest.register_node('pmb_cooking:fire_pit_active', {
         return pmb_cooking.stop_node_sound(pos)
     end,
     _on_input_item = function(pos, itemstack)
+        local meta = minetest.get_meta(pos)
+        local wielditem = itemstack:get_name()
+        if minetest.get_item_group(wielditem, "wood_log") ~= 0 then
+            local charcoal = meta:get_int("charcoal")
+            meta:set_int("charcoal", charcoal + 1)
+        end
+
         return pmb_cooking.activate_burner(pos, nil, nil, itemstack, nil)
     end,
 })
