@@ -41,11 +41,6 @@ function pmb_combat.explosions.explode(pos, def)
                 hit_object(pos, obj, def, damage_range)
             end
         end
-        for i, player in pairs(minetest.get_connected_players()) do
-            if vector.distance(player:get_pos(), pos) < damage_range then
-                hit_object(pos, player, def, damage_range)
-            end
-        end
     end
 
     if def.no_terrain_damage then return end

@@ -98,7 +98,7 @@ local function explode(self, no_sound)
         radius = 4,
         owner = self.object,
         no_drops = false,
-        damage_range_factor = 2,
+        damage_range_factor = 3,
         damage_groups = {
             fleshy = 25,
             sharp = 15,
