@@ -56,10 +56,11 @@ local function fix_formspec(pos)
     local meta = minetest.get_meta(pos)
     local bgs = (pmb_inventory and pmb_inventory.get_itemslot_array(4.5, 0.5, 1, 1)) or ""
     meta:set_string("formspec",
-        "size[10,6.5]"..
-        bgs..
-        "list[context;main;4.5,0.5;1,1;]"..
-        pmb_inventory.player.get_formspec({x=0,y=2}))
+        "size[24.00,12.0]"..
+        ((pmb_inventory and pmb_inventory.get_itemslot_array(11.5, 5, 1, 1)) or "")..
+        "list[context;main;11.5,5;1,1;]"..
+        pmb_inventory.player.get_formspec(nil)
+    )
     meta:set_string("infotext", "Pipe");
     local inv = meta:get_inventory()
     inv:set_size("main", 1)

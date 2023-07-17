@@ -44,7 +44,7 @@ function pmb_inventory.player.set_size(width, height)
 end
 
 local function get_formspec(offset, size)
-  if offset==nil then offset = {x=0,y=0} end
+  if offset==nil then offset = {x=6, y=7} end
   if size==nil then size = {x=13,y=5} end
   return (
     "bgcolor[#00000000]"..

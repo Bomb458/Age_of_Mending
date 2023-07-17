@@ -1,7 +1,7 @@
 
 
 function pmb_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thing)
-    local wielditem = itemstack:get_name()
+    local item_name = itemstack:get_name()
     if not node then node = minetest.get_node(pos) end
 
     -- figure out if this node is active or not
@@ -14,7 +14,7 @@ function pmb_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thin
         active_name = node.name .. "_active"
     end
 
-    local fuel_time = math.ceil(minetest.get_item_group(wielditem, "fuel"))
+    local fuel_time = math.ceil(minetest.get_item_group(item_name, "fuel"))
 
     if fuel_time >= 1 then
         if node.name == inactive_name then
@@ -40,8 +40,8 @@ function pmb_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thin
             max_hear_distance = 5,
         })
 
-        itemstack:take_item()
-    elseif wielditem == "" and node.name == active_name then
+        itemstack:take_item(1)
+    elseif item_name == "" and node.name == active_name then
         -- pmb_cooking.deactivate_burner(pos, node)
     end
     return itemstack

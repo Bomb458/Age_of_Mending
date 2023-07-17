@@ -56,6 +56,57 @@ function pmb_pipes.get_dir_of_node(pos)
     return param2_to_dir[p]
 end
 
+function pmb_pipes.suck_up_items(from_pos, to_pos, amount, options)
+    options = options or {}
+    if not amount then amount = 1 end
+
+    -- going to
+    local to_meta = minetest.get_meta(to_pos)
+    local to_inv = to_meta:get_inventory()
+    local to_node = minetest.get_node_or_nil(to_pos)
+    if not to_node then
+        -- if the node is unloaded
+        return false
+    end
+    local to_node_def = minetest.registered_nodes[to_node.name]
+
+
+    for i, obj in ipairs(minetest.get_objects_in_area(
+        vector.new(
+            from_pos.x - 0.5,
+            from_pos.y - 0.5,
+            from_pos.z - 0.5
+        ),
+        vector.new(
+            from_pos.x + 0.5,
+            from_pos.y + 0.5,
+            from_pos.z + 0.5
+        )
+    )) do repeat
+        local ent = obj:get_luaentity()
+        if (not ent) or ent.name ~= "__builtin:item" then break end
+        local stack = ItemStack(ent.itemstring)
+        local oldstack = ItemStack(stack)
+        if not ((not options.filter) or (options.filter
+        and pmb_pipes.is_in_filter(stack:get_name(), options.filter))) then break end
+
+        if not to_inv:room_for_item("main", stack) then break end
+
+        stack:set_count(math.min(stack:get_count(), amount))
+        stack = to_inv:add_item("main", stack)
+
+        local left = oldstack:get_count() - (amount - stack:get_count())
+
+        if left <= 0 then
+            obj:remove()
+        else
+            oldstack:set_count(left)
+            ent.set_item(ent, oldstack)
+        end
+    until true
+    end
+end
+
 function pmb_pipes.move_item_to(from_pos, to_pos, amount, options)
 
     -- show the items moving for debug
@@ -101,8 +152,12 @@ function pmb_pipes.move_item_to(from_pos, to_pos, amount, options)
     oldstack:set_count(oldstack:get_count() - take)
 
     if to_node_def._on_input_item then
+        local before = newstack:get_count()
         newstack = to_node_def._on_input_item(to_pos, newstack)
-        from_inv:set_stack(invname, index, newstack)
+        local taken = before - newstack:get_count()
+        oldstack = ItemStack(itemstack)
+        oldstack:take_item(taken)
+        from_inv:set_stack(invname, index, oldstack)
     elseif to_inv:room_for_item("main", newstack) then
         from_inv:set_stack(invname, index, oldstack)
         minetest.after(0.001, function ()

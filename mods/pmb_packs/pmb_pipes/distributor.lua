@@ -22,9 +22,11 @@ local function fix_formspec(pos)
     -- set up the formspec and stuff
     local meta = minetest.get_meta(pos)
     meta:set_string("formspec",
-        "size[10,6.5]"..
-        "list[context;main;2.5,0.5;5,1;]"..
-        pmb_inventory.player.get_formspec({x=0,y=2}))
+        "size[24.00,12.0]"..
+        ((pmb_inventory and pmb_inventory.get_itemslot_array(11.5, 5, 1, 1)) or "")..
+        "list[context;main;11.5,5;1,1;]"..
+        pmb_inventory.player.get_formspec(nil)
+    )
     meta:set_string("infotext", "Distributor");
     local inv = meta:get_inventory()
     inv:set_size("main", 5)

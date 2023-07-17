@@ -96,7 +96,7 @@ minetest.register_node('pmb_cooking:fire_pit_active', {
         local charcoal = meta:get_int("charcoal") or 0
         if charcoal > 0 then
             if math.random() < 0.2 then
-                minetest.add_item(vector.offset(pos, math.random()*0.2, 1.1, math.random()*0.2), ItemStack("pmb_items:charcoal"))
+                minetest.add_item(vector.offset(pos, math.random()*0.2, 0.5, math.random()*0.2), ItemStack("pmb_items:charcoal"))
             end
             charcoal = math.max(charcoal - 1, 0)
             meta:set_int("charcoal", charcoal)

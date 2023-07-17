@@ -70,16 +70,20 @@ end
 local function fix_formspec(pos)
     -- set up the formspec and stuff
     local meta = minetest.get_meta(pos)
-    local bgs = (pmb_inventory and pmb_inventory.get_itemslot_array(2.5, 1, 5, 1)) or ""
-    meta:set_string("formspec",
-        "size[10,7]"..
-        bgs..
-        "image[4,0;2,1;pmb_pipes_text_filter.png]"..
-        "list[context;filter;2.5,1;5,1;]"..
-        pmb_inventory.player.get_formspec({x=0,y=2.5}))
-    meta:set_string("infotext", "Siphon");
     local inv = meta:get_inventory()
     inv:set_size("filter", 5)
+    inv:set_size("main", 1)
+    meta:set_string("formspec",
+        "size[24.00,12.0]"..
+        "image[11.2,4;2,1;pmb_pipes_text_filter.png]"..
+        ((pmb_inventory and pmb_inventory.get_itemslot_array(9.5, 5, 5, 1)) or "")..
+        "list[context;filter;9.5,5;5,1;]"..
+        ((pmb_inventory and pmb_inventory.get_itemslot_array(11.5, 3, 1, 1)) or "")..
+        "list[context;main;11.5,3;1,1;]"..
+        pmb_inventory.player.get_formspec(nil)..
+        pmb_inventory.player.get_formspec(nil)
+    )
+    meta:set_string("infotext", "Siphon");
 end
 
 minetest.register_node('pmb_pipes:siphon', {
@@ -106,16 +110,17 @@ minetest.register_node('pmb_pipes:siphon', {
         local metavec = pmb_pipes.get_dir_of_node(pos)
         local to_pos = vector.add(pos, vector.multiply(metavec, -1))
         local from_pos = vector.add(pos, metavec)
-        if (not to_pos) or (not from_pos) then return true end
+        if (not to_pos) or (not pos) then return true end
         local filter = get_filter(pos)
         if #filter == 0 then filter = nil end
-        local ret = pmb_pipes.move_item_to(from_pos, to_pos, pmb_pipes.item_move_count, {filter = filter})
-        if ret then
-            local nt = minetest.get_node_timer(from_pos)
-            if not nt:is_started() then
-                nt:start(1)
-            end
+        local ret = false
+        ret = pmb_pipes.move_item_to(pos, to_pos, pmb_pipes.item_move_count, {filter = filter}) or ret
+        ret = pmb_pipes.move_item_to(from_pos, pos, pmb_pipes.item_move_count, {filter = filter}) or ret
+
+        if not ret then
+            ret = pmb_pipes.suck_up_items(from_pos, pos, pmb_pipes.item_move_count, {filter = filter})
         end
+
         -- siphon must be always active
         return true
     end,
