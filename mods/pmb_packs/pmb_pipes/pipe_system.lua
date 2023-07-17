@@ -110,11 +110,13 @@ end
 function pmb_pipes.move_item_to(from_pos, to_pos, amount, options)
 
     -- show the items moving for debug
-    minetest.add_particle({
-        pos = to_pos,
-        velocity = vector.new(0, 3, 0),
-        texture = "pmb_pipes_pipe.png",
-    })
+    if false then
+        minetest.add_particle({
+            pos = to_pos,
+            velocity = vector.new(0, 3, 0),
+            texture = "pmb_pipes_pipe.png",
+        })
+    end
 
     options = options or {}
     -- node coming from
