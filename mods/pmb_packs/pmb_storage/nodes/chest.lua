@@ -9,16 +9,14 @@ local formspec = [[
 
 local function set_up_inventory(pos)
   local meta = minetest.get_meta(pos)
-  local bgs = ""
-  if pmb_inventory then bgs = pmb_inventory.get_itemslot_array(0, 0, 10, 3) end
   local inv = meta:get_inventory()
   inv:set_size("main", 10*3)
   meta:set_string("formspec",
-    "size[10,8]"..
-    "background["..(-0.5)..","..(-0.5)..";"..(11)..","..(4)..";pmb_inv_bg.png^[opacity:100]"..
-    bgs..
-    "list[context;main;0,0;10,3;]"..
-    pmb_inventory.player.get_formspec({x=0,y=3.5})
+      "size[24.00,12.0]"..
+      "background["..(5.5)..","..(2.5)..";"..(11)..","..(4)..";pmb_inv_bg.png^[opacity:100]"..
+      ((pmb_inventory and pmb_inventory.get_itemslot_array(6, 3, 10, 3)) or "")..
+      "list[context;main;6,3;10,3;]"..
+      pmb_inventory.player.get_formspec(nil)
   )
   meta:set_string("infotext", "Chest");
 end
