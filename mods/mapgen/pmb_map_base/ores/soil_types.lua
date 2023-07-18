@@ -96,3 +96,26 @@ minetest.register_ore({
   y_max		= alt_max,
   biomes = pmb_biomes.registered,
 })
+
+minetest.register_ore({
+  ore_type	= "blob",
+  -- ore		    = "pmb_underworld:glow_rock",
+  ore		    = "pmb_stone:limestone",
+  wherein		= {"group:stone"},
+  clust_scarcity	= 50000,
+  clust_num_ores	= 40,
+  clust_size	= 70,
+  noise_params = {
+    offset  = -1.1,
+    scale   = 1.4,
+    spread  = {x=800, y=800, z=800},
+    seed    = 765,
+    octaves = 3,
+    persist = 0.6,
+    lacunarity = 2,
+    flags = "defaults",
+  },
+  y_min		= alt_min,
+  y_max		= alt_max,
+  -- biomes = pmb_biomes.registered,
+})

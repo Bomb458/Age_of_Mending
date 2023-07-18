@@ -11,7 +11,7 @@ local p = 0.1
 minetest.register_decoration({
   name = "pmb_flora:flower_red",
   deco_type = "simple",
-  place_on = {"pmb_soil:dirt_with_grass"}, -- only on grasslike nodes
+  place_on = {"group:topsoil"}, -- only on grasslike nodes
   sidelen = 16,
   noise_params = {
     offset = -p + o,
@@ -30,7 +30,7 @@ minetest.register_decoration({
 minetest.register_decoration({
   name = "pmb_flora:flower_white",
   deco_type = "simple",
-  place_on = {"pmb_soil:dirt_with_grass"}, -- only on grasslike nodes
+  place_on = {"group:topsoil"}, -- only on grasslike nodes
   sidelen = 16,
   noise_params = {
     offset = -p + o,
@@ -44,6 +44,25 @@ minetest.register_decoration({
   y_max = alt_max,
   y_min = sealevel + 1,
   decoration = "pmb_flora:flower_white",
+})
+
+minetest.register_decoration({
+  name = "pmb_flora:flower_yellow",
+  deco_type = "simple",
+  place_on = {"group:topsoil"}, -- only on grasslike nodes
+  sidelen = 16,
+  noise_params = {
+    offset = -p + o,
+    scale = p,
+    spread = {x = 7, y = 7, z = 7},
+    seed = 9886,
+    octaves = 3,
+    persist = 0.2
+  },
+  biomes = pmb_biomes.flowers,
+  y_max = alt_max,
+  y_min = sealevel + 1,
+  decoration = "pmb_flora:flower_yellow",
 })
 
 end

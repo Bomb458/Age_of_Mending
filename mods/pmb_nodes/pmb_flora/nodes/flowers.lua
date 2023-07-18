@@ -40,4 +40,5 @@ end
 
 pmb_flora.register_flower("Daisy", "white", "white")
 pmb_flora.register_flower("Rose", "red", "red")
+pmb_flora.register_flower("Bear's Ear", "yellow", "yellow")
 
