@@ -2,9 +2,10 @@ local mod_name = minetest.get_current_modname()
 local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
-local sd = {}
+local reg = {}
 
 function pmb_ambiance.register_ambience(name, def)
+    reg[#reg+1] = def
 end
 
 
@@ -15,10 +16,19 @@ end
 
 local pl = {}
 
-function pmb_ambiance.play(player, spec, fade)
-    if not pl[player] then pl[player] = {} end
-    local id = minetest.sound_play(spec.name, spec)
+local function check_player(player)
+    if not pl[player] then
+        pl[player] = {
+            stack = {},
+            time = 1,
+        }
+    end
 end
+
+function pmb_ambiance.play(player, spec, fade)
+    pl[player].id = minetest.sound_play(spec.name, spec)
+end
+
 
 local cricket_biomes = pmb_biomes.overworld or {}
 
@@ -35,12 +45,12 @@ pmb_ambiance.register_ambience("pmb_crickets", {
         name = name
     } end,
     -- return false to not play, true to play
-    can_play = function(self, player, biome_data)
+    can_play = function(self, player, data)
         local t = minetest.get_timeofday()
         if not (t < 0.25 and t > 0.75) then return end
         local pi = player_info.get(player)
         local dist = pi and pi.radar_avg
-        if (biome_data.biome_name and cricket_biomes[biome_data.biome_name]) then
+        if (data.biome_name and cricket_biomes[data.biome_name]) then
             return true
         end
         return true
@@ -56,4 +66,24 @@ pmb_ambiance.register_ambience("pmb_crickets", {
     end,
 })
 
+minetest.register_globalstep(function(dtime)
+    if true then return end -- disable for now
+    for i, player in ipairs(minetest.get_connected_players()) do
+    repeat
+        check_player(player)
+        if pl[player].time > 0 then pl[player].time = pl[player].time - dtime break end
+        pl[player].time = 1
+
+        local pos = player:get_pos()
+        if not pos then break end
+        local biome_data = minetest.get_biome_data(pos)
+        local data = {
+            biome_name = minetest.get_biome_name(biome_data.biome) or "default"
+        }
+        for k, def in ipairs(reg) do
+            --
+        end
+    until true
+    end
+end)
 
