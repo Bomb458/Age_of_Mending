@@ -57,7 +57,7 @@ minetest.register_node("pmb_flora:potato_seeds", {
         minetest.set_node(pos, {name=potato_variants[1], param2 = 8})
     end,
     on_place = function(itemstack, placer, pointed_thing)
-        local ret = pmb_util.try_to_rightclick_node(itemstack, placer, pointed_thing)
+        local ret = pmb_util.try_rightclick(itemstack, placer, pointed_thing)
         if ret then return ret end
         return pmb_util.only_place_above(itemstack, placer, pointed_thing, {"soil"})
     end,
