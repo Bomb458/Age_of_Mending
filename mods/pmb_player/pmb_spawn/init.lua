@@ -16,6 +16,7 @@ local world_data = {
 local function save_spawn_data()
     local data = minetest.serialize(world_data)
     local file = io.open(save_path..DIR_DELIM.."pmb_spawn.txt", "w")
+    if not file then return end
     file:write(data)
     file:close()
 end
@@ -49,7 +50,7 @@ minetest.register_chatcommand("spawn", {
     privs = {pmb_spawn = true},
     func = function(name, param)
         local player = minetest.get_player_by_name(name)
-		local parse = string.split(param, " ")
+        local parse = string.split(param, " ")
         if parse[1] == "set" then
             if player then
                 local p = player:get_pos()

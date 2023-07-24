@@ -92,9 +92,9 @@ minetest.register_tool("pmb_muskets:blunderbuss", {
     _tt_uses = "Infinite",
     inventory_image = "pmb_muskets_blunderbuss_loaded.png",
     wield_image = "pmb_muskets_blunderbuss.png^[transform3",
-	wield_scale = {x=8.0/3,y=5.0/3,z=4.0},
+    wield_scale = {x=8.0/3,y=5.0/3,z=4.0},
     tool_capabilities = {
-		damage_groups = {
+        damage_groups = {
             blunt=2,
         },
     },
@@ -102,8 +102,8 @@ minetest.register_tool("pmb_muskets:blunderbuss", {
     on_secondary_use = use_musket,
     on_place = use_musket,
     _wield3d_textures = "pmb_muskets:blunderbuss_loaded",
-	_wield3d_offset =   {x=-0.7, y=4.0, z=-2.3},
-	_wield3d_scale = {x=0.12, y=0.12, z=0.12},
+    _wield3d_offset =   {x=-0.7, y=4.0, z=-2.3},
+    _wield3d_scale = {x=0.12, y=0.12, z=0.12},
     _override_item_entity = {
         visual_size = {x=0.12, y=0.12, z=0.12},
     },
@@ -115,17 +115,17 @@ minetest.register_tool("pmb_muskets:blunderbuss_loaded", {
     _tt_uses = "Infinite",
     inventory_image = "pmb_muskets_blunderbuss.png",
     wield_image = "pmb_muskets_blunderbuss_wield.png",
-	wield_scale = {x=8.0,y=5.0,z=6.0},
+    wield_scale = {x=8.0,y=5.0,z=6.0},
     tool_capabilities = {
-		damage_groups = {
+        damage_groups = {
             blunt=2,
         },
     },
     groups = { musket = 1 },
     on_secondary_use = use_musket,
     on_place = use_musket,
-	_wield3d_offset =   {x=-0.7, y=4.0, z=-2.3},
-	_wield3d_scale = {x=0.12, y=0.12, z=0.12},
+    _wield3d_offset =   {x=-0.7, y=4.0, z=-2.3},
+    _wield3d_scale = {x=0.12, y=0.12, z=0.12},
     _override_item_entity = {
         visual_size = {x=0.12, y=0.12, z=0.12},
     },

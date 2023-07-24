@@ -133,9 +133,9 @@ end)
 
 
 minetest.register_tool("pmb_combat:cooldown_debug", {
-	description = S("For debug"),
-	inventory_image = "pmb_wooden_pickaxe.png^[transformR180",
-	groups = { not_in_creative_inventory = 1 },
+    description = S("For debug"),
+    inventory_image = "pmb_wooden_pickaxe.png^[transformR180",
+    groups = { not_in_creative_inventory = 1 },
     on_secondary_use = function(itemstack, user, pointed_thing)
         if pmb_combat.cooldown.can_use(itemstack) then
             itemstack = pmb_combat.cooldown.wear_start(itemstack, "windup")

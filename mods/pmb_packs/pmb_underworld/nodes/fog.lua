@@ -22,7 +22,7 @@ minetest.register_node("pmb_underworld:fog", {
     drop = "",
     -- sounds = pmb_sounds.default_stone(),
     light_source = pmb_underworld.lava_rock_light,
-	post_effect_color = {a=150, r=0x43, g=0x3C, b=0x6C},
+    post_effect_color = {a=150, r=0x43, g=0x3C, b=0x6C},
 })
 
 minetest.register_node("pmb_underworld:fog_10", {
@@ -46,5 +46,5 @@ minetest.register_node("pmb_underworld:fog_10", {
     drop = "",
     -- sounds = pmb_sounds.default_stone(),
     light_source = 10,
-	post_effect_color = {a=150, r=0x43, g=0x3C, b=0x6C},
+    post_effect_color = {a=150, r=0x43, g=0x3C, b=0x6C},
 })

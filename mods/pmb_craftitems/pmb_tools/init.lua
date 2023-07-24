@@ -36,7 +36,7 @@ minetest.register_tool("pmb_tools:stone_pickaxe", {
                 uses = 128,
             },
         },
-		damage_groups = {
+        damage_groups = {
             pierce=2,
         },
     }),
@@ -61,7 +61,7 @@ minetest.register_tool("pmb_tools:stone_axe", {
                 uses = 0,
             },
         },
-		damage_groups = {
+        damage_groups = {
             slash=2,
             blunt=2,
         },
@@ -101,7 +101,7 @@ minetest.register_tool("pmb_tools:iron_pickaxe", {
                 uses = 600,
             },
         },
-		damage_groups = {
+        damage_groups = {
             pierce=3,
         },
     }),
@@ -126,7 +126,7 @@ minetest.register_tool("pmb_tools:iron_axe", {
                 uses = 0,
             },
         },
-		damage_groups = {
+        damage_groups = {
             slash=3,
             blunt=2,
         },
@@ -166,7 +166,7 @@ minetest.register_tool("pmb_tools:bronze_pickaxe", {
                 uses = 400,
             },
         },
-		damage_groups = {
+        damage_groups = {
             pierce=3,
         },
     }),
@@ -191,7 +191,7 @@ minetest.register_tool("pmb_tools:bronze_axe", {
                 uses = 0,
             },
         },
-		damage_groups = {
+        damage_groups = {
             pierce=3,
             slash=2,
         },
@@ -236,7 +236,7 @@ minetest.register_tool("pmb_tools:diamond_pickaxe", {
                 uses = 5000,
             },
         },
-		damage_groups = {
+        damage_groups = {
             pierce=3,
         },
     }),
@@ -261,7 +261,7 @@ minetest.register_tool("pmb_tools:diamond_axe", {
                 uses = 0,
             },
         },
-		damage_groups = {
+        damage_groups = {
             slash=3,
             blunt=2,
         },

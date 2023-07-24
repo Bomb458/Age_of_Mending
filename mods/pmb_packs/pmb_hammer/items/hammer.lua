@@ -32,7 +32,7 @@ minetest.register_tool("pmb_hammer:iron_hammer", {
                 uses = uses,
             },
         },
-		damage_groups = {
+        damage_groups = {
             blunt=5,
         },
     },

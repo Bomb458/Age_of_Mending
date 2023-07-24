@@ -16,10 +16,10 @@ local function use_bow(itemstack, user, pointed_thing)
 end
 
 minetest.register_tool("pmb_bow:bow", {
-	description = S("Bow"),
-	wield_image = "pmb_bow.png",
-	inventory_image = "pmb_bow_bar.png",
-	groups = { weapon = 1 },
+    description = S("Bow"),
+    wield_image = "pmb_bow.png",
+    inventory_image = "pmb_bow_bar.png",
+    groups = { weapon = 1 },
     on_secondary_use = function(itemstack, user, pointed_thing)
         if pmb_combat.cooldown.is_ready(itemstack) then
             player_model.set_anim(user, {tag="pmb_bow_bow_aim", actions={"aim"}})

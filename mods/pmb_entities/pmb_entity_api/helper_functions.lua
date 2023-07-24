@@ -1,8 +1,8 @@
 
 function pmb_entity_api.on_activate(self, staticdata, dtime_s)
-	local data = minetest.deserialize(staticdata)
+    local data = minetest.deserialize(staticdata)
     if pmb_mob_spawn ~= nil and self._name then pmb_mob_spawn.add_to_cap(self._name) end
-	if data then
+    if data then
         for key, val in pairs(data) do
             if key then
                 self[key] = val
@@ -10,7 +10,7 @@ function pmb_entity_api.on_activate(self, staticdata, dtime_s)
         end
     else
         -- minetest.chat_send_all(dump(data))
-	end
+    end
 end
 
 function pmb_entity_api.on_deactivate(self, removed)
@@ -32,7 +32,7 @@ function pmb_entity_api.get_staticdata(self)
     data._flags = self._flags
     data._age = self._age
     data._name = self._name
-	return minetest.serialize(data)
+    return minetest.serialize(data)
 end
 
 

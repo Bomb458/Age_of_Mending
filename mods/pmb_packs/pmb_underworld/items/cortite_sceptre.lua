@@ -97,14 +97,14 @@ end
 
 local tex = "pmb_underworld_cortite_sceptre_orb.png"
 minetest.register_entity("pmb_underworld:cortite_orb", {
-	physical = false,
-	timer = 0,
-	textures = {tex, tex, tex, tex, tex, tex,},
+    physical = false,
+    timer = 0,
+    textures = {tex, tex, tex, tex, tex, tex,},
     visual = "cube",
-	visual_size = {x=0.5, y=0.5},
-	collisionbox = {-0.2, -0.2, -0.2, 0.2, 0.2, 0.2,},
+    visual_size = {x=0.5, y=0.5},
+    collisionbox = {-0.2, -0.2, -0.2, 0.2, 0.2, 0.2,},
     use_texture_alpha = false,
-	pointable = false,
+    pointable = false,
     glow = 14,
     _last_pos = false,
     _parent = nil,

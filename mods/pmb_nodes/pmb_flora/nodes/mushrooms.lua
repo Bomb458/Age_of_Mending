@@ -35,7 +35,7 @@ function pmb_flora.register_mushroom(name, params)
             node.param2 = 8 -- this makes it randomly offset horizontally
             minetest.swap_node(pos, node, true)
         end,
-	    on_secondary_use = params and params.on_secondary_use,
+        on_secondary_use = params and params.on_secondary_use,
     })
 end
 

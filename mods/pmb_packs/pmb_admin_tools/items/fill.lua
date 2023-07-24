@@ -42,13 +42,13 @@ local function tex(name)
     return {name,name,name,name,name,name}
 end
 local entity = {
-	physical = false,
-	textures = tex("pmb_admin_tools_fill_ENTITY.png^[colorize:#04f:100"),
+    physical = false,
+    textures = tex("pmb_admin_tools_fill_ENTITY.png^[colorize:#04f:100"),
     visual = "cube",
-	visual_size = {x=1.1, y=1.1},
-	collisionbox = {-0.2, -0.2, -0.2, 0.2, 0.2, 0.2,},
+    visual_size = {x=1.1, y=1.1},
+    collisionbox = {-0.2, -0.2, -0.2, 0.2, 0.2, 0.2,},
     use_texture_alpha = true,
-	pointable = false,
+    pointable = false,
     _parent = false,
     _timer = 1,
     _type = 1,

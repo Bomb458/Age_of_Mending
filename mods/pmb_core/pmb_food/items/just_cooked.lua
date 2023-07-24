@@ -36,9 +36,9 @@ minetest.register_alias("pmb_items:baked_potato", "pmb_food:baked_potato")
 
 -- pumpkin soup
 minetest.register_craftitem("pmb_food:pumpkin_cooked", {
-	description = S("Cooked Pumpkin"),
-	inventory_image = "pmb_pumpkin_cooked.png",
-	groups = { item_wooden_bowl_pumpkin_soup = 1, craftitem = 1, food = 1, },
+    description = S("Cooked Pumpkin"),
+    inventory_image = "pmb_pumpkin_cooked.png",
+    groups = { item_wooden_bowl_pumpkin_soup = 1, craftitem = 1, food = 1, },
 })
 pmb_util.register_wield_use_delay("pmb_food:pumpkin_cooked", {
     windup = 2,
@@ -67,9 +67,9 @@ pmb_cooking.register_cooking({
 
 
 minetest.register_craftitem("pmb_food:cooked_animal_meat", {
-	description = S("Animal Meat"),
-	inventory_image = "pmb_cooked_animal_meat.png",
-	groups = { item_cooked_animal_meat = 1, craftitem = 1, },
+    description = S("Animal Meat"),
+    inventory_image = "pmb_cooked_animal_meat.png",
+    groups = { item_cooked_animal_meat = 1, craftitem = 1, },
 })
 pmb_util.register_wield_use_delay("pmb_food:cooked_animal_meat", {
     windup = 2,

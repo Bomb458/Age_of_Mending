@@ -33,7 +33,7 @@ function pmb_util.rotate_and_place_from(position, placer, itemstack, pointed_thi
 
     local node_name = minetest.get_node_or_nil(position).name
 
-	local pos = pointed_thing.above
+    local pos = pointed_thing.above
 
     local facedir = (minetest.dir_to_facedir(placer:get_look_dir()) + flags.offset) % 24
 

@@ -82,9 +82,9 @@ minetest.register_tool("pmb_muskets:pistol", {
     _tt_uses = "Infinite",
     inventory_image = "pmb_muskets_pistol_loaded.png",
     wield_image = "pmb_muskets_pistol.png^[transform3",
-	wield_scale = {x=8.0/3,y=5.0/3,z=4.0},
+    wield_scale = {x=8.0/3,y=5.0/3,z=4.0},
     tool_capabilities = {
-		damage_groups = {
+        damage_groups = {
             blunt=2,
         },
     },
@@ -92,9 +92,9 @@ minetest.register_tool("pmb_muskets:pistol", {
     on_secondary_use = use_musket,
     on_place = use_musket,
     _wield3d_textures = "pmb_muskets:pistol_loaded",
-	_wield3d_rotation =   {x=-90, y=0, z=-90},
-	_wield3d_offset =   {x=0, y=2.0, z=1.0},
-	_wield3d_scale = {x=0.12, y=0.12, z=0.12},
+    _wield3d_rotation =   {x=-90, y=0, z=-90},
+    _wield3d_offset =   {x=0, y=2.0, z=1.0},
+    _wield3d_scale = {x=0.12, y=0.12, z=0.12},
     _override_item_entity = {
         visual_size = {x=0.12, y=0.12, z=0.12},
     },
@@ -112,9 +112,9 @@ minetest.register_tool("pmb_muskets:pistol_loaded", {
     _tt_uses = "Infinite",
     inventory_image = "pmb_muskets_pistol.png",
     wield_image = "pmb_muskets_pistol_wield.png",
-	wield_scale = {x=8.0,y=5.0,z=4.0},
+    wield_scale = {x=8.0,y=5.0,z=4.0},
     tool_capabilities = {
-		damage_groups = {
+        damage_groups = {
             blunt=2,
         },
     },
@@ -122,9 +122,9 @@ minetest.register_tool("pmb_muskets:pistol_loaded", {
     -- on_use = use_musket,
     on_secondary_use = on_fire,
     on_place = on_fire,
-	_wield3d_offset =   {x=-0.7, y=2.5, z=-1.5},
-	_wield3d_rotation =   {x=-90, y=30, z=-90},
-	_wield3d_scale = {x=0.12, y=0.12, z=0.12},
+    _wield3d_offset =   {x=-0.7, y=2.5, z=-1.5},
+    _wield3d_rotation =   {x=-90, y=30, z=-90},
+    _wield3d_scale = {x=0.12, y=0.12, z=0.12},
     _override_item_entity = {
         visual_size = {x=0.12, y=0.12, z=0.12},
     },

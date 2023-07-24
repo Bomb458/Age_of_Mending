@@ -6,230 +6,230 @@ dofile(mod_path .. DIR_DELIM .. "api.lua")
 pmb_nodes_surface = {}
 pmb_nodes_surface.drowning = 2
 
-minetest.register_node('pmb_nodes_surface:water_source', {
-  description = 'Water Source',
-  groups = { nature = 1, water_source = 1, liquid = 3, water = 3, flowing = 0, dynamic_source=1 },
+minetest.register_node("pmb_nodes_surface:water_source", {
+    description = "Water Source",
+    groups = { nature = 1, water_source = 1, liquid = 3, water = 3, flowing = 0, dynamic_source=1 },
 
-  tiles = { {
-      name = 'pmb_surface_water_animated.png',
-      backface_culling = false,
-      animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
-  } },
-  use_texture_alpha = 'blend',
-  drawtype = 'liquid',
-  paramtype = 'light',
-  waving = 3,
+    tiles = {{
+        name = "pmb_surface_water_animated.png",
+        backface_culling = false,
+        animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
+    }},
+    use_texture_alpha = "blend",
+    drawtype = "liquid",
+    paramtype = "light",
+    waving = 3,
 
-  walkable = false,
-	is_ground_content = false,
-  liquid_move_physics = true,
-  move_resistance = 1,
-  drowning = pmb_nodes_surface.drowning,
-  pointable = false,
-  diggable = false,
-  buildable_to = true,
-  liquidtype = "source",
-  liquid_viscosity = 0,
-  liquid_renewable = (not pmb_fluid_api.enabled),
-  liquid_range = 8,
-  liquid_alternative_source = "pmb_nodes_surface:water_source",
-  liquid_alternative_flowing = "pmb_nodes_surface:water_flowing",
-  --_on_node_update = pmb_fluid_api.flow_maybe(0.5)
-	post_effect_color = {a=200, r=0x23, g=0x3E, b=0x6C},
+    walkable = false,
+    is_ground_content = false,
+    liquid_move_physics = true,
+    move_resistance = 1,
+    drowning = pmb_nodes_surface.drowning,
+    pointable = false,
+    diggable = false,
+    buildable_to = true,
+    liquidtype = "source",
+    liquid_viscosity = 0,
+    liquid_renewable = (not pmb_fluid_api.enabled),
+    liquid_range = 8,
+    liquid_alternative_source = "pmb_nodes_surface:water_source",
+    liquid_alternative_flowing = "pmb_nodes_surface:water_flowing",
+    --_on_node_update = pmb_fluid_api.flow_maybe(0.5)
+    post_effect_color = {a=200, r=0x23, g=0x3E, b=0x6C},
 })
 
 local flowing_selectionbox = { -0.01, -0.01, -0.01, 0.01, 0.01, 0.01 }
-minetest.register_node('pmb_nodes_surface:water_flowing', {
-  description = 'Water Flowing',
-  groups = { nature = 1, water_flowing = 1, liquid = 3, water = 3, flowing = 1, dynamic_flow=1 },
+minetest.register_node("pmb_nodes_surface:water_flowing", {
+    description = "Water Flowing",
+    groups = { nature = 1, water_flowing = 1, liquid = 3, water = 3, flowing = 1, dynamic_flow=1 },
 
-  special_tiles = {
-    {
-      name = 'pmb_surface_water_animated.png',
-      backface_culling = false,
-      animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
+    special_tiles = {
+        {
+            name = "pmb_surface_water_animated.png",
+            backface_culling = false,
+            animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
+        },
+        {
+            name = "pmb_surface_water_animated.png",
+            backface_culling = false,
+            animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
+        }
     },
-    {
-      name = 'pmb_surface_water_animated.png',
-      backface_culling = false,
-      animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
-    }
-  },
-  tiles = {
-    name = 'pmb_surface_water_animated.png',
-    backface_culling = false,
-    animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
-  },
-  use_texture_alpha = 'blend',
-	drawtype = "flowingliquid",
-
-  selectionbox = flowing_selectionbox,
-
-  paramtype = 'light',
-	paramtype2 = "flowingliquid",
-  waving = 3,
-
-  walkable = false,
-  liquid_move_physics = true,
-  move_resistance = 1,
-  drowning = pmb_nodes_surface.drowning,
-  pointable = false,
-  diggable = false,
-  buildable_to = true,
-	liquidtype = "flowing",
-  liquid_viscosity = 0,
-  liquid_renewable = (not pmb_fluid_api.enabled),
-  -- liquid_range = 8,
-  liquid_alternative_source = "pmb_nodes_surface:water_source",
-  liquid_alternative_flowing = "pmb_nodes_surface:water_flowing",
-	post_effect_color = {a=150, r=0x23, g=0x3E, b=0x6C},
-})
-
-minetest.register_node('pmb_nodes_surface:river_water_source', {
-  description = 'River Water Source',
-  groups = { nature = 1, water_source = 1, liquid = 3, water = 3, flowing = 0 },
-
-  tiles = { {
-    name = 'pmb_surface_water_animated.png',
-    backface_culling = false,
-    animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
-  } },
-  use_texture_alpha = 'blend',
-  drawtype = 'liquid',
-  paramtype = 'light',
-  waving = 3,
-
-  walkable = false,
-	is_ground_content = false,
-  liquid_move_physics = true,
-  move_resistance = 1,
-  drowning = pmb_nodes_surface.drowning,
-  pointable = false,
-  diggable = false,
-  buildable_to = true,
-  liquidtype = "source",
-  liquid_viscosity = 0,
-  liquid_renewable = (not pmb_fluid_api.enabled),
-  liquid_range = 4,
-  liquid_alternative_source = "pmb_nodes_surface:river_water_source",
-  liquid_alternative_flowing = "pmb_nodes_surface:river_water_flowing",
-})
-
-minetest.register_node('pmb_nodes_surface:river_water_flowing', {
-  description = 'River Water Flowing',
-  groups = { nature = 1, water_flowing = 1, liquid = 3, water = 3, flowing = 1 },
-
-  special_tiles = {
-    {
-      name = 'pmb_surface_water_animated.png',
-      backface_culling = false,
-      animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
+    tiles = {
+        name = "pmb_surface_water_animated.png",
+        backface_culling = false,
+        animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
     },
-    {
-      name = 'pmb_surface_water_animated.png',
-      backface_culling = false,
-      animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
-    }
-  },
-  tiles = {
-    name = 'pmb_surface_water_animated.png',
-    backface_culling = false,
-    animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
-  },
-  use_texture_alpha = 'blend',
-	drawtype = "flowingliquid",
+    use_texture_alpha = "blend",
+    drawtype = "flowingliquid",
 
-  selectionbox = flowing_selectionbox,
+    selectionbox = flowing_selectionbox,
 
-  paramtype = 'light',
-	paramtype2 = "flowingliquid",
-  waving = 3,
+    paramtype = "light",
+    paramtype2 = "flowingliquid",
+    waving = 3,
 
-  walkable = false,
-	is_ground_content = false,
-  liquid_move_physics = true,
-  move_resistance = 1,
-  drowning = pmb_nodes_surface.drowning,
-  pointable = false,
-  diggable = false,
-  buildable_to = true,
-	liquidtype = "flowing",
-  liquid_viscosity = 0,
-  liquid_range = 4,
-  liquid_renewable = (not pmb_fluid_api.enabled),
-  liquid_alternative_source = "pmb_nodes_surface:river_water_source",
-  liquid_alternative_flowing = "pmb_nodes_surface:river_water_flowing",
+    walkable = false,
+    liquid_move_physics = true,
+    move_resistance = 1,
+    drowning = pmb_nodes_surface.drowning,
+    pointable = false,
+    diggable = false,
+    buildable_to = true,
+    liquidtype = "flowing",
+    liquid_viscosity = 0,
+    liquid_renewable = (not pmb_fluid_api.enabled),
+    -- liquid_range = 8,
+    liquid_alternative_source = "pmb_nodes_surface:water_source",
+    liquid_alternative_flowing = "pmb_nodes_surface:water_flowing",
+    post_effect_color = {a=150, r=0x23, g=0x3E, b=0x6C},
 })
 
-minetest.register_node('pmb_nodes_surface:lava_source', {
-  description = 'Lava Source',
-  groups = { nature = 1, lava_source = 1, liquid = 1, lava = 1, flowing = 0 },
+minetest.register_node("pmb_nodes_surface:river_water_source", {
+    description = "River Water Source",
+    groups = { nature = 1, water_source = 1, liquid = 3, water = 3, flowing = 0 },
 
-  tiles = {'pmb_surface_lava.png'},
-  use_texture_alpha = 'blend',
-  drawtype = 'liquid',
-  paramtype = 'light',
-	light_source = 13,
-  waving = 3,
+    tiles = {{
+        name = "pmb_surface_water_animated.png",
+        backface_culling = false,
+        animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
+    }},
+    use_texture_alpha = "blend",
+    drawtype = "liquid",
+    paramtype = "light",
+    waving = 3,
 
-  walkable = false,
-	is_ground_content = false,
-  liquid_move_physics = true,
-  move_resistance = 1,
-  pointable = false,
-  diggable = false,
-  buildable_to = true,
-  liquidtype = "source",
-  liquid_renewable = false,
-  liquid_viscosity = 3,
-  liquid_range = 4,
-  damage_per_second = 1, -- #TODO damage
-  liquid_alternative_source = "pmb_nodes_surface:lava_source",
-  liquid_alternative_flowing = "pmb_nodes_surface:lava_flowing",
+    walkable = false,
+    is_ground_content = false,
+    liquid_move_physics = true,
+    move_resistance = 1,
+    drowning = pmb_nodes_surface.drowning,
+    pointable = false,
+    diggable = false,
+    buildable_to = true,
+    liquidtype = "source",
+    liquid_viscosity = 0,
+    liquid_renewable = (not pmb_fluid_api.enabled),
+    liquid_range = 4,
+    liquid_alternative_source = "pmb_nodes_surface:river_water_source",
+    liquid_alternative_flowing = "pmb_nodes_surface:river_water_flowing",
 })
 
-minetest.register_node('pmb_nodes_surface:lava_flowing', {
-  description = 'Lava Flowing',
-  groups = { nature = 1, lava_flowing = 1, liquid = 1, lava = 1, flowing = 1 },
+minetest.register_node("pmb_nodes_surface:river_water_flowing", {
+    description = "River Water Flowing",
+    groups = { nature = 1, water_flowing = 1, liquid = 3, water = 3, flowing = 1 },
 
-  special_tiles = {
-    {
-      name = 'pmb_surface_lava.png',
-      backface_culling = false,
+    special_tiles = {
+        {
+            name = "pmb_surface_water_animated.png",
+            backface_culling = false,
+            animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
+        },
+        {
+            name = "pmb_surface_water_animated.png",
+            backface_culling = false,
+            animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
+        }
     },
-    {
-      name = 'pmb_surface_lava.png',
-      backface_culling = true,
-    }
-  },
-  tiles = {'pmb_surface_lava.png'},
-  -- use_texture_alpha = 'blend',
-	drawtype = "flowingliquid",
+    tiles = {
+        name = "pmb_surface_water_animated.png",
+        backface_culling = false,
+        animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
+    },
+    use_texture_alpha = "blend",
+    drawtype = "flowingliquid",
 
-  selectionbox = flowing_selectionbox,
+    selectionbox = flowing_selectionbox,
 
-  paramtype = 'light',
-	paramtype2 = "flowingliquid",
-	light_source = 13,
-  waving = 3,
+    paramtype = "light",
+    paramtype2 = "flowingliquid",
+    waving = 3,
 
-  walkable = false,
-  liquid_move_physics = true,
-  move_resistance = 1,
-  pointable = false,
-  diggable = false,
-  buildable_to = true,
-  liquidtype = "flowing",
-  liquid_renewable = false,
-  liquid_viscosity = 6,
-  liquid_range = 4,
-  damage_per_second = 1, -- #TODO damage
-  liquid_alternative_source = "pmb_nodes_surface:lava_source",
-  liquid_alternative_flowing = "pmb_nodes_surface:lava_flowing",
+    walkable = false,
+    is_ground_content = false,
+    liquid_move_physics = true,
+    move_resistance = 1,
+    drowning = pmb_nodes_surface.drowning,
+    pointable = false,
+    diggable = false,
+    buildable_to = true,
+    liquidtype = "flowing",
+    liquid_viscosity = 0,
+    liquid_range = 4,
+    liquid_renewable = (not pmb_fluid_api.enabled),
+    liquid_alternative_source = "pmb_nodes_surface:river_water_source",
+    liquid_alternative_flowing = "pmb_nodes_surface:river_water_flowing",
+})
+
+minetest.register_node("pmb_nodes_surface:lava_source", {
+    description = "Lava Source",
+    groups = { nature = 1, lava_source = 1, liquid = 1, lava = 1, flowing = 0 },
+
+    tiles = {"pmb_surface_lava.png"},
+    use_texture_alpha = "blend",
+    drawtype = "liquid",
+    paramtype = "light",
+    light_source = 13,
+    waving = 3,
+
+    walkable = false,
+    is_ground_content = false,
+    liquid_move_physics = true,
+    move_resistance = 1,
+    pointable = false,
+    diggable = false,
+    buildable_to = true,
+    liquidtype = "source",
+    liquid_renewable = false,
+    liquid_viscosity = 3,
+    liquid_range = 4,
+    damage_per_second = 1, -- #TODO damage
+    liquid_alternative_source = "pmb_nodes_surface:lava_source",
+    liquid_alternative_flowing = "pmb_nodes_surface:lava_flowing",
+})
+
+minetest.register_node("pmb_nodes_surface:lava_flowing", {
+    description = "Lava Flowing",
+    groups = { nature = 1, lava_flowing = 1, liquid = 1, lava = 1, flowing = 1 },
+
+    special_tiles = {
+        {
+            name = "pmb_surface_lava.png",
+            backface_culling = false,
+        },
+        {
+            name = "pmb_surface_lava.png",
+            backface_culling = true,
+        }
+    },
+    tiles = {"pmb_surface_lava.png"},
+    -- use_texture_alpha = "blend",
+    drawtype = "flowingliquid",
+
+    selectionbox = flowing_selectionbox,
+
+    paramtype = "light",
+    paramtype2 = "flowingliquid",
+    light_source = 13,
+    waving = 3,
+
+    walkable = false,
+    liquid_move_physics = true,
+    move_resistance = 1,
+    pointable = false,
+    diggable = false,
+    buildable_to = true,
+    liquidtype = "flowing",
+    liquid_renewable = false,
+    liquid_viscosity = 6,
+    liquid_range = 4,
+    damage_per_second = 1, -- #TODO damage
+    liquid_alternative_source = "pmb_nodes_surface:lava_source",
+    liquid_alternative_flowing = "pmb_nodes_surface:lava_flowing",
 })
 
 if pmb_fluid_api.enabled then
-  pmb_fluid_api.register_flow_down("pmb_nodes_surface:water_source", "pmb_nodes_surface:water_flowing")
-  pmb_fluid_api.register_flow_down("pmb_nodes_surface:river_water_source", "pmb_nodes_surface:river_water_flowing")
-  pmb_fluid_api.register_flow_down("pmb_nodes_surface:lava_source", "pmb_nodes_surface:lava_flowing")
+    pmb_fluid_api.register_flow_down("pmb_nodes_surface:water_source", "pmb_nodes_surface:water_flowing")
+    pmb_fluid_api.register_flow_down("pmb_nodes_surface:river_water_source", "pmb_nodes_surface:river_water_flowing")
+    pmb_fluid_api.register_flow_down("pmb_nodes_surface:lava_source", "pmb_nodes_surface:lava_flowing")
 end

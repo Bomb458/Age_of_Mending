@@ -3,46 +3,46 @@ local S = minetest.get_translator(mod_name)
 
 
 local warpberry_box = {
-	type = "fixed",
-	fixed = {
-		-6/16, -8/16, -6/16,
-		6/16, -6/16, 6/16,
-	}
+    type = "fixed",
+    fixed = {
+        -6/16, -8/16, -6/16,
+        6/16, -6/16, 6/16,
+    }
 }
 
 local warpberry_variants = {}
 
 local function random_grow_time()
-	return (math.random() * 100 + 300)
+    return (math.random() * 100 + 300)
 end
 
 local function grow_warpberry(pos, node, active_object_count, active_object_count_wider)
-	pmb_util.did_abm("crop")
+    pmb_util.did_abm("crop")
     minetest.swap_node(pos, {name="pmb_flora:warpberry_bush_fruit"})
 end
 
 minetest.register_craftitem("pmb_flora:warpberry_purple", {
-	description = pmb_util.desc(S("Warpberry"), "grey"),
-	_tt_long_desc = S(""),
-	inventory_image = "pmb_warpberry_purple.png",
-	groups = { item_warpberry = 1, craftitem = 1, warpberry = 1, produce = 1, },
+    description = pmb_util.desc(S("Warpberry"), "grey"),
+    _tt_long_desc = S(""),
+    inventory_image = "pmb_warpberry_purple.png",
+    groups = { item_warpberry = 1, craftitem = 1, warpberry = 1, produce = 1, },
 })
 minetest.register_craftitem("pmb_flora:warpberry_gold", {
-	description = pmb_util.desc(S("Warpberry"), "grey"),
-	_tt_long_desc = S(""),
-	inventory_image = "pmb_warpberry_gold.png",
-	groups = { item_warpberry = 1, craftitem = 1, warpberry = 1, produce = 1, },
+    description = pmb_util.desc(S("Warpberry"), "grey"),
+    _tt_long_desc = S(""),
+    inventory_image = "pmb_warpberry_gold.png",
+    groups = { item_warpberry = 1, craftitem = 1, warpberry = 1, produce = 1, },
 })
 
 minetest.register_craft({
-	output = "pmb_flora:warpberry_purple",
-	type = "shapeless",
-	recipe = {"pmb_flora:warpberry_gold"},
+    output = "pmb_flora:warpberry_purple",
+    type = "shapeless",
+    recipe = {"pmb_flora:warpberry_gold"},
 })
 minetest.register_craft({
-	output = "pmb_flora:warpberry_gold",
-	type = "shapeless",
-	recipe = {"pmb_flora:warpberry_purple"},
+    output = "pmb_flora:warpberry_gold",
+    type = "shapeless",
+    recipe = {"pmb_flora:warpberry_purple"},
 })
 
 local on_eat_func = pmb_food.eat({
@@ -103,24 +103,24 @@ pmb_util.register_wield_use_delay("pmb_flora:warpberry_purple", {
 
 
 minetest.register_node("pmb_flora:warpberry_seeds", {
-	description = pmb_util.desc(S("Warpberry Seed"), "grey"),
-	_tt_long_desc = S("Can be planted"),
-	inventory_image = "pmb_warpberry_seeds.png",
-	wield_image = "pmb_warpberry_seeds.png",
-	drawtype = "airlike",
-	walkable = false,
-	paramtype = "light",
-	tiles = {
-		"pmb_warpberry_stem.png"
-	},
-	after_place_node = function(pos, placer, itemstack, pointed_thing)
+    description = pmb_util.desc(S("Warpberry Seed"), "grey"),
+    _tt_long_desc = S("Can be planted"),
+    inventory_image = "pmb_warpberry_seeds.png",
+    wield_image = "pmb_warpberry_seeds.png",
+    drawtype = "airlike",
+    walkable = false,
+    paramtype = "light",
+    tiles = {
+        "pmb_warpberry_stem.png"
+    },
+    after_place_node = function(pos, placer, itemstack, pointed_thing)
         minetest.set_node(pos, {name="pmb_flora:warpberry_stem"})
         local nt = minetest.get_node_timer(pos)
         nt:start(random_grow_time())
-	end,
-	is_ground_content = true,
-	sunlight_propagates = true,
-	groups = { item_warpberry_seeds = 1, },
+    end,
+    is_ground_content = true,
+    sunlight_propagates = true,
+    groups = { item_warpberry_seeds = 1, },
 })
 
 local function place_from_stem(pos)
@@ -145,39 +145,39 @@ minetest.register_lbm({
 })
 
 minetest.register_node("pmb_flora:warpberry_stem", {
-	description = pmb_util.desc(S("Warpberry Plant"), "grey"),
-	_tt_long_desc = S("Needs sunlight to grow"),
-	drawtype = "plantlike",
-	walkable = false,
-	waving = 1,
-	paramtype = "light",
-	paramtype2 = "meshoptions",
-	inventory_image = "pmb_warpberry_stem.png",
-	wield_image = "pmb_warpberry_stem.png",
-	is_ground_content = true,
-	sunlight_propagates = true,
-	selection_box = warpberry_box,
-	groups = { nature = 1, attached_node = 1, item_warpberry_plant = 1, dig_immediate = 3, flora = 1, },
-	drop = {
-		max_items = 1,
-		items = {
-			{
-				items = {"pmb_flora:warpberry_seeds"},
-				-- rarity = 1
-			},
-		},
+    description = pmb_util.desc(S("Warpberry Plant"), "grey"),
+    _tt_long_desc = S("Needs sunlight to grow"),
+    drawtype = "plantlike",
+    walkable = false,
+    waving = 1,
+    paramtype = "light",
+    paramtype2 = "meshoptions",
+    inventory_image = "pmb_warpberry_stem.png",
+    wield_image = "pmb_warpberry_stem.png",
+    is_ground_content = true,
+    sunlight_propagates = true,
+    selection_box = warpberry_box,
+    groups = { nature = 1, attached_node = 1, item_warpberry_plant = 1, dig_immediate = 3, flora = 1, },
+    drop = {
+        max_items = 1,
+        items = {
+            {
+                items = {"pmb_flora:warpberry_seeds"},
+                -- rarity = 1
+            },
+        },
     },
-	tiles = {
-		"pmb_warpberry_stem.png"
-	},
-	buildable_to = false,
-	sounds = pmb_sounds.default_plant(),
+    tiles = {
+        "pmb_warpberry_stem.png"
+    },
+    buildable_to = false,
+    sounds = pmb_sounds.default_plant(),
     on_timer = function(pos, elapsed)
         place_from_stem(pos)
     end,
-	on_place = function(itemstack, placer, pointed_thing)
-		return pmb_util.only_place_above(itemstack, placer, pointed_thing, {"soil"})
-	end,
+    on_place = function(itemstack, placer, pointed_thing)
+        return pmb_util.only_place_above(itemstack, placer, pointed_thing, {"soil"})
+    end,
 })
 
 minetest.register_node("pmb_flora:warpberry_bush", {
@@ -185,7 +185,7 @@ minetest.register_node("pmb_flora:warpberry_bush", {
     drawtype = "allfaces_optional",
     waving = 1,
     tiles = {
-		"pmb_warpberry_bush.png"
+        "pmb_warpberry_bush.png"
     },
     -- special_tiles = tiles_simple,
     paramtype = "light",
@@ -195,8 +195,8 @@ minetest.register_node("pmb_flora:warpberry_bush", {
       max_items = 1,
       items = {
         {
-        	items = {"pmb_flora:warpberry_seeds"},
-        	rarity = 1,
+            items = {"pmb_flora:warpberry_seeds"},
+            rarity = 1,
         },
       },
     },
@@ -206,9 +206,9 @@ minetest.register_node("pmb_flora:warpberry_bush", {
         if nt:is_started() then return false end
         nt:start(random_grow_time())
     end,
-	on_timer = function(pos, elapsed)
+    on_timer = function(pos, elapsed)
         minetest.swap_node(pos, {name="pmb_flora:warpberry_bush_fruit"})
-	end,
+    end,
 })
 
 minetest.register_node("pmb_flora:warpberry_bush_fruit", {
@@ -216,7 +216,7 @@ minetest.register_node("pmb_flora:warpberry_bush_fruit", {
     drawtype = "allfaces_optional",
     waving = 1,
     tiles = {
-		"pmb_warpberry_bush_fruit.png"
+        "pmb_warpberry_bush_fruit.png"
     },
     -- special_tiles = tiles_simple,
     paramtype = "light",
@@ -226,8 +226,8 @@ minetest.register_node("pmb_flora:warpberry_bush_fruit", {
       max_items = 1,
       items = {
         {
-        	items = {"pmb_flora:warpberry_seeds"},
-        	rarity = 1,
+            items = {"pmb_flora:warpberry_seeds"},
+            rarity = 1,
         },
       },
     },
@@ -243,19 +243,19 @@ minetest.register_node("pmb_flora:warpberry_bush_fruit", {
 
 -- grow warpberry
 minetest.register_abm({
-	nodenames = {"group:warpberry_growing"},
-	interval = 10.0, --10
-	chance = 50, --50
-	action = grow_warpberry,
+    nodenames = {"group:warpberry_growing"},
+    interval = 10.0, --10
+    chance = 50, --50
+    action = grow_warpberry,
 })
 
 -- grow warpberry faster near water?
 minetest.register_abm({
-	nodenames = {"group:warpberry_growing"},
-	neighbors = {"group:water"},
-	interval = 10.0, --10
-	chance = 40, --50
-	action = grow_warpberry,
+    nodenames = {"group:warpberry_growing"},
+    neighbors = {"group:water"},
+    interval = 10.0, --10
+    chance = 40, --50
+    action = grow_warpberry,
 })
 
 

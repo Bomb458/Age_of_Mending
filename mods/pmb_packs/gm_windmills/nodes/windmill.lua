@@ -3,20 +3,20 @@ local S = minetest.get_translator(mod_name)
 
 
 minetest.register_node('gm_windmills:windmill', {
-	description = pmb_util.desc(S("windmill"), "grey"),
-	_tt_long_desc = S(""),
-	groups = { solid = 1, full_solid = 1, not_in_creative_inventory = 1 },
-	drawtype = "mesh",
+    description = pmb_util.desc(S("windmill"), "grey"),
+    _tt_long_desc = S(""),
+    groups = { solid = 1, full_solid = 1, not_in_creative_inventory = 1 },
+    drawtype = "mesh",
     drop = "",
-	use_texture_alpha = "clip",
-	paramtype = "light",
-	-- paramtype2 = "facedir",
-	tiles = {"gm_windmills_windmill.png"},
-	mesh = "gm_windmills_windmill.obj",
-	sounds = (pmb_sounds and pmb_sounds.default_stone()) or {},
-	-- _on_node_update = function(pos, cause, user, count)
-	-- end,
-	on_construct = function(pos)
+    use_texture_alpha = "clip",
+    paramtype = "light",
+    -- paramtype2 = "facedir",
+    tiles = {"gm_windmills_windmill.png"},
+    mesh = "gm_windmills_windmill.obj",
+    sounds = (pmb_sounds and pmb_sounds.default_stone()) or {},
+    -- _on_node_update = function(pos, cause, user, count)
+    -- end,
+    on_construct = function(pos)
         local obj = minetest.add_entity(pos, "gm_windmills:windmill_head_ENTITY")
         -- local ent = obj:get_luaentity()
     end,

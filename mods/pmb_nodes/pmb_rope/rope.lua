@@ -3,7 +3,7 @@ local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
 
--- make sure the rope isn't floating
+-- make sure the rope isn"t floating
 function pmb_rope.rope_update(pos, cause, user, count, payload)
     local node = minetest.get_node(pos)
     local above_pos = vector.offset(pos, 0, 1, 0)
@@ -55,7 +55,7 @@ function pmb_rope.rope_place(itemstack, placer, pointed_thing)
     -- try to place more rope on the existing rope
     if minetest.get_item_group(node.name, "rope") ~= 0 then
         return pmb_rope.rope_extend(itemstack, placer, pointed_thing.under)
-    -- otherwise, if it can't be placed here, don't
+    -- otherwise, if it can"t be placed here, don"t
     else
         -- gets complicated
         local above_pos = vector.offset(pointed_thing.above, 0, 1, 0)
@@ -96,11 +96,11 @@ function pmb_rope.on_use(itemstack, user, pointed_thing)
 end
 
 
-minetest.register_node('pmb_rope:rope', {
-    description = S('Rope'),
+minetest.register_node("pmb_rope:rope", {
+    description = S("Rope"),
     _tt_long_desc = S("Can be climbed on"),
     groups = { item_rope = 1, solid = 0, snappy = 3, oddly_breakable_by_hand = 1, rope = 1 },
-    tiles = { 'pmb_rope.png' },
+    tiles = { "pmb_rope.png" },
     drawtype = "plantlike",
     collision_box = {0, 0, 0, 0, 0, 0},
     walkable = false,
@@ -132,11 +132,11 @@ local anchor_box = {
     }
 }
 
-minetest.register_node('pmb_rope:rope_anchor', {
+minetest.register_node("pmb_rope:rope_anchor", {
     description = pmb_util.desc(S("Rope"), "grey"),
     _tt_long_desc = S("Can be climbed on"),
     groups = { item_rope_anchor = 1, solid = 0, snappy = 3, oddly_breakable_by_hand = 1, anchor = 1, },
-    tiles = { 'pmb_rope_anchor.png' },
+    tiles = { "pmb_rope_anchor.png" },
     drawtype = "nodebox",
     node_box = anchor_box,
     selection_box = anchor_box,

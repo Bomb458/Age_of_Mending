@@ -22,10 +22,10 @@ minetest.register_tool("pmb_fire:flint_and_steel", {
   _tt_how_to_use = S("Use: [place node]"),
   _tt_uses = 90,
   _uses = 90,
-	inventory_image = "pmb_flint_and_steel.png",
-	stack_max = 1,
-	groups = { usable = 1, starts_fires = 1 },
-	on_place = put_fire,
+    inventory_image = "pmb_flint_and_steel.png",
+    stack_max = 1,
+    groups = { usable = 1, starts_fires = 1 },
+    on_place = put_fire,
 })
 
 minetest.register_craft({

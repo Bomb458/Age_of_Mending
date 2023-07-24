@@ -164,7 +164,7 @@ minetest.register_node('pmb_mirecaves:river_cave_water_source', {
     liquid_alternative_source = "pmb_mirecaves:river_cave_water_source",
     liquid_alternative_flowing = "pmb_mirecaves:river_cave_water_flowing",
     -- light_source = 3,
-	post_effect_color = {a=150, r=0x43, g=0x3C, b=0x6C},
+    post_effect_color = {a=150, r=0x43, g=0x3C, b=0x6C},
 })
 
 minetest.register_node('pmb_mirecaves:river_cave_water_flowing', {
@@ -202,7 +202,7 @@ minetest.register_node('pmb_mirecaves:river_cave_water_flowing', {
     liquid_alternative_source = "pmb_mirecaves:river_cave_water_source",
     liquid_alternative_flowing = "pmb_mirecaves:river_cave_water_flowing",
     -- light_source = 3,
-	post_effect_color = {a=150, r=0x43, g=0x3C, b=0x6C},
+    post_effect_color = {a=150, r=0x43, g=0x3C, b=0x6C},
 })
 
 

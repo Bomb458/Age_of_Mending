@@ -195,12 +195,12 @@ function pmb_wood.register_leaves(name, tiles, tiles_simple)
       max_items = 1,
       items = {
         {
-        	items = {'pmb_trees:' .. node_name .. '_sapling'},
-        	rarity = 35,
+            items = {'pmb_trees:' .. node_name .. '_sapling'},
+            rarity = 35,
         },
         {
-        	items = {'pmb_items:stick'},
-        	rarity = 30,
+            items = {'pmb_items:stick'},
+            rarity = 30,
         },
       },
     },

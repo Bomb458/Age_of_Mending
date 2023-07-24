@@ -61,8 +61,8 @@ local drops = {
 minetest.register_node("pmb_flora:glowroot_seeds", {
     description = pmb_util.desc(S("Glowroot Seed"), "grey"),
     _tt_long_desc = S("Can be planted"),
-	inventory_image = "pmb_glowroot_seeds.png",
-	wield_image = "pmb_glowroot_seeds.png",
+    inventory_image = "pmb_glowroot_seeds.png",
+    wield_image = "pmb_glowroot_seeds.png",
     drawtype = "airlike",
     walkable = false,
     paramtype = "light",
@@ -72,7 +72,7 @@ minetest.register_node("pmb_flora:glowroot_seeds", {
     },
     is_ground_content = true,
     sunlight_propagates = true,
-	groups = { item_glowroot_seeds = 1, seeds = 1, },
+    groups = { item_glowroot_seeds = 1, seeds = 1, },
     after_place_node = function(pos, placer, itemstack, pointed_thing)
         minetest.set_node(pos, {name=glowroot_variants[1], param2 = 8})
         local timer = minetest.get_node_timer(pos)

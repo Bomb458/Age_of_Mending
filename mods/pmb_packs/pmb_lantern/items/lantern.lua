@@ -204,8 +204,8 @@ pmb_lantern.item.take_out = function(itemstack, user, list, index)
         physical = false
     })
     -- minetest.sound_play("pmb_lantern_take_out", {
-    -- 	gain = 1,
-    -- 	object = ent.object,
+    --     gain = 1,
+    --     object = ent.object,
     -- })
     ent._parent = user
     ent._inv = {list = list, index = index}
@@ -226,11 +226,11 @@ pmb_lantern.item.put_away = function(itemstack, user)
 end
 
 minetest.register_tool("pmb_lantern:iron", {
-	description = S("Lantern"),
-	_tt_help = S("Lights up when worn"),
-	inventory_image = "pmb_lantern_iron.png",
-	stack_max = 1,
-	groups = { usable = 1, light = 1 },
+    description = S("Lantern"),
+    _tt_help = S("Lights up when worn"),
+    inventory_image = "pmb_lantern_iron.png",
+    stack_max = 1,
+    groups = { usable = 1, light = 1 },
 })
 
 pmb_util.on_move_item.register_on_move_item("pmb_lantern:iron", function(player, inventory_info)

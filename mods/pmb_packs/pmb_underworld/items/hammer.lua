@@ -36,7 +36,7 @@ minetest.register_tool("pmb_underworld:mythril_hammer", {
                 uses = uses,
             },
         },
-		damage_groups = {
+        damage_groups = {
             blunt=5,
         },
     },

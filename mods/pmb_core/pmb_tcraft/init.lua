@@ -118,13 +118,13 @@ end
 
 --[[
 all_craft_recipes[7] = {
-	{ -- way to craft this
-		output = "pmb_tools:iron_pickaxe",
-		items = {
-			["pmb_items:iron_bar"] = 3,
-			["pmb_items:stick"] = 2
-		}
-	},
+    { -- way to craft this
+        output = "pmb_tools:iron_pickaxe",
+        items = {
+            ["pmb_items:iron_bar"] = 3,
+            ["pmb_items:stick"] = 2
+        }
+    },
     { -- another way to craft this
         --blah
     }

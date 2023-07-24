@@ -221,8 +221,8 @@ minetest.register_entity("pmb_underworld:coral_bug", {
 minetest.register_craftitem("pmb_underworld:lava_coral_bulb", {
     description = pmb_util.desc(S("Lava Coral Bulb"), "red"),
     _tt_long_desc = S("It's... Moving."),
-	inventory_image = "pmb_underworld_lava_coral_bulb.png",
-	groups = { item_lava_coral_bulb = 1, craftitem = 1, lava_coral = 1, },
+    inventory_image = "pmb_underworld_lava_coral_bulb.png",
+    groups = { item_lava_coral_bulb = 1, craftitem = 1, lava_coral = 1, },
     on_place = function(itemstack, placer, pointed_thing)
         local node = minetest.get_node(pointed_thing.under)
         if minetest.get_item_group(node.name, "lava_coral") > 0 then

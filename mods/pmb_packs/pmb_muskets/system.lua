@@ -61,14 +61,14 @@ function pmb_muskets.do_smoke_particles(p, n, dir, size, dist)
 end
 
 minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
-	physical = false,
-	timer = 0,
-	textures = {"pmb_muskets_shot.png"},
+    physical = false,
+    timer = 0,
+    textures = {"pmb_muskets_shot.png"},
     visual = "sprite",
-	visual_size = {x=0.5, y=0.5},
-	collisionbox = {-0.2, -0.2, -0.2, 0.2, 0.2, 0.2,},
+    visual_size = {x=0.5, y=0.5},
+    collisionbox = {-0.2, -0.2, -0.2, 0.2, 0.2, 0.2,},
     use_texture_alpha = true,
-	pointable = false,
+    pointable = false,
     _last_pos = false,
     _shooter = nil,
     _dir = nil,

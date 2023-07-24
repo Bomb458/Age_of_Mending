@@ -4,9 +4,9 @@ local S = minetest.get_translator(mod_name)
 
 
 minetest.register_craftitem("pmb_items:clay_ball", {
-	description = S("Clay ball"),
-	inventory_image = "pmb_clay_ball.png",
-	groups = { item_clay_ball = 1, craftitem = 1, clay = 1, clay_ball = 1, },
+    description = S("Clay ball"),
+    inventory_image = "pmb_clay_ball.png",
+    groups = { item_clay_ball = 1, craftitem = 1, clay = 1, clay_ball = 1, },
 })
 pmb_tcraft.register_craft({
     output = "pmb_items:clay_ball 8",

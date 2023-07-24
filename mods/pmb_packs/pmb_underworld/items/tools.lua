@@ -6,7 +6,7 @@ minetest.register_tool("pmb_underworld:mythril_pickaxe", {
     description = pmb_util.desc(S("Mythril Pickaxe"), "yellow"),
     _tt_uses = 2048,
     inventory_image = "pmb_underworld_mythril_pickaxe.png",
-	tool_capabilities = pmb_util.register_tool_cap("pmb_underworld:mythril_pickaxe", {
+    tool_capabilities = pmb_util.register_tool_cap("pmb_underworld:mythril_pickaxe", {
         groupcaps = {
             cracky = {
                 max_drop_level = 6,
@@ -34,7 +34,7 @@ minetest.register_tool("pmb_underworld:mythril_pickaxe", {
                 uses = 0,
             },
         },
-		damage_groups = {
+        damage_groups = {
             pierce=4,
         },
     }),

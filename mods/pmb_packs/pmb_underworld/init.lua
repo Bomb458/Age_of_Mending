@@ -73,9 +73,9 @@ dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "decorations.lua")
 dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "ore.lua")
 
 local set_light = function(minp, maxp, seed)
-	local vm = minetest.get_voxel_manip(minp, maxp)
-	vm:update_liquids()
-	vm:write_to_map()
-	vm:update_map()
+    local vm = minetest.get_voxel_manip(minp, maxp)
+    vm:update_liquids()
+    vm:write_to_map()
+    vm:update_map()
 end
 minetest.register_on_generated(set_light)

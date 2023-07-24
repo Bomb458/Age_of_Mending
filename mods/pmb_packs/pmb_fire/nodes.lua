@@ -61,25 +61,25 @@ local fire_size = {
 minetest.register_node('pmb_fire:fire', {
   description = pmb_util.desc(S("Fire"), "purple"),
   groups = { item_fire = 1, nature = 1, dig_immediate = 1, fire = 1, lights_fires = 1, spreads_fire = 1, },
-	drawtype = "mesh",
+    drawtype = "mesh",
   use_texture_alpha = "clip",
-	tiles = {{
-			name = "pmb_fire.png", -- this is the flame texture
-			animation = {
-				type = "vertical_frames",
-				aspect_w = 16,
-				aspect_h = 16,
-				length = 0.5,
-			},},},
+    tiles = {{
+            name = "pmb_fire.png", -- this is the flame texture
+            animation = {
+                type = "vertical_frames",
+                aspect_w = 16,
+                aspect_h = 16,
+                length = 0.5,
+            },},},
   drop = "",
   selection_box = fire_size,
   walkable = false,
   damage_per_second = 4,
   buildable_to = true,
-	mesh = "pmb_fire.b3d",
+    mesh = "pmb_fire.b3d",
   light_source = 12,
   sounds = (pmb_sounds.default and pmb_sounds.default_stone()),
-	collision_box = nil,
+    collision_box = nil,
   on_punch = function(pos, node, clicker, itemstack, pointed_thing)
     minetest.dig_node(pos)
   end,

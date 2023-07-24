@@ -23,8 +23,8 @@ minetest.register_node('pmb_underworld:lava_rock_mythril', {
 })
 minetest.register_craftitem("pmb_underworld:mythril", {
     description = pmb_util.desc(S("Mythril Ore"), "blue"),
-	inventory_image = "pmb_underworld_mythril.png",
-	groups = { item_mythril = 1, craftitem = 1, mythril = 1, nugget = 1, mythril_nugget = 1, },
+    inventory_image = "pmb_underworld_mythril.png",
+    groups = { item_mythril = 1, craftitem = 1, mythril = 1, nugget = 1, mythril_nugget = 1, },
 })
 
 
@@ -45,6 +45,6 @@ minetest.register_node('pmb_underworld:lava_rock_cortite', {
 })
 minetest.register_craftitem("pmb_underworld:cortite", {
     description = pmb_util.desc(S("Cortite"), "green"),
-	inventory_image = "pmb_underworld_cortite.png",
-	groups = { item_cortite = 1, craftitem = 1, cortite = 1, nugget = 1, cortite_nugget = 1, },
+    inventory_image = "pmb_underworld_cortite.png",
+    groups = { item_cortite = 1, craftitem = 1, cortite = 1, nugget = 1, cortite_nugget = 1, },
 })

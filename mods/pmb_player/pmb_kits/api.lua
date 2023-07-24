@@ -31,17 +31,17 @@ function pmb_kits.give_kit(player, kitname)
 end
 
 minetest.register_privilege("pmb_kits", {
-	description = S("Allows a player to give themselves a kit"),
-	give_to_singleplayer = false
+    description = S("Allows a player to give themselves a kit"),
+    give_to_singleplayer = false
 })
 
 minetest.register_chatcommand("kit", {
-	params = "(give [kit name] (player name))",
-	description = S("Gives kits"),
-	privs = {pmb_kits = true},
-	func = function(name, param)
+    params = "(give [kit name] (player name))",
+    description = S("Gives kits"),
+    privs = {pmb_kits = true},
+    func = function(name, param)
         local player = minetest.get_player_by_name(name)
-		local parse = string.split(param, " ")
+        local parse = string.split(param, " ")
         if (parse[1] == "give") then
             local kitname = parse[2]
             if parse[3] then
@@ -59,5 +59,5 @@ minetest.register_chatcommand("kit", {
             return true, S("Kit "..kitname.." given to "..name)
         end
         return false, S("Error: Invalid")
-	end
+    end
 })

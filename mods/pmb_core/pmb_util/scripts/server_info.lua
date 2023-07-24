@@ -9,15 +9,13 @@ local serverinfo = {
 }
 
 minetest.register_chatcommand("serverinfo", {
-	params = "",
-	description = S("Tells you things like the avg step time"),
-	privs = {},
-	func = function(name, param)
-        local player = minetest.get_player_by_name(name)
-		local parse = string.split(param, " ")
-		pmb_util.get_abm_calls()
+    params = "",
+    description = S("Tells you things like the avg step time"),
+    privs = {},
+    func = function(name, param)
+        pmb_util.get_abm_calls()
         return true, ("  Server step avg\n"..tostring(serverinfo.dtimeavg).."\nWorld Path: "..save_path)
-	end
+    end
 })
 
 minetest.register_globalstep(function (dtime)

@@ -19,7 +19,7 @@ minetest.register_tool("pmb_admin_tools:teleport_to", {
     inventory_image = "pmb_admin_tools_teleport_to.png",
     wield_image = "pmb_admin_tools_teleport_to.png",
     tool_capabilities = {
-		damage_groups = { fleshy = 999, cracky = 999 },
+        damage_groups = { fleshy = 999, cracky = 999 },
     },
     groups = { admin_tools = 1 },
     on_use = teleport_forward,

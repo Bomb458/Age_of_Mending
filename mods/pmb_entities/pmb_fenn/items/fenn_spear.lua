@@ -16,9 +16,9 @@ local function use_spear(itemstack, user, pointed_thing)
 end
 
 minetest.register_tool("pmb_fenn:spear", {
-	description = S("Fenn Spear"),
-	inventory_image = "pmb_fenn_spear_inv.png",
-	groups = { not_in_creative_inventory = 1 },
+    description = S("Fenn Spear"),
+    inventory_image = "pmb_fenn_spear_inv.png",
+    groups = { not_in_creative_inventory = 1 },
     on_secondary_use = function(itemstack, user, pointed_thing)
         if pmb_combat.cooldown.is_ready(itemstack) then
             player_model.set_anim(user, {tag="pmb_fenn_spear_aim", actions={"aim"}})

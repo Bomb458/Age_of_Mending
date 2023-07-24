@@ -100,9 +100,9 @@ function pmb_items.bucket.get_liquid(itemstack, user, pointed_thing, no_dig)
 end
 
 minetest.register_craftitem("pmb_items:wooden_bucket", {
-	description = S("Wooden Bucket"),
-	inventory_image = "pmb_wooden_bucket.png",
-	groups = { item_wooden_bucket = 1, craftitem = 1, wooden_bucket = 1, },
+    description = S("Wooden Bucket"),
+    inventory_image = "pmb_wooden_bucket.png",
+    groups = { item_wooden_bucket = 1, craftitem = 1, wooden_bucket = 1, },
     -- liquids_pointable = true,
     _filled = {
         ["pmb_nodes_surface:water_source"] = "pmb_items:wooden_bucket_water",
@@ -117,9 +117,9 @@ minetest.register_craftitem("pmb_items:wooden_bucket", {
     end,
 })
 minetest.register_craftitem("pmb_items:wooden_bucket_water", {
-	description = S("Wooden Bucket of Water"),
-	inventory_image = "pmb_wooden_bucket_water.png",
-	groups = { item_wooden_bucket_water = 1, craftitem = 1, wooden_bucket = 1, water_bucket = 1},
+    description = S("Wooden Bucket of Water"),
+    inventory_image = "pmb_wooden_bucket_water.png",
+    groups = { item_wooden_bucket_water = 1, craftitem = 1, wooden_bucket = 1, water_bucket = 1},
     stack_max = 1,
     _empty = "pmb_items:wooden_bucket",
     on_place = function(itemstack, user, pointed_thing)
@@ -127,9 +127,9 @@ minetest.register_craftitem("pmb_items:wooden_bucket_water", {
     end,
 })
 minetest.register_craftitem("pmb_items:wooden_bucket_river_water", {
-	description = S("Wooden Bucket of River Water"),
-	inventory_image = "pmb_wooden_bucket_water.png",
-	groups = { item_wooden_bucket_water = 1, craftitem = 1, wooden_bucket = 1, water_bucket = 1},
+    description = S("Wooden Bucket of River Water"),
+    inventory_image = "pmb_wooden_bucket_water.png",
+    groups = { item_wooden_bucket_water = 1, craftitem = 1, wooden_bucket = 1, water_bucket = 1},
     stack_max = 1,
     _empty = "pmb_items:wooden_bucket",
     on_place = function(itemstack, user, pointed_thing)
@@ -154,9 +154,9 @@ pmb_tcraft.register_group_craft({
 
 
 minetest.register_craftitem("pmb_items:wooden_cup", {
-	description = S("Wooden cup"),
-	inventory_image = "pmb_wooden_cup.png",
-	groups = { item_wooden_cup = 1, craftitem = 1, wooden_cup = 1, },
+    description = S("Wooden cup"),
+    inventory_image = "pmb_wooden_cup.png",
+    groups = { item_wooden_cup = 1, craftitem = 1, wooden_cup = 1, },
     -- liquids_pointable = true,
     _filled = {
         ["pmb_nodes_surface:water_source"] = "pmb_items:wooden_cup_water",
@@ -172,9 +172,9 @@ minetest.register_craftitem("pmb_items:wooden_cup", {
 })
 
 minetest.register_craftitem("pmb_items:wooden_cup_water", {
-	description = S("Cup of water"),
-	inventory_image = "pmb_wooden_cup_water.png",
-	groups = { item_wooden_cup = 1, craftitem = 1, wooden_cup = 1, food = 1, provides_water = 1 },
+    description = S("Cup of water"),
+    inventory_image = "pmb_wooden_cup_water.png",
+    groups = { item_wooden_cup = 1, craftitem = 1, wooden_cup = 1, food = 1, provides_water = 1 },
     stack_max = 64,
 })
 pmb_util.register_wield_use_delay("pmb_items:wooden_cup_water", {

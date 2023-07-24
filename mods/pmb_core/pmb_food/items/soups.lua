@@ -3,9 +3,9 @@ local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
 minetest.register_craftitem("pmb_food:wooden_bowl_mushroom_soup", {
-	description = S("Mushroom Soup"),
-	inventory_image = "pmb_wooden_bowl.png^pmb_mushroom_soup.png",
-	groups = { item_wooden_bowl_mushroom_soup = 1, craftitem = 1, soup = 1, },
+    description = S("Mushroom Soup"),
+    inventory_image = "pmb_wooden_bowl.png^pmb_mushroom_soup.png",
+    groups = { item_wooden_bowl_mushroom_soup = 1, craftitem = 1, soup = 1, },
 })
 pmb_util.register_wield_use_delay("pmb_food:wooden_bowl_mushroom_soup", {
     windup = 2,
@@ -47,9 +47,9 @@ minetest.register_alias("pmb_items:wooden_bowl_mushroom_soup", "pmb_food:wooden_
 
 -- pumpkin soup
 minetest.register_craftitem("pmb_food:wooden_bowl_pumpkin_soup", {
-	description = S("Pumpkin Soup"),
-	inventory_image = "pmb_wooden_bowl.png^pmb_pumpkin_soup.png",
-	groups = { item_wooden_bowl_pumpkin_soup = 1, craftitem = 1, soup = 1, },
+    description = S("Pumpkin Soup"),
+    inventory_image = "pmb_wooden_bowl.png^pmb_pumpkin_soup.png",
+    groups = { item_wooden_bowl_pumpkin_soup = 1, craftitem = 1, soup = 1, },
 })
 pmb_util.register_wield_use_delay("pmb_food:wooden_bowl_pumpkin_soup", {
     windup = 2,
@@ -71,7 +71,7 @@ pmb_tcraft.register_craft({
 
 minetest.register_craftitem("pmb_food:glowroot_soup", {
     description = S("Glowroot Soup"),
-	inventory_image = "pmb_wooden_bowl.png^pmb_glowroot_soup.png",
+    inventory_image = "pmb_wooden_bowl.png^pmb_glowroot_soup.png",
     groups = { item_baked_potato = 1, craftitem = 1, },
 })
 pmb_util.register_wield_use_delay("pmb_food:glowroot_soup", {
