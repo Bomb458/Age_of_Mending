@@ -3,7 +3,7 @@ A game about worldbuilding, homeliness, exploration and more.
 
 ![](https://codeberg.org/Possible_MT_Blockgame/Possible_MT_Blockgame/raw/branch/master/mods/pmb_core/pmb_warning/textures/pmb_warning.png)
 
-## WARNING
+# WARNING
 This game is **in development**. Expect **sporadic**, game-breaking, **world corrupting** updates to happen **indesciminately and at random**. Assume that updating to the next version will **corrupt all worlds irreversably**. The entire design and structure of the game may change without notice.
 You have been warned.
 
@@ -14,8 +14,12 @@ Until it reaches a releasable state, you can readily assume any individual part 
 Always using the newest version, assume no backwards compatibility.
 
 
-## What is the game's scope?
-It is a sandbox, mechanic-centred world building game. The style or setting is early gunpowder era with low fantasy elements (think LoTR level magic at most). The focus is on the player building, exploring and defending their own home and world. World building and creating a place for yourself is what it should be best at.
+
+# What kind of game is it?
+It is a sandbox, mechanic-centred world building game. The style or setting is early gunpowder era with low fantasy elements (think LoTR level magic at most). The focus is on the player **building**, exploring and defending their own **home and world**. **World building** and creating a place for yourself is what it should be best at. It is not about mining for materials or grinding for better gear, it is about constructing an immersive and meaningful place in a world.
+
+There is a minimal amount of reward or progression. The playing of the game **_is_** the reward. The activities in the game **_are_** *the reason to play it*.
+
 
 
 # Contributing
@@ -24,8 +28,8 @@ Approval for any PRs is **extremely strict** in **game design** and **direction*
 That said, more ideas is good, and if you have ideas that fit the design principles below, talk about it on the [discord](https://discord.gg/nCkMY5wug7) or open an issue (make sure someone hasn't made one about the same thing before).
 
 
-In case you *really* want to contribute to *this* repo, here is a template to use. It is best to discuss potential changes and additions first, else you might waste time on something that won't ever be added.
-## Contribution Template
+In case you *really* want to contribute to this repo, here is a template to use. It is best to discuss potential changes and additions first, else you might waste time on something that won't ever be added.
+### Contribution Template
 ```md
 -- -- -- --
 Pull Request
@@ -41,6 +45,7 @@ Summary of things added or changed:
 - thing 2 [...]
 ```
 
+
 # LICENSES and copyleft
 If a commit contains copyleft licensed material, or any licensed material that would require use to re-license this entire project under someone else's copyright, that commit will be reverted. If in a PR it will be rejected. Developers of the project should be able to fork at any point without legal problems and use the code for any purpose.
 
@@ -51,9 +56,7 @@ Free and open source. Free as in freedom, not free as in "free but you do as we 
 
 
 
-
 # Design Information and Guide
-
 As a general design philosophy:
 > **all player activity in the game** should contain reward which is **inherent** to the activity itself, and not injected by the designer
 
@@ -61,7 +64,7 @@ or:
 
 > a reward that is not given by the designer, but **inherent** to the activity itself is good
 
-> a reward given by the designer and **never** inherent to the activity is bad
+> a reward given by the designer and **not** always inherent to the activity is bad
 
 > a reward given is often able to **overshadow** inherent reward
 
@@ -77,8 +80,8 @@ For example, solving a puzzle is fun in its own right and fits this principle, b
 Do not reward the player extrinsically; the playing of the game **_is_** the reward. The activities in the game **are** *the reason to play it*.
 
 
-## The project scope
 
+## Main Design Principles
 A game that:
 - is a blockgame
 - fun to play
@@ -87,37 +90,37 @@ A game that:
 - have optional challenges
 - have resources that are obtained through varied methods
 
-## Main Design Principles
-### Sandbox
-  - every part of the game should be at least mostly optional, have multiple ways to achieve the same thing, no arbitrary goals set by the devs
-### Fun
-  - design and mechanics should encourage behaviors in the player that are fun
-  - don’t add things that encourage the player to do boring tasks or that encourage the game to be exploited in a boring way
-  - exploiting the game in fun, fair ways = good
-### Emergent
-  - features should interact due to being independent and generalized instead of specific (content vs mechanics)
-  - adding something that has interactions with two other things means we get very rich gameplay possibilities just from adding one thing, because those two things each interact with two other things and so on
-### Fair
-  - there should be an obvious cause > effect, rather than random inconveniences
-  - don't punish the player
-### Abstracted
-  - over-simulation should be avoided unless *absolutely necessary* for the mechanic to work (i.e. redstone or wiring is simulated, but we don’t need to simulate air pressure so we know if the player is hot and needs to drink more water - that would be oversimulated)
-  - needing to drink water at all is also oversimulated
-  - ask "does this make gameplay more interesting" and not from a developer standpoint but from a player's
+#### Sandbox
+	- every part of the game should be at least mostly optional, have multiple ways to achieve the same thing, no arbitrary goals set by the devs
+#### Fun
+	- design and mechanics should encourage behaviors in the player that are fun
+	- don’t add things that encourage the player to do boring tasks or that encourage the game to be exploited in a boring way
+	- exploiting the game in fun, fair ways = good
+#### Emergent
+	- features should interact due to being independent and generalized instead of specific (content vs mechanics)
+	- adding something that has interactions with two other things means we get very rich gameplay possibilities just from adding one thing, because those two things each interact with two other things and so on
+#### Fair
+	- there should be an obvious cause --> effect, rather than random inconveniences
+	- don't punish the player
+#### Abstracted
+	- over-simulation should be avoided unless *absolutely necessary* for the mechanic to work (i.e. wiring is simulated, but we don’t need to simulate air pressure so we know if the player is hot and needs to drink more water - that would be oversimulated)
+	- needing to drink water at all is also oversimulated
+	- ask "does this make gameplay more interesting" and not from a developer standpoint but from a player's perspective
+
 
 
 ## More Design Principles
-
-1. features should be general features and interact with other features
-  - instead of adding an arrow shooter node, add nodes which can shoot anything that’s a projectile
-  - to prevent you from shooting all projectiles, allow the projectile definition to choose whether it can be shot from a node
+1. features should be generalised and interact with other features
+	- instead of adding an arrow shooter node, add nodes which can shoot anything that’s a projectile
+	- to prevent you from shooting all projectiles, allow the projectile definition to choose whether it can be shot from a node
 2. specific mechanics that only have one use can be made a branching feature
-  - if we have a mob in the game meant to just be a threat and nothing more, we could make it drop something useful like leather
+	- if we have a mob in the game meant to just be a threat and nothing more, we could make it drop something useful like leather
 3. the player should not be encouraged by the game to play in a boring or monotonous way
 4. the player should not be forced to play in a varied way
+	- e.g. making a crafting recipe for a powerful item that arbitrarily makes the player need to go to every biome in the game
 5. mechanics that require the player to complete more tasks should be interrogated
-  - this should not be arbitrary, it should interact with other parts of the game and for a reason and be inherently enjoyable
-  - example, don't add crafting recipes just to slow the player down on the way to crafting something cool, instead, make the items be interactive within the game
+	- this should not be arbitrary, it should interact with other parts of the game and for a reason and be inherently enjoyable
+	- example, don't add crafting recipes just to slow the player down on the way to crafting something cool, instead, make the items be interactive within the game
 6. the player should not be punished by the game for wanting to do something
-  - obstacles are fine, but just "making things harder" for no reason adds nothing
-  - never try to prevent behavior by punishment; people can't play it "the wrong way" unless it's boring (see Main Design Principles)
+	- obstacles are fine, but just "making things harder" for no reason adds nothing
+	- never try to prevent behavior by punishment; people can't play it "the wrong way" unless it's boring (see Main Design Principles)
