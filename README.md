@@ -91,21 +91,21 @@ A game that:
 - have resources that are obtained through varied methods
 
 #### Sandbox
-	- every part of the game should be at least mostly optional, have multiple ways to achieve the same thing, no arbitrary goals set by the devs
+- every part of the game should be at least mostly optional, have multiple ways to achieve the same thing, no arbitrary goals set by the devs
 #### Fun
-	- design and mechanics should encourage behaviors in the player that are fun
-	- don’t add things that encourage the player to do boring tasks or that encourage the game to be exploited in a boring way
-	- exploiting the game in fun, fair ways = good
+- design and mechanics should encourage behaviors in the player that are fun
+- don’t add things that encourage the player to do boring tasks or that encourage the game to be exploited in a boring way
+- exploiting the game in fun, fair ways = good
 #### Emergent
-	- features should interact due to being independent and generalized instead of specific (content vs mechanics)
-	- adding something that has interactions with two other things means we get very rich gameplay possibilities just from adding one thing, because those two things each interact with two other things and so on
+- features should interact due to being independent and generalized instead of specific (content vs mechanics)
+- adding something that has interactions with two other things means we get very rich gameplay possibilities just from adding one thing, because those two things each interact with two other things and so on
 #### Fair
-	- there should be an obvious cause --> effect, rather than random inconveniences
-	- don't punish the player
+- there should be an obvious cause --> effect, rather than random inconveniences
+- don't punish the player
 #### Abstracted
-	- over-simulation should be avoided unless *absolutely necessary* for the mechanic to work (i.e. wiring is simulated, but we don’t need to simulate air pressure so we know if the player is hot and needs to drink more water - that would be oversimulated)
-	- needing to drink water at all is also oversimulated
-	- ask "does this make gameplay more interesting" and not from a developer standpoint but from a player's perspective
+- over-simulation should be avoided unless *absolutely necessary* for the mechanic to work (i.e. wiring is simulated, but we don’t need to simulate air pressure so we know if the player is hot and needs to drink more water - that would be oversimulated)
+- needing to drink water at all is also oversimulated
+- ask "does this make gameplay more interesting" and not from a developer standpoint but from a player's perspective
 
 
 
