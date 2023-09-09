@@ -86,8 +86,12 @@ pmb_trees.register_tree_schematic("spruce", "tree_spruce_tall_4")
 
 
 function pmb_trees.grow_tree.general(pos, name)
+    minetest.set_node(pos, {name = "air"})
+
+    if not pmb_trees.schematics[name] then
+        minetest.log("error", "Warning, unable to place sapling type " .. tostring(name) .. " at " .. dump(pos))
+        return end
     local variant = math.random(1, #pmb_trees.schematics[name])
     variant = pmb_trees.schematics[name][variant]
-    minetest.set_node(pos, {name = "air"})
     minetest.place_schematic(pos, variant, "random", nil, false, {place_center_x=true, place_center_z=true})
 end
