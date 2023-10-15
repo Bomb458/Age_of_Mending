@@ -121,9 +121,9 @@ function gm_windmills.generate_islands(seed)
     }
 
     local permapdims3d = {
-        x = gm_windmills.maxp.x - gm_windmills.minp.x,
-        y = gm_windmills.maxp.y - gm_windmills.minp.y,
-        z = gm_windmills.maxp.z - gm_windmills.minp.z,
+        x = gm_windmills.maxp.x - gm_windmills.minp.x + 1,
+        y = gm_windmills.maxp.y - gm_windmills.minp.y + 1,
+        z = gm_windmills.maxp.z - gm_windmills.minp.z + 1,
     }
     local _i = 1
     for name, p in pairs(perlin) do
@@ -137,10 +137,10 @@ function gm_windmills.generate_islands(seed)
     -- local mills_to_place = {}
 
     local _size = vector.subtract(gm_windmills.maxp, gm_windmills.minp)
-    for z=1, _size.z do
-    for x=1, _size.x do
+    for z=1, _size.z+1 do
+    for x=1, _size.x+1 do
     local since_air = 0
-    for y=_size.y, 1, -1 do
+    for y=_size.y+1, 1, -1 do
         repeat
             -- local vi = va:index(x, y, z)
             local p = vector.new(x, y, z)
