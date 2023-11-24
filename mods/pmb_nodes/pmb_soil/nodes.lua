@@ -88,7 +88,7 @@ local function dirt_check_and_start_grass_spread(pos)
     local nt = minetest.get_node_timer(pos)
     if nt:is_started() then return end
     if pmb_soil.can_be_grass_suffocated(pos) then return end
-    local node = minetest.find_node_near(pos, 1.74, "spreads_to_dirt", false)
+    local node = minetest.find_node_near(pos, 1.74, "group:spreads_to_dirt", false)
     if (not node) then return end
     nt:start(dirt_to_grass_timeout())
     return {}
