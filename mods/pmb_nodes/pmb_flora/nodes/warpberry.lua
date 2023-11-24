@@ -5,15 +5,15 @@ local S = minetest.get_translator(mod_name)
 local warpberry_box = {
     type = "fixed",
     fixed = {
-        -6/16, -8/16, -6/16,
-        6/16, -6/16, 6/16,
+        -4/16, -8/16, -4/16,
+        4/16, 4/16, 4/16,
     }
 }
 
 local warpberry_variants = {}
 
-local function random_grow_time()
-    return (math.random() * 100 + 300)
+local function random_grow_time(mult)
+    return (math.random() * 60 + 120) * (mult or 1)
 end
 
 local function grow_warpberry(pos, node, active_object_count, active_object_count_wider)
@@ -49,11 +49,24 @@ local on_eat_func = pmb_food.eat({
     ["regeneration_8"] = 8*4+1,
 })
 local function do_sound(object)
-    minetest.sound_play("pmb_flora_warpberry_teleport", {
+    minetest.sound_play("pmb_flora_warpberry_teleport_long", {
         gain = 1,
         object = object
     })
 end
+
+local function start_teleport_sequence(user, data)
+    if data and data.pos then
+        pmb_statusfx.apply_status(user, "blindness", 3.5, {blend_time=3, blend_out=0.1})
+        do_sound(user)
+        minetest.after(3, function()
+            if (not user) or (not data.pos) then return end
+            user:set_pos(data.pos)
+            pmb_statusfx.apply_status(user, "blindness", 1, {blend_time=1, blend_in=0})
+        end)
+    end
+end
+
 pmb_util.register_wield_use_delay("pmb_flora:warpberry_gold", {
     windup = 3,
     sound = {
@@ -71,10 +84,7 @@ pmb_util.register_wield_use_delay("pmb_flora:warpberry_gold", {
 
         -- handle teleport
         local data = minetest.deserialize(meta:get_string("pmb_flora:warpberry_purple"))
-        if data and data.pos then
-            user:set_pos(data.pos)
-            do_sound(user)
-        end
+        start_teleport_sequence(user, data)
     end
 })
 pmb_util.register_wield_use_delay("pmb_flora:warpberry_purple", {
@@ -94,10 +104,7 @@ pmb_util.register_wield_use_delay("pmb_flora:warpberry_purple", {
 
         -- handle teleport
         local data = minetest.deserialize(meta:get_string("pmb_flora:warpberry_gold"))
-        if data and data.pos then
-            user:set_pos(data.pos)
-            do_sound(user)
-        end
+        start_teleport_sequence(user, data)
     end
 })
 
@@ -157,7 +164,7 @@ minetest.register_node("pmb_flora:warpberry_stem", {
     is_ground_content = true,
     sunlight_propagates = true,
     selection_box = warpberry_box,
-    groups = { nature = 1, attached_node = 1, item_warpberry_plant = 1, dig_immediate = 3, flora = 1, },
+    groups = { nature = 1, attached_node = 1, item_warpberry_plant = 1, oddly_breakable_by_hand = 1, snappy = 1, flora = 1, },
     drop = {
         max_items = 1,
         items = {
@@ -174,6 +181,11 @@ minetest.register_node("pmb_flora:warpberry_stem", {
     sounds = pmb_sounds.default_plant(),
     on_timer = function(pos, elapsed)
         place_from_stem(pos)
+    end,
+    _on_node_update = function(pos, cause, user, count, payload)
+        local nt = minetest.get_node_timer(pos)
+        if nt:is_started() then return false end
+        nt:start(random_grow_time(3))
     end,
     on_place = function(itemstack, placer, pointed_thing)
         return pmb_util.only_place_above(itemstack, placer, pointed_thing, {"soil"})
@@ -192,16 +204,23 @@ minetest.register_node("pmb_flora:warpberry_bush", {
     groups = { oddly_breakable_by_hand = 1, nature = 1, snappy = 1, solid = 1, flammable = 1 },
     is_ground_content = false,
     drop = {
-      max_items = 1,
+      max_items = 2,
       items = {
         {
             items = {"pmb_flora:warpberry_seeds"},
-            rarity = 1,
+            rarity = 7,
+        },
+        {
+            items = {"pmb_flora:warpberry_seeds 2"},
+            rarity = 9,
         },
       },
     },
     sounds = pmb_sounds.default_plant(),
     _on_node_update = function(pos, cause, user, count, payload)
+        if (cause == "dig") and (minetest.get_node(vector.offset(pos, 0, -1, 0)).name ~= "pmb_flora:warpberry_stem") then
+            minetest.dig_node(pos)
+        end
         local nt = minetest.get_node_timer(pos)
         if nt:is_started() then return false end
         nt:start(random_grow_time())
@@ -223,11 +242,18 @@ minetest.register_node("pmb_flora:warpberry_bush_fruit", {
     groups = { oddly_breakable_by_hand = 1, nature = 1, snappy = 1, solid = 1, flammable = 1 },
     is_ground_content = false,
     drop = {
-      max_items = 1,
+      max_items = 2,
       items = {
         {
             items = {"pmb_flora:warpberry_seeds"},
-            rarity = 1,
+            rarity = 7,
+        },
+        {
+            items = {"pmb_flora:warpberry_seeds 2"},
+            rarity = 9,
+        },
+        {
+            items = {"pmb_flora:warpberry_gold"},
         },
       },
     },
@@ -237,6 +263,11 @@ minetest.register_node("pmb_flora:warpberry_bush_fruit", {
             minetest.swap_node(pos, {name="pmb_flora:warpberry_bush"})
             local nt = minetest.get_node_timer(pos)
             nt:start(random_grow_time())
+        end
+    end,
+    _on_node_update = function(pos, cause, user, count, payload)
+        if (cause == "dig") and (minetest.get_node(vector.offset(pos, 0, -1, 0)).name ~= "pmb_flora:warpberry_stem") then
+            minetest.dig_node(pos)
         end
     end,
 })

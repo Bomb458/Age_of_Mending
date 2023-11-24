@@ -3,17 +3,17 @@ local function update_hud(object, meta)
     meta.n = (meta.n or 0) + 1
     local opacity = 1
     -- minetest.log(dump(meta))
-    local blend_time = 0.5
+    local blend_time = meta.blend_time or 0.2
 
     if not meta.total_time then meta.total_time = 0 end
-    if meta.total_time < blend_time then
+    if meta.total_time < blend_time * (meta.blend_in or 1) then
         opacity = meta.total_time / blend_time
         -- opacity = 1
-    elseif meta.time < blend_time then
+    elseif meta.time < blend_time * (meta.blend_out or 1) then
         opacity = meta.time / blend_time
     end
 
-    local base_opacity = 200 + (55) / 10 * math.min(meta._count or 1, 1)
+    local base_opacity = math.max((meta._count or 1) * (35) / 3 + 220, 1)
     pmb_hud.change_hud(object, "pmb_status_blindness", {
         text = "(pmb_status_blindness_bg.png^[opacity:250)"..
         "^(pmb_status_blindness_noise_"..tostring(meta.n % 3 + 1)..".png^[opacity:50)^[opacity:"..tostring(base_opacity * opacity)
@@ -43,9 +43,9 @@ pmb_statusfx.register_status("blindness", {
     -- fx_use_player_functions_for_objects = true,
     ----
     on_apply_player = function(object, count, meta, params)
-        pmb_hud.remove_hud(object, "pmb_status_blindness")
         meta.update_time = 0.1
-        add_hud(object, meta)
+        meta.blend_time = params.blend_time or 0.5
+        if count == 1 then add_hud(object, meta) end
         return false -- true to prevent apply
     end,
     on_remove_player = function(object, count, meta, not_timeout)

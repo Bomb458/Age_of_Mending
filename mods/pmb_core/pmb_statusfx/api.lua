@@ -150,6 +150,32 @@ function pmb_statusfx.player_has_status(player, status_name)
     end
 end
 
+-- forcibly remove status, but notify the status of this
+function pmb_statusfx.remove_status(player, status_name, no_notify)
+    if not pmb_statusfx.player_has_status(player, status_name) then return end
+    local name = player:get_player_name()
+    local sdef = sfx[status_name]
+    local stack = pl[name][status_name].stack
+
+    local meta = pl[name][status_name].meta
+    local count = #stack
+
+    for i=#stack, 1, -1 do
+        if sdef.fx_only_tick_once == true and i < #stack then break end
+        if sdef.fx_timeout_individual then
+            if not no_notify then sdef.on_remove_player(player, count, meta, true) end
+        end
+        table.remove(stack, i)
+    end
+
+    if (not sdef.fx_timeout_individual) then
+        if not no_notify then sdef.on_remove_player(player, #stack, meta, true) end
+        pmb_statusfx.hud.remove_hud(player, status_name)
+    end
+    pl[name][status_name] = nil
+end
+
+
 local _timer = 2
 function pmb_statusfx.on_step(dtime)
     -- tick all effects for players
@@ -174,25 +200,21 @@ function pmb_statusfx.on_step(dtime)
                 to_remove = sdef.on_step_player(player, count, meta, dtime)
             end
 
-            local rem = {}
-            for i=1, #stack do
-                if sdef.fx_only_tick_once == true and i > 1 then break end
+            -- loop backward to make sure you don't upset the indexes
+            for i=#stack, 1, -1 do
+                if sdef.fx_only_tick_once == true and i < #stack then break end
 
                 stack[i].time = stack[i].time - dtime
                 if stack[i].time <= 0 then
-                    rem[#rem+1] = i
                     if sdef.fx_timeout_individual then
                         sdef.on_remove_player(player, count, meta)
                     end
+                    table.remove(stack, i)
                 end
             end
 
-            for k,i in ipairs(rem) do
-                table.remove(stack, i)
-            end
-
-            if (not sdef.fx_timeout_individual) and count ~= #stack and #stack == 0 then
-                sdef.on_remove_player(player, count, meta)
+            if (not sdef.fx_timeout_individual) and (count ~= #stack) and (#stack == 0) then
+                sdef.on_remove_player(player, #stack, meta)
                 pmb_statusfx.hud.remove_hud(player, status_name)
             end
 
