@@ -10,22 +10,22 @@ local alt_min = pmb_vars.overworld.alt_min
 local this_biome = 'ocean'
 
 pmb_biomes.register_biome({
-  name = this_biome,
+    name = this_biome,
 
-  node_top = 'pmb_soil:sand',
-  depth_top = 1,
+    node_top = 'pmb_soil:sand',
+    depth_top = 1,
 
-  node_filler = 'pmb_soil:sand',
-  depth_filler = 2,
+    node_filler = 'pmb_soil:sand',
+    depth_filler = 2,
 
-  node_riverbed = 'pmb_soil:sand',
-  depth_riverbed = 3,
+    node_riverbed = 'pmb_soil:sand',
+    depth_riverbed = 3,
 
-  y_max = sealevel,
-  y_min = sealevel - 100,
+    y_max = sealevel,
+    y_min = sealevel - 100,
 
-  heat_point = 50,
-  humidity_point = 100,
+    heat_point = 50,
+    humidity_point = 100,
 }, {"ocean", "water", "overworld", "shore"})
 
 
