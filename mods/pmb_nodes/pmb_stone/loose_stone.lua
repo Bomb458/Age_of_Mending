@@ -81,7 +81,7 @@ minetest.register_node("pmb_stone:loose_stone", {
     description = pmb_util.desc(S("Loose Stone"), "grey"),
     _tt_long_desc = S("Not to be confused with Tight Stone"),
     groups = { full_solid = 1, nature = 1, item_stone = 1, oddly_breakable_by_hand = 1, solid = 1,
-            suffocates = 2, cracky = 1, stone = 1, silk_touchable = 1 },
+            suffocates = 2, cracky = 1, stone = 1, silk_touchable = 1, natural_stone = 1 },
     tiles = {{
             name = "pmb_loose_stone.png",
     }},
@@ -100,7 +100,8 @@ minetest.register_node("pmb_stone:loose_stone", {
 
 minetest.register_node("pmb_stone:loose_stone_iron_ore", {
     description = pmb_util.desc(S("Iron Ore"), "grey"),
-    groups = { full_solid = 1, nature = 1, item_iron_ore = 1, solid = 1, suffocates = 2, cracky = 2, oddly_breakable_by_hand = 3, stone = 1,    silk_touchable = 1 },
+    groups = { full_solid = 1, nature = 1, item_iron_ore = 1, oddly_breakable_by_hand = 3, solid = 1,
+            suffocates = 2, cracky = 2, stone = 1, silk_touchable = 1 },
     tiles = { "pmb_loose_stone.png^pmb_iron_overlay.png" },
     sounds = pmb_sounds.default_rocky(),
     drop = {
@@ -121,7 +122,8 @@ minetest.register_node("pmb_stone:loose_stone_iron_ore", {
 
 minetest.register_node("pmb_stone:loose_stone_tin_ore", {
     description = pmb_util.desc(S("Tin Ore"), "grey"),
-    groups = { full_solid = 1, nature = 1, item_tin_ore = 1, solid = 1, suffocates = 2, cracky = 2, oddly_breakable_by_hand = 3, stone = 1,    silk_touchable = 1 },
+    groups = { full_solid = 1, nature = 1, item_tin_ore = 1, oddly_breakable_by_hand = 3, solid = 1,
+            suffocates = 2, cracky = 2, stone = 1, silk_touchable = 1 },
     tiles = { "pmb_loose_stone.png^pmb_tin_overlay.png" },
     sounds = pmb_sounds.default_rocky(),
     drop = {
@@ -142,7 +144,8 @@ minetest.register_node("pmb_stone:loose_stone_tin_ore", {
 
 minetest.register_node("pmb_stone:loose_stone_copper_ore", {
     description = pmb_util.desc(S("Copper Ore"), "grey"),
-    groups = { full_solid = 1, nature = 1, item_copper_ore = 1, solid = 1, suffocates = 2, cracky = 2, oddly_breakable_by_hand = 3, stone = 1,    silk_touchable = 1 },
+    groups = { full_solid = 1, nature = 1, item_copper_ore = 1, oddly_breakable_by_hand = 3, solid = 1,
+            suffocates = 2, cracky = 2, stone = 1, silk_touchable = 1 },
     tiles = { "pmb_loose_stone.png^pmb_copper_overlay.png" },
     sounds = pmb_sounds.default_rocky(),
     drop = {
@@ -163,7 +166,8 @@ minetest.register_node("pmb_stone:loose_stone_copper_ore", {
 
 minetest.register_node("pmb_stone:loose_stone_lapis_ore", {
     description = pmb_util.desc(S("Lapis Lazuli Ore"), "grey"),
-    groups = { full_solid = 1, nature = 1, item_lapis_ore = 1, solid = 1, suffocates = 2, cracky = 3, oddly_breakable_by_hand = 3, stone = 1,    silk_touchable = 1 },
+    groups = { full_solid = 1, nature = 1, item_lapis_ore = 1, oddly_breakable_by_hand = 3, solid = 1,
+            suffocates = 2, cracky = 3, stone = 1, silk_touchable = 1 },
     tiles = { "pmb_loose_stone.png^pmb_lapis_overlay.png" },
     sounds = pmb_sounds.default_rocky(),
     drop = {
@@ -192,7 +196,8 @@ minetest.register_node("pmb_stone:loose_stone_lapis_ore", {
 
 minetest.register_node("pmb_stone:loose_stone_diamond_ore", {
     description = pmb_util.desc(S("Diamond Ore"), "grey"),
-    groups = { full_solid = 1, nature = 1, item_diamond_ore = 1, solid = 1, suffocates = 2, cracky = 3, oddly_breakable_by_hand = 3, stone = 1,    silk_touchable = 1 },
+    groups = { full_solid = 1, nature = 1, item_diamond_ore = 1, oddly_breakable_by_hand = 3, solid = 1,
+            suffocates = 2, cracky = 3, stone = 1, silk_touchable = 1 },
     tiles = { "pmb_loose_stone.png^pmb_diamond_overlay.png" },
     sounds = pmb_sounds.default_rocky(),
     drop = {
@@ -213,7 +218,8 @@ minetest.register_node("pmb_stone:loose_stone_diamond_ore", {
 
 minetest.register_node("pmb_stone:loose_stone_coal_ore", {
     description = pmb_util.desc(S("Coal ore"), "grey"),
-    groups = { full_solid = 1, nature = 1, item_coal_ore = 1, solid = 1, suffocates = 2, cracky = 2, oddly_breakable_by_hand = 3, stone = 1,    silk_touchable = 1 },
+    groups = { full_solid = 1, nature = 1, item_coal_ore = 1, oddly_breakable_by_hand = 3, solid = 1,
+            suffocates = 2, cracky = 2, stone = 1, silk_touchable = 1 },
     tiles = { "pmb_loose_stone.png^pmb_coal_overlay.png" },
     sounds = pmb_sounds.default_rocky(),
     drop = {

@@ -45,38 +45,59 @@ minetest.register_ore({
     biomes = pmb_biomes.registered,
 })
 
-local size = 100
 minetest.register_ore({
     ore_type       = "stratum",
     ore            = "pmb_soil:clay",
-    wherein        = {"pmb_soil:sand", ""},
-    y_min = sealevel - 20,
-    y_max = sealevel + 0,
+    wherein        = {"pmb_soil:sand"},
+    y_min = sealevel - 40,
+    y_max = sealevel - 1,
     clust_scarcity  = 1,
     noise_params    = {
-        offset = sealevel - 20,
-        scale = 20,
-        spread = {x = size, y = size, z = size},
+        offset = sealevel - 15,
+        scale = 60,
+        spread = {x = 20, y = 20, z = 20},
         seed = 5937,
         octaves = 2,
     },
     np_stratum_thickness = {
-        offset = -2,
-        scale = 10,
+        offset = 5,
+        scale = 30,
         spread = {x = 10, y = 10, z = 10},
         seed = 900786,
         octaves = 4,
         persistence = 0.2
     },
-    stratum_thickness = 20,
-    biomes = pmb_biomes.shore,
+    -- biomes = pmb_biomes.shore,
+})
+minetest.register_ore({
+    ore_type       = "stratum",
+    ore            = "pmb_soil:gravel",
+    wherein        = {"pmb_soil:sand"},
+    y_min = sealevel - 40,
+    y_max = sealevel - 0,
+    clust_scarcity  = 1,
+    noise_params    = {
+        offset = sealevel - 15,
+        scale = 100,
+        spread = {x = 90, y = 90, z = 90},
+        seed = 7654,
+        octaves = 2,
+    },
+    np_stratum_thickness = {
+        offset = -5,
+        scale = 40,
+        spread = {x = 30, y = 30, z = 30},
+        seed = 3428,
+        octaves = 4,
+        persistence = 0.2
+    },
+    -- biomes = pmb_biomes.shore,
 })
 
 
 
 minetest.register_ore({
     ore_type	= "blob",
-    -- ore		    = "pmb_underworld:glow_rock",
     ore		    = "pmb_stone:granite",
     wherein		= {"group:stone"},
     clust_scarcity	= 50050,
@@ -94,7 +115,7 @@ minetest.register_ore({
     },
     y_min		= alt_min,
     y_max		= alt_max,
-    biomes = pmb_biomes.registered,
+    -- biomes = pmb_biomes.registered,
 })
 
 minetest.register_ore({

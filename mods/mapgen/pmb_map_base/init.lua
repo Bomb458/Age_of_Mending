@@ -39,8 +39,8 @@ dofile(mod_path .. DIR_DELIM .. "structure_spawning" .. DIR_DELIM .. "boulders.l
 
 dofile(mod_path .. DIR_DELIM .. "aliases.lua")
 dofile(mod_path .. DIR_DELIM .. "biomes.lua")
-dofile(mod_path .. DIR_DELIM .. "ores.lua")
 dofile(mod_path .. DIR_DELIM .. "ores" .. DIR_DELIM .. "soil_types.lua")
+dofile(mod_path .. DIR_DELIM .. "ores.lua")
 
 
 minetest.register_chatcommand("biome", {

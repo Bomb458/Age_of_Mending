@@ -2,174 +2,183 @@
 local sealevel = pmb_vars.overworld.sea_level
 local alt_max = pmb_vars.overworld.alt_max
 local alt_min = pmb_vars.overworld.alt_min
-local ore_mult = pmb_vars.overworld.ore_multiplier
 
--- coal
-minetest.register_ore({
-    ore_type       = "scatter",
-    ore            = "pmb_stone:stone_coal_ore",
-    wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
-    clust_scarcity = 309050 / ore_mult,
-    clust_num_ores = 100,
-    clust_size     = 8,
-    y_min = alt_min,
-    y_max = sealevel - 60,
-})
-minetest.register_ore({
-    ore_type       = "scatter",
-    ore            = "pmb_stone:stone_coal_ore", --"pmb_lights:torch", -- use this for testing
-    wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
-    clust_scarcity = 109050 / ore_mult,
-    clust_num_ores = 20,
-    clust_size     = 9,
-    y_min = alt_min,
-    y_max = sealevel,
-})
--- more coal in the mid range to help new players
-minetest.register_ore({
-    ore_type       = "scatter",
-    ore            = "pmb_stone:stone_coal_ore",
-    wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
-    clust_scarcity = 650 / ore_mult,
-    clust_num_ores = 3,
-    clust_size     = 3,
-    y_min = sealevel - 10,
-    y_max = sealevel + 100,
-})
+function pmb_map_base.register_ores_for_node(in_node, flags)
+    flags = flags or {}
+    local ore_mult = flags.ore_mult or pmb_vars.overworld.ore_multiplier
 
--- IRON
-minetest.register_ore({
-    ore_type       = "scatter",
-    ore            = "pmb_stone:stone_iron_ore",
-    wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
-    clust_scarcity = 1000 / ore_mult,
-    clust_num_ores = 2,
-    clust_size     = 2,
-    y_min = sealevel,
-    y_max = alt_max,
-})
-minetest.register_ore({
-    ore_type       = "scatter",
-    ore            = "pmb_stone:stone_iron_ore",
-    wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
-    clust_scarcity = 1600 / ore_mult,
-    clust_num_ores = 4,
-    clust_size     = 2,
-    y_min = sealevel + 50,
-    y_max = alt_max,
-})
--- lower is more ores?
-minetest.register_ore({
-    ore_type       = "scatter",
-    ore            = "pmb_stone:stone_iron_ore",
-    wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
-    clust_scarcity = 1000 / ore_mult,
-    clust_num_ores = 8,
-    clust_size     = 3,
-    y_min = alt_min,
-    y_max = sealevel,
-})
+    -- coal
+    minetest.register_ore({
+        ore_type       = "scatter",
+        ore            = (flags.node_prefix or in_node).."_coal_ore",
+        wherein        = {in_node},
+        clust_scarcity = 309050 / ore_mult,
+        clust_num_ores = 100,
+        clust_size     = 8,
+        y_min = alt_min,
+        y_max = sealevel - 60,
+    })
+    minetest.register_ore({
+        ore_type       = "scatter",
+        ore            = (flags.node_prefix or in_node).."_coal_ore", --"pmb_lights:torch", -- use this for testing
+        wherein        = {in_node},
+        clust_scarcity = 109050 / ore_mult,
+        clust_num_ores = 20,
+        clust_size     = 9,
+        y_min = alt_min,
+        y_max = sealevel,
+    })
+    -- more coal in the mid range to help new players
+    minetest.register_ore({
+        ore_type       = "scatter",
+        ore            = (flags.node_prefix or in_node).."_coal_ore",
+        wherein        = {in_node},
+        clust_scarcity = 650 / ore_mult,
+        clust_num_ores = 3,
+        clust_size     = 3,
+        y_min = sealevel - 10,
+        y_max = sealevel + 100,
+    })
 
-
-
--- TIN
-minetest.register_ore({
-    ore_type       = "scatter",
-    ore            = "pmb_stone:stone_tin_ore",
-    wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
-    clust_scarcity = 6650 / ore_mult,
-    clust_num_ores = 8,
-    clust_size     = 4,
-    y_min = alt_min,
-    y_max = sealevel + 10,
-})
-minetest.register_ore({
-    ore_type       = "scatter",
-    ore            = "pmb_stone:stone_tin_ore",
-    wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
-    clust_scarcity = 3650 / ore_mult,
-    clust_num_ores = 4,
-    clust_size     = 3,
-    y_min = alt_min,
-    y_max = alt_max,
-})
-
-
--- COPPER
-minetest.register_ore({
-    ore_type       = "scatter",
-    ore            = "pmb_stone:stone_copper_ore",
-    wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
-    clust_scarcity = 2650 / ore_mult,
-    clust_num_ores = 8,
-    clust_size     = 4,
-    y_min = alt_min,
-    y_max = sealevel + 20,
-})
-minetest.register_ore({
-    ore_type       = "scatter",
-    ore            = "pmb_stone:stone_copper_ore",
-    wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
-    clust_scarcity = 3650 / ore_mult,
-    clust_num_ores = 4,
-    clust_size     = 3,
-    y_min = alt_min,
-    y_max = alt_max,
-})
-
-
--- LAPIS
-minetest.register_ore({
-    ore_type       = "scatter",
-    ore            = "pmb_stone:stone_lapis_ore",
-    wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
-    clust_scarcity = 6000 / ore_mult,
-    clust_num_ores = 5,
-    clust_size     = 4,
-    y_min = sealevel - 100,
-    y_max = sealevel - 50,
-})
-minetest.register_ore({
-    ore_type       = "scatter",
-    ore            = "pmb_stone:stone_lapis_ore",
-    wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
-    clust_scarcity = 3500 / ore_mult,
-    clust_num_ores = 2,
-    clust_size     = 4,
-    y_min = sealevel + math.abs(alt_max - sealevel) * 0.6,
-    y_max = alt_max,
-})
+    -- IRON
+    minetest.register_ore({
+        ore_type       = "scatter",
+        ore            = (flags.node_prefix or in_node).."_iron_ore",
+        wherein        = {in_node},
+        clust_scarcity = 1000 / ore_mult,
+        clust_num_ores = 2,
+        clust_size     = 2,
+        y_min = sealevel,
+        y_max = alt_max,
+    })
+    minetest.register_ore({
+        ore_type       = "scatter",
+        ore            = (flags.node_prefix or in_node).."_iron_ore",
+        wherein        = {in_node},
+        clust_scarcity = 1600 / ore_mult,
+        clust_num_ores = 4,
+        clust_size     = 2,
+        y_min = sealevel + 50,
+        y_max = alt_max,
+    })
+    -- lower is more ores?
+    minetest.register_ore({
+        ore_type       = "scatter",
+        ore            = (flags.node_prefix or in_node).."_iron_ore",
+        wherein        = {in_node},
+        clust_scarcity = 1000 / ore_mult,
+        clust_num_ores = 8,
+        clust_size     = 3,
+        y_min = alt_min,
+        y_max = sealevel,
+    })
 
 
 
--- DIAMOND
-minetest.register_ore({
-    ore_type       = "scatter",
-    ore            = "pmb_stone:stone_diamond_ore",
-    wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
-    clust_scarcity = 2650 / ore_mult,
-    clust_num_ores = 4,
-    clust_size     = 4,
-    y_min = alt_min,
-    y_max = sealevel - 50,
-})
-minetest.register_ore({
-    ore_type       = "scatter",
-    ore            = "pmb_stone:stone_diamond_ore",
-    wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
-    clust_scarcity = 200000 / ore_mult,
-    clust_num_ores = 1,
-    clust_size     = 1,
-    y_min = alt_min,
-    y_max = alt_max,
-})
-minetest.register_ore({
-    ore_type       = "scatter",
-    ore            = "pmb_stone:stone_diamond_ore",
-    wherein        = {"pmb_stone:stone", "pmb_stone:loose_stone"},
-    clust_scarcity = 3650 / ore_mult,
-    clust_num_ores = 4,
-    clust_size     = 3,
-    y_min = sealevel + math.abs(alt_max - sealevel) * 0.6,
-    y_max = alt_max,
-})
+    -- TIN
+    minetest.register_ore({
+        ore_type       = "scatter",
+        ore            = (flags.node_prefix or in_node).."_tin_ore",
+        wherein        = {in_node},
+        clust_scarcity = 6650 / ore_mult,
+        clust_num_ores = 8,
+        clust_size     = 4,
+        y_min = alt_min,
+        y_max = sealevel + 10,
+    })
+    minetest.register_ore({
+        ore_type       = "scatter",
+        ore            = (flags.node_prefix or in_node).."_tin_ore",
+        wherein        = {in_node},
+        clust_scarcity = 3650 / ore_mult,
+        clust_num_ores = 4,
+        clust_size     = 3,
+        y_min = alt_min,
+        y_max = alt_max,
+    })
+
+
+    -- COPPER
+    minetest.register_ore({
+        ore_type       = "scatter",
+        ore            = (flags.node_prefix or in_node).."_copper_ore",
+        wherein        = {in_node},
+        clust_scarcity = 2650 / ore_mult,
+        clust_num_ores = 8,
+        clust_size     = 4,
+        y_min = alt_min,
+        y_max = sealevel + 20,
+    })
+    minetest.register_ore({
+        ore_type       = "scatter",
+        ore            = (flags.node_prefix or in_node).."_copper_ore",
+        wherein        = {in_node},
+        clust_scarcity = 3650 / ore_mult,
+        clust_num_ores = 4,
+        clust_size     = 3,
+        y_min = alt_min,
+        y_max = alt_max,
+    })
+
+
+    -- LAPIS
+    minetest.register_ore({
+        ore_type       = "scatter",
+        ore            = (flags.node_prefix or in_node).."_lapis_ore",
+        wherein        = {in_node},
+        clust_scarcity = 6000 / ore_mult,
+        clust_num_ores = 5,
+        clust_size     = 4,
+        y_min = sealevel - 100,
+        y_max = sealevel - 50,
+    })
+    minetest.register_ore({
+        ore_type       = "scatter",
+        ore            = (flags.node_prefix or in_node).."_lapis_ore",
+        wherein        = {in_node},
+        clust_scarcity = 3500 / ore_mult,
+        clust_num_ores = 2,
+        clust_size     = 4,
+        y_min = sealevel + math.abs(alt_max - sealevel) * 0.6,
+        y_max = alt_max,
+    })
+
+
+
+    -- DIAMOND
+    minetest.register_ore({
+        ore_type       = "scatter",
+        ore            = (flags.node_prefix or in_node).."_diamond_ore",
+        wherein        = {in_node},
+        clust_scarcity = 2650 / ore_mult,
+        clust_num_ores = 4,
+        clust_size     = 4,
+        y_min = alt_min,
+        y_max = sealevel - 50,
+    })
+    minetest.register_ore({
+        ore_type       = "scatter",
+        ore            = (flags.node_prefix or in_node).."_diamond_ore",
+        wherein        = {in_node},
+        clust_scarcity = 200000 / ore_mult,
+        clust_num_ores = 1,
+        clust_size     = 1,
+        y_min = alt_min,
+        y_max = alt_max,
+    })
+    minetest.register_ore({
+        ore_type       = "scatter",
+        ore            = (flags.node_prefix or in_node).."_diamond_ore",
+        wherein        = {in_node},
+        clust_scarcity = 3650 / ore_mult,
+        clust_num_ores = 4,
+        clust_size     = 3,
+        y_min = sealevel + math.abs(alt_max - sealevel) * 0.6,
+        y_max = alt_max,
+    })
+end
+
+pmb_map_base.register_ores_for_node("pmb_stone:stone")
+pmb_map_base.register_ores_for_node("pmb_stone:sandstone")
+pmb_map_base.register_ores_for_node("pmb_stone:limestone")
+pmb_map_base.register_ores_for_node("pmb_stone:granite")

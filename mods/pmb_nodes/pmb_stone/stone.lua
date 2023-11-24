@@ -11,7 +11,7 @@ minetest.register_node("pmb_stone:stone", {
     _tt_long_desc = S("What type of stone? Yes."),
     groups = {
         full_solid = 1, nature = 1, stone = 1, oddly_breakable_by_hand = 3,
-        solid = 1, suffocates = 2, cracky = 1, silk_touchable = 1 },
+        solid = 1, suffocates = 2, cracky = 1, silk_touchable = 1, natural_stone = 1 },
     tiles = { "pmb_stone_stone.png" },
     drop = "pmb_stone:cobble",
     sounds = pmb_sounds.default_stone(),
@@ -23,34 +23,34 @@ minetest.register_node("pmb_stone:sandstone", {
     _tt_long_desc = S(""),
     groups = {
         full_solid = 1, nature = 1, sandstone = 1, oddly_breakable_by_hand = 3,
-        solid = 1, suffocates = 2, cracky = 1, stone = 1 },
+        solid = 1, suffocates = 2, cracky = 1, stone = 1, natural_stone = 1 },
     tiles = { "pmb_stone_sandstone.png" },
     sounds = pmb_sounds.default_stone(),
-}) pmb_util.register_all_shapes("pmb_stone:stone")
+}) pmb_util.register_all_shapes("pmb_stone:stone", {}, {remove_groups={"natural_stone"}})
 
 minetest.register_node("pmb_stone:granite", {
     description = pmb_util.desc(S("Granite"), "grey"),
     groups = {
         full_solid = 1, nature = 1, granite = 1, oddly_breakable_by_hand = 3,
-        solid = 1, suffocates = 2, cracky = 1, stone = 1, },
+        solid = 1, suffocates = 2, cracky = 1, stone = 1, natural_stone = 1 },
     tiles = { "pmb_stone_granite.png" },
     sounds = pmb_sounds.default_stone(),
-}) pmb_util.register_all_shapes("pmb_stone:granite")
+}) pmb_util.register_all_shapes("pmb_stone:granite", {}, {remove_groups={"natural_stone"}})
 
 minetest.register_node("pmb_stone:limestone", {
     description = pmb_util.desc(S("Limestone"), "grey"),
     groups = {
         full_solid = 1, nature = 1, limestone = 1, oddly_breakable_by_hand = 3,
-        solid = 1, suffocates = 2, cracky = 1,    stone = 1,    },
+        solid = 1, suffocates = 2, cracky = 1, stone = 1, natural_stone = 1 },
     tiles = { "pmb_stone_limestone.png" },
     sounds = pmb_sounds.default_stone(),
-}) pmb_util.register_all_shapes("pmb_stone:limestone")
+}) pmb_util.register_all_shapes("pmb_stone:limestone", {}, {remove_groups={"natural_stone"}})
 
 minetest.register_node("pmb_stone:limestone_cobble", {
     description = pmb_util.desc(S("Cobbled Limestone"), "grey"),
     groups = {
         full_solid = 1, nature = 1, limestone_cobble = 1, oddly_breakable_by_hand = 3,
-        solid = 1, suffocates = 2, cracky = 1, stone = 1, },
+        solid = 1, suffocates = 2, cracky = 1, stone = 1 },
     tiles = { "pmb_stone_limestone_cobble.png" },
     sounds = pmb_sounds.default_stone(),
 }) pmb_util.register_all_shapes("pmb_stone:limestone_cobble")
@@ -63,7 +63,7 @@ minetest.register_node("pmb_stone:cobble", {
     description = pmb_util.desc(S("Cobblestone"), "grey"),
     groups = {
         full_solid = 1, nature = 1, cobble = 1, oddly_breakable_by_hand = 3,
-        solid = 1, suffocates = 2, cracky = 1, stone = 1, },
+        solid = 1, suffocates = 2, cracky = 1, stone = 1, natural_stone = 1},
     tiles = { "pmb_stone_cobble.png" },
     sounds = pmb_sounds.default_stone(),
 }) pmb_util.register_all_shapes("pmb_stone:cobble", {}, {remove_groups={"cobble"}})
@@ -98,15 +98,50 @@ minetest.register_node("pmb_stone:obsidian", {
 }) pmb_util.register_all_shapes("pmb_stone:obsidian", {}, {remove_groups={"obsidian"}})
 
 
+-- copy an existing node and make it an ore
+function pmb_stone.register_ore(in_node, oredef)
+    local def = table.copy(minetest.registered_nodes[in_node])
+    def.groups = table.copy(def.groups)
+    if not def then error(in_node.." is not a real node! Cannot make an ore from it!") end
+    def.groups.natural_stone = nil
+
+    def.description = (oredef.name .. " ore")
+    def.name = in_node .. "_" .. oredef.ore_id .. "_ore"
+    def.drop = oredef.drop
+    def.groups["item_"..def.name] = 1
+    def.groups.ore = 1
+    for group, val in pairs(oredef.groups or {}) do
+        def.groups[group] = val
+    end
+
+    if type(def.tiles[1]) == "table" then
+        error(in_node.." does not have simple tiles format.")
+    else
+        for i, texture in ipairs(def.tiles) do
+            def.tiles[i] = texture .. "^" .. oredef.tiles_overlay
+        end
+    end
+
+    minetest.register_node(def.name, def)
+end
+
+pmb_stone.registered_ore_types = {}
+function pmb_stone.register_ore_type(ore_id, oredef)
+    oredef.ore_id = ore_id
+    pmb_stone.registered_ore_types[ore_id] = oredef
+end
+
+function pmb_stone.register_ores_for_node(node_name)
+    for ore_id, oredef in pairs(pmb_stone.registered_ore_types) do
+        pmb_stone.register_ore(node_name, oredef)
+    end
+end
 
 
-minetest.register_node("pmb_stone:stone_iron_ore", {
-    description = pmb_util.desc(S("Iron Ore"), "grey"),
-    groups = {
-        full_solid = 1, nature = 1, iron_ore = 1, solid = 1, oddly_breakable_by_hand = 3,
-        suffocates = 2, cracky = 2, stone = 1, silk_touchable = 1 },
-    tiles = { "pmb_stone_stone.png^pmb_iron_overlay.png" },
-    sounds = pmb_sounds.default_stone(),
+-- list each ore and its drops so you can batch register them later
+pmb_stone.register_ore_type("iron", {
+    name = "Iron",
+    tiles_overlay = "pmb_iron_overlay.png",
     drop = {
         max_items = 1,
         items = {
@@ -116,14 +151,9 @@ minetest.register_node("pmb_stone:stone_iron_ore", {
         },
     },
 })
-
-minetest.register_node("pmb_stone:stone_tin_ore", {
-    description = pmb_util.desc(S("Tin Ore"), "grey"),
-    groups = {
-        full_solid = 1, nature = 1, tin_ore = 1, solid = 1, oddly_breakable_by_hand = 3,
-        suffocates = 2, cracky = 2, stone = 1, silk_touchable = 1 },
-    tiles = { "pmb_stone_stone.png^pmb_tin_overlay.png" },
-    sounds = pmb_sounds.default_stone(),
+pmb_stone.register_ore_type("tin", {
+    name = "Tin",
+    tiles_overlay = "pmb_tin_overlay.png",
     drop = {
         max_items = 1,
         items = {
@@ -133,14 +163,9 @@ minetest.register_node("pmb_stone:stone_tin_ore", {
         },
     },
 })
-
-minetest.register_node("pmb_stone:stone_copper_ore", {
-    description = pmb_util.desc(S("Copper Ore"), "grey"),
-    groups = {
-        full_solid = 1, nature = 1, copper_ore = 1, solid = 1, oddly_breakable_by_hand = 3,
-        suffocates = 2, cracky = 2, stone = 1, silk_touchable = 1 },
-    tiles = { "pmb_stone_stone.png^pmb_copper_overlay.png" },
-    sounds = pmb_sounds.default_stone(),
+pmb_stone.register_ore_type("copper", {
+    name = "Copper",
+    tiles_overlay = "pmb_copper_overlay.png",
     drop = {
         max_items = 1,
         items = {
@@ -150,14 +175,9 @@ minetest.register_node("pmb_stone:stone_copper_ore", {
         },
     },
 })
-
-minetest.register_node("pmb_stone:stone_lapis_ore", {
-    description = pmb_util.desc(S("Lapis Lazuli Ore"), "grey"),
-    groups = {
-        full_solid = 1, nature = 1, lapis_ore = 1, solid = 1, oddly_breakable_by_hand = 3,
-        suffocates = 2, cracky = 3, stone = 1, silk_touchable = 1 },
-    tiles = { "pmb_stone_stone.png^pmb_lapis_overlay.png" },
-    sounds = pmb_sounds.default_stone(),
+pmb_stone.register_ore_type("lapis", {
+    name = "Lapis",
+    tiles_overlay = "pmb_lapis_overlay.png",
     drop = {
         max_items = 7,
         items = {
@@ -175,14 +195,9 @@ minetest.register_node("pmb_stone:stone_lapis_ore", {
         },
     },
 })
-
-minetest.register_node("pmb_stone:stone_diamond_ore", {
-    description = pmb_util.desc(S("Diamond Ore"), "grey"),
-    groups = {
-        full_solid = 1, nature = 1, diamond_ore = 1, solid = 1, oddly_breakable_by_hand = 3,
-        suffocates = 2, cracky = 3, stone = 1, silk_touchable = 1 },
-    tiles = { "pmb_stone_stone.png^pmb_diamond_overlay.png" },
-    sounds = pmb_sounds.default_stone(),
+pmb_stone.register_ore_type("diamond", {
+    name = "Diamond",
+    tiles_overlay = "pmb_diamond_overlay.png",
     drop = {
         max_items = 1,
         items = {
@@ -192,14 +207,9 @@ minetest.register_node("pmb_stone:stone_diamond_ore", {
         },
     },
 })
-
-minetest.register_node("pmb_stone:stone_coal_ore", {
-    description = pmb_util.desc(S("Coal ore"), "grey"),
-    groups = {
-        full_solid = 1, nature = 1, coal_ore = 1, solid = 1, oddly_breakable_by_hand = 3,
-        suffocates = 2, cracky = 2, stone = 1, silk_touchable = 1 },
-    tiles = { "pmb_stone_stone.png^pmb_coal_overlay.png" },
-    sounds = pmb_sounds.default_stone(),
+pmb_stone.register_ore_type("coal", {
+    name = "Coal",
+    tiles_overlay = "pmb_coal_overlay.png",
     drop = {
         max_items = 1,
         items = {
@@ -210,6 +220,11 @@ minetest.register_node("pmb_stone:stone_coal_ore", {
     },
 })
 
+-- make all the ore nodes for these base nodes
+pmb_stone.register_ores_for_node("pmb_stone:stone")
+pmb_stone.register_ores_for_node("pmb_stone:limestone")
+pmb_stone.register_ores_for_node("pmb_stone:sandstone")
+pmb_stone.register_ores_for_node("pmb_stone:granite")
 
 
 
