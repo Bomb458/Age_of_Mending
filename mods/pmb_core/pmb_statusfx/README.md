@@ -11,7 +11,7 @@ Mobs should have the following.
     -- this can be used to do whatever, but also returns `true` to prevent applying the effect
     -- example which disables poison effect:
     _pmb_statusfx_on_apply = function(self, status_name, meta)
-        if status_name == "poison" then return true end
+        if status_name == "poison_3" then return true end
         -- true: no apply
         -- else: allow apply
     end,

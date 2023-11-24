@@ -48,7 +48,7 @@ pmb_util.register_wield_use_delay("pmb_flora:mushroom_red", {
     sound = pmb_food.sound.munch({gain=0.2}),
     sound_per_sec = 2,
     on_use = pmb_food.eat({
-        ["poison"] = 9+1,
+        ["poison_3"] = 9+1,
         ["woozy"] = 2,
     })
 })
@@ -57,7 +57,7 @@ pmb_util.register_wield_use_delay("pmb_flora:mushroom_white", {
     sound = pmb_food.sound.munch({gain=0.2}),
     sound_per_sec = 2,
     on_use = pmb_food.eat({
-        ["poison"] = 9+1,
+        ["poison_3"] = 9+1,
         ["featherfalling"] = 2,
     })
 })

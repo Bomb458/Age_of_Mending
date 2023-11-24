@@ -11,7 +11,7 @@ for i = 1, 14 do
         fx_timeout_individual = false,
         fx_use_player_functions_for_objects = true,
         ----
-        on_apply_player = function(object, count, meta)
+        on_apply_player = function(object, count, meta, params)
             meta.next_time = math.floor(meta.time)
             return false -- true to prevent apply
         end,

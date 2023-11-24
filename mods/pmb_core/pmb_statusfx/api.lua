@@ -88,7 +88,7 @@ function pmb_statusfx.apply_status(object, status_name, duration, params)
         -- contains persistent information about the effect, such as the total time / longest duration
         local meta = pl[name][status_name].meta
         if #stack == 1 or not sdef.fx_only_apply_once then
-            no_apply = sdef.on_apply_player(object, #stack, meta)
+            no_apply = sdef.on_apply_player(object, #stack, meta, params or {})
             if no_apply then
                 stack[#stack] = nil
             end
@@ -127,11 +127,11 @@ function pmb_statusfx.apply_status(object, status_name, duration, params)
 
         if #stack == 1 or not sdef.fx_only_apply_once then
             -- ask the effect whether it should affect this mob, and do its init stuff
-            no_apply = sdef.on_apply_object(object, #stack, meta)
+            no_apply = sdef.on_apply_object(object, #stack, meta, params or {})
             -- if the mob has a function deciding if it should allow statuses, then check that
             if (not no_apply) and ent._pmb_statusfx_on_apply then
                 meta.time = duration
-                no_apply = ent._pmb_statusfx_on_apply(ent, status_name, meta)
+                no_apply = ent._pmb_statusfx_on_apply(ent, status_name, meta, params or {})
             end
             if no_apply then
                 stack[#stack] = nil

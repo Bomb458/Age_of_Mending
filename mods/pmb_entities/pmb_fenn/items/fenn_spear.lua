@@ -36,7 +36,7 @@ minetest.register_tool("pmb_fenn:spear", {
     end,
     -- on_use = function(itemstack, user, pointed_thing)
     --     if pointed_thing and pointed_thing.ref then
-    --         pmb_statusfx.apply_status(pointed_thing.ref, "poison", 8, {})
+    --         pmb_statusfx.apply_status(pointed_thing.ref, "poison_3", 8, {})
     --     end
     -- end,
     _prj_speed = 40,
