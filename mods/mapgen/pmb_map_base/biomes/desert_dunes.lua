@@ -26,6 +26,7 @@ pmb_biomes.register_biome({
 
     y_max = sealevel + 40,
     y_min = sealevel - 13,
+    y_min_ocean = sealevel - 80,
     vertical_blend = 1,
 
     heat_point = 100,

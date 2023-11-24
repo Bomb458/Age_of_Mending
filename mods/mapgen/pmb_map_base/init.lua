@@ -20,6 +20,16 @@ function pmb_biomes.register_biome(biome, groups)
             pmb_biomes[group][#pmb_biomes[group]+1] = biome.name
         end
     end
+
+    if biome.y_min_ocean and (not biome.__has_reg) then
+        biome.__has_reg = true
+        biome.y_max = biome.y_min - 1
+        biome.y_min = biome.y_min_ocean
+        biome.name = biome.name.."_ocean"
+        biome.node_top = biome.node_riverbed
+        biome.vertical_blend = biome.ocean_vertical_blend or 3
+        pmb_biomes.register_biome(biome, groups)
+    end
 end
 
 
