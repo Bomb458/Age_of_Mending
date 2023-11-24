@@ -244,6 +244,10 @@ local function new_weather_instance(weather_name)
 end
 
 local function propagate_biomes()
+    if (not current_def) or (not current_weather_instance) then
+        minetest.log("error", "pmb_weather --> propagate_biomes unable to propagate.")
+        return
+    end
     for biome_name, old_weather_name in pairs(wbiome) do
         if (#current_def.biomes == 0 and biome_name ~= "default") or (table.indexof(current_def.biomes, biome_name) > 0) then
             wbiome[biome_name] = current_weather_instance.name
@@ -298,7 +302,7 @@ local function tick_weather(dtime)
     current_weather_instance.time = current_weather_instance.time - dtime
     if current_weather_instance.time <= 0 then
         local to_weather = ""
-        if current_def.next then
+        if current_def and current_def.next then
             for wname, chance in pairs(current_def.next) do
                 if math.random() < chance then
                     to_weather = wname
@@ -442,7 +446,7 @@ minetest.register_chatcommand("weather", {
             pmb_weather.set_weather(weather_name)
             if #splitparam > 1 then
                 local time = tonumber(splitparam[2])
-                if time then
+                if time and current_weather_instance then
                     current_weather_instance.time = time
                     return true, "Weather set to "..weather_name.." for "..tostring(time).." seconds"
                 end
