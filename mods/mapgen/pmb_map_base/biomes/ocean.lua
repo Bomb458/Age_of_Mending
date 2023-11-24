@@ -21,7 +21,7 @@ pmb_biomes.register_biome({
   node_riverbed = 'pmb_soil:sand',
   depth_riverbed = 3,
 
-  y_max = sealevel + 1,
+  y_max = sealevel,
   y_min = sealevel - 100,
 
   heat_point = 50,

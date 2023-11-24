@@ -24,8 +24,6 @@ pmb_biomes.register_biome({
     -- node_water_top = "pmb_soil:snow",
     -- depth_water_top = 1,
 
-
-    -- TODO: more calculated mapgen, less magic numbers
     y_max = alt_max,
     y_min = sealevel + 1,
     vertical_blend = 1,

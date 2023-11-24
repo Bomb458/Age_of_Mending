@@ -8,18 +8,36 @@ pmb_nodes_surface.drowning = 2
 
 minetest.register_node("pmb_nodes_surface:water_source", {
     description = "Water Source",
-    groups = { nature = 1, water_source = 1, liquid = 3, water = 3, flowing = 0, dynamic_source=1 },
-
-    tiles = {{
-        name = "pmb_surface_water_animated.png",
-        backface_culling = false,
-        animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
-    }},
-    use_texture_alpha = "blend",
+    groups = {
+        nature = 1, water_source = 1, liquid = 3,
+        water = 3, flowing = 0, dynamic_source=1
+    },
     drawtype = "liquid",
-    paramtype = "light",
     waving = 3,
-
+    tiles = {
+        {
+            name = "pmb_surface_water_animated.png",
+            backface_culling = false,
+            animation = {
+                type="vertical_frames",
+                aspect_w = 16,
+                aspect_h = 16,
+                length = 2.0
+            },
+        },
+        {
+            name = "pmb_surface_water_animated.png",
+            backface_culling = true,
+            animation = {
+                type="vertical_frames",
+                aspect_w = 16,
+                aspect_h = 16,
+                length = 2.0
+            },
+        },
+    },
+    use_texture_alpha = "blend",
+    paramtype = "light",
     walkable = false,
     is_ground_content = false,
     liquid_move_physics = true,
@@ -29,7 +47,7 @@ minetest.register_node("pmb_nodes_surface:water_source", {
     diggable = false,
     buildable_to = true,
     liquidtype = "source",
-    liquid_viscosity = 0,
+    liquid_viscosity = 1,
     liquid_renewable = (not pmb_fluid_api.enabled),
     liquid_range = 8,
     liquid_alternative_source = "pmb_nodes_surface:water_source",
@@ -51,7 +69,7 @@ minetest.register_node("pmb_nodes_surface:water_flowing", {
         },
         {
             name = "pmb_surface_water_animated.png",
-            backface_culling = false,
+            backface_culling = true,
             animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
         }
     },
@@ -89,11 +107,18 @@ minetest.register_node("pmb_nodes_surface:river_water_source", {
     description = "River Water Source",
     groups = { nature = 1, water_source = 1, liquid = 3, water = 3, flowing = 0 },
 
-    tiles = {{
-        name = "pmb_surface_water_animated.png",
-        backface_culling = false,
-        animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
-    }},
+    tiles = {
+        {
+            name = "pmb_surface_water_animated.png",
+            backface_culling = false,
+            animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
+        },
+        {
+            name = "pmb_surface_water_animated.png",
+            backface_culling = true,
+            animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
+        },
+    },
     use_texture_alpha = "blend",
     drawtype = "liquid",
     paramtype = "light",
@@ -127,9 +152,9 @@ minetest.register_node("pmb_nodes_surface:river_water_flowing", {
         },
         {
             name = "pmb_surface_water_animated.png",
-            backface_culling = false,
+            backface_culling = true,
             animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
-        }
+        },
     },
     tiles = {
         name = "pmb_surface_water_animated.png",
