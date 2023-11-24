@@ -9,13 +9,17 @@ pmb_statusfx.hud = {}
 pmb_statusfx.hud.pl = {}
 local pl = pmb_statusfx.hud.pl
 
+
+local scale_multiplier = 0.75
+
 function pmb_statusfx.hud.make_effect(image)
     return {
         hud_elem_type = "image",
-        scale = {x=4, y=4},
+        scale = {x=4*scale_multiplier, y=4*scale_multiplier},
         text = image,
         position = {x=0, y=0.95},
-        offset = {x=-100, y=0}
+        offset = {x=-100, y=0},
+        z_index = 20
     }
 end
 
@@ -47,7 +51,7 @@ function pmb_statusfx.hud.update_hud(player)
         pl[player]._changes_made = false
         local offsetx = 40
         local offsety = 0
-        local spacing = 16 * 4 + 10
+        local spacing = 16 * 4 * scale_multiplier + 4
         for status_name, hud_id in pairs(pl[player].stack) do
             player:hud_change(hud_id, "offset", {
                 x = offsetx,
