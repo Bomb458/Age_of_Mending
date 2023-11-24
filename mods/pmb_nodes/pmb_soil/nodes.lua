@@ -327,3 +327,8 @@ minetest.register_node('pmb_soil:snow', {
 
 minetest.register_alias('pmb_nodes_surface:sand', 'pmb_soil:sand')
 minetest.register_alias('pmb_nodes_surface:dirt', 'pmb_soil:dirt')
+
+if minetest.get_modpath("pmb_stone") then
+    pmb_stone.register_ores_for_node("pmb_soil:sand")
+    pmb_stone.register_ores_for_node("pmb_soil:dirt", {groups={grass_can_grow=0}})
+end

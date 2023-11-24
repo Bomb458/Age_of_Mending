@@ -4,10 +4,11 @@ local alt_max = pmb_vars.overworld.alt_max
 local alt_min = pmb_vars.overworld.alt_min
 
 function pmb_map_base.register_ores_for_node(in_node, flags)
-    flags = flags or {}
+    flags = flags or {skip={}}
     local ore_mult = flags.ore_mult or pmb_vars.overworld.ore_multiplier
 
     -- coal
+    if not flags.skip.coal then
     minetest.register_ore({
         ore_type       = "scatter",
         ore            = (flags.node_prefix or in_node).."_coal_ore",
@@ -39,8 +40,10 @@ function pmb_map_base.register_ores_for_node(in_node, flags)
         y_min = sealevel - 10,
         y_max = sealevel + 100,
     })
+    end
 
     -- IRON
+    if not flags.skip.tin then
     minetest.register_ore({
         ore_type       = "scatter",
         ore            = (flags.node_prefix or in_node).."_iron_ore",
@@ -72,10 +75,12 @@ function pmb_map_base.register_ores_for_node(in_node, flags)
         y_min = alt_min,
         y_max = sealevel,
     })
+    end
 
 
 
     -- TIN
+    if not flags.skip.tin then
     minetest.register_ore({
         ore_type       = "scatter",
         ore            = (flags.node_prefix or in_node).."_tin_ore",
@@ -96,9 +101,11 @@ function pmb_map_base.register_ores_for_node(in_node, flags)
         y_min = alt_min,
         y_max = alt_max,
     })
+    end
 
 
     -- COPPER
+    if not flags.skip.copper then
     minetest.register_ore({
         ore_type       = "scatter",
         ore            = (flags.node_prefix or in_node).."_copper_ore",
@@ -119,9 +126,11 @@ function pmb_map_base.register_ores_for_node(in_node, flags)
         y_min = alt_min,
         y_max = alt_max,
     })
+    end
 
 
     -- LAPIS
+    if not flags.skip.lapis then
     minetest.register_ore({
         ore_type       = "scatter",
         ore            = (flags.node_prefix or in_node).."_lapis_ore",
@@ -142,10 +151,12 @@ function pmb_map_base.register_ores_for_node(in_node, flags)
         y_min = sealevel + math.abs(alt_max - sealevel) * 0.6,
         y_max = alt_max,
     })
+    end
 
 
 
     -- DIAMOND
+    if not flags.skip.diamond then
     minetest.register_ore({
         ore_type       = "scatter",
         ore            = (flags.node_prefix or in_node).."_diamond_ore",
@@ -176,9 +187,18 @@ function pmb_map_base.register_ores_for_node(in_node, flags)
         y_min = sealevel + math.abs(alt_max - sealevel) * 0.6,
         y_max = alt_max,
     })
+    end
 end
 
 pmb_map_base.register_ores_for_node("pmb_stone:stone")
 pmb_map_base.register_ores_for_node("pmb_stone:sandstone")
 pmb_map_base.register_ores_for_node("pmb_stone:limestone")
 pmb_map_base.register_ores_for_node("pmb_stone:granite")
+
+pmb_map_base.register_ores_for_node("pmb_soil:sand", {
+    skip = {diamond=1, lapis=1, coal=1},
+})
+pmb_map_base.register_ores_for_node("pmb_soil:dirt", {
+    skip = {coal=1},
+    ore_mult = 0.7,
+})

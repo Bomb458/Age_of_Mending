@@ -99,18 +99,22 @@ minetest.register_node("pmb_stone:obsidian", {
 
 
 -- copy an existing node and make it an ore
-function pmb_stone.register_ore(in_node, oredef)
+function pmb_stone.register_ore(in_node, oredef, flags)
     local def = table.copy(minetest.registered_nodes[in_node])
     def.groups = table.copy(def.groups)
     if not def then error(in_node.." is not a real node! Cannot make an ore from it!") end
-    def.groups.natural_stone = nil
 
+    flags = flags or {}
+    def.groups.natural_stone = nil
     def.description = (oredef.name .. " ore")
-    def.name = in_node .. "_" .. oredef.ore_id .. "_ore"
     def.drop = oredef.drop
-    def.groups["item_"..def.name] = 1
+    def.groups["item_"..oredef.ore_id .. "_ore"] = 1
     def.groups.ore = 1
+
     for group, val in pairs(oredef.groups or {}) do
+        def.groups[group] = val
+    end
+    for group, val in pairs(flags.groups or {}) do
         def.groups[group] = val
     end
 
@@ -122,7 +126,7 @@ function pmb_stone.register_ore(in_node, oredef)
         end
     end
 
-    minetest.register_node(def.name, def)
+    minetest.register_node(in_node .. "_" .. oredef.ore_id .. "_ore", def)
 end
 
 pmb_stone.registered_ore_types = {}
@@ -131,9 +135,9 @@ function pmb_stone.register_ore_type(ore_id, oredef)
     pmb_stone.registered_ore_types[ore_id] = oredef
 end
 
-function pmb_stone.register_ores_for_node(node_name)
+function pmb_stone.register_ores_for_node(node_name, flags)
     for ore_id, oredef in pairs(pmb_stone.registered_ore_types) do
-        pmb_stone.register_ore(node_name, oredef)
+        pmb_stone.register_ore(node_name, oredef, flags)
     end
 end
 
