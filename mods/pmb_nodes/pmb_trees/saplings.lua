@@ -33,7 +33,7 @@ function pmb_trees.register_sapling(name)
             if type(pmb_trees.grow_tree[name]) == "function" then
                 pmb_trees.grow_tree[name](pos, node)
             else
-                pmb_trees.grow_tree.general(pos, node, node_name)
+                pmb_trees.grow_tree.general(pos, node_name)
             end
         end,
         on_place = function(itemstack, placer, pointed_thing)

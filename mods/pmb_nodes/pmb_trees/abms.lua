@@ -16,13 +16,13 @@ end
 
 minetest.register_abm({
     nodenames = {"group:sapling"},
-    interval = 20.0,
-    chance = 100,
+    interval = 2.0,
+    chance = 1,
     action = function(pos, node, active_object_count, active_object_count_wider)
         pmb_util.did_abm("sapling")
         if is_air_above(pos, 12) then
             local tree_type = minetest.registered_nodes[node.name]._tree_type
-            pmb_trees.grow_tree.general(pos, node, tree_type)
+            pmb_trees.grow_tree.general(pos, tree_type)
         end
     end
 })
