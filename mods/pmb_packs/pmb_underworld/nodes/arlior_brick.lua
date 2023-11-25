@@ -85,4 +85,4 @@ if true then
     })
 end
 
-pmb_util.register_all_shapes("pmb_underworld:arlior_brick_fine")
+pmb_util.register_all_shapes("pmb_underworld:arlior_brick_lamp")
