@@ -243,21 +243,6 @@ end
 
 local non_existent_animations = {}
 
-function player_model.do_move_checks(player, dtime)
-    local ct = player_info.get(player)
-    if not ct then return end
-    -- check movement stuff for basic anims
-    local attached = player:get_attach() ~= nil
-    if attached then player_model.set_anim(player, {tag="builtinsit", actions={"sneak", "sneak"}})
-    else player_model.unset_anim(player, "builtinsit") end
-    if (not attached) and ct.is_moving then player_model.set_anim(player, {tag="builtinwalk", actions={"walk", "walk"}})
-    else player_model.unset_anim(player, "builtinwalk") end
-    if ct.is_sneaking then player_model.set_anim(player, {tag="builtinsneak", actions={"sneak", "sneak"}})
-    else player_model.unset_anim(player, "builtinsneak") end
-    if ct.is_punching then player_model.set_anim(player, {tag="builtinpunch", actions={"punch", "punch"}})
-    else player_model.unset_anim(player, "builtinpunch") end
-end
-
 local function get_eyepos(player)
     local eyepos = vector.add(player:get_pos(), vector.multiply(player:get_eye_offset(), 0.1))
     eyepos.y = eyepos.y + 1.6
@@ -294,6 +279,22 @@ local function do_stand_sneak_check(player)
         return false
     end
     return true
+end
+
+function player_model.do_move_checks(player, dtime)
+    local ct = player_info.get(player)
+    if not ct then return end
+    ct.is_sneaking = ct.is_sneaking or not can_stop_sneaking(player)
+    -- check movement stuff for basic anims
+    local attached = player:get_attach() ~= nil
+    if attached then player_model.set_anim(player, {tag="builtinsit", actions={"sneak", "sneak"}})
+    else player_model.unset_anim(player, "builtinsit") end
+    if (not attached) and ct.is_moving then player_model.set_anim(player, {tag="builtinwalk", actions={"walk", "walk"}})
+    else player_model.unset_anim(player, "builtinwalk") end
+    if ct.is_sneaking then player_model.set_anim(player, {tag="builtinsneak", actions={"sneak", "sneak"}})
+    else player_model.unset_anim(player, "builtinsneak") end
+    if ct.is_punching then player_model.set_anim(player, {tag="builtinpunch", actions={"punch", "punch"}})
+    else player_model.unset_anim(player, "builtinpunch") end
 end
 
 function player_model.do_animations(player, dtime)
