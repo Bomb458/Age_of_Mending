@@ -16,8 +16,8 @@ end
 
 minetest.register_abm({
     nodenames = {"group:sapling"},
-    interval = 2.0,
-    chance = 1,
+    interval = 32.0,
+    chance = 20,
     action = function(pos, node, active_object_count, active_object_count_wider)
         pmb_util.did_abm("sapling")
         if is_air_above(pos, 12) then
