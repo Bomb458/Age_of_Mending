@@ -23,6 +23,30 @@ There is a minimal amount of reward or progression. The playing of the game **_i
 
 
 # Contributing
+## Bug Reports and issues
+For bug reports, use the format below and copy it into a new issue. Bug report titles should describe the problem, and suggestions should provide the affirmative. Examples are (bug) "Opening storage with armor equipped causes crash" and (suggestion) "Animals will be afraid of powerful creatures".
+For bug reports:
+```md
+-- -- -- --
+## Version
+VERSION_OR_GIT_TAG_HERE
+## Crash error if applicable
+``deletethistext`
+ERROR_GOES_HERE
+``deletethistext`
+## Current behavior and steps to reproduce it
+- 
+- 
+## Expected behavior
+- 
+- 
+-- -- -- --
+[your description and extra details here if you want]
+
+```
+
+
+## Contributing code
 Approval for any PRs is **extremely strict** in **game design** and **direction** requirements, in **licensing** and in **code structure**. This is a game designed and built mostly by a single person, and with a very specific goal and direction in mind.
 
 That said, more ideas is good, and if you have ideas that fit the design principles below, talk about it on the [discord](https://discord.gg/nCkMY5wug7) or open an issue (make sure someone hasn't made one about the same thing before).
@@ -77,35 +101,28 @@ This could also be phrased as hypotheticals. There are a few levels, 1 being bes
 If it fails (3) then it's not good enough. Passing (1) is best. If at any stage of playtesting we think (3) and the answer is no, we should remove or redesign whatever activity it is.
 
 For example, solving a puzzle is fun in its own right and fits this principle, but solving a puzzle because it gives you a better item does not fit this principle.
-Do not reward the player extrinsically; the playing of the game **_is_** the reward. The activities in the game **are** *the reason to play it*.
+Do not reward the player extrinsically; it should be that the playing of the game **_is_** the reward. The activities in the game **are** *the reason to play it*.
 
 
 
 ## Main Design Principles
-A game that:
-- is a blockgame
-- fun to play
-- allows creativity
-- allow many different play styles
-- have optional challenges
-- have resources that are obtained through varied methods
-
-#### Sandbox
-- every part of the game should be at least mostly optional, have multiple ways to achieve the same thing, no arbitrary goals set by the devs
-#### Fun
-- design and mechanics should encourage behaviors in the player that are fun
-- don’t add things that encourage the player to do boring tasks or that encourage the game to be exploited in a boring way
-- exploiting the game in fun, fair ways = good
-#### Emergent
-- features should interact due to being independent and generalized instead of specific (content vs mechanics)
-- adding something that has interactions with two other things means we get very rich gameplay possibilities just from adding one thing, because those two things each interact with two other things and so on
-#### Fair
-- there should be an obvious cause --> effect, rather than random inconveniences
-- don't punish the player
-#### Abstracted
-- over-simulation should be avoided unless *absolutely necessary* for the mechanic to work (i.e. wiring is simulated, but we don’t need to simulate air pressure so we know if the player is hot and needs to drink more water - that would be oversimulated)
-- needing to drink water at all is also oversimulated
-- ask "does this make gameplay more interesting" and not from a developer standpoint but from a player's perspective
+1. Sandbox
+	- every part of the game should be at least mostly optional, have multiple ways to achieve the same thing, no arbitrary goals set by the devs
+	- avoid items and resources that are clearly necessary but hard to get (no cases of Terraria's rod of discord!)
+2. Fun
+	- design and mechanics should encourage behaviors in the player that are fun
+	- don’t add things that encourage the player to do boring tasks or that encourage the game to be exploited in a boring way
+	- exploiting the game in fun, fair ways = good
+3. Emergent
+	- features should interact due to being independent and generalized instead of specific (content vs mechanics)
+	- adding something that has interactions with two other things means we get very rich gameplay possibilities just from adding one thing, because those two things each interact with two other things and so on
+4. Fair
+	- there should be an obvious cause --> effect, rather than random inconveniences
+	- don't punish the player, but have obvious and foreseeable consequences
+5. Abstracted
+	- simulation should be avoided unless *absolutely necessary* for the mechanic to work (i.e. wiring is simulated, but we don’t need to simulate air pressure so we know if the player is hot and needs to drink more water - that would be oversimulated)
+	- needing to drink water at all is also oversimulated
+	- ask "does this make gameplay more interesting" and not from a developer standpoint but from a player's perspective
 
 
 
@@ -116,8 +133,10 @@ A game that:
 2. specific mechanics that only have one use can be made a branching feature
 	- if we have a mob in the game meant to just be a threat and nothing more, we could make it drop something useful like leather
 3. the player should not be encouraged by the game to play in a boring or monotonous way
+	- no grinding
 4. the player should not be forced to play in a varied way
 	- e.g. making a crafting recipe for a powerful item that arbitrarily makes the player need to go to every biome in the game
+	- making the world varied is good, but there should not be progression tree spaghetti, nor any real progression tree at all
 5. mechanics that require the player to complete more tasks should be interrogated
 	- this should not be arbitrary, it should interact with other parts of the game and for a reason and be inherently enjoyable
 	- example, don't add crafting recipes just to slow the player down on the way to crafting something cool, instead, make the items be interactive within the game
