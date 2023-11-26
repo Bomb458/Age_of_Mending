@@ -203,10 +203,10 @@ pmb_lantern.item.take_out = function(itemstack, user, list, index)
     ent.object:set_properties({
         physical = false
     })
-    -- minetest.sound_play("pmb_lantern_take_out", {
-    --     gain = 1,
-    --     object = ent.object,
-    -- })
+    minetest.sound_play("pmb_lantern_take_out", {
+        gain = 0.15,
+        object = ent.object,
+    })
     ent._parent = user
     ent._inv = {list = list, index = index}
     ent._itemstack = itemstack
@@ -215,6 +215,10 @@ end
 
 pmb_lantern.item.put_away = function(itemstack, user)
     local pos = user:get_pos()
+    minetest.sound_play("pmb_lantern_put_away", {
+        gain = 0.17,
+        object = user,
+    })
     local objects = minetest.get_objects_inside_radius(pos, 2)
     for _, obj in pairs(objects) do
         local self = obj:get_luaentity()
