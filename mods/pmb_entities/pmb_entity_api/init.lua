@@ -173,10 +173,10 @@ function pmb_entity_api.min_cost(pos1, pos2)
 end
 
 function pmb_entity_api.is_valid_target(self, object, targets, get_all)
-    if not targets then targets = self._pmb_hostile end
+    if not targets then targets = self._pmb_hostile or {} end
     local ent = object:get_luaentity()
-    if object ~= self.object and (object:is_player() and targets["player"]) or ((ent and ent.name ~= "__builtin:item")
-    and get_all or (targets[ent.name])) then
+    if object ~= self.object and (object:is_player() and targets["player"]) or (
+    ((ent and ent.name ~= "__builtin:item") and get_all) or (targets[ent.name] or targets[ent._name])) then
         return true
     end
     return false

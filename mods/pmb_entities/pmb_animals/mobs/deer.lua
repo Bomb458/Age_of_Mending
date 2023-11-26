@@ -275,7 +275,8 @@ local deer = {
     _pmb_max_health = 20,
     _pmb_deer_pack = {},
     _pmb_deer_pack_recalc_timer = 0,
-    _pmb_hostile = {player=1},
+    _pmb_hostile = {player=1, ["pmb_animals:wolf"]=1},
+    _pmb_scariness = 1,
     _pmb_damage_groups = {
         pierce=1,
         slash=1,
@@ -308,8 +309,8 @@ minetest.register_craftitem("pmb_animals:deer_spawn",
 
 
 
-local _biomes = { ["ash_forest_dense"]=0.08, ["ash_forest"]=0.05, ["taiga_tall_dense"]=0.1, }
-local _nodes = { ["pmb_soil:forest_dirt"]=0.05, ["pmb_soil:forest_grass_1"]=0.2, ["pmb_soil:forest_grass_2"]=0.3, }
+local _biomes = { ["ash_forest_dense"]=0.8, ["ash_forest"]=0.5, ["taiga_tall_dense"]=1, ["ruined_valley"]=0.3, }
+local _nodes = { ["pmb_soil:forest_dirt"]=0.5, ["pmb_soil:forest_grass_1"]=0.2, ["pmb_soil:forest_grass_2"]=1, ["pmb_soil:snow"]=1, }
 
 if pmb_mob_spawn then
     pmb_mob_spawn.register_mob({
@@ -349,17 +350,18 @@ if pmb_mob_spawn then
 
             -- do expensive tests last
             if spawnable then
-                if pmb_entity_api.has_mobs_in_radius(pos, 20, {"pmb_animals:deer"}, 1, 1000) then
-                    return false
-                end
-                if pmb_entity_api.has_mobs_in_radius(pos, 100, {"pmb_animals:deer"}, 0, 0) then
+                if pmb_entity_api.has_mobs_in_radius(pos, 60, {"pmb_animals:deer"}, 0, 1) then
                     return true
                 end
             end
             return false
         end,
         can_despawn = function(self)
-            if self._age and self._age < 60 then return false end
+            local pos = self.object:get_pos()
+            if (not pos) or not pmb_entity_api.has_mobs_in_radius(pos, 50, {"pmb_animals:deer"}, 0, 7) then
+                return true
+            end
+            if self._age and self._age < 120 then return false end
             return true
         end,
     })

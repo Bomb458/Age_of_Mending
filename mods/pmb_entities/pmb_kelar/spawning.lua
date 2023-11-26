@@ -1,24 +1,24 @@
 
 
-if pmb_mob_spawn then
+if minetest.get_modpath("pmb_mob_spawn") then
     pmb_mob_spawn.register_mob({
         name = "pmb_kelar:kelar",
         groups = {"hostile", "pmb_kelar"},
         biomes = {},
-        on_spawn = function(self, pos)
-        end,
+        -- on_spawn = function(self, pos)
+        -- end,
         can_spawn = function(pos, spawn_info)
             if not pmb_dimensions.is_in("overworld", pos) then return false end
             if not pmb_mob_spawn.has_head_room(pos, 2) then return false end
-            if (pmb_mob_spawn.has_light(pos, 0, 7) and (math.random()<0.2 or pmb_mob_spawn.has_natural_light(pos, 0, 7))) then
-                if pmb_entity_api.has_mobs_in_radius(pos, 40, {"pmb_kelar:kelar"}, 0, 1) then
+            if (pmb_mob_spawn.has_light(pos, 0, 7) and (math.random() < 0.2 or pmb_mob_spawn.has_natural_light(pos, 0, 7))) then
+                if pmb_entity_api.has_mobs_in_radius(pos, 60, {"pmb_kelar:kelar"}, 0, 2) then
                     return true
                 end
             end
             return false
         end,
         can_despawn = function(self)
-            if self._age and self._age < 20 then return false end
+            if self._age and self._age < 120 then return false end
             return true
         end,
     })

@@ -45,7 +45,7 @@ minetest.register_decoration({
     biomes = {
         "grasslands",
         "grasslands_ocean",
-        "taiga_tall",
+        -- "taiga_tall",
         "taiga_tall_ocean",
         "taiga_tall_dense",
         "taiga_tall_dense_ocean",

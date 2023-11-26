@@ -17,6 +17,27 @@ local function alert_nearby_wolves(self, dist)
     end
 end
 
+
+local function is_scared_of_target(self)
+    if (not self._pmb_target) or (not self._pmb_target:get_pos()) then return end
+
+    local power_factor = 1
+    if self._pmb_target:is_player() then
+        power_factor = 4
+    else
+        local ent = self._pmb_target:get_luaentity()
+        if not ent then return end
+        power_factor = (ent._pmb_scariness or 1) / self._pmb_scariness
+    end
+
+    if (not pmb_entity_api.has_mobs_in_radius(self.object:get_pos(), 50, {"pmb_animals:wolf"}, 0, power_factor-1)) then
+        return false
+    else
+        return true
+    end
+end
+
+
 local function should_attack_target(self, obj)
     if true then return true end
     -- DISABLED FOR NOW because it's broken
@@ -107,7 +128,7 @@ local wolf = {
             animation = "idle",
             on_state_start = function(self)
                 self.object:set_velocity(vector.new(0,0,0))
-                if math.random() < 0.15 then
+                if math.random() < 0.25 then
                     self._pmb_can_sit = true
                 end
             end,
@@ -120,9 +141,12 @@ local wolf = {
                     return "sit"
                 end
                 if self._pmb_state_time > 1 then
-                    if self._pmb_target and should_attack_target(self, self._pmb_target) then
-                        return "charge"
-                    else
+                    if self._pmb_target then
+                        if (not is_scared_of_target(self)) then
+                            return "charge"
+                        else
+                            return "flee"
+                        end
                         return "roam"
                     end
                 end
@@ -136,10 +160,10 @@ local wolf = {
             step = function(self, dtime, moveresult)
                 pmb_entity_api.decelerate(self, 0.2)
                 pmb_entity_api.get_target(self, nil, {no_to_pos=true})
-                if self._pmb_target and self._pmb_state_time > 1 and should_attack_target(self, self._pmb_target) then
+                if self._pmb_target and is_scared_of_target(self) then
+                    return "flee"
+                else
                     return "charge"
-                elseif self._pmb_state_time > 60 then
-                    return "idle"
                 end
             end,
         },
@@ -177,10 +201,12 @@ local wolf = {
                 end
 
                 -- found target, so chase them
-                if self._pmb_target and (pmb_entity_api.has_mobs_in_radius(self.object:get_pos(), 50, {"pmb_animals:wolf"}, 5, 1000)) then
-                    return "charge"
-                elseif self._pmb_target then
-                    return "flee"
+                if self._pmb_target then
+                    if is_scared_of_target(self) then
+                        return "flee"
+                    else
+                        return "charge"
+                    end
                 end
 
                 if self._pmb_roam_check_timer <= 0 and self._pmb_to_pos
@@ -226,7 +252,7 @@ local wolf = {
 
                 if self._pmb_flee_check_timer <= 0 then
                     self._pmb_flee_check_timer = 0.5 + math.random()
-                    if (pmb_entity_api.has_mobs_in_radius(self.object:get_pos(), 50, {"pmb_animals:wolf"}, 5, 1000)) then
+                    if not is_scared_of_target(self) then
                         return "charge"
                     end
                 end
@@ -477,7 +503,8 @@ local wolf = {
     _pmb_max_health = 20,
     _pmb_wolf_pack = {},
     _pmb_wolf_pack_recalc_timer = 0,
-    _pmb_hostile = {player=1},
+    _pmb_hostile = {player=1, ["pmb_animals:deer"]=1},
+    _pmb_scariness = 3,
     _pmb_damage_groups = {
         pierce=2,
         slash=1,
@@ -492,7 +519,7 @@ local wolf = {
         death = {frames={x=100, y=110}, blend=0.2, loop=false},
     },
     _pmb_wander = 3,
-    _pmb_range = 30,
+    _pmb_range = 20,
     _pmb_statusfx_enable = true,
 }
 
@@ -512,8 +539,8 @@ minetest.register_craftitem("pmb_animals:wolf_spawn",
 
 
 
-local _biomes = { ["taiga_tall"]=0.08, ["ruined_valley"]=0.05, ["tundra"]=0.1, }
-local _nodes = { ["pmb_soil:forest_grass"]=1, ["pmb_soil:forest_grass_1"]=1, ["pmb_soil:forest_grass_2"]=1, }
+local _biomes = { ["taiga_tall"]=0.7, ["ruined_valley"]=0.3, ["tundra"]=0.8, }
+local _nodes = { ["pmb_soil:forest_grass"]=0.7, ["pmb_soil:forest_grass_1"]=1, ["pmb_soil:forest_grass_2"]=1, ["pmb_soil:snow"]=0.7, }
 
 if pmb_mob_spawn then
     pmb_mob_spawn.register_mob({
@@ -533,37 +560,47 @@ if pmb_mob_spawn then
             end
         end,
         can_spawn = function(pos, spawn_info)
+            if math.random() > 0.1 then return false end
             -- do cheap tests first
             if not pmb_dimensions.is_in("overworld", pos) then return false end
-            if not pmb_mob_spawn.has_head_room(pos, 2) then return false end
+            if not pmb_mob_spawn.has_head_room(pos, 2) then
+                -- minetest.log(minetest.colorize("#f00", "no head room"))
+                return false end
             local node_below = minetest.get_node(vector.offset(
                 pos, 0, -1, 0
             ))
             -- only spawn under sky
-            if not pmb_mob_spawn.has_natural_light(pos, 9, 15) then return false end
+            if not pmb_mob_spawn.has_natural_light(pos, 9, 15) then
+                -- minetest.log(minetest.colorize("#f00", "no nat light"))
+                return false end
             -- don't spawn if lights around
-            if pmb_mob_spawn.has_light(pos, 2, 15, 0) then return false end
+            if pmb_mob_spawn.has_light(pos, 5, 15, 0) then
+                -- minetest.log(minetest.colorize("#f00", "too close to torches"))
+                return false end
 
             local spawnable = false
             if (_biomes[spawn_info.biome_name] ~= nil) and (math.random() < _biomes[spawn_info.biome_name]) then
                 spawnable = true
             elseif (_nodes[node_below.name] ~= nil) and (math.random() < 0.3) then
                 spawnable = true
+            else
+                -- minetest.log(minetest.colorize("#f00", "chance failed"))
             end
 
             -- do expensive tests last
             if spawnable then
-                if pmb_entity_api.has_mobs_in_radius(pos, 20, {"pmb_animals:wolf"}, 2, 1000) then
-                    return false
-                end
-                if pmb_entity_api.has_mobs_in_radius(pos, 100, {"pmb_animals:wolf"}, 0, 1) then
+                if pmb_entity_api.has_mobs_in_radius(pos, 80, {"pmb_animals:wolf"}, 0, 2) then
                     return true
                 end
             end
             return false
         end,
         can_despawn = function(self)
-            if self._age and self._age < 60 then return false end
+            local pos = self.object:get_pos()
+            if (not pos) or not pmb_entity_api.has_mobs_in_radius(pos, 40, {"pmb_animals:wolf"}, 0, 12) then
+                return true
+            end
+            if self._age and self._age < 120 then return false end
             return true
         end,
     })

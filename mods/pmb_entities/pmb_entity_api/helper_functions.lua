@@ -14,7 +14,7 @@ function pmb_entity_api.on_activate(self, staticdata, dtime_s)
 end
 
 function pmb_entity_api.on_deactivate(self, removed)
-    if pmb_mob_spawn ~= nil and self._name then pmb_mob_spawn.take_from_cap(self._name) end
+    -- if minetest.get_modpath("pmb_mob_spawn") and self._name then pmb_mob_spawn.take_from_cap(self._name) end
 end
 
 function pmb_entity_api.get_staticdata(self)
@@ -318,7 +318,7 @@ function pmb_entity_api.get_and_follow_target(self, velocity_factor, flags)
     if not flags then flags = {} end
     if not velocity_factor then velocity_factor = 0 end
 
-    if not self._pmb_target then
+    if (not self._pmb_target) or (not self._pmb_target:get_pos()) then
         pmb_entity_api.get_target(self)
         if not self._pmb_target then return end
     end
@@ -330,17 +330,17 @@ function pmb_entity_api.get_and_follow_target(self, velocity_factor, flags)
         refresh = true
     end
 
-    if self._pmb_target and refresh or (not self._pmb_to_pos) then
+    if self._pmb_target and (tpos ~= nil) and refresh or (not self._pmb_to_pos) then
         -- anticipate movement
         if velocity_factor > 0 then
             local target_vel
             if minetest.is_player(self._pmb_target) then
                 target_vel = self._pmb_target:get_velocity()
             else
-                target_vel = self._pmb_target.object:get_velocity()
-             end
+                target_vel = self._pmb_target:get_velocity()
+            end
 
-            target_vel = vector.multiply((target_vel), velocity_factor)
+            target_vel = vector.multiply((target_vel or vector.new(0,0,0)), velocity_factor)
             self._pmb_to_pos = vector.add(tpos, target_vel)
 
             self._pmb_path = {self._pmb_to_pos}
@@ -380,8 +380,12 @@ function pmb_entity_api.has_los_to_object(self, object)
     if not object then return end
     local ent = object:get_luaentity()
 
-    local op = vector.offset(object:get_pos(), 0, (ent and ent._eye_height) or 1.7, 0)
-    local p = vector.offset(self.object:get_pos(), 0, self._eye_height or 0.9, 0)
+    local op = object:get_pos()
+    local p = self.object:get_pos()
+    if (not p) or (not op) then return end
+
+    op = vector.offset(op, 0, (ent and ent._eye_height) or 1.7, 0)
+    p = vector.offset(p, 0, self._eye_height or 0.9, 0)
     if minetest.line_of_sight(p, op) then
         return true
     end
