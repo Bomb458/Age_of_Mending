@@ -353,6 +353,7 @@ function pmb_entity_api.set_state(self, state)
     end
     -- minetest.log(new_state)
     self._state = state
+    -- minetest.log(minetest.colorize("#f0f", state))
     pmb_entity_api.set_my_animation(self, self._states[self._state].animation)
 end
 

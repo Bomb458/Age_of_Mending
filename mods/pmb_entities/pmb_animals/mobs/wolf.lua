@@ -147,8 +147,8 @@ local wolf = {
                         else
                             return "flee"
                         end
-                        return "roam"
                     end
+                    return "roam"
                 end
             end,
         },
@@ -160,10 +160,12 @@ local wolf = {
             step = function(self, dtime, moveresult)
                 pmb_entity_api.decelerate(self, 0.2)
                 pmb_entity_api.get_target(self, nil, {no_to_pos=true})
-                if self._pmb_target and is_scared_of_target(self) then
-                    return "flee"
-                else
-                    return "charge"
+                if self._pmb_target then
+                    if (not is_scared_of_target(self)) then
+                        return "charge"
+                    else
+                        return "flee"
+                    end
                 end
             end,
         },
@@ -252,7 +254,7 @@ local wolf = {
 
                 if self._pmb_flee_check_timer <= 0 then
                     self._pmb_flee_check_timer = 0.5 + math.random()
-                    if not is_scared_of_target(self) then
+                    if self._pmb_target and not is_scared_of_target(self) then
                         return "charge"
                     end
                 end
@@ -309,8 +311,10 @@ local wolf = {
 
                 if self._pmb_flee_check_timer <= 0 then
                     self._pmb_flee_check_timer = 0.5 + math.random()
-                    if (not pmb_entity_api.has_mobs_in_radius(self.object:get_pos(), 50, {"pmb_animals:wolf"}, 5, 1000)) then
-                        return "flee"
+                    if self._pmb_target then
+                        if (is_scared_of_target(self)) then
+                            return "flee"
+                        end
                     end
                 end
                 local dist = pmb_entity_api.get_target_dist(self)
