@@ -5,7 +5,7 @@ local S = minetest.get_translator(mod_name)
 
 pmb_inventory.player = {}
 
-local inv = pmb_inventory.player
+local me = pmb_inventory.player
 
 function pmb_inventory.get_itemslot_array(x, y, width, height, hotbar)
     local ret = ""
@@ -20,10 +20,10 @@ function pmb_inventory.get_itemslot_array(x, y, width, height, hotbar)
     return ret
 end
 
-inv.p = {}
+me.p = {}
 
-inv.width = 10
-inv.height = 4
+me.width = 10
+me.height = 4
 
 local o_ = {x=6, y=7}
 local function p(x,y)
@@ -31,16 +31,16 @@ local function p(x,y)
 end
 
 function pmb_inventory.player.init_hotbar(player)
-    player:hud_set_hotbar_itemcount(inv.width)
+    player:hud_set_hotbar_itemcount(me.width)
     player:hud_set_hotbar_selected_image("pmb_inv_hotbar_select.png^[colorize:#603866:256")
     player:hud_set_hotbar_image("white.png^[colorize:#81507b:256")
     -- player:hud_set_flags({hotbar=false})
-    inv.p[player] = {}
+    me.p[player] = {}
 end
 
 function pmb_inventory.player.set_size(width, height)
-    inv.width = width
-    inv.height = height
+    me.width = width
+    me.height = height
 end
 
 local function get_formspec(offset, size)
@@ -48,9 +48,9 @@ local function get_formspec(offset, size)
     if size==nil then size = {x=13,y=5} end
     return (
         "bgcolor[#00000000]"..
-        pmb_inventory.get_itemslot_array(offset.x, offset.y, inv.width, inv.height, 0.3)..
-        "list[current_player;main;"..tostring(offset.x)..","..tostring(offset.y)..     ";"..(inv.width)..","..(inv.height-1)..";10]"..
-        "list[current_player;main;"..tostring(offset.x)..","..tostring(0.3+offset.y+inv.height-1)..";"..(inv.width)..","..(1)..";]"..
+        pmb_inventory.get_itemslot_array(offset.x, offset.y, me.width, me.height, 0.3)..
+        "list[current_player;main;"..tostring(offset.x)..","..tostring(offset.y)..     ";"..(me.width)..","..(me.height-1)..";10]"..
+        "list[current_player;main;"..tostring(offset.x)..","..tostring(0.3+offset.y+me.height-1)..";"..(me.width)..","..(1)..";]"..
         "listcolors[#66504f00;#554a6440]"..
         pmb_inventory.player.get_armor({x=offset.x+10.3,y=offset.y+0})..
         pmb_inventory.player.get_accessories({x=offset.x+11.3,y=offset.y+0})..
@@ -141,3 +141,62 @@ end
 function pmb_inventory.player.unset_inventory_menu_builder(funcref)
     pmb_inventory.player.get_formspec = get_formspec
 end
+
+
+pmb_inventory.player.inventory_slot_groups = {}
+
+function pmb_inventory.player.bind_group_to_inventory_slot(group, listname, listindex)
+    local invslots = pmb_inventory.player.inventory_slot_groups
+    if not invslots[listname] then invslots[listname] = {} end
+    invslots[listname][listindex] = group
+end
+
+pmb_inventory.player.bind_group_to_inventory_slot("armor_head", "armor", 1)
+pmb_inventory.player.bind_group_to_inventory_slot("armor_torso", "armor", 2)
+pmb_inventory.player.bind_group_to_inventory_slot("armor_legs", "armor", 3)
+pmb_inventory.player.bind_group_to_inventory_slot("armor_boots", "armor", 4)
+pmb_inventory.player.bind_group_to_inventory_slot("accessory", "accessories", 1)
+
+
+local function fix_bad_inventory_action_args(player, action, inventory, inventory_info)
+    local info = {}
+    -- deal with the silly way this callback gives its parameters
+    if (action == "move") then
+        info.to_list = inventory_info.to_list
+        info.to_index = inventory_info.to_index
+        info.from_list = inventory_info.from_list
+        info.from_index = inventory_info.from_index
+        info.from_stack = inventory:get_stack(inventory_info.from_list, inventory_info.from_index)
+        info.to_stack = inventory:get_stack(inventory_info.to_list, inventory_info.to_index)
+    elseif (action == "put") then
+        info.to_list = inventory_info.listname
+        info.to_index = inventory_info.index
+        info.to_stack = inventory_info.stack
+    elseif (action == "take") then
+        info.from_list = inventory_info.listname
+        info.from_index = inventory_info.index
+        info.to_stack = inventory_info.stack
+    end
+    return info
+end
+
+minetest.register_allow_player_inventory_action(function(player, action, inventory, inventory_info)
+    local to_list = inventory_info.listname or inventory_info.to_list
+
+    -- nothing is defined for this list name so just forget about it
+    if not pmb_inventory.player.inventory_slot_groups[to_list] then return end
+
+    local info = fix_bad_inventory_action_args(player, action, inventory, inventory_info)
+    if not info then return end
+    local slotgroups = pmb_inventory.player.inventory_slot_groups[to_list]
+
+    -- nothing is defined for this index so just forget about it
+    if not slotgroups[info.to_index] then return end
+
+    -- now test if it has the group
+    if minetest.get_item_group(info.from_stack:get_name(), slotgroups[info.to_index]) > 0 then return end
+
+    -- return 0 will prevent any item from being moved
+    return 0
+end)
+

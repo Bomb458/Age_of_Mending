@@ -230,21 +230,14 @@ minetest.register_tool("pmb_lantern:iron", {
     _tt_help = S("Lights up when worn"),
     inventory_image = "pmb_lantern_iron.png",
     stack_max = 1,
-    groups = { usable = 1, light = 1 },
-})
-
-pmb_util.on_move_item.register_on_move_item("pmb_lantern:iron", function(player, inventory_info)
-    if not player then return end
-    if inventory_info.from_list == "accessories" and inventory_info.to_list ~= "accessories" then
-        local itemstack = player:get_inventory():get_stack(inventory_info.from_list, inventory_info.from_index)
+    groups = { usable = 1, light = 1, accessory = 1, },
+    _on_equipped = function(player, itemstack, info)
+        pmb_lantern.item.take_out(itemstack, player, info.to_list, info.to_index)
+    end,
+    _on_unequipped = function(player, itemstack, info)
         pmb_lantern.item.put_away(itemstack, player)
-    end
-    if inventory_info.to_list == "accessories" then
-        local itemstack = player:get_inventory():get_stack(inventory_info.to_list, inventory_info.to_index)
-        pmb_lantern.item.take_out(itemstack, player, inventory_info.to_list, inventory_info.to_index)
-    end
-end)
-
+    end,
+})
 
 if true then
     local g = "pmb_glass:glass"

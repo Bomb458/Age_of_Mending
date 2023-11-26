@@ -17,6 +17,7 @@ minetest.register_on_player_inventory_action(function(player, action, inventory,
         item.stack = inventory:get_stack(inventory_info.to_list, inventory_info.to_index)
         item.name = item.stack:get_name()
         info = inventory_info
+        info.stack = item.stack
     elseif action == "put" then
         item.stack = inventory_info.stack
         item.name = item.stack:get_name()
@@ -32,19 +33,57 @@ minetest.register_on_player_inventory_action(function(player, action, inventory,
             from_index = inventory_info.index,
             stack = item.stack}
     end
-    if item.name and on_move.def[item.name] then
-        pmb_util.on_move_item.on_moved(player, item.name, info, item)
+    if item.name then
+        pmb_util.on_move_item.on_moved(player, item.name, info)
     end
 end)
 
-function pmb_util.on_move_item.on_moved(player, name, info)
-    for i, func in pairs(on_move.def[name]) do
-        func(player, info)
+
+local equipment_lists = {
+    armor = true,
+    accessories = true,
+}
+
+function pmb_util.on_move_item.test_and_call_equipment(player, stack, info, idef)
+    if not idef then return end
+    if idef._on_move_item then
+        idef._on_move_item(player, stack, info)
+    end
+
+    if equipment_lists[info.to_list] and not equipment_lists[info.from_list] then
+        pmb_util.on_move_item.on_equipped(player, stack, info, idef)
+    elseif equipment_lists[info.from_list] and not equipment_lists[info.to_list] then
+        pmb_util.on_move_item.on_unequipped(player, stack, info, idef)
     end
 end
 
-minetest.register_on_joinplayer(function(iplayer, last_login)
-    minetest.after(0.1, function(player)
+function pmb_util.on_move_item.on_equipped(player, stack, info, idef)
+    if idef and idef._on_equipped then
+        idef._on_equipped(player, stack, info)
+    end
+end
+
+function pmb_util.on_move_item.on_unequipped(player, stack, info, idef)
+    if idef and idef._on_unequipped then
+        idef._on_unequipped(player, stack, info)
+    end
+end
+
+
+function pmb_util.on_move_item.on_moved(player, name, info)
+    for i, func in pairs(on_move.def[name] or {}) do
+        func(player, info)
+    end
+
+    local stack = info.stack
+    if not stack then return end
+    local idef = minetest.registered_items[stack:get_name()]
+    pmb_util.on_move_item.test_and_call_equipment(player, stack, info, idef)
+end
+
+
+minetest.register_on_joinplayer(function(player, last_login)
+    minetest.after(0.1, function()
         if not player then return end
         local inv = player:get_inventory()
         if not inv then return end
@@ -52,14 +91,15 @@ minetest.register_on_joinplayer(function(iplayer, last_login)
             for i = 1, inv:get_size(listname) do
                 local stack = inv:get_stack(listname, i)
                 local name = stack:get_name()
-                if name and on_move.def[name] then
+                if name then
                     pmb_util.on_move_item.on_moved(player, name, {
                         to_list = listname,
                         to_index = i,
-                        stack = stack
+                        stack = stack,
+                        is_from_joining = true,
                     })
                 end
             end
         end
-    end, iplayer)
+    end)
 end)
