@@ -349,12 +349,12 @@ pmb_weather.register_weather("clear", {
             type = "regular",
             clouds = true,
             sky_color = {
-                day_sky = pmb_weather.color(97, 181, 245),
-                day_horizon = pmb_weather.color(144, 211, 246),
+                day_sky = pmb_weather.color(150, 200, 255),
+                day_horizon = pmb_weather.color(170, 210, 255),
                 dawn_sky = pmb_weather.color(180, 186, 250),
-                dawn_horizon = pmb_weather.color(186, 193, 240),
+                dawn_horizon = pmb_weather.color(186, 193, 255),
                 night_sky = pmb_weather.color(50, 41, 72),
-                night_horizon = pmb_weather.color(50, 41, 71),
+                night_horizon = pmb_weather.color(50, 41, 255),
                 indoors = pmb_weather.color(59, 59, 59),
                 fog_sun_tint = pmb_weather.color(244, 125, 29),
                 fog_moon_tint = pmb_weather.color(127, 153, 204),
@@ -362,11 +362,11 @@ pmb_weather.register_weather("clear", {
             }
         })
         player:set_clouds({
-            density = 0.5,
+            density = 0.4,
             thickness = 20,
             ambient = "#111111",
-            color = "#88888880",
-            height = 100,
+            color = "#ffffffa0",
+            height = 200,
             speed = {x=4, z=2}
         })
         player:set_sun({
