@@ -61,12 +61,14 @@ function pmb_util.register_slab(node_name, flags)
 
     minetest.register_node(node_name .. '_slab', def)
 
-    pmb_tcraft.register_craft({
-        output = node_name..'_slab'.." ".."8",
-        items = {
-            [node_name] = 4,
-        }
-    })
+    if minetest.get_modpath("pmb_tcraft") then
+        pmb_tcraft.register_craft({
+            output = node_name..'_slab'.." ".."8",
+            items = {
+                [node_name] = 4,
+            }
+        })
+    end
 end
 
 
@@ -135,12 +137,14 @@ function pmb_util.register_stair(node_name, flags)
 
     minetest.register_node(node_name .. '_stair', def)
 
-    pmb_tcraft.register_craft({
-        output = node_name..'_stair'.." ".."6",
-        items = {
-            [node_name] = 4,
-        }
-    })
+    if minetest.get_modpath("pmb_tcraft") then
+        pmb_tcraft.register_craft({
+            output = node_name..'_stair'.." ".."6",
+            items = {
+                [node_name] = 4,
+            }
+        })
+    end
 end
 
 
@@ -191,12 +195,14 @@ function pmb_util.register_quarter(node_name, flags)
 
     minetest.register_node(node_name .. '_quarter', def)
 
-    pmb_tcraft.register_craft({
-        output = node_name..'_quarter'.." ".."16",
-        items = {
-            [node_name] = 4,
-        }
-    })
+    if minetest.get_modpath("pmb_tcraft") then
+        pmb_tcraft.register_craft({
+            output = node_name..'_quarter'.." ".."16",
+            items = {
+                [node_name] = 4,
+            }
+        })
+    end
 end
 
 local w = 4
@@ -238,12 +244,14 @@ function pmb_util.register_post(node_name, flags)
 
     minetest.register_node(node_name .. '_post', def)
 
-    pmb_tcraft.register_craft({
-        output = node_name..'_post'.." ".."8",
-        items = {
-            [node_name] = 4,
-        }
-    })
+    if minetest.get_modpath("pmb_tcraft") then
+        pmb_tcraft.register_craft({
+            output = node_name..'_post'.." ".."8",
+            items = {
+                [node_name] = 4,
+            }
+        })
+    end
 end
 
 
