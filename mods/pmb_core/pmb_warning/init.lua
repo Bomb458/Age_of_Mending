@@ -6,7 +6,7 @@ pmb_warning = {}
 
 local tmpstr = "\
 This game is in development. Expect sporadic, game-breaking, world corrupting[n]\
-updates to happen indesciminately and at random. Assume that updating to the[n]\
+updates to happen indiscriminately and at random. Assume that updating to the[n]\
 next version will corrupt all worlds irreversably. The entire design and structure[n]\
 of the game may change without notice.[n] [n]\
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀You have been warned!"
