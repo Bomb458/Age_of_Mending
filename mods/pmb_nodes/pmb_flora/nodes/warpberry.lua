@@ -22,14 +22,14 @@ local function grow_warpberry(pos, node, active_object_count, active_object_coun
 end
 
 minetest.register_craftitem("pmb_flora:warpberry_purple", {
-    description = pmb_util.desc(S("Warpberry"), "grey"),
-    _tt_long_desc = S(""),
+    description = pmb_util.desc(S("Warpberry"), "blue"),
+    _tt_long_desc = S("Teleports you to where you last ate a Gold Warpberry"),
     inventory_image = "pmb_warpberry_purple.png",
     groups = { item_warpberry = 1, craftitem = 1, warpberry = 1, produce = 1, },
 })
 minetest.register_craftitem("pmb_flora:warpberry_gold", {
-    description = pmb_util.desc(S("Warpberry"), "grey"),
-    _tt_long_desc = S(""),
+    description = pmb_util.desc(S("Warpberry"), "blue"),
+    _tt_long_desc = S("Teleports you to where you last ate a Purple Warpberry"),
     inventory_image = "pmb_warpberry_gold.png",
     groups = { item_warpberry = 1, craftitem = 1, warpberry = 1, produce = 1, },
 })
@@ -48,21 +48,26 @@ minetest.register_craft({
 local on_eat_func = pmb_food.eat({
     ["regeneration_8"] = 8*4+1,
 })
-local function do_sound(object)
-    minetest.sound_play("pmb_flora_warpberry_teleport_long", {
-        gain = 1,
+
+local function do_sound(object, file, gain)
+    minetest.sound_play(file, {
+        gain = gain or 0.3,
         object = object
     })
 end
 
 local function start_teleport_sequence(user, data)
     if data and data.pos then
-        pmb_statusfx.apply_status(user, "blindness", 3.5, {blend_time=3, blend_out=0.1})
-        do_sound(user)
-        minetest.after(3, function()
+        pmb_statusfx.apply_status(user, "blindness", 8.5, {blend_in=4, blend_out=0.1})
+        do_sound(user, "pmb_flora_warpberry_teleport_pre", 0.1)
+        minetest.after(5, function()
+            if (not user) then return end
+            do_sound(user, "pmb_flora_warpberry_teleport_long", 0.3)
+        end)
+        minetest.after(8, function()
             if (not user) or (not data.pos) then return end
             user:set_pos(data.pos)
-            pmb_statusfx.apply_status(user, "blindness", 1, {blend_time=1, blend_in=0})
+            pmb_statusfx.apply_status(user, "blindness", 8, {blend_in=0.01, blend_out=8})
         end)
     end
 end
@@ -75,7 +80,7 @@ pmb_util.register_wield_use_delay("pmb_flora:warpberry_gold", {
         max_hear_distance = 10,
         pitch = 0.85
     },
-    sound_per_sec = 2,
+    sound_per_sec = 1,
     on_use = function(itemstack, user, pointed_thing)
         itemstack = on_eat_func(itemstack, user, pointed_thing)
         if not minetest.is_player(user) then return itemstack end
