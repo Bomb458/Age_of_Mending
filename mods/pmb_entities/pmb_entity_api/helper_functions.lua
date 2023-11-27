@@ -301,7 +301,7 @@ function pmb_entity_api.run_from(self, from_pos, flag)
         local ground = pmb_entity_api.find_ground_at(pos, 10) or pos
 
         local node = minetest.get_node(ground)
-        if flag.allow_liquids or minetest.get_item_group(node.name, "liquid") ~= 0 then
+        if (not flag.allow_liquids) and (minetest.get_item_group(node.name, "liquid") ~= 0) then
             pos = vector.add(pos, vector.multiply(dir, (flag.distance or 10)))
             ground = pmb_entity_api.find_ground_at(pos, 10) or pos
         end

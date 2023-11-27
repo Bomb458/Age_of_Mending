@@ -29,7 +29,10 @@ local formspec = ""..
 
 minetest.register_on_joinplayer(function(player, last_login)
     if not last_login then
-        minetest.show_formspec(player:get_player_name(), "pmb_warning", formspec)
+        local name = player:get_player_name()
+        minetest.show_formspec(name, "pmb_warning", formspec)
+        minetest.chat_send_player(name, "Welcome to Parity of the Minor Bearing! See licenses at " ..
+        "https://codeberg.org/Possible_MT_Blockgame/Possible_MT_Blockgame")
     end
 end)
 

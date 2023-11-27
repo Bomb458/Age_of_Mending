@@ -367,6 +367,10 @@ function pmb_entity_api.do_states()
         if self._pmb_since_attack == nil then self._pmb_since_attack = 0
         else self._pmb_since_attack = (self._pmb_since_attack or 0) + dtime end
 
+        -- prevent having a target which is being destroyed by the engine
+        local target_pos = self._pmb_target and self._pmb_target:get_pos()
+        if not target_pos then self._pmb_target = nil end
+
         pmb_entity_api.on_step(self, dtime, moveresult)
 
         if not self._state then

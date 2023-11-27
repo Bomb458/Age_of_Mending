@@ -283,7 +283,7 @@ local wolf = {
                     pmb_entity_api.run_from(self, self._pmb_run_from_pos, {})
                 end
 
-                if not self._pmb_to_pos and not self._pmb_time_before_idle then
+                if (not self._pmb_to_pos) and not self._pmb_time_before_idle then
                     self._pmb_time_before_idle = self._pmb_state_time
                     if self._pmb_state_time > self._pmb_time_before_idle + 1 then
                         return "idle"
@@ -410,11 +410,13 @@ local wolf = {
                 if not self._pmb_attack_time then self._pmb_attack_time = 1
                 else self._pmb_attack_time = self._pmb_attack_time - dtime end
 
+                local target_pos = self._pmb_target and self._pmb_target:get_pos()
+                if not target_pos then self._pmb_target = nil end
+
                 if self._pmb_attack_time == 1 then
                     if not self._pmb_target then
                         return "idle"
                     end
-                    local target_pos = self._pmb_target:get_pos()
                     local pos = self.object:get_pos()
                     local dir = vector.direction(pos, target_pos)
                     local yaw = minetest.dir_to_yaw(dir)
