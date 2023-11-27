@@ -80,7 +80,7 @@ pmb_util.register_wield_use_delay("pmb_flora:warpberry_gold", {
         max_hear_distance = 10,
         pitch = 0.85
     },
-    sound_per_sec = 1,
+    sound_per_sec = 1.5,
     on_use = function(itemstack, user, pointed_thing)
         itemstack = on_eat_func(itemstack, user, pointed_thing)
         if not minetest.is_player(user) then return itemstack end
@@ -100,7 +100,7 @@ pmb_util.register_wield_use_delay("pmb_flora:warpberry_purple", {
         max_hear_distance = 10,
         pitch = 0.85
     },
-    sound_per_sec = 2,
+    sound_per_sec = 1.5,
     on_use = function(itemstack, user, pointed_thing)
         itemstack = on_eat_func(itemstack, user, pointed_thing)
         if not minetest.is_player(user) then return itemstack end
