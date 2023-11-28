@@ -55,7 +55,7 @@ minetest.register_node("pmb_wood:scaffolding", {
             should_place_normally = should_place_normally or (not ctrl.aux1) or node_under.name ~= "pmb_wood:scaffolding"
         end
         if should_place_normally then
-            local ret = minetest.rotate_and_place(itemstack, placer, pointed_thing, {force_floor=true})
+            local ret = minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true})
             return ret
         end
 
