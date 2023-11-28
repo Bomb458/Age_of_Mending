@@ -371,7 +371,6 @@ pmb_weather.register_weather("clear", {
         })
         player:set_sun({
             visible = true,
-            texture = "blank.png",
             sunrise_visible = true,
         })
         player:set_moon({
