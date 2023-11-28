@@ -7,6 +7,7 @@ pmb_util = {}
 pmb_util.player = {}
 
 
+dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "time.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "rotate_node.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "only_place_on.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "itemdrop.lua")
