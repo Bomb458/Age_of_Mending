@@ -20,6 +20,9 @@ function pmb_util.time.force_set_time(time)
 end
 
 function pmb_util.time.set_time(time)
+    if pmb_util.time.force_time then
+        pmb_util.time.force_set_time(false)
+    end
     minetest.set_timeofday(time)
 end
 
@@ -37,6 +40,13 @@ minetest.register_chatcommand("time", {
     privs = {},
     func = function(name, params)
         local param = string.split(params, " ")
+        if param[1] == "day" then
+            pmb_util.time.set_time(0.5)
+            return true, S("Setting time to day (0.5)")
+        elseif param[1] == "night" then
+            pmb_util.time.set_time(0)
+            return true, S("Setting time to night (0)")
+        end
         if param[1] == "force" then
             local num = tonumber(param[2])
             if num then
