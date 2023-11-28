@@ -14,8 +14,10 @@ local function set_up_inventory(pos)
   meta:set_string("formspec",
       "size[24.00,12.0]"..
       "background["..(5.5)..","..(2.5)..";"..(11)..","..(4)..";pmb_inv_bg.png^[opacity:100]"..
-      ((pmb_inventory and pmb_inventory.get_itemslot_array(6, 3, 10, 3)) or "")..
+      ((minetest.get_modpath("pmb_inventory") and pmb_inventory.get_itemslot_array(6, 3, 10, 3)) or "")..
       "list[context;main;6,3;10,3;]"..
+      "listring[context;main]"..
+      "listring[current_player;main]"..
       pmb_inventory.player.get_formspec(nil)
   )
   meta:set_string("infotext", "Chest");
