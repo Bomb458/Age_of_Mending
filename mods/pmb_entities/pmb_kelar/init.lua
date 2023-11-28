@@ -268,8 +268,9 @@ local kelar = {
     },
     _animations = {
         idle = {frames={x=0, y=39}},
-        charge = {frames={x=50, y=69}},
-        lunge = {frames={x=50, y=69}, speed = 48}
+        charge = {frames={x=40, y=57}},
+        lunge = {frames={x=40, y=57}, speed = 48},
+        throw = {frames={x=60, y=106}},
     },
     _pmb_wander = 3,
     _pmb_range = 20,
