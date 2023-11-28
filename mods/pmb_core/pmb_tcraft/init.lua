@@ -86,7 +86,7 @@ end
 
 -- every step
 local function on_step(dtime)
-    for _, player in pairs(minetest.get_connected_players()) do
+    for _, player in ipairs(minetest.get_connected_players()) do
         check_player(player)
         pl[player].timer = (pl[player].timer or 1) - dtime
         if pl[player].timer <= 0 and (pl[player].changes_made or pl[player].timer < -5) then

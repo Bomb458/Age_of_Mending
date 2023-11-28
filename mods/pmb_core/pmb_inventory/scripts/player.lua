@@ -89,9 +89,8 @@ local function get_craft_menu(player, method)
         ((crafting_disabled and "") or pmb_inventory.tcraft_get_formspec(player, method))..
         pmb_inventory.player.get_formspec({x=o_.x+0,y=o_.y+-0.0}))
 end
-pmb_inventory.player.get_craft_menu = get_craft_menu
 
-pmb_inventory.player.get_craft_menu = pmb_inventory.player.get_craft_menu
+pmb_inventory.player.get_craft_menu = get_craft_menu
 
 local pl = {}
 local _t = 0.1
