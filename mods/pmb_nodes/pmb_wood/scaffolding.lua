@@ -26,8 +26,8 @@ local function scaffold_collapse(pos, cause, user, count, payload)
 end
 
 minetest.register_node("pmb_wood:scaffolding", {
-    description = pmb_util.desc(S("scaffolding"), "grey"),
-    _tt_long_desc = S("Normal scaffolding, inconspicuously made of sand"),
+    description = pmb_util.desc(S("Scaffolding"), "grey"),
+    _tt_long_desc = S("Scaffolding which can be placed and destroyed with ease."),
     groups = { item_scaffolding = 1, dig_immediate = 3, solid = 1, scaffolding = 1 },
     paramtype2 = "4dir",
     tiles = {
