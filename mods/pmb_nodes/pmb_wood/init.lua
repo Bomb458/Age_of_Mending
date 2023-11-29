@@ -12,6 +12,7 @@ local function test_for_break_me(pos, cause, user, count, payload)
       local node = minetest.get_node(pos)
       local drops = minetest.get_node_drops(node, payload.tool_name)
       minetest.set_node(pos, {name="air"})
+      minetest.fix_light(pos, pos)
       for i, stack in pairs(drops) do
         local p = vector.offset(pos,
           (math.random()*2-1) * 0.5,
