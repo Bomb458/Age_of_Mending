@@ -24,6 +24,7 @@ minetest.register_entity("pmb_kelar:rock_ENTITY", {
     pointable = false,
     on_step = function(self, dtime)
         if self._age > 10 then
+            
             self.object:remove()
         end
         pmb_combat.projectile.on_step(self, dtime, {})
@@ -61,9 +62,9 @@ minetest.register_entity("pmb_kelar:rock_ENTITY", {
                 pitch = (math.random()*0.1) + 0.90
             })
             self._prj_skip_objects = true
-            return true
         end
         self.object:remove()
+        return true
     end,
     -- on_punch = function(self)
     --     self.object:remove()
@@ -78,6 +79,22 @@ minetest.register_entity("pmb_kelar:rock_ENTITY", {
                 self.object:set_rotation(data._rotation)
             end
         end
+        self._pmb_particle_id = minetest.add_particlespawner({
+            amount = 100,
+            time = 0,
+            attached = self.object,
+            node = {name = "pmb_stone:cobble_moss_1"},
+            minsize = 0.2,
+            maxsize = 3,
+            minexptime = 0.1,
+            maxexptime = 0.2,
+        })
+        self._pmb_sound_id = minetest.sound_play(("pmb_wind_rush_loop"), {
+            gain = 0.1,
+            object = self.object,
+            max_hear_distance = 20,
+            pitch = 2,
+        })
     end,
     get_staticdata = function(self)
         local data = {}
@@ -90,13 +107,18 @@ minetest.register_entity("pmb_kelar:rock_ENTITY", {
         data.vel = self.object:get_velocity()
         return minetest.serialize(data)
     end,
+    on_deactivate = function(self, removal)
+        if self._pmb_sound_id then
+            minetest.sound_fade(self._pmb_sound_id, 3, 0)
+        end
+    end,
     _pmb_staticdata_load_list = {
         "_age",
         "_rotation",
         "_prj_dir",
     },
     _age = 0,
-    _prj_gravity = 2.5,
+    _prj_gravity = 9 * 1.6,
     _prj_damage_groups = table.copy(damage_groups),
     _prj_do_collision_checks = true,
 })

@@ -106,9 +106,7 @@ local wolf = {
                 self._pmb_speed = 2
             end
 
-            if self._pmb_time_since_target and self._pmb_time_since_target < 1000 then
-                self._pmb_time_since_target = self._pmb_time_since_target + dtime
-            end
+            self._pmb_time_since_target = (self._pmb_time_since_target or 0) + dtime
 
             if self._pmb_wolf_pack_recalc_timer and self._pmb_wolf_pack_recalc_timer > 0 then
                 self._pmb_wolf_pack_recalc_timer = self._pmb_wolf_pack_recalc_timer - dtime

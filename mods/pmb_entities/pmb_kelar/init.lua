@@ -93,17 +93,20 @@ local kelar = {
                 pmb_entity_api.decelerate(self, 0.8)
 
                 if self._pmb_to_pos and self._pmb_state_time > 1 then
-                    return "charge"
+                    if self._pmb_target then
+                        return "charge"
+                    else
+                        return "roam"
+                    end
                 end
             end,
         },
-        charge = {
-            -- animation = "charge",
+        roam = {
+            animation = "charge",
+            on_state_start = function(self)
+            end,
             step = function(self, dtime, moveresult)
-                if not self._pmb_attack_cooldown then self._pmb_attack_cooldown = 2 end
-                if self._pmb_attack_cooldown > 0 then self._pmb_attack_cooldown = self._pmb_attack_cooldown - dtime end
-
-                pmb_entity_api.decelerate(self, 0.9)
+                pmb_entity_api.get_wander(self, 700)
 
                 local tmp_vel = self.object:get_velocity()
                 tmp_vel.y = 0
@@ -113,43 +116,87 @@ local kelar = {
                     pmb_entity_api.set_my_animation(self, "idle")
                 end
 
+                pmb_entity_api.get_target(self, nil, {no_to_pos=false})
+                pmb_entity_api.get_path(self)
+                pmb_entity_api.do_path(self)
+                pmb_entity_api.check_jump(self, 4)
+
+                if not pmb_entity_api.path_reachable(self) then
+                    self._pmb_to_pos = nil
+                end
                 -- no target or target pos
-                if (not self._pmb_path) and (not self._pmb_target) then
-                    return "idle"
-                elseif not pmb_entity_api.path_reachable(self) then
-                    self._pmb_path = {}
+                if (not self._pmb_to_pos) and (not self._pmb_target) then
                     return "idle"
                 end
 
+                -- found target, so chase them
+                if self._pmb_target then
+                    return "charge"
+                end
+
+                pmb_entity_api.rotate_to_path(self, dtime*8)
+            end,
+        },
+        charge = {
+            on_state_start = function(self)
+                if self._pmb_target then
+                    self._pmb_time_since_target = 0
+                end
+            end,
+            -- animation = "charge",
+            step = function(self, dtime, moveresult)
+                if not self._pmb_attack_cooldown then self._pmb_attack_cooldown = 2 end
+                if self._pmb_attack_cooldown > 0 then self._pmb_attack_cooldown = self._pmb_attack_cooldown - dtime end
                 local dist = pmb_entity_api.get_target_dist(self)
-                if (self._pmb_target and dist and dist > 5) then
-                    pmb_entity_api.get_and_follow_target(self, 1)
-                elseif not self._pmb_target then
-                    pmb_entity_api.get_and_follow_target(self)
-                end
 
-                pmb_entity_api.check_jump(self, 5)
-
-                if (not self._pmb_to_pos) and (not self._pmb_target) then return "idle" end
-
-                if dist and dist < 5 then
-                    pmb_entity_api.rotate_to_target(self, dtime*8)
+                local tmp_vel = self.object:get_velocity()
+                tmp_vel.y = 0
+                if vector.length(tmp_vel) > 1 then
+                    pmb_entity_api.set_my_animation(self, "charge")
                 else
-                    pmb_entity_api.rotate_to_path(self, dtime*8)
+                    pmb_entity_api.set_my_animation(self, "idle")
                 end
+
+                if dist and dist > 5 then
+                    pmb_entity_api.get_and_follow_target(self, 2.5)
+                else
+                    pmb_entity_api.get_and_follow_target(self, 1)
+                end
+
+                pmb_entity_api.check_jump(self, 4)
+
+                -- no target or target pos
+                if (not self._pmb_target) or not dist then
+                    return "roam"
+                end
+
+                pmb_entity_api.rotate_to_path(self, dtime*3)
 
                 if pmb_entity_api.has_los_to_object(self, self._pmb_target) then
-                    pmb_entity_api.punch_in_radius(self, 1, 2)
-                elseif self._pmb_state_time > 1 then
-                    return "idle"
+                    pmb_entity_api.punch_in_radius(self, 1, 3, {
+                        damage_groups = {
+                            pierce=2,
+                            slash=1,
+                        }
+                    })
                 end
 
-                if (dist and dist > 50) or self._pmb_state_time > 1 then
-                    pmb_entity_api.get_target(self)
+                local has_los
+                if self._pmb_target then
+                    has_los = pmb_entity_api.has_los_to_object(self, self._pmb_target)
                 end
 
-                if self._pmb_attack_cooldown <= 0 and dist then
-                    if dist < 7 and math.random(0.7) then
+                if (dist and dist > 40 or not has_los) then
+                    if self._pmb_time_since_target > 3 then
+                        self._pmb_target = nil
+                        pmb_entity_api.get_target(self)
+                    else
+                        self._pmb_time_since_target = self._pmb_time_since_target + dtime
+                    end
+                end
+
+                if self._pmb_attack_cooldown <= 0 and dist and dist < 15 then
+                    if dist < 7 and math.random() < 0.5 then
                         self._pmb_attack_cooldown = nil
                         return "pre_lunge"
                     elseif dist >= 7 then
@@ -182,14 +229,31 @@ local kelar = {
                     local tpos = self._pmb_target and self._pmb_target:get_pos()
                     tpos.y = tpos.y + 1
                     if tpos then
+                        local tvel = self._pmb_target:get_velocity()
+                        local dist = vector.distance(pos, tpos)
+                        tvel = vector.multiply(tvel, 0.5)
+
+                        tpos = vector.add(tpos, tvel)
+                        tpos = vector.offset(tpos,
+                            ((math.random() - 0.5) * 2),
+                            ((math.random() - 0.5) * 2),
+                            ((math.random() - 0.5) * 2))
+
                         dir = vector.direction(pos, tpos)
-                        dir.y = dir.y + 0.1 * (vector.distance(pos, tpos) / 15)
+                        dir.y = dir.y + 0.20 * (dist / 80) + 0.05
                     else break end
 
                     local ent = pmb_combat.projectile.add_projectile(self.object,
                         "pmb_kelar:rock_ENTITY",
-                        pos, dir, 20
+                        pos, dir, 40
                     )
+                    minetest.sound_play(("pmb_whap"), {
+                        gain = 1.4,
+                        pos = self.object:get_pos(),
+                        object = self.object,
+                        pitch = (math.random()*0.2) + 0.9,
+                        max_hear_distance = 20,
+                    })
                 until true end
 
                 if self._pmb_state_time > (45) / 24 then
@@ -327,7 +391,7 @@ local kelar = {
         "_pmb_damage_groups",
         "_pmb_hostile",
     },
-    _pmb_speed = 5,
+    _pmb_speed = 3,
     _pmb_acceleration = 20,
     _pmb_gravity = 9,
     _pmb_max_health = 20,
