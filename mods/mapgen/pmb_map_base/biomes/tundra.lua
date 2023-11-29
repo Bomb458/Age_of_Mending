@@ -26,11 +26,10 @@ pmb_biomes.register_biome({
 
     y_max = alt_max,
     y_min = sealevel + 1,
-    y_min_ocean = sealevel - 80,
     vertical_blend = 1,
 
     heat_point = 7,
-    humidity_point = 82,
+    humidity_point = 74,
 }, {"cold", "ash", "overworld"})
 
 
@@ -47,17 +46,15 @@ pmb_biomes.register_biome({
     node_riverbed = 'pmb_soil:sand',
     depth_riverbed = 3,
 
-    -- node_water_top = "pmb_soil:snow",
-    -- depth_water_top = 1,
+    node_water_top = "pmb_liquids:ice",
+    depth_water_top = 1,
 
-
-    -- TODO: more calculated mapgen, less magic numbers
     y_max = sealevel,
-    y_min = sealevel - 10,
-    vertical_blend = 1,
+    y_min = sealevel - 80,
+    vertical_blend = 0,
 
-    heat_point = 20,
-    humidity_point = 30,
+    heat_point = 7,
+    humidity_point = 74,
 }, {"cold", "spruce", "overworld", "shore"})
 
 -------------------------------
