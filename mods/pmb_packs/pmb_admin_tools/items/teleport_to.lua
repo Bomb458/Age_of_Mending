@@ -4,8 +4,8 @@ local S = minetest.get_translator(mod_name)
 
 local function teleport_forward(itemstack, player, pointed_thing, mult)
     local dist = 20
-    local pi = player_info.get(player)
-    if pi and pi.ctrl.aux1 then dist = 200 end
+    local pi = player:get_player_control()
+    if pi and pi.aux1 then dist = 200 end
     if not mult then mult = 1 end
     dist = dist * mult
     local dir = player:get_look_dir()
@@ -30,8 +30,9 @@ minetest.register_tool("pmb_admin_tools:teleport_to", {
 pmb_util.register_on_wield({
     name = "pmb_admin_tools:teleport_to",
     on_step = function(player, dtime, itemstack)
-        local pi = player_info and player_info.get(player)
-        if pi and pi.ctrl.aux1 and playerphysics then
+        if not minetest.get_modpath("playerphysics") then return end
+        local pi = player:get_player_control()
+        if pi and pi.aux1 and playerphysics then
             playerphysics.add_physics_factor(player, "speed", "pmb_admin_tools:teleport_to", 5)
         else
             playerphysics.remove_physics_factor(player, "speed", "pmb_admin_tools:teleport_to")

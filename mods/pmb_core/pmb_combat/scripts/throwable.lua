@@ -17,7 +17,7 @@ end
 
 function pmb_combat.throwable.throw(player, entname, itemstack, flags)
     if not flags then flags = {} end
-    local def = minetest.registered_tools[itemstack:get_name()]
+    local def = minetest.registered_items[itemstack:get_name()]
     if not def then minetest.log("error", "NO DEF FOR TOOL " .. itemstack:get_name()) return end
 
     local pos = get_eyepos(player)

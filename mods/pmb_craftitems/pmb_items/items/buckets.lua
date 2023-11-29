@@ -49,8 +49,7 @@ local function get_eyepos(player)
 end
 local function get_pointed_liquid(player, eyepos)
     if not eyepos then eyepos = get_eyepos(player) end
-    local itemdef = minetest.registered_tools[player:get_wielded_item():get_name()]
-    local range = ((itemdef and itemdef.range) or 4)
+    local range = pmb_util.get_tool_range(itemstack)
     local ray = minetest.raycast(eyepos, vector.add(eyepos, vector.multiply(player:get_look_dir(), range)), false, true)
     for pointed_thing in ray do
         if pointed_thing.type == "node" then

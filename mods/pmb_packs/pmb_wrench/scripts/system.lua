@@ -56,7 +56,7 @@ end
 
 function pmb_wrench.get_pointed_thing(player, eyepos, liquids)
     if not eyepos then eyepos = pmb_wrench.get_eyepos(player) end
-    local range = (minetest.registered_tools[player:get_wielded_item():get_name()].range or 0)
+    local range = pmb_util.get_tool_range(player:get_wielded_item())
     local ray = minetest.raycast(eyepos, vector.add(eyepos, vector.multiply(player:get_look_dir(), range)), false, (liquids == true))
     for pointed_thing in ray do
         if pointed_thing.type == "node" then

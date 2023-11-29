@@ -397,6 +397,7 @@ local kelar = {
     _pmb_max_health = 20,
     _pmb_detectable = true,
     _pmb_hostile = {player=1},
+    _eye_height = 1.3,
     _pmb_damage_groups = {
         pierce=2,
         slash=2,

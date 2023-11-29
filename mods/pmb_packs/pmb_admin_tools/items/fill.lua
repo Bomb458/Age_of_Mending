@@ -18,9 +18,17 @@ local function get_eyepos(player)
     return eyepos
 end
 
+local get_tool_range = (minetest.get_modpath("pmb_util") and pmb_util.get_tool_range) or function (itemstack)
+    local range = itemstack:get_definition().range
+    if not range then
+        range = minetest.registered_items[""].range or 4
+    end
+    return range
+end
+
 local function get_pointed_thing(player, eyepos, liquids)
     if not eyepos then eyepos = get_eyepos(player) end
-    local range = (minetest.registered_tools[player:get_wielded_item():get_name()].range or 0)
+    local range = pmb_util.get_tool_range(player:get_wielded_item())
     local ray = minetest.raycast(eyepos, vector.add(eyepos, vector.multiply(player:get_look_dir(), range)), false, (liquids == true))
     for pointed_thing in ray do
         if pointed_thing.type == "node" then
@@ -93,7 +101,7 @@ minetest.register_tool("pmb_admin_tools:fill", {
     -- liquids_pointable = true,
     on_use = function (itemstack, player, pointed_thing)
         if not pl[player] then pl[player] = get_shell() end
-        local pi = player_info and player_info.get(player)
+        local pi = player:get_player_control()
         minetest.sound_play(("pmb_admin_tools_click"), {
             gain = 0.1,
             pitch = 0.6,
@@ -101,7 +109,7 @@ minetest.register_tool("pmb_admin_tools:fill", {
         })
         if (not pointed_thing) or pointed_thing.type ~= "node" then
             pl[player].pos1 = vector.floor(vector.offset(get_eyepos(player), 0.5, 0.5, 0.5))
-        elseif pi and pi.ctrl.aux1 then
+        elseif pi.aux1 then
             pl[player].pos1 = vector.copy(pointed_thing.under)
         else
             pl[player].pos1 = vector.copy(pointed_thing.above)
@@ -173,9 +181,9 @@ pmb_util.register_on_wield({
 
         local eyepos = get_eyepos(player)
         local pointed_thing = get_pointed_thing(player, eyepos)
-        local pi = player_info and player_info.get(player)
+        local pi = player:get_player_control()
         -- allow player to fill solid blocks too when pressing aux1
-        if pointed_thing and pi and pi.ctrl.aux1 then
+        if pointed_thing and pi.aux1 then
             pl[player].pos2 = vector.copy(pointed_thing.under)
         elseif pointed_thing then
             pl[player].pos2 = vector.copy(pointed_thing.above)
@@ -189,7 +197,7 @@ pmb_util.register_on_wield({
         end
 
         -- actually place nodes
-        if pi and (pi.just_released.dig) then
+        if (pl[player].pos2 ~= nil) and (not pi.dig) then
             pl[player].pos1, pl[player].pos2 = sort_positions(pl[player].pos1, pl[player].pos2)
             local nodelist = all_nodes_in(pl[player].pos1, pl[player].pos2)
             minetest.bulk_set_node(nodelist, pl[player].node)

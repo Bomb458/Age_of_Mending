@@ -130,7 +130,7 @@ local function get_texture()
     return texture_colors[tex_offset]
 end
 
-local player_height_mult = 1.6
+local player_height_mult = 1.5
 
 local sneak_offset = -(12/16)*10
 
@@ -138,31 +138,34 @@ local tpv_camera_offset = vector.new(13, 12 + ((player_height_mult-1)*16), -5)
 
 local collisionbox = function()
     return {
-    -0.4,  0.0, -0.4,
-     0.4,  1.65*player_height_mult,  0.4}
+    -0.3,  0.0, -0.3,
+     0.3,  1.65*player_height_mult,  0.3}
+end
+local selectionbox = function()
+    return {
+    -0.5,  0.0, -0.5,
+     0.5,  1.65*player_height_mult + (8/16),  0.5}
 end
 
 local function to_standing(player)
     pl[player].was_sneaking = false
-    local sbox = collisionbox()
-    sbox[5] = sbox[5] + (4/16)
     player:set_properties({
         collisionbox = collisionbox(),
-        selectionbox = sbox,
+        selectionbox = selectionbox(),
     })
-    player:set_eye_offset(vector.new(0, 0 + ((player_height_mult-1)*16) - 1, 0), tpv_camera_offset)
+    player:set_eye_offset(vector.new(0, 0 + ((player_height_mult-1)*16) + 2, 0), tpv_camera_offset)
 end
 local function to_sneaking(player)
     pl[player].was_sneaking = true
     local cbox = collisionbox()
     cbox[5] = cbox[5] - (12/16)
-    local sbox = table.copy(cbox)
-    sbox[5] = sbox[5] - (12/16) + (4/16)
+    local sbox = selectionbox()
+    sbox[5] = sbox[5] - (12/16)
     player:set_properties({
         collisionbox = cbox,
         selectionbox = sbox,
     })
-    player:set_eye_offset({x=0, y= sneak_offset + ((player_height_mult-1)*16) - 1, z=0}, vector.add(tpv_camera_offset, vector.new(0, 0, 0)))
+    player:set_eye_offset({x=0, y= sneak_offset + ((player_height_mult-1)*16) + 2, z=0}, vector.add(tpv_camera_offset, vector.new(0, 0, 0)))
 end
 
 minetest.register_on_joinplayer(function(player)
