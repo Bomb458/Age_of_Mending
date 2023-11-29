@@ -3,6 +3,7 @@ local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
 dofile(mod_path .. DIR_DELIM .. "spawning.lua")
+dofile(mod_path .. DIR_DELIM .. "rock_projectile.lua")
 
 pmb_kelar = {}
 function pmb_kelar.do_sound(self, name, gain)
@@ -17,8 +18,8 @@ end
 local kelar = {
     initial_properties = {
         visual = "mesh",
-        mesh = "kelar.b3d",
-        textures = {"kelar.png"},
+        mesh = "pmb_kelar.b3d",
+        textures = {"pmb_kelar.png"},
         use_texture_alpha = false,
         stepheight = 0.5,
         hp_max = 20,
@@ -64,7 +65,7 @@ local kelar = {
                     size = math.random() * 2 + 2,
                     collisiondetection = false,
                     vertical = false,
-                    texture = "kelar_particle.png",
+                    texture = "pmb_kelar_particle.png",
                 })
             end
         end
@@ -147,20 +148,63 @@ local kelar = {
                     pmb_entity_api.get_target(self)
                 end
 
-                if self._pmb_attack_cooldown <= 0 and dist and dist < 7 then
-                    -- pmb_entity_api.do_path(self, 0)
-                    self._pmb_attack_cooldown = nil
-                    local vel = self.object:get_velocity()
-                    vel.x = 0
-                    vel.z = 0
-                    self.object:set_velocity(vel)
-                    return "pre_lunge"
+                if self._pmb_attack_cooldown <= 0 and dist then
+                    if dist < 7 and math.random(0.7) then
+                        self._pmb_attack_cooldown = nil
+                        return "pre_lunge"
+                    elseif dist >= 7 then
+                        self._pmb_attack_cooldown = nil
+                        return "throw"
+                    end
+                end
+            end,
+        },
+        throw = {
+            animation = "throw",
+            on_state_start = function(self)
+                local vel = self.object:get_velocity()
+                vel.x = 0
+                vel.z = 0
+                self.object:set_velocity(vel)
+                self._pmb_throwing = true
+            end,
+            step = function(self, dtime, moveresult)
+                if not self._pmb_target then
+                    pmb_entity_api.get_target(self)
+                    if not self._pmb_target then return "charge" end
+                end
+                pmb_entity_api.rotate_to_target(self, dtime*3)
+
+                if self._pmb_throwing and self._pmb_state_time > (30) / 24 then repeat
+                    self._pmb_throwing = false
+                    local pos = vector.offset(self.object:get_pos(), 0, 1, 0)
+                    local dir
+                    local tpos = self._pmb_target and self._pmb_target:get_pos()
+                    tpos.y = tpos.y + 1
+                    if tpos then
+                        dir = vector.direction(pos, tpos)
+                        dir.y = dir.y + 0.1 * (vector.distance(pos, tpos) / 15)
+                    else break end
+
+                    local ent = pmb_combat.projectile.add_projectile(self.object,
+                        "pmb_kelar:rock_ENTITY",
+                        pos, dir, 20
+                    )
+                until true end
+
+                if self._pmb_state_time > (45) / 24 then
+                    self._pmb_lunge_time = nil
+                    return "charge"
                 end
             end,
         },
         pre_lunge = {
-            animation = "idle",
+            animation = "pre_lunge",
             on_state_start = function(self)
+                local vel = self.object:get_velocity()
+                vel.x = 0
+                vel.z = 0
+                self.object:set_velocity(vel)
             end,
             step = function(self, dtime, moveresult)
                 if not self._pmb_target then
@@ -185,31 +229,33 @@ local kelar = {
                 pmb_kelar.do_sound(self, "lunge_"..(math.random(0,3)), 1)
                 self._pmb_path = nil
                 self._pmb_to_pos = nil
+
+                if not self._pmb_target then
+                    return "idle"
+                end
+                local target_pos = self._pmb_target:get_pos()
+                local pos = self.object:get_pos()
+                local dir = vector.direction(pos, target_pos)
+                local yaw = minetest.dir_to_yaw(dir)
+                self.object:set_yaw(yaw)
+                dir = vector.multiply(dir, self._pmb_speed * 1.3)
+                dir.y = 4
+                self.object:set_velocity(dir)
+                self._pmb_lunge_jump = true
             end,
             step = function(self, dtime, moveresult)
-                if not self._pmb_attack_time then self._pmb_attack_time = 1
-                else self._pmb_attack_time = self._pmb_attack_time - dtime end
 
-                if self._pmb_attack_time == 1 then
-                    if not self._pmb_target then
-                        return "idle"
-                    end
-                    local target_pos = self._pmb_target:get_pos()
-                    local pos = self.object:get_pos()
-                    local dir = vector.direction(pos, target_pos)
-                    local yaw = minetest.dir_to_yaw(dir)
-                    self.object:set_yaw(yaw)
-                    dir = vector.multiply(dir, self._pmb_speed * 1.3)
-                    dir.y = 4
-                    self.object:set_velocity(dir)
-                end
-
-                if self._pmb_attack_time <= 0 then
-                    self._pmb_attack_time = nil
+                if self._pmb_state_time >= (149 - 115) / 24 then
                     return "charge"
                 end
 
-                local dist = pmb_entity_api.get_target_dist(self)
+                if self._pmb_lunge_jump and self._pmb_state_time > (3) / 24 then
+                    self._pmb_lunge_jump = false
+                    local vel = self.object:get_velocity()
+                    self.object:set_velocity(vector.offset(vel, 0, 1.8, 0))
+                end
+
+                local dist = pmb_entity_api.get_target_dist(self, 1.5)
                 if self._pmb_since_attack >= 1 and dist and dist < 2
                 and pmb_entity_api.has_los_to_object(self, self._pmb_target) then
                     self._pmb_target:punch(self.object, 1.0, {
@@ -219,6 +265,23 @@ local kelar = {
                         }
                     }, nil)
                     self._pmb_since_attack = 0
+                end
+            end,
+        },
+        death = {
+            animation = "death",
+            on_state_start = function(self)
+                pmb_entity_api.do_drops(self)
+                pmb_entity_api.rotate_to_target(self, 1)
+                self._pmb_detectable = false
+            end,
+            step = function(self, dtime, moveresult)
+                pmb_entity_api.decelerate(self, 0.2)
+                local vel = self.object:get_velocity()
+                vel.y = vel.y - self._pmb_gravity * dtime
+                self.object:set_velocity(vel)
+                if self._pmb_state_time > 1 then
+                    self.object:remove()
                 end
             end,
         },
@@ -248,6 +311,14 @@ local kelar = {
                 self._pmb_target = puncher
                 pmb_entity_api.set_state(self, "charge")
             end
+
+            local hp = self.object:get_hp() - damage
+            if hp <= 0 then
+                pmb_entity_api.set_state(self, "death")
+                self.object:set_hp(self._pmb_max_health)
+                self.object:set_armor_groups({fleshy=0})
+                return true
+            end
         end
         return pmb_entity_api.damage.on_punch(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
     end,
@@ -260,6 +331,7 @@ local kelar = {
     _pmb_acceleration = 20,
     _pmb_gravity = 9,
     _pmb_max_health = 20,
+    _pmb_detectable = true,
     _pmb_hostile = {player=1},
     _pmb_damage_groups = {
         pierce=2,
@@ -267,10 +339,12 @@ local kelar = {
         blunt=1,
     },
     _animations = {
-        idle = {frames={x=0, y=39}},
-        charge = {frames={x=40, y=57}},
-        lunge = {frames={x=40, y=57}, speed = 48},
-        throw = {frames={x=60, y=106}},
+        idle = {frames={x=0, y=39}, blend=0.2},
+        charge = {frames={x=40, y=57}, blend=0.2},
+        pre_lunge = {frames={x=110, y=114}, blend=0.2, speed = 24, loop = false},
+        lunge = {frames={x=115, y=149}, blend=0.2, speed = 24, loop = false},
+        throw = {frames={x=60, y=106}, blend=0.2, speed = 24, loop = false},
+        death = {frames={x=150, y=169}, blend=0.2, speed = 24, loop = false},
     },
     _pmb_wander = 3,
     _pmb_range = 20,

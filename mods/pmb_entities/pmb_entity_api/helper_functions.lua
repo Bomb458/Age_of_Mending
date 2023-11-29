@@ -190,10 +190,11 @@ function pmb_entity_api.safe_get_pos(self)
     return self.object:get_pos()
 end
 
-function pmb_entity_api.get_target_dist(self)
+function pmb_entity_api.get_target_dist(self, offset)
     if not self._pmb_target then return false end
     local p = self.object:get_pos()
     local tp = self._pmb_target:get_pos()
+    if offset then tp.y = tp.y + offset end
     if (not tp) or not p then return false end
     return (vector.distance(p, tp))
 end
