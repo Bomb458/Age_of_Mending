@@ -87,7 +87,7 @@ for i=0, segment_count do
     })
     minetest.register_ore({
         ore_type       = "stratum",
-        ore            = "pmb_nodes_surface:river_water_source",
+        ore            = "pmb_liquids:river_water_source",
         wherein        = { n.temp_node2 },
         y_min = alt_min,
         y_max = alt_max,

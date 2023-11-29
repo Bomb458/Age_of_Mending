@@ -222,7 +222,7 @@ for i=0, segment_count do
     --------------------------------
     minetest.register_ore({
         ore_type       = "stratum",
-        -- ore            = "pmb_mirecaves:nolmer", --"pmb_nodes_surface:water_source",
+        -- ore            = "pmb_mirecaves:nolmer", --"pmb_liquids:water_source",
         ore            = "pmb_mirecaves:river_cave_water_source",
         wherein        = {n.temp_node, n.topsoil2},
         y_min = alt_min,

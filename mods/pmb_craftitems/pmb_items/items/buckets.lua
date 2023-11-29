@@ -49,7 +49,7 @@ local function get_eyepos(player)
 end
 local function get_pointed_liquid(player, eyepos)
     if not eyepos then eyepos = get_eyepos(player) end
-    local range = pmb_util.get_tool_range(itemstack)
+    local range = pmb_util.get_tool_range(player:get_wielded_item())
     local ray = minetest.raycast(eyepos, vector.add(eyepos, vector.multiply(player:get_look_dir(), range)), false, true)
     for pointed_thing in ray do
         if pointed_thing.type == "node" then
@@ -104,8 +104,8 @@ minetest.register_craftitem("pmb_items:wooden_bucket", {
     groups = { item_wooden_bucket = 1, craftitem = 1, wooden_bucket = 1, },
     -- liquids_pointable = true,
     _filled = {
-        ["pmb_nodes_surface:water_source"] = "pmb_items:wooden_bucket_water",
-        ["pmb_nodes_surface:river_water_source"] = "pmb_items:wooden_bucket_river_water",
+        ["pmb_liquids:water_source"] = "pmb_items:wooden_bucket_water",
+        ["pmb_liquids:river_water_source"] = "pmb_items:wooden_bucket_river_water",
     },
     stack_max = 8,
     on_secondary_use = function(itemstack, user, pointed_thing)
@@ -122,7 +122,7 @@ minetest.register_craftitem("pmb_items:wooden_bucket_water", {
     stack_max = 1,
     _empty = "pmb_items:wooden_bucket",
     on_place = function(itemstack, user, pointed_thing)
-        return pmb_items.bucket.put_liquid(itemstack, user, pointed_thing, "pmb_nodes_surface:water_source")
+        return pmb_items.bucket.put_liquid(itemstack, user, pointed_thing, "pmb_liquids:water_source")
     end,
 })
 minetest.register_craftitem("pmb_items:wooden_bucket_river_water", {
@@ -132,7 +132,7 @@ minetest.register_craftitem("pmb_items:wooden_bucket_river_water", {
     stack_max = 1,
     _empty = "pmb_items:wooden_bucket",
     on_place = function(itemstack, user, pointed_thing)
-        return pmb_items.bucket.put_liquid(itemstack, user, pointed_thing, "pmb_nodes_surface:river_water_source")
+        return pmb_items.bucket.put_liquid(itemstack, user, pointed_thing, "pmb_liquids:river_water_source")
     end,
 })
 
@@ -158,8 +158,8 @@ minetest.register_craftitem("pmb_items:wooden_cup", {
     groups = { item_wooden_cup = 1, craftitem = 1, wooden_cup = 1, },
     -- liquids_pointable = true,
     _filled = {
-        ["pmb_nodes_surface:water_source"] = "pmb_items:wooden_cup_water",
-        ["pmb_nodes_surface:river_water_source"] = "pmb_items:wooden_cup_water",
+        ["pmb_liquids:water_source"] = "pmb_items:wooden_cup_water",
+        ["pmb_liquids:river_water_source"] = "pmb_items:wooden_cup_water",
     },
     stack_max = 64,
     on_secondary_use = function(itemstack, user, pointed_thing)

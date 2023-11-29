@@ -34,7 +34,7 @@ minetest.register_ore({
 -- add lava
 minetest.register_ore({
   ore_type       = "stratum",
-  ore            = "pmb_nodes_surface:lava_source",
+  ore            = "pmb_liquids:lava_source",
   wherein        = { "air", "pmb_underworld:worknode_dust" },
   y_min = pmb_underworld.alt_min,
   y_max = pmb_underworld.sea_level,
