@@ -44,9 +44,10 @@ end
 
 local function get_eyepos(player)
     local eyepos = vector.add(player:get_pos(), vector.multiply(player:get_eye_offset(), 0.1))
-    eyepos.y = eyepos.y + 1.6
+    eyepos.y = eyepos.y + player:get_properties().eye_height
     return eyepos
 end
+
 local function get_pointed_liquid(player, eyepos)
     if not eyepos then eyepos = get_eyepos(player) end
     local range = pmb_util.get_tool_range(player:get_wielded_item())
