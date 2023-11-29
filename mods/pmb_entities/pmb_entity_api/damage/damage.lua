@@ -19,7 +19,9 @@ function pmb_entity_api.damage.do_knockback(self, puncher, time_from_last_punch,
     local v = self.object:get_velocity()
     dir = vector.multiply(dir, (weapon_knockback * mob_knockback * me.knockback_mult))
     dir.y = v.y + (weapon_knockback * mob_knockback * me.knockback_ymult)
+    if v.y > 3 then dir.y = 0 end
     v = vector.add(v, dir)
+    if v.y > 3 then v.y = 3 end
     self.object:set_velocity(v)
     return true
 end
