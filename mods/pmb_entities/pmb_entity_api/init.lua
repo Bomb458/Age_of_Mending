@@ -423,7 +423,8 @@ function pmb_entity_api.set_my_animation(self, animation_name, overrides, from_b
     -- stop if the animation isn't defined
 
     local anim = self._animations[animation_name]
-    if not anim then return false end
+    if (not anim) then return false end
+    if self._animation == animation_name then return false end
 
     -- keep track of the animation
     self._animation = animation_name

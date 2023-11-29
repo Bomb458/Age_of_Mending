@@ -146,6 +146,7 @@ local function to_standing(player)
     pl[player].was_sneaking = false
     player:set_properties({
         collisionbox = collisionbox(),
+        selectionbox = collisionbox(),
     })
     player:set_eye_offset(vector.new(0, 0 + ((player_height_mult-1)*16) - 1, 0), tpv_camera_offset)
 end
@@ -155,6 +156,7 @@ local function to_sneaking(player)
     cbox[5] = cbox[5] - (12/16)
     player:set_properties({
         collisionbox = cbox,
+        selectionbox = cbox,
     })
     player:set_eye_offset({x=0, y= sneak_offset + ((player_height_mult-1)*16) - 1, z=0}, vector.add(tpv_camera_offset, vector.new(0, 0, 0)))
 end
