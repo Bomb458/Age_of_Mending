@@ -23,23 +23,33 @@ end
 
 minetest.register_globalstep(reset_calls)
 
-function pmb_node_update.register_on_node_update(name, func)
-  pmb_node_update.update_functions[name] = func
+function pmb_node_update.register_on_node_update(func)
+  pmb_node_update.update_functions[#pmb_node_update.update_functions+1] = func
 end
 
 local adjacent = {
-  [0] = vector.new(0, 1, 0),
-  [1] = vector.new(0, -1, 0),
-  [2] = vector.new(1, 0, 0),
-  [3] = vector.new(-1, 0, 0),
-  [4] = vector.new(0, 0, 1),
-  [5] = vector.new(0, 0, -1),
+  [1] = vector.new(0, 1, 0),
+  [2] = vector.new(0, -1, 0),
+  [3] = vector.new(1, 0, 0),
+  [4] = vector.new(-1, 0, 0),
+  [5] = vector.new(0, 0, 1),
+  [6] = vector.new(0, 0, -1),
 }
+
+local function propagate(pos, cause, user, count, delay, payload, last_pos)
+  local offset = 2 -- math.random(0, 5)
+  for i=1, #adjacent do
+    local p = adjacent[(i + offset) % 6 + 1]
+    local v = vector.add(pos, p)
+    if (not last_pos) or not vector.equals(v, last_pos) then
+      pmb_node_update.update_node(v, cause, user, count-1, delay, payload, pos)
+    end
+  end
+end
 
 function pmb_node_update.update_node_propagate(pos, cause, user, count, delay, payload, last_pos)
   if not delay then delay = 0.1 end
   -- only allow a certain limit on total updates per server step
-  calls = calls + 1
   if calls > call_limit then
     return false end
 
@@ -49,18 +59,10 @@ function pmb_node_update.update_node_propagate(pos, cause, user, count, delay, p
   if not last_pos then
     pmb_node_update.update_node(pos, cause, user, count-1, delay, payload, pos)
   end
-  local offset = 2 -- math.random(0, 5)
-  for i=0, #adjacent do
-    local p = adjacent[(i + offset) % 6]
-    local v = vector.add(pos, p)
-    if (not last_pos) or not vector.equals(v, last_pos) then
-      -- the first update should be instant, and if you set the delay to 0 then
-      if delay == 0 then
-        pmb_node_update.update_node(v, cause, user, count-1, delay, payload, pos)
-      else
-        minetest.after(delay, pmb_node_update.update_node, v, cause, user, count-1, delay, payload, pos)
-      end
-    end
+  if delay == 0 then
+    propagate(pos, cause, user, count, delay, payload, last_pos)
+  else
+    minetest.after(delay, propagate, pos, cause, user, count, delay, payload, last_pos)
   end
 end
 
@@ -72,6 +74,7 @@ function pmb_node_update.update_node(pos, cause, user, count, delay, payload, la
   if node then
     local updated = false
     if node._on_node_update then
+      calls = calls + 1
       -- allow the payload to propogate
       payload = node._on_node_update(pos, cause, user, count-1, payload, last_pos)
       if payload ~= false and payload ~= nil then
@@ -79,8 +82,8 @@ function pmb_node_update.update_node(pos, cause, user, count, delay, payload, la
       end
     end
     -- go through the registered update funcs and if any of them return true, propogate the update
-    for _, node_func in pairs(pmb_node_update.update_functions) do
-      if node_func(pos, cause, user, count) then
+    for _, node_func in ipairs(pmb_node_update.update_functions) do
+      if node_func(pos, cause, user, count, delay, payload, last_pos) then
         updated = true
       end
     end
@@ -110,4 +113,18 @@ minetest.register_on_punchnode(
   end
 )
 
+minetest.register_on_liquid_transformed(function(pos_list, node_list)
+  -- local time = os.clock()
+  for i, pos in ipairs(pos_list) do repeat
+    if minetest.registered_nodes[node_list[i].name]._liquid_type then
+      break end
+    local node = minetest.get_node(pos)
+    local def = minetest.registered_nodes[node.name]
+    if not def then break end
 
+    if def._liquid_type ~= nil then
+      pmb_node_update.update_node_propagate(pos, "liquid", nil, 2, 0, nil, nil)
+    end
+  until true end
+  -- minetest.log(dump((os.clock() - time) * 100))
+end)

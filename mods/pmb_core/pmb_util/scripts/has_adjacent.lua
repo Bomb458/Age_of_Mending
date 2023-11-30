@@ -16,7 +16,7 @@ function pmb_util.has_adjacent(pos, group)
     local n = minetest.get_node(p).name
     if n == group or minetest.get_item_group(n, group) ~= 0 then
         count = count + 1
-        node = minetest.get_node(p)
+        node = node or minetest.get_node(p)
     end
     end
     return count, node

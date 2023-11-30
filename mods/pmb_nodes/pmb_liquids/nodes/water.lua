@@ -44,13 +44,14 @@ minetest.register_node("pmb_liquids:water_source", {
     diggable = false,
     buildable_to = true,
     liquidtype = "source",
-    liquid_viscosity = 1,
+    liquid_viscosity = 0,
     liquid_renewable = (not pmb_fluid_api.enabled),
-    liquid_range = 8,
+    liquid_range = 7,
     liquid_alternative_source = "pmb_liquids:water_source",
     liquid_alternative_flowing = "pmb_liquids:water_flowing",
     --_on_node_update = pmb_fluid_api.flow_maybe(0.5)
     post_effect_color = {a=200, r=0x23, g=0x3E, b=0x6C},
+    _liquid_type = "water"
 })
 
 local flowing_selectionbox = { -0.01, -0.01, -0.01, 0.01, 0.01, 0.01 }
@@ -95,10 +96,11 @@ minetest.register_node("pmb_liquids:water_flowing", {
     liquidtype = "flowing",
     liquid_viscosity = 0,
     liquid_renewable = (not pmb_fluid_api.enabled),
-    -- liquid_range = 8,
+    liquid_range = 7,
     liquid_alternative_source = "pmb_liquids:water_source",
     liquid_alternative_flowing = "pmb_liquids:water_flowing",
     post_effect_color = {a=150, r=0x23, g=0x3E, b=0x6C},
+    _liquid_type = "water"
 })
 
 minetest.register_alias("pmb_nodes_surface:river_water_source", "pmb_liquids:river_water_source")
@@ -184,6 +186,7 @@ minetest.register_node("pmb_liquids:river_water_flowing", {
     liquid_renewable = (not pmb_fluid_api.enabled),
     liquid_alternative_source = "pmb_liquids:river_water_source",
     liquid_alternative_flowing = "pmb_liquids:river_water_flowing",
+    _liquid_type = "water"
 })
 
 minetest.register_alias("pmb_nodes_surface:lava_source", "pmb_liquids:lava_source")
@@ -207,11 +210,20 @@ minetest.register_node("pmb_liquids:lava_source", {
     buildable_to = true,
     liquidtype = "source",
     liquid_renewable = false,
-    liquid_viscosity = 3,
+    liquid_viscosity = 2,
     liquid_range = 4,
     damage_per_second = 1, -- #TODO damage
     liquid_alternative_source = "pmb_liquids:lava_source",
     liquid_alternative_flowing = "pmb_liquids:lava_flowing",
+    _on_node_update = function(pos, cause, user, count, payload)
+        if not cause == "liquid" then return end
+        if pmb_util.has_adjacent(pos, "water") > 0 then
+            minetest.set_node(pos, {name="air"})
+            minetest.place_node(pos, {name="pmb_stone:obsidian"})
+            return false
+        end
+    end,
+    _liquid_type = "lava"
 })
 
 minetest.register_alias("pmb_nodes_surface:lava_flowing", "pmb_liquids:lava_flowing")
@@ -248,11 +260,19 @@ minetest.register_node("pmb_liquids:lava_flowing", {
     buildable_to = true,
     liquidtype = "flowing",
     liquid_renewable = false,
-    liquid_viscosity = 6,
+    liquid_viscosity = 2,
     liquid_range = 4,
     damage_per_second = 1, -- #TODO damage
     liquid_alternative_source = "pmb_liquids:lava_source",
     liquid_alternative_flowing = "pmb_liquids:lava_flowing",
+    _on_node_update = function(pos, cause, user, count, payload)
+        if not cause == "liquid" then return end
+        if pmb_util.has_adjacent(pos, "water") > 0 then
+            minetest.place_node(pos, {name="pmb_stone:cobble"})
+            return false
+        end
+    end,
+    _liquid_type = "lava"
 })
 
 if pmb_fluid_api.enabled then
