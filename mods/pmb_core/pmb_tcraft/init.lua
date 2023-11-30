@@ -101,7 +101,7 @@ local function on_step(dtime)
 end
 
 function pmb_tcraft.delay_recalc(player)
-    pl[player].timer = 0.5
+    pl[player].timer = 1
 end
 
 minetest.register_globalstep(on_step)
