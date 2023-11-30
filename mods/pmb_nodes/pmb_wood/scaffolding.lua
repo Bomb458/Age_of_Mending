@@ -130,19 +130,19 @@ minetest.register_node('pmb_wood:crude_ladder', {
 
     on_place = function(itemstack, placer, pointed_thing)
         local node_under = minetest.get_node(pointed_thing.under)
-        if minetest.get_item_group(node_under.name, "solid") == 0 then
+        if minetest.get_item_group(node_under.name, "full_solid") == 0 then
             return itemstack
         else
-            return minetest.item_place(itemstack, placer, pointed_thing)
+            return minetest.item_place_node(itemstack, placer, pointed_thing)
         end
     end,
     _on_node_update = function(pos, cause, user, count, payload)
         local ret = false
         ret = scaffold_collapse(pos, cause, user, count, payload)
         local node = minetest.get_node(pos)
-        local mountpos = vector.add(pos, minetest.wallmounted_to_dir(node.param2))
-        local mountnode = minetest.get_node(mountpos)
-        if minetest.get_item_group(mountnode.name, "solid") == 0 then
+        local mountdir = minetest.wallmounted_to_dir(node.param2)
+        local mountnode = minetest.get_node(vector.add(pos, mountdir))
+        if (mountdir.y == 1 or mountdir.y == -1) or minetest.get_item_group(mountnode.name, "full_solid") == 0 then
             minetest.dig_node(pos)
             ret = true
         end
