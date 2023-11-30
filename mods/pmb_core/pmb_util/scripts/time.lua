@@ -47,7 +47,7 @@ minetest.register_chatcommand("time", {
             pmb_util.time.set_time(0)
             return true, S("Setting time to night (0)")
         end
-        if param[1] == "force" then
+        if param[1] == "lock" then
             local num = tonumber(param[2])
             if num then
                 pmb_util.time.force_set_time(num % 1)
