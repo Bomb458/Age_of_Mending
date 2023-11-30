@@ -1,4 +1,4 @@
-local function get_eyepos(player)
+function pmb_muskets.get_eyepos(player)
     local eyepos = vector.add(player:get_pos(), vector.multiply(player:get_eye_offset(), 0.1))
     eyepos.y = eyepos.y + player:get_properties().eye_height
     return eyepos
