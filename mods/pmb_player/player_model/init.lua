@@ -399,14 +399,12 @@ function player_model.on_step(dtime)
 
         local ct = player_info.get(player)
         if ct then
-            if ct.just_pressed.aux1 then
-                player:set_properties({
-                    stepheight = 1.2,
-                })
-            elseif ct.just_released.aux1 then
-                player:set_properties({
-                    stepheight = 0.7,
-                })
+            if (ct.ctrl.sneak or ct.ctrl.aux1) and pl[player].stepheight ~= 0.7 then
+                pl[player].stepheight = 0.7
+                player:set_properties({stepheight = pl[player].stepheight})
+            elseif (not ct.ctrl.sneak) and (not ct.ctrl.aux1) and pl[player].stepheight ~= 1.2 then
+                pl[player].stepheight = 1.2
+                player:set_properties({stepheight = pl[player].stepheight})
             end
         end
 
