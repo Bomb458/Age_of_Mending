@@ -25,62 +25,64 @@ local function get_adjacent_count(pos, group)
 end
 
 
-local time_mult = 600
-local function on_update(pos, cause, user, count, payload)
-
-    local timer = minetest.get_node_timer(pos)
-    if timer:is_started() then return false end
-    if cause == "cavein" then
-        local offset = pos.y - (payload and payload.pos.y) or pos.y
-        timer:start(1)
-        timer:set(10 + (payload and payload.time or 1), 10 - (0.1 + offset * 0.4 + math.random() * 0.4))
-        return payload
-    elseif (cause == "dig" or cause == "place") then
-        -- don't start a cave-in check unless there is air below
-        local below = vector.offset(pos, 0, -1, 0)
-        if not minetest.registered_nodes[minetest.get_node(below).name].buildable_to then
-            return
-        end
-
-        local time = math.random(time_mult)
-
-        local spread = (cause == "dig" and math.random(2, 10)) or (cause == "place" and -1)
-        if math.random() < 0.005 then
-            minetest.get_node_timer(pos):start(math.random() * time_mult)
-            pmb_node_update.update_node_propagate(pos, "cavein", nil, spread, 0.1, {pos=pos, time=time})
-            return payload
-        end
-
-        local adjcountbelow = get_adjacent_count(vector.offset(pos, 0, -1, 0), "full_solid")
-        local adjcount = get_adjacent_count(vector.offset(pos, 0, -1, 0), "full_solid")
-        if (adjcountbelow == 0) and (adjcount <= 2 or math.random() < 0.1) then
-            minetest.get_node_timer(pos):start(0.5)
-            pmb_node_update.update_node(pos, "cavein", nil, 0, 0.1, {pos=pos, time=0})
-            return false
-        end
-        return payload
-    end
-end
-
 -- todo: add damage to falling nodes
 local function on_timer(pos, elapsed)
-    local thisnode = minetest.get_node(pos)
     local below = vector.offset(pos, 0, -1, 0)
     if minetest.registered_nodes[minetest.get_node(below).name].buildable_to then
         local bool, falling_ent = minetest.spawn_falling_node(pos)
         return false
-        -- minetest.dig_node(below)
-        -- minetest.set_node(pos, {name="air"})
-        -- minetest.set_node(below, thisnode)
-        -- local timer = minetest.get_node_timer(below)
-        -- timer:start(0.1)
+    end
+end
+
+local time_max = 600
+local prop_all = true
+local function on_update(pos, cause, user, count, payload)
+
+    local timer = minetest.get_node_timer(pos)
+    if timer:is_started() then return false end
+
+    if cause == "cavein" then
+        local node = minetest.get_node(vector.offset(pos, 0, -1, 0))
+        if (minetest.registered_nodes[node.name].buildable_to
+        or (prop_all and (minetest.get_item_group(node.name, "loose_stone") > 0))) then
+            local offset = pos.y - (payload and (payload.pos or {}).y) or pos.y
+            timer:start(1)
+            timer:set((payload and payload.time or 1) + offset * 0.12, math.random() * 0.1)
+            return payload
+        end
+    elseif (cause == "dig" or cause == "place") then
+        -- don't start a cave-in check unless there is air below
+        local below = vector.offset(pos, 0, -1, 0)
+        local supported = minetest.registered_nodes[minetest.get_node(below).name].buildable_to
+        if count <= 10 and not supported then
+            return false
+        end
+
+        local time = math.random(time_max)
+
+        local spread = math.random(3, 12)
+        if supported and math.random() < 0.1 then
+            pmb_node_update.update_node_propagate(pos, "cavein", nil, spread, 0.1, {pos=pos, time=time}, pos)
+            return payload
+        end
+
+        if (not supported) then return payload end
+
+        local adjcountbelow = get_adjacent_count(vector.offset(pos, 0, -1, 0), "full_solid")
+        local adjcount = get_adjacent_count(vector.offset(pos, 0, 0, 0), "full_solid")
+        if (adjcountbelow == 0) or (adjcount <= 1) then
+            pmb_node_update.update_node_propagate(pos, "cavein", nil, spread + 1, 0.1, {pos=pos, time=time / 2})
+            return false
+        end
+
+        return payload
     end
 end
 
 minetest.register_node("pmb_stone:loose_stone", {
     description = pmb_util.desc(S("Loose Stone"), "grey"),
     _tt_long_desc = S("Not to be confused with Tight Stone"),
-    groups = { full_solid = 1, nature = 1, item_stone = 1, oddly_breakable_by_hand = 1, solid = 1,
+    groups = { full_solid = 1, nature = 1, loose_stone = 1, item_loose_stone = 1, oddly_breakable_by_hand = 1, solid = 1,
             suffocates = 2, cracky = 1, stone = 1, silk_touchable = 1, natural_stone = 1 },
     tiles = {{
             name = "pmb_loose_stone.png",
@@ -100,7 +102,7 @@ minetest.register_node("pmb_stone:loose_stone", {
 
 minetest.register_node("pmb_stone:loose_stone_iron_ore", {
     description = pmb_util.desc(S("Iron Ore"), "grey"),
-    groups = { full_solid = 1, nature = 1, item_iron_ore = 1, oddly_breakable_by_hand = 3, solid = 1,
+    groups = { full_solid = 1, nature = 1, loose_stone = 1, item_loose_iron_ore = 1, oddly_breakable_by_hand = 3, solid = 1,
             suffocates = 2, cracky = 2, stone = 1, silk_touchable = 1 },
     tiles = { "pmb_loose_stone.png^pmb_iron_overlay.png" },
     sounds = pmb_sounds.default_rocky(),
@@ -122,7 +124,7 @@ minetest.register_node("pmb_stone:loose_stone_iron_ore", {
 
 minetest.register_node("pmb_stone:loose_stone_tin_ore", {
     description = pmb_util.desc(S("Tin Ore"), "grey"),
-    groups = { full_solid = 1, nature = 1, item_tin_ore = 1, oddly_breakable_by_hand = 3, solid = 1,
+    groups = { full_solid = 1, nature = 1, loose_stone = 1, item_loose_tin_ore = 1, oddly_breakable_by_hand = 3, solid = 1,
             suffocates = 2, cracky = 2, stone = 1, silk_touchable = 1 },
     tiles = { "pmb_loose_stone.png^pmb_tin_overlay.png" },
     sounds = pmb_sounds.default_rocky(),
@@ -144,7 +146,7 @@ minetest.register_node("pmb_stone:loose_stone_tin_ore", {
 
 minetest.register_node("pmb_stone:loose_stone_copper_ore", {
     description = pmb_util.desc(S("Copper Ore"), "grey"),
-    groups = { full_solid = 1, nature = 1, item_copper_ore = 1, oddly_breakable_by_hand = 3, solid = 1,
+    groups = { full_solid = 1, nature = 1, loose_stone = 1, item_loose_copper_ore = 1, oddly_breakable_by_hand = 3, solid = 1,
             suffocates = 2, cracky = 2, stone = 1, silk_touchable = 1 },
     tiles = { "pmb_loose_stone.png^pmb_copper_overlay.png" },
     sounds = pmb_sounds.default_rocky(),
@@ -166,7 +168,7 @@ minetest.register_node("pmb_stone:loose_stone_copper_ore", {
 
 minetest.register_node("pmb_stone:loose_stone_lapis_ore", {
     description = pmb_util.desc(S("Lapis Lazuli Ore"), "grey"),
-    groups = { full_solid = 1, nature = 1, item_lapis_ore = 1, oddly_breakable_by_hand = 3, solid = 1,
+    groups = { full_solid = 1, nature = 1, loose_stone = 1, item_loose_lapis_ore = 1, oddly_breakable_by_hand = 3, solid = 1,
             suffocates = 2, cracky = 3, stone = 1, silk_touchable = 1 },
     tiles = { "pmb_loose_stone.png^pmb_lapis_overlay.png" },
     sounds = pmb_sounds.default_rocky(),
@@ -196,7 +198,7 @@ minetest.register_node("pmb_stone:loose_stone_lapis_ore", {
 
 minetest.register_node("pmb_stone:loose_stone_diamond_ore", {
     description = pmb_util.desc(S("Diamond Ore"), "grey"),
-    groups = { full_solid = 1, nature = 1, item_diamond_ore = 1, oddly_breakable_by_hand = 3, solid = 1,
+    groups = { full_solid = 1, nature = 1, loose_stone = 1, item_loose_diamond_ore = 1, oddly_breakable_by_hand = 3, solid = 1,
             suffocates = 2, cracky = 3, stone = 1, silk_touchable = 1 },
     tiles = { "pmb_loose_stone.png^pmb_diamond_overlay.png" },
     sounds = pmb_sounds.default_rocky(),
@@ -218,7 +220,7 @@ minetest.register_node("pmb_stone:loose_stone_diamond_ore", {
 
 minetest.register_node("pmb_stone:loose_stone_coal_ore", {
     description = pmb_util.desc(S("Coal ore"), "grey"),
-    groups = { full_solid = 1, nature = 1, item_coal_ore = 1, oddly_breakable_by_hand = 3, solid = 1,
+    groups = { full_solid = 1, nature = 1, loose_stone = 1, item_loose_coal_ore = 1, oddly_breakable_by_hand = 3, solid = 1,
             suffocates = 2, cracky = 2, stone = 1, silk_touchable = 1 },
     tiles = { "pmb_loose_stone.png^pmb_coal_overlay.png" },
     sounds = pmb_sounds.default_rocky(),
