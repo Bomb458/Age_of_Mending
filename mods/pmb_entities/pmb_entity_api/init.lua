@@ -82,6 +82,7 @@ function pmb_entity_api.valid_node(nodepos, frompos)
 end
 
 function pmb_entity_api.astar(s_pos, e_pos, min_cost, max_tries, max_queue, valid_node, cost)
+    -- minetest.log(minetest.colorize("#0f0", "astar"))
     if not max_tries then
         max_tries = 500
     end
@@ -211,7 +212,7 @@ function pmb_entity_api.get_target(self, targets, flag)
         end
     end
     if self._pmb_target and not flag.no_to_pos then
-        self._pmb_to_pos = self._pmb_target:get_pos()
+        self._pmb_to_pos = self._pmb_target:get_pos() or self._pmb_to_pos
         if self._pmb_path_timer and self._pmb_path_timer > 70 then
             self._pmb_path = nil
         end
@@ -292,7 +293,7 @@ function pmb_entity_api.do_path(self, speed)
 
     local last_vel = self.object:get_velocity()
 
-    if not self._pmb_path or #self._pmb_path == 0 then
+    if (not self._pmb_path) or #self._pmb_path == 0 then
         self._pmb_to_pos = nil
         return
     end
@@ -305,7 +306,6 @@ function pmb_entity_api.do_path(self, speed)
         else
             self.object:set_velocity(vector.new(0, last_vel.y, 0))
         end
-        self._pmb_to_pos = nil
         return
     end
     local next_pos = self._pmb_path[1]
@@ -329,10 +329,11 @@ function pmb_entity_api.get_path(self, cost)
         self._pmb_path_timer = 70
     end
 
-    if (not self._pmb_path or #self._pmb_path == 0) and self._pmb_path_timer >= 70 then
+    if ((not self._pmb_path) or #self._pmb_path == 0) and self._pmb_path_timer >= 70 then
         if self._pmb_to_pos then
             self._pmb_path = pmb_entity_api.astar(p, self._pmb_to_pos, cost, nil)
             self._pmb_path_timer = 0
+            self._pmb_to_pos = self._pmb_path[1]
         end
     end
 end
@@ -351,64 +352,81 @@ function pmb_entity_api.set_state(self, state)
     if self._states[state].on_state_start then
         self._states[state].on_state_start(self)
     end
-    -- minetest.log(new_state)
     self._state = state
     -- minetest.log(minetest.colorize("#f0f", state))
     pmb_entity_api.set_my_animation(self, self._states[self._state].animation)
 end
 
-function pmb_entity_api.do_states()
-    return function(self, dtime, moveresult)
-        -- make sure all the timers are set
-        if self._pmb_state_time == nil then self._pmb_state_time = 0
-        else self._pmb_state_time = (self._pmb_state_time or 0) + dtime end
-        if self._age == nil then self._age = 0
-        else self._age = self._age + dtime end
-        if self._pmb_since_attack == nil then self._pmb_since_attack = 0
-        else self._pmb_since_attack = (self._pmb_since_attack or 0) + dtime end
+local _time = 0
+if true then
+    local t = 0
+    minetest.register_globalstep(function(dtime)
+        if t > 0 then t = t - dtime return end
+        t = 1
+        _time = 0
+    end)
+end
 
-        -- prevent having a target which is being destroyed by the engine
-        local target_pos = self._pmb_target and self._pmb_target:get_pos()
-        if not target_pos then self._pmb_target = nil end
+function accrue_time(start_time)
+    _time = _time + (os.clock() - start_time)
+end
 
-        pmb_entity_api.on_step(self, dtime, moveresult)
+function pmb_entity_api.mob_on_step(self, dtime, moveresult)
+    local ss = os.clock()
+    -- make sure all the timers are set
+    if self._pmb_state_time == nil then self._pmb_state_time = 0
+    else self._pmb_state_time = (self._pmb_state_time or 0) + dtime end
+    if self._age == nil then self._age = 0
+    else self._age = self._age + dtime end
+    if self._pmb_since_attack == nil then self._pmb_since_attack = 0
+    else self._pmb_since_attack = (self._pmb_since_attack or 0) + dtime end
 
-        if not self._state then
-            if self._default_state then
-                self._state = self._default_state
-            else
-                self._state, _ = next(self._states, nil)
-            end
-            if self._pmb_state_time == 0 then
-                pmb_entity_api.set_my_animation(self, self._states[self._state].animation)
-            end
+    -- prevent having a target which is being destroyed by the engine
+    local target_pos = self._pmb_target and self._pmb_target:get_pos()
+    if not target_pos then self._pmb_target = nil end
+
+    pmb_entity_api.on_step(self, dtime, moveresult)
+
+    if not self._state then
+        if self._default_state then
+            self._state = self._default_state
+        else
+            self._state, _ = next(self._states, nil)
         end
-
-        if not self._pmb_path_timer then
-            self._pmb_path_timer = 0
+        if self._pmb_state_time == 0 then
+            pmb_entity_api.set_my_animation(self, self._states[self._state].animation)
         end
-        self._pmb_path_timer = self._pmb_path_timer + 1
-
-
-        local new_state
-
-        if self._states.on_step then
-            new_state = self._states.on_step(self, dtime, moveresult)
-        end
-        if new_state ~= "die" and self._states[self._state].step then
-            new_state = self._states[self._state].step(self, dtime, moveresult)
-        end
-        if new_state == "die" then return false end
-
-        if new_state and self._states[new_state] then
-            pmb_entity_api.set_state(self, new_state)
-        end
-
-        -- local last_vel = self.object:get_velocity()
-        -- if self._pmb_gravity == nil then self._pmb_gravity = 9.8 end
-        -- if not last_vel then return end
-        -- self.object:set_velocity(vector.offset(last_vel, 0, -self._pmb_gravity * dtime, 0))
     end
+
+    if not self._pmb_path_timer then
+        self._pmb_path_timer = 0
+    end
+    self._pmb_path_timer = self._pmb_path_timer + 1
+
+
+    local new_state
+
+    if self._states.on_step then
+        new_state = self._states.on_step(self, dtime, moveresult)
+    end
+    if new_state ~= "die" and self._states[self._state].step then
+        new_state = self._states[self._state].step(self, dtime, moveresult)
+    end
+    if new_state == "die" then return false end
+
+    if new_state and self._states[new_state] then
+        pmb_entity_api.set_state(self, new_state)
+    end
+
+    -- local last_vel = self.object:get_velocity()
+    -- if self._pmb_gravity == nil then self._pmb_gravity = 9.8 end
+    -- if not last_vel then return end
+    -- self.object:set_velocity(vector.offset(last_vel, 0, -self._pmb_gravity * dtime, 0))
+    -- accrue_time(ss)
+end
+
+function pmb_entity_api.do_states()
+    return pmb_entity_api.mob_on_step
 end
 
 function pmb_entity_api.set_my_animation(self, animation_name, overrides, from_blacklist)

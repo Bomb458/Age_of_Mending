@@ -195,7 +195,8 @@ local kelar = {
                     end
                 end
 
-                if self._pmb_attack_cooldown <= 0 and dist and dist < 15 then
+                if self._pmb_attack_cooldown <= 0 and (dist and dist < 15)
+                and pmb_entity_api.has_los_to_object(self, self._pmb_target) then
                     if dist < 7 and math.random() < 0.5 then
                         self._pmb_attack_cooldown = nil
                         return "pre_lunge"

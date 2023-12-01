@@ -108,7 +108,7 @@ end
 
 function pmb_entity_api.path_reachable(self)
     local pos = self.object:get_pos()
-    if self._pmb_path and #self._pmb_path > 0 and self._pmb_path[#self._pmb_path].y > pos.y + 2  then
+    if self._pmb_path and #self._pmb_path > 0 and self._pmb_path[1].y > pos.y + 2  then
         return false
     end
     return true
@@ -293,6 +293,7 @@ function pmb_entity_api.apply_gravity(self, dtime, flags)
 end
 
 function pmb_entity_api.run_from(self, from_pos, flag)
+    local ss = os.clock()
     if flag == nil then flag = {} end
     if not self._pmb_to_pos then
         local pos = self.object:get_pos()
@@ -307,12 +308,15 @@ function pmb_entity_api.run_from(self, from_pos, flag)
             ground = pmb_entity_api.find_ground_at(pos, 10) or pos
         end
 
-        self._pmb_to_pos = ground
+        self._pmb_to_pos = ground or pos
     end
 
-
-    pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
-    pmb_entity_api.do_path(self)
+    if self._pmb_to_pos then
+        -- minetest.log(self._pmb_to_pos and "flee" or "no pos")
+        pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
+        pmb_entity_api.do_path(self)
+    end
+    accrue_time(ss)
 end
 
 function pmb_entity_api.get_and_follow_target(self, velocity_factor, flags)
@@ -345,6 +349,7 @@ function pmb_entity_api.get_and_follow_target(self, velocity_factor, flags)
             self._pmb_to_pos = vector.add(tpos, target_vel)
 
             self._pmb_path = {self._pmb_to_pos}
+            -- minetest.log(minetest.colorize("#f00", "path set to {self._pmb_to_pos}"))
         -- don't anticipate movement
         else
             self._pmb_to_pos = tpos

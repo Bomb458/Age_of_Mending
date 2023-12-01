@@ -34,7 +34,9 @@ local deer = {
     },
     _name = "pmb_animals:deer",
 
-    on_step = pmb_entity_api.do_states(),
+    on_step = function(self, dtime, moveresult)
+        pmb_entity_api.mob_on_step(self, dtime, moveresult)
+    end,
     _drop = {
         max_items = 2,
         items = {
@@ -365,7 +367,7 @@ if pmb_mob_spawn then
             return true
         end,
     })
-    pmb_mob_spawn.cap.pmb_animals_deer.max = 20
+    pmb_mob_spawn.cap.pmb_animals_deer.max = 12
 end
 
 
