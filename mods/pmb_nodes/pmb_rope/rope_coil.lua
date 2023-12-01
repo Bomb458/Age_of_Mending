@@ -41,7 +41,7 @@ function pmb_rope.coil.uncoil(self, pos)
         i = 1
     end
 
-    while itemstack:get_count() > 0 do
+    while (itemstack:get_count() > 0) and i < 200 do
         local p = vector.offset(pos, 0, -i, 0)
         local placenode = minetest.get_node(p)
         if minetest.registered_nodes[placenode.name].walkable then
