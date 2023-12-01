@@ -46,35 +46,31 @@ end
 --   cost = float,
 -- }
 
+local function node_def(pos)
+    return minetest.registered_nodes[(minetest.get_node(pos).name)] or {}
+end
+
 function pmb_entity_api.valid_node(nodepos, frompos)
     local offset = vector.subtract(nodepos, frompos)
     if offset.x == 0 and offset.z == 0 then
         return false
     end
-    local node = minetest.get_node(nodepos)
-    local nodedef = minetest.registered_nodes[node.name]
-    if nodedef.walkable then
+
+    if node_def(nodepos).walkable then
         return false
     end
-    node = minetest.get_node(vector.offset(nodepos, 0, -1, 0))
-    nodedef = minetest.registered_nodes[node.name]
-    if not nodedef.walkable then
+    if not node_def(vector.offset(nodepos, 0, -1, 0)).walkable then
         return false
     end
-    node = minetest.get_node(vector.offset(nodepos, 0, 1, 0))
-    nodedef = minetest.registered_nodes[node.name]
-    if nodedef.walkable then
+    if node_def(vector.offset(nodepos, 0, 1, 0)).walkable then
         return false
     end
+
     if offset.x ~= 0 and offset.z ~= 0 then
-        node = minetest.get_node(vector.offset(nodepos, -offset.x, 0, 0))
-        nodedef = minetest.registered_nodes[node.name]
-        if nodedef.walkable then
+        if node_def(vector.offset(nodepos, -offset.x, 0, 0)).walkable then
             return false
         end
-        node = minetest.get_node(vector.offset(nodepos, 0, 0, -offset.z))
-        nodedef = minetest.registered_nodes[node.name]
-        if nodedef.walkable then
+        if node_def(vector.offset(nodepos, 0, 0, -offset.z)).walkable then
             return false
         end
     end
@@ -84,7 +80,7 @@ end
 function pmb_entity_api.astar(s_pos, e_pos, min_cost, max_tries, max_queue, valid_node, cost)
     -- minetest.log(minetest.colorize("#0f0", "astar"))
     if not max_tries then
-        max_tries = 500
+        max_tries = 30
     end
     if not max_queue then
         max_queue = 1000

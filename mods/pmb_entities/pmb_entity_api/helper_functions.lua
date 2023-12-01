@@ -298,7 +298,7 @@ function pmb_entity_api.run_from(self, from_pos, flag)
     if not self._pmb_to_pos then
         local pos = self.object:get_pos()
         local dir = vector.normalize(vector.subtract(from_pos, pos))
-        pos = vector.add(pos, vector.multiply(dir, -(flag.distance or 30)))
+        pos = vector.add(pos, vector.multiply(dir, -(flag.distance or 10)))
 
         local ground = pmb_entity_api.find_ground_at(pos, 10) or pos
 
