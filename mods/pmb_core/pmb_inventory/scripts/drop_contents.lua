@@ -14,9 +14,9 @@ function pmb_inventory.drop_inventory_at_pos(inv, pos)
             for i=0, inv:get_size(list_name) do
                 local stack = inv:get_stack(list_name, i)
                 minetest.add_item(pos, stack)
-                inv:remove_item(list_name, stack)
             end
         end
+        inv:set_list(list_name, {})
     end
     return true
 end
