@@ -153,7 +153,7 @@ function pmb_inventory.on_fields_tcraft(player, formname, fields)
             pl[player].last_viewed_uid = scroll_position_to_uid(player, "normal", scroll_event.value)
             local sp = scroll_event.value / scroll_per_formspec_unit
             pl[player].scroll_offset = (math.ceil(sp) - sp) * scroll_per_formspec_unit
-            pmb_tcraft.delay_recalc(player)
+            -- pmb_tcraft.delay_recalc(player)
             -- minetest.log(scroll_position_to_index(scroll_event.value))
         end
     end
