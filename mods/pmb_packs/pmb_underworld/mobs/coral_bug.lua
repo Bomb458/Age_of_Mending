@@ -137,6 +137,7 @@ minetest.register_entity("pmb_underworld:coral_bug", {
                         return "dive"
                     end
                 end
+                pmb_entity_api.apply_gravity(self, dtime)
             end,
         },
         walk = {
@@ -149,6 +150,7 @@ minetest.register_entity("pmb_underworld:coral_bug", {
                 end
                 pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
                 pmb_entity_api.do_path(self)
+                pmb_entity_api.apply_gravity(self, dtime)
                 pmb_entity_api.check_jump(self, 5)
                 pmb_entity_api.decelerate(self, 0.90)
                 if self._pmb_path then
