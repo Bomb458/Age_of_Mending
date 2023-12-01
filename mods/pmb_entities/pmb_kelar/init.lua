@@ -223,7 +223,7 @@ local kelar = {
                 end
                 pmb_entity_api.rotate_to_target(self, dtime*3)
 
-                if self._pmb_throwing and self._pmb_state_time > (30) / 24 then repeat
+                if self._pmb_throwing and self._pmb_state_time > (1 / pmb_entity_api.get_current_animation_length(self)) * 30 then repeat
                     self._pmb_throwing = false
                     local pos = vector.offset(self.object:get_pos(), 0, 1, 0)
                     local dir
@@ -257,7 +257,7 @@ local kelar = {
                     })
                 until true end
 
-                if self._pmb_state_time > (45) / 24 then
+                if self._pmb_state_time > 45 * (1 / pmb_entity_api.get_current_animation_length(self)) then
                     self._pmb_lunge_time = nil
                     return "charge"
                 end
@@ -310,11 +310,11 @@ local kelar = {
             end,
             step = function(self, dtime, moveresult)
 
-                if self._pmb_state_time >= (149 - 115) / 24 then
+                if self._pmb_state_time >= 34 * (1 / pmb_entity_api.get_current_animation_length(self)) then
                     return "charge"
                 end
 
-                if self._pmb_lunge_jump and self._pmb_state_time > (3) / 24 then
+                if self._pmb_lunge_jump and self._pmb_state_time > 3 * (1 / pmb_entity_api.get_current_animation_length(self)) then
                     self._pmb_lunge_jump = false
                     local vel = self.object:get_velocity()
                     self.object:set_velocity(vector.offset(vel, 0, 1.8, 0))
@@ -420,10 +420,11 @@ local kelar = {
 
 minetest.register_entity("pmb_kelar:kelar", kelar)
 
+local animspeedmult = 0.7
 local underkelar = table.copy(kelar)
-underkelar.initial_properties.textures = {"kelar.png^[multiply:#ffb9b780"}
+underkelar.initial_properties.textures = {"pmb_kelar.png^[multiply:#ffb9b780"}
 underkelar.initial_properties.glow = 2
-underkelar._pmb_speed = 8
+underkelar._pmb_speed = underkelar._pmb_speed / animspeedmult
 underkelar._pmb_did_variant_check = true
 underkelar._drop = {
     max_items = 3,
@@ -446,14 +447,25 @@ underkelar._drop = {
         },
     }
 }
+for i, anim in pairs(underkelar._animations) do
+    underkelar._animations[i] = table.copy(anim)
+    underkelar._animations[i].speed = (underkelar._animations[i].speed or 24) / animspeedmult
+end
 minetest.register_entity("pmb_kelar:kelar_underworld", underkelar)
 
-minetest.register_craftitem("pmb_kelar:kelar_spawn",
-{
+minetest.register_craftitem("pmb_kelar:kelar_spawn", {
     description = S("Kelar spawn egg"),
     inventory_image = "pmb_kelar.png",
     on_place = function(itemstack, placer, pointed_thing)
         local ent = minetest.add_entity(vector.offset(minetest.get_pointed_thing_position(pointed_thing), 0, 1, 0), "pmb_kelar:kelar")
+    end,
+})
+
+minetest.register_craftitem("pmb_kelar:kelar_underworld_spawn", {
+    description = S("Kelar Underworld spawn egg"),
+    inventory_image = "pmb_kelar.png^[multiply:#ffb9b780",
+    on_place = function(itemstack, placer, pointed_thing)
+        local ent = minetest.add_entity(vector.offset(minetest.get_pointed_thing_position(pointed_thing), 0, 1, 0), "pmb_kelar:kelar_underworld")
     end,
 })
 
