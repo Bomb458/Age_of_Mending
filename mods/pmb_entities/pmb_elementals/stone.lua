@@ -93,7 +93,7 @@ minetest.register_entity("pmb_elementals:stone", {
                 self._pmb_defend_time = self._pmb_defend_time + dtime
                 pmb_entity_api.get_target(self)
                 pmb_entity_api.decelerate(self, 0.98)
-                if self._pmb_defend_time > (1/24)*19 then
+                if self._pmb_defend_time > (1 / pmb_entity_api.get_current_animation_length(self))*19 then
                     self._pmb_defend_time = nil
                     return "follow"
                 end
@@ -111,7 +111,7 @@ minetest.register_entity("pmb_elementals:stone", {
                 pmb_entity_api.decelerate(self, 0.98)
                 pmb_entity_api.rotate_to_target(self, dtime*12)
                 if self._pmb_substate == "windup"
-                and self._pmb_state_time > (1/24)*10 then
+                and self._pmb_state_time > (1 / pmb_entity_api.get_current_animation_length(self))*10 then
                     self._pmb_substate = nil
                     local dist = pmb_entity_api.get_target_dist(self)
                     if dist and dist < 4 then
@@ -125,7 +125,7 @@ minetest.register_entity("pmb_elementals:stone", {
                         pmb_elemental.stone.do_sound(self, "hurt_1")
                     end
                 end
-                if self._pmb_state_time > (1/24)*27 then
+                if self._pmb_state_time > (1 / pmb_entity_api.get_current_animation_length(self))*27 then
                     return "follow"
                 end
             end,
@@ -141,15 +141,17 @@ minetest.register_entity("pmb_elementals:stone", {
                 if not self._walk_frame then
                     self._walk_frame = 0
                 end
-                self._walk_frame = (self._walk_frame + dtime) % ((1/24) * (119 - 60))
+
+                local animframes = pmb_entity_api.get_current_animation_length(self)
+                self._walk_frame = (self._walk_frame + dtime) % ((1 / animframes) * (119 - 60))
                 -- mod to the frame count and so the anim duration
-                if self._walk_frame >= (7 * (1/24)) and not self._walk_frame_flag then
+                if self._walk_frame >= (7 * (1 / animframes)) and not self._walk_frame_flag then
                     pmb_elemental.stone.do_sound(self, "step", 0.3)
                     self._walk_frame_flag = 1
-                elseif self._walk_frame >= (37 * (1/24)) and self._walk_frame_flag == 1 then
+                elseif self._walk_frame >= (37 * (1 / animframes)) and self._walk_frame_flag == 1 then
                     pmb_elemental.stone.do_sound(self, "step", 0.3)
                     self._walk_frame_flag = 2
-                elseif self._walk_frame < (37 * (1/24)) and self._walk_frame_flag == 2 then
+                elseif self._walk_frame < (37 * (1 / animframes)) and self._walk_frame_flag == 2 then
                     self._walk_frame_flag = nil
                 end
                 ----------------------------------------------------------
@@ -219,8 +221,10 @@ minetest.register_entity("pmb_elementals:stone", {
                     pmb_entity_api.decelerate(self, 0.98)
                 end
 
+                local animframes = pmb_entity_api.get_current_animation_length(self)
+
                 if self._pmb_substate == "start"
-                and self._pmb_charge_time > (1/24) * 13 then
+                and self._pmb_charge_time > (1 / animframes) * 13 then
                     self._pmb_substate = "charge"
                     pmb_elemental.stone.do_sound(self, "charge")
                     pmb_elemental.stone.do_sound(self, "steps", 0.2)
@@ -233,11 +237,12 @@ minetest.register_entity("pmb_elementals:stone", {
                         pmb_entity_api.rotate_to_target(self, 1, false)
                     end
                 end
-                if self._pmb_substate == "charge" then
+                if self._pmb_substate == "charge"
+                and (self._pmb_charge_time < (1 / animframes) * (40)) then
                     -- move toward where the player was
                     local dir = self.object:get_yaw()
                     dir = minetest.yaw_to_dir(dir)
-                    dir = vector.multiply(dir, 8)
+                    dir = vector.multiply(dir, 2 * (self._pmb_speed or 1) + 6)
                     dir.y = self.object:get_velocity().y
                     self.object:set_velocity(dir)
                 end
@@ -259,7 +264,7 @@ minetest.register_entity("pmb_elementals:stone", {
                 end
 
                 if self._pmb_substate == "charge"
-                and self._pmb_charge_time > (1/24) * 51 then
+                and self._pmb_charge_time > (1 / animframes) * 51 then
                     self._pmb_substate = nil
                     -- stop moving
                     local vel = self.object:get_velocity()
@@ -272,7 +277,7 @@ minetest.register_entity("pmb_elementals:stone", {
                 end
 
                 self._pmb_charge_time = self._pmb_charge_time + dtime
-                if self._pmb_charge_time >= (1/24) * 80 then
+                if self._pmb_charge_time >= (1 / animframes) * 80 then
                     self._pmb_charge_time = nil
                     return "follow"
                 end
@@ -297,7 +302,7 @@ minetest.register_entity("pmb_elementals:stone", {
                 pmb_entity_api.decelerate(self, 0.96)
 
                 if self._pmb_substate == "windup"
-                and self._pmb_smash_time > (1/24) * 17 then
+                and self._pmb_smash_time > (1 / pmb_entity_api.get_current_animation_length(self)) * 17 then
                     pmb_elemental.stone.do_sound(self, "smash")
                     pmb_elemental.stone.do_sound(self, "windup")
                     local hitpos = vector.add(self.object:get_pos(), vector.multiply(minetest.yaw_to_dir(self.object:get_yaw()), 3))
@@ -314,7 +319,7 @@ minetest.register_entity("pmb_elementals:stone", {
                     self._pmb_substate = nil
                 end
 
-                if self._pmb_smash_time >= (1/24) * 34 then
+                if self._pmb_smash_time >= (1 / pmb_entity_api.get_current_animation_length(self)) * 34 then
                     self._pmb_smash_time = nil
                     return "follow"
                 end
@@ -365,13 +370,13 @@ minetest.register_entity("pmb_elementals:stone", {
     _pmb_gravity = 6,
     _pmb_hostile = {player=1},
     _animations = {
-        idle = {frames={x=0, y=49}, },
-        follow = {frames={x=50, y=109}, },
-        smash = {frames={x=110, y=144}, loop = false},
-        charge = {frames={x=150, y=223}, loop = false},
-        defend = {frames={x=230, y=249}, loop = false},
-        shoulder_smash = {frames={x=250, y=279}, loop = false},
-        death = {frames={x=280, y=299}, loop = false},
+        idle = {frames={x=0, y=49}, blend=0.2},
+        follow = {frames={x=50, y=109}, blend=0.2},
+        smash = {frames={x=110, y=144}, blend=0.2, loop = false},
+        charge = {frames={x=150, y=223}, blend=0.2, loop = false},
+        defend = {frames={x=230, y=249}, blend=0.2, loop = false},
+        shoulder_smash = {frames={x=250, y=279}, blend=0.2, loop = false},
+        death = {frames={x=280, y=299}, blend=0.2, loop = false},
     },
     _default_state = "idle",
     _pmb_wander = 3,
@@ -401,7 +406,8 @@ minetest.register_entity("pmb_elementals:stone", {
 
 minetest.register_craftitem("pmb_elementals:stone_spawn",
 {
-    description = "Stone Elemental Spawner",
+    description = "Stone Elemental spawn egg",
+    inventory_image = "pmb_elemental_stone.png",
     on_place = function(itemstack, placer, pointed_thing)
         local ent = minetest.add_entity(vector.offset(minetest.get_pointed_thing_position(pointed_thing), 0, 1, 0), "pmb_elementals:stone")
     end,

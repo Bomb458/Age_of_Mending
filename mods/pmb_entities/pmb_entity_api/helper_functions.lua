@@ -430,4 +430,6 @@ function pmb_entity_api.test_fall_damage(self, dtime, return_only)
     end
 end
 
-
+function pmb_entity_api.get_current_animation_length(self)
+    return ((self._animations[self._animation] or {}).speed or 24)
+end
