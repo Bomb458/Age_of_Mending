@@ -194,9 +194,11 @@ pmb_map_base.register_ores_for_node("pmb_stone:stone")
 pmb_map_base.register_ores_for_node("pmb_stone:sandstone")
 pmb_map_base.register_ores_for_node("pmb_stone:limestone")
 pmb_map_base.register_ores_for_node("pmb_stone:granite")
+pmb_map_base.register_ores_for_node("pmb_stone:loose_stone")
 
 pmb_map_base.register_ores_for_node("pmb_soil:sand", {
     skip = {diamond=1, lapis=1, coal=1},
+    ore_mult = 0.1,
 })
 pmb_map_base.register_ores_for_node("pmb_soil:dirt", {
     skip = {coal=1},
