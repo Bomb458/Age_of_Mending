@@ -13,9 +13,13 @@ local all_craft_recipes = {}
 local recipe_index = {}
 local index_of_item = {}
 
-local function get_all_recipes_of_item(name)
+function pmb_tcraft.get_all_recipes_for_item(name)
     if not index_of_item[name] then return nil end
     return (all_craft_recipes[index_of_item[name]])
+end
+
+function pmb_tcraft.get_all_craft_recipes()
+    return all_craft_recipes
 end
 
 local function get_inv(player)
