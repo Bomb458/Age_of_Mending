@@ -222,7 +222,8 @@ minetest.register_on_mods_loaded(function()
                         pmb_tcraft.register_craft({
                             output = recipe.output,
                             items = ingreds,
-                            method = recipe._pmb_tcraft_method
+                            method = recipe._pmb_tcraft_method,
+                            builtin = true,
                         })
                     end
                 end
