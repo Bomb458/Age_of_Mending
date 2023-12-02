@@ -175,7 +175,6 @@ function pmb_inventory.on_fields_tcraft(player, formname, fields)
             local sp = scroll_position_to_index(scroll_event.value) % 1
             pl[player].scroll_offset = math.round(sp * scroll_per_formspec_unit)
             -- pmb_tcraft.delay_recalc(player)
-            minetest.log(pl[player].scroll_offset)
         end
     end
 end
