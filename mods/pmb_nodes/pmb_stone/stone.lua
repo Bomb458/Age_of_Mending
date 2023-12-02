@@ -26,7 +26,7 @@ minetest.register_node("pmb_stone:sandstone", {
         solid = 1, suffocates = 2, cracky = 1, stone = 1, natural_stone = 1 },
     tiles = { "pmb_stone_sandstone.png" },
     sounds = pmb_sounds.default_stone(),
-}) pmb_util.register_all_shapes("pmb_stone:stone", {}, {remove_groups={"natural_stone"}})
+}) pmb_util.register_all_shapes("pmb_stone:sandstone", {}, {remove_groups={"natural_stone"}})
 
 minetest.register_node("pmb_stone:granite", {
     description = pmb_util.desc(S("Granite"), "grey"),

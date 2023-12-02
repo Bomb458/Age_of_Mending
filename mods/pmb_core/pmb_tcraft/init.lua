@@ -156,10 +156,12 @@ function pmb_tcraft.register_craft(_def)
     def.uid = cur_uid
     if not def.method then
         def.method = {"normal"}
+    elseif not def.method[1] then
+        minetest.log("warning", def.output .. " def.method is not a table, ignoring and setting to \"normal\"")
     end
     -- add them to the list
     all_craft_recipes[_index][#all_craft_recipes[_index]+1] = def
-    recipe_index[def.uid] = all_craft_recipes[_index][#all_craft_recipes[_index]]
+    recipe_index[def.uid] = def
 end
 
 local _group_crafts = {}

@@ -23,10 +23,11 @@ local function index_to_recipe_uid(player, method, index)
     return ((pl[player].craftable[method] or {})[index] or {}).uid
 end
 
+local scroll_start_y = 3
 local scroll_per_formspec_unit = 11.65 -- magic number
 local function scroll_position_to_index(scroll)
     -- return scroll
-    return (scroll-3) / scroll_per_formspec_unit + 5.3
+    return (scroll - scroll_start_y) / scroll_per_formspec_unit + 5.3
 end
 
 local function scroll_position_to_uid(player, method, scroll)
@@ -38,7 +39,16 @@ end
 local function pos_to_scroll_position(pos)
     local ret = pos - 5.3
     ret = ret * scroll_per_formspec_unit
-    return ret + 3
+    return ret + scroll_start_y
+end
+
+local function leftpad(str, len, char)
+    if string.len(str) >= len then return str end
+    local t = {} -- setting index on lua table fills the rest with nil
+    for i = 1, len - string.len(str) do
+        t[#t+1] = char
+    end
+    return table.concat(t, "") .. str
 end
 
 function pmb_inventory.tcraft_get_formspec(player, method)
@@ -62,13 +72,17 @@ function pmb_inventory.tcraft_get_formspec(player, method)
     for i, def in ipairs(pli.craftable) do
         if ((not def.method) and method == "normal") or table.indexof(def.method, method) > 0 then
             craftable[#craftable+1] = def
+            -- this scrolls to the last item you were looking at if it's available
             if pl[player].last_viewed_uid == def.uid then
-                -- minetest.log(pl[player].last_viewed_uid)
-                -- minetest.log(def.output)
                 scroll = pos_to_scroll_position(i) + (pl[player].scroll_offset or 0)
             end
         end
     end
+
+    -- so that the scroll doesn't affect the formspec refresh
+    -- TODO: stop doing hacky stuff like this
+    scroll = leftpad(tostring(scroll), 6, " ")
+    -- minetest.log(scroll)
 
     fs = fs ..
     "image["..p(0.25,0.15)..";1.425,12.25;pmb_tcraft_panel.png]"..
@@ -150,11 +164,18 @@ function pmb_inventory.on_fields_tcraft(player, formname, fields)
         local scroll_event = minetest.explode_scrollbar_event(fields.tcraft_scroll)
         if scroll_event.type == "CHG" then
             pl[player].scroll = scroll_event.value
-            pl[player].last_viewed_uid = scroll_position_to_uid(player, "normal", scroll_event.value)
-            local sp = scroll_event.value / scroll_per_formspec_unit
-            pl[player].scroll_offset = (math.ceil(sp) - sp) * scroll_per_formspec_unit
+            local method = (formname == "" and "normal") or string.split(formname, ":")[2]
+            if not method then
+                pl[player].scroll_offset = 0
+                pl[player].last_viewed_uid = -1
+                return
+            end
+            pl[player].last_viewed_uid = scroll_position_to_uid(player, method, scroll_event.value)
+
+            local sp = scroll_position_to_index(scroll_event.value) % 1
+            pl[player].scroll_offset = math.round(sp * scroll_per_formspec_unit)
             -- pmb_tcraft.delay_recalc(player)
-            -- minetest.log(scroll_position_to_index(scroll_event.value))
+            minetest.log(pl[player].scroll_offset)
         end
     end
 end
