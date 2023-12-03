@@ -42,17 +42,17 @@ end
 
 pmb_inventory.register_formspec_process("inventory", "pmb_inventory:main", function(flags)
     local offset, size = flags.offset, flags.size
-    if offset==nil then offset = {x=6, y=7} end
-    if size==nil then size = {x=13,y=5} end
+    if offset==nil then offset = {x=5, y=12} end
+    if size==nil then size = {x=me.width, y=me.height} end
     return (
         "bgcolor[#00000000]"..
-        pmb_inventory.get_itemslot_array(offset.x, offset.y, me.width, me.height, 0.3)..
-        "list[current_player;main;"..tostring(offset.x)..","..tostring(offset.y)..     ";"..(me.width)..","..(me.height-1)..";10]"..
-        "list[current_player;main;"..tostring(offset.x)..","..tostring(0.3+offset.y+me.height-1)..";"..(me.width)..","..(1)..";]"..
+        pmb_inventory.get_itemslot_array(offset.x, offset.y - me.height, me.width, me.height, 0.3)..
+        "list[current_player;main;"..tostring(offset.x)..","..tostring(offset.y - me.height)..     ";"..(me.width)..","..(me.height-1)..";10]"..
+        "list[current_player;main;"..tostring(offset.x)..","..tostring(0.3+offset.y-1)..";"..(me.width)..","..(1)..";]"..
         "listcolors[#66504f00;#554a6440]"..
-        pmb_inventory.player.get_armor({x=offset.x+10.3,y=offset.y+0})..
-        pmb_inventory.player.get_accessories({x=offset.x+11.3,y=offset.y+0})..
-        "background["..(offset.x-0.5)..","..(offset.y-0.5)..";"..(size.x)..","..(size.y)..";pmb_inv_bg.png^[opacity:200]"
+        pmb_inventory.player.get_armor({x=offset.x+10.3,y=offset.y-me.height})..
+        pmb_inventory.player.get_accessories({x=offset.x+11.3,y=offset.y-me.height})..
+        "background["..(offset.x-0.5)..","..(offset.y-0.5 - me.height)..";"..(size.x+3.5)..","..(size.y+1)..";pmb_inv_bg.png^[opacity:200]"
     )
 end)
 
@@ -62,7 +62,8 @@ pmb_inventory.register_formspec_process("crafting", "pmb_inventory:main", functi
 end)
 
 local function get_formspec(offset, size)
-    return pmb_inventory.get_formspec_of_type("inventory", {offset=offset, size=size})
+    return pmb_inventory.get_formspec_of_type("inventory", {offset=offset, size=size}),
+        (size or {x=me.width, y=me.height})
 end
 pmb_inventory.player.get_formspec = get_formspec
 
@@ -93,7 +94,7 @@ local function get_craft_menu(player, method)
     return (
         "size[24.00,12.0]"..
         pmb_inventory.get_formspec_of_type("crafting", {player=player, method=method}) ..
-        pmb_inventory.get_formspec_of_type("inventory", {offset={x=6, y=7}, size=nil})
+        pmb_inventory.get_formspec_of_type("inventory", {offset={x=5, y=12}, size={x=me.width, y=me.height}})
     )
 end
 pmb_inventory.player.get_craft_menu = get_craft_menu

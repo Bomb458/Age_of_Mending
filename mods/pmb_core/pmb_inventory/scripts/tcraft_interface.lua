@@ -8,9 +8,9 @@ end
 
 
 local scroll_start_y = 3 -- base offset
-local recipes_per_row = 2
-local recipe_spacing_y = 1.2 -- extra dist per row
-local recipe_spacing_x = 1.1 -- extra dist per column
+local recipes_per_row = 3
+local recipe_spacing_y = 1.3 -- extra dist per row
+local recipe_spacing_x = 1.0 -- extra dist per column
 local scroll_per_formspec_unit = 11.626 * recipe_spacing_y -- magic number
 local scroll_per_index = scroll_per_formspec_unit / recipes_per_row
 
@@ -21,7 +21,6 @@ minetest.register_globalstep(function(dtime)
             pl[player].stash[k].time = methodstash.time - dtime
         end
     end
-    recipes_per_row = math.random(1,4)
 end)
 
 local function index_to_pos(c)
@@ -73,11 +72,11 @@ function pmb_inventory.tcraft_get_formspec(player, method)
     if not pl[player] then pl[player] = {scroll = 0, stash = {}, craftable = {}} end
 
     if not pl[player].stash[method] then
-        pl[player].stash[method] = {time = 1}
+        pl[player].stash[method] = {time = 0.5}
     elseif pl[player].stash[method].time > 0 and pl[player].stash[method].last_formspec ~= nil then
         return pl[player].stash[method].last_formspec
     else
-        pl[player].stash[method].time = 2
+        pl[player].stash[method].time = 0.5
     end
 
     local scroll = pl[player].scroll
@@ -98,18 +97,18 @@ function pmb_inventory.tcraft_get_formspec(player, method)
 
     -- so that the scroll doesn't affect the formspec refresh
     -- TODO: stop doing hacky stuff like this
-    scroll = leftpad(tostring(scroll), 6, " ")
+    scroll = leftpad(tostring(scroll), 12, " ")
     local maxscroll = (#craftable) * (scroll_per_index)
     -- minetest.log(scroll)
 
-    local scrollcontwidth = ((recipes_per_row+1) * (recipe_spacing_x))
+    local scrollcontwidth = (craft_index_to_fsu_x(recipes_per_row)) + 2.3
     local scrollcontx = 0
 
     fs = fs ..
     "background9["..p(scrollcontx-0.5, 0.2)..";"..tostring(scrollcontwidth-1)..","..tostring(11.17)..";pmb_tcraft_panel.png;false;28]"..
     "scrollbaroptions[arrows=hide;smallstep=30;thumbsize=100;max="..tostring(maxscroll).."]"..
     "scrollbar["..p(scrollcontx - 1.04, 0.5)..";0.45,10.5;vertical;tcraft_scroll;"..tostring(scroll).."]"..
-    "scroll_container["..p(scrollcontx, 1)..";"..tostring(scrollcontwidth)..",12;tcraft_scroll;vertical;0.1]"..
+    "scroll_container["..p(scrollcontx, 1)..";"..tostring(scrollcontwidth+recipe_spacing_x)..",12;tcraft_scroll;vertical;0.1]"..
     "style_type[item_image_button;bgcolor=#ffffff]"..
     "style_type[item_image_button;bgcolor=#ffffff;textcolor=#8c3f5d;border=false;bgcolor_pressed=#cccccc;bgcolor_hovered=#dddddd]"
 
@@ -123,14 +122,14 @@ function pmb_inventory.tcraft_get_formspec(player, method)
     end
 
     -- visual for recipe ingredients
-    fs = fs .. "style_type[item_image_button;bgimg=blank.png;bgimg_hovered=blank.png;font_size=-1]"
+    fs = fs .. "style_type[item_image_button;bgimg=blank.png;bgimg_hovered=blank.png;font_size=-3]"
     local id = 0
     for k, recipe in ipairs(craftable) do
-        local l = -0.1
+        local l = -0.2
         for name, count in pairs(recipe.items) do
-            fs = fs .. "item_image_button["..tostring(l + craft_index_to_fsu_x(k))..","..tostring(0.8 + craft_index_to_fsu_y(k))..";0.5,0.5;"
+            fs = fs .. "item_image_button["..tostring(l + craft_index_to_fsu_x(k))..","..tostring(0.75 + craft_index_to_fsu_y(k))..";0.5,0.5;"
             ..name..(count > 1 and " " or "")..tostring(count > 1 and count or "")..";tcinf_"..tostring(id).."; ]"
-            l = l + 0.3
+            l = l + 0.25
             id = id + 1
         end
     end
@@ -139,7 +138,7 @@ function pmb_inventory.tcraft_get_formspec(player, method)
     fs = fs .. "style_type[image_button;bgimg=pmb_tcraft_x10.png;bgimg_hovered=pmb_tcraft_x10_hover.png]"
     fs = fs .. "style_type[image_button;border=false]"
     for k, recipe in ipairs(craftable) do
-        local dims = tostring(-0.2 + craft_index_to_fsu_x(k))..","..tostring(0.6 + craft_index_to_fsu_y(k))..";0.4,0.4;"
+        local dims = tostring(-0.2 + craft_index_to_fsu_x(k))..","..tostring(0.5 + craft_index_to_fsu_y(k))..";0.4,0.4;"
 
         fs = fs .. "image_button["..dims.."blank.png;".."tcraftid_"..tostring(recipe.uid).."_10".."; ]"
     end

@@ -2,7 +2,7 @@
 
 player_init.inventory = {
   width = 10,
-  height = 4,
+  height = 5,
 }
 player_init.inventory.size = player_init.inventory.width * player_init.inventory.height
 

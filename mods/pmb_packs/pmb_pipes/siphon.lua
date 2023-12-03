@@ -73,15 +73,16 @@ local function fix_formspec(pos)
     local inv = meta:get_inventory()
     inv:set_size("filter", 5)
     inv:set_size("main", 1)
+    local fs, size = pmb_inventory.player.get_formspec(nil)
+    local y = 12-size.y-2
     meta:set_string("formspec",
         "size[24.00,12.0]"..
-        "image[11.2,4;2,1;pmb_pipes_text_filter.png]"..
-        ((pmb_inventory and pmb_inventory.get_itemslot_array(9.5, 5, 5, 1)) or "")..
-        "list[context;filter;9.5,5;5,1;]"..
-        ((pmb_inventory and pmb_inventory.get_itemslot_array(11.5, 3, 1, 1)) or "")..
-        "list[context;main;11.5,3;1,1;]"..
-        pmb_inventory.player.get_formspec(nil)..
-        pmb_inventory.player.get_formspec(nil)
+        "image[10.2,"..tostring(y-1)..";2,1;pmb_pipes_text_filter.png]"..
+        ((pmb_inventory and pmb_inventory.get_itemslot_array(8.5, y, 5, 1)) or "")..
+        "list[context;filter;8.5,"..tostring(y)..";5,1;]"..
+        ((pmb_inventory and pmb_inventory.get_itemslot_array(10.5, y-2, 1, 1)) or "")..
+        "list[context;main;10.5,"..tostring(y-2)..";1,1;]"..
+        fs
     )
     meta:set_string("infotext", "Siphon");
 end
