@@ -47,6 +47,7 @@ end
 
 -- check things you think you can craft to make sure you still can craft them
 local function player_has_items(player, items)
+    if minetest.is_creative_enabled(player:get_player_name()) then return true end
     local has = pl[player].item_quantity
     for name, count in pairs(items) do
         if (not has[name]) or has[name] < count then
