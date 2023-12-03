@@ -6,6 +6,14 @@ local function p(x,y)
     return tostring(x+_offset.x) .. "," .. tostring(y + _offset.y)
 end
 
+
+local scroll_start_y = 3 -- base offset
+local recipes_per_row = 2
+local recipe_spacing_y = 1.2 -- extra dist per row
+local recipe_spacing_x = 1.1 -- extra dist per column
+local scroll_per_formspec_unit = 11.626 * recipe_spacing_y -- magic number
+local scroll_per_index = scroll_per_formspec_unit / recipes_per_row
+
 minetest.register_globalstep(function(dtime)
     for i, player in ipairs(minetest.get_connected_players()) do
         if not pl[player] then pl[player] = {scroll = 0, stash = {}} end
@@ -13,6 +21,7 @@ minetest.register_globalstep(function(dtime)
             pl[player].stash[k].time = methodstash.time - dtime
         end
     end
+    recipes_per_row = math.random(1,4)
 end)
 
 local function index_to_pos(c)
@@ -22,13 +31,6 @@ end
 local function index_to_recipe_uid(player, method, index)
     return ((pl[player].craftable[method] or {})[index] or {}).uid
 end
-
-local scroll_start_y = 3 -- base offset
-local recipes_per_row = 2
-local recipe_spacing_y = 0.2 -- extra dist per row
-local recipe_spacing_x = 0.7 -- extra dist per column
-local scroll_per_formspec_unit = 11.626 + recipe_spacing_y -- magic number
-local scroll_per_index = scroll_per_formspec_unit / recipes_per_row
 
 local function scroll_position_to_index(scroll)
     return (scroll - scroll_start_y) / scroll_per_index + 5.3
@@ -57,12 +59,12 @@ end
 
 local function craft_index_to_fsu_y(k)
     return (
-        math.floor((k-1) / recipes_per_row) * (1 + recipe_spacing_y)
+        math.floor((k-1) / recipes_per_row) * (recipe_spacing_y)
     )
 end
 local function craft_index_to_fsu_x(k)
     return (
-        ((k-1) % recipes_per_row) * (1 + recipe_spacing_x)
+        ((k-1) % recipes_per_row) * (recipe_spacing_x) - 0.1
     )
 end
 
@@ -100,19 +102,13 @@ function pmb_inventory.tcraft_get_formspec(player, method)
     local maxscroll = (#craftable) * (scroll_per_index)
     -- minetest.log(scroll)
 
-    local scrollcontwidth = (recipes_per_row * (1 + recipe_spacing_x)) + 0.5
-    local scrollcontx = 2 - ((scrollcontwidth + 0.5) / 2)
-
-
-    if true then
-        fs = fs ..
-        "background9["..p(scrollcontx-0.5, 0.2)..";"..tostring(scrollcontwidth-0.5)..","..tostring(11.17)..";pmb_tcraft_panel.png;false;28]"
-    end
+    local scrollcontwidth = ((recipes_per_row+1) * (recipe_spacing_x))
+    local scrollcontx = 0
 
     fs = fs ..
-    -- "image["..p(0.25,0.15)..";1.425,12.25;pmb_tcraft_panel.png]"..
+    "background9["..p(scrollcontx-0.5, 0.2)..";"..tostring(scrollcontwidth-1)..","..tostring(11.17)..";pmb_tcraft_panel.png;false;28]"..
     "scrollbaroptions[arrows=hide;smallstep=30;thumbsize=100;max="..tostring(maxscroll).."]"..
-    "scrollbar["..p(scrollcontx - 1, 0.5)..";0.45,11;vertical;tcraft_scroll;"..tostring(scroll).."]"..
+    "scrollbar["..p(scrollcontx - 1.04, 0.5)..";0.45,10.5;vertical;tcraft_scroll;"..tostring(scroll).."]"..
     "scroll_container["..p(scrollcontx, 1)..";"..tostring(scrollcontwidth)..",12;tcraft_scroll;vertical;0.1]"..
     "style_type[item_image_button;bgcolor=#ffffff]"..
     "style_type[item_image_button;bgcolor=#ffffff;textcolor=#8c3f5d;border=false;bgcolor_pressed=#cccccc;bgcolor_hovered=#dddddd]"
