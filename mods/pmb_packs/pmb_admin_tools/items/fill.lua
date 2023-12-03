@@ -128,7 +128,7 @@ minetest.register_tool("pmb_admin_tools:fill", {
         })
         if not pl[player] then pl[player] = get_shell() end
         pl[player].node = table.copy(minetest.get_node(pointed_thing.under))
-        minetest.log(minetest.get_node(pointed_thing.under).name)
+        minetest.chat_send_player(player:get_player_name(), minetest.get_node(pointed_thing.under).name)
     end,
     on_secondary_use = function(itemstack, player)
         minetest.sound_play(("pmb_admin_tools_click"), {
@@ -140,11 +140,11 @@ minetest.register_tool("pmb_admin_tools:fill", {
         local pt = get_pointed_thing(player, nil, true)
         if pt then
             pl[player].node = table.copy(minetest.get_node(pt.under))
-            minetest.log(pl[player].node.name)
+            minetest.chat_send_player(player:get_player_name(), "[fill tool] selection set to "..minetest.colorize("#f0f", pl[player].node.name))
             return itemstack
         end
         pl[player].node = {name="air"}
-        minetest.log("air")
+        minetest.chat_send_player(player:get_player_name(),"[fill tool] selection set to "..minetest.colorize("#63f", "air"))
         return itemstack
     end,
 })

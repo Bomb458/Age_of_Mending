@@ -66,7 +66,7 @@ minetest.register_tool("pmb_wrench:wrench", {
     range = 6,
     -- liquids_pointable = true,
     on_use = function (itemstack, player, pointed_thing)
-        if not pl[player] then pl[player] = pmb_wrench.get_shell() end
+        if not pl[player] then pl[player] = pmb_wrench.get_shell(player) end
         local pi = player_info and player_info.get(player)
         minetest.sound_play(("pmb_wrench_plip"), {
             gain = 0.1,
@@ -94,12 +94,13 @@ minetest.register_tool("pmb_wrench:wrench", {
             pitch = 0.8,
             object = player,
         })
-        if not pl[player] then pl[player] = pmb_wrench.get_shell() end
+        if not pl[player] then pl[player] = pmb_wrench.get_shell(player) end
         pl[player].node = table.copy(minetest.get_node(pointed_thing.under))
         update_hud(player)
         pl[player].build_list = nil
         pl[player].build_index = nil
-        minetest.chat_send_player(player:get_player_name(), "[wrench-info] Wrench set to " .. (minetest.get_node(pointed_thing.under).name or ""))
+        minetest.chat_send_player(player:get_player_name(),
+            "[wrench-info] Wrench set to " .. minetest.colorize("#4ff", minetest.get_node(pointed_thing.under).name or "air"))
     end,
     on_secondary_use = function(itemstack, player)
         minetest.sound_play(("pmb_wrench_plip"), {
@@ -107,22 +108,25 @@ minetest.register_tool("pmb_wrench:wrench", {
             pitch = 0.8,
             object = player,
         })
-        if not pl[player] then pl[player] = pmb_wrench.get_shell() end
+        if not pl[player] then pl[player] = pmb_wrench.get_shell(player) end
         local pt = pmb_wrench.get_pointed_thing(player, nil, true)
         if pt then
             pl[player].node = table.copy(minetest.get_node(pt.under))
-            minetest.chat_send_player(player:get_player_name(), "[wrench-info] Wrench set to " .. (pl[player].node.name or ""))
+            minetest.chat_send_player(player:get_player_name(),
+            "[wrench-info] Wrench set to " .. minetest.colorize("#4ff", pl[player].node.name or "air"))
             return itemstack
         end
         pl[player].node = {name="air"}
         update_hud(player)
-        minetest.chat_send_player(player:get_player_name(), "[wrench-info] Wrench set to nothing")
+        minetest.chat_send_player(player:get_player_name(),
+        "[wrench-info] Wrench set to "..minetest.colorize("#e6f", "air"))
         return itemstack
     end,
 })
 
 local function do_building(player, dtime, itemstack)
     while pl[player].build_list do
+        local creative = pl[player].creative
 
         -- only at start of build, after releasing click
         if not pl[player].build_index then
@@ -138,7 +142,7 @@ local function do_building(player, dtime, itemstack)
 
         -- only place nodes every n seconds
         pl[player]._timer = (pl[player]._timer or 0) - dtime
-        if pl[player]._timer > 0 then break end
+        if (not creative) and pl[player]._timer > 0 then break end
         pl[player]._timer = 0.1
 
         pl[player].build_index = (pl[player].build_index or 0) + 1
@@ -154,7 +158,7 @@ local function do_building(player, dtime, itemstack)
 
         -- check they actually have the items
         local inv = player:get_inventory()
-        if not (inv:contains_item("main", ItemStack(pl[player].node.name))) then
+        if (not creative) and not (inv:contains_item("main", ItemStack(pl[player].node.name))) then
             minetest.sound_play(("pmb_not_allowed"), {
                 gain = 0.4,
                 pitch = 0.95,
@@ -168,24 +172,26 @@ local function do_building(player, dtime, itemstack)
         -- don't overwrite existing nodes, but you are allowed to dig buildable_to nodes
         local node = minetest.get_node(build_pos)
         local nd = minetest.registered_nodes[node.name]
-        if not (nd and nd.buildable_to) then
+        if (not creative) and not (nd and nd.buildable_to) then
             break
         end
 
         -- go through inventory and subtract an item
-        local found_item = false
-        for i=0, inv:get_size("main") do
-            local stack = inv:get_stack("main", i)
-            if stack:get_name() == pl[player].node.name then
-                stack:take_item(1)
-                inv:set_stack("main", i, stack)
-                found_item = true
-                break
+        local found_item = creative
+        if not found_item then
+            for i=0, inv:get_size("main") do
+                local stack = inv:get_stack("main", i)
+                if stack:get_name() == pl[player].node.name then
+                    stack:take_item(1)
+                    inv:set_stack("main", i, stack)
+                    found_item = true
+                    break
+                end
             end
         end
 
         if found_item then
-            if node.name ~= "air" then
+            if (not creative) and (node.name ~= "air") then
                 minetest.dig_node(build_pos)
             end
             -- actually place the node
@@ -205,7 +211,9 @@ local function do_building(player, dtime, itemstack)
             pl[player].build_index = nil
         end
 
-        break
+        if not creative then
+            break
+        end
     end
 end
 
@@ -216,8 +224,9 @@ end
 pmb_util.register_on_wield({
     name = "pmb_wrench:wrench",
     on_step = function(player, dtime, itemstack)
-        if not pl[player] then pl[player] = pmb_wrench.get_shell() return end
+        if not pl[player] then pl[player] = pmb_wrench.get_shell(player) return end
         if pl[player].pos1 then
+            local creative = pl[player].creative
             local eyepos = pmb_wrench.get_eyepos(player)
             local pointed_thing = pmb_wrench.get_pointed_thing(player, eyepos)
             local pi = player_info and player_info.get(player)
@@ -232,7 +241,7 @@ pmb_util.register_on_wield({
 
             -- make sure you're not able to make giant server-crashing cubes:
             local dist = squaredist(pl[player].pos1, pl[player].pos2)
-            if dist > 16*16 then
+            if (not creative) and dist > 16*16 then
                 local dir = vector.direction(pl[player].pos1, pl[player].pos2)
                 pl[player].pos2 = vector.add(vector.multiply(dir, 16), pl[player].pos1)
             end
@@ -248,13 +257,13 @@ pmb_util.register_on_wield({
                 pl[player].pos1, pl[player].pos2 = pmb_wrench.sort_positions(pl[player].pos1, pl[player].pos2)
                 local nodelist = pmb_wrench.all_nodes_in(pl[player].pos1, pl[player].pos2)
                 -- set the list of node positions to place at
-                pl[player].build_list = (pl[player].node.name ~= "air") and nodelist
+                pl[player].build_list = (pl[player].node.name ~= "air" or creative) and nodelist
                 pl[player].pos1, pl[player].pos2 = nil, nil
                 pmb_wrench.remove_all_ents(player)
 
                 -- if they already have no items for this, just don't bother
                 local inv = player:get_inventory()
-                if not (inv:contains_item("main", ItemStack(pl[player].node.name))) then
+                if (not creative) and not (inv:contains_item("main", ItemStack(pl[player].node.name))) then
                     minetest.sound_play(("pmb_not_allowed"), {
                         gain = 0.4,
                         pitch = 0.95,
@@ -271,7 +280,7 @@ pmb_util.register_on_wield({
         do_building(player, dtime, itemstack)
     end,
     on_change_to_item = function(player, tostack)
-        if not pl[player] then pl[player] = pmb_wrench.get_shell() end
+        if not pl[player] then pl[player] = pmb_wrench.get_shell(player) end
         update_hud(player)
     end,
     on_change_from_item = function(player)
@@ -294,9 +303,11 @@ pmb_util.register_on_wield({
     end,
 })
 
-pmb_tcraft.register_craft({
-    output = "pmb_wrench:wrench",
-    items = {
-        ["pmb_items:iron_bar"] = 10,
-    },
-})
+if minetest.get_modpath("pmb_tcraft") then
+    pmb_tcraft.register_craft({
+        output = "pmb_wrench:wrench",
+        items = {
+            ["pmb_items:iron_bar"] = 10,
+        },
+    })
+end

@@ -29,16 +29,17 @@ end
 
 function pmb_wrench.get_eyepos(player)
     local eyepos = vector.add(player:get_pos(), vector.multiply(player:get_eye_offset(), 0.1))
-    eyepos.y = eyepos.y + 1.6
+    eyepos.y = eyepos.y + player:get_properties().eye_height
     return eyepos
 end
 
-function pmb_wrench.get_shell()
+function pmb_wrench.get_shell(player)
     return {
         name = "",
         node = {name="air"},
         build_list = nil,
         ent = {},
+        creative = (player and minetest.is_creative_enabled(player:get_player_name()) or false)
     }
 end
 
