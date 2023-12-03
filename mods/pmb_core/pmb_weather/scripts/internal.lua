@@ -192,6 +192,13 @@ local function do_player_weather(player, dtime)
     if pli.weather_override then return end
 
     local biome = minetest.get_biome_name((minetest.get_biome_data(player:get_pos()) or {}).biome)
+
+    -- if this is an _OCEAN auto biome, just use the normal one for weather
+    local l = string.len(biome)
+    if string.sub(biome, l-5, l) == "_OCEAN" then
+        biome = string.sub(biome, 0, l-6)
+    end
+
     local biome_weather_name = wbiome[biome]
     local new_weatherdef = regw[biome_weather_name or "none"]
     local old_weatherdef = regw[pli.weather]
@@ -272,7 +279,7 @@ function pmb_weather.set_weather(weather_name)
     propagate_biomes()
 end
 
--- NOT IMPLEMENTED
+--
 function pmb_weather.get_random_weather()
     local threshold = math.random(chance_total)
     local cur = 0
@@ -390,7 +397,10 @@ pmb_weather.register_weather("clear", {
 local function get_biomes()
     -- local ret = ""
     for name, def in pairs(minetest.registered_biomes) do
-        wbiome[name] = {}
+        local l = string.len(name)
+        if string.sub(name, l-6, l) ~= "_OCEAN" then
+            wbiome[name] = {}
+        end
         -- ret = ret..name.."\n"
     end
     -- error(ret)
