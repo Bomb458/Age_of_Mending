@@ -22,12 +22,13 @@ end
 
 me.p = {}
 
+-- inventory sizes
 me.width = 10
 me.height = 4
 
-local o_ = {x=6, y=7}
-local function p(x,y)
-    return tostring(x+o_.x) .. "," .. tostring(y + o_.y)
+function pmb_inventory.player.set_size(width, height)
+    me.width = width
+    me.height = height
 end
 
 function pmb_inventory.player.init_hotbar(player)
@@ -38,12 +39,9 @@ function pmb_inventory.player.init_hotbar(player)
     me.p[player] = {}
 end
 
-function pmb_inventory.player.set_size(width, height)
-    me.width = width
-    me.height = height
-end
 
-local function get_formspec(offset, size)
+pmb_inventory.register_formspec_process("inventory", "pmb_inventory:main", function(flags)
+    local offset, size = flags.offset, flags.size
     if offset==nil then offset = {x=6, y=7} end
     if size==nil then size = {x=13,y=5} end
     return (
@@ -56,6 +54,15 @@ local function get_formspec(offset, size)
         pmb_inventory.player.get_accessories({x=offset.x+11.3,y=offset.y+0})..
         "background["..(offset.x-0.5)..","..(offset.y-0.5)..";"..(size.x)..","..(size.y)..";pmb_inv_bg.png^[opacity:200]"
     )
+end)
+
+pmb_inventory.register_formspec_process("crafting", "pmb_inventory:main", function(flags)
+    local crafting_disabled = (minetest.get_modpath("pmb_gamemodes")) and not pmb_gamemodes.player_has_tag(flags.player, "crafting")
+    return ((crafting_disabled and "") or pmb_inventory.tcraft_get_formspec(flags.player, flags.method))
+end)
+
+local function get_formspec(offset, size)
+    return pmb_inventory.get_formspec_of_type("inventory", {offset=offset, size=size})
 end
 pmb_inventory.player.get_formspec = get_formspec
 
@@ -74,23 +81,23 @@ function pmb_inventory.player.get_accessories(o)
     return (
         pmb_inventory.get_itemslot_array(o.x, o.y, 1, 1)..
         "list[current_player;accessories;"..(o.x)..","..(o.y)..";1,1;]"..
-        -- "list[current_player;accessories;"..(o.x+1)..","..(o.y + 0)..";1,4;]"..
         "image["..(o.x)..","..(o.y+0)..";1,1;pmb_inv_backpack.png^[colorize:#33333344:255]"
-        -- "image["..(o.x)..","..(o.y+0)..";1,1;pmb_inv_ring.png^[colorize:#33333344:255]".. -- left out for now since there probably won't even be items for this
+        -- left out for now since there probably won't even be items for this
+        -- "image["..(o.x)..","..(o.y+3)..";1,1;pmb_inv_necklace.png^[colorize:#33333344:255]"..
         -- "image["..(o.x)..","..(o.y+1)..";1,1;pmb_inv_ring.png^[colorize:#33333344:255]"..
-        -- "image["..(o.x)..","..(o.y+2)..";1,1;pmb_inv_necklace.png^[colorize:#33333344:255]"
+        -- "image["..(o.x)..","..(o.y+2)..";1,1;pmb_inv_ring.png^[colorize:#33333344:255]"
     )
 end
 
 local function get_craft_menu(player, method)
-    local crafting_disabled = (minetest.get_modpath("pmb_gamemodes")) and not pmb_gamemodes.player_has_tag(player, "crafting")
     return (
         "size[24.00,12.0]"..
-        ((crafting_disabled and "") or pmb_inventory.tcraft_get_formspec(player, method))..
-        pmb_inventory.player.get_formspec({x=o_.x+0,y=o_.y+-0.0}))
+        pmb_inventory.get_formspec_of_type("crafting", {player=player, method=method}) ..
+        pmb_inventory.get_formspec_of_type("inventory", {offset={x=6, y=7}, size=nil})
+    )
 end
-
 pmb_inventory.player.get_craft_menu = get_craft_menu
+
 
 local pl = {}
 local _t = 0.1
@@ -123,25 +130,6 @@ minetest.register_on_joinplayer(function(player, last_login)
 end)
 
 
--- represents the inventory WITH the crafting menu
-function pmb_inventory.player.set_craft_menu_builder(funcref)
-    pmb_inventory.player.get_craft_menu = funcref
-end
--- represents the inventory WITH the crafting menu
-function pmb_inventory.player.unset_craft_menu_builder(funcref)
-    pmb_inventory.player.get_craft_menu = get_craft_menu
-end
-
--- represents the inventory without the crafting menu
-function pmb_inventory.player.set_inventory_menu_builder(funcref)
-    pmb_inventory.player.get_formspec = funcref
-end
--- represents the inventory without the crafting menu
-function pmb_inventory.player.unset_inventory_menu_builder(funcref)
-    pmb_inventory.player.get_formspec = get_formspec
-end
-
-
 pmb_inventory.player.inventory_slot_groups = {}
 
 function pmb_inventory.player.bind_group_to_inventory_slot(group, listname, listindex)
@@ -155,6 +143,9 @@ pmb_inventory.player.bind_group_to_inventory_slot("armor_torso", "armor", 2)
 pmb_inventory.player.bind_group_to_inventory_slot("armor_legs", "armor", 3)
 pmb_inventory.player.bind_group_to_inventory_slot("armor_boots", "armor", 4)
 pmb_inventory.player.bind_group_to_inventory_slot("accessory", "accessories", 1)
+pmb_inventory.player.bind_group_to_inventory_slot("necklace", "accessories", 2)
+pmb_inventory.player.bind_group_to_inventory_slot("ring", "accessories", 3)
+pmb_inventory.player.bind_group_to_inventory_slot("ring", "accessories", 4)
 
 
 local function fix_bad_inventory_action_args(player, action, inventory, inventory_info)
