@@ -44,7 +44,7 @@ end
 
 local function leftpad(str, len, char)
     if string.len(str) >= len then return str end
-    local t = {} -- setting index on lua table fills the rest with nil
+    local t = {}
     for i = 1, len - string.len(str) do
         t[#t+1] = char
     end
