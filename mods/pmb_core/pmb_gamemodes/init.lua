@@ -263,6 +263,7 @@ minetest.register_on_leaveplayer(function(player, timed_out)
 end)
 
 function pmb_gamemodes.player_has_tag(player, tag)
+    if not player then return false end
     local name = player:get_player_name()
     check_player(name)
     local gm = pl[name].gamemode
