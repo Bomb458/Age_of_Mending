@@ -122,14 +122,27 @@ function pmb_inventory.tcraft_get_formspec(player, method)
     end
 
     -- visual for recipe ingredients
-    fs = fs .. "style_type[item_image_button;bgimg=blank.png;bgimg_hovered=blank.png;font_size=-3]"
+    fs = fs .. "style_type[item_image_button;"..
+            "bgimg=pmb_tcraft_circle.png^[colorize:#663344:255;"..
+    "bgimg_hovered=pmb_tcraft_circle.png^[colorize:#663344:255;textcolor=#fff;font=bold]"
+    fs = fs .. "style_type[label;font_size=*0.75;textcolor=#fff;font=normal]"
     local id = 0
     for k, recipe in ipairs(craftable) do
         local l = -0.2
         for name, count in pairs(recipe.items) do
-            fs = fs .. "item_image_button["..tostring(l + craft_index_to_fsu_x(k))..","..tostring(0.75 + craft_index_to_fsu_y(k))..";0.5,0.5;"
-            ..name..(count > 1 and " " or "")..tostring(count > 1 and count or "")..";tcinf_"..tostring(id).."; ]"
-            l = l + 0.25
+            -- item_image_button[<X>,<Y>;<W>,<H>;<item name>;<name>;<label>]
+            fs = fs .. "item_image_button["..
+            tostring(l + craft_index_to_fsu_x(k))..","..
+            tostring(0.75 + craft_index_to_fsu_y(k))..";0.5,0.5;"..
+            name..";tcinf_"..tostring(id).. "; "..--tostring(count > 1 and count or "")..
+            "]"
+
+            fs = fs .. "label["..
+            tostring(l + 0.1 + craft_index_to_fsu_x(k))..","..
+            tostring(0.8 + craft_index_to_fsu_y(k))..";"..
+            tostring(tostring(count > 1 and count or "")).."]"
+
+            l = l + 0.28
             id = id + 1
         end
     end
