@@ -298,13 +298,13 @@ function pmb_entity_api.run_from(self, from_pos, flag)
     if not self._pmb_to_pos then
         local pos = self.object:get_pos()
         local dir = vector.normalize(vector.subtract(from_pos, pos))
-        pos = vector.add(pos, vector.multiply(dir, -(flag.distance or 10)))
+        pos = vector.add(pos, vector.multiply(dir, -(flag.distance or 20)))
 
         local ground = pmb_entity_api.find_ground_at(pos, 10) or pos
 
         local node = minetest.get_node(ground)
         if (not flag.allow_liquids) and (minetest.get_item_group(node.name, "liquid") ~= 0) then
-            pos = vector.add(pos, vector.multiply(dir, (flag.distance or 10)))
+            pos = vector.add(pos, vector.multiply(dir, (flag.distance or 20)))
             ground = pmb_entity_api.find_ground_at(pos, 10) or pos
         end
 
@@ -365,18 +365,15 @@ function pmb_entity_api.punch_in_radius(self, interval, radius, flag)
     local pos = self.object:get_pos()
     for i, object in pairs(minetest.get_objects_inside_radius(pos, radius)) do
         if pmb_entity_api.is_valid_target(self, object, (flag.targets or self._pmb_hostile), flag.get_all) then
-            local dist = pmb_entity_api.get_target_dist(self)
-            if dist and dist < 2 then
-                object:punch(self.object, 1.0, {
-                    full_punch_interval = 1.0,
-                    damage_groups = flag.damage_groups or self._pmb_damage_groups or {
-                        pierce=1,
-                        slash=1,
-                        blunt=1,
-                    }
-                }, nil)
-                self._pmb_since_attack = 0
-            end
+            object:punch(self.object, 1.0, {
+                full_punch_interval = 1.0,
+                damage_groups = flag.damage_groups or self._pmb_damage_groups or {
+                    pierce=1,
+                    slash=1,
+                    blunt=1,
+                }
+            }, nil)
+            self._pmb_since_attack = 0
         end
     end
 end

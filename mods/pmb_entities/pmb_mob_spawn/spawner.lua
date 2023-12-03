@@ -2,6 +2,18 @@
 
 local me = pmb_mob_spawn
 
+local function debug_particle(pos, color, time)
+    do return end -- for debug purposes
+    minetest.add_particle({
+        size = 8,
+        pos = pos + vector.new(0, math.random(), 0),
+        texture = "white.png^[colorize:"..color..":255",
+        velocity = vector.new(0, math.random(), 0),
+        expirationtime = time,
+        glow = 14,
+    })
+end
+
 function me.mob_spawn_step(dtime)
     -- for each player, find places near them to spawn stuff
 end
@@ -43,11 +55,13 @@ function me.get_spawn_mob(pos, choosefrom)
 
         if mob_reg.can_spawn and not mob_reg.can_spawn(pos, spawn_info) then
             -- minetest.log(minetest.colorize("#f0f", dump(mob_name) .. " mob doesn't want to spawn"))
+            debug_particle(pos, "#f02", 15)
             goto continue
         end
 
         if true then
             -- minetest.log(minetest.colorize("#0f5", dump(mob_name)))
+            debug_particle(pos, "#0f2", 15)
             return mob_name
         end
 
@@ -94,18 +108,6 @@ function me.recalculate_cap()
     end
 end
 
-local function debug_particle(pos, color, time)
-    do return end -- for debug purposes
-    minetest.add_particle({
-        size = 8,
-        pos = pos,
-        texture = "white.png^[colorize:"..color..":255",
-        velocity = vector.new(0, 0, 0),
-        expirationtime = time,
-        glow = 14,
-    })
-end
-
 -- try to spawn a random mob at a location
 function me.spawn_mob_at(pos)
     local mob_name = me.get_spawn_mob(pos)
@@ -114,7 +116,7 @@ function me.spawn_mob_at(pos)
         debug_particle(pos, "#ff00ff50", 15)
         return false
     else
-        debug_particle(pos, "#ff0", 30)
+        debug_particle(pos, "#ff0", 15)
         -- minetest.log(minetest.colorize("#ff0", dump(mob_name) .. " :: SUCCESS"))
     end
 
@@ -195,8 +197,8 @@ minetest.register_abm({
     label = "pmb_mob_spawn:main_spawner",
     nodenames = {"air"},
     neighbours = {"group:full_solid"},
-    interval = 15,
-    chance = 3000,
+    interval = 10,
+    chance = 8000,
     action = function(pos, node, active_object_count, active_object_count_wider)
         minetest.after(math.random() * 10, function()
             pmb_util.did_abm("mob spawn")

@@ -552,6 +552,8 @@ if pmb_mob_spawn then
         groups = {"hostile", "nature", "pmb_animals_wolf"},
         biomes = {},
         on_spawn = function(self, pos)
+            self._pmb_scariness = math.random(1,4) / 2
+            minetest.log(self._pmb_scariness)
             for i = 0, (math.random(1,8)) do
                 local spos = vector.offset(
                     pos,
@@ -561,6 +563,10 @@ if pmb_mob_spawn then
                 )
                 local obj = minetest.add_entity(spos, "pmb_animals:wolf")
                 obj:set_yaw(math.random() * math.pi * 2)
+                local ent = obj:get_luaentity()
+                if ent then
+                    ent._pmb_scariness = self._pmb_scariness
+                end
             end
         end,
         can_spawn = function(pos, spawn_info)

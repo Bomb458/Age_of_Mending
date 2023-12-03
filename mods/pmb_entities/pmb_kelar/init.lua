@@ -104,10 +104,16 @@ local kelar = {
         roam = {
             animation = "charge",
             on_state_start = function(self)
+                if math.random() < 0.5 then
+                    local ents = pmb_entity_api.get_objects_of_type(self.object:get_pos(), 80, {"pmb_kelar:kelar"})
+                    local try = ents[math.random(1, #ents)]
+                    if try then
+                        self._pmb_to_pos = try:get_pos()
+                    end
+                end
+                pmb_entity_api.get_path(self)
             end,
             step = function(self, dtime, moveresult)
-                pmb_entity_api.get_wander(self, 700)
-
                 local tmp_vel = self.object:get_velocity()
                 tmp_vel.y = 0
                 if vector.length(tmp_vel) > 0.2 then
@@ -117,7 +123,10 @@ local kelar = {
                 end
 
                 pmb_entity_api.get_target(self, nil, {no_to_pos=false})
-                pmb_entity_api.get_path(self)
+                if (not self._pmb_to_pos) then
+                    pmb_entity_api.get_wander(self, 1)
+                    pmb_entity_api.get_path(self)
+                end
                 pmb_entity_api.do_path(self)
                 pmb_entity_api.check_jump(self, 4)
 
@@ -173,7 +182,7 @@ local kelar = {
                 pmb_entity_api.rotate_to_path(self, dtime*3)
 
                 if pmb_entity_api.has_los_to_object(self, self._pmb_target) then
-                    pmb_entity_api.punch_in_radius(self, 1, 3, {
+                    pmb_entity_api.punch_in_radius(self, 1, 2.5, {
                         damage_groups = {
                             pierce=2,
                             slash=1,
@@ -195,7 +204,7 @@ local kelar = {
                     end
                 end
 
-                if self._pmb_attack_cooldown <= 0 and (dist and dist < 15)
+                if self._pmb_attack_cooldown <= 0 and (dist and dist < 25)
                 and pmb_entity_api.has_los_to_object(self, self._pmb_target) then
                     if dist < 7 and math.random() < 0.5 then
                         self._pmb_attack_cooldown = nil
