@@ -24,7 +24,7 @@ local function index_to_recipe_uid(player, method, index)
 end
 
 local scroll_start_y = 3
-local scroll_per_formspec_unit = 11.65 -- magic number
+local scroll_per_formspec_unit = 11.626 -- magic number
 local function scroll_position_to_index(scroll)
     -- return scroll
     return (scroll - scroll_start_y) / scroll_per_formspec_unit + 5.3
@@ -82,11 +82,12 @@ function pmb_inventory.tcraft_get_formspec(player, method)
     -- so that the scroll doesn't affect the formspec refresh
     -- TODO: stop doing hacky stuff like this
     scroll = leftpad(tostring(scroll), 6, " ")
+    local maxscroll = (#craftable - 9) * (scroll_per_formspec_unit)
     -- minetest.log(scroll)
 
     fs = fs ..
     "image["..p(0.25,0.15)..";1.425,12.25;pmb_tcraft_panel.png]"..
-    "scrollbaroptions[arrows=hide;smallstep=30;thumbsize=100;max=1000]"..
+    "scrollbaroptions[arrows=hide;smallstep=30;thumbsize=100;max="..tostring(maxscroll).."]"..
     "scrollbar["..p(0.0,0.5)..";0.45,10;vertical;tcraft_scroll;"..tostring(scroll).."]"..
     "scroll_container["..p(0.9,1)..";3.81,11.35;tcraft_scroll;vertical;0.1]"..
     "style_type[item_image_button;bgcolor=#ffffff]"..
