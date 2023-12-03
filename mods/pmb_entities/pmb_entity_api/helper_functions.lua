@@ -293,7 +293,6 @@ function pmb_entity_api.apply_gravity(self, dtime, flags)
 end
 
 function pmb_entity_api.run_from(self, from_pos, flag)
-    local ss = os.clock()
     if flag == nil then flag = {} end
     if not self._pmb_to_pos then
         local pos = self.object:get_pos()
@@ -316,7 +315,6 @@ function pmb_entity_api.run_from(self, from_pos, flag)
         pmb_entity_api.get_path(self, pmb_entity_api.min_cost)
         pmb_entity_api.do_path(self)
     end
-    accrue_time(ss)
 end
 
 function pmb_entity_api.get_and_follow_target(self, velocity_factor, flags)

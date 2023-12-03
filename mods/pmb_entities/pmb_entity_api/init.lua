@@ -363,10 +363,6 @@ if true then
     end)
 end
 
-function accrue_time(start_time)
-    _time = _time + (os.clock() - start_time)
-end
-
 function pmb_entity_api.mob_on_step(self, dtime, moveresult)
     local ss = os.clock()
     -- make sure all the timers are set
@@ -418,7 +414,6 @@ function pmb_entity_api.mob_on_step(self, dtime, moveresult)
     -- if self._pmb_gravity == nil then self._pmb_gravity = 9.8 end
     -- if not last_vel then return end
     -- self.object:set_velocity(vector.offset(last_vel, 0, -self._pmb_gravity * dtime, 0))
-    -- accrue_time(ss)
 end
 
 function pmb_entity_api.do_states()
