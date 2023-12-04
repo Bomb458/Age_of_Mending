@@ -13,7 +13,7 @@ end
 function pmb_util.set_fov(player, def)
     if not pl[player].set_fov then pl[player].set_fov = {} end
     local sf = pl[player].set_fov
-    if sf[def.tag] == nil then
+    if (sf[def.tag] == nil) or (sf[def.tag].fov ~= def.fov) then
         sf[def.tag] = def
         local fov = pmb_util.get_product(player)
         player:set_fov(fov, def.is_multiplier, def.transition_time)
