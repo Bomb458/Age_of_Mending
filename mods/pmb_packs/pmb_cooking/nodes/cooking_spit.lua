@@ -33,7 +33,6 @@ local on_cook = function(pos, node, cooked_item)
 
     local below = minetest.get_node(vector.offset(pos, 0, -1, 0))
     if minetest.get_item_group(below.name, "fire") == 0 then
-        minetest.log("no fire")
         return end
 
     if itemstack:get_count() == 0 then

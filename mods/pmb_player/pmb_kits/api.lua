@@ -25,7 +25,6 @@ function pmb_kits.give_kit(player, kitname)
         if stack:get_count() > 0 then
             minetest.add_item(pos, stack)
         end
-        minetest.log("giveb")
     end
 end
 

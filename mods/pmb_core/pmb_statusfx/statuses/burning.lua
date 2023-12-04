@@ -15,7 +15,6 @@ pmb_statusfx.register_status("burning", {
         return false -- true to prevent apply
     end,
     on_remove_player = function(object, count, meta, not_timeout)
-        minetest.log(meta.until_next_effect)
         return false -- true to prevent remove
     end,
     on_step_player = function(object, count, meta, dtime)

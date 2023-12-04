@@ -553,7 +553,6 @@ if pmb_mob_spawn then
         biomes = {},
         on_spawn = function(self, pos)
             self._pmb_scariness = math.random(1,4) / 2
-            minetest.log(self._pmb_scariness)
             for i = 0, (math.random(1,8)) do
                 local spos = vector.offset(
                     pos,

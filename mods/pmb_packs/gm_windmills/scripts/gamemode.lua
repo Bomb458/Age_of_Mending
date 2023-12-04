@@ -227,10 +227,6 @@ function gm_windmills.progress_game_state()
         gm_windmills.until_next_state = 0
     end
 
-    for player, def in pairs(active_players) do
-        minetest.log(gm_windmills.gamestate)
-    end
-
     check_has_players()
 end
 
