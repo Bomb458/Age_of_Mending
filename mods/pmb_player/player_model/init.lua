@@ -181,7 +181,7 @@ minetest.register_on_joinplayer(function(player)
         visual = "mesh",
         visual_size = {x=(player_height_mult-1)*0.5+1, y=player_height_mult},
         damage_texture_modifier = "^[colorize:red:130",
-        zoom_fov = 72.0,
+        zoom_fov = minetest.is_creative_enabled(player:get_player_name()) and 30 or (tonumber(minetest.settings:get("fov")) or 72),
     })
 end)
 
