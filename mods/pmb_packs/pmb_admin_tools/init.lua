@@ -4,3 +4,4 @@ local S = minetest.get_translator(mod_name)
 
 dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "fill.lua")
 dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "teleport_to.lua")
+dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "camera.lua")
