@@ -216,11 +216,11 @@ minetest.register_entity("gm_windmills:rockethead_ENTITY", {
         stepheight = 0,
         hp_max = 1,
         physical = false,
+        glow = 2,
         collisionbox = {
             -csize, -csize, -csize, csize, csize, csize,
         },
     },
-    glow = 2,
     _get_target = function(self)
         local closestobj
         local closestdist = 110
@@ -228,7 +228,7 @@ minetest.register_entity("gm_windmills:rockethead_ENTITY", {
         local near = minetest.get_objects_inside_radius(pos, 100)
         for i, obj in ipairs(near) do
             local ent = obj:get_luaentity()
-            if ent and ent._name == "gm_windmills:windmill_head_ENTITY" then
+            if ent and ent.name == "gm_windmills:windmill_head_ENTITY" then
                 local dist = vector.distance(pos, obj:get_pos())
                 if dist < closestdist then
                     closestobj = obj

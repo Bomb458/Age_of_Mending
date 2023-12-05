@@ -15,11 +15,11 @@ minetest.register_entity("pmb_bow:arrow_ENTITY", {
         stepheight = 0,
         hp_max = 1,
         physical = false,
+        backface_culling = false,
         collisionbox = {
             -csize, -csize/4, -csize, csize, csize/4, csize,
         },
     },
-    backface_culling = false,
     on_step = function(self, dtime)
         self._age = self._age + dtime
         if self._age > 10 then self.object:remove() return end
