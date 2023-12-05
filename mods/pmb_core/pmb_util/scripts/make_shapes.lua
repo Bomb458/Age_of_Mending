@@ -39,7 +39,9 @@ function pmb_util.register_slab(node_name, flags)
     def.paramtype = "light"
     def.paramtype2 = "facedir"
     if flags.drop then def.drop = flags.drop end
-    if flags.offset_textures == true then
+    if flags.tiles then
+        def.tiles = flags.tiles
+    elseif flags.offset_textures == true then
         def.tiles[3] = "[combine:16x16:0,8="..def.tiles[3]
     elseif not flags.no_world_align then
         def.tiles = texture_align_world(def.tiles)
@@ -115,7 +117,9 @@ function pmb_util.register_stair(node_name, flags)
     def.paramtype = "light"
     def.paramtype2 = "facedir"
     if flags.drop then def.drop = flags.drop end
-    if flags.offset_textures == true then
+    if flags.tiles then
+        def.tiles = flags.tiles
+    elseif flags.offset_textures == true then
         def.tiles = (get_stair_textures(def.tiles))
     else
         def.tiles = texture_align_world(def.tiles)
@@ -150,35 +154,37 @@ end
 
 
 
--- local quarter_box = {
---     {-8/16, -8/16,     0,
---       8/16,    0,  8/16},
+-- local beam_box = {
+--      -8/16, -8/16,     0,
+--       8/16,    0,  8/16,
 -- }
-local quarter_box = {
-    {    0, -8/16,     0,
-      8/16,  8/16,  8/16},
+local beam_box = {
+    -2/16,  -8/16,  -8/16,
+     2/16,   0/16,   8/16,
 }
-function pmb_util.register_quarter(node_name, flags)
+function pmb_util.register_beam(node_name, flags)
     if not flags then flags = {} end
     local def = table.copy(minetest.registered_nodes[node_name])
     def.groups = table.copy(def.groups)
-    if not def then error(node_name.." is not a real node! Cannot make a quarter!") end
+    if not def then error(node_name.." is not a real node! Cannot make a beam!") end
     local name = string.split(node_name, ":")[1]
-    def.groups.quarter = 1
-    def.groups["item_"..name.."_quarter"] = 1
+    def.groups.beam = 1
+    def.groups["item_"..name.."_beam"] = 1
     def.groups.full_solid = 0
     for i, group in pairs(flags and flags.remove_groups or {}) do
         if def.groups[group] then
             def.groups[group] = nil
         end
     end
-    def.description = (def.description .. ' quarter')
+    def.description = (def.description .. ' beam')
     if def.groups.fuel then def.groups.fuel = math.floor(def.groups.fuel * 0.25) end
     def.drawtype = "nodebox"
     def.paramtype = "light"
     def.paramtype2 = "facedir"
     if flags.drop then def.drop = flags.drop end
-    if flags.offset_textures == true then
+    if flags.tiles then
+        def.tiles = flags.tiles
+    elseif flags.offset_textures == true then
         def.tiles[3] = {name="[combine:16x16:0,8="..def.tiles[3]}
     else
         def.tiles = texture_align_world(def.tiles)
@@ -186,20 +192,25 @@ function pmb_util.register_quarter(node_name, flags)
     def.use_texture_alpha = "clip"
     def.node_box = {
         type = "fixed",
-        fixed = quarter_box
+        fixed = beam_box
     }
     def.on_place = function(itemstack, placer, pointed_thing)
-        return minetest.rotate_and_place(itemstack, placer, pointed_thing)
+        local pi = player_info.get(placer)
+        if pi and not (pi.ctrl.sneak and pi.ctrl.aux1) then
+            return pmb_util.rotate_and_place_stair(itemstack, placer, pointed_thing, {no_yaw=false})
+        else
+            return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_facedir=nil,})
+        end
     end
     def._full_block = node_name
 
-    minetest.register_node(node_name .. '_quarter', def)
+    minetest.register_node(node_name .. '_beam', def)
 
     if minetest.get_modpath("pmb_tcraft") then
         pmb_tcraft.register_craft({
-            output = node_name..'_quarter'.." ".."16",
+            output = node_name..'_beam'.." ".."8",
             items = {
-                [node_name] = 4,
+                [node_name] = 2,
             }
         })
     end
@@ -231,7 +242,11 @@ function pmb_util.register_post(node_name, flags)
     def.paramtype = "light"
     def.paramtype2 = "facedir"
     if flags.drop then def.drop = flags.drop end
-    def.tiles = texture_align_world(def.tiles)
+    if flags.tiles then
+        def.tiles = flags.tiles
+    elseif not flags.no_world_align then
+        def.tiles = texture_align_world(def.tiles)
+    end
     def.node_box = {
         type = "fixed",
         fixed = post_box
@@ -259,6 +274,7 @@ local shapes = {
     slab = pmb_util.register_slab,
     stair = pmb_util.register_stair,
     post = pmb_util.register_post,
+    beam = pmb_util.register_beam,
 }
 function pmb_util.register_all_shapes(node_name, exclude, flags)
     exclude = exclude or {}
