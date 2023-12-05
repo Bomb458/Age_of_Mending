@@ -7,10 +7,11 @@ local save_path = minetest.get_worldpath()
 local function find_backend()
     local file = io.open(save_path..DIR_DELIM.."world.mt", "r")
     if not file then
-        minetest.chat_send_all("ERROR: CANNOT OPEN world.mt TO CHECK BACKEND. ASSUMING \"sqlite3\".")
+        minetest.log("warning", "CANNOT OPEN world.mt TO CHECK BACKEND. ASSUMING \"sqlite3\".")
         return "sqlite3"
     end
     local content = file:read("*a")
+    file:close()
     content = string.split(content, "\n")
     for i, line in pairs(content) do
         local st = string.split(line, " = ")
