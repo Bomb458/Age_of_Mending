@@ -108,13 +108,31 @@ function me.recalculate_cap()
     end
 end
 
+
+pmb_mob_spawn.registered_spawnrules = {}
+local regspawnrules = pmb_mob_spawn.registered_spawnrules
+function pmb_mob_spawn.register_spawnrule(func)
+    regspawnrules[#regspawnrules+1] = func
+end
+
+-- runs through all spawnrules
+-- returns bool
+function pmb_mob_spawn.is_spawnrules_allowed(pos)
+    for i, func in ipairs(regspawnrules) do
+        if not func(pos) then return false end
+    end
+    return true
+end
+
 -- try to spawn a random mob at a location
+-- returns mob lua ent or nil
 function me.spawn_mob_at(pos)
+    if not pmb_mob_spawn.is_spawnrules_allowed(pos) then return end
     local mob_name = me.get_spawn_mob(pos)
     -- minetest.log("spawn try for " .. dump(mob_name))
     if (not mob_name) or not minetest.registered_entities[mob_name] then
         debug_particle(pos, "#ff00ff50", 15)
-        return false
+        return
     else
         debug_particle(pos, "#ff0", 15)
         -- minetest.log(minetest.colorize("#ff0", dump(mob_name) .. " :: SUCCESS"))
