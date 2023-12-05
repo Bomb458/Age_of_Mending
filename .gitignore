@@ -3,3 +3,4 @@ copy.sh
 *.blend*
 *.xcf
 *~
+.*
