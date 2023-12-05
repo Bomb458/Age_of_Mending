@@ -70,12 +70,14 @@ minetest.register_globalstep(function(dtime)
 end)
 
 minetest.register_entity("wield3d:wield_ENTITY", {
-    physical = false,
-    collisionbox = {-0.125,-0.125,-0.125,
-                     0.125, 0.125, 0.125},
-    visual = "wielditem",
-    textures = { "wield3d:empty "},
-    pointable = false,
+    initial_properties = {
+        physical = false,
+        collisionbox = {-0.125,-0.125,-0.125,
+                         0.125, 0.125, 0.125},
+        visual = "wielditem",
+        textures = { "wield3d:empty "},
+        pointable = false,
+    },
     wielder = nil,
     timer = 0,
     on_step = function(self, dtime)
