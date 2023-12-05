@@ -205,8 +205,8 @@ pmb_lantern.item.take_out = function(itemstack, user, list, index)
         physical = false
     })
     minetest.sound_play("pmb_lantern_take_out", {
-        gain = 0.15,
-        object = ent.object,
+        gain = 0.14,
+        object = user,
     })
     ent._parent = user
     ent._inv = {list = list, index = index}
@@ -217,7 +217,7 @@ end
 pmb_lantern.item.put_away = function(itemstack, user)
     local pos = user:get_pos()
     minetest.sound_play("pmb_lantern_put_away", {
-        gain = 0.17,
+        gain = 0.14,
         object = user,
     })
     local objects = minetest.get_objects_inside_radius(pos, 2)
