@@ -13,7 +13,7 @@ local function find_backend()
     local content = file:read("*a")
     file:close()
     content = string.split(content, "\n")
-    for i, line in pairs(content) do
+    for i, line in ipairs(content) do
         local st = string.split(line, " = ")
         if st[1] == "backend" then
             return st[2]
