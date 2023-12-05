@@ -1,6 +1,6 @@
 
 local function light_gain(player)
-    local light = minetest.get_natural_light(player:get_pos(), 0.5)
+    local light = minetest.get_natural_light(vector.offset(player:get_pos(), 0, 0.5, 0), 0.5)
     if not light then return 0 end
     light = math.min(light, 14)
     light = math.max(light / 14, 0.0001)
@@ -55,8 +55,8 @@ local function start_weather(player, meta, from_weather)
         type = "regular",
         clouds = true,
         sky_color = {
-            day_sky = pmb_weather.color(105, 110, 115),
-            day_horizon = pmb_weather.color(105, 110, 115),
+            day_sky = pmb_weather.color(125, 150, 175),
+            day_horizon = pmb_weather.color(125, 150, 175),
             dawn_sky = pmb_weather.color(93, 93, 95),
             dawn_horizon = pmb_weather.color(110, 87, 102),
             night_sky = pmb_weather.color(50, 41, 72),
@@ -71,7 +71,7 @@ local function start_weather(player, meta, from_weather)
         density = 0.5,
         thickness = 20,
         ambient = "#111111",
-        color = "#88888880",
+        color = "#678",
         height = 100,
         speed = {x=4, z=2}
     })
@@ -84,7 +84,7 @@ local function start_weather(player, meta, from_weather)
         visible = true,
         texture = "blank.png",
     })
-    pmb_weather.request_lighting(player, 0.1)
+    pmb_weather.request_lighting(player, 0.02)
     do_rain_sound(player, meta)
     local light = light_gain(player)
     minetest.sound_fade(meta.sound_rain, 0.2, light)
@@ -127,7 +127,7 @@ pmb_weather.register_weather("light_rain", {
     chance = 100,
     min_duration = 120, -- sec
     max_duration = 600,
-    light_factor = 0.8,
+    light_factor = 0.6,
     on_enter_weather = function(player, meta, from_weather)
         start_weather(player, meta, from_weather)
     end,

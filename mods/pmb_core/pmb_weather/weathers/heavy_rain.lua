@@ -1,6 +1,6 @@
 
 local function light_gain(player)
-    local light = minetest.get_natural_light(player:get_pos(), 0.5)
+    local light = minetest.get_natural_light(vector.offset(player:get_pos(), 0, 0.5, 0), 0.5)
     if not light then return 0 end
     light = math.min(light, 14)
     light = math.max(light / 14, 0.0001)
@@ -124,13 +124,13 @@ local function start_weather(player, meta, from_weather)
         type = "regular",
         clouds = true,
         sky_color = {
-            day_sky = pmb_weather.color(51, 51, 51),
-            day_horizon = pmb_weather.color(51, 51, 51),
-            dawn_sky = pmb_weather.color(95, 95, 95),
-            dawn_horizon = pmb_weather.color(80, 70, 102),
+            day_sky = pmb_weather.color(51, 51, 57),
+            day_horizon = pmb_weather.color(51, 51, 57),
+            dawn_sky = pmb_weather.color(95, 95, 125),
+            dawn_horizon = pmb_weather.color(80, 70, 112),
             night_sky = pmb_weather.color(50, 41, 72),
             night_horizon = pmb_weather.color(50, 41, 71),
-            indoors = pmb_weather.color(59, 59, 59),
+            indoors = pmb_weather.color(59, 59, 69),
             fog_sun_tint = pmb_weather.color(38, 57, 101),
             fog_moon_tint = pmb_weather.color(38, 57, 141),
             fog_tint_type = "custom",
@@ -141,7 +141,7 @@ local function start_weather(player, meta, from_weather)
         density = 0.9,
         thickness = 20,
         ambient = "#000",
-        color = "#555555ff",
+        color = "#555560ff",
         height = 100,
         speed = {x=4, z=2}
     })
@@ -199,7 +199,7 @@ pmb_weather.register_weather("heavy_rain", {
     chance = 100,
     min_duration = 120, -- sec
     max_duration = 600,
-    light_factor = 0.3,
+    light_factor = 0.4,
     on_enter_weather = function(player, meta, from_weather)
         local light = light_gain(player)
         if light < 0.1 then stop_weather(player, meta, "nil") return
