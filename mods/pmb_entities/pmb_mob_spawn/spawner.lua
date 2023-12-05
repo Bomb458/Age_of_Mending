@@ -101,9 +101,8 @@ end
 function me.recalculate_cap()
     me.reset_cap()
     for _, self in pairs(minetest.luaentities) do
-        if self._name and pmb_mob_spawn.mob[self._name] then
-            me.add_to_cap(self._name)
-            -- minetest.log(self._name)
+        if self.name and pmb_mob_spawn.mob[self.name] then
+            me.add_to_cap(self.name)
         end
     end
 end
@@ -178,7 +177,7 @@ function me.find_ground_at(pos, max_search)
 end
 
 function me.can_despawn(self)
-    local name = self._name
+    local name = self.name
     local pos = self.object:get_pos()
     -- force to despawn after a certain dist
     local default_despawn
@@ -200,11 +199,11 @@ end
 
 function me.despawn_all()
     for _, self in pairs(minetest.luaentities) do
-        if self._name then
-            if not pmb_mob_spawn.mob[self._name] then break end
+        if self.name then
+            if not pmb_mob_spawn.mob[self.name] then break end
 
             if me.can_despawn(self) then
-                me.take_from_cap(self._name)
+                me.take_from_cap(self.name)
                 self.object:remove()
             end
         end

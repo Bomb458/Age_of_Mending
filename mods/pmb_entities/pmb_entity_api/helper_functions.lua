@@ -1,7 +1,7 @@
 
 function pmb_entity_api.on_activate(self, staticdata, dtime_s)
     local data = minetest.deserialize(staticdata)
-    if pmb_mob_spawn ~= nil and self._name then pmb_mob_spawn.add_to_cap(self._name) end
+    if pmb_mob_spawn ~= nil and self.name then pmb_mob_spawn.add_to_cap(self.name) end
     if data then
         for key, val in pairs(data) do
             if key then
@@ -14,7 +14,7 @@ function pmb_entity_api.on_activate(self, staticdata, dtime_s)
 end
 
 function pmb_entity_api.on_deactivate(self, removed)
-    -- if minetest.get_modpath("pmb_mob_spawn") and self._name then pmb_mob_spawn.take_from_cap(self._name) end
+    -- if minetest.get_modpath("pmb_mob_spawn") and self.name then pmb_mob_spawn.take_from_cap(self.name) end
 end
 
 function pmb_entity_api.get_staticdata(self)
@@ -31,7 +31,6 @@ function pmb_entity_api.get_staticdata(self)
     data._itemstring = self._itemstring
     data._flags = self._flags
     data._age = self._age
-    data._name = self._name
     return minetest.serialize(data)
 end
 
@@ -47,8 +46,8 @@ end
 
 function pmb_entity_api.object_is_mob(object)
     if object == nil then return false end
-    if object._name then return object end
-    if object.get_luaentity ~= nil and object:get_luaentity() then return object:get_luaentity() end
+    local ent = object:get_luaentity()
+    if ent and (ent._pmb_is_mob or ent._pmb_staticdata_load_list) then return object:get_luaentity() end
     return false
 end
 
@@ -148,7 +147,7 @@ function pmb_entity_api.has_mobs_in_radius(pos, radius, names, min, max)
             if names then
                 has_name = false
                 for i,name in pairs(names) do
-                    if name == mob._name then
+                    if (name == mob.name) or (name == mob.name) then
                         has_name = true
                         break
                     end
@@ -248,7 +247,7 @@ function pmb_entity_api.get_objects_of_type(position, distance, object_list)
     local ret_list = {}
     for _, object in ipairs(minetest.get_objects_inside_radius(position, distance)) do
         local luaent = object:get_luaentity()
-        if luaent and luaent._name and (object_list[luaent._name] ~= nil) then
+        if luaent and luaent.name and (object_list[luaent.name] ~= nil) then
             ret_list[#ret_list+1] = object
         end
     end
