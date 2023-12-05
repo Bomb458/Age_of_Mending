@@ -1,7 +1,7 @@
 local mod_name = minetest.get_current_modname()
 local mod_path = minetest.get_modpath(mod_name)
 
-me = {
+local me = {
     lift = 4,
     speed = 4,
     fuel_time = 10,
@@ -10,15 +10,17 @@ me = {
 }
 
 local ship = {
-    physical = true,
-    pointable = true,
-    collisionbox = {-0.9, -0.0, -0.9, 0.9, 0.9, 0.9},
-    selectionbox = {-0.7, -0.0, -0.7, 0.7, 0.9, 0.7},
-    hp_max = 3,
-    visual = "mesh",
-    backface_culling = true,
-    mesh = "sum_airship.b3d",
-    textures = {"sum_airship_texture.png"},
+    initial_properties = {
+        physical = true,
+        pointable = true,
+        collisionbox = {-0.9, -0.0, -0.9, 0.9, 0.9, 0.9},
+        selectionbox = {-0.7, -0.0, -0.7, 0.7, 0.9, 0.7},
+        hp_max = 3,
+        visual = "mesh",
+        backface_culling = true,
+        mesh = "sum_airship.b3d",
+        textures = {"sum_airship_texture.png"},
+    },
     _animations = {
         idle = {x=  10, y= 90},
         fly = {x=  91, y= 170},

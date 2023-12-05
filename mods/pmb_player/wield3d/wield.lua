@@ -75,11 +75,9 @@ minetest.register_entity("wield3d:wield_ENTITY", {
         collisionbox = {-0.125,-0.125,-0.125,
                          0.125, 0.125, 0.125},
         visual = "wielditem",
-        textures = { "wield3d:empty "},
+        textures = { "wield3d:empty"},
         pointable = false,
     },
-    wielder = nil,
-    timer = 0,
     on_step = function(self, dtime)
         if not en[self] then
             self.object:remove()

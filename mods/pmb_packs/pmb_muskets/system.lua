@@ -61,14 +61,16 @@ function pmb_muskets.do_smoke_particles(p, n, dir, size, dist)
 end
 
 minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
-    physical = false,
-    timer = 0,
-    textures = {"pmb_muskets_shot.png"},
-    visual = "sprite",
-    visual_size = {x=0.5, y=0.5},
-    collisionbox = {-0.2, -0.2, -0.2, 0.2, 0.2, 0.2,},
-    use_texture_alpha = true,
-    pointable = false,
+    initial_properties = {
+        physical = false,
+        textures = {"pmb_muskets_shot.png"},
+        visual = "sprite",
+        visual_size = {x=0.5, y=0.5},
+        collisionbox = {-0.2, -0.2, -0.2, 0.2, 0.2, 0.2,},
+        use_texture_alpha = true,
+        pointable = false,
+    },
+    _timer = 0,
     _last_pos = false,
     _shooter = nil,
     _dir = nil,
@@ -78,7 +80,7 @@ minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
     _flags = {init = true},
     _bullet_drop = 0,
     on_step = function(self, dtime, moveresult)
-        self.timer = self.timer + dtime
+        self._timer = self._timer + dtime
         local pos = self.object:get_pos()
         if not self._dir then return end
         if (not self._last_pos) then
@@ -125,7 +127,7 @@ minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
             }, vector.normalize(vel))
         end
 
-        if self.timer > self._lifetime then self.object:remove() self._removed = false end
+        if self._timer > self._lifetime then self.object:remove() self._removed = false end
         if collided and not self._removed then
             pmb_muskets.do_particles(pos, 10)
             pmb_muskets.do_smoke_particles(pos, 10, vector.normalize(vector.multiply(vel, -2)))

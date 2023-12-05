@@ -63,12 +63,14 @@ end
 
 -- entity
 minetest.register_entity("pmb_rope:rope_coil_ENTITY", {
-    physical = false,
+    initial_properties = {
+        physical = false,
+        textures = {"pmb_rope_coil.png"},
+        visual_size = {x=0.5, y=0.5},
+        collisionbox = {-0.1, -0.1, -0.1, 0.1, 0.1, 0.1,},
+        pointable = false,
+    },
     timer = 0,
-    textures = {"pmb_rope_coil.png"},
-    visual_size = {x=0.5, y=0.5},
-    collisionbox = {-0.1, -0.1, -0.1, 0.1, 0.1, 0.1,},
-    pointable = false,
     _last_pos = false,
     _itemstack = ItemStack({name="pmb_rope:rope", count=8}),
     on_step = function(self, dtime, moveresult)

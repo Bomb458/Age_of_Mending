@@ -158,20 +158,21 @@ end
 
 local cbsize = 0.3
 local lantern_ENTITY = {
-    physical = false,
-    timer = 0,
-    -- backface_culling = false,
-    visual = "wielditem",
-    textures = {"pmb_lantern:iron"},
-    visual_size = {x=0.2, y=0.2, z=0.6},
-    collisionbox = {-cbsize, -0, -cbsize,
-                    cbsize, cbsize*6, cbsize},
-    pointable = false,
-
+    initial_properties = {
+        physical = false,
+        visual = "wielditem",
+        textures = {"pmb_lantern:iron"},
+        visual_size = {x=0.2, y=0.2, z=0.6},
+        collisionbox = {
+            -cbsize, -0,      -cbsize,
+             cbsize, cbsize*6, cbsize},
+        pointable = false,
+        is_visible = false,
+        -- backface_culling = false,
+    },
     get_staticdata = pmb_lantern.entity.get_staticdata,
     on_activate = pmb_lantern.entity.on_activate,
     on_step = pmb_lantern.entity.on_step,
-    is_visible = false,
     _age = 0,
     _sounds = nil,
     _itemstack = nil,

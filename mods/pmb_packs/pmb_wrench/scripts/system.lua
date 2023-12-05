@@ -72,17 +72,19 @@ local function tex(name)
 end
 
 local entity = {
-    physical = false,
-    textures = tex("pmb_wrench_wrench_ENTITY.png^[colorize:#04f:100"),
-    visual = "cube",
-    visual_size = {x=1.1, y=1.1},
-    collisionbox = {-0.2, -0.2, -0.2, 0.2, 0.2, 0.2,},
-    use_texture_alpha = true,
-    pointable = false,
+    initial_properties = {
+        physical = false,
+        textures = tex("pmb_wrench_wrench_ENTITY.png^[colorize:#04f:100"),
+        visual = "cube",
+        visual_size = {x=1.1, y=1.1},
+        collisionbox = {-0.2, -0.2, -0.2, 0.2, 0.2, 0.2,},
+        use_texture_alpha = true,
+        pointable = false,
+        glow = 14,
+    },
     _parent = false,
     _timer = 1,
     _type = 1,
-    glow = 14,
     on_step = function(self, dtime, moveresult)
         if self._timer < 0 then self._timer = 1
         else self._timer = self._timer - dtime return end
@@ -95,5 +97,6 @@ local entity = {
 }
 minetest.register_entity("pmb_wrench:wrench_ENTITY_1", entity)
 entity = table.copy(entity)
-entity.textures = tex("pmb_wrench_wrench_ENTITY.png^[colorize:#ff0:100")
+entity.initial_properties = table.copy(entity.initial_properties)
+entity.initial_properties.textures = tex("pmb_wrench_wrench_ENTITY.png^[colorize:#ff0:100")
 minetest.register_entity("pmb_wrench:wrench_ENTITY_2", entity)

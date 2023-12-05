@@ -97,26 +97,28 @@ end
 
 local tex = "pmb_underworld_cortite_sceptre_orb.png"
 minetest.register_entity("pmb_underworld:cortite_orb", {
-    physical = false,
-    timer = 0,
-    textures = {tex, tex, tex, tex, tex, tex,},
-    visual = "cube",
-    visual_size = {x=0.5, y=0.5},
-    collisionbox = {-0.2, -0.2, -0.2, 0.2, 0.2, 0.2,},
-    use_texture_alpha = false,
-    pointable = false,
-    glow = 14,
+    initial_properties = {
+        physical = false,
+        textures = {tex, tex, tex, tex, tex, tex,},
+        visual = "cube",
+        visual_size = {x=0.5, y=0.5},
+        collisionbox = {-0.2, -0.2, -0.2, 0.2, 0.2, 0.2,},
+        use_texture_alpha = false,
+        pointable = false,
+        glow = 14,
+    },
     _last_pos = false,
     _parent = nil,
+    _timer = 0,
     on_step = function(self, dtime, moveresult)
-        self.timer = self.timer + dtime
+        self._timer = self._timer + dtime
         local pos = self.object:get_pos()
         if self._last_pos == false then self._last_pos = pos return end
         local vel = self.object:get_velocity()
         vel = vector.multiply(vel, 0.98)
         self.object:set_velocity(vel)
 
-        if math.random() < 0.1 or self.timer < 2 and math.random() < 0.5 then
+        if math.random() < 0.1 or self._timer < 2 and math.random() < 0.5 then
             local va = 1
             minetest.add_particle({
                 pos = vector.offset(pos, (math.random() * va)-va/2, (math.random() * va)-va/2, (math.random() * va)-va/2),
@@ -131,21 +133,21 @@ minetest.register_entity("pmb_underworld:cortite_orb", {
         end
 
         -- local fdir = vector.new(
-        --     math.sin((0.7 * self.timer) % 6.28),
-        --     math.cos((0.9 * self.timer) % 6.28),
-        --     math.cos((1 * self.timer) % 6.28)
+        --     math.sin((0.7 * self._timer) % 6.28),
+        --     math.cos((0.9 * self._timer) % 6.28),
+        --     math.cos((1 * self._timer) % 6.28)
         -- )
         -- self.object:set_rotation(fdir)
 
         if not self._collided then
             if minetest.registered_nodes[minetest.get_node(pos).name].walkable then
                 self._collided = true
-            elseif self.timer > 2 then
+            elseif self._timer > 2 then
                 self.object:set_velocity(vector.new())
                 self._collided = true
             end
         end
-        if self.timer > 10 and not self._removed then
+        if self._timer > 10 and not self._removed then
             do_particles(self)
             self.object:remove()
             self._removed = true
