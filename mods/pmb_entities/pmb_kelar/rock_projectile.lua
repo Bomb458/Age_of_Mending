@@ -17,11 +17,11 @@ minetest.register_entity("pmb_kelar:rock_ENTITY", {
         stepheight = 0,
         hp_max = 1,
         physical = false,
+        pointable = false,
         collisionbox = {
             -csize, -csize, -csize, csize, csize, csize,
         },
     },
-    pointable = false,
     on_step = function(self, dtime)
         if self._age > 10 then
             
