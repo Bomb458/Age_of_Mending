@@ -5,8 +5,8 @@ local S = minetest.get_translator(mod_name)
 local glowroot_box = {
   type = "fixed",
   fixed = {
-    -6/16, -8/16, -6/16,
-    6/16, -6/16, 6/16,
+    -3/16, -8/16, -3/16,
+     3/16,  6/16,  3/16,
   }
 }
 
