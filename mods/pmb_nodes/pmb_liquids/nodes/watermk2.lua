@@ -11,11 +11,12 @@ pmb_liquids.dynamic.renewable_level_threshold = 60
 
 
 local adjacent = {
-    vector.new( 0, -1+0.01,  0),
-    vector.new( 1+0.01,  0,  0),
-    vector.new(-1+0.01,  0,  0),
-    vector.new( 0,  0,  1+0.01),
-    vector.new( 0,  0, -1+0.01),
+    vector.new( 0,  1,  0),
+    vector.new( 0, -1,  0),
+    vector.new( 1,  0,  0),
+    vector.new(-1,  0,  0),
+    vector.new( 0,  0,  1),
+    vector.new( 0,  0, -1),
 }
 
 --[[
@@ -28,10 +29,27 @@ water node (leveled)
     --> if two water nodes at >= (max level * 0.7 or something) are adjacent, make max level
 ]]
 
+
+local accrue_count = 0
+local function accrue()
+    accrue_count = accrue_count+ 1
+end
+do
+local t = 0
+minetest.register_globalstep(function(dtime)
+    t = t + dtime
+    if t < 1 then return end t = t - 1
+    minetest.log(minetest.colorize("#f0f", accrue_count))
+    accrue_count = 0
+end)
+end
+
+
 function pmb_liquids.dynamic.get_adjacent_nodes(pos, start, group)
     local nodes = {}
     local nomatch = {}
     for i = start, #adjacent do
+        accrue()
         local p = pos + adjacent[i]
         local node = minetest.get_node(p)
         if (not group) or minetest.get_item_group(node.name, group) > 0 then
@@ -59,13 +77,22 @@ local function start_timer_at(pos)
     nt:set(10, 10 - update_freq - math.random() * 0.1)
 end
 
+local function trigger_adjacent(pos)
+    for i, o in ipairs(adjacent) do
+        -- accrue()
+        local p = pos + o
+        local nt = minetest.get_node_timer(p)
+        if not nt:is_started() then
+            start_timer_at(p)
+        end
+    end
+end
 
 function pmb_liquids.dynamic.flow_to(from_pos, to_pos, ratio, set_node, do_avg, add)
     local fnode = minetest.get_node(from_pos)
     if set_node then
         minetest.set_node(to_pos, {name=fnode.name, param2=0})
         minetest.set_node_level(to_pos, 0)
-        start_timer_at(to_pos)
     end
     local to_level = minetest.get_node_level(to_pos)
     local from_level = minetest.get_node_level(from_pos)
@@ -79,6 +106,8 @@ function pmb_liquids.dynamic.flow_to(from_pos, to_pos, ratio, set_node, do_avg, 
         minetest.set_node_level(to_pos, to_set)
     else
         minetest.set_node(to_pos, {name="air"})
+        trigger_adjacent(to_pos)
+        start_timer_at(to_pos)
     end
 
     if remainder <= 2 then
@@ -87,6 +116,7 @@ function pmb_liquids.dynamic.flow_to(from_pos, to_pos, ratio, set_node, do_avg, 
     end
 
     minetest.set_node_level(from_pos, remainder)
+    trigger_adjacent(from_pos)
 
     return remainder
 end
@@ -112,15 +142,17 @@ function pmb_liquids.dynamic.test_flow(pos)
     local ndef = minetest.registered_nodes[node.name]
     local liquid_group = ndef._liquid_group
     if not liquid_group then return false end
+    accrue()
 
     local bpos = vector.offset(pos, 0, -1, 0)
     local bnode = minetest.get_node(bpos)
+    -- accrue()
 
     --> if water below, merge if space for this
     if minetest.get_item_group(bnode.name, liquid_group) > 0
     and minetest.get_node_level(bpos) < 64 then
         local remain = pmb_liquids.dynamic.flow_to(pos, bpos, 1, false)
-        minetest.log("flowing down to merge with existing water")
+        -- minetest.log("flowing down to merge with existing water")
         return true
     end
 
@@ -128,7 +160,7 @@ function pmb_liquids.dynamic.test_flow(pos)
     local my_level = minetest.get_node_level(pos)
     if my_level <= 2 then
         minetest.set_node(pos, {name="air"})
-        minetest.log(minetest.colorize("#ff9", "level too low, removing"))
+        -- minetest.log(minetest.colorize("#ff9", "level too low, removing"))
         return false -- stop timer
     end
 
@@ -136,13 +168,13 @@ function pmb_liquids.dynamic.test_flow(pos)
     local bdef = minetest.registered_nodes[bnode.name]
     if bdef.floodable then
         pmb_liquids.dynamic.flow_to(pos, bpos, 1, true, false, -4)
-        minetest.log("flowing down to empty slot")
+        -- minetest.log("flowing down to empty slot")
         return true
     end
 
     -- most expensive last
     --> if two water nodes at >= (max level * 0.7 or something) are adjacent, make max level
-    local match, nomatch = pmb_liquids.dynamic.get_adjacent_nodes(pos, 2, liquid_group)
+    local match, nomatch = pmb_liquids.dynamic.get_adjacent_nodes(pos, 3, liquid_group)
     local hits = 0
 
     --> if below is solid instead, pick <= two directions horizontally and split
@@ -155,7 +187,7 @@ function pmb_liquids.dynamic.test_flow(pos)
         end
     end
     if hits > 0 then
-        minetest.log("flowed to nearby " .. hits .. " times")
+        -- minetest.log("flowed to nearby " .. hits .. " times")
         return true
     end
 
@@ -179,17 +211,20 @@ function pmb_liquids.dynamic.test_flow(pos)
 
     if is_renewable then return false end
 
+    hits = 0
     my_level = minetest.get_node_level(pos)
     for i, m in ipairs(match) do
         if m.node.param2 < my_level then
             -- my_level = pmb_liquids.dynamic.make_level(pos, m.pos, 0)
             my_level = pmb_liquids.dynamic.flow_to(pos, m.pos, 0.4, false, true, math.random(0,1)/2)
+            hits = hits + 1
         end
     end
+    if hits > 0 then return true end
 
     -- if no update this tick, stop timer
-    minetest.log("no update found")
-    return true
+    -- minetest.log("no update found")
+    return false
 end
 
 
@@ -246,7 +281,6 @@ minetest.register_node("pmb_liquids:water_dyn", {
     on_construct = function(pos)
         minetest.set_node_level(pos, 63)
         start_timer_at(pos)
-        minetest.log("placing at " .. pos.y)
     end,
     _on_node_update = function(pos, cause, user, count, payload)
         start_timer_at(pos)
