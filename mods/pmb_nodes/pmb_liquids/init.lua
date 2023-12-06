@@ -7,5 +7,6 @@ pmb_nodes_surface.drowning = 2
 
 dofile(mod_path .. DIR_DELIM .. "api.lua")
 dofile(mod_path .. "/nodes/water.lua")
+dofile(mod_path .. "/nodes/watermk2.lua")
 dofile(mod_path .. "/nodes/ice.lua")
 
