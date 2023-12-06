@@ -54,22 +54,6 @@ local kelar = {
             },
         }
     },
-    on_death = function(self, killer)
-        if killer then
-            pmb_entity_api.do_drops(self)
-            for i=1, 10 do
-                minetest.add_particle({
-                    pos = self.object:get_pos(),
-                    velocity = vector.new((math.random()-0.5)*3, (math.random())*2, (math.random()-0.5)*3),
-                    expirationtime = math.random(),
-                    size = math.random() * 2 + 2,
-                    collisiondetection = false,
-                    vertical = false,
-                    texture = "pmb_kelar_particle.png",
-                })
-            end
-        end
-    end,
 
     _states = {
         on_step = function(self, dtime, moveresult)
@@ -355,6 +339,28 @@ local kelar = {
                 vel.y = vel.y - self._pmb_gravity * dtime
                 self.object:set_velocity(vel)
                 if self._pmb_state_time > 1 then
+                    local pos = self.object:get_pos()
+                    local part = {
+                        amount = 10,
+                        time = -1,
+                        vertical = false,
+                        texpool = {
+                            "pmb_kelar_particle.png^[multiply:#ccc",
+                            "pmb_kelar_particle.png^[multiply:#aaa",
+                            "pmb_kelar_particle.png^[multiply:#999",
+                        },
+                        collisiondetection = true,
+                        drag = vector.new(2.5, 0, 2.5),
+                        pos = pos,
+                        minvel = vector.new(-3, 0.5, -3),
+                        maxvel = vector.new( 3, 4,  3),
+                        acc = vector.new(0, -9, 0),
+                        minexptime = 1,
+                        maxexptime = 2,
+                        minsize = 0.7,
+                        maxsize = 3,
+                    }
+                    minetest.add_particlespawner(part)
                     self.object:remove()
                 end
             end,
