@@ -7,9 +7,23 @@ local S = minetest.get_translator(mod_name)
 
 
 pmb_liquids.dynamic = {}
-pmb_liquids.dynamic.renewable_level_threshold = 60
-pmb_liquids.dynamic.update_freq = 1
+pmb_liquids.dynamic.renewable_level_threshold = 56 -- level at which nodes will just snap to full nodes (64)
+pmb_liquids.dynamic.update_freq = 1 -- approx updates per node per second
+pmb_liquids.dynamic.min_destroy_threshold = 6 -- nodes below level will destroy
 local this = pmb_liquids.dynamic
+
+
+local function debug_particle(pos, color, time)
+    do return end -- for debug purposes
+    minetest.add_particle({
+        size = 1,
+        pos = pos + vector.new(0, math.random(), 0),
+        texture = "white.png^[colorize:"..color..":255",
+        velocity = vector.new(0, math.random(), 0),
+        expirationtime = time or 0.2,
+        glow = 14,
+    })
+end
 
 
 local adjacent = {
@@ -32,23 +46,25 @@ water node (leveled)
 ]]
 
 
+
+-- debug for measuring CPU time used by the whole ssytem
 local accrue_count = 0
 local function accrue(n)
     accrue_count = accrue_count + (n)
 end
 
-do
-local t = 0
-minetest.register_globalstep(function(dtime)
-    -- minetest.log(minetest.colorize("#ffa", math.floor(os.clock())))
-    t = t + dtime
-    if t < 1 then return end t = t - 1
-    minetest.log(minetest.colorize("#f0f", accrue_count))
-    accrue_count = 0
-end)
-end
+-- do
+-- local t = 0
+-- minetest.register_globalstep(function(dtime)
+--     t = t + dtime
+--     if t < 1 then return end t = t - 1
+--     minetest.log(minetest.colorize("#f0f", accrue_count))
+--     accrue_count = 0
+-- end)
+-- end
 
 
+-- uses the shared table w to get the node to the left, right etc based on i which is pos in the [adjacent] table
 function pmb_liquids.dynamic.get_adj(w, i)
     -- already has this node
     if w.nodes[i] then return end
@@ -63,6 +79,7 @@ function pmb_liquids.dynamic.get_adj(w, i)
     }
 end
 
+-- returns the index of the node it gets
 local function get_random_adjacent(w)
     local len = #w.nodes - 2
     local k = math.random(0, len)
@@ -75,30 +92,27 @@ local function get_random_adjacent(w)
     end
 end
 
-function pmb_liquids.dynamic.get_all_adjacent_nodes(w, start)
-    for i = start, #adjacent do
-        pmb_liquids.dynamic.get_adj(w, i)
-    end
+-- returns the 
+local function get_timer_interval(mult)
+    return math.random() * 0.9 * this.update_freq * (mult or 1)
 end
 
-
-local function get_timer_interval(add)
-    return this.update_freq - (math.random() * this.update_freq) - (add or 0)
-end
-
-local function start_timer_at(pos, add)
+local function start_timer_at(pos, mult, add)
     local nt = minetest.get_node_timer(pos)
     nt:start(1)
-    nt:set(10, 10 - get_timer_interval(add))
+    nt:set(10, 10 - get_timer_interval(mult) - (add or 0))
 end
 
-local function trigger_adjacent(pos)
+local function trigger_adjacent(pos, mult, add)
+    if (not mult) then
+        mult = minetest.registered_nodes[minetest.get_node(pos).name]._liquid_viscosity or 1
+    end
     for i, o in ipairs(adjacent) do
         local p = pos + o
         local nt = minetest.get_node_timer(p)
         if not nt:is_started() then
             nt:start(1)
-            nt:set(10, 10 - get_timer_interval())
+            nt:set(10, 10 - get_timer_interval(mult) - (add or 0))
         end
     end
 end
@@ -132,7 +146,7 @@ function pmb_liquids.dynamic.flow_to(w, i, ratio, set_node, do_avg, add)
     --     glow = 14,
     -- })
 
-    if remainder <= 2 then
+    if remainder <= this.min_destroy_threshold then
         minetest.set_node(w.pos, {name="air"})
         w.node.param2 = 0
         return 0
@@ -178,18 +192,6 @@ local function try_flow_horizontal(w)
 end
 
 
-local function debug_particle(pos, color, time)
-    do return end -- for debug purposes
-    minetest.add_particle({
-        size = 1,
-        pos = pos + vector.new(0, math.random(), 0),
-        texture = "white.png^[colorize:"..color..":255",
-        velocity = vector.new(0, math.random(), 0),
-        expirationtime = time or 0.2,
-        glow = 14,
-    })
-end
-
 -- on_timer:
 function pmb_liquids.dynamic.test_flow(pos)
     -- get info about this node
@@ -203,11 +205,11 @@ function pmb_liquids.dynamic.test_flow(pos)
     if w.nodes[2].can_mix and w.nodes[2].node.param2 < 64 then
         pmb_liquids.dynamic.flow_to(w, 2, 1, false, false, 1)
         debug_particle(w.nodes[2].pos, "#58f")
-        if w.node.param2 < 2 then return false end
+        if w.node.param2 <= this.min_destroy_threshold then return false end
     end
 
     --> if level < some level, destroy to prevent too much spread
-    if w.node.param2 <= 2 then
+    if w.node.param2 <= this.min_destroy_threshold then
         minetest.set_node(pos, {name="air"})
         debug_particle(w.pos, "#f01")
         return false -- stop timer
@@ -215,24 +217,27 @@ function pmb_liquids.dynamic.test_flow(pos)
 
     --> if floodable below, move to that pos
     if w.nodes[2].ndef.floodable then
-        pmb_liquids.dynamic.flow_to(w, 2, 1, true, false, -math.random(1,4))
+        local mult = (1 - (w.node.param2 / 64)) * 4 + 1
+        pmb_liquids.dynamic.flow_to(w, 2, 1, true, false, -mult)
         debug_particle(w.nodes[2].pos, "#00f")
         return true
     end
 
+    -- try adjacent nodes to flow to, but only try one random one at a time
     local try_index = get_random_adjacent(w)
     for i = 3, #w.nodes do repeat
         local m = w.nodes[try_index]
         if (try_index < 3) or (not m) then break end
         if m.ndef.floodable then
-            pmb_liquids.dynamic.flow_to(w, try_index, 0.3, true, false, 0)
+            pmb_liquids.dynamic.flow_to(w, try_index, 0.5, true, false, 0)
             debug_particle(w.nodes[try_index].pos, "#f0f")
             return true
         elseif m.can_mix and m.node.param2 < w.node.param2 then
-            pmb_liquids.dynamic.flow_to(w, try_index, 0.3, false, true, 0.49)
+            pmb_liquids.dynamic.flow_to(w, try_index, 0.2, false, true, 0.95)
             debug_particle(w.nodes[try_index].pos, "#ffa")
             return true
         end
+        -- when it loops again, this new random adjacent node will be used
         try_index = get_random_adjacent(w)
     until true end
 
@@ -248,6 +253,8 @@ function pmb_liquids.dynamic.test_flow(pos)
 end
 
 
+
+local liquid_viscosity = 0.5
 minetest.register_node("pmb_liquids:water_dyn", {
     description = S("Water Source"),
     groups = {
@@ -295,24 +302,25 @@ minetest.register_node("pmb_liquids:water_dyn", {
     liquid_viscosity = 0,
     post_effect_color = {a=200, r=0x23, g=0x3E, b=0x6C},
     on_timer = function(pos)
-        local ts = os.clock()
+        -- local ts = os.clock()
         if pmb_liquids.dynamic.test_flow(pos) then
-            start_timer_at(pos)
-            trigger_adjacent(pos)
+            start_timer_at(pos, liquid_viscosity)
+            trigger_adjacent(pos, liquid_viscosity + 0.5)
         end
-        accrue(os.clock() - ts)
+        -- accrue(os.clock() - ts)
     end,
     on_construct = function(pos)
-        start_timer_at(pos)
+        start_timer_at(pos, liquid_viscosity)
     end,
     after_place_node = function(pos, placer, itemstack, pointed_thing)
         minetest.set_node_level(pos, 63)
     end,
     _on_node_update = function(pos, cause, user, count, payload)
-        start_timer_at(pos)
+        start_timer_at(pos, liquid_viscosity)
     end,
     _liquid_group = "dynamic_water",
     _liquid_type = "water",
+    _liquid_viscosity = liquid_viscosity
 })
 
 
