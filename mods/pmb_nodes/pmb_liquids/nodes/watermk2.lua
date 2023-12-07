@@ -8,6 +8,8 @@ local S = minetest.get_translator(mod_name)
 
 pmb_liquids.dynamic = {}
 pmb_liquids.dynamic.renewable_level_threshold = 60
+pmb_liquids.dynamic.update_freq = 1
+local this = pmb_liquids.dynamic
 
 
 local adjacent = {
@@ -31,12 +33,14 @@ water node (leveled)
 
 
 local accrue_count = 0
-local function accrue()
-    accrue_count = accrue_count+ 1
+local function accrue(n)
+    accrue_count = accrue_count + (n)
 end
+
 do
 local t = 0
 minetest.register_globalstep(function(dtime)
+    -- minetest.log(minetest.colorize("#ffa", math.floor(os.clock())))
     t = t + dtime
     if t < 1 then return end t = t - 1
     minetest.log(minetest.colorize("#f0f", accrue_count))
@@ -45,78 +49,98 @@ end)
 end
 
 
-function pmb_liquids.dynamic.get_adjacent_nodes(pos, start, group)
-    local nodes = {}
-    local nomatch = {}
-    for i = start, #adjacent do
-        accrue()
-        local p = pos + adjacent[i]
-        local node = minetest.get_node(p)
-        if (not group) or minetest.get_item_group(node.name, group) > 0 then
-            nodes[#nodes+1] = {
-                node = node,
-                pos = p,
-                ndef = minetest.registered_nodes[node.name]
-            }
-        else
-            nomatch[#nomatch+1] = {
-                node = node,
-                pos = p,
-                ndef = minetest.registered_nodes[node.name]
-            }
+function pmb_liquids.dynamic.get_adj(w, i)
+    -- already has this node
+    if w.nodes[i] then return end
+    -- get data on this node
+    local p = w.pos + adjacent[i]
+    local node = minetest.get_node(p)
+    w.nodes[i] = {
+        node = node,
+        pos = p,
+        can_mix = (not w.group) or minetest.get_item_group(node.name, w.group) > 0,
+        ndef = minetest.registered_nodes[node.name],
+    }
+end
+
+local function get_random_adjacent(w)
+    local len = #w.nodes - 2
+    local k = math.random(0, len)
+    for i = 1, len do
+        local g = (i + k) % len + 3
+        if not w.nodes[g] then
+            pmb_liquids.dynamic.get_adj(w, g)
+            return g
         end
     end
-    return nodes, nomatch
+end
+
+function pmb_liquids.dynamic.get_all_adjacent_nodes(w, start)
+    for i = start, #adjacent do
+        pmb_liquids.dynamic.get_adj(w, i)
+    end
 end
 
 
-local update_freq = 0.1
-local function start_timer_at(pos)
+local function get_timer_interval(add)
+    return this.update_freq - (math.random() * this.update_freq) - (add or 0)
+end
+
+local function start_timer_at(pos, add)
     local nt = minetest.get_node_timer(pos)
     nt:start(1)
-    nt:set(10, 10 - update_freq - math.random() * 0.1)
+    nt:set(10, 10 - get_timer_interval(add))
 end
 
 local function trigger_adjacent(pos)
     for i, o in ipairs(adjacent) do
-        -- accrue()
         local p = pos + o
         local nt = minetest.get_node_timer(p)
         if not nt:is_started() then
-            start_timer_at(p)
+            nt:start(1)
+            nt:set(10, 10 - get_timer_interval())
         end
     end
 end
 
-function pmb_liquids.dynamic.flow_to(from_pos, to_pos, ratio, set_node, do_avg, add)
-    local fnode = minetest.get_node(from_pos)
-    if set_node then
-        minetest.set_node(to_pos, {name=fnode.name, param2=0})
-        minetest.set_node_level(to_pos, 0)
-    end
-    local to_level = minetest.get_node_level(to_pos)
-    local from_level = minetest.get_node_level(from_pos)
+function pmb_liquids.dynamic.flow_to(w, i, ratio, set_node, do_avg, add)
+    if not w.nodes[i] then return w.node.param2 end
+    local to_level = w.nodes[i].node.param2
+    local from_level = w.node.param2
 
     local max = do_avg and ((to_level + from_level) / 2) or 64
     local to_add = math.min(from_level * ratio, (max - to_level))
     local to_set = math.floor(to_level + to_add + (add or 0))
     local remainder = math.floor(from_level - to_add + (add or 0))
 
-    if to_set > 0 then
-        minetest.set_node_level(to_pos, to_set)
+    w.nodes[i].param2 = to_set
+
+    if set_node and to_set > 0 then
+        minetest.set_node(w.nodes[i].pos, {name=w.node.name, param2=to_set})
+    elseif to_set <= 0 then
+        minetest.set_node(w.nodes[i].pos, {name="air"})
     else
-        minetest.set_node(to_pos, {name="air"})
-        trigger_adjacent(to_pos)
-        start_timer_at(to_pos)
+        minetest.set_node_level(w.nodes[i].pos, to_set)
     end
 
+    -- minetest.add_particle({
+    --     size = 2,
+    --     pos = w.pos,
+    --     texture = "white.png^[colorize:#7af:255",
+    --     velocity = (w.nodes[i].pos - w.pos) * 5,
+    --     expirationtime = 0.1,
+    --     glow = 14,
+    -- })
+
     if remainder <= 2 then
-        minetest.set_node(from_pos, {name="air"})
+        minetest.set_node(w.pos, {name="air"})
+        w.node.param2 = 0
         return 0
     end
 
-    minetest.set_node_level(from_pos, remainder)
-    trigger_adjacent(from_pos)
+    w.node.param2 = remainder
+    minetest.set_node_level(w.pos, w.node.param2)
+    -- minetest.log("actual level is " .. minetest.get_node_level(w.pos))
 
     return remainder
 end
@@ -135,95 +159,91 @@ function pmb_liquids.dynamic.make_level(from_pos, to_pos, add)
     return avg
 end
 
+
+-- gets the starting shell for all the data we're about to look at
+-- passing this one ref around is probably a lot lighter than recalculating it constantly...
+local function get_flow_shell(pos)
+    local w = {}
+    w.pos = pos
+    w.node = minetest.get_node(pos)
+    w.ndef = minetest.registered_nodes[w.node.name]
+    w.group = w.ndef._liquid_group
+    w.nodes = {
+        false,false,false,false,false,false
+    }
+    return w
+end
+
+local function try_flow_horizontal(w)
+end
+
+
+local function debug_particle(pos, color, time)
+    do return end -- for debug purposes
+    minetest.add_particle({
+        size = 1,
+        pos = pos + vector.new(0, math.random(), 0),
+        texture = "white.png^[colorize:"..color..":255",
+        velocity = vector.new(0, math.random(), 0),
+        expirationtime = time or 0.2,
+        glow = 14,
+    })
+end
+
 -- on_timer:
 function pmb_liquids.dynamic.test_flow(pos)
     -- get info about this node
-    local node = minetest.get_node(pos)
-    local ndef = minetest.registered_nodes[node.name]
-    local liquid_group = ndef._liquid_group
-    if not liquid_group then return false end
-    accrue()
+    local w = get_flow_shell(pos)
+    if not w.group then return false end
 
-    local bpos = vector.offset(pos, 0, -1, 0)
-    local bnode = minetest.get_node(bpos)
-    -- accrue()
+    -- get node below data
+    pmb_liquids.dynamic.get_adj(w, 2)
 
     --> if water below, merge if space for this
-    if minetest.get_item_group(bnode.name, liquid_group) > 0
-    and minetest.get_node_level(bpos) < 64 then
-        local remain = pmb_liquids.dynamic.flow_to(pos, bpos, 1, false)
-        -- minetest.log("flowing down to merge with existing water")
-        return true
+    if w.nodes[2].can_mix and w.nodes[2].node.param2 < 64 then
+        pmb_liquids.dynamic.flow_to(w, 2, 1, false, false, 1)
+        debug_particle(w.nodes[2].pos, "#58f")
+        if w.node.param2 < 2 then return false end
     end
 
     --> if level < some level, destroy to prevent too much spread
-    local my_level = minetest.get_node_level(pos)
-    if my_level <= 2 then
+    if w.node.param2 <= 2 then
         minetest.set_node(pos, {name="air"})
-        -- minetest.log(minetest.colorize("#ff9", "level too low, removing"))
+        debug_particle(w.pos, "#f01")
         return false -- stop timer
     end
 
     --> if floodable below, move to that pos
-    local bdef = minetest.registered_nodes[bnode.name]
-    if bdef.floodable then
-        pmb_liquids.dynamic.flow_to(pos, bpos, 1, true, false, -4)
-        -- minetest.log("flowing down to empty slot")
+    if w.nodes[2].ndef.floodable then
+        pmb_liquids.dynamic.flow_to(w, 2, 1, true, false, -math.random(1,4))
+        debug_particle(w.nodes[2].pos, "#00f")
         return true
     end
 
-    -- most expensive last
-    --> if two water nodes at >= (max level * 0.7 or something) are adjacent, make max level
-    local match, nomatch = pmb_liquids.dynamic.get_adjacent_nodes(pos, 3, liquid_group)
-    local hits = 0
-
-    --> if below is solid instead, pick <= two directions horizontally and split
-    for i = math.random(#nomatch), #nomatch do
-        local m = nomatch[i % #nomatch + 1]
-        if m and m.ndef.floodable then
-            my_level = pmb_liquids.dynamic.flow_to(pos, m.pos, 0.4, true, false, -math.random(0,1))
-            hits = hits + 1
-            break
-        end
-    end
-    if hits > 0 then
-        -- minetest.log("flowed to nearby " .. hits .. " times")
-        return true
-    end
-
-    hits = 0
-    local is_renewable = false
-    if #match >= 1 and my_level < 64 and my_level > pmb_liquids.dynamic.renewable_level_threshold * 0.8 then
-        for i, m in ipairs(match) do
-            if m.node.param2 > pmb_liquids.dynamic.renewable_level_threshold then
-                hits = hits + 1
-                if hits >= 2 then break end
-            end
-        end
-        -- make renewable
-        if (hits >= 2) then
-            minetest.set_node_level(pos, 64)
-            is_renewable = false
-            minetest.log(minetest.colorize("#f0f", "renewable triggered"))
+    local try_index = get_random_adjacent(w)
+    for i = 3, #w.nodes do repeat
+        local m = w.nodes[try_index]
+        if (try_index < 3) or (not m) then break end
+        if m.ndef.floodable then
+            pmb_liquids.dynamic.flow_to(w, try_index, 0.3, true, false, 0)
+            debug_particle(w.nodes[try_index].pos, "#f0f")
+            return true
+        elseif m.can_mix and m.node.param2 < w.node.param2 then
+            pmb_liquids.dynamic.flow_to(w, try_index, 0.3, false, true, 0.49)
+            debug_particle(w.nodes[try_index].pos, "#ffa")
             return true
         end
-    end
+        try_index = get_random_adjacent(w)
+    until true end
 
-    if is_renewable then return false end
-
-    hits = 0
-    my_level = minetest.get_node_level(pos)
-    for i, m in ipairs(match) do
-        if m.node.param2 < my_level then
-            -- my_level = pmb_liquids.dynamic.make_level(pos, m.pos, 0)
-            my_level = pmb_liquids.dynamic.flow_to(pos, m.pos, 0.4, false, true, math.random(0,1)/2)
-            hits = hits + 1
-        end
+    if w.node.param2 > pmb_liquids.dynamic.renewable_level_threshold then
+        w.node.param2 = 64
+        minetest.set_node_level(w.pos, w.node.param2)
+        return false
     end
-    if hits > 0 then return true end
 
     -- if no update this tick, stop timer
-    -- minetest.log("no update found")
+    debug_particle(w.pos, "#fff")
     return false
 end
 
@@ -268,19 +288,25 @@ minetest.register_node("pmb_liquids:water_dyn", {
     liquid_move_physics = true,
     move_resistance = 1,
     drowning = pmb_liquids.drowning,
-    pointable = false,
+    pointable = true,
     diggable = false,
+    floodable = false,
     buildable_to = true,
     liquid_viscosity = 0,
     post_effect_color = {a=200, r=0x23, g=0x3E, b=0x6C},
     on_timer = function(pos)
+        local ts = os.clock()
         if pmb_liquids.dynamic.test_flow(pos) then
             start_timer_at(pos)
+            trigger_adjacent(pos)
         end
+        accrue(os.clock() - ts)
     end,
     on_construct = function(pos)
-        minetest.set_node_level(pos, 63)
         start_timer_at(pos)
+    end,
+    after_place_node = function(pos, placer, itemstack, pointed_thing)
+        minetest.set_node_level(pos, 63)
     end,
     _on_node_update = function(pos, cause, user, count, payload)
         start_timer_at(pos)
