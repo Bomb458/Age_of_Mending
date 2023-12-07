@@ -15,7 +15,7 @@ local this = pmb_liquids.dynamic
 local my_perlin = PerlinNoise({
     offset = 0.0,
     scale = 1.0,
-    spread = {x = 1, y = 1, z = 1},
+    spread = {x = 8, y = 8, z = 8},
     seed = 8757 + minetest.get_mapgen_setting("seed"),
     octaves = 1,
     persist = 0.0,
@@ -50,19 +50,8 @@ local horizontal = {
     vector.new( 0,  0, -1),
 }
 
---[[
-water node (leveled)
-  on node update
-    --> if floodable below, move to that pos
-    --> if water below, merge if space for this
-    --> if below is solid instead, pick <= two directions horizontally and split
-    --> if level == 1, destroy
-    --> if two water nodes at >= (max level * 0.7 or something) are adjacent, make max level
-]]
 
-
-
--- debug for measuring CPU time used by the whole ssytem
+-- debug for measuring CPU time used by the whole system
 local accrue_count = 0
 local function accrue(n)
     accrue_count = accrue_count + (n)
@@ -219,7 +208,9 @@ end
 function pmb_liquids.dynamic.test_flow(pos)
     -- get info about this node
     local w = get_flow_shell(pos)
-    -- w.ro = math.ceil(my_perlin:get_3d(pos) * 6)
+
+    -- not actually a good solution:
+    -- w.ro = math.ceil(my_perlin:get_3d(pos) * 4) + 2
     if not w.group then return false end
 
     -- get node below data
@@ -251,22 +242,28 @@ function pmb_liquids.dynamic.test_flow(pos)
     -- try adjacent nodes to flow to, but only try one random one at a time
     local try_index = get_random_adjacent(w)
     local full_count = 0
+    w.flood_count = 0
+    w.mix_count = 0
+
     for i = 3, #w.nodes do repeat
         if not w.nodes[try_index] then
             pmb_liquids.dynamic.get_adj(w, try_index)
         end
         local m = w.nodes[try_index]
         if (try_index < 3) or (not m) then break end
-        if m.ndef.floodable then
+        if w.flood_count < 1 and m.ndef.floodable then
             pmb_liquids.dynamic.flow_to(w, try_index, 1, true, true, -1)
             debug_particle(w.nodes[try_index].pos, "#f0f")
-            return w
-        elseif m.can_mix and m.node.param2 < w.node.param2 and (m.node.name == w.ndef._flowing_node) then
+            w.flood_count = w.flood_count + 1
+        elseif w.mix_count < 1 and m.can_mix and m.node.param2 < w.node.param2 and (m.node.name == w.ndef._flowing_node) then
             pmb_liquids.dynamic.flow_to(w, try_index, 1, false, true, math.random(0,1))
             debug_particle(w.nodes[try_index].pos, "#ffa")
-            return w
+            w.mix_count = w.mix_count + 1
         elseif m.node.name == w.ndef._full_node then
             full_count = full_count + 1
+        end
+        if w.mix_count > 0 and w.flood_count > 0 then
+            return w
         end
         -- when it loops again, this next adjacent node will be used
         try_index = get_random_adjacent(w)
