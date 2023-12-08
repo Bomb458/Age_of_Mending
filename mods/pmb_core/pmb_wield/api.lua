@@ -17,28 +17,25 @@ local registers = {
 
 -- call all registered funcs for this event
 local function on_select(stack, player)
-    local ret = stack
+    local ret = ItemStack(stack)
     for i, func in ipairs(registers[1]) do
-        ret = func(ret, player)
-        if ret ~= nil then stack = ret end
+        ret = func(stack, player) or ret
     end
     return ret
 end
 -- call all registered funcs for this event
 local function on_deselect(stack, player)
-    local ret = stack
+    local ret = ItemStack(stack)
     for i, func in ipairs(registers[2]) do
-        ret = func(ret, player)
-        if ret ~= nil then stack = ret end
+        ret = func(stack, player) or ret
     end
     return ret
 end
 -- call all registered funcs for this event
 local function on_step(stack, player, dtime)
-    local ret = stack
+    local ret = ItemStack(stack)
     for i, func in ipairs(registers[3]) do
-        ret = func(ret, player)
-        if ret ~= nil then stack = ret end
+        ret = func(stack, player) or ret
     end
     return ret
 end
@@ -89,36 +86,36 @@ local function player_tick(player, dtime)
 
     w.def = w.stack:get_definition()
 
-    -- if the wield item has changed, run through the on seselect and select funcs
+    -- if the wield item has changed, run through the on deselect and select funcs
     if w.changed then
         local ret
         if f then
             f.def = f.stack:get_definition()
             -- on deselect
-            ret = on_deselect(f.stack, player)
-            ret = (f.def.on_deselect and f.def.on_deselect(ret or f.stack, player))
+            ret = on_deselect(ItemStack(f.stack), player)
+            ret = (f.def.on_deselect and f.def.on_deselect(ItemStack(ret or w.stack), player))
             if (ret ~= nil) and not ret:equals(w.stack) then
                 f.stack_changed = true -- later, only set if there's a change
-                f.stack = ret
+                w.stack = ItemStack(ret)
             end
         end
 
         -- on select
-        ret = on_select(w.stack, player)
-        ret = (w.def.on_select and w.def.on_select(ret or w.stack, player))
+        ret = on_select(ItemStack(w.stack), player)
+        ret = (w.def.on_select and w.def.on_select(ItemStack(ret or w.stack), player))
         if (ret ~= nil) and not ret:equals(w.stack) then
             w.stack_changed = true -- later, only set if there's a change
-            w.stack = ret
+            w.stack = ItemStack(ret)
         end
     end
 
 
     if w.def.on_step then
-        local ret = on_step(w.stack, player, dtime)
-        ret = w.def.on_step(ret or w.stack, player, dtime)
-        if (ret ~= nil) and not ret:equals(w.stack) then
+        local ret = on_step(ItemStack(w.stack), player, dtime)
+        ret = w.def.on_step(ItemStack(ret or w.stack), player, dtime)
+        if (ret ~= nil) and not w.stack:equals(ret) then
             w.stack_changed = true -- later, only set if there's a change
-            w.stack = ret
+            w.stack = ItemStack(ret)
         end
     end
 

@@ -34,11 +34,30 @@ minetest.register_tool("pmb_fenn:spear", {
         end
         return itemstack
     end,
-    -- on_use = function(itemstack, user, pointed_thing)
-    --     if pointed_thing and pointed_thing.ref then
-    --         pmb_statusfx.apply_status(pointed_thing.ref, "poison_3", 8, {})
-    --     end
-    -- end,
+    on_select = function(stack, player)
+    end,
+    on_deselect = function(stack, player)
+        player_model.unset_anim(player, "pmb_fenn_spear_aim")
+    end,
+    on_step = function(stack, player, dtime)
+        local just_thrown = false
+        stack, just_thrown = pmb_combat.throwable.on_wield_throwable(player, "pmb_fenn:spear_ENTITY", stack, {
+            allow_partial_throw = true
+        })
+        if just_thrown then
+            wield3d.update(player, {
+                _wield3d_textures = "blank.png",
+            })
+            player_model.unset_anim(player, "pmb_fenn_spear_aim")
+            minetest.sound_play(("pmb_fenn_spear_throw"), {
+                gain = 0.9,
+                object = player,
+                max_hear_distance = 50,
+                pitch = (math.random()*0.1) + 0.90
+            })
+        end
+        return stack
+    end,
     _prj_speed = 40,
     _wield3d_visual = "mesh",
     _wield3d_mesh = "pmb_fenn_spear.b3d",
@@ -60,34 +79,6 @@ pmb_combat.cooldown.register_cooldown("pmb_fenn:spear", {
             _wield3d_offset = {x=0, y=9.0, z=1},
             _wield3d_scale = {x=0.5, y=0.5, z=0.5}
         })
-        return itemstack
-    end,
-})
-
-pmb_util.register_on_wield({
-    name = "pmb_fenn:spear",
-    on_change_to_item = function(player, tostack)
-    end,
-    on_change_from_item = function(player, fromstack)
-        player_model.unset_anim(player, "pmb_fenn_spear_aim")
-    end,
-    on_step = function(player, dtime, itemstack)
-        local just_thrown = false
-        itemstack, just_thrown = pmb_combat.throwable.on_wield_throwable(player, "pmb_fenn:spear_ENTITY", itemstack, {
-            allow_partial_throw = true
-        })
-        if just_thrown then
-            wield3d.update(player, {
-                _wield3d_textures = "blank.png",
-            })
-            player_model.unset_anim(player, "pmb_fenn_spear_aim")
-            minetest.sound_play(("pmb_fenn_spear_throw"), {
-                gain = 0.9,
-                object = player,
-                max_hear_distance = 50,
-                pitch = (math.random()*0.1) + 0.90
-            })
-        end
         return itemstack
     end,
 })

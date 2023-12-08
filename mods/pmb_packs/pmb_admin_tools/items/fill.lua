@@ -35,7 +35,7 @@ local function get_pointed_thing(player, eyepos, liquids)
             return pointed_thing
         end
     end
-    return nil
+    return
 end
 
 local function remove_all_ents(player)
