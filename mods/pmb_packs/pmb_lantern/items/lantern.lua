@@ -232,7 +232,8 @@ end
 
 minetest.register_tool("pmb_lantern:iron", {
     description = S("Lantern"),
-    _tt_help = S("Lights up when worn"),
+    _tt_color = 3,
+    _tt_long_desc = S("Lights up when worn"),
     inventory_image = "pmb_lantern_iron.png",
     stack_max = 1,
     groups = { usable = 1, light = 1, accessory = 1, },

@@ -15,7 +15,7 @@ end
 minetest.register_tool("pmb_admin_tools:teleport_to", {
     description = minetest.get_modpath("pmb_util") and pmb_util.desc(S("Teleport Rod"), "purple") or "Teleport rod",
     _tt_long_desc = S("Teleports 20 nodes in some direction, or 200 if sprinting"),
-    _tt_how_to_use = S(""),
+    _tt_how_to_use = S("somethiung"),
     inventory_image = "pmb_admin_tools_teleport_to.png",
     wield_image = "pmb_admin_tools_teleport_to.png",
     tool_capabilities = {
@@ -25,11 +25,8 @@ minetest.register_tool("pmb_admin_tools:teleport_to", {
     on_use = teleport_forward,
     on_secondary_use = function(itemstack, player, pointed_thing) teleport_forward(itemstack, player, pointed_thing, 3) end,
     on_place = function(itemstack, player, pointed_thing) teleport_forward(itemstack, player, pointed_thing, 3) end,
-})
 
-pmb_util.register_on_wield({
-    name = "pmb_admin_tools:teleport_to",
-    on_step = function(player, dtime, itemstack)
+    on_step = function(itemstack, player, dtime)
         if not minetest.get_modpath("playerphysics") then return end
         local pi = player:get_player_control()
         if pi and pi.aux1 and playerphysics then
@@ -38,7 +35,7 @@ pmb_util.register_on_wield({
             playerphysics.remove_physics_factor(player, "speed", "pmb_admin_tools:teleport_to")
         end
     end,
-    on_change_from_item = function(player)
+    on_change_from_item = function(itemstack, player)
         playerphysics.remove_physics_factor(player, "speed", "pmb_admin_tools:teleport_to")
     end,
 })

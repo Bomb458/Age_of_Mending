@@ -10,19 +10,21 @@ tt.register_snippet = function(func)
 	table.insert(tt.registered_snippets, func)
 end
 
-dofile(minetest.get_modpath(minetest.get_current_modname()).."/snippets.lua")
+-- dofile(minetest.get_modpath(minetest.get_current_modname()).."/snippets.lua")
 
 -- Apply item description updates
 
 local function append_snippets()
 	for itemstring, def in pairs(minetest.registered_items) do
-		if itemstring ~= "" and itemstring ~= "air" and itemstring ~= "ignore" and itemstring ~= "unknown" and def ~= nil and def.description ~= nil and def.description ~= "" and def._tt_ignore ~= true then
-			local desc = def.description
+		if itemstring ~= "" and itemstring ~= "air" and itemstring ~= "ignore"
+		and itemstring ~= "unknown" and def ~= nil and def.description ~= nil
+		and def.description ~= "" and def._tt_ignore ~= true then
+			local desc = ""
 			local orig_desc = desc
 			local first = true
 			-- Apply snippets
 			for s=1, #tt.registered_snippets do
-				local str, snippet_color = tt.registered_snippets[s](itemstring)
+				local str, snippet_color = tt.registered_snippets[s](itemstring, def)
 				if snippet_color == nil then
 					snippet_color = tt.COLOR_DEFAULT
 				elseif snippet_color == false then
@@ -32,7 +34,7 @@ local function append_snippets()
 					if first then
 						first = false
 					end
-					desc = desc .. "\n"
+					if s > 1 then desc = desc .. "\n" end
 					if snippet_color then
 						desc = desc .. minetest.colorize(snippet_color, str)
 					else

@@ -28,7 +28,7 @@ end
 
 local function get_pointed_thing(player, eyepos, liquids)
     if not eyepos then eyepos = get_eyepos(player) end
-    local range = pmb_util.get_tool_range(player:get_wielded_item())
+    local range = get_tool_range(player:get_wielded_item())
     local ray = minetest.raycast(eyepos, vector.add(eyepos, vector.multiply(player:get_look_dir(), range)), false, (liquids == true))
     for pointed_thing in ray do
         if pointed_thing.type == "node" then
@@ -45,6 +45,32 @@ local function remove_all_ents(player)
         end
     end
 end
+
+
+local function sort_positions(v, b)
+    return vector.new(
+        ((v.x <= b.x) and v.x) or b.x,
+        ((v.y <= b.y) and v.y) or b.y,
+        ((v.z <= b.z) and v.z) or b.z
+    ),
+    vector.new(
+        ((v.x >= b.x) and v.x) or b.x,
+        ((v.y >= b.y) and v.y) or b.y,
+        ((v.z >= b.z) and v.z) or b.z
+    )
+end
+local function all_nodes_in(v, b)
+    local list = {}
+    for z=v.z, b.z do
+        for y=v.y, b.y do
+            for x=v.x, b.x do
+                list[#list+1] = vector.new(x,y,z)
+            end
+        end
+    end
+    return list
+end
+
 
 local function tex(name)
     return {name,name,name,name,name,name}
@@ -92,10 +118,15 @@ local function add_entity(pos, ent_type, player)
 end
 
 
+local function send_message(player, color, message)
+    minetest.chat_send_player(player:get_player_name(),
+    "[fill tool] "..minetest.colorize(color, message))
+end
+
 minetest.register_tool("pmb_admin_tools:fill", {
-    description = pmb_util.desc(S("Fill Tool"), "purple"),
-    _tt_long_desc = S("Fill tool"),
-    _tt_how_to_use = S("Right click to select a node, left click drag to fill between points"),
+    description = minetest.get_modpath("pmb_util") and pmb_util.desc(S("Fill tool"), "purple") or "Fill tool",
+    -- _tt_long_desc = S("Fill tool"),
+    _tt_how_to_use = S("Right click to select a node, left click drag to fill between points. Use aux1 to select \"under\" the pointed position."),
     inventory_image = "pmb_admin_tools_fill.png",
     wield_image = "pmb_admin_tools_fill.png",
     wield_scale = {x=0.5, y=0.5, z=5},
@@ -131,7 +162,7 @@ minetest.register_tool("pmb_admin_tools:fill", {
         })
         if not pl[player] then pl[player] = get_shell() end
         pl[player].node = table.copy(minetest.get_node(pointed_thing.under))
-        minetest.chat_send_player(player:get_player_name(), minetest.get_node(pointed_thing.under).name)
+        send_message(player, "#f7f", "selection set to "..pl[player].node.name)
     end,
     on_secondary_use = function(itemstack, player)
         minetest.sound_play(("pmb_admin_tools_click"), {
@@ -143,42 +174,14 @@ minetest.register_tool("pmb_admin_tools:fill", {
         local pt = get_pointed_thing(player, nil, true)
         if pt then
             pl[player].node = table.copy(minetest.get_node(pt.under))
-            minetest.chat_send_player(player:get_player_name(), "[fill tool] selection set to "..minetest.colorize("#f0f", pl[player].node.name))
+            send_message(player, "#f7f", "selection set to "..pl[player].node.name)
             return itemstack
         end
         pl[player].node = {name="air"}
-        minetest.chat_send_player(player:get_player_name(),"[fill tool] selection set to "..minetest.colorize("#63f", "air"))
+        send_message(player, "#6af", "selection set to ".. "air")
         return itemstack
     end,
-})
-
-local function sort_positions(v, b)
-    return vector.new(
-        ((v.x <= b.x) and v.x) or b.x,
-        ((v.y <= b.y) and v.y) or b.y,
-        ((v.z <= b.z) and v.z) or b.z
-    ),
-    vector.new(
-        ((v.x >= b.x) and v.x) or b.x,
-        ((v.y >= b.y) and v.y) or b.y,
-        ((v.z >= b.z) and v.z) or b.z
-    )
-end
-local function all_nodes_in(v, b)
-    local list = {}
-    for z=v.z, b.z do
-        for y=v.y, b.y do
-            for x=v.x, b.x do
-                list[#list+1] = vector.new(x,y,z)
-            end
-        end
-    end
-    return list
-end
-
-pmb_util.register_on_wield({
-    name = "pmb_admin_tools:fill",
-    on_step = function(player, dtime, itemstack)
+    on_step = function(itemstack, player, dtime)
         if not pl[player] then pl[player] = get_shell() return end
         if not pl[player].pos1 then return end
 
@@ -214,7 +217,7 @@ pmb_util.register_on_wield({
         end
         pl[player].pos2 = nil
     end,
-    on_change_from_item = function(player)
+    on_change_from_item = function(itemstack, player)
         remove_all_ents(player)
         pl[player].pos2 = nil
         pl[player].pos1 = nil
