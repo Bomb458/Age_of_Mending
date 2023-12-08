@@ -17,27 +17,24 @@ local registers = {
 
 -- call all registered funcs for this event
 local function on_select(stack, player)
-    local ret = ItemStack(stack)
     for i, func in ipairs(registers[1]) do
-        ret = func(stack, player) or ret
+        stack = func(ItemStack(stack), player) or stack
     end
-    return ret
+    return stack
 end
 -- call all registered funcs for this event
 local function on_deselect(stack, player)
-    local ret = ItemStack(stack)
     for i, func in ipairs(registers[2]) do
-        ret = func(stack, player) or ret
+        stack = func(ItemStack(stack), player) or stack
     end
-    return ret
+    return stack
 end
 -- call all registered funcs for this event
 local function on_step(stack, player, dtime)
-    local ret = ItemStack(stack)
     for i, func in ipairs(registers[3]) do
-        ret = func(stack, player) or ret
+        stack = func(ItemStack(stack), player, dtime) or stack
     end
-    return ret
+    return stack
 end
 
 
