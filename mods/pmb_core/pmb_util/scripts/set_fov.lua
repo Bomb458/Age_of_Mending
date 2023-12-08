@@ -1,4 +1,5 @@
 
+pmb_util.player = pmb_util.player or {}
 local pl = pmb_util.player
 
 function pmb_util.get_product(player)

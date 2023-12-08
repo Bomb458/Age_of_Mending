@@ -7,6 +7,14 @@ pmb_util = {}
 pmb_util.player = {}
 
 
+minetest.register_on_joinplayer(function(ObjectRef, last_login)
+    pmb_util.player[ObjectRef] = {}
+end)
+minetest.register_on_leaveplayer(function(ObjectRef, timed_out)
+    pmb_util.player[ObjectRef] = nil
+end)
+
+
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "time.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "tools_and_hand_range.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "rotate_node.lua")
