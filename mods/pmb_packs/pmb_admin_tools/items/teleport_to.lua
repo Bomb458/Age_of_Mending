@@ -36,7 +36,6 @@ minetest.register_tool("pmb_admin_tools:teleport_to", {
         end
     end,
     on_deselect = function(itemstack, player)
-        minetest.log("change from tele")
         playerphysics.remove_physics_factor(player, "speed", "pmb_admin_tools:teleport_to")
     end,
 })
