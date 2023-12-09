@@ -22,12 +22,14 @@ minetest.register_tool("pmb_wield:test", {
             playerphysics.remove_physics_factor(player, "gravity", "pmb_wield:test")
             playerphysics.remove_physics_factor(player, "speed", "pmb_wield:test")
         end
+        return ItemStack("pmb_wield:test 1 "..math.random(20, 50000))
     end,
     on_step = function(stack, player, dtime)
         local vel_y = player:get_velocity().y
         player:add_velocity(vector.new(0, math.max(vel_y * -0.05, 0), 0))
         t = t + dtime if t > 1 then t = t - 1 else return end
         minetest.log("tick")
+        return ItemStack("pmb_wield:test 1 "..math.random(59000, 60000))
     end,
 
     _pmb_combat = {

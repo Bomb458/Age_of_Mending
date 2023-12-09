@@ -34,14 +34,15 @@ minetest.register_tool("pmb_fenn:spear", {
         end
         return itemstack
     end,
-    on_select = function(stack, player)
+    on_select = function(itemstack, player)
     end,
-    on_deselect = function(stack, player)
+    on_deselect = function(itemstack, player)
         player_model.unset_anim(player, "pmb_fenn_spear_aim")
+        return pmb_combat.cooldown.wear_start(ItemStack(itemstack), "cooldown")
     end,
-    on_step = function(stack, player, dtime)
+    on_step = function(itemstack, player, dtime)
         local just_thrown = false
-        stack, just_thrown = pmb_combat.throwable.on_wield_throwable(player, "pmb_fenn:spear_ENTITY", stack, {
+        itemstack, just_thrown = pmb_combat.throwable.on_wield_throwable(player, "pmb_fenn:spear_ENTITY", itemstack, {
             allow_partial_throw = true
         })
         if just_thrown then
@@ -56,7 +57,7 @@ minetest.register_tool("pmb_fenn:spear", {
                 pitch = (math.random()*0.1) + 0.90
             })
         end
-        return stack
+        return itemstack
     end,
     _prj_speed = 40,
     _wield3d_visual = "mesh",

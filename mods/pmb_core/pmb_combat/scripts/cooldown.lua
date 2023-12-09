@@ -45,8 +45,11 @@ end
 
 -- sets back to max wear so it can count back up again
 function pmb_combat.cooldown.wear_start(itemstack, mode)
-    itemstack:set_wear(MAX_WEAR)
-    itemstack:get_meta():set_string("_mode", mode)
+    local meta = itemstack:get_meta()
+    if meta:get_string("_mode") ~= mode then
+        itemstack:set_wear(MAX_WEAR)
+        meta:set_string("_mode", mode)
+    end
     return itemstack
 end
 

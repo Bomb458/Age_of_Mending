@@ -6,4 +6,4 @@ local S = minetest.get_translator(mod_name)
 pmb_wield = {}
 
 dofile(mod_path .. "/api.lua")
--- dofile(mod_path .. "/example.lua")
+dofile(mod_path .. "/example.lua")

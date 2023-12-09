@@ -35,7 +35,10 @@ end
 minetest.register_tool("pmb_admin_tools:camera", {
     description = S("For screenshots"),
     inventory_image = "pmb_admin_tools_camera.png",
-    wield_image = "blank.png",
+    wield_scale = {
+        x=0.5,y=0.5,z=0.5
+    },
+    wield_image = "pmb_admin_tools_camera.png",
     groups = {},
     on_use = function(itemstack, user, pointed_thing)
         zoom_player(user, 0.7)
@@ -46,14 +49,10 @@ minetest.register_tool("pmb_admin_tools:camera", {
     on_place = function(itemstack, user, pointed_thing)
         zoom_player(user, 1.3)
     end,
-})
-
-pmb_util.register_on_wield({
-    name = "pmb_admin_tools:camera",
-    on_change_to_item = function(player)
+    on_select = function(itemstack, player)
         zoom_player(player, 1)
     end,
-    on_change_from_item = function(player)
+    on_deselect = function(itemstack, player)
         remove_player(player)
     end,
 })
