@@ -217,7 +217,7 @@ minetest.register_tool("pmb_admin_tools:fill", {
         end
         pl[player].pos2 = nil
     end,
-    on_change_from_item = function(itemstack, player)
+    on_deselect = function(itemstack, player)
         remove_all_ents(player)
         pl[player].pos2 = nil
         pl[player].pos1 = nil
