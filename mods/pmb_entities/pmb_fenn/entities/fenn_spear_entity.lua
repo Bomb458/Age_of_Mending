@@ -58,7 +58,7 @@ minetest.register_entity("pmb_fenn:spear_ENTITY", {
     _prj_on_collide = function(self, pointed_thing)
         if pointed_thing.type == "node" then
             self.object:set_velocity(vector.new(0,0,0))
-            self._pmb_pop_off_timer = 10
+            self._pmb_pop_off_timer = 6
             self._pmb_stuck = true
             if pointed_thing.intersection_point then
                 self.object:set_pos(pointed_thing.intersection_point)

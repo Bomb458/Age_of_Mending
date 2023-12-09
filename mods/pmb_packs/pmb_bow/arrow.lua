@@ -146,7 +146,7 @@ minetest.register_entity("pmb_bow:arrow_ENTITY", {
         "_pmb_pop_off_timer",
     },
     _age = 0,
-    _prj_gravity = 6.8,
+    _prj_gravity = 9.8,
     _prj_damage_groups = table.copy(damage_groups),
 })
 

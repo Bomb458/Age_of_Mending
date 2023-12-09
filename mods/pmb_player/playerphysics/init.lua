@@ -30,6 +30,17 @@ function playerphysics.add_physics_factor(player, attribute, id, value)
 	player:set_physics_override({[attribute] = raw_value})
 end
 
+function playerphysics.remove_all_physics_factors(player)
+	local meta = player:get_meta()
+	local a = minetest.deserialize(meta:get_string("playerphysics:physics"))
+	local factors = {}
+	for attribute, list in pairs(a) do
+		factors[attribute] = 1
+		a[attribute] = nil
+	end
+	player:set_physics_override(factors)
+end
+
 function playerphysics.remove_physics_factor(player, attribute, id)
 	local meta = player:get_meta()
 	local a = minetest.deserialize(meta:get_string("playerphysics:physics"))

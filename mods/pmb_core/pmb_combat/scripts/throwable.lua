@@ -17,11 +17,18 @@ end
 
 function pmb_combat.throwable.throw(player, entname, itemstack, flags)
     if not flags then flags = {} end
-    local def = minetest.registered_items[itemstack:get_name()]
-    if not def then minetest.log("error", "NO DEF FOR TOOL " .. itemstack:get_name()) return end
+    local def = itemstack and itemstack:get_definition()
+    if not def then minetest.log("error", "NO DEF FOR TOOL") return end
 
     local pos = get_eyepos(player)
     local dir = player:get_look_dir()
+    if def._prj_inaccuracy then
+        dir = vector.offset(dir,
+            (math.random()*2-1) * def._prj_inaccuracy,
+            (math.random()*2-1) * def._prj_inaccuracy,
+            (math.random()*2-1) * def._prj_inaccuracy
+        )
+    end
     local ent = pmb_combat.projectile.add_projectile(player,
         entname,
         pos, dir, (flags.speed or def._prj_speed or 10) * (flags.speed_mult or 1)
@@ -33,6 +40,9 @@ function pmb_combat.throwable.throw(player, entname, itemstack, flags)
         end
         ent._prj_damage_groups = tab
     end
+    if def._prj_on_throw then
+        def._prj_on_throw(ent, itemstack, player)
+    end
     return ent
 end
 
@@ -41,41 +51,35 @@ function pmb_combat.throwable.on_wield_throwable(player, entname, itemstack, fla
     if not flags then flags = {} end
 
     local cl = player_info.get(player)
+    if not cl then return itemstack, false end
     local just_thrown = false
 
+    local meta = itemstack:get_meta()
+    local mode = meta:get_string("_mode") or ""
+
+    if cl.just_pressed.place and mode == "" then
+        itemstack = pmb_combat.cooldown.windup_start(itemstack, player)
+    end
+
     if cl and cl.just_released.place then
-        local meta = itemstack:get_meta()
-        if ((flags.allow_partial_throw and meta:get_string("_mode") == "windup")
-        or meta:get_string("_windup_complete") == "true") then
+        if (mode == "complete") or (flags.allow_partial_throw and mode == "windup") then
 
             local wear = itemstack:get_wear()
             local wear_factor = 1 - wear / MAX_WEAR
             if wear_factor < (flags.min_windup or 0) then
-                itemstack = pmb_combat.cooldown.wear_start(itemstack, "cooldown")
+                itemstack = pmb_combat.cooldown.cooldown_start(itemstack, player)
                 return itemstack, false
             end
 
-            meta:set_string("_windup_complete", "")
             just_thrown = true
             pmb_combat.throwable.throw(player, entname, itemstack, {
                 speed_mult = wear_factor,
                 damage_mult = wear_factor,
             })
-            itemstack = pmb_combat.cooldown.wear_start(itemstack, "cooldown")
+            itemstack = pmb_combat.cooldown.cooldown_start(itemstack, player)
         end
     elseif cl and not cl.ctrl.place then
-        local meta = itemstack:get_meta()
-        meta:set_string("_windup_complete", "")
+        -- itemstack = pmb_combat.cooldown.cooldown_start(itemstack, player)
     end
     return itemstack, just_thrown
 end
-
-
-
-
-function pmb_combat.throwable.register_throwable(name, def)
-    def.cooldown = def.cooldown or 2
-    def.windup = def.windup or 0.5
-    pmb_combat.cooldown.register_cooldown(name, def)
-end
-

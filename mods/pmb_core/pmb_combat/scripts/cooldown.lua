@@ -6,13 +6,6 @@ local MAX_WEAR = 65534
 
 pmb_combat.cooldown = {}
 
-pmb_combat.cooldown.registered_items = {}
-local reg_items = pmb_combat.cooldown.registered_items
-
-local stacks = {}
-local has_registered_items = false
-
-
 
 local function clamp(a,min,max)
     return math.min(math.max(a, min),max)
@@ -36,8 +29,8 @@ end
 
 -- returns true if it can be used and is in end of windup state
 function pmb_combat.cooldown.is_ready(itemstack)
-    local def = reg_items[itemstack:get_name()]
-    local windup = itemstack:get_meta():get_string("_windup_complete") ~= "true"
+    local def = itemstack:get_definition()
+    local windup = itemstack:get_meta():get_string("_mode") ~= "complete"
     if (windup or def.windup == 0) and itemstack:get_wear() == 0 then return true
     else return false end
 end
@@ -66,66 +59,110 @@ function pmb_combat.cooldown.get_mode(itemstack)
 end
 
 
--- tells the system to track this item
-function pmb_combat.cooldown.register_cooldown(name, def)
-    has_registered_items = true
-    reg_items[name] = def
-end
---[[ example:
-pmb_combat.cooldown.register_cooldown(name, {
-    name = "pmb_fenn:spear",
-    cooldown = 3,
-    windup = 0.5,
-    on_windup_complete = function(player, itemstack) return itemstack end,
-    on_cooldown_complete = function(player, itemstack) return itemstack end,
-})
-]]
-
-
--- calls the appropriate trigger functions when cooldown or windup complete
-function pmb_combat.cooldown.handle_triggers(player, itemstack, mode)
-    local def = reg_items[itemstack:get_name()]
-    if not def then
-        minetest.chat_send_all("ERROR NO COOLDOWN DEFINITION FOR " .. itemstack:get_name())
+-- call this when you switch from this to something else
+function pmb_combat.cooldown.on_wield_change_from(itemstack, player)
+    if pmb_combat.cooldown.can_use(itemstack) then
         return itemstack
     end
+
+    local mode = itemstack:get_meta():get_string("_mode")
     if mode == "windup" then
-        itemstack:get_meta():set_string("_windup_complete", "true")
-        if def.on_windup_complete then
-            itemstack = def.on_windup_complete(player, itemstack)
-        end
-    elseif mode == "cooldown" then
-        itemstack:get_meta():set_string("_windup_complete", "")
-        if def.on_cooldown_complete then
-            itemstack = def.on_cooldown_complete(player, itemstack)
-        end
+        return pmb_combat.cooldown.windup_cancel(itemstack, player)
+    end
+end
+
+
+function pmb_combat.cooldown.on_trigger(itemstack, player, trigger_name)
+    local def = itemstack:get_definition()
+    if def[trigger_name] then
+        return def[trigger_name](itemstack, player) or itemstack
     end
     return itemstack
 end
 
 
--- update all items registered, by going through entire inventory
+function pmb_combat.cooldown.windup_start(itemstack, player)
+    itemstack = ItemStack(itemstack)
+    pmb_combat.cooldown.wear_start(itemstack, "windup")
+    return pmb_combat.cooldown.on_trigger(itemstack, player, "_on_windup_start") or itemstack
+end
+
+
+function pmb_combat.cooldown.windup_cancel(itemstack, player)
+    if pmb_combat.cooldown.get_mode(itemstack) ~= "windup" then return itemstack end
+    itemstack = ItemStack(itemstack)
+    itemstack:get_meta():set_string("_mode", "cooldown")
+    itemstack = pmb_combat.cooldown.on_trigger(itemstack, player, "_on_windup_cancelled") or itemstack
+
+    -- only call the complete func if _on_windup_cancelled is not defined
+    if itemstack:get_definition()._on_windup_cancelled then return itemstack end
+    -- allows to make cooldown happen when cancelling
+    return pmb_combat.cooldown.cooldown_complete(itemstack, player)
+end
+
+
+function pmb_combat.cooldown.windup_complete(itemstack, player)
+    itemstack = ItemStack(itemstack)
+    itemstack:get_meta():set_string("_mode", "complete")
+    return pmb_combat.cooldown.on_trigger(itemstack, player, "_on_windup_complete") or itemstack
+end
+
+
+function pmb_combat.cooldown.cooldown_start(itemstack, player)
+    itemstack = ItemStack(itemstack)
+    itemstack:get_meta():set_string("_mode", "")
+    pmb_combat.cooldown.wear_start(itemstack, "cooldown")
+    return pmb_combat.cooldown.on_trigger(itemstack, player, "_on_cooldown_start") or itemstack
+end
+
+
+function pmb_combat.cooldown.cooldown_complete(itemstack, player)
+    itemstack = ItemStack(itemstack)
+    itemstack:get_meta():set_string("_mode", "")
+    itemstack:set_wear(0)
+    return pmb_combat.cooldown.on_trigger(itemstack, player, "_on_cooldown_complete") or itemstack
+end
+
+
+function pmb_combat.cooldown.attempt_to_use(itemstack, player, pointed_thing)
+    if pmb_combat.cooldown.can_use(itemstack) then
+        pmb_combat.cooldown.windup_start(itemstack, player)
+    end
+end
+
+
+-- update all items, by going through entire inventory
 function pmb_combat.cooldown.update_all_in_inventory(player, dtime)
     local inv = player:get_inventory()
     for i = 0, inv:get_size("main") do
         local itemstack = inv:get_stack("main", i)
-        local stackname = itemstack:get_name()
-        if reg_items[stackname] and itemstack:get_wear() > 0 then
-            local mode = itemstack:get_meta():get_string("_mode") --"windup" or "cooldown"
-            if mode ~= "windup" then mode = "cooldown" end
-            itemstack = pmb_combat.cooldown.wear_tick(itemstack, reg_items[stackname][mode] or 1, dtime)
-            if itemstack:get_wear() == 0 then
-                itemstack = pmb_combat.cooldown.handle_triggers(player, ItemStack(itemstack), mode) or itemstack
+        local def = itemstack:get_definition()
+        if def._cooldown or def._windup then
+            local mode = itemstack:get_meta():get_string("_mode") or "" --"windup" or "cooldown"
+
+            --> change durability based on time
+            if mode == "cooldown" or mode == "windup" then
+                itemstack = mode and pmb_combat.cooldown.wear_tick(itemstack, def["_"..mode] or 0, dtime)
             end
-            inv:set_stack("main", i, itemstack)
+
+            -- wear is 0 / full durability so trigger windup or cooldown end triggers
+            if itemstack:get_wear() == 0 then
+                if mode == "windup" then
+                    itemstack = pmb_combat.cooldown.windup_complete(itemstack, player)
+                elseif mode == "cooldown" then
+                    itemstack = pmb_combat.cooldown.cooldown_complete(itemstack, player)
+                end
+            end
+
+            if not itemstack:equals(inv:get_stack("main", i)) then
+                inv:set_stack("main", i, itemstack)
+            end
         end
     end
 end
 
 
 minetest.register_globalstep(function(dtime)
-    -- don't bother if there are no items registered, save cpu
-    if not has_registered_items then return end
     for i, player in ipairs(minetest.get_connected_players()) do
         pmb_combat.cooldown.update_all_in_inventory(player, dtime)
     end
@@ -139,23 +176,39 @@ minetest.register_tool("pmb_combat:cooldown_debug", {
     description = S("For debug"),
     inventory_image = "pmb_wooden_pickaxe.png^[transformR180",
     groups = { not_in_creative_inventory = 1 },
-    on_secondary_use = function(itemstack, user, pointed_thing)
+    on_use = function(itemstack, player, pointed_thing)
         if pmb_combat.cooldown.can_use(itemstack) then
-            itemstack = pmb_combat.cooldown.wear_start(itemstack, "windup")
+            return pmb_combat.cooldown.windup_start(itemstack, player)
         end
+    end,
+    on_deselect = function(itemstack, player)
+        return pmb_combat.cooldown.on_wield_change_from(itemstack, player)
+    end,
+    on_step = function(itemstack, player, dtime)
+    end,
+    _cooldown = 4,
+    _windup = 1,
+    _on_windup_start = function(itemstack, player)
+        minetest.log("windup start")
+        return itemstack
+    end,
+    _on_windup_cancelled = function(itemstack, player)
+        minetest.log("windup cancel")
+        return pmb_combat.cooldown.cooldown_start(itemstack, player)
+    end,
+    _on_windup_complete = function(itemstack, player)
+        minetest.log("hit")
+        return pmb_combat.cooldown.cooldown_start(itemstack, player)
+    end,
+    _on_cooldown_start = function(itemstack, player)
+        minetest.log("cooldown")
+        return itemstack
+    end,
+    _on_cooldown_complete = function(itemstack, player)
+        minetest.log("ready")
         return itemstack
     end,
 })
 
-pmb_combat.cooldown.register_cooldown("pmb_combat:cooldown_debug", {
-    cooldown = 3,
-    windup = 0.3,
-    on_windup_complete = function(player, itemstack)
-        return itemstack
-    end,
-    on_cooldown_complete = function(player, itemstack)
-        return itemstack
-    end,
-})
 
 

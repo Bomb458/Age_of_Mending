@@ -130,7 +130,7 @@ local function player_tick(player, dtime)
     -- only set any changes if changes were made
     if w.stack_changed then
         inv:set_stack(w.list, w.index, w.stack)
-        minetest.log(w.stack:to_string())
+        -- minetest.log(w.stack:to_string())
     end
     if f and f.stack_changed then
         inv:set_stack(pi.last_list, pi.last_index, f.stack)

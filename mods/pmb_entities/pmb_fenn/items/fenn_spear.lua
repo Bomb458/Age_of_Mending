@@ -19,26 +19,18 @@ minetest.register_tool("pmb_fenn:spear", {
     description = S("Fenn Spear"),
     inventory_image = "pmb_fenn_spear_inv.png",
     groups = { not_in_creative_inventory = 1 },
+    range = 0,
     on_secondary_use = function(itemstack, user, pointed_thing)
-        if pmb_combat.cooldown.is_ready(itemstack) then
-            player_model.set_anim(user, {tag="pmb_fenn_spear_aim", actions={"aim"}})
-            return use_spear(itemstack, user, pointed_thing)
-        end
-        return itemstack
+        return pmb_combat.cooldown.attempt_to_use(itemstack, user, pointed_thing)
     end,
     on_place = function(itemstack, user, pointed_thing)
-        if (not user) or (not minetest.is_player(user)) then return end
-        if pmb_combat.cooldown.is_ready(itemstack) then
-            player_model.set_anim(user, {tag="pmb_fenn_spear_aim", actions={"aim"}})
-            return use_spear(itemstack, user, pointed_thing)
-        end
-        return itemstack
+        return pmb_combat.cooldown.attempt_to_use(itemstack, user, pointed_thing)
     end,
     on_select = function(itemstack, player)
     end,
     on_deselect = function(itemstack, player)
         player_model.unset_anim(player, "pmb_fenn_spear_aim")
-        return pmb_combat.cooldown.wear_start(ItemStack(itemstack), "cooldown")
+        return pmb_combat.cooldown.on_wield_change_from(itemstack, player)
     end,
     on_step = function(itemstack, player, dtime)
         local just_thrown = false
@@ -59,19 +51,8 @@ minetest.register_tool("pmb_fenn:spear", {
         end
         return itemstack
     end,
-    _prj_speed = 40,
-    _wield3d_visual = "mesh",
-    _wield3d_mesh = "pmb_fenn_spear.b3d",
-    _wield3d_textures = "pmb_fenn_spear.png",
-    _wield3d_rotation = {x=0, y=-60, z=-90},
-    _wield3d_offset = {x=0, y=9.0, z=1},
-    _wield3d_scale = {x=0.5, y=0.5, z=0.5}
-})
 
-pmb_combat.cooldown.register_cooldown("pmb_fenn:spear", {
-    cooldown = 3,
-    windup = 1,
-    on_cooldown_complete = function(player, itemstack)
+    _on_cooldown_complete = function(itemstack, player)
         wield3d.update(player, {
             _wield3d_visual = "mesh",
             _wield3d_mesh = "pmb_fenn_spear.b3d",
@@ -82,4 +63,14 @@ pmb_combat.cooldown.register_cooldown("pmb_fenn:spear", {
         })
         return itemstack
     end,
+    _cooldown = 1.5,
+    _windup = 1,
+
+    _prj_speed = 40,
+    _wield3d_visual = "mesh",
+    _wield3d_mesh = "pmb_fenn_spear.b3d",
+    _wield3d_textures = "pmb_fenn_spear.png",
+    _wield3d_rotation = {x=0, y=-60, z=-90},
+    _wield3d_offset = {x=0, y=9.0, z=1},
+    _wield3d_scale = {x=0.5, y=0.5, z=0.5}
 })
