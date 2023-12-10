@@ -1,28 +1,33 @@
 local mod_name = minetest.get_current_modname()
 local S = minetest.get_translator(mod_name)
 
-local formspec = [[
-    size[10,4]
-    list[context;main;0,0;10,3;]
-    list[current_player;main;0,5;8,4;]
-]]
+
+
+
+local formspec
+do
+    local fs, size = pmb_inventory.player.get_formspec(nil)
+    local y = 12-size.y-2.3
+
+    formspec = "size[24.00,12.0]"..
+    pmb_inventory.get_9patch(4.5, y-2.79, 11, 4, pmb_inventory.get_bg9patch_texture("#65958d"), "false", 32)..
+    pmb_inventory.get_itemslot_array(5, y-2.2, 10, 3)..
+    "list[context;main;5,"..tostring(y-2.2)..";10,3;]"..
+    "listring[context;main]"..
+    "listring[current_player;main]"..
+    fs
+end
+
+
 
 local function set_up_inventory(pos)
     local meta = minetest.get_meta(pos)
     local inv = meta:get_inventory()
-    local fs, size = pmb_inventory.player.get_formspec(nil)
-    local y = 12-size.y-2.3
+    if meta:get_string("formspec") == formspec then return end
     inv:set_size("main", 10*3)
-    meta:set_string("formspec",
-            "size[24.00,12.0]"..
-            pmb_inventory.get_9patch(4.5, y-2.79, 11, 4, pmb_inventory.get_bg9patch_texture("#65958d"), "false", 32)..
-            pmb_inventory.get_itemslot_array(5, y-2.2, 10, 3)..
-            "list[context;main;5,"..tostring(y-2.2)..";10,3;]"..
-            "listring[context;main]"..
-            "listring[current_player;main]"..
-            fs
-    )
+    meta:set_string("formspec", formspec)
     meta:set_string("infotext", "Chest");
+    return true
 end
 
 minetest.register_node('pmb_storage:chest', {
@@ -40,14 +45,14 @@ minetest.register_node('pmb_storage:chest', {
     on_construct = function(pos)
         set_up_inventory(pos)
     end,
+    on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
+        set_up_inventory(pos)
+    end,
     on_destruct = function(pos)
         pmb_inventory.drop_contents(pos)
     end,
     _on_node_update = function(pos, cause)
-        if cause == "place" then
-            set_up_inventory(pos)
-            return true
-        end
+        if set_up_inventory(pos) then return true end
     end
 })
 

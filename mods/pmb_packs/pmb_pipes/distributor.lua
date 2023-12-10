@@ -43,6 +43,7 @@ local function fix_formspec(pos)
     meta:set_string("infotext", "Distributor");
     local inv = meta:get_inventory()
     inv:set_size("main", 5)
+    return true
 end
 
 minetest.register_node('pmb_pipes:distributor', {
@@ -85,8 +86,11 @@ minetest.register_node('pmb_pipes:distributor', {
         on_destruct = function(pos)
         pmb_inventory.drop_contents(pos)
     end,
-    _on_node_update = function(pos)
+    on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
         fix_formspec(pos)
+    end,
+    _on_node_update = function(pos)
+        if fix_formspec(pos) then return true end
     end,
     on_metadata_inventory_move = function(pos, from_list, from_index, to_list, to_index, count, player)
         pmb_pipes.start_timer(pos)

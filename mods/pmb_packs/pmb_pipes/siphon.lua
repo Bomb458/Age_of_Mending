@@ -93,6 +93,7 @@ local function fix_formspec(pos)
     inv:set_size("main", 1)
     meta:set_string("formspec", formspec)
     meta:set_string("infotext", "Siphon");
+    return true
 end
 
 minetest.register_node('pmb_pipes:siphon', {
@@ -142,12 +143,15 @@ minetest.register_node('pmb_pipes:siphon', {
         on_destruct = function(pos)
         pmb_inventory.drop_contents(pos)
     end,
-    _on_node_update = function(pos)
+    on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
         fix_formspec(pos)
+    end,
+    _on_node_update = function(pos)
         local nt = minetest.get_node_timer(pos)
         if not nt:is_started() then
             nt:start(1.0)
         end
+        if fix_formspec(pos) then return true end
     end,
     on_metadata_inventory_move = function(pos, from_list, from_index, to_list, to_index, count, player)
         pmb_pipes.start_timer(pos)
