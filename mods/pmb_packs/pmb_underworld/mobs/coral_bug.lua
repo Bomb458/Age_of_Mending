@@ -144,7 +144,7 @@ minetest.register_entity("pmb_underworld:coral_bug", {
             animation = "walk",
             step = function(self, dtime, moveresult)
                 if self._removed then return false end
-                if self._pmb_target and not self._pmb_to_pos then
+                if self._pmb_target and ((not self._pmb_path) or #self._pmb_path < 1) then
                     self._pmb_to_pos = self._pmb_target:get_pos()
                     self._pmb_path = {self._pmb_to_pos}
                 end
