@@ -18,8 +18,8 @@ function  pmb_cooking.cooker_offer_item(pos, itemstack)
         timer:start(1.0)
     end
     local node = minetest.get_node(pos)
-    local self = minetest.registered_nodes[node.name]
-    local recipe = pmb_cooking.get_recipe(itemstack:get_name(), self._cook_group(pos))
+    local def = minetest.registered_nodes[node.name]
+    local recipe = pmb_cooking.get_recipe(itemstack:get_name(), def._cook_group(pos))
     if not recipe then
         return itemstack
     end

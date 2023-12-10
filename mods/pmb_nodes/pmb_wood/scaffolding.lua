@@ -67,7 +67,8 @@ minetest.register_node("pmb_wood:scaffolding", {
         for i = 0, 6 do
             to_pos = vector.add(to_pos, dir)
             local node = minetest.get_node(to_pos)
-            if minetest.registered_nodes[node.name].buildable_to then
+            local def = minetest.registered_nodes[node.name]
+            if def and def.buildable_to then
                 minetest.dig_node(to_pos)
                 minetest.set_node(to_pos, {name=itemstack:get_name()})
                 local n = minetest.get_node(to_pos)

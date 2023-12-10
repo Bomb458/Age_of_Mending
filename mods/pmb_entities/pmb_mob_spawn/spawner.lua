@@ -150,13 +150,14 @@ function me.spawn_mob_at(pos)
 end
 
 function me.find_ground_at(pos, max_search)
-    local def = minetest.registered_nodes[minetest.get_node(pos).name]
+    local sdef = minetest.registered_nodes[minetest.get_node(pos).name]
 
-    if def and def.walkable then
+    if sdef and sdef.walkable then
         for i=1, max_search or 10 do
             local p = vector.offset(pos, 0, i, 0)
             local node = minetest.get_node(p)
-            if not minetest.registered_nodes[node.name].walkable then
+            local def = minetest.registered_nodes[node.name]
+            if def and not def.walkable then
                 if minetest.get_item_group(node.name, "full_solid") == 0 then
                     return vector.offset(pos, 0, i, 0)
                 end
@@ -166,7 +167,8 @@ function me.find_ground_at(pos, max_search)
         for i=0, max_search or 10 do
             local p = vector.offset(pos, 0, -i, 0)
             local node = minetest.get_node(p)
-            if minetest.registered_nodes[node.name].walkable then
+            local def = minetest.registered_nodes[node.name]
+            if def and def.walkable then
                 if minetest.get_item_group(node.name, "full_solid") > 0 then
                     return vector.offset(pos, 0, -i + 1, 0)
                 end

@@ -425,11 +425,12 @@ minetest.register_craftitem("sum_airship:boat", {
         end
         local node = minetest.get_node(pointed_thing.under)
         if placer and not placer:get_player_control().sneak then
-            if minetest.registered_nodes[node.name] and minetest.registered_nodes[node.name].on_rightclick then
-                return minetest.registered_nodes[node.name].on_rightclick(pointed_thing.under, node, placer, itemstack) or itemstack
+            local def = minetest.registered_nodes[node.name]
+            if def and def.on_rightclick then
+                return def.on_rightclick(pointed_thing.under, node, placer, itemstack) or itemstack
             end
         end
-        local pos = vector.offset(pointed_thing.above, 0, 0.5, 0)
+        local pos = vector.offset(pointed_thing.above, 0, 0, 0)
         local self = minetest.add_entity(pos, "sum_airship:boat"):get_luaentity()
         if not minetest.is_creative_enabled(placer:get_player_name()) then
             itemstack:take_item()

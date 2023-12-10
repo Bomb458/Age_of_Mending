@@ -32,7 +32,8 @@ minetest.register_entity("pmb_fenn:spear_ENTITY", {
                 self.object:get_pos(),
                 vector.multiply(vector.normalize(self._prj_dir or vector.new(0,0,0)), 0.01))
             local node = minetest.get_node(checkpos)
-            if not minetest.registered_nodes[node.name].walkable then
+            local def = minetest.registered_nodes[node.name]
+            if def and not def.walkable then
                 self._pmb_stuck = false
             end
             if self._pmb_pop_off_timer and self._pmb_pop_off_timer > 0 then
@@ -48,7 +49,8 @@ minetest.register_entity("pmb_fenn:spear_ENTITY", {
     _prj_can_collide = function(self, pointed_thing)
         if pointed_thing.type == "node" then
             local node = minetest.get_node(pointed_thing.under)
-            if minetest.registered_nodes[node.name].walkable then
+            local def = minetest.registered_nodes[node.name]
+            if def and minetest.registered_nodes[node.name].walkable then
                 return true
             end
         else

@@ -39,10 +39,6 @@ function pmb_trees.register_sapling(name)
         on_place = function(itemstack, placer, pointed_thing)
             return pmb_util.only_place_above(itemstack, placer, pointed_thing, {"soil"})
         end,
-        -- on_rightclick = function (pos, node)
-        --   local nn = minetest.registered_nodes[node.name]._tree_type
-        --   pmb_trees.grow_tree.general(pos, node, nn)
-        -- end,
     })
 end
 

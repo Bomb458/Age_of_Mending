@@ -5,9 +5,9 @@ local S = minetest.get_translator(mod_name)
 
 
 function pmb_doors.open_door(pos, node, clicker, itemstack, pointed_thing)
-    node.name = minetest.registered_nodes[node.name]._pmb_doors_alt_state or node.name
-    minetest.set_node(pos, node)
     local def = minetest.registered_nodes[node.name]
+    node.name = def and def._pmb_doors_alt_state or node.name
+    minetest.set_node(pos, node)
 
     if def and def._pmb_door_sounds then
         local sounddef = (def._pmb_door_sounds)

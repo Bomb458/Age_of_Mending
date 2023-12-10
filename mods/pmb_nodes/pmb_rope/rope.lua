@@ -37,8 +37,9 @@ function pmb_rope.rope_extend(itemstack, _placer, pos)
     for i=0, 64 do
         local p = vector.offset(pos, 0, -i, 0)
         local node = minetest.get_node(p)
-        if minetest.registered_nodes[node.name].walkable then return itemstack end
-        if node.name == "air" or minetest.registered_nodes[node.name].buildable_to then
+        local def = minetest.registered_nodes[node.name]
+        if (not def) or def.walkable then return itemstack end
+        if node.name == "air" or def.buildable_to then
             minetest.dig_node(p)
             minetest.set_node(p, {name = itemstack:get_name()})
             itemstack:take_item()

@@ -100,7 +100,8 @@ minetest.register_entity("pmb_muskets:musket_shot_ENTITY", {
         for pointed_thing in ray do
             if pointed_thing.type == "node" then
                 local node = minetest.get_node(pointed_thing.under)
-                if minetest.registered_nodes[node.name].walkable then
+                local def = minetest.registered_nodes[node.name]
+                if def and def.walkable then
                     collided = true
                     pos = pointed_thing.intersection_point
                     self.object:set_pos(pos)

@@ -32,7 +32,8 @@ minetest.register_entity("pmb_kelar:rock_ENTITY", {
     _prj_can_collide = function(self, pointed_thing)
         if pointed_thing.type == "node" then
             local node = minetest.get_node(pointed_thing.under)
-            if minetest.registered_nodes[node.name].walkable then
+            local def = minetest.registered_nodes[node.name]
+            if def and def.walkable then
                 return true
             end
         else

@@ -8,9 +8,9 @@ function pmb_cooking.do_node_sound(pos, sound_name)
         node_sounds[index] = {handle = 0, timer = 10}
         local sound
         local node = minetest.get_node(pos)
-        node = minetest.registered_nodes[node.name]
-        if node._custom_sounds then
-            sound = node._custom_sounds[sound_name or "passive"]
+        local def = minetest.registered_nodes[node.name]
+        if def._custom_sounds then
+            sound = def._custom_sounds[sound_name or "passive"]
         end
         if not sound then return end
         local name = sound.name or ""

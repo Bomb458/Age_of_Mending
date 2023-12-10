@@ -8,7 +8,8 @@ pmb_combat.projectile = {}
 function pmb_combat.projectile.is_node_or_hostile(self, pointed_thing)
     if pointed_thing.type == "node" then
         local node = minetest.get_node(pointed_thing.under)
-        if minetest.registered_nodes[node.name].walkable then
+        local def = minetest.registered_nodes[node.name]
+        if def and def.walkable then
             return true
         end
     else

@@ -27,7 +27,7 @@ function player_info.is_solid_block(pointed_thing)
   if pointed_thing.type == "node" then
     local node = minetest.get_node(pointed_thing.under)
     local def = minetest.registered_nodes[node.name]
-    if def.walkable then
+    if def and def.walkable then
       return true
     end
   end
@@ -69,7 +69,7 @@ function player_info.do_raycasts(player)
   else
     local node = minetest.get_node(epos)
     local def = minetest.registered_nodes[node.name]
-    if node.name ~= "air" and node.name ~= "ignore" and not def.pointable then
+    if node.name ~= "air" and node.name ~= "ignore" and not ((not def) or def.pointable) then
       pointed_node = node.name
     end
   end

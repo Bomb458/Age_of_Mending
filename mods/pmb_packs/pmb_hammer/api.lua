@@ -49,7 +49,9 @@ local function wear_tool(itemstack, group)
 end
 
 local function do_node_sound(pos, node)
-    local sound = minetest.registered_nodes[node.name].sounds.dug
+    local def = minetest.registered_nodes[node.name]
+    if not def then return end
+    local sound = def.sounds.dug
     minetest.sound_play(sound.name, {
         gain = sound.gain,
         pos = pos,
@@ -68,7 +70,9 @@ function pmb_hammer.paint_node(itemstack, player, pointed_thing)
     local tool_caps = itemstack:get_tool_capabilities().groupcaps
     local node = minetest.get_node(pointed_thing.under)
     if node.name == pl[player].node then return end
-    local node_caps = minetest.registered_nodes[node.name].groups
+    local def = minetest.registered_nodes[node.name]
+    if not def then return itemstack end
+    local node_caps = def.groups
     local can_paint = false
     local group
     -- check to make sure you could dig this

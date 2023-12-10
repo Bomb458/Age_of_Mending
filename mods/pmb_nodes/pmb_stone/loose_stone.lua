@@ -43,7 +43,8 @@ local function on_update(pos, cause, user, count, payload)
 
     if cause == "cavein" then
         local node = minetest.get_node(vector.offset(pos, 0, -1, 0))
-        if (minetest.registered_nodes[node.name].buildable_to
+        local def = minetest.registered_nodes[node.name]
+        if def and (def.buildable_to
         or (prop_all and (minetest.get_item_group(node.name, "loose_stone") > 0))) then
             local offset = pos.y - (payload and (payload.pos or {}).y) or pos.y
             timer:start(1)
