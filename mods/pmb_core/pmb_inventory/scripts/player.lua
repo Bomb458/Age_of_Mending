@@ -14,7 +14,7 @@ function pmb_inventory.get_itemslot_array(x, y, width, height, hotbar)
     for k = 0, height - 1, 1 do
         if hotbar and k == height - 1 then y = y + hotbar end
         for i = 0, width - 1, 1 do
-            ret = ret .."image["..(x+i+0.025 - o/2)..","..(y+k-0.0 - p/2)..";"..(1+o)..","..(1+p)..";pmb_inv_itemslot_bg.png^[opacity:150]"
+            ret = ret .."image["..(x+i+0.025 - o/2)..","..(y+k-0.0 - p/2)..";"..(1+o)..","..(1+p)..";pmb_inv_itemslot_bg.png^[opacity:70]"
         end
     end
     return ret
@@ -33,16 +33,24 @@ end
 
 function pmb_inventory.player.init_hotbar(player)
     player:hud_set_hotbar_itemcount(me.width)
-    player:hud_set_hotbar_selected_image("pmb_inv_hotbar_select.png^[colorize:#603866:256")
-    player:hud_set_hotbar_image("white.png^[colorize:#81507b:256")
+    player:hud_set_hotbar_selected_image("pmb_inv_hotbar_select.png^[colorize:#2c2c5d:255")
+    player:hud_set_hotbar_image("white.png^[colorize:#4f4072:255")
     -- player:hud_set_flags({hotbar=false})
     me.p[player] = {}
 end
 
+function pmb_inventory.get_9patch(x, y, w, h, texture, clip, middle)
+    return "background9["..
+    x..","..y..";"..
+    w..","..h..";"..texture..";"..clip..";"..middle.."]"
+end
+function pmb_inventory.get_bg9patch_texture(color)
+    return "pmb_inv_bg.png^[multiply:"..color.."^pmb_inv_bg_outline.png"
+end
 
 pmb_inventory.register_formspec_process("inventory", "pmb_inventory:main", function(flags)
     local offset, size = flags.offset, flags.size
-    if offset==nil then offset = {x=5, y=12} end
+    if offset==nil then offset = {x=5, y=11.5} end
     if size==nil then size = {x=me.width, y=me.height} end
     return (
         "bgcolor[#00000000]"..
@@ -52,7 +60,9 @@ pmb_inventory.register_formspec_process("inventory", "pmb_inventory:main", funct
         "listcolors[#66504f00;#554a6440]"..
         pmb_inventory.player.get_armor({x=offset.x+10.3,y=offset.y-me.height})..
         pmb_inventory.player.get_accessories({x=offset.x+11.3,y=offset.y-me.height})..
-        "background["..(offset.x-0.5)..","..(offset.y-0.5 - me.height)..";"..(size.x+3.5)..","..(size.y+1)..";pmb_inv_bg.png^[opacity:200]"
+        "background9["..
+        (offset.x-0.5)..","..(offset.y-0.6 - me.height)..";"..
+        (size.x+3.5)..","..(size.y+1.5)..";pmb_inv_bg.png^[multiply:#877f7f^pmb_inv_bg_outline.png;false;32]"
     )
 end)
 
@@ -94,7 +104,7 @@ local function get_craft_menu(player, method)
     return (
         "size[24.00,12.0]"..
         pmb_inventory.get_formspec_of_type("crafting", {player=player, method=method}) ..
-        pmb_inventory.get_formspec_of_type("inventory", {offset={x=5, y=12}, size={x=me.width, y=me.height}})
+        pmb_inventory.get_formspec_of_type("inventory", {offset={x=5, y=11.5}, size={x=me.width, y=me.height}})
     )
 end
 pmb_inventory.player.get_craft_menu = get_craft_menu

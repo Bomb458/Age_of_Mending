@@ -67,30 +67,39 @@ local function get_filter(pos)
     return out
 end
 
+
+local formspec = ""
+do
+    local fs, size = pmb_inventory.player.get_formspec(nil)
+    local y = 12-size.y-2
+    formspec = (
+        "size[24.00,12.0]"..
+        pmb_inventory.get_9patch(8, y-3.5, 6, 4, pmb_inventory.get_bg9patch_texture("#8e6e59"), "false", "32")..
+        "image[10.2,"..tostring(y-2)..";2,1;pmb_pipes_text_filter.png]"..
+        ((pmb_inventory and pmb_inventory.get_itemslot_array(8.5, y-1, 5, 1)) or "")..
+        "list[context;filter;8.5,"..tostring(y-1)..";5,1;]"..
+        ((pmb_inventory and pmb_inventory.get_itemslot_array(10.5, y-3, 1, 1)) or "")..
+        "list[context;main;10.5,"..tostring(y-3)..";1,1;]"..
+        fs
+    )
+end
+
 local function fix_formspec(pos)
     -- set up the formspec and stuff
     local meta = minetest.get_meta(pos)
+    if meta:get_string("formspec") == formspec then return end
     local inv = meta:get_inventory()
     inv:set_size("filter", 5)
     inv:set_size("main", 1)
-    local fs, size = pmb_inventory.player.get_formspec(nil)
-    local y = 12-size.y-2
-    meta:set_string("formspec",
-        "size[24.00,12.0]"..
-        "image[10.2,"..tostring(y-1)..";2,1;pmb_pipes_text_filter.png]"..
-        ((pmb_inventory and pmb_inventory.get_itemslot_array(8.5, y, 5, 1)) or "")..
-        "list[context;filter;8.5,"..tostring(y)..";5,1;]"..
-        ((pmb_inventory and pmb_inventory.get_itemslot_array(10.5, y-2, 1, 1)) or "")..
-        "list[context;main;10.5,"..tostring(y-2)..";1,1;]"..
-        fs
-    )
+    meta:set_string("formspec", formspec)
     meta:set_string("infotext", "Siphon");
 end
 
 minetest.register_node('pmb_pipes:siphon', {
-    description = pmb_util.desc(S("Copper Pipe"), "blue"),
-    _tt_long_desc = S("Takes items from any \"main\" inventory behind it if they match the filter, and then puts them in the pipe or inventory it's facing."),
-    groups = { dig_immediate = 3, choppy = 1, solid = 1, suffocates = 0, pipe = 1, siphon = 1},
+    description = pmb_util.desc(S("Pipe Siphon"), "blue"),
+    _tt_long_desc = S("Takes items from any \"main\" inventory behind it if they match the filter,"..
+        "and then puts them in the pipe or inventory it's facing."),
+    groups = { cracky = 1, oddly_breakable_by_hand = 2, solid = 1, suffocates = 0, pipe = 1, siphon = 1},
     tiles = {"pmb_pipes_siphon.png", "pmb_pipes_siphon.png", "pmb_pipes_siphon_top.png", "pmb_pipes_siphon_top.png",},
     sounds = pmb_sounds.default_wood(),
     paramtype = "light",

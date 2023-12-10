@@ -1,3 +1,5 @@
+local mod_name = minetest.get_current_modname()
+local S = minetest.get_translator(mod_name)
 
 local adjacent = {
     [0] = vector.new( 0,-1, 0),
@@ -18,25 +20,35 @@ local function get_adjacent_outputs(pos, exclude)
     return out
 end
 
+
+local formspec
+do
+    local fs, size = pmb_inventory.player.get_formspec(nil)
+    local y = 12-size.y-2
+    formspec = (
+        "size[24.00,12.0]"..
+        pmb_inventory.get_9patch(10, y-1.5, 2, 2, pmb_inventory.get_bg9patch_texture("#8e6e59"), "false", "32")..
+        ((pmb_inventory and pmb_inventory.get_itemslot_array(10.5, y-1, 1, 1)) or "")..
+        "list[context;main;10.5,"..tostring(y-1)..";1,1;]"..
+        fs
+    )
+end
+
+
 local function fix_formspec(pos)
     -- set up the formspec and stuff
     local meta = minetest.get_meta(pos)
-    local fs, size = pmb_inventory.player.get_formspec(nil)
-    local y = 12-size.y-2
-    meta:set_string("formspec",
-        "size[24.00,12.0]"..
-        ((pmb_inventory and pmb_inventory.get_itemslot_array(10.5, y, 1, 1)) or "")..
-        "list[context;main;10.5,"..tostring(y)..";1,1;]"..
-        fs
-    )
+    if meta:get_string("formspec") == formspec then return end
+    meta:set_string("formspec", formspec)
     meta:set_string("infotext", "Distributor");
     local inv = meta:get_inventory()
     inv:set_size("main", 5)
 end
 
 minetest.register_node('pmb_pipes:distributor', {
-    description = "Item distributor",
-    groups = { full_solid = 1, dig_immediate = 3, choppy = 1, solid = 1, suffocates = 0, pipe = 1, distributor = 1},
+    description = "Item Distributor",
+    _tt_long_desc = S("Moves items equally to all adjacent inventories except the one it is facing away from coming from (red)."),
+    groups = { full_solid = 1, cracky = 1, oddly_breakable_by_hand = 2, solid = 1, suffocates = 0, pipe = 1, distributor = 1},
     tiles = {"pmb_pipes_distributor_back.png", "pmb_pipes_distributor_front.png", "pmb_pipes_distributor.png",},
     sounds = pmb_sounds.default_wood(),
     paramtype = "light",

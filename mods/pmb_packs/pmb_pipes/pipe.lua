@@ -52,25 +52,33 @@ if true then
     }
 end
 
-local function fix_formspec(pos)
-    local meta = minetest.get_meta(pos)
+local formspec
+do
     local fs, size = pmb_inventory.player.get_formspec(nil)
     local y = 12-size.y-2
-    meta:set_string("formspec",
+    formspec = (
         "size[24.00,12.0]"..
-        ((pmb_inventory and pmb_inventory.get_itemslot_array(10.5, y, 1, 1)) or "")..
-        "list[context;main;10.5,"..tostring(y)..";1,1;]"..
+        pmb_inventory.get_9patch(10, y-1.5, 2, 2, pmb_inventory.get_bg9patch_texture("#8e6e59"), "false", "32")..
+        ((pmb_inventory and pmb_inventory.get_itemslot_array(10.5, y-1, 1, 1)) or "")..
+        "list[context;main;10.5,"..tostring(y-1)..";1,1;]"..
         fs
     )
+end
+
+
+local function fix_formspec(pos)
+    local meta = minetest.get_meta(pos)
+    if meta:get_string("formspec") == formspec then return end
     meta:set_string("infotext", "Pipe");
+    meta:set_string("formspec", formspec)
     local inv = meta:get_inventory()
     inv:set_size("main", 1)
 end
 
 minetest.register_node('pmb_pipes:pipe', {
-    description = pmb_util.desc(S("Copper Pipe"), "blue"),
+    description = pmb_util.desc(S("Copper Item Pipe"), "blue"),
     _tt_long_desc = S("Moves items to the next pipe or any inventory with a \"main\" list it's facing."),
-    groups = { dig_immediate = 3, choppy = 1, solid = 1, suffocates = 0, pipe = 1},
+    groups = { cracky = 1, oddly_breakable_by_hand = 2, solid = 1, suffocates = 0, pipe = 1},
     tiles = {"pmb_pipes_siphon.png", "pmb_pipes_siphon.png", "pmb_pipes_pipe.png"},
     sounds = pmb_sounds.default_wood(),
     paramtype = "light",
