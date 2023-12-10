@@ -73,6 +73,7 @@ dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "decorations.lua")
 dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "ore.lua")
 
 local set_light = function(minp, maxp, seed)
+    if (maxp.y < pmb_vars.overworld.alt_min) or (minp.y > pmb_vars.overworld.alt_max) then return end
     local vm = minetest.get_voxel_manip(minp, maxp)
     vm:update_liquids()
     vm:write_to_map()
