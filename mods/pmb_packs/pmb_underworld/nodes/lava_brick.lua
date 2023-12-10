@@ -76,9 +76,8 @@ if true then
     minetest.register_craft({
         output = "pmb_underworld:lava_brick_lamp 8",
         recipe = {
-        {s, s, s},
-        {s, l, s},
-        {s, s, s},
+        {l},
+        {s},
         },
     })
 end
