@@ -21,7 +21,8 @@ function player_info.do_radar(player)
     for pointed_thing in ray do
         if pointed_thing.type == "node" and pointed_thing.under then
             local node = minetest.get_node(pointed_thing.under)
-            if minetest.registered_nodes[node.name].walkable then
+            local def = minetest.registered_nodes[node.name]
+            if def and def.walkable then
                 dist_to_node = vector.distance(pointed_thing.under, from_pos)
                 if dist_to_node > 0.1 then
                     break
