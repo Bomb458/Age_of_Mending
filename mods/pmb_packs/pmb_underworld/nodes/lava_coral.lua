@@ -36,6 +36,7 @@ minetest.register_node("pmb_underworld:lava_coral_top", {
     sounds = pmb_sounds.default_stone(),
     light_source = pmb_underworld.lava_rock_light,
 })
+pmb_util.register_all_shapes("pmb_underworld:lava_coral_top")
 
 minetest.register_node("pmb_underworld:lava_coral_sparse", {
     description = pmb_util.desc(S("Coral Covered Lava Rock"), "grey"),
@@ -59,6 +60,7 @@ minetest.register_node("pmb_underworld:lava_coral_sparse", {
     sounds = pmb_sounds.default_stone(),
     light_source = pmb_underworld.lava_rock_light,
 })
+pmb_util.register_all_shapes("pmb_underworld:lava_coral_sparse")
 
 minetest.register_node("pmb_underworld:lava_coral", {
     description = pmb_util.desc(S("Lava Coral"), "grey"),
@@ -82,3 +84,4 @@ minetest.register_node("pmb_underworld:lava_coral", {
     sounds = pmb_sounds.default_stone(),
     light_source = pmb_underworld.lava_rock_light,
 })
+pmb_util.register_all_shapes("pmb_underworld:lava_coral")

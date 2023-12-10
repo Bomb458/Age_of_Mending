@@ -106,6 +106,7 @@ if true then
         },
     })
 end
+pmb_util.register_all_shapes("pmb_underworld:lava_brick_pillar")
 
 
 minetest.register_node('pmb_underworld:lava_brick_coral', {
@@ -126,3 +127,4 @@ if true then
         },
     })
 end
+pmb_util.register_all_shapes("pmb_underworld:lava_brick_coral")

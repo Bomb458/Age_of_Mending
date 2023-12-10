@@ -8,6 +8,7 @@ minetest.register_node('pmb_underworld:glow_rock', {
   sounds = pmb_sounds.default_stone(),
   light_source = 14,
 })
+pmb_util.register_all_shapes("pmb_underworld:glow_rock")
 
 local adjacent = {
   [0] = { x= 1, y= 0, z= 0 },
