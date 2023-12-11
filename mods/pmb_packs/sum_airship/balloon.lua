@@ -270,7 +270,7 @@ function me.get_balloon_collide(self)
     for _, check in pairs(balloon_nodes) do
         local n = minetest.get_node(vector.add(check.p, o))
         if n and minetest.registered_nodes[n.name]
-        and minetest.registered_nodes[n.name].walkable then
+        and (minetest.registered_nodes[n.name] or {}).walkable then
             force = vector.add(force, check.dir)
         end
     end
@@ -310,7 +310,7 @@ function ship.on_step(self, dtime, moveresult)
     local v = self.object:get_velocity()
     local p = self.object:get_pos()
     local node_below = minetest.get_node(vector.offset(p, 0, -0.8, 0)).name
-    local is_on_floor = minetest.registered_nodes[node_below].walkable
+    local is_on_floor = (minetest.registered_nodes[node_below] or {}).walkable
     local in_water = minetest.get_item_group(minetest.get_node(p).name, "liquid") ~= 0
     local on_water = (minetest.get_item_group(minetest.get_node(vector.offset(p, 0, -0.2, 0)).name, "liquid") ~= 0 and not in_water)
 

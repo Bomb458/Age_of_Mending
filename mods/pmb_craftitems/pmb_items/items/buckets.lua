@@ -10,9 +10,11 @@ function pmb_items.bucket.put_liquid(itemstack, user, pointed_thing, liquid_node
 
     -- check to make sure it can be placed here
     local pos
-    if minetest.registered_nodes[minetest.get_node(pointed_thing.under).name].buildable_to then
+    local udef = minetest.registered_nodes[minetest.get_node(pointed_thing.under).name]
+    local adef = minetest.registered_nodes[minetest.get_node(pointed_thing.above).name]
+    if udef and udef.buildable_to then
         pos = pointed_thing.under
-    elseif minetest.registered_nodes[minetest.get_node(pointed_thing.above).name].buildable_to then
+    elseif adef and adef.buildable_to then
         pos = pointed_thing.above
     else
         return itemstack

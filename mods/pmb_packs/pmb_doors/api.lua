@@ -40,8 +40,8 @@ function pmb_doors.on_place(itemstack, placer, pointed_thing)
     else
         return retstack
     end
-    if (not minetest.registered_nodes[minetest.get_node(vector.offset(p, 0, 1, 0)).name].buildable_to)
-    or (not minetest.registered_nodes[minetest.get_node(vector.offset(p, 0, 2, 0)).name].buildable_to) then
+    if (not (minetest.registered_nodes[minetest.get_node(vector.offset(p, 0, 1, 0)).name] or {}).buildable_to)
+    or (not (minetest.registered_nodes[minetest.get_node(vector.offset(p, 0, 2, 0)).name] or {}).buildable_to) then
         minetest.set_node(p, {name="air"})
         return itemstack
     end

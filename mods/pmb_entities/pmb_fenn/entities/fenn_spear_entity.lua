@@ -50,7 +50,7 @@ minetest.register_entity("pmb_fenn:spear_ENTITY", {
         if pointed_thing.type == "node" then
             local node = minetest.get_node(pointed_thing.under)
             local def = minetest.registered_nodes[node.name]
-            if def and minetest.registered_nodes[node.name].walkable then
+            if def and def.walkable then
                 return true
             end
         else

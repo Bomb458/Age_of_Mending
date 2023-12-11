@@ -15,8 +15,9 @@ function pmb_muskets.on_fire(itemstack, user, pointed_thing)
         pointed_thing = ray:next()
     end
     if (not pointed_thing) or pointed_thing.type ~= "node" then return true end
-    local on_rightclick = minetest.registered_nodes[minetest.get_node(pointed_thing.under).name].on_rightclick
-    if on_rightclick == nil then
+    local def = minetest.registered_nodes[minetest.get_node(pointed_thing.under).name]
+    local on_rightclick = def and def.on_rightclick
+    if not on_rightclick then
         return true
     end
     local node = minetest.get_node(pointed_thing.under)

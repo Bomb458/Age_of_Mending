@@ -116,7 +116,8 @@ minetest.register_on_punchnode(
 minetest.register_on_liquid_transformed(function(pos_list, node_list)
     -- local time = os.clock()
     for i, pos in ipairs(pos_list) do repeat
-        if minetest.registered_nodes[node_list[i].name]._liquid_type then
+        local prev_ndef = minetest.registered_nodes[node_list[i].name]
+        if prev_ndef and prev_ndef._liquid_type then
             break end
         local node = minetest.get_node(pos)
         local def = minetest.registered_nodes[node.name]

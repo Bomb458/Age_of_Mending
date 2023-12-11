@@ -16,7 +16,7 @@ function pmb_rope.rope_update(pos, cause, user, count, payload)
         if  pmb_util.has_to_side(pos,       "solid") == 0
         and pmb_util.has_to_side(above_pos, "solid") == 0 then
             minetest.dig_node(pos)
-        elseif minetest.registered_nodes[above.name].buildable_to
+        elseif (minetest.registered_nodes[above.name] or {}).buildable_to
         and pmb_util.has_to_side(above_pos, "solid") ~= 0 then
             minetest.dig_node(above_pos)
             minetest.set_node(above_pos, {name="pmb_rope:rope_anchor"})
@@ -68,8 +68,8 @@ function pmb_rope.rope_place(itemstack, placer, pointed_thing)
         if pmb_util.has_to_side(above_pos, "solid") > 0 then
             return minetest.item_place(itemstack, placer, pointed_thing)
         elseif pmb_util.has_to_side(pointed_thing.above, "solid") > 0
-        and minetest.registered_nodes[below_node.name].buildable_to
-        and minetest.registered_nodes[place_node.name].buildable_to then
+        and (minetest.registered_nodes[below_node.name] or {}).buildable_to
+        and (minetest.registered_nodes[place_node.name] or {}).buildable_to then
             minetest.set_node(pointed_thing.above, {name="pmb_rope:rope_anchor"})
             minetest.set_node(below_pos, {name="pmb_rope:rope"})
             itemstack:take_item()

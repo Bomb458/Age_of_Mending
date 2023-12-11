@@ -138,7 +138,8 @@ minetest.register_node("pmb_flora:warpberry_seeds", {
 local function place_from_stem(pos)
     local above = vector.offset(pos, 0, 1, 0)
     local above_node = minetest.get_node(above)
-    if not minetest.registered_nodes[above_node.name].buildable_to then return true end
+    local above_def = minetest.registered_nodes[above_node.name]
+    if not (above_def and above_def.buildable_to) then return true end
 
     minetest.set_node(above, {name="pmb_flora:warpberry_bush"})
 

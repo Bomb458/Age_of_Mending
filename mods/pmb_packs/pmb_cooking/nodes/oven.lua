@@ -63,7 +63,7 @@ local function valid_location_to_place_two_high(pos)
     if ab_def and ab_def.buildable_to then
         local above_pos = vector.offset(pos, 0, 1, 0)
         local above_def = nodedef(above_pos)
-        if above_def.buildable_to then
+        if above_def and above_def.buildable_to then
             return pos
         end
     end

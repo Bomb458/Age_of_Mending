@@ -88,14 +88,14 @@ local function player_tick(player, dtime)
     -- if wield changed, or is first time ticked
     -- if (not f) or not w.stack:equals(f.stack) then w.changed = true end
 
-    w.def = w.stack:get_definition()
+    w.def = w.stack:get_definition() or {}
 
     -- if the wield item has changed, run through the on deselect and select funcs
 
     -- on deselect
     if w.changed and f then
         local ret
-        f.def = f.stack:get_definition()
+        f.def = f.stack:get_definition() or {}
         -- on deselect
         ret = on_deselect(ItemStack(f.stack), player)
         ret = (f.def.on_deselect and f.def.on_deselect(ItemStack(ret or f.stack), player))

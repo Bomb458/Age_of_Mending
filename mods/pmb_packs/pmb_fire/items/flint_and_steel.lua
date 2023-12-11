@@ -7,10 +7,10 @@ local function put_fire(itemstack, user, pointed_thing)
   local to_node = minetest.registered_nodes[minetest.get_node(pointed_thing.under).name]
   if to_node and to_node.walkable and not to_node.buildable_to then
     local firenode = minetest.get_node(pointed_thing.above)
-    if (not firenode) or minetest.registered_nodes[firenode.name].buildable_to then
+    if (minetest.registered_nodes[firenode.name] or {}).buildable_to then
       minetest.set_node(pointed_thing.above, {name="pmb_fire:fire"})
       local def = minetest.registered_items[itemstack:get_name()]
-      itemstack:add_wear(65536/(def._uses or 90))
+      itemstack:add_wear(65536/(def and def._uses or 90))
     end
   end
   return itemstack

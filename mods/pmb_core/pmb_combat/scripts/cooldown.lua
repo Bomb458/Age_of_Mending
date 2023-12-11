@@ -31,7 +31,7 @@ end
 function pmb_combat.cooldown.is_ready(itemstack)
     local def = itemstack:get_definition()
     local windup = itemstack:get_meta():get_string("_mode") ~= "complete"
-    if (windup or def.windup == 0) and itemstack:get_wear() == 0 then return true
+    if (windup or (def and def.windup == 0)) and itemstack:get_wear() == 0 then return true
     else return false end
 end
 
@@ -137,7 +137,7 @@ function pmb_combat.cooldown.update_all_in_inventory(player, dtime)
     for i = 0, inv:get_size("main") do
         local itemstack = inv:get_stack("main", i)
         local def = itemstack:get_definition()
-        if def._cooldown or def._windup then
+        if def and (def._cooldown or def._windup) then
             local mode = itemstack:get_meta():get_string("_mode") or "" --"windup" or "cooldown"
 
             --> change durability based on time

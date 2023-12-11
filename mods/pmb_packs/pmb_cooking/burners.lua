@@ -50,7 +50,7 @@ end
 function pmb_cooking.burner_on_timer(pos, elapsed)
     local meta = minetest.get_meta(pos)
     local timer_elapsed = meta:get_int("time_left") or 0
-    local fuel_use_mult = minetest.registered_nodes[minetest.get_node(pos).name]._fuel_use or 1
+    local fuel_use_mult = (minetest.registered_nodes[minetest.get_node(pos).name] or {})._fuel_use or 1
     fuel_use_mult = fuel_use_mult * elapsed
 
     meta:set_int("time_left", timer_elapsed - fuel_use_mult)

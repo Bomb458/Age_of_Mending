@@ -233,12 +233,14 @@ function pmb_entity_api.get_wander(self, freq)
         local tpos = vector.new((math.random()*2-1)*r + p.x, p.y, (math.random()*2-1)*r + p.z)
         local dir = 1
         -- if in air, look down
-        if not minetest.registered_nodes[minetest.get_node(tpos).name].walkable then
+        local tdef = minetest.registered_nodes[minetest.get_node(tpos).name]
+        if tdef and not tdef.walkable then
             dir = -1
         end
         for i = 0, 20 do
             local ipos = vector.offset(tpos, 0, dir * i, 0)
-            local walkable = minetest.registered_nodes[minetest.get_node(ipos).name].walkable
+            local idef = minetest.registered_nodes[minetest.get_node(ipos).name]
+            local walkable = idef and idef.walkable
             if (dir == -1 and walkable) or (dir == 1 and not walkable) then
                 tpos = ipos
                 if dir == -1 then

@@ -168,7 +168,8 @@ function pmb_entity_api.find_ground_at(pos, max_search)
     if not pos then return false end
     for i=0, max_search or 20 do
         local p = vector.offset(pos, 0, -i, 0)
-        if minetest.registered_nodes[minetest.get_node(p).name].walkable then
+        local def = minetest.registered_nodes[minetest.get_node(p).name]
+        if def and def.walkable then
             return vector.offset(pos, 0, -i + 1, 0)
         end
     end
@@ -208,7 +209,8 @@ function pmb_entity_api.check_jump(self, strength, flags)
 
     local pos = self.object:get_pos()
     local floor = vector.offset(pos, 0, -0.6, 0)
-    if not minetest.registered_nodes[minetest.get_node(floor).name].walkable then return false end
+    local def = minetest.registered_nodes[minetest.get_node(floor).name]
+    if not (def and def.walkable) then return false end
     -- local dir = vector.multiply(minetest.yaw_to_dir(self.object:get_yaw()), 0.7)
     local dir = self.object:get_velocity()
     dir.y = 0

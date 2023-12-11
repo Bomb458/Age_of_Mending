@@ -23,7 +23,7 @@ function pmb_rope.coil.uncoil(self, pos)
     local collide_node = minetest.get_node(pos)
     local below_node = minetest.get_node(vector.offset(pos, 0, -1, 0))
     if pmb_util.has_adjacent(pos, "solid") == 0
-    or (not minetest.registered_nodes[below_node.name].buildable_to
+    or (not (minetest.registered_nodes[below_node.name] or {}).buildable_to
     and minetest.get_item_group(below_node.name, "rope") == 0) then
         minetest.add_item(pos, itemstack)
         -- minetest.log("rope coil hit the floor")
@@ -33,7 +33,7 @@ function pmb_rope.coil.uncoil(self, pos)
     -- the offset for the loop
     local i = 0
     local above_node = minetest.get_node(vector.offset(pos, 0, 1, 0))
-    if not minetest.registered_nodes[above_node.name].walkable
+    if not (minetest.registered_nodes[above_node.name] or {}).walkable
     and minetest.get_item_group(above_node.name, "rope") == 0
     and collide_node.name ~= "pmb_rope:rope" then
         minetest.set_node(pos, {name="pmb_rope:rope_anchor"})
@@ -44,11 +44,12 @@ function pmb_rope.coil.uncoil(self, pos)
     while (itemstack:get_count() > 0) and i < 200 do
         local p = vector.offset(pos, 0, -i, 0)
         local placenode = minetest.get_node(p)
-        if minetest.registered_nodes[placenode.name].walkable then
+        local def = minetest.registered_nodes[placenode.name]
+        if def.walkable then
             minetest.add_item(vector.offset(p, 0, 1.2, 0), itemstack)
             return ItemStack()
         elseif placenode.name == "air"
-        or minetest.registered_nodes[placenode.name].buildable_to then
+        or def.buildable_to then
             minetest.dig_node(p)
             minetest.set_node(p, {name=itemstack:get_name()})
             itemstack:take_item()
@@ -91,13 +92,13 @@ minetest.register_entity("pmb_rope:rope_coil_ENTITY", {
         --   end
         -- end
         if not collided
-        and minetest.registered_nodes[minetest.get_node(pos).name].walkable then
+        and (minetest.registered_nodes[minetest.get_node(pos).name] or {}).walkable then
             collided = true
         end
         -- if collided and there"s a spot to put the rope, then do so
         if collided then
             if minetest.get_node(self._last_pos).name == "air"
-            or minetest.registered_nodes[minetest.get_node(self._last_pos).name].buildable_to
+            or (minetest.registered_nodes[minetest.get_node(self._last_pos).name] or {}).buildable_to
             or minetest.get_item_group(minetest.get_node(self._last_pos).name, "rope") ~= 0 then
                 pmb_rope.coil.uncoil(self, self._last_pos)
                 self.object:remove()

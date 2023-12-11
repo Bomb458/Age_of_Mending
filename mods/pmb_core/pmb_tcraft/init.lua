@@ -161,7 +161,7 @@ function pmb_tcraft.register_craft(_def)
     def.uid = cur_uid
     if not def.method then
         def.method = {"normal"}
-    elseif not def.method[1] then
+    elseif type(def.method) ~= "table" then
         minetest.log("warning", def.output .. " def.method is not a table, ignoring and setting to \"normal\"")
     end
     -- add them to the list

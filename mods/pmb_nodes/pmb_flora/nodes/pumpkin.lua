@@ -75,9 +75,10 @@ minetest.register_node("pmb_flora:pumpkin_plant", {
             local pp = vector.add(p, pos)
             local n = minetest.get_node(pp)
             local below = vector.offset(pp, 0, -1, 0)
+            local def = minetest.registered_nodes[n.name]
             if minetest.get_item_group(minetest.get_node(below).name, "soil") > 0
             and ((not found) or math.random() < chance_for_bonus_expand or vector.distance(grew_from_pos, pos) <= 2)
-            and minetest.registered_nodes[n.name].buildable_to then
+            and def and def.buildable_to then
                 if math.random() < chance_to_expand and vector.distance(grew_from_pos, pos) < 5 then
                     minetest.dig_node(pp)
                     if math.random() < chance_to_grow_pumpkin and vector.distance(grew_from_pos, pos) > 1 then

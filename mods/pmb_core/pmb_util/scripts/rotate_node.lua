@@ -108,7 +108,8 @@ function pmb_util.rotate_and_place_stair(itemstack, placer, pointed_thing, flags
     end
     if not pointed_thing then return itemstack end
     if pointed_thing.type ~= "node" then return itemstack end
-    if not (minetest.registered_nodes[minetest.get_node(pointed_thing.above).name].buildable_to) then return itemstack end
+    local def = minetest.registered_nodes[minetest.get_node(pointed_thing.above).name]
+    if (not def) or not (def.buildable_to) then return itemstack end
 
     local lookdir = vector.normalize(placer:get_look_dir())
     local pos = get_eyepos(placer)

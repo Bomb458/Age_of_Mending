@@ -18,7 +18,8 @@ function pmb_util.try_rightclick(itemstack, user, pointed_thing, dry)
         pointed_thing = ray:next()
     end
     if (not pointed_thing) or pointed_thing.type ~= "node" then return false end
-    local on_rightclick = minetest.registered_nodes[minetest.get_node(pointed_thing.under).name].on_rightclick
+    local def = minetest.registered_nodes[minetest.get_node(pointed_thing.under).name]
+    local on_rightclick = def and def.on_rightclick
     if on_rightclick == nil then
         return false
     end

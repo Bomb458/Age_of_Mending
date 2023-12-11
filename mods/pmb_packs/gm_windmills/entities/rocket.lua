@@ -196,7 +196,7 @@ local function drill_forward(self)
     -- try to break stuff
     local node_ahead = minetest.get_node(self._forward_pos)
     local ndef = minetest.registered_nodes[node_ahead.name]
-    if node_ahead.name ~= "pmb_util:barrier" and ndef and ndef.walkable then
+    if node_ahead.name ~= "pmb_util:barrier" and (ndef and ndef.walkable) then
         explode(self)
         return true
     end

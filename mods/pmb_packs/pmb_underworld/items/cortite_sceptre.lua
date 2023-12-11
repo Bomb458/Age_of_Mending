@@ -140,7 +140,7 @@ minetest.register_entity("pmb_underworld:cortite_orb", {
         -- self.object:set_rotation(fdir)
 
         if not self._collided then
-            if minetest.registered_nodes[minetest.get_node(pos).name].walkable then
+            if (minetest.registered_nodes[minetest.get_node(pos).name] or {}).walkable then
                 self._collided = true
             elseif self._timer > 2 then
                 self.object:set_velocity(vector.new())

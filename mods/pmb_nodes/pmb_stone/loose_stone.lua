@@ -28,7 +28,7 @@ end
 -- todo: add damage to falling nodes
 local function on_timer(pos, elapsed)
     local below = vector.offset(pos, 0, -1, 0)
-    if minetest.registered_nodes[minetest.get_node(below).name].buildable_to then
+    if (minetest.registered_nodes[minetest.get_node(below).name] or {}).buildable_to then
         local bool, falling_ent = minetest.spawn_falling_node(pos)
         return false
     end
@@ -54,7 +54,7 @@ local function on_update(pos, cause, user, count, payload)
     elseif (cause == "dig" or cause == "place") then
         -- don't start a cave-in check unless there is air below
         local below = vector.offset(pos, 0, -1, 0)
-        local supported = minetest.registered_nodes[minetest.get_node(below).name].buildable_to
+        local supported = (minetest.registered_nodes[minetest.get_node(below).name] or {}).buildable_to
         if count <= 10 and not supported then
             return false
         end

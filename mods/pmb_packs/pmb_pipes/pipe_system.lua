@@ -145,7 +145,7 @@ function pmb_pipes.move_item_to(from_pos, to_pos, amount, options)
         -- if the node is unloaded, DONT go to sleep, wait instead
         return true
     end
-    local to_node_def = minetest.registered_nodes[to_node.name]
+    local to_node_def = minetest.registered_nodes[to_node.name] or {}
 
     local newstack = ItemStack(itemstack)
     local oldstack = ItemStack(itemstack)
