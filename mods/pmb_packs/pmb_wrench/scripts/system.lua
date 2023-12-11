@@ -47,6 +47,7 @@ function pmb_wrench.remove_all_ents(player)
     for i=1, 2 do
         if pmb_wrench.pl[player].ent[i] then
             pmb_wrench.pl[player].ent[i].object:remove()
+            pmb_wrench.pl[player].ent[i] = nil
         end
     end
 end
