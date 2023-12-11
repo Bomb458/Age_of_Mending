@@ -22,7 +22,7 @@ minetest.register_node('pmb_cooking:anvil', {
     _on_node_update = function(pos, cause, user, count)
         local timer = minetest.get_node_timer(pos)
         if not timer:is_started() then
-                timer:start(1.0)
+            timer:start(1.0)
         end
     end,
     _on_cook = function(pos, node)
@@ -45,8 +45,7 @@ minetest.register_node('pmb_cooking:anvil', {
         end
     end,
     _cook_group = function(pos)
-        local below = minetest.get_node(vector.offset(pos, 0, -1, 0))
-        if true then return "anvil" end
+        return "anvil"
     end,
     on_timer = pmb_cooking.cooker_node_timer,
     on_construct = pmb_cooking.cooker_on_construct,
