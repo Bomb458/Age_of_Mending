@@ -74,7 +74,6 @@ dofile(mod_path .. DIR_DELIM .. "head_in_node.lua")
 dofile(mod_path .. DIR_DELIM .. "positions.lua")
 dofile(mod_path .. DIR_DELIM .. "debug.lua")
 dofile(mod_path .. DIR_DELIM .. "damage.lua")
-dofile(mod_path .. DIR_DELIM .. "radar.lua")
 
 function player_info.get(object)
     if minetest.is_player(object) then
@@ -88,8 +87,8 @@ function player_info.on_step(dtime)
         if not player_info.p[name] then player_info.p[name] = get_shell() end
         player_info.controls_on_step(player, dtime)
         player_info.positions_on_step(player, dtime)
-        player_info.p[name].eye_offset = player:get_eye_offset()
-        player_info.p[name].eye_offset = vector.offset(vector.multiply(player_info.p[name].eye_offset, 0.1), 0, 1.7, 0)
+        player_info.p[name].eye_offset = vector.offset(
+            vector.multiply(player:get_eye_offset(), 0.1), 0, player:get_properties().eye_height, 0)
     end
 end
 
