@@ -49,10 +49,10 @@ local on_eat_func = pmb_food.eat({
     ["regeneration_8"] = 8*4+1,
 })
 
-local function do_sound(object, file, gain)
+local function do_sound(player, file, gain)
     minetest.sound_play(file, {
         gain = gain or 0.3,
-        object = object
+        name = player:get_player_name()
     })
 end
 
