@@ -131,7 +131,7 @@ local function do_building(player, dtime, itemstack)
         -- only at start of build, after releasing click
         if not pl[player].build_index then
             pl[player].build_index = 0
-            pl[player]._timer = 1
+            pl[player]._timer = 0.6
             minetest.sound_play(("pmb_wrench_clicks"), {
                 gain = 0.8,
                 pitch = 1,
