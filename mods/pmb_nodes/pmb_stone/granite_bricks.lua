@@ -22,7 +22,7 @@ pmb_util.register_all_shapes("pmb_stone:granite_brick")
 
 
 minetest.register_node('pmb_stone:granite_cobble', {
-    description = pmb_util.desc(S("Granite Brick"), "grey"),
+    description = pmb_util.desc(S("Granite Cobble"), "grey"),
     groups = { full_solid = 1, item_granite_brick = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"pmb_stone_granite_cobble.png"},
     sounds = pmb_sounds.default_stone(),

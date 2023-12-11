@@ -112,7 +112,7 @@ local flat_box = {
 
 minetest.register_node('pmb_wood:crude_ladder', {
     description = pmb_util.desc(S("Crude Ladder"), "grey"),
-    _tt_long_desc = S("Crude_ladder"),
+    _tt_long_desc = S("Can be climbed"),
     groups = { item_crude_ladder = 1, dig_immediate = 3, ladder = 1 },
     drawtype = "signlike",
     -- node_box = flat_box,
