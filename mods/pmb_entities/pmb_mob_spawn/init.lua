@@ -14,7 +14,7 @@ pmb_mob_spawn = {
                version = 1
 }
 
-pmb_mob_spawn.enabled = minetest.settings:get_bool("pmb_mob_spawning") or false
+pmb_mob_spawn.enabled = minetest.settings:get_bool("pmb_mob_spawning", true)
 
 local save_enabled = world_storage.get("pmb_mob_spawn", "enabled")
 if save_enabled ~= nil then

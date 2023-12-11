@@ -2,8 +2,6 @@ local mod_name = minetest.get_current_modname()
 local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
-local can_tree_fell = minetest.settings:get_bool("pmb_tree_fell") or false
-
 local function test_for_break_me(pos, cause, user, count, payload)
   -- if not can_tree_fell then return false end
   if cause == "treefeller" and payload and payload.start_pos then

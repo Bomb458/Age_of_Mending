@@ -40,6 +40,3 @@ function pmb_underworld.glow_rock_move(pos, node)
   end
 end
 
-local level = tonumber(minetest.settings:get("light_level")) or 4
-
-

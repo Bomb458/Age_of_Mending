@@ -121,7 +121,7 @@ function minetest.handle_node_drops(pos, drops, digger)
         return
     end
 
-    if minetest.settings:get_bool("drop_item") then
+    if minetest.settings:get_bool("pmb_drop_items_on_death", false) then
         drop(pos, drops)
         -- minetest.log("can drop")
     elseif inv then
