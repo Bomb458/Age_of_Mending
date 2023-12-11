@@ -58,3 +58,21 @@ function pmb_cooking.cook(itemstack, group, count)
     -- minetest.log("cooked name is "..output:get_name())
     return itemstack, output
 end
+
+
+function pmb_cooking.update_infotext(pos)
+    local r = ""
+    local meta = minetest.get_meta(pos)
+    local inv = meta:get_inventory()
+
+    local instack = inv:get_stack("input", 1)
+    r = r .. "  in: " .. instack:get_count() .. " " .. instack:get_name()
+    r = r .. "\n"
+
+    local outstack = inv:get_stack("output", 1)
+    r = r .. "out: " .. outstack:get_count() .. " " .. outstack:get_name()
+
+    meta:set_string("infotext", r)
+    return r
+end
+

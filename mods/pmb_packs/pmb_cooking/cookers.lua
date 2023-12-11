@@ -29,11 +29,11 @@ function  pmb_cooking.cooker_offer_item(pos, itemstack)
 
     local result = inv:add_item("input", ItemStack(itemstack:get_name()))
     if not result:is_empty() then
-        return itemstack
     else
         itemstack:take_item()
-        return itemstack
     end
+
+    pmb_cooking.update_infotext(pos)
     return itemstack
 end
 
@@ -63,6 +63,7 @@ function pmb_cooking.cooker_take_item(pos, node, clicker, itemstack, pointed_thi
               max_hear_distance = 5,
             })
         end
+        pmb_cooking.update_infotext(pos)
         return itemstack
     elseif not inv:is_empty('input') then
         local count = input:get_count()
@@ -75,6 +76,7 @@ function pmb_cooking.cooker_take_item(pos, node, clicker, itemstack, pointed_thi
               max_hear_distance = 5,
             })
         end
+        pmb_cooking.update_infotext(pos)
         return itemstack
     end
 end
@@ -133,6 +135,7 @@ function pmb_cooking.cooker_node_timer(pos, elapsed)
         inv:add_item("output", cooked)
         inv:set_stack("input", 1, itemstack)
         node._on_cook(pos, node)
+        pmb_cooking.update_infotext(pos)
     end
     return true
 end
