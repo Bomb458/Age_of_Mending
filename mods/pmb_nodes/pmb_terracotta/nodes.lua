@@ -29,7 +29,7 @@ end
 for i, def in ipairs(pmb_dyes.dye_list) do
     local node_name = "pmb_terracotta:"..def.name
 
-    local desatcolor = desaturate(def.color, 0.3)
+    local desatcolor = desaturate(def.color, 0.2)
 
     minetest.register_node(node_name, {
         description = pmb_util.desc(S(def.color_name.." Terracotta"), "grey"),

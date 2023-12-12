@@ -33,7 +33,7 @@ local function register_dye(color_name, from_items, colorstring, flags)
     })
 end
 
-register_dye("Blue", {["pmb_items:lapis_lazuli"]=1}, "#656cdd", {colorize_amount = 50})
+register_dye("Blue", {["pmb_items:lapis_lazuli"]=1}, "#4155e6", {colorize_amount = 100})
 register_dye("Light Blue", {["pmb_dyes:blue"]=1, ["pmb_dyes:white"]=1}, "#85a9ff", {colorize_amount = 100, craft_count = 2})
 
 register_dye("Green", {["pmb_dyes:yellow"]=1, ["pmb_dyes:blue"]=1}, "#57a856", {colorize_amount = 50})
@@ -41,7 +41,7 @@ register_dye("Dark Green", {["pmb_dyes:green"]=1, ["pmb_dyes:black"]=1}, "#3c784
 
 register_dye("Yellow", {["pmb_flora:flower_yellow"]=1}, "#fff959", {colorize_amount = 150})
 register_dye("Orange", {["pmb_dyes:yellow"]=1, ["pmb_dyes:red"]=1}, "#ff883c", {colorize_amount = 150, craft_count = 2})
-register_dye("Brown", {["pmb_dyes:orange"]=1, ["pmb_dyes:black"]=1}, "#ff883c", {colorize_amount = 150, craft_count = 2})
+register_dye("Brown", {["pmb_dyes:orange"]=1, ["pmb_dyes:black"]=1}, "#9a6d59", {colorize_amount = 150, craft_count = 2})
 
 register_dye("Red", {["pmb_flora:flower_red"]=1}, "#f84639", {colorize_amount = 100})
 register_dye("Dark Red", {["pmb_dyes:red"]=1, ["pmb_dyes:black"]=1}, "#a53349", {colorize_amount = 100})
@@ -51,7 +51,7 @@ register_dye("Purple", {["pmb_dyes:red"]=1, ["pmb_dyes:blue"]=1}, "#9d49cc", {co
 
 register_dye("Black", {["pmb_items:charcoal"]=1}, "#333333", {colorize_amount = 100})
 
-register_dye("Grey", {["pmb_items:charcoal"]=1}, "#999999", {colorize_amount = 100})
-register_dye("Light Grey", {["pmb_items:charcoal"]=1}, "#eeeeee", {colorize_amount = 100})
+register_dye("Grey", {["pmb_items:charcoal"]=1}, "#7b7b7b", {colorize_amount = 100})
+register_dye("Light Grey", {["pmb_items:charcoal"]=1}, "#d2d2d2", {colorize_amount = 100})
 
 register_dye("White", {["pmb_stone:limestone"]=1}, "#ffffff", {colorize_amount = 200})
