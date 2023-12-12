@@ -130,10 +130,17 @@ function pmb_combat.attack.get_player_armor(player)
 end
 
 
-function pmb_combat.attack.send_attack(itemstack, attacker, victim)
+function pmb_combat.attack.send_attack(itemstack, attacker, victim, flags)
     if (not attacker) or (not victim) then return end
+    if not flags then flags = {} end
 
-    local atk = pmb_combat.attack.get_atk_def_from_itemstack(ItemStack(itemstack or ""))
+    -- allow overriding attack
+    local atk
+    if flags.attack then
+        atk = flags.attack
+    else
+        pmb_combat.attack.get_atk_def_from_itemstack(ItemStack(itemstack or ""))
+    end
 
     atk.attacker = attacker
     atk.victim = victim
@@ -225,7 +232,7 @@ end
 
 
 -- attacker is player or luaentity
-function pmb_combat.attack.blindly_attack_with_raycast(itemstack, attacker, dist, dir, filter)
+function pmb_combat.attack.blindly_attack_with_raycast(itemstack, attacker, dist, dir, filter, flags)
     if not attacker then return end
     itemstack = ItemStack(itemstack)
     local pos1
@@ -252,7 +259,7 @@ function pmb_combat.attack.blindly_attack_with_raycast(itemstack, attacker, dist
 
     if not victim then return end
 
-    return pmb_combat.attack.send_attack(itemstack, attacker, victim)
+    return pmb_combat.attack.send_attack(itemstack, attacker, victim, flags)
 end
 
 

@@ -6,6 +6,7 @@ minetest.register_tool("pmb_combat:test_sword", {
     description = S("Test Sword"),
     _tt_color = "#fea",
     inventory_image = "pmb_combat_test_sword.png",
+    range = 0,
 
     _pmb_combat_get_attack = function(itemstack)
         return {
@@ -29,7 +30,12 @@ minetest.register_tool("pmb_combat:test_sword", {
         if mode == "" then
             pmb_combat.attack.declare_blocking(user, 10, function() minetest.log("BLOCKED") return true end)
             minetest.log("blocking start")
-            return pmb_combat.cooldown.windup_start(itemstack, user)
+            minetest.sound_play(("pmb_sword_draw"), {
+                gain = 0.3,
+                object = user,
+                max_hear_distance = 10,
+            })
+            return pmb_combat.cooldown.custom_start(itemstack, user, 1, "block")
         end
     end,
     on_step = function(itemstack, player, dtime)
@@ -40,15 +46,16 @@ minetest.register_tool("pmb_combat:test_sword", {
             if mode == "complete" then
                 minetest.log("on sword swing")
                 itemstack = pmb_combat.attack.blindly_attack_with_raycast(itemstack, player, 5, nil, nil) or itemstack
-                minetest.sound_play(("pmb_fenn_spear_throw"), {
+                minetest.sound_play(("pmb_whap"), {
                     gain = 0.9,
                     object = player,
                     max_hear_distance = 50,
-                    pitch = (math.random()*0.1) + 0.70
+                    pitch = (math.random()*0.1) + 1,
+                    start = 0.05,
                 })
                 return pmb_combat.cooldown.cooldown_start(itemstack, player)
             elseif mode == "windup" then
-                return pmb_combat.cooldown.cooldown_complete(itemstack, player)
+                -- return pmb_combat.cooldown.cooldown_complete(itemstack, player)
             end
         end
     end,
@@ -60,11 +67,24 @@ minetest.register_tool("pmb_combat:test_sword", {
     on_use = function(itemstack, user, pointed_thing)
         if (not user) or not user:is_player() then return itemstack end
         if pmb_combat.cooldown.can_use(itemstack) then
+            minetest.sound_play(("pmb_sword_draw"), {
+                gain = 0.1,
+                object = user,
+                max_hear_distance = 10,
+                pitch = 1.2
+            })
             return pmb_combat.cooldown.windup_start(itemstack, user)
         end
     end,
 
     _on_windup_complete = function(itemstack, player)
+    end,
+
+    _on_custom_cooldown_start = function(itemstack, player)
+    end,
+
+    _on_custom_cooldown_complete = function(itemstack, player)
+        minetest.log("custom cooldown complete.")
     end,
 
     _windup = 0.5,
