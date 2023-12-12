@@ -15,6 +15,21 @@ function pmb_kelar.do_sound(self, name, gain)
     })
 end
 
+
+local function alert_nearby_kelar(self, target, dist)
+    if not dist then dist = 30 end
+    local nearby_objects = minetest.get_objects_inside_radius(self.object:get_pos(), dist)
+    for _, object in pairs(nearby_objects) do
+        local ent = object:get_luaentity()
+        if ent and (not ent._pmb_target)
+        and ent.name == "pmb_kelar:kelar" then
+            pmb_entity_api.set_state(ent, "charge")
+            ent._pmb_target = target
+        end
+    end
+end
+
+
 local kelar = {
     initial_properties = {
         visual = "mesh",
@@ -157,15 +172,14 @@ local kelar = {
         },
         charge = {
             on_state_start = function(self)
-                if self._pmb_target then
-                    self._pmb_time_since_target = 0
-                end
+                self._pmb_time_since_target = 0
             end,
             -- animation = "charge",
             step = function(self, dtime, moveresult)
                 if not self._pmb_attack_cooldown then self._pmb_attack_cooldown = 2 end
                 if self._pmb_attack_cooldown > 0 then self._pmb_attack_cooldown = self._pmb_attack_cooldown - dtime end
                 local dist = pmb_entity_api.get_target_dist(self)
+
 
                 local tmp_vel = self.object:get_velocity()
                 tmp_vel.y = 0
@@ -179,6 +193,12 @@ local kelar = {
                     pmb_entity_api.get_and_follow_target(self, 2.5)
                 else
                     pmb_entity_api.get_and_follow_target(self, 1)
+                end
+
+                if (not self._pmb_to_pos) then
+                    pmb_entity_api.get_path(self)
+                else
+                    pmb_entity_api.do_path(self)
                 end
 
                 pmb_entity_api.check_jump(self, 4)
@@ -202,9 +222,10 @@ local kelar = {
                 local has_los
                 if self._pmb_target then
                     has_los = pmb_entity_api.has_los_to_object(self, self._pmb_target)
+                    self._pmb_time_since_target = 0
                 end
 
-                if (dist and dist > 40 or not has_los) then
+                if (dist and (dist > 50) or (not has_los)) then
                     if self._pmb_time_since_target > 3 then
                         self._pmb_target = nil
                         pmb_entity_api.get_target(self)
@@ -213,8 +234,7 @@ local kelar = {
                     end
                 end
 
-                if self._pmb_attack_cooldown <= 0 and (dist and dist < 25)
-                and pmb_entity_api.has_los_to_object(self, self._pmb_target) then
+                if self._pmb_attack_cooldown <= 0 and (dist and dist < 25) then
                     if dist < 7 and math.random() < 0.5 then
                         self._pmb_attack_cooldown = nil
                         return "pre_lunge"
@@ -357,13 +377,16 @@ local kelar = {
                 pmb_entity_api.do_drops(self)
                 pmb_entity_api.rotate_to_target(self, 1)
                 self._pmb_detectable = false
+                self.object:set_properties({
+                    pointable = false,
+                })
             end,
             step = function(self, dtime, moveresult)
                 pmb_entity_api.decelerate(self, 0.2)
                 local vel = self.object:get_velocity()
                 vel.y = vel.y - self._pmb_gravity * dtime
                 self.object:set_velocity(vel)
-                if self._pmb_state_time > 1 then
+                if self._pmb_state_time > 4 then
                     local pos = self.object:get_pos()
                     local part = {
                         amount = 10,
@@ -410,6 +433,7 @@ local kelar = {
         pmb_entity_api.on_deactivate(self, removal)
     end,
     on_punch = function(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
+        alert_nearby_kelar(self, puncher, 40)
         if damage and damage > 0 then
             pmb_kelar.do_sound(self, "hurt_0", 1)
             if puncher and puncher ~= self.object and not self._pmb_target then

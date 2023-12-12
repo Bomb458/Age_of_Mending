@@ -446,14 +446,18 @@ local wolf = {
         death = {
             animation = "death",
             on_state_start = function(self)
-                pmb_entity_api.do_drops(self)
+                self._pmb_detectable = false
+                self.object:set_properties({
+                    pointable = false,
+                })
             end,
             step = function(self, dtime, moveresult)
                 pmb_entity_api.decelerate(self, 0.2)
                 local vel = self.object:get_velocity()
                 vel.y = vel.y - self._pmb_gravity * dtime
                 self.object:set_velocity(vel)
-                if self._pmb_state_time > 1 then
+                if self._pmb_state_time > 3 then
+                    pmb_entity_api.do_drops(self)
                     self.object:remove()
                 end
             end,

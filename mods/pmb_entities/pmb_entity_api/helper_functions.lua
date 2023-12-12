@@ -164,6 +164,18 @@ function pmb_entity_api.has_mobs_in_radius(pos, radius, names, min, max)
     else return false end
 end
 
+function pmb_entity_api.alert_nearby(self, dist, filter)
+    if not dist then dist = 30 end
+    local nearby_objects = minetest.get_objects_inside_radius(self.object:get_pos(), dist)
+    for _, object in pairs(nearby_objects) do
+        local ent = object:get_luaentity()
+        if ent and (not ent._pmb_target)
+        and (filter and filter(ent) or ((not filter) and ent.name == self.name)) then
+            ent._pmb_target = self._pmb_target
+        end
+    end
+end
+
 function pmb_entity_api.find_ground_at(pos, max_search)
     if not pos then return false end
     for i=0, max_search or 20 do

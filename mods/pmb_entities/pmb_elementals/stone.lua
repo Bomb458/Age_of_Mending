@@ -328,9 +328,11 @@ minetest.register_entity("pmb_elementals:stone", {
         death = {
             animation = "death",
             on_state_start = function(self)
-                pmb_entity_api.do_drops(self)
-                pmb_entity_api.rotate_to_target(self, 1)
                 self._pmb_detectable = false
+                self.object:set_properties({
+                    pointable = false,
+                })
+                pmb_entity_api.rotate_to_target(self, 1)
                 self.object:set_hp(20)
                 self.object:set_armor_groups({fleshy=0})
             end,
@@ -340,6 +342,7 @@ minetest.register_entity("pmb_elementals:stone", {
                 vel.y = vel.y - self._pmb_gravity * dtime
                 self.object:set_velocity(vel)
                 if self._pmb_state_time > 2 then
+                    pmb_entity_api.do_drops(self)
                     self.object:remove()
                 end
             end,
