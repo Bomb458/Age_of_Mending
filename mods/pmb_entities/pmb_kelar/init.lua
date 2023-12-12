@@ -55,6 +55,14 @@ local kelar = {
         }
     },
 
+    _on_attack_received = function(self, atk)
+        if atk and atk.base_damage.projectile then return false end
+        if math.random() < 0.2 then
+            pmb_entity_api.set_state(self, "block")
+            return true
+        end
+    end,
+
     _states = {
         on_step = function(self, dtime, moveresult)
             pmb_entity_api.test_fall_damage(self, dtime, false)
@@ -82,6 +90,23 @@ local kelar = {
                     else
                         return "roam"
                     end
+                end
+            end,
+        },
+        block = {
+            animation = "pre_lunge",
+            on_state_start = function(self)
+                local vel = self.object:get_velocity()
+                self.object:set_velocity(vel * 0.5)
+            end,
+            step = function(self, dtime, moveresult)
+                pmb_entity_api.rotate_to_target(self, dtime*20)
+                if not self._pmb_lunge_time then self._pmb_lunge_time = 0.5 end
+                if self._pmb_lunge_time > 0 then self._pmb_lunge_time = self._pmb_lunge_time - dtime end
+                pmb_entity_api.decelerate(self, 0.8)
+                if self._pmb_lunge_time <= 0 then
+                    self._pmb_lunge_time = nil
+                    return "roam"
                 end
             end,
         },

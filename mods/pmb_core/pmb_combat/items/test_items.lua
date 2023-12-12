@@ -23,6 +23,20 @@ minetest.register_tool("pmb_combat:test_sword", {
         minetest.log("sword used, sent attack and added mults")
         return atk
     end,
+    _on_block_attack = function(stack, player, atk)
+        minetest.sound_play(("pmb_combat_metal_hit"), {
+            gain = 0.3,
+            object = player,
+            max_hear_distance = 30,
+        })
+    end,
+    _on_sent_attack_blocked = function(stack, player, atk)
+        minetest.sound_play(("pmb_combat_metal_hit"), {
+            gain = 0.3,
+            object = player,
+            max_hear_distance = 30,
+        })
+    end,
     on_secondary_use = function(itemstack, user, pointed_thing)
         if (not user) or not user:is_player() then return itemstack end
 
@@ -30,7 +44,7 @@ minetest.register_tool("pmb_combat:test_sword", {
         if mode == "" then
             pmb_combat.attack.declare_blocking(user, 10, function() minetest.log("BLOCKED") return true end)
             minetest.log("blocking start")
-            minetest.sound_play(("pmb_sword_draw"), {
+            minetest.sound_play(("pmb_combat_block_start"), {
                 gain = 0.3,
                 object = user,
                 max_hear_distance = 10,

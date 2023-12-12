@@ -74,12 +74,15 @@ end
 
 
 function pmb_combat.attack.is_blocking(object, attackdef)
-    if object and object:is_player() then
+    if not object then return true end
+    if object:is_player() then
         return pmb_combat.attack.is_player_blocking(object, attackdef)
-    elseif object.get_luaentity then
-        return object:get_luaentity()._blocking or 0 > 0
     else
-        return object._blocking or 0 > 0
+        if object.object then object = object.object end -- genius
+        local ent = object:get_luaentity()
+        local blocking = (ent and ent._on_attack_received) and ent._on_attack_received(ent, attackdef)
+        blocking = blocking or (ent and ent._blocking or 0 > 0)
+        return blocking
     end
 end
 
@@ -98,6 +101,7 @@ end
 ---------------
 
 local function fix_attack(atk)
+    if not atk then atk = {} end
     if not atk.multiplier then atk.multiplier = {} end
     if not atk.base_damage then atk.base_damage = {blunt=1} end
     if not atk.effects then atk.effects = {} end
@@ -135,11 +139,17 @@ function pmb_combat.attack.send_attack(itemstack, attacker, victim, flags)
     if not flags then flags = {} end
 
     -- allow overriding attack
-    local atk
+    local atk = {}
     if flags.attack then
-        atk = flags.attack
+        atk = fix_attack(flags.attack)
     else
-        pmb_combat.attack.get_atk_def_from_itemstack(ItemStack(itemstack or ""))
+        atk = pmb_combat.attack.get_atk_def_from_itemstack(ItemStack(itemstack or ""))
+    end
+
+    atk = fix_attack(atk)
+
+    if not atk then
+        return itemstack
     end
 
     atk.attacker = attacker
@@ -186,7 +196,7 @@ function pmb_combat.attack.send_attack(itemstack, attacker, victim, flags)
     end
 
     if a_ent._on_attack_sent then
-        a_ent._on_attack_sent()
+        a_ent._on_attack_sent(itemstack, a_ent, atk)
     end
 
     -- apply mults
@@ -197,7 +207,19 @@ function pmb_combat.attack.send_attack(itemstack, attacker, victim, flags)
     end
 
     local is_blocked = pmb_combat.attack.is_blocking(victim, atk)
-    if is_blocked then return false end
+    if is_blocked then
+        local idef = itemstack and itemstack:get_definition()
+        if idef and idef._on_block_attack then
+            itemstack = idef._on_block_attack(ItemStack(itemstack), victim, atk) or itemstack
+        elseif v_ent and v_ent._on_block_attack then
+            itemstack = v_ent._on_block_attack(ItemStack(itemstack), victim, atk) or itemstack
+        end
+
+        if a_ent and a_ent._on_attack_blocked then
+            itemstack = a_ent._on_sent_attack_blocked(ItemStack(itemstack), victim, atk) or itemstack
+        end
+        return false
+    end
 
     local apos = attacker:get_pos()
     local vpos = victim:get_pos()
