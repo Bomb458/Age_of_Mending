@@ -101,10 +101,12 @@ local wolf = {
                 return "death"
             end
             if self._pmb_target then
-                self._pmb_speed = 7
+                self._pmb_speed = 18
             else
-                self._pmb_speed = 2
+                self._pmb_speed = 4
             end
+
+            pmb_entity_api.decelerate(self, 0.97)
 
             self._pmb_time_since_target = (self._pmb_time_since_target or 0) + dtime
 
@@ -189,7 +191,7 @@ local wolf = {
 
                 pmb_entity_api.get_target(self, nil, {no_to_pos=false})
                 pmb_entity_api.get_path(self)
-                pmb_entity_api.do_path(self)
+                pmb_entity_api.do_path(self, nil, 0.1)
                 pmb_entity_api.check_jump(self, 4)
 
                 if not pmb_entity_api.path_reachable(self) then
@@ -419,7 +421,7 @@ local wolf = {
                     local dir = vector.direction(pos, target_pos)
                     local yaw = minetest.dir_to_yaw(dir)
                     self.object:set_yaw(yaw)
-                    dir = vector.multiply(dir, self._pmb_speed * 1.2)
+                    dir = vector.multiply(dir, self._pmb_speed * 0.8)
                     dir.y = 3
                     self.object:set_velocity(dir)
                 end
@@ -505,7 +507,7 @@ local wolf = {
         "_pmb_damage_groups",
         "_pmb_hostile",
     },
-    _pmb_speed = 2,
+    _pmb_speed = 5,
     _pmb_acceleration = 20,
     _pmb_gravity = 9,
     _pmb_max_health = 20,
