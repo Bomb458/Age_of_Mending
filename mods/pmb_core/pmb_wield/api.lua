@@ -61,6 +61,26 @@ local function check_player(player)
     return false
 end
 
+local equipment_lists = {
+    "armor", "accessories"
+}
+local function do_player_equipment_tick(player, dtime)
+    local inv = player:get_inventory()
+    for i, listname in ipairs(equipment_lists) do
+        local list = inv:get_list(listname)
+        for k, stack in ipairs(list or {}) do repeat
+            local def = stack:get_definition()
+            if not def then break end
+            if def._on_equipment_step then
+                stack = def._on_equipment_step(ItemStack(stack), player, dtime)
+                if stack then
+                    inv:set_stack(listname, k, stack)
+                end
+            end
+        until true end
+    end
+end
+
 -- runs through checks and callbacks and sets stacks if the callbacks return any
 local function player_tick(player, dtime)
     local first_tick_for_player = check_player(player)
@@ -139,6 +159,7 @@ local function player_tick(player, dtime)
     pi.last_index = w.index
     pi.last_stack = w.stack
 
+    do_player_equipment_tick(player, dtime)
     -- cool, desel, windup, decel, cool
 end
 

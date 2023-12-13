@@ -2,7 +2,7 @@ local S = minetest.get_translator(minetest.get_current_modname())
 
 local mcl = minetest.get_modpath("mcl_core") ~= nil
 
-local atp = attachto_player
+local atp = (minetest.get_modpath("attachto_player") ~= nil) and attachto_player
 
 pmb_lantern = {}
 
@@ -59,7 +59,7 @@ end
 -- end)
 
 pmb_lantern.entity.detach_object = function(self, change_pos)
-    if self._parent and self._parent:is_player() then
+    if atp and self._parent and self._parent:is_player() then
         atp.detach_child(self._parent, self)
     end
     self.object:set_detach()
