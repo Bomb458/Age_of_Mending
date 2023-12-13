@@ -22,11 +22,15 @@ minetest.register_tool("pmb_wings:canvas", {
 
     _wings_params = {
         max_speed = 50,
-        pitch_acc = 1, -- how much accel per dir.y down
-        fall_bonus = 0.7, -- how much accel per pos.y fallen
-        climb_penalty = 0.7, -- how much to slow down per pos.y climbed
-        deceleration = 0.1, -- how much to slow down all the time, basically inefficiency
-        featherfall = 0.05, -- how much to slow faling all the time
+        pitch_acc = 0.3, -- how much accel per dir.y down
+        pitch_acc_bonus = 0.7, -- pretends you're facing lower
+        fall_bonus = 4, -- how much accel per pos.y fallen
+        climb_penalty = 8, -- how much to slow down per pos.y climbed
+        deceleration = 0.001, -- how much to slow down all the time, basically inefficiency
+        -- featherfall = 0.0, -- how much to slow faling all the time
+        auto_pitch_up = 0.2,
+        inertia = 0.98,
+        gravity = 0.2,
     },
 
     groups = { wings = 1, armor_chest = 1 },
