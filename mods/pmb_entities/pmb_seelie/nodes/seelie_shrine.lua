@@ -207,7 +207,10 @@ minetest.register_entity("pmb_seelie:seelie_shrine_ENTITY", {
         if minetest.get_node(p).name == "pmb_util:light_node_3" then
             minetest.get_node_timer(p):set(3,0)
         else
-            minetest.place_node(p, {name="pmb_util:light_node_3"})
+            local ndef = minetest.registered_nodes[minetest.get_node(p).name]
+            if ndef and ndef.buildable_to then
+                minetest.set_node(p, {name="pmb_util:light_node_3"}, true)
+            end
         end
 
 
@@ -235,7 +238,7 @@ minetest.register_entity("pmb_seelie:seelie_shrine_ENTITY", {
         pmb_entity_api.on_activate(self, staticdata, dtime_s)
         self.object:set_animation({x=0, y=120}, 24, 0, true)
         add_particles(self)
-        minetest.place_node(vector.offset(self.object:get_pos(), 0, 1, 0), {name="pmb_util:light_node_3"})
+        minetest.set_node(vector.offset(self.object:get_pos(), 0, 1, 0), {name="pmb_util:light_node_3"}, true)
     end,
     on_deactivate = function(self, removal)
         local p = vector.offset(self.object:get_pos(), 0, 1, 0)

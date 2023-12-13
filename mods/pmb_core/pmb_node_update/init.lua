@@ -129,3 +129,11 @@ minetest.register_on_liquid_transformed(function(pos_list, node_list)
     until true end
     -- minetest.log(dump((os.clock() - time) * 100))
 end)
+
+local core_set_node = minetest.set_node
+minetest.set_node = function(pos, node, update)
+    core_set_node(pos, node)
+    if not update then return end
+    pmb_node_update.update_node_propagate(pos, "place", nil, 15)
+end
+
