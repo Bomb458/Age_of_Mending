@@ -17,7 +17,11 @@ end
 
 
 local function hide_entity(player, n)
-    if pl[player].ent[n] and (pl[player].ent[n].object:get_properties().is_visible) then
+    if not pl[player] then return end
+    if not pl[player].ent[n] then return end
+    local props = pl[player].ent[n].object:get_properties()
+    if not props then return end
+    if props.is_visible then
         pl[player].ent[n].object:set_properties({
             is_visible = false,
         })
@@ -144,6 +148,7 @@ local function do_building(player, dtime, itemstack)
         end
 
         if found_item then
+            -- don't place air unless in creative
             if (not creative) and (node.name ~= "air") then
                 minetest.dig_node(build_pos)
             end
@@ -306,7 +311,7 @@ minetest.register_tool("pmb_wrench:wrench", {
 
             -- make sure you're not able to make giant server-crashing cubes:
             local dist = squaredist(pl[player].pos1, pl[player].pos2)
-            if (not creative) and dist > max_dist^2 then
+            if (not creative) and (dist > max_dist^2) or dist > 200^2 then
                 local dir = vector.direction(pl[player].pos1, pl[player].pos2)
                 pl[player].pos2 = vector.add(vector.multiply(dir, max_dist), pl[player].pos1)
             end
