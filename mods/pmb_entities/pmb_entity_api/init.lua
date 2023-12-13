@@ -179,7 +179,16 @@ function pmb_entity_api.is_valid_target(self, object, targets, get_all)
     return false
 end
 
-function pmb_entity_api.get_target(self, targets, flag)
+function pmb_entity_api.get_target(self, targets, flag, force)
+
+    -- only trigger sometimes because this is expensive
+    self.__since_target = (self.__since_target or 0) + 1
+    if (not force) and self.__since_target < 50 then
+        return
+    else
+        self.__since_target = 0
+    end
+
     if not flag then flag = {} end
     local p = self.object:get_pos()
 
@@ -197,10 +206,7 @@ function pmb_entity_api.get_target(self, targets, flag)
         self._pmb_target = nil
         for _, object in ipairs(minetest.get_objects_inside_radius(p, self._pmb_range)) do
             if pmb_entity_api.is_valid_target(self, object, targets) then
-                local ent = object:get_luaentity()
-                local op = vector.offset(object:get_pos(), 0, (ent and ent._eye_height) or 1.7, 0)
-                p = vector.offset(p, 0, self._eye_height or 0.9, 0)
-                if flag.no_los or minetest.line_of_sight(p, op) then
+                if flag.no_los or pmb_entity_api.has_los_to_object(self, object, true) then
                     self._pmb_target = object
                     break
                 end
@@ -258,8 +264,9 @@ function pmb_entity_api.get_wander(self, freq)
     end
 end
 
-function pmb_entity_api.do_path(self, speed)
+function pmb_entity_api.do_path(self, speed, acceleration)
     local p = self.object:get_pos()
+    acceleration = acceleration or 0.02
 
     if not speed then
         speed = self._pmb_speed
@@ -310,7 +317,7 @@ function pmb_entity_api.do_path(self, speed)
     --minetest.log(dump(next_pos))
     local dir = vector.direction(p, next_pos)
     dir = vector.multiply(dir, speed)
-    dir = vector.add(vector.multiply(last_vel, 0.91), vector.multiply(dir, 0.09))
+    dir = vector.add(vector.multiply(last_vel, 1-acceleration), vector.multiply(dir, acceleration))
     if not self._floating then
         dir.y = last_vel.y
     end

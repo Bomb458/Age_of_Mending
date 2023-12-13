@@ -97,7 +97,7 @@ local kelar = {
 
                 pmb_entity_api.get_target(self)
                 pmb_entity_api.get_wander(self, 300)
-                pmb_entity_api.decelerate(self, 0.8)
+                pmb_entity_api.decelerate(self, 0.9)
 
                 if self._pmb_to_pos and self._pmb_state_time > 1 then
                     if self._pmb_target then
@@ -118,7 +118,7 @@ local kelar = {
                 pmb_entity_api.rotate_to_target(self, dtime*20)
                 if not self._pmb_lunge_time then self._pmb_lunge_time = 0.5 end
                 if self._pmb_lunge_time > 0 then self._pmb_lunge_time = self._pmb_lunge_time - dtime end
-                pmb_entity_api.decelerate(self, 0.8)
+                pmb_entity_api.decelerate(self, 0.9)
                 if self._pmb_lunge_time <= 0 then
                     self._pmb_lunge_time = nil
                     return "roam"
@@ -210,7 +210,8 @@ local kelar = {
 
                 pmb_entity_api.rotate_to_path(self, dtime*3)
 
-                if pmb_entity_api.has_los_to_object(self, self._pmb_target) then
+                local has_los = pmb_entity_api.has_los_to_object(self, self._pmb_target)
+                if has_los then
                     pmb_entity_api.punch_in_radius(self, 1, 2.5, {
                         damage_groups = {
                             pierce=2,
@@ -219,9 +220,7 @@ local kelar = {
                     })
                 end
 
-                local has_los
                 if self._pmb_target then
-                    has_los = pmb_entity_api.has_los_to_object(self, self._pmb_target)
                     self._pmb_time_since_target = 0
                 end
 
@@ -234,11 +233,11 @@ local kelar = {
                     end
                 end
 
-                if self._pmb_attack_cooldown <= 0 and (dist and dist < 25) then
-                    if dist < 7 and math.random() < 0.5 then
+                if has_los and (self._pmb_attack_cooldown <= 0) and (dist and dist < 25) then
+                    if (dist < 7) and (math.random() < 0.7) then
                         self._pmb_attack_cooldown = nil
                         return "pre_lunge"
-                    elseif dist >= 7 then
+                    else
                         self._pmb_attack_cooldown = nil
                         return "throw"
                     end
@@ -382,7 +381,7 @@ local kelar = {
                 })
             end,
             step = function(self, dtime, moveresult)
-                pmb_entity_api.decelerate(self, 0.2)
+                pmb_entity_api.decelerate(self, 0.5)
                 local vel = self.object:get_velocity()
                 vel.y = vel.y - self._pmb_gravity * dtime
                 self.object:set_velocity(vel)
