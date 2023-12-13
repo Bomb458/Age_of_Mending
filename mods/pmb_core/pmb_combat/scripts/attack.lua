@@ -80,7 +80,7 @@ function pmb_combat.attack.is_blocking(object, attackdef)
     else
         if object.object then object = object.object end -- genius
         local ent = object:get_luaentity()
-        local blocking = (ent and ent._on_attack_received) and ent._on_attack_received(ent, attackdef)
+        local blocking = (ent and ent._is_blocking) and ent._is_blocking(ent, attackdef)
         blocking = blocking or (ent and ent._blocking or 0 > 0)
         return blocking
     end
@@ -196,7 +196,11 @@ function pmb_combat.attack.send_attack(itemstack, attacker, victim, flags)
     end
 
     if a_ent._on_attack_sent then
-        a_ent._on_attack_sent(itemstack, a_ent, atk)
+        atk = a_ent._on_attack_sent(itemstack, a_ent, atk) or atk
+    end
+
+    if v_ent._on_attack_received then
+        atk = v_ent._on_attack_received(itemstack, v_ent, atk) or atk
     end
 
     -- apply mults

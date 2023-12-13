@@ -67,6 +67,7 @@ minetest.register_entity("pmb_elementals:stone", {
                 if not in_or_above_water then
                     pmb_entity_api.apply_gravity(self, dtime)
                 end
+                pmb_entity_api.decelerate(self, 0.98)
             end
         end,
         idle = {
@@ -242,7 +243,7 @@ minetest.register_entity("pmb_elementals:stone", {
                     -- move toward where the player was
                     local dir = self.object:get_yaw()
                     dir = minetest.yaw_to_dir(dir)
-                    dir = vector.multiply(dir, 2 * (self._pmb_speed or 1) + 6)
+                    dir = vector.multiply(dir, (self._pmb_speed or 1) * 1.7)
                     dir.y = self.object:get_velocity().y
                     self.object:set_velocity(dir)
                 end
@@ -368,8 +369,24 @@ minetest.register_entity("pmb_elementals:stone", {
         end
         return pmb_entity_api.damage.on_punch(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
     end,
-    _pmb_speed = 1,
+
+    _is_blocking = function(self, atk)
+        if math.random() < 0.8
+        and self._states.defend.fromstates[self._state] == 1 then
+            pmb_entity_api.set_state(self, "defend")
+            return true
+        end
+    end,
+
+    _on_attack_received = function(itemstack, self, atk)
+        atk.knockback_mult = (atk.knockback_mult or 1) * 0.1
+        atk.multiplier.cut = (atk.multiplier.cut or 1) * 0.1
+        minetest.log(dump(atk))
+    end,
+
+    _pmb_speed = 4,
     _pmb_acceleration = 10,
+    _pmb_max_health = 30,
     _pmb_gravity = 6,
     _pmb_hostile = {player=1},
     _animations = {

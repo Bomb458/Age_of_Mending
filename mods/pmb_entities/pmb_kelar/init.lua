@@ -17,7 +17,7 @@ end
 
 
 local function alert_nearby_kelar(self, target, dist)
-    if not dist then dist = 30 end
+    if not dist then dist = 10 end
     local nearby_objects = minetest.get_objects_inside_radius(self.object:get_pos(), dist)
     for _, object in pairs(nearby_objects) do
         local ent = object:get_luaentity()
@@ -70,7 +70,7 @@ local kelar = {
         }
     },
 
-    _on_attack_received = function(self, atk)
+    _is_blocking = function(self, atk)
         if atk and atk.base_damage.projectile then return false end
         if math.random() < 0.2 then
             pmb_entity_api.set_state(self, "block")
@@ -432,7 +432,7 @@ local kelar = {
         pmb_entity_api.on_deactivate(self, removal)
     end,
     on_punch = function(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
-        alert_nearby_kelar(self, puncher, 40)
+        alert_nearby_kelar(self, puncher, 15)
         if damage and damage > 0 then
             pmb_kelar.do_sound(self, "hurt_0", 1)
             if puncher and puncher ~= self.object and not self._pmb_target then

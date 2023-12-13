@@ -510,7 +510,7 @@ local wolf = {
     _pmb_speed = 5,
     _pmb_acceleration = 20,
     _pmb_gravity = 9,
-    _pmb_max_health = 20,
+    _pmb_max_health = 10,
     _pmb_wolf_pack = {},
     _pmb_wolf_pack_recalc_timer = 0,
     _pmb_hostile = {player=1, ["pmb_animals:deer"]=1},
