@@ -29,6 +29,11 @@ local wings_default_params = {
     gravity = 0.2,
 }
 
+local function lerp(a, b, f)
+    return (
+        a + ((b-a) * f)
+    )
+end
 
 function pmb_wings.on_unequipped(itemstack, player)
     pmb_wings.to_walking(player)
@@ -65,7 +70,7 @@ function pmb_wings.to_walking(player)
 end
 function pmb_wings.to_flying(player, gravity)
     minetest.log("flying")
-    pl[player].last_speed = vector.length(player:get_velocity()) * 0.1 + 0.5
+    pl[player].last_speed = vector.length(player:get_velocity()) * 0.1 + 0.3
     playerphysics.add_physics_factor(player, "gravity", "pmb_wings:internal", gravity or 0.2)
 end
 
@@ -78,7 +83,7 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
     local idef = itemstack:get_definition()
     if not idef then return end
 
-    local param = idef._wings_params or wings_default_params
+    local w = idef._wings_params or wings_default_params
 
     local vel = player:get_velocity()
 
@@ -87,7 +92,7 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
         local ctrl = player:get_player_control()
         if ctrl and ctrl.jump then
             pi.flying = true
-            pmb_wings.to_flying(player, param.gravity)
+            pmb_wings.to_flying(player, w.gravity)
         end
     elseif pi.flying and is_on_floor then
         pi.flying = false
@@ -98,57 +103,50 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
 
     local look_dir = player:get_look_dir()
     local pos = player:get_pos()
+    local real_speed = vector.length(vel)
 
     local fall = pos.y - pi.last_pos.y
 
-    local bonus_vel = 0
-    if param.fall_bonus and fall < 0 then
-        bonus_vel = bonus_vel + param.fall_bonus * -fall
-    elseif fall >= 0 and param.climb_penalty then
-        bonus_vel = bonus_vel - param.climb_penalty * fall
+    local add_speed = pi.last_speed
+    add_speed = add_speed
+    -------------------
+    -- filters
+    if w.fall_bonus and (fall < 0) then
+        add_speed = add_speed - fall * w.fall_bonus
     end
-
-    if param.pitch_acc then
-        local pitch = look_dir.y - (param.pitch_acc_bonus or 0)
+    if w.climb_penalty and (fall > 0) then
+        add_speed = add_speed - fall * w.climb_penalty
+    end
+    if w.pitch_acc then
+        local pitch = look_dir.y - (w.pitch_acc_bonus or 0)
         if pitch < 0 then
-            bonus_vel = bonus_vel + param.pitch_acc * -pitch
+            add_speed = add_speed + w.pitch_acc * -pitch
         end
     end
 
-    if param.inertia then
-        local inertia = param.inertia
-        if pi.last_speed < bonus_vel then
-            inertia = inertia * 0.5
-        end
-        bonus_vel = (bonus_vel * (1-param.inertia)) + (pi.last_speed * param.inertia)
-    end
 
-    bonus_vel = math.max(0, bonus_vel)
-    pi.last_speed = bonus_vel
 
+    -------------------
+    add_speed = math.min(w.max_speed, add_speed)
+    add_speed = math.max(0, add_speed)
+    pi.last_speed = add_speed * (1 - (w.deceleration or 0))
 
     local glide_dir = vector.new(
         look_dir.x,
-        look_dir.y + param.auto_pitch_up,
+        look_dir.y + w.auto_pitch_up,
         look_dir.z
     )
 
-    local add_vel = glide_dir * bonus_vel
 
-    if param.deceleration then
-        add_vel = add_vel - (vel * param.deceleration)
-    end
-    if param.featherfall then
-        add_vel.y = add_vel.y + param.featherfall
-    end
+
+    minetest.log(add_speed)
+    local add_vel = glide_dir * (add_speed * dtime)
+    local take_vel = vel * -0.06
+
+    add_vel = add_vel + take_vel
+
 
     pi.last_pos = pos
-
-    local maxvel = (param.max_speed or 50)
-    if vector.length(vel) > maxvel then
-        add_vel = add_vel - (vel * 0.1)
-    end
-
     player:add_velocity(add_vel)
 end
 
