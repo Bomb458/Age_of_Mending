@@ -3,7 +3,7 @@ local S = minetest.get_translator(mod_name)
 
 
 minetest.register_node('pmb_stone:limestone_brick', {
-    description = pmb_util.desc(S("Stone Brick"), "grey"),
+    description = pmb_util.desc(S("Limestone Brick"), "grey"),
     groups = { full_solid = 1, item_limestone_brick = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"pmb_stone_limestone_brick.png"},
     sounds = pmb_sounds.default_stone(),
@@ -22,7 +22,7 @@ pmb_util.register_all_shapes("pmb_stone:limestone_brick")
 
 
 minetest.register_node('pmb_stone:limestone_brick_fine', {
-    description = pmb_util.desc(S("Fine Stone Brick"), "grey"),
+    description = pmb_util.desc(S("Fine Limestone Brick"), "grey"),
     groups = { full_solid = 1, item_limestone_brick_fine = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"pmb_stone_limestone_brick_fine.png"},
     sounds = pmb_sounds.default_stone(),
@@ -43,7 +43,7 @@ pmb_util.register_all_shapes("pmb_stone:limestone_brick_fine")
 
 
 minetest.register_node('pmb_stone:limestone_brick_pillar', {
-    description = pmb_util.desc(S("Stone Brick Pillar"), "grey"),
+    description = pmb_util.desc(S("Limestone Brick Pillar"), "grey"),
     groups = { full_solid = 1, item_limestone_brick_pillar = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"pmb_stone_limestone_brick_pillar_top.png", "pmb_stone_limestone_brick_pillar_top.png", "pmb_stone_limestone_brick_pillar.png"},
     sounds = pmb_sounds.default_stone(),
@@ -67,7 +67,7 @@ pmb_util.register_all_shapes("pmb_stone:limestone_brick_pillar")
 
 
 minetest.register_node('pmb_stone:limestone_brick_ornate', {
-    description = pmb_util.desc(S("Stone Brick Ornate"), "grey"),
+    description = pmb_util.desc(S("Limestone Brick Ornate"), "grey"),
     groups = { full_solid = 1, item_limestone_brick_ornate = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"pmb_stone_limestone_brick_ornate.png"},
     sounds = pmb_sounds.default_stone(),
@@ -86,7 +86,7 @@ pmb_util.register_all_shapes("pmb_stone:limestone_brick_ornate")
 
 
 minetest.register_node('pmb_stone:limestone_brick_lamp', {
-    description = pmb_util.desc(S("Stone Brick Lamp"), "grey"),
+    description = pmb_util.desc(S("Limestone Brick Lamp"), "grey"),
     groups = { full_solid = 1, item_limestone_brick_lamp = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = pmb_util.node_light_unfck("pmb_stone_limestone_brick_lamp.png"),
     sounds = pmb_sounds.default_stone(),
@@ -121,7 +121,7 @@ end
 
 minetest.register_node('pmb_stone:limestone_brick_left', {
     _tt_long_desc = S("The Left side of a long stone brick."),
-    description = pmb_util.desc(S("Double Stone Brick (left)"), "grey"),
+    description = pmb_util.desc(S("Double Limestone Brick (left)"), "grey"),
     groups = { full_solid = 1, item_limestone_brick_long = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
         -- top
@@ -153,7 +153,7 @@ if true then
     })
 end
 minetest.register_node('pmb_stone:limestone_brick_right', {
-    description = pmb_util.desc(S("Double Stone Brick (right)"), "grey"),
+    description = pmb_util.desc(S("Double Limestone Brick (right)"), "grey"),
     _tt_long_desc = S("The right side of a long stone brick."),
     groups = { full_solid = 1, item_limestone_brick_long = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
