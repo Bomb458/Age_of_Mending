@@ -29,7 +29,7 @@ function pmb_statusfx.hud.add_hud(player, status_name)
     if sfx[status_name] and sfx[status_name].hud
     and not pl[player].stack[status_name] then
         local def = table.copy(sfx[status_name].hud)
-        def =  def.text .. "^[opacity:200"
+        def = def.text .. "^[opacity:200"
 
         local hud_id = player:hud_add(sfx[status_name].hud)
         pl[player].stack[status_name] = hud_id
@@ -95,15 +95,31 @@ function pmb_statusfx.hud.update_hud(player)
     end
 end
 
-minetest.register_on_joinplayer(function(player, last_login)
-    minetest.after(0.2, function ()
-        if not epl[player] then return end
-        for status_name, status_data in pairs(epl[player]) do
-            local stack = status_data.stack
-            if stack and #stack > 0 then
-                pmb_statusfx.hud.add_hud(player, status_name)
-            end
+
+function pmb_statusfx.hud.remove_all_huds(player)
+    for status_name, status_data in pairs(epl[player]) do
+        local stack = status_data.stack
+        if stack and #stack > 0 then
+            pmb_statusfx.hud.remove_hud(player, status_name)
         end
+    end
+end
+
+
+function pmb_statusfx.hud.refresh_hud(player)
+    if not epl[player] then return end
+    for status_name, status_data in pairs(epl[player]) do
+        local stack = status_data.stack
+        if stack and #stack > 0 then
+            pmb_statusfx.hud.add_hud(player, status_name)
+        end
+    end
+end
+
+
+minetest.register_on_joinplayer(function(player, last_login)
+    minetest.after(0.2, function()
+        pmb_statusfx.hud.refresh_hud(player)
     end)
 end)
 

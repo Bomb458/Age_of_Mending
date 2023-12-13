@@ -11,6 +11,7 @@ if true then
     minetest.mkdir(folder_path)
 end
 
+local _on_change = {}
 local _on_start = {}
 local _on_end = {}
 
@@ -61,6 +62,9 @@ local function check_player(player)
     return false
 end
 
+function pmb_gamemodes.register_on_gamemode_changed(func)
+    _on_change[#_on_change+1] = func
+end
 function pmb_gamemodes.register_on_start_gamemode(gamemode, func)
     if not _on_start[gamemode] then _on_start[gamemode] = {} end
     _on_start[gamemode][#_on_start[gamemode]+1] = func
@@ -71,6 +75,11 @@ function pmb_gamemodes.register_on_end_gamemode(gamemode, func)
 end
 
 
+function pmb_gamemodes.on_change_gamemode(player, from, to)
+    for i, func in ipairs(_on_change) do
+        func(player, from, to)
+    end
+end
 function pmb_gamemodes.start_gamemode(gamemode, player)
     for i, func in ipairs(_on_start[gamemode] or {}) do
         func(player)
@@ -189,6 +198,8 @@ function pmb_gamemodes.set_gamemode(player, gamemode)
     -- VERY important to prevent destroying entire inventories
     if pl[player].gamemode == gamemode then return end
 
+    pmb_gamemodes.on_change_gamemode(player, pl[player].gamemode, gamemode)
+
     handle_inventory_replacement(player, pl[player].gamemode, true)
     pmb_gamemodes.end_gamemode(pl[player].gamemode, player)
     handle_stat_replacement(player, pl[player].gamemode, true)
@@ -262,12 +273,14 @@ pmb_gamemodes.add_gamemode_tags("survival", {
     inventory = true,
     crafting = true,
     damage = true,
+    persistent_inside_inventory = true,
     visible_to_mobs = true,
 })
 pmb_gamemodes.add_gamemode_tags("creative", {
     inventory = true,
     crafting = true,
     creative = true,
+    persistent_inside_inventory = true,
     -- damage = false,
     visible_to_mobs = false,
 })

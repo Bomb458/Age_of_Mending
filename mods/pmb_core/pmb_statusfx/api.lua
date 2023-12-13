@@ -181,55 +181,69 @@ function pmb_statusfx.remove_status(player, status_name, no_notify)
 end
 
 
+function pmb_statusfx.tick_player(player, dtime)
+    for status_name, status_data in pairs(pl[player]) do
+        local meta = pl[player][status_name].meta
+        meta.time = meta.time - dtime
+
+        local stack = status_data.stack
+        local count = #stack
+        local sdef = sfx[status_name]
+        if not sdef then
+            pl[player][status_name] = nil
+            minetest.log("warning", "Removing status effect save data for "..status_name.." because there is no definition for it")
+            goto continue2
+        end
+
+        local to_remove
+        if sdef.on_step_player and count > 0 then
+            to_remove = sdef.on_step_player(player, count, meta, dtime)
+        end
+
+        -- loop backward to make sure you don't upset the indexes
+        for i=#stack, 1, -1 do
+            if sdef.fx_only_tick_once == true and i < #stack then break end
+
+            stack[i].time = stack[i].time - dtime
+            if stack[i].time <= 0 then
+                if sdef.fx_timeout_individual then
+                    sdef.on_remove_player(player, count, meta)
+                end
+                table.remove(stack, i)
+            end
+        end
+
+        if (not sdef.fx_timeout_individual) and (count ~= #stack) and (#stack == 0) then
+            sdef.on_remove_player(player, #stack, meta)
+            pmb_statusfx.hud.remove_hud(player, status_name)
+        end
+
+        if #stack == 0 then
+            pl[player][status_name] = nil
+        end
+        ::continue2::
+    end
+    -- update the hud
+    pmb_statusfx.hud.update_hud(player)
+end
+
+
+function pmb_statusfx.remove_all_statuseffects(player)
+    for status_name, status_data in pairs(pl[player]) do
+        for i, v in ipairs(status_data.stack) do
+            status_data.stack[i].time = 0
+        end
+    end
+    pmb_statusfx.tick_player(player, 0.1)
+end
+
+
 local _timer = 2
 function pmb_statusfx.on_step(dtime)
     -- tick all effects for players
     for player, nss in pairs(pl) do
         if not player then goto continue end
-        for status_name, status_data in pairs(pl[player]) do
-            local meta = pl[player][status_name].meta
-            meta.time = meta.time - dtime
-
-            local stack = status_data.stack
-            local count = #stack
-            local sdef = sfx[status_name]
-            if not sdef then
-                pl[player][status_name] = nil
-                minetest.log("warning", "Removing status effect save data for "..status_name.." because there is no definition for it")
-                goto continue2
-            end
-
-            local to_remove
-            if sdef.on_step_player and count > 0 then
-                to_remove = sdef.on_step_player(player, count, meta, dtime)
-            end
-
-            -- loop backward to make sure you don't upset the indexes
-            for i=#stack, 1, -1 do
-                if sdef.fx_only_tick_once == true and i < #stack then break end
-
-                stack[i].time = stack[i].time - dtime
-                if stack[i].time <= 0 then
-                    if sdef.fx_timeout_individual then
-                        sdef.on_remove_player(player, count, meta)
-                    end
-                    table.remove(stack, i)
-                end
-            end
-
-            if (not sdef.fx_timeout_individual) and (count ~= #stack) and (#stack == 0) then
-                sdef.on_remove_player(player, #stack, meta)
-                pmb_statusfx.hud.remove_hud(player, status_name)
-            end
-
-            if #stack == 0 then
-                pl[player][status_name] = nil
-            end
-            ::continue2::
-        end
-        -- update the hud
-        pmb_statusfx.hud.update_hud(player)
-
+        pmb_statusfx.tick_player(player, dtime)
         ::continue::
     end
 
@@ -312,3 +326,43 @@ end)
 minetest.register_on_leaveplayer(function(player, timed_out)
     pmb_statusfx.save_player_data(player)
 end)
+
+if minetest.get_modpath("pmb_gamemodes") then
+    pmb_gamemodes.add_gamemode_tags("gm_windmills", {
+        replace_statuseffects = true
+    })
+    pmb_gamemodes.add_gamemode_tags("survival", {
+        persistent_statuseffects = true
+    })
+
+    pmb_gamemodes.register_on_gamemode_changed(function(player, from, to)
+        local meta = player:get_meta()
+
+        local fromtags = pmb_gamemodes.get_gamemode_tags(from)
+        local totags = pmb_gamemodes.get_gamemode_tags(to)
+
+        if (not fromtags.replace_statuseffects) and (not totags.replace_statuseffects) then
+            return
+        end
+
+        -- if the gamemode you came from wants to save data
+        if fromtags.persistent_statuseffects then
+            meta:set_string("pmbsfx_gm_"..from, minetest.serialize(pl[player]))
+        end
+
+        -- if the gamemode you're going to wants to use saved data and save it
+        local new
+        if totags.persistent_statuseffects then
+            new = minetest.deserialize(meta:get_string("pmbsfx_gm_"..to))
+        elseif totags.replace_statuseffects then
+            minetest.log("nil")
+            new = {}
+        end
+
+        pmb_statusfx.hud.remove_all_huds(player)
+        pmb_statusfx.remove_all_statuseffects(player)
+        pl[player] = new
+        pmb_statusfx.save_player_data(player)
+        pmb_statusfx.hud.refresh_hud(player)
+    end)
+end
