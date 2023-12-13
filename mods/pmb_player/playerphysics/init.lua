@@ -38,6 +38,7 @@ function playerphysics.remove_all_physics_factors(player)
 		factors[attribute] = 1
 		a[attribute] = nil
 	end
+	meta:set_string("playerphysics:physics", minetest.serialize(a))
 	player:set_physics_override(factors)
 end
 
