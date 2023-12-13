@@ -5,11 +5,6 @@ local S = minetest.get_translator(mod_name)
 local sfx = pmb_statusfx.registered_status_effects
 local pl = pmb_statusfx.player_effects
 
-local function is_valid_player(name)
-    if minetest.player_exists(name) then
-        local player = minetest.get_player_by_name(name)
-    end
-end
 
 function pmb_statusfx.register_status(name, def)
     if def.fx_use_player_functions_for_objects then
@@ -18,6 +13,18 @@ function pmb_statusfx.register_status(name, def)
         def.on_remove_object = def.on_remove_player
     end
     sfx[name] = def
+end
+
+
+function pmb_statusfx.load_player_data(player)
+    return minetest.deserialize(player:get_meta():get_string("pmb_statusfx"))
+end
+
+function pmb_statusfx.save_player_data(player)
+    if (not player) then return end
+    if not pl[player] then pl[player] = pmb_statusfx.load_player_data(player) end
+    minetest.log("saving")
+    player:get_meta():set_string("pmb_statusfx", minetest.serialize(pl[player]))
 end
 
 
@@ -55,10 +62,10 @@ pmb_statusfx.register_status("awakening", {
     ----
 })
 
-local function check_player_status_effect(name, status_name)
-    if not pl[name] then pl[name] = {} end
-    if not pl[name][status_name] then
-        pl[name][status_name] = {
+local function check_player_status_effect(player, status_name)
+    if not pl[player] then pl[player] = {} end
+    if not pl[player][status_name] then
+        pl[player][status_name] = {
             meta = {time=0},
             stack = {}
         }
@@ -76,17 +83,17 @@ function pmb_statusfx.apply_status(object, status_name, duration, params)
     }
 
     if minetest.is_player(object) then
-        local name = object:get_player_name()
+        local player = object
         -- make sure the player is in the system and has this status_name as a key so you don't `nil[status_name]` later
-        check_player_status_effect(name, status_name)
+        check_player_status_effect(player, status_name)
 
         -- the stack contains all effects and their timeouts {time=3}. Could contain more info in future like source
-        local stack = pl[name][status_name].stack
+        local stack = pl[player][status_name].stack
         stack[#stack+1] = husk
 
         local no_apply
         -- contains persistent information about the effect, such as the total time / longest duration
-        local meta = pl[name][status_name].meta
+        local meta = pl[player][status_name].meta
         if #stack == 1 or not sdef.fx_only_apply_once then
             no_apply = sdef.on_apply_player(object, #stack, meta, params or {})
             if no_apply then
@@ -142,7 +149,7 @@ function pmb_statusfx.apply_status(object, status_name, duration, params)
 end
 
 function pmb_statusfx.player_has_status(player, status_name)
-    local pi = pl[player:get_player_name()]
+    local pi = pl[player]
     if pi and pi[status_name] and #pi[status_name].stack > 0 then
         return true
     else
@@ -153,11 +160,10 @@ end
 -- forcibly remove status, but notify the status of this
 function pmb_statusfx.remove_status(player, status_name, no_notify)
     if not pmb_statusfx.player_has_status(player, status_name) then return end
-    local name = player:get_player_name()
     local sdef = sfx[status_name]
-    local stack = pl[name][status_name].stack
+    local stack = pl[player][status_name].stack
 
-    local meta = pl[name][status_name].meta
+    local meta = pl[player][status_name].meta
     local count = #stack
 
     for i=#stack, 1, -1 do
@@ -172,25 +178,24 @@ function pmb_statusfx.remove_status(player, status_name, no_notify)
         if not no_notify then sdef.on_remove_player(player, #stack, meta, true) end
         pmb_statusfx.hud.remove_hud(player, status_name)
     end
-    pl[name][status_name] = nil
+    pl[player][status_name] = nil
 end
 
 
 local _timer = 2
 function pmb_statusfx.on_step(dtime)
     -- tick all effects for players
-    for player_name, nss in pairs(pl) do
-        local player = minetest.get_player_by_name(player_name)
+    for player, nss in pairs(pl) do
         if not player then goto continue end
-        for status_name, status_data in pairs(pl[player_name]) do
-            local meta = pl[player_name][status_name].meta
+        for status_name, status_data in pairs(pl[player]) do
+            local meta = pl[player][status_name].meta
             meta.time = meta.time - dtime
 
             local stack = status_data.stack
             local count = #stack
             local sdef = sfx[status_name]
             if not sdef then
-                pl[player_name][status_name] = nil
+                pl[player][status_name] = nil
                 minetest.log("warning", "Removing status effect save data for "..status_name.." because there is no definition for it")
                 goto continue2
             end
@@ -219,7 +224,7 @@ function pmb_statusfx.on_step(dtime)
             end
 
             if #stack == 0 then
-                pl[player_name][status_name] = nil
+                pl[player][status_name] = nil
             end
             ::continue2::
         end
@@ -230,9 +235,10 @@ function pmb_statusfx.on_step(dtime)
     end
 
     if _timer < 0 then
-        world_storage.set("pmb_statusfx", "playerdata", pl)
-        world_storage.set_timeout("pmb_statusfx", 1)
-        _timer = 5
+        _timer = 2
+        for i, player in ipairs(minetest.get_connected_players()) do
+            pmb_statusfx.save_player_data(player)
+        end
     else
         _timer = _timer - dtime
     end
@@ -298,10 +304,12 @@ end
 minetest.register_globalstep(function(dtime)
     pmb_statusfx.on_step(dtime)
     tick_entities(dtime)
-    -- error(dump(pl))
 end)
 
--- minetest.register_on_joinplayer(function(player, last_login)
---     pmb_statusfx.apply_status(player, "awakening", 6, {})
--- end)
+minetest.register_on_joinplayer(function(player, last_login)
+    pl[player] = pmb_statusfx.load_player_data(player)
+end)
 
+minetest.register_on_leaveplayer(function(player, timed_out)
+    pmb_statusfx.save_player_data(player)
+end)

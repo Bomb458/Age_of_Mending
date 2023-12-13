@@ -60,36 +60,35 @@ function pmb_statusfx.hud.update_hud(player)
             offsety = offsety - spacing
         end
     else
-        local name = player:get_player_name()
         local i = 0
         for status_name, hud_id in pairs(pl[player].stack) do
-            local time_left = epl[name][status_name].meta.time
-            local blink = epl[name][status_name].blink
-            local was_blinking = epl[name][status_name].was_blinking or false
+            local time_left = epl[player][status_name].meta.time
+            local blink = epl[player][status_name].blink
+            local was_blinking = epl[player][status_name].was_blinking or false
 
             local switch = (math.ceil(time_left * 3) % 2 == 0)
 
             if time_left < 5 and not blink and switch then
-                epl[name][status_name].blink = true
+                epl[player][status_name].blink = true
                 local image = sfx[status_name].hud and sfx[status_name].hud.text
                 image = image .. "^[opacity:100"
                 player:hud_change(hud_id, "text", image)
 
-                epl[name][status_name].was_blinking = true
+                epl[player][status_name].was_blinking = true
             elseif time_left < 5 and blink and not switch then
-                epl[name][status_name].blink = false
+                epl[player][status_name].blink = false
                 local image = sfx[status_name].hud and sfx[status_name].hud.text
                 image = image .. "^[opacity:250"
                 player:hud_change(hud_id, "text", image)
 
-                epl[name][status_name].was_blinking = true
+                epl[player][status_name].was_blinking = true
             elseif time_left > 5 and was_blinking then
-                epl[name][status_name].blink = true
+                epl[player][status_name].blink = true
                 local image = sfx[status_name].hud and sfx[status_name].hud.text
                 image = image .. "^[opacity:200"
                 player:hud_change(hud_id, "text", image)
 
-                epl[name][status_name].was_blinking = false
+                epl[player][status_name].was_blinking = false
             end
             i = i + 1
         end
@@ -97,14 +96,15 @@ function pmb_statusfx.hud.update_hud(player)
 end
 
 minetest.register_on_joinplayer(function(player, last_login)
-    local player_name = player:get_player_name()
-    if not epl[player_name] then return end
-    for status_name, status_data in pairs(epl[player_name]) do
-        local stack = status_data.stack
-        if stack and #stack > 0 then
-            pmb_statusfx.hud.add_hud(player, status_name)
+    minetest.after(0.2, function ()
+        if not epl[player] then return end
+        for status_name, status_data in pairs(epl[player]) do
+            local stack = status_data.stack
+            if stack and #stack > 0 then
+                pmb_statusfx.hud.add_hud(player, status_name)
+            end
         end
-    end
+    end)
 end)
 
 
