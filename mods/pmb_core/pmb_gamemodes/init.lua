@@ -22,50 +22,33 @@ local function player_filename(playername)
     return sha1
 end
 
-local function save_player(name)
-    local file_path = save_path..DIR_DELIM.."pmb_gamemodes"..DIR_DELIM..player_filename(name)..".txt"
-    local file = io.open(file_path, "w")
-    if not file then return end
-
-    file:write(minetest.serialize(pl[name]))
-    file:close()
+local function save_player(player)
+    player:get_meta():set_string("pmb_gamemodes", minetest.serialize(pl[player]))
 end
 
-local function load_player(name)
-    -- error(player_filename(name))
-    local file_path = save_path..DIR_DELIM.."pmb_gamemodes"..DIR_DELIM..player_filename(name)..".txt"
-    local file = io.open(file_path, "r")
-    if not file then
-        -- error("NO FILE")
-        return false end
-
-    local text = file:read("a")
+local function load_player(player)
+    local text = player:get_meta():get_string("pmb_gamemodes")
     local data = minetest.deserialize(text)
-    file:close()
-    -- minetest.log(dump(data))
 
-    if (not data) or (text == "return nil") then
-        -- error("NO DATA")
-        minetest.log("no saved data") return false end
+    if (not data) or (text == "") then return false end
 
-    pl[name] = data
-    -- error(dump(data))
+    pl[player] = data
     return true
 end
 
-local function check_player(name)
-    if pl[name] then
+local function check_player(player)
+    if pl[player] then
         return true
     end
 
-    local saved = load_player(name)
+    local saved = load_player(player)
     if saved then
-        if not pl[name].stats then pl[name].stats = {} end
+        if not pl[player].stats then pl[player].stats = {} end
         return true
     end
 
     -- nothing saved so give a blank slate
-    pl[name] = {
+    pl[player] = {
         gamemode = "survival",
         inv = {--[[
             survival = { -- example
@@ -75,7 +58,6 @@ local function check_player(name)
         },
         stats = {},
     }
-    -- save_player(name)
     return false
 end
 
@@ -162,43 +144,41 @@ end
 local function handle_inventory_replacement(player, gamemode, is_leaving_this_gamemode)
     local tags_for_gm = gamemode_tags[gamemode]
     if (not tags_for_gm) or (not tags_for_gm.replace_inventory) then return end
-    local name = player:get_player_name()
 
-    if not pl[name].inv[gamemode] then
-        pl[name].inv[gamemode] = {}
+    if not pl[player].inv[gamemode] then
+        pl[player].inv[gamemode] = {}
     end
 
     if is_leaving_this_gamemode then
-        pl[name].inv[gamemode].inside = get_saveable_inventory(player)
+        pl[player].inv[gamemode].inside = get_saveable_inventory(player)
         delete_entire_inventory(player)
-        load_inventory(player, pl[name].inv[gamemode].outside)
-        pl[name].inv[gamemode].outside = nil
+        load_inventory(player, pl[player].inv[gamemode].outside)
+        pl[player].inv[gamemode].outside = nil
     elseif (not is_leaving_this_gamemode) then
-        pl[name].inv[gamemode].outside = get_saveable_inventory(player)
+        pl[player].inv[gamemode].outside = get_saveable_inventory(player)
         delete_entire_inventory(player)
         if tags_for_gm.persistent_inside_inventory then
-            load_inventory(player, pl[name].inv[gamemode].inside)
+            load_inventory(player, pl[player].inv[gamemode].inside)
         end
-        pl[name].inv[gamemode].inside = nil
+        pl[player].inv[gamemode].inside = nil
     end
 end
 
 local function handle_stat_replacement(player, gamemode, is_leaving_this_gamemode)
     local tags_for_gm = gamemode_tags[gamemode]
     if (not tags_for_gm) or (not tags_for_gm.replace_stats) then return end
-    local name = player:get_player_name()
 
-    if not pl[name].stats[gamemode] then
-        pl[name].stats[gamemode] = {}
+    if not pl[player].stats[gamemode] then
+        pl[player].stats[gamemode] = {}
     end
 
     if is_leaving_this_gamemode then
-        pl[name].stats[gamemode].inside = get_stats(player)
-        load_stats(player, pl[name].stats[gamemode].outside)
+        pl[player].stats[gamemode].inside = get_stats(player)
+        load_stats(player, pl[player].stats[gamemode].outside)
     elseif (not is_leaving_this_gamemode) then
-        pl[name].stats[gamemode].outside = get_stats(player)
+        pl[player].stats[gamemode].outside = get_stats(player)
         if tags_for_gm.persistent_inside_stats then
-            load_stats(player, pl[name].stats[gamemode].inside)
+            load_stats(player, pl[player].stats[gamemode].inside)
         else
             load_stats(player, {})
         end
@@ -206,71 +186,57 @@ local function handle_stat_replacement(player, gamemode, is_leaving_this_gamemod
 end
 
 function pmb_gamemodes.set_gamemode(player, gamemode)
-    local name = player:get_player_name()
-
     -- VERY important to prevent destroying entire inventories
-    if pl[name].gamemode == gamemode then return end
+    if pl[player].gamemode == gamemode then return end
 
-    handle_inventory_replacement(player, pl[name].gamemode, true)
-    pmb_gamemodes.end_gamemode(pl[name].gamemode, player)
-    handle_stat_replacement(player, pl[name].gamemode, true)
+    handle_inventory_replacement(player, pl[player].gamemode, true)
+    pmb_gamemodes.end_gamemode(pl[player].gamemode, player)
+    handle_stat_replacement(player, pl[player].gamemode, true)
 
-    pl[name].gamemode = gamemode
+    pl[player].gamemode = gamemode
 
     handle_inventory_replacement(player, gamemode, false)
     pmb_gamemodes.start_gamemode(gamemode, player)
     handle_stat_replacement(player, gamemode, false)
 
-    save_player(name)
+    save_player(player)
 end
 
 function pmb_gamemodes.get_gamemode(player)
     if not player then return end
-    local name = player:get_player_name()
-    check_player(name)
-    return pl[name].gamemode
+    check_player(player)
+    return pl[player].gamemode
 end
 
 minetest.register_on_joinplayer(function(player, last_login)
-    local name = player:get_player_name()
+    load_player(player)
 
-    if load_player(name) and (not last_login) then
-        minetest.kick_player(name, "Someone has already registered with the cryptographic signature of your name. Choose another name!\
-            \nThis is hilariously unlikely, but I guess you're just super lucky.")
-        minetest.remove_player(name)
-        minetest.remove_player_auth(name)
-        minetest.log(player_filename(name))
-        return
-    end
-
-    check_player(name)
+    check_player(player)
 
     -- delay because other functions will be using register_on_joinplayer
     minetest.after(0.1, function ()
-        if pl[name] and player then
-            pmb_gamemodes.start_gamemode(pl[name].gamemode, player)
+        if pl[player] and player then
+            pmb_gamemodes.start_gamemode(pl[player].gamemode, player)
         end
     end)
 end)
 
 -- don't OOM if 1000 players join over a week of uptime
 minetest.register_on_leaveplayer(function(player, timed_out)
-    local name = player:get_player_name()
-    if pl[name] then
-        save_player(name)
-        pl[name] = nil
+    if pl[player] then
+        save_player(player)
+        pl[player] = nil
     end
 end)
 
 function pmb_gamemodes.player_has_tag(player, tag)
     if not player then return false end
-    local name = player:get_player_name()
-    check_player(name)
-    local gm = pl[name].gamemode
+    check_player(player)
+    local gm = pl[player].gamemode
     return (gamemode_tags[gm] or {})[tag]
 end
 
--- returns a list with gamemode = index list of players
+-- returns a list with gamemode = [index list of players]
 function pmb_gamemodes.get_all_player_gamemodes()
     local ret = {}
     for name, data in pairs(pl) do
@@ -301,8 +267,9 @@ pmb_gamemodes.add_gamemode_tags("survival", {
 pmb_gamemodes.add_gamemode_tags("creative", {
     inventory = true,
     crafting = true,
+    creative = true,
     -- damage = false,
-    -- visible_to_mobs = false,
+    visible_to_mobs = false,
 })
 pmb_gamemodes.add_gamemode_tags("deathmatch", {
     inventory = true,
