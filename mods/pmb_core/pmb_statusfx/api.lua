@@ -23,7 +23,6 @@ end
 function pmb_statusfx.save_player_data(player)
     if (not player) then return end
     if not pl[player] then pl[player] = pmb_statusfx.load_player_data(player) end
-    minetest.log("saving")
     player:get_meta():set_string("pmb_statusfx", minetest.serialize(pl[player]))
 end
 
