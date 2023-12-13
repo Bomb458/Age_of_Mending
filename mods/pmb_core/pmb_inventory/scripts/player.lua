@@ -153,7 +153,7 @@ function pmb_inventory.player.bind_group_to_inventory_slot(group, listname, list
 end
 
 pmb_inventory.player.bind_group_to_inventory_slot("armor_head", "armor", 1)
-pmb_inventory.player.bind_group_to_inventory_slot("armor_torso", "armor", 2)
+pmb_inventory.player.bind_group_to_inventory_slot("armor_chest", "armor", 2)
 pmb_inventory.player.bind_group_to_inventory_slot("armor_legs", "armor", 3)
 pmb_inventory.player.bind_group_to_inventory_slot("armor_boots", "armor", 4)
 pmb_inventory.player.bind_group_to_inventory_slot("accessory", "accessories", 1)
