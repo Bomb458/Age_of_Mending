@@ -39,7 +39,7 @@ function pmb_items.bucket.put_liquid(itemstack, user, pointed_thing, liquid_node
         end
     end
 
-    minetest.place_node(pos, {name=liquid_node_name})
+    minetest.set_node(pos, {name=liquid_node_name}, true)
 
     return itemstack
 end

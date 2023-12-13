@@ -219,7 +219,7 @@ minetest.register_node("pmb_liquids:lava_source", {
         if not cause == "liquid" then return end
         if pmb_util.has_adjacent(pos, "water") > 0 then
             minetest.set_node(pos, {name="air"})
-            minetest.place_node(pos, {name="pmb_stone:obsidian"})
+            minetest.set_node(pos, {name="pmb_stone:obsidian"}, true)
             return false
         end
     end,
@@ -268,7 +268,7 @@ minetest.register_node("pmb_liquids:lava_flowing", {
     _on_node_update = function(pos, cause, user, count, payload)
         if not cause == "liquid" then return end
         if pmb_util.has_adjacent(pos, "water") > 0 then
-            minetest.place_node(pos, {name="pmb_stone:cobble"})
+            minetest.set_node(pos, {name="pmb_stone:cobble"}, true)
             return false
         end
     end,
