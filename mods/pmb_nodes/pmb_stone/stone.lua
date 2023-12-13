@@ -223,6 +223,18 @@ pmb_stone.register_ore_type("coal", {
         },
     },
 })
+pmb_stone.register_ore_type("gold", {
+    name = "Gold",
+    tiles_overlay = "pmb_gold_overlay.png",
+    drop = {
+        max_items = 1,
+        items = {
+            {
+                items = {"pmb_items:gold"},
+            },
+        },
+    },
+})
 
 -- make all the ore nodes for these base nodes
 pmb_stone.register_ores_for_node("pmb_stone:stone")

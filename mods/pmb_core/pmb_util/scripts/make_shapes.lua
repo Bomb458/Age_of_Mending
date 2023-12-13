@@ -121,7 +121,7 @@ function pmb_util.register_stair(node_name, flags)
         def.tiles = flags.tiles
     elseif flags.offset_textures == true then
         def.tiles = (get_stair_textures(def.tiles))
-    else
+    elseif not flags.no_world_align then
         def.tiles = texture_align_world(def.tiles)
     end
     def.use_texture_alpha = "clip"
@@ -186,7 +186,7 @@ function pmb_util.register_beam(node_name, flags)
         def.tiles = flags.tiles
     elseif flags.offset_textures == true then
         def.tiles[3] = {name="[combine:16x16:0,8="..def.tiles[3]}
-    else
+    elseif not flags.no_world_align then
         def.tiles = texture_align_world(def.tiles)
     end
     def.use_texture_alpha = "clip"

@@ -32,6 +32,12 @@ minetest.register_craftitem("pmb_items:bronze_bar", {
     groups = { item_bronze_bar = 1, craftitem = 1, bronze = 1, bronze_bar = 1, },
 })
 
+minetest.register_craftitem("pmb_items:gold_bar", {
+	description = S("Gold bar"),
+	inventory_image = "pmb_gold_bar.png",
+	groups = { item_gold_bar = 1, craftitem = 1, gold = 1, gold_bar = 1, },
+})
+
 ----------------------------------
 -----------BAR COOKING------------
 ----------------------------------
@@ -59,6 +65,12 @@ pmb_cooking.register_cooking({
     cooked = "pmb_items:bronze_bar",
     cook_time = bar_cook_time,
     groups = {"cooker_crucible"},
+})
+pmb_cooking.register_cooking({
+  raw = "pmb_items:gold_nugget",
+  cooked = "pmb_items:gold_bar",
+  cook_time = bar_cook_time,
+  groups = {"cooker_crucible"},
 })
 minetest.register_craft({
     output = "pmb_items:bronze_nugget 2",
@@ -97,6 +109,12 @@ minetest.register_craftitem("pmb_items:bronze_sheet", {
     groups = { item_bronze_sheet = 1, craftitem = 1, bronze = 1, bronze_sheet = 1, },
 })
 
+minetest.register_craftitem("pmb_items:gold_sheet", {
+	description = S("Gold sheet"),
+	inventory_image = "pmb_gold_sheet.png",
+	groups = { item_gold_sheet = 1, craftitem = 1, gold = 1, gold_sheet = 1, },
+})
+
 ----------------------------------
 ---------SHEET COOKING------------
 ----------------------------------
@@ -124,6 +142,12 @@ pmb_cooking.register_cooking({
     cooked = "pmb_items:bronze_sheet",
     cook_time = sheet_cook_time,
     groups = {"anvil"},
+})
+pmb_cooking.register_cooking({
+  raw = "pmb_items:gold_bar",
+  cooked = "pmb_items:gold_sheet",
+  cook_time = sheet_cook_time,
+  groups = {"anvil"},
 })
 
 ----------------------------------
@@ -153,4 +177,10 @@ pmb_cooking.register_cooking({
     cooked = "pmb_items:bronze_bar",
     cook_time = bar_cook_time,
     groups = {"cooker_crucible"},
+})
+pmb_cooking.register_cooking({
+  raw = "pmb_items:gold_sheet",
+  cooked = "pmb_items:gold_bar",
+  cook_time = bar_cook_time,
+  groups = {"cooker_crucible"},
 })
