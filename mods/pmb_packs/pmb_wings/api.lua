@@ -139,7 +139,7 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
     add_speed = math.min(w.max_speed, add_speed)
     add_speed = math.max(0, add_speed)
 
-    pi.last_speed = add_speed * (1 - (w.deceleration or 0))
+    pi.last_speed = add_speed * (1 - (w.deceleration or 0) * dtime)
 
     local glide_dir = vector.new(
         look_dir.x,
@@ -151,7 +151,7 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
 
     -- minetest.log(add_speed)
     local add_vel = glide_dir * (add_speed * dtime)
-    local take_vel = vel * -0.06
+    local take_vel = vel * -dtime
     local speed_p = add_speed / ((w.max_speed or 100) * 0.5)
     speed_p = math.max(0.2, math.min(1, speed_p))
     take_vel.y = take_vel.y * speed_p
