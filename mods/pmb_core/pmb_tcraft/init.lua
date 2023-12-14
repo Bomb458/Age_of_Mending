@@ -144,6 +144,20 @@ all_craft_recipes
 all_craft_recipes[i][1].output
 all_craft_recipes[i][1].items
 ]]
+
+local function sort_crafts()
+    local copy = table.copy(all_craft_recipes)
+    table.sort(copy, function(a, b)
+        return a[1].output < b[1].output
+    end)
+
+    for i, rec in ipairs(copy) do
+        local item_name = string.split(rec[1].output, " ", true)[1] or "nil"
+        index_of_item[item_name] = i
+    end
+    all_craft_recipes = copy
+end
+
 local cur_uid = 1
 function pmb_tcraft.register_craft(_def)
     cur_uid = cur_uid + 1
@@ -236,6 +250,7 @@ minetest.register_on_mods_loaded(function()
 
 
     do_all_group_crafts()
+    -- sort_crafts()
 end)
 
 function pmb_tcraft.get_player_craftable(player)
