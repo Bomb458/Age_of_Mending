@@ -197,7 +197,6 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
     end
     if w.yaw_deceleration then
         local yaw = minetest.dir_to_yaw(look_dir)
-        minetest.log(yaw)
         local factor = ((yaw - (pi._last_yaw or yaw)) / 3.14) * w.yaw_deceleration
         if yaw - (pi._last_yaw or yaw) < w.yaw_deceleration_threshold * dtime then
             factor = factor * 0.1
