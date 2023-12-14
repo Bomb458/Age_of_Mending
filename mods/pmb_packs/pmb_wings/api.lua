@@ -75,7 +75,7 @@ end
 function pmb_wings.to_flying(player, gravity)
     minetest.log("flying")
     local vel = player:get_velocity()
-    pl[player].last_speed = vector.length(vel) * 3 - (vel.y + 2) * 3
+    pl[player].last_speed = vector.length(vel) * 5 - (vel.y + 2) * 5
     minetest.log(pl[player].last_speed)
     playerphysics.add_physics_factor(player, "gravity", "pmb_wings:internal", gravity or 0.2)
 end
@@ -99,10 +99,16 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
         if ctrl and ctrl.jump then
             pi.flying = true
             pmb_wings.to_flying(player, w.gravity)
+            if idef._wings_on_fly then
+                itemstack = idef._wings_on_fly(ItemStack(itemstack), player) or itemstack
+            end
         end
     elseif pi.flying and is_on_floor then
         pi.flying = false
         pmb_wings.to_walking(player)
+        if idef._wings_on_land then
+            itemstack = idef._wings_on_land(ItemStack(itemstack), player) or itemstack
+        end
     end
 
     if not pi.flying then return end
@@ -161,6 +167,8 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
 
     pi.last_pos = pos
     player:add_velocity(add_vel)
+
+    return itemstack
 end
 
 

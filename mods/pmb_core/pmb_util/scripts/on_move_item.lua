@@ -2,11 +2,11 @@
 pmb_util.on_move_item = {}
 local on_move = pmb_util.on_move_item
 
-on_move.def = {}
+on_move.listeners = {}
 
 function pmb_util.on_move_item.register_on_move_item(name, func)
-    if not on_move.def[name] then on_move.def[name] = {} end
-    on_move.def[name][#on_move.def[name]+1] = func
+    if not on_move.listeners[name] then on_move.listeners[name] = {} end
+    on_move.listeners[name][#on_move.listeners[name]+1] = func
 end
 
 
@@ -44,41 +44,41 @@ local equipment_lists = {
     accessories = true,
 }
 
-function pmb_util.on_move_item.test_and_call_equipment(player, stack, info, idef)
+function pmb_util.on_move_item.test_and_call_equipment(stack, player, info, idef)
     if not idef then return end
     if idef._on_move_item then
-        idef._on_move_item(player, stack, info)
+        idef._on_move_item(stack, player, info)
     end
 
     if equipment_lists[info.to_list] and not equipment_lists[info.from_list] then
-        pmb_util.on_move_item.on_equipped(player, stack, info, idef)
+        pmb_util.on_move_item.on_equipped(stack, player, info, idef)
     elseif equipment_lists[info.from_list] and not equipment_lists[info.to_list] then
-        pmb_util.on_move_item.on_unequipped(player, stack, info, idef)
+        pmb_util.on_move_item.on_unequipped(stack, player, info, idef)
     end
 end
 
-function pmb_util.on_move_item.on_equipped(player, stack, info, idef)
+function pmb_util.on_move_item.on_equipped(stack, player, info, idef)
     if idef and idef._on_equipped then
-        idef._on_equipped(player, stack, info)
+        idef._on_equipped(stack, player, info)
     end
 end
 
-function pmb_util.on_move_item.on_unequipped(player, stack, info, idef)
+function pmb_util.on_move_item.on_unequipped(stack, player, info, idef)
     if idef and idef._on_unequipped then
-        idef._on_unequipped(player, stack, info)
+        idef._on_unequipped(stack, player, info)
     end
 end
 
 
 function pmb_util.on_move_item.on_moved(player, name, info)
-    for i, func in pairs(on_move.def[name] or {}) do
+    for i, func in pairs(on_move.listeners[name] or {}) do
         func(player, info)
     end
 
     local stack = info.stack
     if not stack then return end
     local idef = minetest.registered_items[stack:get_name()]
-    pmb_util.on_move_item.test_and_call_equipment(player, stack, info, idef)
+    pmb_util.on_move_item.test_and_call_equipment(stack, player, info, idef)
 end
 
 
