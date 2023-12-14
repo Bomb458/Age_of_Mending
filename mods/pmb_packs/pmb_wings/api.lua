@@ -35,6 +35,10 @@ local function lerp(a, b, f)
     )
 end
 
+function pmb_wings.get_player_info(player)
+    return pl[player]
+end
+
 function pmb_wings.on_unequipped(itemstack, player)
     pmb_wings.to_walking(player)
     pl[player] = nil
@@ -70,7 +74,9 @@ function pmb_wings.to_walking(player)
 end
 function pmb_wings.to_flying(player, gravity)
     minetest.log("flying")
-    pl[player].last_speed = vector.length(player:get_velocity()) * 12 + 10
+    local vel = player:get_velocity()
+    pl[player].last_speed = vector.length(vel) * 3 - (vel.y + 2) * 3
+    minetest.log(pl[player].last_speed)
     playerphysics.add_physics_factor(player, "gravity", "pmb_wings:internal", gravity or 0.2)
 end
 
@@ -123,12 +129,16 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
             add_speed = add_speed + w.pitch_acc * -pitch
         end
     end
-
-
-
+    -- don't accelerate too fast
+    if w.max_acceleration then
+        if add_speed - pi.last_speed > w.max_acceleration then
+            add_speed = pi.last_speed + w.max_acceleration
+        end
+    end
     -------------------
     add_speed = math.min(w.max_speed, add_speed)
     add_speed = math.max(0, add_speed)
+
     pi.last_speed = add_speed * (1 - (w.deceleration or 0))
 
     local glide_dir = vector.new(
@@ -139,7 +149,7 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
 
 
 
-    minetest.log(add_speed)
+    -- minetest.log(add_speed)
     local add_vel = glide_dir * (add_speed * dtime)
     local take_vel = vel * -0.06
     local speed_p = add_speed / ((w.max_speed or 100) * 0.5)

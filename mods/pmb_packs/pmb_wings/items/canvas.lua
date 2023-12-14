@@ -8,6 +8,7 @@ minetest.register_tool("pmb_wings:canvas", {
     inventory_image = "pmb_wings_canvas.png",
 
     on_secondary_use = function(itemstack, user, pointed_thing)
+        local pi = pmb_wings.get_player_info(user)
     end,
 
     _on_equipment_step = function(itemstack, player, dtime)
@@ -23,7 +24,7 @@ minetest.register_tool("pmb_wings:canvas", {
     _wings_params = {
         max_speed = 160,
         gravity = 0.7,
-        max_acceleration = 6,
+        max_acceleration = 15,
         deceleration = 0.0051,
         auto_pitch_up = 0.3,
 
