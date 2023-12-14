@@ -25,6 +25,8 @@ pmb_kits.add_to_kit("lights", {
 pmb_kits.add_to_kit("admin", {
     {name="pmb_admin_tools:teleport_to"},
     {name="pmb_admin_tools:fill"},
+    {name="pmb_admin_tools:camera"},
+    {name="pmb_admin_tools:util"},
 })
 
 pmb_kits.add_to_kit("lava_brick", {

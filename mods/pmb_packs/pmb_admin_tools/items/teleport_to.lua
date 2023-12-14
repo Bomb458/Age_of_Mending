@@ -21,7 +21,7 @@ minetest.register_tool("pmb_admin_tools:teleport_to", {
     tool_capabilities = {
         damage_groups = { fleshy = 999, cracky = 999 },
     },
-    groups = { admin_tools = 1 },
+    groups = { admin_tools = 1, not_in_creative_inventory = 1 },
     on_use = teleport_forward,
     on_secondary_use = function(itemstack, player, pointed_thing) teleport_forward(itemstack, player, pointed_thing, 3) end,
     on_place = function(itemstack, player, pointed_thing) teleport_forward(itemstack, player, pointed_thing, 3) end,
