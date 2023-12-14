@@ -78,6 +78,8 @@ function pmb_wings.to_walking(player)
         pi._wind_sound = nil
     end
     pmb_util.unset_fov(player, "pmb_wings:fov")
+
+    pi.jumping = false
 end
 -- handle giving initial velocity and starting flight
 function pmb_wings.to_flying(player, gravity)
@@ -139,16 +141,15 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
 
     -- test if should be flying or walking
     local is_on_floor = get_is_on_floor(player)
+    local ctrl = player:get_player_control()
     if (vel.y < 0) and (not pi.flying) and (not is_on_floor) then
-        local ctrl = player:get_player_control()
-        if (not pi.jumping) and ctrl and ctrl.jump then
+        if (pi.jumping == false) and ctrl and ctrl.jump then
             pi.flying = true
             pmb_wings.to_flying(player, w.gravity)
             if idef._wings_on_fly then
                 itemstack = idef._wings_on_fly(ItemStack(itemstack), player) or itemstack
             end
         end
-        pi.jumping = ctrl.jump
     elseif pi.flying and is_on_floor then
         pi.flying = false
         pmb_wings.to_walking(player)
@@ -156,6 +157,7 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
             itemstack = idef._wings_on_land(ItemStack(itemstack), player) or itemstack
         end
     end
+    pi.jumping = ctrl.jump
 
     if not pi.flying then return end
 
