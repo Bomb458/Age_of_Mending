@@ -7,10 +7,6 @@ minetest.register_tool("pmb_wings:canvas", {
     _tt_color = "#f0f",
     inventory_image = "pmb_wings_canvas.png",
 
-    on_secondary_use = function(itemstack, user, pointed_thing)
-        local pi = pmb_wings.get_player_info(user)
-    end,
-
     _on_equipment_step = function(itemstack, player, dtime)
         return pmb_wings.on_equipment_step(itemstack, player, dtime)
     end,
