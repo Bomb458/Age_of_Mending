@@ -1,10 +1,16 @@
 
 pmb_util.player = pmb_util.player or {}
-local pl = pmb_util.player
+local pl = {}
+
+local function check_player(player)
+    if not pl[player] then
+        pl[player] = {}
+    end
+end
 
 function pmb_util.get_product(player)
     local product = 1
-    for tag, def in pairs(pl[player].set_fov) do
+    for tag, def in pairs(pl[player]) do
         product = product * def.fov
     end
     return (product ~= 1 and product) or 0
@@ -12,8 +18,8 @@ end
 
 -- player (objectref), def (table)
 function pmb_util.set_fov(player, def)
-    if not pl[player].set_fov then pl[player].set_fov = {} end
-    local sf = pl[player].set_fov
+    check_player(player)
+    local sf = pl[player]
     if (sf[def.tag] == nil) or (sf[def.tag].fov ~= def.fov) then
         sf[def.tag] = def
         local fov = pmb_util.get_product(player)
@@ -22,16 +28,16 @@ function pmb_util.set_fov(player, def)
 end
 
 function pmb_util.has_fov(player, tag)
-    if pl[player] and pl[player].set_fov and pl[player].set_fov[tag] then
-        return pl[player].set_fov[tag]
+    if pl[player] and pl[player][tag] then
+        return pl[player][tag]
     end
     return nil
 end
 
 -- player(objectref), tag (string)
 function pmb_util.unset_fov(player, tag)
-    if not pl[player].set_fov then pl[player].set_fov = {} end
-    local sf = pl[player].set_fov
+    check_player(player)
+    local sf = pl[player]
     if sf[tag] ~= nil then
         local def = table.copy(sf[tag])
         sf[tag] = nil
