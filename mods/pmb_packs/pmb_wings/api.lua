@@ -195,6 +195,16 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
             add_speed = add_speed + w.pitch_up_penalty * -pitch
         end
     end
+    if w.yaw_deceleration then
+        local yaw = minetest.dir_to_yaw(look_dir)
+        minetest.log(yaw)
+        local factor = ((yaw - (pi._last_yaw or yaw)) / 3.14) * w.yaw_deceleration
+        if yaw - (pi._last_yaw or yaw) < w.yaw_deceleration_threshold * dtime then
+            factor = factor * 0.1
+        end
+        add_speed = add_speed * (1-factor)
+        pi._last_yaw = yaw
+    end
     -- don't accelerate too fast
     if w.max_acceleration then
         if add_speed - pi.last_speed > w.max_acceleration then

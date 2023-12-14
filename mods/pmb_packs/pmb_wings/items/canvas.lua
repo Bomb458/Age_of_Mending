@@ -37,6 +37,8 @@ minetest.register_tool("pmb_wings:canvas", {
         pitch_acc_bonus = -0.1, -- how much accel per dir.y down
         pitch_up_penalty = 0.4,
         lift_resistance = 0.9, -- resists lift, but doesn't affect inertia
+        yaw_deceleration = 0.4, -- per half rotation (pi)
+        yaw_deceleration_threshold = 1, -- radians per sec, under this, yaw decel is x / 10
 
         wind = true,
         fov = true,
