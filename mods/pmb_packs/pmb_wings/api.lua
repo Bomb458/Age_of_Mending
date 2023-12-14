@@ -69,17 +69,58 @@ end
 
 
 function pmb_wings.to_walking(player)
-    minetest.log("walking")
     playerphysics.remove_physics_factor(player, "gravity", "pmb_wings:internal")
+    local pi = pl[player]
+    if pi and pi._wind_sound then
+        minetest.sound_fade(pi._wind_sound, 0.5, 0)
+        pi._wind_sound = nil
+    end
+    pmb_util.unset_fov(player, "pmb_wings:fov")
 end
 function pmb_wings.to_flying(player, gravity)
-    minetest.log("flying")
     local vel = player:get_velocity()
-    pl[player].last_speed = vector.length(vel) * 5 - (vel.y + 2) * 5
-    minetest.log(pl[player].last_speed)
+    pl[player].last_speed = vector.length(vel) * 3 - (vel.y + 2) * 5
     playerphysics.add_physics_factor(player, "gravity", "pmb_wings:internal", gravity or 0.2)
 end
 
+local function handle_fov(w, player, dtime)
+    if not minetest.get_modpath("pmb_util") then return end
+
+    local speed = vector.length(player:get_velocity())
+    local factor = (speed - 1) / (w.max_speed or 50)
+    factor = math.min(1, math.max(0, factor))
+
+    pmb_util.set_fov(player, {
+        tag = "pmb_wings:fov",
+        fov = 1 + factor * (w.max_fov or 0.3),
+        is_multiplier = true,
+        transition_time = 0.2,
+    })
+end
+
+local function handle_wind_sounds(w, player, dtime)
+    local pi = pl[player]
+    pi._wind_update = (pi._wind_update or 0) - dtime
+    if pi._wind_update < 0 then pi._wind_update = pi._wind_update + 0.2
+    else return end
+
+    local speed = vector.length(player:get_velocity())
+    local windfactor = (speed - 1) / (w.max_speed or 50)
+    windfactor = math.min(1, math.max(0, windfactor))
+
+    local gain = (windfactor - 0.1) * 0.3
+
+    if not pi._wind_sound then
+        pi._wind_sound = minetest.sound_play("pmb_wings_wind", {
+            gain = 0.01,
+            pitch = 1,
+            to_player = player:get_player_name(),
+            loop = true,
+        })
+    end
+    minetest.sound_fade(pi._wind_sound, 0.8, math.max(0, gain))
+    if pi._wind_sound and (gain <= 0) then pi._wind_sound = nil end
+end
 
 function pmb_wings.on_equipment_step(itemstack, player, dtime)
     if not player then return end
@@ -113,6 +154,13 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
 
     if not pi.flying then return end
 
+    if w.wind then
+        handle_wind_sounds(w, player, dtime)
+    end
+    if w.fov then
+        handle_fov(w, player, dtime)
+    end
+
     local look_dir = player:get_look_dir()
     local pos = player:get_pos()
     local real_speed = vector.length(vel)
@@ -120,7 +168,6 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
     local fall = pos.y - pi.last_pos.y
 
     local add_speed = pi.last_speed
-    add_speed = add_speed
     -------------------
     -- filters
     if w.fall_bonus and (fall < 0) then
@@ -133,6 +180,12 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
         local pitch = look_dir.y - (w.pitch_acc_bonus or 0)
         if pitch < 0 then
             add_speed = add_speed + w.pitch_acc * -pitch
+        end
+    end
+    if w.pitch_up_penalty then
+        local pitch = look_dir.y - (w.pitch_acc_bonus or 0)
+        if pitch > 0 then
+            add_speed = add_speed + w.pitch_up_penalty * -pitch
         end
     end
     -- don't accelerate too fast
@@ -154,12 +207,10 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
     )
 
 
-
-    -- minetest.log(add_speed)
     local add_vel = glide_dir * (add_speed * dtime)
     local take_vel = vel * -dtime
-    local speed_p = add_speed / ((w.max_speed or 100) * 0.5)
-    speed_p = math.max(0.2, math.min(1, speed_p))
+    local speed_p = (add_speed / (w.max_speed or 100)) * (w.lift_factor or 1)
+    speed_p = math.max(0.2, math.min(0.9, speed_p))
     take_vel.y = take_vel.y * speed_p
 
     add_vel = add_vel + take_vel

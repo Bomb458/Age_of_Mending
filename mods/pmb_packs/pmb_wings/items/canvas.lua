@@ -23,22 +23,29 @@ minetest.register_tool("pmb_wings:canvas", {
     end,
 
     _wings_params = {
-        max_speed = 70,
+        max_speed = 60,
         gravity = 0.7,
         max_acceleration = 6,
-        deceleration = 0.07,
+        deceleration = 0.1,
         auto_pitch_up = 0.3,
 
-        fall_bonus = 1.6, -- how much accel per pos.y fallen
-        climb_penalty = 4, -- how much to slow down per pos.y climbed
+        fall_bonus = 2, -- how much accel per pos.y fallen
+        climb_penalty = 0.1, -- how much to slow down per pos.y climbed
+        lift_factor = 3,
 
         pitch_acc = 0.4, -- how much accel per dir.y down
         pitch_acc_bonus = -0.1, -- how much accel per dir.y down
+        pitch_up_penalty = 1,
+
+        wind = true,
+        fov = true,
+        max_fov = 0.3,
     },
     _wings_on_fly = function(itemstack, player)
-        minetest.sound_play("pmb_lantern_put_away", {
-            gain = 0.14,
+        minetest.sound_play("pmb_wings_open", {
+            gain = 0.9,
             object = player,
+            pitch = 0.9 + math.random() * 0.1,
         })
     end,
     _wings_on_land = function(itemstack, player)
