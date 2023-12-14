@@ -16,6 +16,7 @@ if true then
 
     mag.initial_properties = table.copy(mag.initial_properties)
     mag.initial_properties.textures = {"pmb_elemental_magma.png"}
+    mag.initial_properties.glow = 3
     mag.name = "pmb_elementals:magma"
     mag._drop = {
         max_items = 8,
