@@ -28,6 +28,13 @@ minetest.register_node("pmb_underworld:arlioran", {
         },
     },
     sounds = pmb_sounds.default_soil(),
+    _on_node_update = function(pos, cause, user, count, payload)
+        if cause ~= "place" then return end
+        local abovenode = minetest.get_node(vector.offset(pos, 0, 1, 0))
+        if (abovenode.name ~= "air") and minetest.get_item_group(abovenode.name, 'full_solid') > 0 then
+            minetest.set_node(pos, {name="pmb_underworld:arlior"})
+        end
+    end
 })
 
 if true then
@@ -44,17 +51,4 @@ end
 pmb_util.register_slab("pmb_underworld:arlioran", {drop="pmb_underworld:arlior_slab", offset_textures=true})
 pmb_util.register_stair("pmb_underworld:arlioran", {drop="pmb_underworld:arlior_stair", offset_textures=true})
 
-minetest.register_abm({
-    nodenames = {"pmb_underworld:arlioran"},
-    interval = 10,
-    chance = 50,
-    action = function(pos, node, active_object_count, active_object_count_wider)
-        pmb_util.did_abm("grass spread")
-        local abovenode = minetest.get_node(vector.offset(pos, 0, 1, 0))
-        if (abovenode.name ~= "air") and minetest.get_item_group(abovenode.name, 'full_solid') > 0 then
-            node.name = "pmb_underworld:arlior"
-            minetest.set_node(pos, node)
-        end
-    end
-})
 

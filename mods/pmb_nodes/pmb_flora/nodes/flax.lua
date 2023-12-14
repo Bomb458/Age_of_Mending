@@ -95,55 +95,51 @@ minetest.register_node("pmb_flora:flax_seeds", {
     end,
 })
 
-local function register_flax()
-    for i=0, 4 do
-        local drop = (i == 4 and drops["full"]) or drops["partial"]
-        local tiles = {"pmb_flax_" .. i .. ".png"}
-        local growing = ((i ~= 4) and i + 1) or 0
-        flax_variants[#flax_variants+1] = 'pmb_flora:flax_' .. i
-        minetest.register_node('pmb_flora:flax_' .. i, {
-            description = pmb_util.desc(S("Flax Plant"), "grey"),
-            _tt_long_desc = S("Needs sunlight to grow"),
-            drawtype = "plantlike",
-            walkable = false,
-            waving = 1,
-            paramtype = "light",
-            paramtype2 = "meshoptions",
-            inventory_image = "pmb_flax_" .. i .. ".png",
-            wield_image = "pmb_flax_" .. i .. ".png",
-            is_ground_content = true,
-            sunlight_propagates = true,
-            selection_box = flax_box,
-            groups = { nature = 1, attached_node = 1, item_flax_plant = 1, dig_immediate = 3, flora = 1, growth_stage = i, flax_growing = growing },
-            _growth_stage = i,
-            drop = drop,
-            tiles = tiles,
-            buildable_to = false,
-            sounds = pmb_sounds.default_plant(),
-            after_place_node = function(pos, placer, itemstack, pointed_thing)
-                local variant = flax_variants[math.random(1, #flax_variants)]
-                minetest.swap_node(pos, {name=variant, param2 = 8})
-            end,
-            on_timer = function(pos, elapsed)
-                    grow_flax(pos, minetest.get_node(pos))
-                    local timer = minetest.get_node_timer(pos)
-                    timer:start(random_grow_time())
-            end,
-            _on_node_update = function(pos, cause, user, count, payload)
-                    local timer = minetest.get_node_timer(pos)
-                    if timer:is_started() then
-                            return false
-                    else
-                            timer:start(random_grow_time())
-                            return true
-                    end
-            end,
-        })
-    end
+for i=0, 4 do
+    local drop = (i == 4 and drops["full"]) or drops["partial"]
+    local tiles = {"pmb_flax_" .. i .. ".png"}
+    local growing = ((i ~= 4) and i + 1) or 0
+    flax_variants[#flax_variants+1] = 'pmb_flora:flax_' .. i
+    minetest.register_node('pmb_flora:flax_' .. i, {
+        description = pmb_util.desc(S("Flax Plant"), "grey"),
+        _tt_long_desc = S("Needs sunlight to grow"),
+        drawtype = "plantlike",
+        walkable = false,
+        waving = 1,
+        paramtype = "light",
+        paramtype2 = "meshoptions",
+        inventory_image = "pmb_flax_" .. i .. ".png",
+        wield_image = "pmb_flax_" .. i .. ".png",
+        is_ground_content = true,
+        sunlight_propagates = true,
+        selection_box = flax_box,
+        groups = { nature = 1, attached_node = 1, item_flax_plant = 1,
+            dig_immediate = 3, flora = 1, growth_stage = i, flax_growing = growing },
+        _growth_stage = i,
+        drop = drop,
+        tiles = tiles,
+        buildable_to = false,
+        sounds = pmb_sounds.default_plant(),
+        after_place_node = function(pos, placer, itemstack, pointed_thing)
+            local variant = flax_variants[math.random(1, #flax_variants)]
+            minetest.swap_node(pos, {name=variant, param2 = 8})
+        end,
+        on_timer = function(pos, elapsed)
+            grow_flax(pos, minetest.get_node(pos))
+            local timer = minetest.get_node_timer(pos)
+            timer:start(random_grow_time())
+        end,
+        _on_node_update = function(pos, cause, user, count, payload)
+            local timer = minetest.get_node_timer(pos)
+            if timer:is_started() then
+                return false
+            else
+                timer:start(random_grow_time())
+                return true
+            end
+        end,
+    })
 end
-
--- 4 growth stages
-register_flax()
 
 
 -- grow flax

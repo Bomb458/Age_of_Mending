@@ -218,7 +218,6 @@ minetest.register_node("pmb_liquids:lava_source", {
     _on_node_update = function(pos, cause, user, count, payload)
         if not cause == "liquid" then return end
         if pmb_util.has_adjacent(pos, "water") > 0 then
-            minetest.set_node(pos, {name="air"})
             minetest.set_node(pos, {name="pmb_stone:obsidian"}, true)
             return false
         end
