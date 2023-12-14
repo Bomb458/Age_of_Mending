@@ -54,6 +54,13 @@ minetest.register_tool("pmb_wings:canvas", {
     groups = { wings = 1, armor_chest = 1 },
 })
 
-
+if minetest.get_modpath("pmb_tcraft") then
+    pmb_tcraft.register_craft({
+        output = "pmb_wings:canvas",
+        items = {
+            ["pmb_items:plant_fibre"] = 20,
+        }
+    })
+end
 
 

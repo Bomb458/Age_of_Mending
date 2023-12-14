@@ -35,6 +35,7 @@ local function lerp(a, b, f)
     )
 end
 
+-- allow other mods / files access to the info about flight here
 function pmb_wings.get_player_info(player)
     return pl[player]
 end
@@ -49,6 +50,7 @@ function pmb_wings.on_equipped(itemstack, player)
     pmb_wings.to_walking(player)
 end
 
+-- use raycast to test if on floor
 local function get_is_on_floor(player)
     local pos = player:get_pos()
     local below = vector.offset(pos, 0, -0.2, 0)
@@ -67,7 +69,7 @@ local function get_is_on_floor(player)
     return false
 end
 
-
+-- handle resetting everything to default
 function pmb_wings.to_walking(player)
     playerphysics.remove_physics_factor(player, "gravity", "pmb_wings:internal")
     local pi = pl[player]
@@ -77,12 +79,13 @@ function pmb_wings.to_walking(player)
     end
     pmb_util.unset_fov(player, "pmb_wings:fov")
 end
+-- handle giving initial velocity and starting flight
 function pmb_wings.to_flying(player, gravity)
     local vel = player:get_velocity()
     pl[player].last_speed = vector.length(vel) * 3 - (vel.y + 2) * 5
     playerphysics.add_physics_factor(player, "gravity", "pmb_wings:internal", gravity or 0.2)
 end
-
+-- make the screen have a speed FOV effect
 local function handle_fov(w, player, dtime)
     if not minetest.get_modpath("pmb_util") then return end
 
@@ -97,7 +100,7 @@ local function handle_fov(w, player, dtime)
         transition_time = 0.2,
     })
 end
-
+-- do wind sounds based on the item's def and player speed
 local function handle_wind_sounds(w, player, dtime)
     local pi = pl[player]
     pi._wind_update = (pi._wind_update or 0) - dtime
@@ -121,7 +124,7 @@ local function handle_wind_sounds(w, player, dtime)
     minetest.sound_fade(pi._wind_sound, 0.8, math.max(0, gain))
     if pi._wind_sound and (gain <= 0) then pi._wind_sound = nil end
 end
-
+-- items will use this in their on_step
 function pmb_wings.on_equipment_step(itemstack, player, dtime)
     if not player then return end
     pmb_wings.check_player(player)
@@ -134,16 +137,18 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
 
     local vel = player:get_velocity()
 
+    -- test if should be flying or walking
     local is_on_floor = get_is_on_floor(player)
     if (vel.y < 0) and (not pi.flying) and (not is_on_floor) then
         local ctrl = player:get_player_control()
-        if ctrl and ctrl.jump then
+        if (not pi.jumping) and ctrl and ctrl.jump then
             pi.flying = true
             pmb_wings.to_flying(player, w.gravity)
             if idef._wings_on_fly then
                 itemstack = idef._wings_on_fly(ItemStack(itemstack), player) or itemstack
             end
         end
+        pi.jumping = ctrl.jump
     elseif pi.flying and is_on_floor then
         pi.flying = false
         pmb_wings.to_walking(player)
