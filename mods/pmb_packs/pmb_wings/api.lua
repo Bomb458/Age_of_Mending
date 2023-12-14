@@ -70,7 +70,7 @@ function pmb_wings.to_walking(player)
 end
 function pmb_wings.to_flying(player, gravity)
     minetest.log("flying")
-    pl[player].last_speed = vector.length(player:get_velocity()) * 0.1 + 0.3
+    pl[player].last_speed = vector.length(player:get_velocity()) * 12 + 10
     playerphysics.add_physics_factor(player, "gravity", "pmb_wings:internal", gravity or 0.2)
 end
 
@@ -142,6 +142,9 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
     minetest.log(add_speed)
     local add_vel = glide_dir * (add_speed * dtime)
     local take_vel = vel * -0.06
+    local speed_p = add_speed / ((w.max_speed or 100) * 0.5)
+    speed_p = math.max(0.2, math.min(1, speed_p))
+    take_vel.y = take_vel.y * speed_p
 
     add_vel = add_vel + take_vel
 

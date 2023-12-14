@@ -22,16 +22,16 @@ minetest.register_tool("pmb_wings:canvas", {
 
     _wings_params = {
         max_speed = 160,
-        gravity = 0.4,
+        gravity = 0.7,
         max_acceleration = 6,
-        deceleration = 0.01,
+        deceleration = 0.0051,
         auto_pitch_up = 0.3,
 
-        fall_bonus = 4, -- how much accel per pos.y fallen
-        climb_penalty = 2, -- how much to slow down per pos.y climbed
+        fall_bonus = 2, -- how much accel per pos.y fallen
+        climb_penalty = 4, -- how much to slow down per pos.y climbed
 
         pitch_acc = 1, -- how much accel per dir.y down
-        pitch_acc_bonus = 0, -- how much accel per dir.y down
+        pitch_acc_bonus = -0.1, -- how much accel per dir.y down
     },
 
     groups = { wings = 1, armor_chest = 1 },
