@@ -214,8 +214,8 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
 
     local add_vel = glide_dir * (add_speed * dtime)
 
-    if w.lift_resistance and (add_vel.y-3) > 0 then
-        add_vel.y = (add_vel.y-3) * (1-w.lift_resistance) + 3
+    if w.lift_resistance and (add_vel.y-1) > 0 then
+        add_vel.y = (add_vel.y-1) * (1-w.lift_resistance) + 1
     end
 
     local take_vel = vel * -dtime

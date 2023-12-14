@@ -35,8 +35,8 @@ minetest.register_tool("pmb_wings:canvas", {
 
         pitch_acc = 0.1, -- how much accel per dir.y down
         pitch_acc_bonus = -0.1, -- how much accel per dir.y down
-        pitch_up_penalty = 0.5,
-        lift_resistance = 0.4, -- resists lift, but doesn't affect inertia
+        pitch_up_penalty = 0.4,
+        lift_resistance = 0.9, -- resists lift, but doesn't affect inertia
 
         wind = true,
         fov = true,
