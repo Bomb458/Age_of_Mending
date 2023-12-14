@@ -35,7 +35,7 @@ end
 
 function pmb_wrench.get_shell(player)
     local creative = (player and minetest.is_creative_enabled(player:get_player_name()) or false)
-    if (not creative) and minetest.get_modpath("pmb_gamemodes") then creative = pmb_gamemodes.player_has_tag("creative") end
+    if (not creative) and minetest.get_modpath("pmb_gamemodes") then creative = pmb_gamemodes.player_has_tag(player, "creative") end
     return {
         name = "",
         node = {name="air"},
