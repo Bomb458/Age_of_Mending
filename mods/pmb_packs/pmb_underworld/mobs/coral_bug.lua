@@ -85,8 +85,8 @@ minetest.register_entity("pmb_underworld:coral_bug", {
         damage_texture_modifier = "^[colorize:#ff9999:50",
         -- automatic_face_movement_dir = 90.0,
         -- automatic_face_movement_max_rotation_per_sec = 360,
+        glow = 2,
     },
-    glow = 2,
     _name = "pmb_underworld:coral_bug",
 
 
