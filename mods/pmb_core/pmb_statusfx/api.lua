@@ -327,6 +327,10 @@ minetest.register_on_leaveplayer(function(player, timed_out)
     pmb_statusfx.save_player_data(player)
 end)
 
+minetest.register_on_dieplayer(function(player, reason)
+    pmb_statusfx.remove_all_statuseffects(player)
+end)
+
 if minetest.get_modpath("pmb_gamemodes") then
     pmb_gamemodes.add_gamemode_tags("gm_windmills", {
         replace_statuseffects = true
