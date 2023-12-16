@@ -18,27 +18,40 @@ minetest.register_tool("pmb_wings:canvas", {
         })
         return pmb_wings.on_equipped(itemstack, player)
     end,
-    _on_unequipped = function(player, itemstack, info)
+    _on_unequipped = function(itemstack, player, info)
         return pmb_wings.on_unequipped(itemstack, player)
     end,
+
+    _cooldown = 5,
 
     _wings_params = {
         max_speed = 60,
         gravity = 0.7,
         max_acceleration = 6,
-        deceleration = 0.1,
+        deceleration = 0.021,
         auto_pitch_up = 0.3,
 
-        fall_bonus = 2, -- how much accel per pos.y fallen
+        fall_bonus = 0.6, -- how much accel per pos.y fallen
         climb_penalty = 0.1, -- how much to slow down per pos.y climbed
-        lift_factor = 3,
+        -- lift_factor = 0.2,
+        lift_max = 0.9,
+        lift_min = 0.4,
+        start_mult_y = 2, -- for each vel.y
+        start_mult_vel = 2, -- for each length(vel)
+        low_speed_threshold = 40,
+        low_speed_bonus = 1,
 
-        pitch_acc = 0.1, -- how much accel per dir.y down
+        pitch_acc = 0.0, -- how much accel per dir.y down
         pitch_acc_bonus = -0.1, -- how much accel per dir.y down
-        pitch_up_penalty = 0.35,
-        lift_resistance = 0.92, -- resists lift, but doesn't affect inertia
+        pitch_up_penalty = 0.5,
+        lift_resistance = 0.94, -- resists lift, but doesn't affect inertia
         yaw_deceleration = 0.35, -- per half rotation (pi)
         yaw_deceleration_threshold = 1.3, -- radians per sec, under this, yaw decel is x / 10
+        slingshot_allow = true, -- allows sprint + rclick to slingshot the player
+        -- slingshot_speed = 40, -- overrides speed after slingshot
+        slingshot_velocity = 30, -- how much actuall vel to add when starting slingshot; how far up you fling
+        slingshot_delay = 3, -- max amount of time before cancelling slingshot
+        slingshot_vel_threshold = -8, -- vel.y < this --> start flying
 
         wind = true,
         fov = true,
