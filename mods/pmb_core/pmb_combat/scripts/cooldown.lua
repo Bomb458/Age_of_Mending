@@ -154,32 +154,34 @@ end
 -- update all items, by going through entire inventory
 function pmb_combat.cooldown.update_all_in_inventory(player, dtime)
     local inv = player:get_inventory()
-    for i = 0, inv:get_size("main") do
-        local itemstack = inv:get_stack("main", i)
-        local def = itemstack:get_definition()
-        if def and (def._cooldown or def._windup) then
-            local mode = itemstack:get_meta():get_string("_mode") or "" --"windup" or "cooldown"
+    for listname, list in pairs(inv:get_lists()) do
+        for i, itemstack in ipairs(list) do
+            itemstack = ItemStack(itemstack)
+            local def = itemstack:get_definition()
+            if def and (def._cooldown or def._windup) then
+                local mode = itemstack:get_meta():get_string("_mode") or "" --"windup" or "cooldown"
 
-            --> change durability based on time
-            if mode == "cooldown" or mode == "windup" or mode == "custom" then
-                local cdt = ((mode == "custom") and tonumber(itemstack:get_meta():get_string("_cdt"))
-                or def["_"..mode] or 0)
-                itemstack = pmb_combat.cooldown.wear_tick(itemstack, cdt, dtime)
-            end
-
-            -- wear is 0 / full durability so trigger windup or cooldown end triggers
-            if itemstack:get_wear() == 0 then
-                if mode == "windup" then
-                    itemstack = pmb_combat.cooldown.windup_complete(itemstack, player)
-                elseif mode == "cooldown" then
-                    itemstack = pmb_combat.cooldown.cooldown_complete(itemstack, player)
-                elseif mode == "custom" then
-                    itemstack = pmb_combat.cooldown.custom_complete(itemstack, player)
+                --> change durability based on time
+                if mode == "cooldown" or mode == "windup" or mode == "custom" then
+                    local cdt = ((mode == "custom") and tonumber(itemstack:get_meta():get_string("_cdt"))
+                    or def["_"..mode] or 0)
+                    itemstack = pmb_combat.cooldown.wear_tick(itemstack, cdt, dtime)
                 end
-            end
 
-            if not itemstack:equals(inv:get_stack("main", i)) then
-                inv:set_stack("main", i, itemstack)
+                -- wear is 0 / full durability so trigger windup or cooldown end triggers
+                if itemstack:get_wear() == 0 then
+                    if mode == "windup" then
+                        itemstack = pmb_combat.cooldown.windup_complete(itemstack, player)
+                    elseif mode == "cooldown" then
+                        itemstack = pmb_combat.cooldown.cooldown_complete(itemstack, player)
+                    elseif mode == "custom" then
+                        itemstack = pmb_combat.cooldown.custom_complete(itemstack, player)
+                    end
+                end
+
+                if not itemstack:equals(list[i]) then
+                    inv:set_stack(listname, i, itemstack)
+                end
             end
         end
     end
