@@ -1,4 +1,5 @@
-# Parity of the Minor Bearing
+# Age of Mending
+*formerly Parity of the Minor Bearing*
 A game about worldbuilding, homeliness, exploration and more.
 
 ![](https://codeberg.org/Possible_MT_Blockgame/Possible_MT_Blockgame/raw/branch/master/mods/pmb_core/pmb_warning/textures/pmb_warning.png)
