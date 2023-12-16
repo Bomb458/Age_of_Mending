@@ -5,6 +5,8 @@ local S = minetest.get_translator(mod_name)
 minetest.register_tool("pmb_wings:canvas", {
     description = S("Canvas Wings"),
     _tt_color = "#f0f",
+    _tt_long_desc = "[wip] These are not animated, but work.\n"..
+    "Jump while falling to activate, or use [sprint] + [up] + [place] to slingshot.",
     inventory_image = "pmb_wings_canvas.png",
 
     _on_equipment_step = function(itemstack, player, dtime)
@@ -25,26 +27,26 @@ minetest.register_tool("pmb_wings:canvas", {
     _cooldown = 1,
 
     _wings_params = {
-        max_speed = 60,
+        max_speed = 50,
         gravity = 0.7,
-        max_acceleration = 50,
-        deceleration = 0.031,
-        auto_pitch_up = 0.26,
+        max_acceleration = 30,
+        deceleration = 0.011,
+        auto_pitch_up = 0.3,
 
-        fall_bonus = 1.2, -- how much accel per pos.y fallen
-        climb_penalty = 0.5, -- how much to slow down per pos.y climbed
-        lift_factor = 0.7,
+        fall_bonus = 1.4, -- how much accel per pos.y fallen
+        climb_penalty = 0.051, -- how much to slow down per pos.y climbed
+        lift_factor = 2,
         lift_max = 0.9,
         lift_min = 0.6,
         start_mult_y = 0.1, -- for each vel.y
         start_mult_vel = 2.8, -- for each length(vel)
-        low_speed_threshold = 30,
-        low_speed_bonus = 2.0,
+        low_speed_threshold = 40,
+        low_speed_bonus = 1.0,
 
         pitch_acc = 0.0, -- how much accel per dir.y down
-        pitch_acc_bonus = -0.1, -- how much accel per dir.y down
-        pitch_up_penalty = 0.5,
-        lift_resistance = 0.98, -- resists lift, but doesn't affect inertia
+        pitch_acc_bonus = -0.03, -- how much accel per dir.y down
+        pitch_up_penalty = 0.6,
+        lift_resistance = 0.95, -- resists lift, but doesn't affect inertia
         yaw_deceleration = 0.25, -- per half rotation (pi)
         yaw_deceleration_threshold = 2, -- radians per sec, under this, yaw decel is x / 10
 
@@ -58,7 +60,7 @@ minetest.register_tool("pmb_wings:canvas", {
         hud = true,
         wind = true,
         fov = true,
-        max_fov = 0.3,
+        max_fov = 0.5,
     },
     _wings_on_fly = function(itemstack, player)
         minetest.sound_play("pmb_wings_open", {
