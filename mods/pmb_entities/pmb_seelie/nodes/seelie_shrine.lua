@@ -218,6 +218,9 @@ minetest.register_entity("pmb_seelie:seelie_shrine_ENTITY", {
         self._iter = (self._iter or -1) + 1
 
         if self._iter % self._nearby_check_freq == 0 then
+            if #pmb_entity_api.get_objects_of_type(self.object:get_pos(), 0.5, {[self.name]=true}) > 1 then
+                self.object:remove() return
+            end
             -- don't make any particles or search for nearby if not natural node below
             local n = minetest.get_node(vector.offset(p, 0, -2, 0))
             if minetest.get_item_group(n.name or "air", "nature") == 0 then
