@@ -17,7 +17,7 @@ end
 
 
 function pmb_statusfx.load_player_data(player)
-    return minetest.deserialize(player:get_meta():get_string("pmb_statusfx"))
+    return minetest.deserialize(player:get_meta():get_string("pmb_statusfx")) or {}
 end
 
 function pmb_statusfx.save_player_data(player)
@@ -63,7 +63,7 @@ pmb_statusfx.register_status("awakening", {
 
 local function check_player_status_effect(player, status_name)
     if not pl[player] then pl[player] = {} end
-    if not pl[player][status_name] then
+    if status_name and not pl[player][status_name] then
         pl[player][status_name] = {
             meta = {time=0},
             stack = {}
@@ -229,6 +229,7 @@ end
 
 
 function pmb_statusfx.remove_all_statuseffects(player)
+    check_player_status_effect(player)
     for status_name, status_data in pairs(pl[player]) do
         for i, v in ipairs(status_data.stack) do
             status_data.stack[i].time = 0
