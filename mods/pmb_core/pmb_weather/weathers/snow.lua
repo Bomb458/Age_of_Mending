@@ -106,7 +106,7 @@ pmb_weather.register_weather("snow", {
     },
     chance = 100,
     min_duration = 120, -- sec1
-    max_duration = 600,
+    max_duration = 300,
     light_factor = 0.8,
     on_enter_weather = function(player, meta, from_weather)
         start_weather(player, meta, from_weather)

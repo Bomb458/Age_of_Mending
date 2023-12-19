@@ -349,7 +349,7 @@ pmb_weather.register_weather("clear", {
     biomes = {},
     chance = 200,
     min_duration = 120, -- sec
-    max_duration = 1200,
+    max_duration = 600,
     on_enter_weather = function(player, meta, from_weather)
         pmb_weather.request_sky(player, {
             base_color = "#ffffff",

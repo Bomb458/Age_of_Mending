@@ -126,7 +126,7 @@ pmb_weather.register_weather("light_rain", {
     },
     chance = 100,
     min_duration = 120, -- sec
-    max_duration = 600,
+    max_duration = 300,
     light_factor = 0.6,
     on_enter_weather = function(player, meta, from_weather)
         start_weather(player, meta, from_weather)
