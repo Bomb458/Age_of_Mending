@@ -183,7 +183,7 @@ pmb_util.register_wield_use_delay("pmb_items:wooden_cup_water", {
     windup = 2,
     sound = {
         name = "pmb_food_gulp",
-        gain = 0.1,
+        gain = 0.8,
         max_hear_distance = 20,
         pitch = 1
     },

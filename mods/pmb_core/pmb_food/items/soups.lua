@@ -53,7 +53,7 @@ minetest.register_craftitem("pmb_food:wooden_bowl_pumpkin_soup", {
 })
 pmb_util.register_wield_use_delay("pmb_food:wooden_bowl_pumpkin_soup", {
     windup = 2,
-    sound = pmb_food.sound.gulp({gain=0.2}),
+    sound = pmb_food.sound.gulp({gain=0.8}),
     sound_per_sec = 2,
     on_use = pmb_food.eat({
         ["regeneration_3"] = 3*4+1,
@@ -76,12 +76,12 @@ minetest.register_craftitem("pmb_food:glowroot_soup", {
 })
 pmb_util.register_wield_use_delay("pmb_food:glowroot_soup", {
     windup = 2,
-    sound = pmb_food.sound.gulp({gain=0.2}),
+    sound = pmb_food.sound.gulp({gain=0.8}),
     sound_per_sec = 2,
     on_use = pmb_food.eat({
         ["regeneration_8"] = 8*4+1,
         ["glowing_12"] = 120,
-    }, "pmb_items:wooden_bowl", pmb_food.sound.gulp({gain=0.2}))
+    }, "pmb_items:wooden_bowl", pmb_food.sound.gulp({gain=0.8}))
 })
 
 pmb_tcraft.register_craft({

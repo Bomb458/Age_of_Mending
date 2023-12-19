@@ -17,7 +17,7 @@ end
 function pmb_food.sound.gulp(def) if not def then def = {} end
     return {
         name = "pmb_food_gulp",
-        gain = def.gain or 0.8,
+        gain = def.gain or 0.9,
         max_hear_distance = def.max_hear_distance or 10,
         pitch = def.pitch or 1
     }
