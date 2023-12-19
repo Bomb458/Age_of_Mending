@@ -30,23 +30,26 @@ minetest.register_tool("pmb_wings:canvas", {
         max_speed = 50,
         gravity = 0.7,
         max_acceleration = 30,
-        deceleration = 0.011,
-        auto_pitch_up = 0.3,
+        deceleration = 0.021,
+        auto_pitch_up = 0.2,
 
         fall_bonus = 1.4, -- how much accel per pos.y fallen
-        climb_penalty = 0.051, -- how much to slow down per pos.y climbed
-        lift_factor = 2,
+        climb_penalty = 0.011, -- how much to slow down per pos.y climbed
+        lift_factor = 1,
         lift_max = 0.9,
         lift_min = 0.6,
-        start_mult_y = 0.1, -- for each vel.y
-        start_mult_vel = 2.8, -- for each length(vel)
-        low_speed_threshold = 40,
+        start_mult_y = 0.5, -- for each vel.y
+        start_mult_vel = 2.3, -- for each length(vel)
+        start_vel_cancel = 0.5, -- cancel out real vel
+        start_vel_add = 0.3, -- add more real vel (1 means double cur vel)
+        low_speed_threshold = 30,
         low_speed_bonus = 1.0,
 
         pitch_acc = 0.0, -- how much accel per dir.y down
-        pitch_acc_bonus = -0.03, -- how much accel per dir.y down
-        pitch_up_penalty = 0.6,
-        lift_resistance = 0.95, -- resists lift, but doesn't affect inertia
+        pitch_acc_bonus = 0.02, -- how much accel per dir.y down
+        pitch_up_penalty = 0.5,
+        lift_resistance = 0.7, -- resists lift, but doesn't affect inertia
+        lift_resistance_threshold = 0.7, -- resists lift only when vel.y > -this
         yaw_deceleration = 0.25, -- per half rotation (pi)
         yaw_deceleration_threshold = 2, -- radians per sec, under this, yaw decel is x / 10
 

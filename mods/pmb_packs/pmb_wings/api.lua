@@ -229,6 +229,14 @@ end
 function pmb_wings.to_flying(itemstack, player, gravity, w)
     w = (itemstack and itemstack:get_definition()._wings_params) or w
     local vel = player:get_velocity()
+    if w.start_vel_cancel then
+        local nvel = vector.new(
+            vel.x * (w.start_vel_add or 0),
+            vel.y * -w.start_vel_cancel,
+            vel.z * (w.start_vel_add or 0)
+        )
+        player:add_velocity(nvel)
+    end
     pl[player].last_speed = vector.length(vel) * (w.start_mult_vel or 1) - (vel.y + 2) * (w.start_mult_vel or 1)
     playerphysics.add_physics_factor(player, "gravity", "pmb_wings:internal", gravity or 0.2)
 
@@ -304,7 +312,7 @@ local function finish_slingshot(itemstack, player, dtime)
     pi.flying = true
     pi.last_speed = w.slingshot_speed or pi.last_speed
     -- prevents checking ground
-    pi.takeoff_grace = 0.2
+    pi.takeoff_grace = 1
     return itemstack
 end
 
@@ -414,10 +422,6 @@ function pmb_wings.get_glide_velocity(w, player, dtime)
 
     local add_vel = glide_dir * (add_speed * dtimeavg)
 
-    if w.lift_resistance and (add_vel.y-1) > 0 then
-        add_vel.y = (add_vel.y-1) * (1-w.lift_resistance) + 1
-    end
-
     local take_vel = vel * -dtimeavg
 
     if w.lift_factor then
@@ -427,6 +431,11 @@ function pmb_wings.get_glide_velocity(w, player, dtime)
     end
 
     add_vel = add_vel + take_vel
+
+    local threshold = w.lift_resistance_threshold or 1
+    if w.lift_resistance and (add_vel.y) > threshold then
+        add_vel.y = threshold + (add_vel.y - threshold) * (1-w.lift_resistance)
+    end
 
     pi.last_pos = pos
     return add_vel
