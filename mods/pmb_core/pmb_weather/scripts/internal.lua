@@ -203,6 +203,18 @@ local function do_player_weather(player, dtime)
     local new_weatherdef = regw[biome_weather_name or "none"]
     local old_weatherdef = regw[pli.weather]
 
+    if (biome_weather_name ~= pli.weather) and (not pli._enter_weather_delay) and (pli.weather ~= "") then
+        pli._enter_weather_delay = 4
+    end
+
+    if not pli._enter_weather_delay then
+    elseif pli._enter_weather_delay > 0 then
+        pli._enter_weather_delay = pli._enter_weather_delay - dtime
+        return
+    elseif pli._enter_weather_delay <=0 then
+        pli._enter_weather_delay = nil
+    end
+
     if biome_weather_name ~= pli.weather then
         if old_weatherdef then
             pmb_weather.on_player_leave_weather(player, old_weatherdef)
