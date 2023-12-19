@@ -207,6 +207,7 @@ end
 -- handle resetting everything to default
 function pmb_wings.to_walking(itemstack, player, w)
     playerphysics.remove_physics_factor(player, "gravity", "pmb_wings:internal")
+    playerphysics.remove_physics_factor(player, "speed", "pmb_wings:internal")
     local pi = pl[player]
     if pi and pi._wind_sound then
         minetest.sound_fade(pi._wind_sound, 20, 0)
@@ -239,6 +240,7 @@ function pmb_wings.to_flying(itemstack, player, gravity, w)
     end
     pl[player].last_speed = vector.length(vel) * (w.start_mult_vel or 1) - (vel.y + 2) * (w.start_mult_vel or 1)
     playerphysics.add_physics_factor(player, "gravity", "pmb_wings:internal", gravity or 0.2)
+    playerphysics.add_physics_factor(player, "speed", "pmb_wings:internal", 0.2)
 
     local idef = (itemstack and itemstack:get_definition())
     if idef and idef._wings_on_fly then
@@ -413,6 +415,10 @@ function pmb_wings.get_glide_velocity(w, player, dtime)
     add_speed = math.max(0, add_speed)
 
     pi.last_speed = add_speed * (1 - (w.deceleration or 0) * dtimeavg)
+
+    if w.pitch_clamp and look_dir.y > w.pitch_clamp then
+        look_dir.y = w.pitch_clamp + (look_dir.y - w.pitch_clamp) * 0.1
+    end
 
     local glide_dir = vector.new(
         look_dir.x,

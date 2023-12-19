@@ -10,6 +10,7 @@ minetest.register_tool("pmb_wings:canvas", {
     inventory_image = "pmb_wings_canvas.png",
 
     _on_equipment_step = function(itemstack, player, dtime)
+        -- minetest.log((pmb_wings.get_player_info(player) or {}).last_speed or 0)
         return pmb_wings.on_equipment_step(itemstack, player, dtime)
     end,
     _on_equipped = function(itemstack, player, info)
@@ -27,38 +28,39 @@ minetest.register_tool("pmb_wings:canvas", {
     _cooldown = 1,
 
     _wings_params = {
-        max_speed = 50,
+        max_speed = 30,
         gravity = 0.7,
         max_acceleration = 30,
-        deceleration = 0.021,
-        auto_pitch_up = 0.2,
+        deceleration = 0.05,
+        auto_pitch_up = 0.4,
 
-        fall_bonus = 1.4, -- how much accel per pos.y fallen
-        climb_penalty = 0.011, -- how much to slow down per pos.y climbed
-        lift_factor = 1,
+        fall_bonus = 0.2, -- how much accel per pos.y fallen
+        climb_penalty = 0.01, -- how much to slow down per pos.y climbed
+        lift_factor = 3,
         lift_max = 0.9,
-        lift_min = 0.6,
-        start_mult_y = 0.5, -- for each vel.y
-        start_mult_vel = 2.3, -- for each length(vel)
-        start_vel_cancel = 0.5, -- cancel out real vel
-        start_vel_add = 0.3, -- add more real vel (1 means double cur vel)
+        lift_min = 0.5,
+        start_mult_y = 0.0, -- for each vel.y
+        start_mult_vel = 1.0, -- for each length(vel)
+        start_vel_cancel = 0.3, -- cancel out real vel
+        start_vel_add = 0.1, -- add more real vel (1 means double cur vel)
         low_speed_threshold = 30,
-        low_speed_bonus = 1.0,
+        low_speed_bonus = 0.7,
 
+        pitch_clamp = 0.6,
         pitch_acc = 0.0, -- how much accel per dir.y down
-        pitch_acc_bonus = 0.02, -- how much accel per dir.y down
-        pitch_up_penalty = 0.5,
-        lift_resistance = 0.7, -- resists lift, but doesn't affect inertia
+        pitch_acc_bonus = 0.04, -- pretend looking down this much
+        pitch_up_penalty = 0.10,
+        lift_resistance = 0.3, -- resists lift, but doesn't affect inertia
         lift_resistance_threshold = 0.7, -- resists lift only when vel.y > -this
         yaw_deceleration = 0.25, -- per half rotation (pi)
         yaw_deceleration_threshold = 2, -- radians per sec, under this, yaw decel is x / 10
 
         slingshot_allow = true, -- allows sprint + rclick to slingshot the player
-        -- slingshot_speed = 40, -- overrides speed after slingshot
-        slingshot_velocity = 20, -- how much actuall vel to add when starting slingshot; how far up you fling
+        slingshot_speed = 40, -- overrides speed after slingshot
+        slingshot_velocity = 14, -- how much actuall vel to add when starting slingshot; how far up you fling
         slingshot_delay = 1, -- max amount of time before cancelling slingshot
         slingshot_vel_threshold = 99, -- vel.y < this --> start flying
-        slingshot_direction = vector.new(0.8, 0.2, 0.8),
+        slingshot_direction = vector.new(0.8, 0.3, 0.8),
 
         hud = true,
         wind = true,
