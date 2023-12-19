@@ -177,9 +177,9 @@ function pmb_wings.on_unequipped(itemstack, player)
 end
 
 
-function pmb_wings.on_equipped(itemstack, player)
+function pmb_wings.on_equipped(itemstack, player, info)
     pmb_wings.check_player(player)
-    itemstack = pmb_wings.to_walking(itemstack, player)
+    itemstack = pmb_wings.to_walking(itemstack, player, info and info.is_from_joining)
     return itemstack
 end
 
@@ -205,7 +205,7 @@ end
 
 
 -- handle resetting everything to default
-function pmb_wings.to_walking(itemstack, player, w)
+function pmb_wings.to_walking(itemstack, player, w, is_from_joining)
     playerphysics.remove_physics_factor(player, "gravity", "pmb_wings:internal")
     playerphysics.remove_physics_factor(player, "speed", "pmb_wings:internal")
     local pi = pl[player]
@@ -214,11 +214,14 @@ function pmb_wings.to_walking(itemstack, player, w)
         pi._wind_sound = nil
         pi.ctrl = {}
         pi.flying = false
+        pi.last_real_speed = nil
+        pi.last_speed = nil
+        pi.last_yaw = nil
     end
     pmb_util.unset_fov(player, "pmb_wings:fov")
 
     local idef = itemstack and itemstack:get_definition()
-    if idef and idef._wings_on_land then
+    if (not is_from_joining) and idef and idef._wings_on_land then
         itemstack = idef._wings_on_land(ItemStack(itemstack), player) or itemstack
     end
     -- minetest.log("walking")
@@ -241,6 +244,11 @@ function pmb_wings.to_flying(itemstack, player, gravity, w)
     pl[player].last_speed = vector.length(vel) * (w.start_mult_vel or 1) - (vel.y + 2) * (w.start_mult_vel or 1)
     playerphysics.add_physics_factor(player, "gravity", "pmb_wings:internal", gravity or 0.2)
     playerphysics.add_physics_factor(player, "speed", "pmb_wings:internal", 0.2)
+
+    local pi = pl[player]
+    pi.flying = true
+    pi.last_real_speed = nil
+    pi.last_yaw = nil
 
     local idef = (itemstack and itemstack:get_definition())
     if idef and idef._wings_on_fly then
@@ -339,6 +347,7 @@ local function do_slingshot(itemstack, player, dtime)
             end
             look_dir = vector.normalize(look_dir)
             player:add_velocity(look_dir * (w.slingshot_velocity))
+            playerphysics.add_physics_factor(player, "speed", "pmb_wings:internal", 0.2)
         end
         pi.slingshot_delay = (w.slingshot_delay or 1.5)
     end
@@ -396,13 +405,13 @@ function pmb_wings.get_glide_velocity(w, player, dtime)
     end
     if w.yaw_deceleration then
         local yaw = minetest.dir_to_yaw(look_dir)
-        local diff = anglediff(yaw, pi._last_yaw or yaw)
+        local diff = anglediff(yaw, pi.last_yaw or yaw)
         local factor = (diff / 3.14) * w.yaw_deceleration
         if diff < w.yaw_deceleration_threshold * dtimeavg then
             factor = factor * 0.02
         end
         add_speed = add_speed * (1-factor)
-        pi._last_yaw = yaw
+        pi.last_yaw = yaw
     end
     -- don't accelerate too fast
     if w.max_acceleration then
@@ -413,6 +422,17 @@ function pmb_wings.get_glide_velocity(w, player, dtime)
     -------------------
     add_speed = math.min(w.max_speed, add_speed)
     add_speed = math.max(0, add_speed)
+
+
+    -- test for collision using heuristics
+    local len = vector.length(vel)
+    if len - (pi.last_real_speed or len) > w.collision_threshold then
+        if vel.x == 0 or vel.y == 0 or vel.z == 0 then
+            add_speed = add_speed * w.collision_factor
+        end
+    end
+    pi.last_real_speed = len
+
 
     pi.last_speed = add_speed * (1 - (w.deceleration or 0) * dtimeavg)
 
@@ -464,6 +484,9 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
 
     -- test if should be flying or walking
     local is_on_floor = get_is_on_floor(player)
+    local is_in_water
+    local node = minetest.get_node(player:get_pos())
+    is_in_water = minetest.get_item_group(node.name, "liquid") > 0
     local ctrl = player:get_player_control() or {}
 
     -- handle starting and stopping flight, slingshot etc.
@@ -472,14 +495,13 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
         and (not pi.last_ctrl.jump) and ctrl and ctrl.jump then
             pi.flying = true
             itemstack = pmb_wings.to_flying(itemstack, player, w.gravity)
-        elseif pi.flying and is_on_floor then
+        elseif pi.flying and (is_on_floor or is_in_water) then
             pi.flying = false
             itemstack = pmb_wings.to_walking(itemstack, player)
-        elseif is_on_floor and w.slingshot_allow then
-            if ctrl.up and (ctrl.place and not pi.last_ctrl.place) and ctrl.aux1
-            and (vector.length(vel) < 10) and has_perms(player, "wings_takeoff") then
-                itemstack = do_slingshot(ItemStack(itemstack), player, dtime)
-            end
+        elseif is_on_floor and w.slingshot_allow
+        and ctrl.up and (ctrl.place and not pi.last_ctrl.place) and ctrl.aux1
+        and (vector.length(vel) < 10) and has_perms(player, "wings_takeoff") then
+            itemstack = do_slingshot(ItemStack(itemstack), player, dtime)
         elseif (not pi.flying) and (pi.slingshot_delay ~= nil)
         and (vel.y < (w.slingshot_vel_threshold or -5)) then
             pi.slingshot_delay = nil
