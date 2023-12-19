@@ -41,11 +41,11 @@ minetest.register_chatcommand("time", {
     func = function(name, params)
         local param = string.split(params, " ")
         if param[1] == "day" then
-            pmb_util.time.set_time(0.5)
-            return true, S("Setting time to day (0.5)")
+            pmb_util.time.set_time(0.25)
+            return true, S("Setting time to day (0.25)")
         elseif param[1] == "night" then
-            pmb_util.time.set_time(0)
-            return true, S("Setting time to night (0)")
+            pmb_util.time.set_time(0.8)
+            return true, S("Setting time to night (0.8)")
         end
         if param[1] == "lock" then
             local num = tonumber(param[2])
