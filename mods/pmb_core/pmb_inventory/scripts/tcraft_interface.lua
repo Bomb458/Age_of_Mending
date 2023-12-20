@@ -17,6 +17,10 @@ local scroll_per_index = (scroll_per_formspec_unit * recipe_spacing_y) / recipes
 minetest.register_globalstep(function(dtime)
     for i, player in ipairs(minetest.get_connected_players()) do
         if not pl[player] then pl[player] = {scroll = 0, stash = {}} end
+        if pl[player].refresh_grace then
+            pl[player].refresh_grace = pl[player].refresh_grace - dtime
+            if pl[player].refresh_grace < 0 then pl[player].refresh_grace = nil end
+        end
         for k, methodstash in pairs(pl[player].stash) do
             pl[player].stash[k].time = methodstash.time - dtime
         end
@@ -41,8 +45,8 @@ local function scroll_position_to_uid(player, method, scroll)
 end
 
 -- reverses the above
-local function pos_to_scroll_position(pos)
-    local ret = pos - 5 * recipes_per_row
+local function index_to_scroll_position(i)
+    local ret = i - 5 * recipes_per_row
     ret = ret * scroll_per_index
     return ret + scroll_start_y
 end
@@ -91,7 +95,7 @@ function pmb_inventory.tcraft_get_formspec(player, method, flags)
             craftable[#craftable+1] = def
             -- this scrolls to the last item you were looking at if it's available
             if pl[player].last_viewed_uid == def.uid then
-                scroll = pos_to_scroll_position(i) + (pl[player].scroll_offset or 0)
+                scroll = index_to_scroll_position(i) + (pl[player].scroll_offset or 0)
             end
         end
     end
@@ -158,6 +162,9 @@ function pmb_inventory.tcraft_get_formspec(player, method, flags)
     end
 
     fs = fs .. "scroll_container_end[]"
+    if string.len(fs) ~= string.len(pl[player].stash[method].last_formspec or "") then
+        pl[player].refresh_grace = 0.5
+    end
     pl[player].stash[method].last_formspec = fs
     return fs
 end
@@ -167,7 +174,7 @@ function pmb_inventory.on_fields_tcraft(player, formname, fields)
 
     for field, val in pairs(fields) do
         local _split = string.split(field, "_", false, 3)
-        if _split and _split[1] == "tcraftid" then
+        if _split and _split[1] == "tcraftid" and (not pl[player].refresh_grace) then
             local uid = tonumber(_split[2] or "-1")
             local count = tonumber(_split[3] or "1")
             local success = pmb_tcraft.try_to_craft_uid(player, uid, count)
