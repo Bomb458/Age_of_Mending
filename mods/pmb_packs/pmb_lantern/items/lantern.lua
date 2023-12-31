@@ -201,9 +201,6 @@ pmb_lantern.item.take_out = function(itemstack, user, list, index)
     local ent = lanternent:get_luaentity()
     if not ent or not user then return end
     pmb_lantern.entity.attach_object(ent, user)
-    ent.object:set_properties({
-        physical = false
-    })
     minetest.sound_play("pmb_lantern_take_out", {
         gain = 0.14,
         object = user,
