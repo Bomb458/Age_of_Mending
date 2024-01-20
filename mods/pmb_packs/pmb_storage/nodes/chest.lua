@@ -39,8 +39,8 @@ minetest.register_node('pmb_storage:chest', {
     drawtype = "mesh",
     sounds = pmb_sounds.default_wood(),
     paramtype2 = "facedir",
-    after_place_node = function(pos, placer, itemstack, pointed_thing)
-        pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing)
+    on_place = function(itemstack, placer, pointed_thing)
+        return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true})
     end,
     on_construct = function(pos)
         set_up_inventory(pos)

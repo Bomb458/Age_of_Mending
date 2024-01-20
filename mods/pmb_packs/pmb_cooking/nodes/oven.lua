@@ -105,9 +105,6 @@ minetest.register_node('pmb_cooking:oven', {
         minetest.set_node(above_pos, {name="pmb_cooking:oven_top", param2 = facedir})
         return pmb_util.take_if_not_creative_player(itemstack, placer)
     end,
-    after_place_node = function(pos, placer, itemstack, pointed_thing)
-        return pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false})
-    end,
     _on_input_item = function(pos, itemstack)
         local ret =  pmb_cooking.activate_burner(pos, nil, nil, itemstack, nil)
         return ret
@@ -180,7 +177,9 @@ minetest.register_node('pmb_cooking:oven_active', {
     end,
     after_place_node = function(pos, placer, itemstack, pointed_thing)
         pmb_cooking.do_node_sound(pos, "passive")
-        return pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false})
+    end,
+    on_place = function(itemstack, placer, pointed_thing)
+        return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true})
     end,
     on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
         local ret = pmb_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thing)
@@ -295,9 +294,6 @@ minetest.register_node('pmb_cooking:oven_top', {
     end,
     on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
         return pmb_cooking.cooker_give_item(pos, node, clicker, itemstack, pointed_thing)
-    end,
-    after_place_node = function(pos, placer, itemstack, pointed_thing)
-        return pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false})
     end,
     _on_input_item = function(pos, itemstack)
         return pmb_cooking.cooker_offer_item(pos, itemstack)

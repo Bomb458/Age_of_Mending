@@ -25,21 +25,6 @@ function pmb_util.get_face_dir_vector(v)
     return v
 end
 
--- places the node so that the front of the node faces the player who placed it (use after_place_node)
-function pmb_util.rotate_and_place_from(position, placer, itemstack, pointed_thing, flags)
-    if not placer then return itemstack end
-    flags = flags or {}
-    flags.offset = flags.offset or 0
-
-    local node_name = minetest.get_node_or_nil(position).name
-
-    local pos = pointed_thing.above
-
-    local facedir = (minetest.dir_to_facedir(placer:get_look_dir()) + flags.offset) % 24
-
-    minetest.swap_node(pos, {name = node_name, param2 = facedir})
-end
-
 -- places the node so that the base of the node is attached to the face of the node you're pointing at
 function pmb_util.rotate_and_place_against(position, placer, itemstack, pointed_thing, flags)
     if not placer then return itemstack end

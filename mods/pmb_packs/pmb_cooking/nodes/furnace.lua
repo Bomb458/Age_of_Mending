@@ -55,8 +55,8 @@ minetest.register_node('pmb_cooking:furnace', {
     selection_box = furnace_size,
     on_rightclick = pmb_cooking.activate_burner,
     paramtype2 = "facedir",
-    after_place_node = function(pos, placer, itemstack, pointed_thing)
-        return pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false})
+    on_place = function(itemstack, placer, pointed_thing)
+        return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true})
     end,
     _on_input_item = function(pos, itemstack)
         return pmb_cooking.activate_burner(pos, nil, nil, itemstack, nil)
@@ -104,9 +104,8 @@ minetest.register_node('pmb_cooking:furnace_active', {
     on_construct = function(pos)
         minetest.get_node_timer(pos):start(1)
     end,
-    after_place_node = function(pos, placer, itemstack, pointed_thing)
-        pmb_cooking.do_node_sound(pos, "passive")
-        return pmb_util.rotate_and_place_from(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false})
+    on_place = function(itemstack, placer, pointed_thing)
+        return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true})
     end,
     on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
         pmb_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thing)
