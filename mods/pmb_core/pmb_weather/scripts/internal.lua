@@ -141,11 +141,11 @@ function pmb_weather.force_set_lighting(player, intensity)
     player:set_lighting({ shadows = { intensity = pli.shadow_intensity} })
 end
 
-function pmb_weather.on_player_enter_weather(player, weatherdef)
-    weatherdef.on_enter_weather(player, pl[player], pl[player].weather)
+function pmb_weather.on_player_enter_weather(player, weatherdef, from_weather)
+    weatherdef.on_enter_weather(player, pl[player], from_weather)
 end
-function pmb_weather.on_player_leave_weather(player, weatherdef)
-    weatherdef.on_leave_weather(player, pl[player], pl[player].weather)
+function pmb_weather.on_player_leave_weather(player, weatherdef, to_weather)
+    weatherdef.on_leave_weather(player, pl[player], to_weather)
 end
 
 local update_tick = 0.1
@@ -178,6 +178,17 @@ local function shadow_intensity_interpolate(player, dtime)
     player:set_lighting({ shadows = { intensity = pli.shadow_intensity} })
 end
 
+function pmb_weather.force_stop_weather(player)
+    check_player(player)
+    local pli = pl[player]
+    pli._enter_weather_delay = nil
+    local old_weatherdef = regw[pl[player].weather or "none"]
+    pl[player]._STOP = true
+    pmb_weather.on_player_leave_weather(player, old_weatherdef)
+    pl[player]._STOP = nil
+    pl[player].weather = "none"
+end
+
 local function do_player_weather(player, dtime)
     check_player(player)
     local pli = pl[player]
@@ -203,24 +214,26 @@ local function do_player_weather(player, dtime)
     local new_weatherdef = regw[biome_weather_name or "none"]
     local old_weatherdef = regw[pli.weather]
 
-    if (biome_weather_name ~= pli.weather) and (not pli._enter_weather_delay) and (pli.weather ~= "") then
+    -- delay to prevent flickering
+    if pli._enter_weather_delay ~= nil then
+        if pli._enter_weather_delay > 0 then
+            pli._enter_weather_delay = pli._enter_weather_delay - dtime
+            return
+        elseif pli._enter_weather_delay <= 0 then
+            pli._enter_weather_delay = nil
+        end
+    end
+    if (biome_weather_name ~= pli.weather) and (not pli._enter_weather_delay) then
         pli._enter_weather_delay = 4
     end
 
-    if not pli._enter_weather_delay then
-    elseif pli._enter_weather_delay > 0 then
-        pli._enter_weather_delay = pli._enter_weather_delay - dtime
-        return
-    elseif pli._enter_weather_delay <=0 then
-        pli._enter_weather_delay = nil
-    end
-
     if biome_weather_name ~= pli.weather then
+        pli.weather = biome_weather_name or "none"
         if old_weatherdef then
-            pmb_weather.on_player_leave_weather(player, old_weatherdef)
+            pmb_weather.on_player_leave_weather(player, old_weatherdef, biome_weather_name or "none")
         end
         if new_weatherdef then
-            pmb_weather.on_player_enter_weather(player, new_weatherdef)
+            pmb_weather.on_player_enter_weather(player, new_weatherdef, pli.weather)
         end
         pli.weather = biome_weather_name or "none"
     elseif new_weatherdef then

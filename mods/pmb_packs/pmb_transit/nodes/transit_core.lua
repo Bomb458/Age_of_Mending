@@ -108,6 +108,7 @@ function me.teleport(pos, node, clicker, itemstack, pointed_thing, meta)
         texture = "pmb_transit_particle_success.png",
     })
     p.y = p.y + 1
+    pmb_weather.force_stop_weather(clicker)
     clicker:set_pos(p)
     -- minetest.log("Teleporting")
     return true

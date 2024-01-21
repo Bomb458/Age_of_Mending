@@ -96,7 +96,11 @@ local function stop_weather(player, meta, to_weather)
     for i, id in ipairs(meta.particlespawners) do
         minetest.delete_particlespawner(id)
     end
-    minetest.sound_fade(meta.sound_rain, 0.1, 0)
+    if meta._STOP then
+        minetest.sound_stop(meta.sound_rain)
+    else
+        minetest.sound_fade(meta.sound_rain, 0.1, 0)
+    end
     meta.particlespawners = {}
     meta.sound_rain = nil
 end
