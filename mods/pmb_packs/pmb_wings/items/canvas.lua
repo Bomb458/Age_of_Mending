@@ -29,11 +29,11 @@ minetest.register_tool("pmb_wings:canvas", {
     _cooldown = 10,
 
     _wings_params = {
-        max_speed = 20,
+        max_speed = 25,
         gravity = 0.6,
         max_acceleration = 30,
         deceleration = 0.025,
-        auto_pitch_up = 0.6,
+        auto_pitch_up = 0.5,
 
         fall_bonus = 0.7, -- how much accel per pos.y fallen
         climb_penalty = 0.2, -- how much to slow down per pos.y climbed
@@ -52,15 +52,15 @@ minetest.register_tool("pmb_wings:canvas", {
 
         pitch_clamp = 0.6,
         pitch_acc = 0.0, -- how much accel per dir.y down
-        pitch_acc_bonus = -0.04, -- pretend looking down this much
-        pitch_up_penalty = 0.04,
-        lift_resistance = 0.12, -- resists lift, but doesn't affect inertia
+        pitch_acc_bonus = -0.02, -- pretend looking down this much
+        pitch_up_penalty = 0.05,
+        lift_resistance = 0.2, -- resists lift, but doesn't affect inertia
         lift_resistance_threshold = 0.3, -- resists lift only when vel.y > -this
         yaw_deceleration = 0.6, -- per half rotation (pi)
         yaw_deceleration_threshold = 0.3, -- radians per sec, under this, yaw decel is x / 10
 
         slingshot_allow = true, -- allows sprint + rclick to slingshot the player
-        slingshot_speed = 17, -- overrides speed after slingshot
+        slingshot_speed = 20, -- overrides speed after slingshot
         slingshot_velocity = 8, -- how much actuall vel to add when starting slingshot; how far up you fling
         slingshot_delay = 2, -- max amount of time before cancelling slingshot
         slingshot_vel_threshold = 200, -- vel.y < this --> start flying
