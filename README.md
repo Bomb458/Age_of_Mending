@@ -11,8 +11,8 @@ You have been warned.
 Until it reaches a releasable state, you can readily assume any individual part of the game is a **placeholder** and many things will be unpolished and jank.
 
 
-### Compatible with mte 5.6+. Other versions unknown. Definitely doesn't work on 4.x
-Always using the newest version, assume no backwards compatibility.
+### Compatible with mte 5.8+. Other versions unknown. Definitely doesn't work on 4.x
+Always using the newest version, assume no backwards compatibility. The game may be adapted when leaving alpha to work with other versions, but for now it is too much overhead to test multiple versions every time a change is made.
 
 
 
@@ -24,51 +24,36 @@ There is a minimal amount of reward or progression. The playing of the game **_i
 
 
 # Contributing
-## Bug Reports and issues
-For bug reports, use the format below and copy it into a new issue. Bug report titles should describe the problem, and suggestions should provide the affirmative. Examples are (bug) "Opening storage with armor equipped causes crash" and (suggestion) "Animals will be afraid of powerful creatures".
+## Bug Reports and Issues
+For bug reports, use the format below and copy it into a new issue. Bug report titles should describe the problem, and suggestions should provide the affirmative future tense. Examples are (bug) "Opening storage with armor equipped causes crash" and (suggestion) "Animals will be afraid of powerful creatures".
 For bug reports:
-```md
--- -- -- --
-## Version
-VERSION_OR_GIT_TAG_HERE
-## Crash error if applicable
-``deletethistext`
+
+\----------------------COPY BELOW---------------------------
+
+\#\# Version
+VERSION_OR_GIT_TAG_OR_COMMIT_HERE
+\#\# Crash error if applicable
+\`\`\`
 ERROR_GOES_HERE
-``deletethistext`
-## Current behavior and steps to reproduce it
-- 
-- 
-## Expected behavior
-- 
-- 
--- -- -- --
+\`\`\`
+\#\# Expected behavior
+\- 
+\- 
+\#\# Current behavior and steps to reproduce it
+\- 
+\- 
+
 [your description and extra details here if you want]
 
-```
+\------------------------------END----------------------------------
 
 
-## Contributing code
-Approval for any PRs is **extremely strict** in **game design** and **direction** requirements, in **licensing** and in **code structure**. This is a game designed and built mostly by a single person, and with a very specific goal and direction in mind.
 
-That said, more ideas is good, and if you have ideas that fit the design principles below, talk about it on the [discord](https://discord.gg/nCkMY5wug7) or open an issue (make sure someone hasn't made one about the same thing before).
+## Contributing Code
+Code contributions outside the core development team are currently not endorsed. If you want a feature, please make an issue instead of making a PR. This is a game designed and built mostly by a single person, **and with a very specific goal and direction in mind**. If you want to be a part of the team, please contact Sumi directly. It is very much a creative endeavour with an existing artistic direction. It is not like many other open source software projects where random changes to the project can be made by anyone and it becomes a communally owned property. It *is* open source but it isn't open *development*.
 
+The rest of this readme is mostly just info specifically for team members / contributors.
 
-In case you *really* want to contribute to this repo, here is a template to use. It is best to discuss potential changes and additions first, else you might waste time on something that won't ever be added.
-### Contribution Template
-```md
--- -- -- --
-Pull Request
--- -- -- --
-I offer all changes to existing files under {license name}.
-I {have / have not} added a submodule and therefore a LICENSE file within its folder.
-I {have you?} read the *Design Information and Guide*, and these changes have been compared to those principles and fit with them.
-I have properly included licenses for all media and/or code, and all media and code are permissively licensed as attribution or less restrictive.
--- -- -- --
-
-Summary of things added or changed:
-- thing 1
-- thing 2 [...]
-```
 
 
 # LICENSES and copyleft
