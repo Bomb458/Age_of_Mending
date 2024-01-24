@@ -269,7 +269,7 @@ minetest.register_node("pmb_flora:warpberry_bush_fruit", {
         if pmb_util.give_to(puncher, ItemStack("pmb_flora:warpberry_gold")) then
             minetest.swap_node(pos, {name="pmb_flora:warpberry_bush"})
             local nt = minetest.get_node_timer(pos)
-            nt:start(random_grow_time())
+            nt:start(random_grow_time(2))
         end
     end,
     _on_node_update = function(pos, cause, user, count, payload)
