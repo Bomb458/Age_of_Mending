@@ -249,6 +249,7 @@ function pmb_wings.to_flying(itemstack, player, gravity, w)
     pi.flying = true
     pi.last_real_speed = nil
     pi.last_yaw = nil
+    pi.last_pos = player:get_pos()
 
     local idef = (itemstack and itemstack:get_definition())
     if idef and idef._wings_on_fly then
