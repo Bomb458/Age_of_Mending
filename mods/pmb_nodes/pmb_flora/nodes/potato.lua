@@ -12,6 +12,28 @@ local potato_box = {
 
 local potato_variants = {}
 
+local function random_grow_time()
+    return (math.random() * 100 + 300) * 0.001 + 2
+end
+
+local crop_fail_chance = 0.1
+
+local function grow_potato(pos, node, active_object_count, active_object_count_wider)
+    pmb_util.did_abm("crop")
+    local light = minetest.get_node_light(pos, 0.5)
+    if light > 8 then
+        local def = minetest.registered_nodes[node.name]
+        local next_stage = (def and def._growth_stage + 1) or 1
+        -- random chance to leave as immature plant
+        if next_stage >= 2 and (math.random() < crop_fail_chance) then return end
+        node.name = "pmb_flora:potato_" .. next_stage
+        if not minetest.registered_nodes[node.name] then return false end
+
+        minetest.set_node(pos, node)
+        return true
+    end
+end
+
 local drops = {
     full = {
         max_items = 4,
@@ -55,6 +77,8 @@ minetest.register_node("pmb_flora:potato_seeds", {
         groups = { item_copper_nugget = 1, craftitem = 1, copper = 1, nugget = 1, copper_nugget = 1, },
     after_place_node = function(pos, placer, itemstack, pointed_thing)
         minetest.set_node(pos, {name=potato_variants[1], param2 = 8})
+        local timer = minetest.get_node_timer(pos)
+        timer:start(random_grow_time())
     end,
     on_place = function(itemstack, placer, pointed_thing)
         local ret = pmb_util.try_rightclick(itemstack, placer, pointed_thing)
@@ -92,6 +116,21 @@ local function register_potato(node_name)
             local variant = potato_variants[math.random(1, #potato_variants)]
             minetest.swap_node(pos, {name=variant, param2 = 8})
         end,
+        on_timer = function(pos, elapsed)
+            if grow_potato(pos, minetest.get_node(pos)) then
+                local timer = minetest.get_node_timer(pos)
+                timer:start(random_grow_time())
+            end
+        end,
+        _on_node_update = function(pos, cause, user, count, payload)
+            local timer = minetest.get_node_timer(pos)
+            if timer:is_started() then
+                return false
+            else
+                timer:start(random_grow_time())
+                return count > 12
+            end
+        end,
         })
     end
 end
@@ -99,36 +138,20 @@ end
 -- 4 growth stages
 register_potato("potato_")
 
-
-
-local function grow_potato(pos, node, active_object_count, active_object_count_wider)
-    pmb_util.did_abm("crop")
-    local light = minetest.get_node_light(pos, 0.5)
-    if light > 8 then
-        local def = minetest.registered_nodes[node.name]
-        local next_stage = (def and def._growth_stage + 1) or 1
-        node.name = "pmb_flora:potato_" .. next_stage
-        if not minetest.registered_nodes[node.name] then return false end
-
-        minetest.set_node(pos, node)
-    end
-end
-
--- grow potato
-minetest.register_abm({
-    nodenames = {'group:potato_growing'},
-    interval = 10.0, --10
-    chance = 50, --50
-    action = grow_potato,
-})
-
--- grow potato faster near water?
-minetest.register_abm({
-    nodenames = {'group:potato_growing'},
-    neighbors = {"group:water"},
-    interval = 10.0, --10
-    chance = 40, --50
-    action = grow_potato,
-})
+-- -- grow potato
+-- minetest.register_abm({
+--     nodenames = {'group:potato_growing'},
+--     interval = 10.0, --10
+--     chance = 50, --50
+--     action = grow_potato,
+-- })
+-- -- grow potato faster near water?
+-- minetest.register_abm({
+--     nodenames = {'group:potato_growing'},
+--     neighbors = {"group:water"},
+--     interval = 10.0, --10
+--     chance = 40, --50
+--     action = grow_potato,
+-- })
 
 

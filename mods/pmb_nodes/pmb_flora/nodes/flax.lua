@@ -13,8 +13,10 @@ local flax_box = {
 local flax_variants = {}
 
 local function random_grow_time()
-    return (math.random() * 100 + 300)
+    return (math.random() * 100 + 300) * 0.001 + 2
 end
+
+local crop_fail_chance = 0.1
 
 local function grow_flax(pos, node, active_object_count, active_object_count_wider)
     pmb_util.did_abm("crop")
@@ -22,10 +24,13 @@ local function grow_flax(pos, node, active_object_count, active_object_count_wid
     if light > 8 then
         local def = minetest.registered_nodes[node.name]
         local next_stage = (def and def._growth_stage + 1) or 1
+        -- random chance to leave as immature plant
+        if next_stage >= 3 and (math.random() < crop_fail_chance) then return false end
         node.name = "pmb_flora:flax_" .. next_stage
         if not minetest.registered_nodes[node.name] then return false end
 
         minetest.set_node(pos, node)
+        return true
     end
 end
 
@@ -125,9 +130,10 @@ for i=0, 4 do
             minetest.swap_node(pos, {name=variant, param2 = 8})
         end,
         on_timer = function(pos, elapsed)
-            grow_flax(pos, minetest.get_node(pos))
-            local timer = minetest.get_node_timer(pos)
-            timer:start(random_grow_time())
+            if grow_flax(pos, minetest.get_node(pos)) then
+                local timer = minetest.get_node_timer(pos)
+                timer:start(random_grow_time())
+            end
         end,
         _on_node_update = function(pos, cause, user, count, payload)
             local timer = minetest.get_node_timer(pos)
@@ -135,28 +141,27 @@ for i=0, 4 do
                 return false
             else
                 timer:start(random_grow_time())
-                return true
+                return count > 12
             end
         end,
     })
 end
 
 
--- grow flax
-minetest.register_abm({
-    nodenames = {'group:flax_growing'},
-    interval = 10.0, --10
-    chance = 50, --50
-    action = grow_flax,
-})
-
--- grow flax faster near water?
-minetest.register_abm({
-    nodenames = {'group:flax_growing'},
-    neighbors = {"group:water"},
-    interval = 10.0, --10
-    chance = 40, --50
-    action = grow_flax,
-})
+-- -- grow flax
+-- minetest.register_abm({
+--     nodenames = {'group:flax_growing'},
+--     interval = 10.0, --10
+--     chance = 50, --50
+--     action = grow_flax,
+-- })
+-- -- grow flax faster near water?
+-- minetest.register_abm({
+--     nodenames = {'group:flax_growing'},
+--     neighbors = {"group:water"},
+--     interval = 10.0, --10
+--     chance = 40, --50
+--     action = grow_flax,
+-- })
 
 
