@@ -13,7 +13,7 @@ local potato_box = {
 local potato_variants = {}
 
 local function random_grow_time()
-    return (math.random() * 100 + 300) * 0.001 + 2
+    return (math.random() * 100 + 300)
 end
 
 local crop_fail_chance = 0.1
