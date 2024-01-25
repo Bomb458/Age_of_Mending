@@ -193,21 +193,29 @@ minetest.register_entity("pmb_seelie:seelie_shrine_ENTITY", {
         },
     },
     on_step = function(self, dtime)
-        self._timer = (self._timer or 1) + dtime
-        if self._timer < 1 then return end
+        self._timer = (self._timer or 0) + ((dtime < 1 and dtime) or 0.1)
+        if self._timer < 5 then return end
         self._timer = self._timer - 1
 
-        local node = minetest.get_node(self.object:get_pos())
+        local pos = self.object:get_pos()
+
+        if not pos then
+            self.object:remove()
+            return
+        end
+
+        local node = minetest.get_node(pos)
         if node.name ~= "pmb_seelie:seelie_shrine" then
             self.object:remove()
             return
         end
 
-        local p = vector.offset(self.object:get_pos(), 0, 1, 0)
-        if minetest.get_node(p).name == "pmb_util:light_node_3" then
+        local p = vector.offset(pos, 0, 1, 0)
+        local n = minetest.get_node_or_nil(p)
+        if n and n.name == "pmb_util:light_node_3" then
             minetest.get_node_timer(p):set(3,0)
         else
-            local ndef = minetest.registered_nodes[minetest.get_node(p).name]
+            local ndef = n and minetest.registered_nodes[n.name]
             if ndef and ndef.buildable_to then
                 minetest.set_node(p, {name="pmb_util:light_node_3"}, true)
             end
@@ -241,7 +249,6 @@ minetest.register_entity("pmb_seelie:seelie_shrine_ENTITY", {
         pmb_entity_api.on_activate(self, staticdata, dtime_s)
         self.object:set_animation({x=0, y=120}, 24, 0, true)
         add_particles(self)
-        minetest.set_node(vector.offset(self.object:get_pos(), 0, 1, 0), {name="pmb_util:light_node_3"}, true)
     end,
     on_deactivate = function(self, removal)
         local p = vector.offset(self.object:get_pos(), 0, 1, 0)
