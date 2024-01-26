@@ -5,7 +5,7 @@ local S = minetest.get_translator(mod_name)
 minetest.register_tool("pmb_bow:bow", {
     description = S("Bow"),
     wield_image = "pmb_bow.png",
-    inventory_image = "pmb_bow_bar.png",
+    inventory_image = "pmb_bow_0.png",
     groups = { weapon = 1 },
     range = 0,
     on_secondary_use = function(itemstack, user, pointed_thing)
@@ -41,6 +41,9 @@ minetest.register_tool("pmb_bow:bow", {
     end,
     on_deselect = function(itemstack, player)
         player_model.unset_anim(player, "pmb_bow_bow_aim")
+        local meta = itemstack:get_meta()
+        meta:set_string("wield_image", "pmb_bow_0.png")
+        meta:set_string("inventory_image", "pmb_bow_0.png")
         return pmb_combat.cooldown.on_wield_change_from(itemstack, player)
     end,
     on_step = function(itemstack, player, dtime)
@@ -49,6 +52,15 @@ minetest.register_tool("pmb_bow:bow", {
             allow_partial_throw = true,
             min_windup = 0.5,
         })
+        local meta = itemstack:get_meta()
+        local windup_factor = 1 - (itemstack:get_wear() / 65534)
+        if windup_factor ~= 1 or (player:get_player_control() or {}).place then
+            local img = "pmb_bow_" .. math.floor(windup_factor * 3) .. ".png"
+            if meta:get_string("wield_image") ~= img then
+                meta:set_string("wield_image", img)
+                meta:set_string("inventory_image", img)
+            end
+        end
         if just_thrown then
             wield3d.update(player, {
                 _wield3d_textures = "blank.png",
@@ -60,6 +72,8 @@ minetest.register_tool("pmb_bow:bow", {
                 max_hear_distance = 50,
                 pitch = (math.random()*0.1) + 0.90
             })
+            meta:set_string("wield_image", "pmb_bow_0.png")
+            meta:set_string("inventory_image", "pmb_bow_0.png")
         end
         return itemstack
     end,
