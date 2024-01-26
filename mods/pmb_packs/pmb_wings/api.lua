@@ -490,13 +490,29 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
     is_in_water = minetest.get_item_group(node.name, "liquid") > 0
     local ctrl = player:get_player_control() or {}
 
+    if not is_on_floor then
+        if math.abs(vel.y) <= 0.1 then
+            pi.stuck_time = (pi.stuck_time or 0) + dtime
+        elseif pi.stuck_time then
+            pi.stuck_time = nil
+        end
+    end
+
+    if not is_on_floor then
+        local ndef = minetest.registered_nodes[node.name]
+        if ndef and ndef.climbable then
+            is_on_floor = true
+        end
+    end
+
+
     -- handle starting and stopping flight, slingshot etc.
     if not pi.takeoff_grace then
         if (vel.y < 0) and (not pi.flying) and (not is_on_floor)
         and (not pi.last_ctrl.jump) and ctrl and ctrl.jump then
             pi.flying = true
             itemstack = pmb_wings.to_flying(itemstack, player, w.gravity)
-        elseif pi.flying and (is_on_floor or is_in_water) then
+        elseif pi.flying and (is_on_floor or is_in_water or (pi.stuck_time and pi.stuck_time > 0.5)) then
             pi.flying = false
             itemstack = pmb_wings.to_walking(itemstack, player)
         elseif is_on_floor and w.slingshot_allow
