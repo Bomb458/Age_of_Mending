@@ -129,3 +129,22 @@ Do not reward the player extrinsically; it should be that the playing of the gam
 6. the player should not be punished by the game for wanting to do something
 	- obstacles are fine, but just "making things harder" for no reason adds nothing
 	- never try to prevent behavior by punishment; people can't play it "the wrong way" unless it's boring (see Main Design Principles)
+
+
+# Contributors
+## Sumi / Sumianvoice
+<https://codeberg.org/SumianVoice>
+- project direction, gameplay, systems/APIs, world generation, structures, textures, models, design, worldbuilding/story/lore, sound design, sound production
+Made almost every single gameplay feature, system, node, item, tool, biome, sound, and texture. Designed the world, the gameplay and the aesthetic. Made most of the present APIs except for a few licensed externally.
+
+## opfromthestart
+<https://codeberg.org/opfromthestart>
+- systems/APIs, early groundwork
+Made the first version of the mob API, coded the first mob, introduced tools, early creative mode, and got the project actually moving when it first started.
+
+## cora
+<https://codeberg.org/cora>
+Added the first weather system.
+
+## iliekprogrammar
+Got mapgen working for the first time.
