@@ -4,7 +4,7 @@ local S = minetest.get_translator(mod_name)
 
 minetest.register_tool("pmb_bow:bow", {
     description = S("Bow"),
-    wield_image = "pmb_bow.png",
+    wield_image = "pmb_bow_0.png",
     inventory_image = "pmb_bow_0.png",
     groups = { weapon = 1 },
     range = 0,
