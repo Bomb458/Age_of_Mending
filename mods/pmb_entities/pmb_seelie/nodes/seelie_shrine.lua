@@ -193,8 +193,8 @@ minetest.register_entity("pmb_seelie:seelie_shrine_ENTITY", {
         },
     },
     on_step = function(self, dtime)
-        self._timer = (self._timer or 0) + ((dtime < 1 and dtime) or 0.1)
-        if self._timer < 5 then return end
+        self._timer = (self._timer or 1) + dtime
+        if self._timer < 1 then return end
         self._timer = self._timer - 1
 
         local pos = self.object:get_pos()
@@ -230,7 +230,7 @@ minetest.register_entity("pmb_seelie:seelie_shrine_ENTITY", {
                 self.object:remove() return
             end
             -- don't make any particles or search for nearby if not natural node below
-            local n = minetest.get_node(vector.offset(p, 0, -2, 0))
+            n = minetest.get_node(vector.offset(p, 0, -2, 0))
             if minetest.get_item_group(n.name or "air", "nature") == 0 then
                 self._sleeping = true
                 return
