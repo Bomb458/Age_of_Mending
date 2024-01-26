@@ -111,7 +111,7 @@ for i=1, c do
         is_ground_content = false,
         sunlight_propagates = true,
         selection_box = nolmera_box,
-        groups = { nature = 1, item_nolmer = 1, nolmer = 1, dig_immediate = 3, flora = 1, },
+        groups = { nature = 1, item_nolmer = 1, nolmer = 1, dig_immediate = 3, flora = 1, vine = 1, },
         drop = "pmb_mirecaves:nolmera_vine_1",
         tiles = {"pmb_mirecaves_nolmera_vine_"..i..".png"},
         use_texture_alpha = "blend",
@@ -128,8 +128,12 @@ for i=1, c do
         light_source = 10,
         _on_node_update = function(pos, cause, user, count, payload, last_pos)
             if cause == "dig" or cause == "place" then
-                return pmb_util.is_pointable_node_above(pos)
+                local node = minetest.get_node_or_nil(vector.offset(pos, 0, 1, 0))
+                if (minetest.get_item_group(node.name, "solid") == 0) and (minetest.get_item_group(node.name, "vine") == 0) then
+                    minetest.dig_node(pos)
+                end
             end
+            return false
         end,
     })
 end
