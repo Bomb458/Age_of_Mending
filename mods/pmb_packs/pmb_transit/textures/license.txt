@@ -1,0 +1,10 @@
+
+Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
+License: CC-BY-4.0. https://creativecommons.org/licenses/by/4.0/
+pmb_transit_core.png
+pmb_transit_obsidian_dais.png
+pmb_transit_obsidian_dais_side.png
+pmb_transit_particle_fail.png
+pmb_transit_particle_link.png
+pmb_transit_particle_link_start.png
+pmb_transit_particle_success.png

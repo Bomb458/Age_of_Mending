@@ -1,0 +1,15 @@
+
+Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
+License: CC-BY-4.0. https://creativecommons.org/licenses/by/4.0/
+pmb_mirecaves_cave_lily_1.png
+pmb_mirecaves_nolmer.png
+pmb_mirecaves_nolmera.png
+pmb_mirecaves_nolmera_1.png
+pmb_mirecaves_nolmera_2.png
+pmb_mirecaves_nolmera_vine_1.png
+pmb_mirecaves_nolmer_green.png
+pmb_mirecaves_nolmer_stem.png
+pmb_mirecaves_nolmer_stem_top.png
+pmb_mirecaves_stone.png
+pmb_mirecaves_stone_moss_side.png
+pmb_mirecaves_stone_moss_top.png

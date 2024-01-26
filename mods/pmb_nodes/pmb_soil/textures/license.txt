@@ -1,0 +1,28 @@
+
+Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
+License: CC-BY-4.0. https://creativecommons.org/licenses/by/4.0/
+pmb_clay.png
+pmb_dirt.png
+pmb_forest_dirt.png
+pmb_forest_dirt_side.png
+pmb_forest_grass.png
+pmb_forest_grass_1.png
+pmb_forest_grass_2.png
+pmb_forest_grass_side.png
+pmb_forest_grass_side_1.png
+pmb_forest_grass_side_2.png
+pmb_grass.png
+pmb_grass_side.png
+pmb_grass_side_variant_1.png
+pmb_grass_side_variant_2.png
+pmb_grass_side_variant_3.png
+pmb_grass_side_variant_4.png
+pmb_grass_snow_side.png
+pmb_grass_variant_1.png
+pmb_grass_variant_2.png
+pmb_grass_variant_3.png
+pmb_grass_variant_4.png
+pmb_gravel.png
+pmb_moss.png
+pmb_sand.png
+pmb_snow.png

@@ -1,0 +1,11 @@
+
+Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
+License: CC-BY-4.0. https://creativecommons.org/licenses/by/4.0/
+pmb_bronze_axe.png
+pmb_bronze_pickaxe.png
+pmb_diamond_axe.png
+pmb_diamond_pickaxe.png
+pmb_iron_axe.png
+pmb_iron_pickaxe.png
+pmb_stone_axe.png
+pmb_stone_pickaxe.png

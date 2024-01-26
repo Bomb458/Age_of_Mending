@@ -1,0 +1,6 @@
+
+Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
+License: CC-BY-4.0. https://creativecommons.org/licenses/by/4.0/
+gm_windmills_rocket.b3d
+gm_windmills_windmill.obj
+gm_windmills_windmill_head.b3d

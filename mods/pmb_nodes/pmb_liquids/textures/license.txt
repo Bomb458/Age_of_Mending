@@ -1,0 +1,6 @@
+
+Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
+License: CC-BY-4.0. https://creativecommons.org/licenses/by/4.0/
+pmb_ice.png
+pmb_liquids_lava.png
+pmb_liquids_water_animated.png

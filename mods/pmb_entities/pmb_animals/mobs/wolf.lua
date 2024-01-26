@@ -54,7 +54,7 @@ end
 local wolf = {
     initial_properties = {
         visual = "mesh",
-        mesh = "wolf.b3d",
+        mesh = "pmb_wolf.b3d",
         textures = {"pmb_wolf.png"},
         use_texture_alpha = false,
         stepheight = 0.5,

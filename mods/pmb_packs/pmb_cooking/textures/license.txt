@@ -1,0 +1,19 @@
+
+Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
+License: CC-BY-4.0. https://creativecommons.org/licenses/by/4.0/
+pmb_anvil.png
+pmb_cooking_oven_front.png
+pmb_cooking_oven_front_on.png
+pmb_cooking_oven_mesh.png
+pmb_cooking_oven_side.png
+pmb_cooking_oven_top.png
+pmb_cooking_particle_finished_cooking.png
+pmb_cooking_particle_sparks.png
+pmb_cooking_pot.png
+pmb_cooking_pot_clay.png
+pmb_cooking_spit.png
+pmb_fire.png
+pmb_fire_pit.png
+pmb_furnace.png
+pmb_furnace_fire_off.png
+pmb_furnace_fire_on.png

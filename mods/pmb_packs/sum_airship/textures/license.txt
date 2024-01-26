@@ -1,0 +1,8 @@
+
+Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
+License: CC-BY-4.0. https://creativecommons.org/licenses/by/4.0/
+sum_airship.png
+sum_airship_canvas.png
+sum_airship_hull.png
+sum_airship_smoke.png
+sum_airship_texture.png
