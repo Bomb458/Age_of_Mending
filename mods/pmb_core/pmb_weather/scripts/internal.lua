@@ -38,7 +38,7 @@ local function assign_extra_biome_weathers()
             local wdef = regw[weather_name]
             if wdef then
                 if not task.remove then
-                    wdef.biomes[#wdef.biomes+1] = weather_name
+                    wdef.biomes[#wdef.biomes+1] = task.biome
                 elseif task.remove then
                     local index = table.indexof(wdef.biomes, weather_name)
                     if index > 0 then
