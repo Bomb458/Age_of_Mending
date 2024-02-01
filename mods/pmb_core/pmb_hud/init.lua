@@ -18,6 +18,7 @@ end
 local default = {
     hotbar_bg = {
         hud_elem_type = "image",
+        type = "image",
         alignment = {x=0, y=1},
         position = {x=0.5, y=1},
         name = "health_bg",
@@ -32,6 +33,7 @@ local _builtin = {
     health = {
         _flagname = "healthbar",
         hud_elem_type = "statbar",
+        type = "statbar",
         position = {x=0.5, y=1},
         name = "health",
         text = "pmb_health_full.png",
@@ -46,6 +48,7 @@ local _builtin = {
     breath = {
         _flagname = "breathbar",
         hud_elem_type = "statbar",
+        type = "statbar",
         position = {x=0.5, y=1},
         name = "breath",
         text = "pmb_breath_full.png",

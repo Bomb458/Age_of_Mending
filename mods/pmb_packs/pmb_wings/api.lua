@@ -108,6 +108,7 @@ local function handle_hud(itemstack, player, dtime)
     if (wear_factor ~= 1) and not pi.hud_id_bg then
         pi.hud_id_bg = player:hud_add({
             hud_elem_type = "image",
+            type = "image",
             alignment = {x=0.0, y=1.0},
             position = {x=0.5, y=0.89},
             name = "pmb_wings_hud_bg",
@@ -118,6 +119,7 @@ local function handle_hud(itemstack, player, dtime)
         })
         pi.hud_id_bar = player:hud_add({
             hud_elem_type = "image",
+            type = "image",
             alignment = {x=1.0, y=1.0},
             position = {x=0.5, y=0.89},
             name = "pmb_wings_hud_bar",

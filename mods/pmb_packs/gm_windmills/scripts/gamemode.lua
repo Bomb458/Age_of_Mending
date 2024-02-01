@@ -334,6 +334,7 @@ local function update_hud(remove)
             if not pl[name].hud then
                 pl[name].hud = player:hud_add({
                     hud_elem_type = "text",
+                    type = "text",
                     alignment = {x=0, y=-1},
                     position = {x=0.5, y=0.1},
                     name = "gm_windmills:time_left",

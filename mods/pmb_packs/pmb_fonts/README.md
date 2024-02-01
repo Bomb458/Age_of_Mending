@@ -43,6 +43,7 @@ minetest.register_on_joinplayer(function(player, last_login)
 
     player:hud_add({
         hud_elem_type = "image",
+        type = "image",
         alignment = {x=0, y=-1},
         position = {x=0.5, y=0.5},
         name = "test",

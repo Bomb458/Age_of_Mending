@@ -67,6 +67,7 @@ local function update_hud(player)
     else
         pl[player].node_hud = player:hud_add({
             hud_elem_type = "image",
+            type = "image",
             alignment = {x=0.5, y=0.5},
             position = {x=0.5, y=0.8},
             name = "pmb_wrench_node",

@@ -15,6 +15,7 @@ local scale_multiplier = 0.75
 function pmb_statusfx.hud.make_effect(image)
     return {
         hud_elem_type = "image",
+        type = "image",
         scale = {x=4*scale_multiplier, y=4*scale_multiplier},
         text = image,
         position = {x=0, y=0.95},
