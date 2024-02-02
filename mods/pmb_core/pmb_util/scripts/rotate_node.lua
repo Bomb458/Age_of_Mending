@@ -38,12 +38,13 @@ function pmb_util.rotate_and_place_against(position, placer, itemstack, pointed_
     flags.force_offset = flags.force_offset or 0
 
     -- get the name of the ndoe
-    local wield_name = minetest.get_node_or_nil(position).name
+    local node = minetest.get_node(position)
+    local wield_name = node.name
 
     local facedir2 = 0
 
     -- copy the node you're placing it to if the flag is set
-    local place_node = minetest.get_node(pointed_thing.under)
+    local place_node = minetest.get_node_or_nil(pointed_thing.under)
     if flags.copy_same_node and place_node and place_node.name == wield_name then
         facedir2 = place_node.param2
     else
