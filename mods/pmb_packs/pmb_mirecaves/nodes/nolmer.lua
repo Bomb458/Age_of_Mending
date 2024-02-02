@@ -14,7 +14,7 @@ minetest.register_node("pmb_mirecaves:nolmer", {
     -- use_texture_alpha = "blend", -- causes issues with water
     paramtype = 'light',
     sounds = pmb_sounds.default_soil(),
-    light_source = nolmer.light,
+    light_source = nolmer.light + 1,
 })
 pmb_util.register_all_shapes("pmb_mirecaves:nolmer")
 
@@ -40,7 +40,7 @@ minetest.register_node("pmb_mirecaves:nolmer_stem", {
         },
     },
     sounds = pmb_sounds.default_soil(),
-    light_source = 14,
+    light_source = nolmer.light,
     on_place = function(itemstack, placer, pointed_thing)
         return minetest.rotate_and_place(itemstack, placer, pointed_thing)
     end,
@@ -129,11 +129,12 @@ for i=1, c do
         _on_node_update = function(pos, cause, user, count, payload, last_pos)
             if cause == "dig" or cause == "place" then
                 local node = minetest.get_node_or_nil(vector.offset(pos, 0, 1, 0))
+                if not node then return end
                 if (minetest.get_item_group(node.name, "solid") == 0) and (minetest.get_item_group(node.name, "vine") == 0) then
                     minetest.dig_node(pos)
                 end
             end
-            return false
+            return
         end,
     })
 end
