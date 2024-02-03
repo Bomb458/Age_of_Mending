@@ -31,16 +31,27 @@ For bug reports:
 \----------------------COPY BELOW---------------------------
 
 \#\# Version
+
 VERSION_OR_GIT_TAG_OR_COMMIT_HERE
+
 \#\# Crash error if applicable
+
 \`\`\`
+
 ERROR_GOES_HERE
+
 \`\`\`
+
 \#\# Expected behavior
+
 \- 
+
 \- 
+
 \#\# Current behavior and steps to reproduce it
+
 \- 
+
 \- 
 
 [your description and extra details here if you want]
