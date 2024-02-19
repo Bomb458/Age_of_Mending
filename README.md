@@ -1,5 +1,6 @@
 # Age of Mending
 *formerly Parity of the Minor Bearing*
+
 A game about worldbuilding, homeliness, exploration and more.
 
 ![](https://codeberg.org/Possible_MT_Blockgame/Possible_MT_Blockgame/raw/branch/master/mods/pmb_core/pmb_warning/textures/pmb_warning.png)
@@ -28,36 +29,28 @@ There is a minimal amount of reward or progression. The playing of the game **_i
 For bug reports, use the format below and copy it into a new issue. Bug report titles should describe the problem, and suggestions should provide the affirmative future tense. Examples are (bug) "Opening storage with armor equipped causes crash" and (suggestion) "Animals will be afraid of powerful creatures".
 For bug reports:
 
-\----------------------COPY BELOW---------------------------
-
-\#\# Version
+```md
+## Version
 
 VERSION_OR_GIT_TAG_OR_COMMIT_HERE
 
-\#\# Crash error if applicable
+## Crash error if applicable
 
-\`\`\`
+\```
+[ERROR GOES HERE]
+> remove the \ in both sets of [\```] to enable the code block
+\```
 
-ERROR_GOES_HERE
+## Expected behavior
+- 
+- 
 
-\`\`\`
-
-\#\# Expected behavior
-
-\- 
-
-\- 
-
-\#\# Current behavior and steps to reproduce it
-
-\- 
-
-\- 
+## Current behavior and steps to reproduce it
+- 
+- 
 
 [your description and extra details here if you want]
-
-\------------------------------END----------------------------------
-
+```
 
 
 ## Contributing Code
