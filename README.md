@@ -143,19 +143,16 @@ Do not reward the player extrinsically; it should be that the playing of the gam
 
 
 # Contributors
-## Sumi / Sumianvoice
-<https://codeberg.org/SumianVoice>
+### Sumi / [Sumianvoice](https://codeberg.org/SumianVoice)
 - project direction, gameplay, systems/APIs, world generation, structures, textures, models, design, worldbuilding/story/lore, sound design, sound production
 Made almost every single gameplay feature, system, node, item, tool, biome, sound, and texture. Designed the world, the gameplay and the aesthetic. Made most of the present APIs except for a few licensed externally.
 
-## opfromthestart
-<https://codeberg.org/opfromthestart>
+### [opfromthestart](https://codeberg.org/opfromthestart)
 - systems/APIs, early groundwork
 Made the first version of the mob API, coded the first mob, introduced tools, early creative mode, and got the project actually moving when it first started.
 
-## cora
-<https://codeberg.org/cora>
+### [cora](https://codeberg.org/cora)
 Added the first weather system.
 
-## iliekprogrammar
+### iliekprogrammar
 Got mapgen working for the first time.
