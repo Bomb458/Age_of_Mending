@@ -76,11 +76,9 @@ As a general design philosophy:
 
 or:
 
-> a reward that is not given by the designer, but **inherent** to the activity itself is good
+> the reason the player wants to do X is because they want to do X, not because they want Y
 
-> a reward given by the designer and **not** always inherent to the activity is bad
-
-> a reward given is often able to **overshadow** inherent reward
+> **never** intentionally add **promise of reward** for doing some activity, instead make that activity enjoyable **without reward** given
 
 This could also be phrased as hypotheticals. There are a few levels, 1 being best:
 
