@@ -1,7 +1,7 @@
 local mod_name = minetest.get_current_modname()
 local S = minetest.get_translator(mod_name)
 
-
+local has_tcraft = minetest.get_modpath("pmb_tcraft") ~= nil
 
 local function desaturate(color, amount)
     local desatcolor = "#"
@@ -42,11 +42,13 @@ for i, def in ipairs(pmb_dyes.dye_list) do
         sounds = pmb_sounds.default_stone(),
     }) pmb_util.register_all_shapes(node_name)
 
-    pmb_tcraft.register_craft({
-        output = node_name .. " 8",
-        items = {
-            [def.dye_item_name] = 1,
-            ["pmb_items:clay_ball"] = 8
-        }
-    })
+    if has_tcraft then
+        pmb_tcraft.register_craft({
+            output = node_name .. " 8",
+            items = {
+                [def.dye_item_name] = 1,
+                ["pmb_items:clay_ball"] = 8
+            }
+        })
+    end
 end

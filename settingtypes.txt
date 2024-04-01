@@ -17,3 +17,6 @@ pmb_hand_digging (Hand Digging) bool true
 
 #    Whether players drop their inventory on death
 pmb_drop_items_on_death (Drop Items on Death) bool false
+
+#    If true, digging nodes will drop the items on the ground instead of putting them into the player's inventory
+pmb_node_drops (Nodes Drop Items on Ground) bool false

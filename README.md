@@ -42,12 +42,12 @@ VERSION_OR_GIT_TAG_OR_COMMIT_HERE
 \```
 
 ## Expected behavior
-- 
-- 
+-
+-
 
 ## Current behavior and steps to reproduce it
-- 
-- 
+-
+-
 
 [your description and extra details here if you want]
 ```

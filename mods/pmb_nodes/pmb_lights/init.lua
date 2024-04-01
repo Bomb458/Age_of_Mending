@@ -39,11 +39,13 @@ minetest.register_node("pmb_lights:torch", {
     end
 })
 
-pmb_tcraft.register_group_craft({
-    output = "pmb_lights:torch 4",
-    items = {
-        ["pmb_items:stick"] = 4
-    },
-    group = "coal",
-    group_count = 1
-})
+if minetest.get_modpath("pmb_tcraft") then
+    pmb_tcraft.register_group_craft({
+        output = "pmb_lights:torch 4",
+        items = {
+            ["pmb_items:stick"] = 4
+        },
+        group = "coal",
+        group_count = 1
+    })
+end

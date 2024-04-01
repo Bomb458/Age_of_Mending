@@ -44,6 +44,14 @@ local equipment_lists = {
     accessories = true,
 }
 
+function pmb_util.on_move_item.add_equipment_list(listname)
+    equipment_lists[listname] = true
+end
+
+function pmb_util.on_move_item.remove_equipment_list(listname)
+    equipment_lists[listname] = nil
+end
+
 function pmb_util.on_move_item.test_and_call_equipment(stack, player, info, idef)
     if not idef then return end
     if idef._on_move_item then

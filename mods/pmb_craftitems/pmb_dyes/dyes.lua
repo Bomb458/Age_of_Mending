@@ -27,10 +27,12 @@ local function register_dye(color_name, from_items, colorstring, flags)
     })
 
     if flags.no_craft then return end
-    pmb_tcraft.register_craft({
-        output = name.." "..(flags.craft_count or default_craft_count),
-        items = from_items
-    })
+    if minetest.get_modpath("pmb_tcraft") then
+        pmb_tcraft.register_craft({
+            output = name.." "..(flags.craft_count or default_craft_count),
+            items = from_items
+        })
+    end
 end
 
 register_dye("Blue", {["pmb_items:lapis_lazuli"]=1}, "#4155e6", {colorize_amount = 100})

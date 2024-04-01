@@ -18,7 +18,7 @@ minetest.register_node('pmb_glass:glass', {
     use_texture_alpha = "clip",
     sounds = pmb_sounds.default_stone(),
 })
-if pmb_cooking then
+if minetest.get_modpath("pmb_cooking") then
     pmb_cooking.register_cooking({
         raw = "pmb_soil:sand",
         cooked = "pmb_glass:glass",

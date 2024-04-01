@@ -91,12 +91,14 @@ minetest.register_node("pmb_wood:scaffolding", {
     --     return scaffold_collapse(pos, cause, user, count, payload)
     -- end,
 })
-pmb_tcraft.register_craft({
-    output = "pmb_wood:scaffolding 4",
-    items = {
-        ["pmb_items:stick"] = 8,
-    },
-})
+if minetest.get_modpath("pmb_tcraft") then
+    pmb_tcraft.register_craft({
+        output = "pmb_wood:scaffolding 4",
+        items = {
+            ["pmb_items:stick"] = 8,
+        },
+    })
+end
 
 
 
