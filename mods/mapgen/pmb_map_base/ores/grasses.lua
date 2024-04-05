@@ -9,7 +9,7 @@ local function do_grass_stuff(num, seed)
     minetest.register_decoration({
         -- name = "pmb_flora:grass_"..num,
         deco_type = "simple",
-        place_on = {"pmb_soil:dirt_with_grass"}, -- only on grasslike nodes
+        place_on = {"pmb_soil:grass"}, -- only on grasslike nodes
         sidelen = 16,
         noise_params = {
             offset = -0.0,
