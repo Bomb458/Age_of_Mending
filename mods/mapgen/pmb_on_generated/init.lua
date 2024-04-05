@@ -36,10 +36,6 @@ minetest.register_on_generated(function(minp, maxp, seed)
 			di = di + 1
 		end
 	end end
-    -- vm:set_data(data)
-	-- vm:calc_lighting()
-	-- vm:write_to_map()
-	-- vm:update_liquids()
     for i, callback in ipairs(after) do
         callback[1](callback[2])
     end
