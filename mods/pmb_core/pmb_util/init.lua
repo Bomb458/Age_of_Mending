@@ -15,6 +15,7 @@ minetest.register_on_leaveplayer(function(ObjectRef, timed_out)
 end)
 
 
+dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "math.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "time.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "tools_and_hand_range.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "rotate_node.lua")
