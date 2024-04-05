@@ -98,7 +98,7 @@ local function check_player(player)
         pl[player] = {
             weather = "",
             to_sky = nil,
-            time_until_can_change_sky = 1,
+            time_until_can_change_sky = 0.01,
             particlespawners = {},
             sounds = {},
             shadow_intensity = 0.33,
@@ -106,7 +106,8 @@ local function check_player(player)
             shadow_target = 0.33,
             shadow_update = 0.2,
             light_factor = 0.5,
-            last_bullshit_time = 0.5
+            last_bullshit_time = 0.5,
+            _enter_weather_delay = 0.0,
         }
         player:set_lighting({ shadows = { intensity = pl[player].shadow_intensity} })
     end
@@ -215,7 +216,7 @@ local function do_player_weather(player, dtime)
     local old_weatherdef = regw[pli.weather]
 
     -- delay to prevent flickering
-    if pli._enter_weather_delay ~= nil then
+    if (biome_weather_name ~= pli.weather) and pli._enter_weather_delay ~= nil then
         if pli._enter_weather_delay > 0 then
             pli._enter_weather_delay = pli._enter_weather_delay - dtime
             return
@@ -228,6 +229,7 @@ local function do_player_weather(player, dtime)
     end
 
     if biome_weather_name ~= pli.weather then
+        minetest.log("Changing weather")
         pli.weather = biome_weather_name or "none"
         if old_weatherdef then
             pmb_weather.on_player_leave_weather(player, old_weatherdef, biome_weather_name or "none")
