@@ -229,7 +229,6 @@ local function do_player_weather(player, dtime)
     end
 
     if biome_weather_name ~= pli.weather then
-        minetest.log("Changing weather")
         pli.weather = biome_weather_name or "none"
         if old_weatherdef then
             pmb_weather.on_player_leave_weather(player, old_weatherdef, biome_weather_name or "none")
