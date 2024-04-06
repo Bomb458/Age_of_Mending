@@ -1,0 +1,72 @@
+local mod_name = minetest.get_current_modname()
+local S = minetest.get_translator(mod_name)
+
+-- Juncus effusus
+
+local grass_box = {
+    type = "fixed",
+    fixed = {
+        -6/16, -8/16, -6/16,
+        6/16, 16/16, 6/16,
+    }
+}
+
+
+local np = {
+    offset = 0.5,
+    scale = 0.5,
+    spread = {x = 2, y = 2, z = 2},
+    seed = 324 + (minetest.get_mapgen_setting("seed") or 0),
+    octaves = 2,
+    persist = 0.1,
+    lacunarity = 2.317,
+}
+local iperlin = PerlinNoise(np)
+
+local function clamp(v, min, max)
+    return math.min(math.max(v, min), max)
+end
+
+local variant_count = 2
+for i = 0, variant_count do
+    minetest.register_node('pmb_flora:rush_grass_' .. i, {
+        description = S("Rush Grass"),
+        _tt_tier = 1,
+        mesh = "2node_4poly_foliage.b3d",
+        use_texture_alpha = "clip",
+        drawtype = "mesh",
+        walkable = false,
+        waving = 1, --1
+        paramtype = "light",
+        paramtype2 = "degrotate",
+        is_ground_content = true,
+        sunlight_propagates = true,
+        selection_box = grass_box,
+        groups = { nature = 1, attached_node = 1, item_grass = 1, dig_immediate = 3, flora = 1, },
+        drop = "pmb_flora:rush_grass_0",
+        tiles = {"pmb_rush_grass_" .. i .. ".png"},
+        buildable_to = true,
+        sounds = pmb_sounds.default_plant(),
+        on_place = function(itemstack, placer, pointed_thing)
+            return pmb_util.only_place_above(itemstack, placer, pointed_thing, {"soil"})
+        end,
+        on_generated = (i==0) and function(pos)
+            local nv = clamp(iperlin:get_3d(pos), 0, 0.99)
+            nv = math.floor(nv * (variant_count+1))
+            minetest.swap_node(pos, {
+                name = 'pmb_flora:' .. "rush_grass_" .. nv,
+                param2 = math.random(0, 239)
+            })
+        end or nil,
+        on_construct = (i>=0) and function(pos)
+            local nv = clamp(iperlin:get_3d(pos), 0, 0.99)
+            nv = math.floor(nv * (variant_count+1))
+            minetest.swap_node(pos, {
+                name = 'pmb_flora:' .. "rush_grass_" .. nv,
+                param2 = math.random(0, 239)
+            })
+        end or nil,
+    })
+end
+
+-- pmb_flora:rush_grass_0

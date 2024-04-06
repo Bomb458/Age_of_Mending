@@ -10,6 +10,7 @@ dofile(mod_path .. DIR_DELIM .. "loot_tables.lua")
 
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "mushrooms.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "grass.lua")
+dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "rush_grass.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "grass_auto.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "ferns.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "flowers.lua")
