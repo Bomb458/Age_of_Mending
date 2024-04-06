@@ -26,7 +26,7 @@ local function scaffold_collapse(pos, cause, user, count, payload)
 end
 
 minetest.register_node("pmb_wood:scaffolding", {
-    description = pmb_util.desc(S("Scaffolding"), "grey"),
+    description = S("Scaffolding"),
     _tt_long_desc = S("Scaffolding which can be placed and destroyed with ease."),
     groups = { item_scaffolding = 1, dig_immediate = 3, solid = 1, scaffolding = 1 },
     paramtype2 = "4dir",
@@ -113,7 +113,7 @@ local flat_box = {
 }
 
 minetest.register_node('pmb_wood:crude_ladder', {
-    description = pmb_util.desc(S("Crude Ladder"), "grey"),
+    description = S("Crude Ladder"),
     _tt_long_desc = S("Can be climbed"),
     groups = { item_crude_ladder = 1, dig_immediate = 3, ladder = 1 },
     drawtype = "signlike",

@@ -60,7 +60,7 @@ local drops = {
 }
 
 minetest.register_node("pmb_flora:glowroot_seeds", {
-    description = pmb_util.desc(S("Glowroot Seed"), "grey"),
+    description = S("Glowroot Seed"),
     _tt_long_desc = S("Can be planted"),
     inventory_image = "pmb_glowroot_seeds.png",
     wield_image = "pmb_glowroot_seeds.png",
@@ -92,7 +92,7 @@ for i=0, 3 do
     glowroot_variants[#glowroot_variants+1] = 'pmb_flora:glowroot_plant_' .. i
 
     minetest.register_node('pmb_flora:glowroot_plant_' .. i, {
-        description = pmb_util.desc(S("Glowroot Plant"), "grey"),
+        description = S("Glowroot Plant"),
         _tt_long_desc = S(""),
         drawtype = "plantlike",
         walkable = false,
@@ -131,7 +131,7 @@ for i=0, 3 do
 end
 
 minetest.register_node('pmb_flora:glowroot_plant_4', {
-    description = pmb_util.desc(S("Glowroot Plant"), "grey"),
+    description = S("Glowroot Plant"),
     _tt_long_desc = S(""),
     drawtype = "mesh",
     mesh = "pmb_glowroot_mature.b3d",
@@ -157,7 +157,7 @@ minetest.register_node('pmb_flora:glowroot_plant_4', {
 })
 
 minetest.register_craftitem("pmb_flora:glowroot", {
-    description = pmb_util.desc(S("Glow Root"), "grey"),
+    description = S("Glow Root"),
     _tt_long_desc = S("Bright"),
     inventory_image = "pmb_glowroot.png",
     groups = { item_glowroot = 1, craftitem = 1, glowroot = 1, produce = 1, },

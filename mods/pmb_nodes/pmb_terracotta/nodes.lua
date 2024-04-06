@@ -32,7 +32,7 @@ for i, def in ipairs(pmb_dyes.dye_list) do
     local desatcolor = desaturate(def.color, 0.2)
 
     minetest.register_node(node_name, {
-        description = pmb_util.desc(S(def.color_name.." Terracotta"), "grey"),
+        description = S(def.color_name.." Terracotta"),
         _tt_long_desc = S("Fired, dyed clay"),
         groups = {
             full_solid = 1, terracotta = 1, oddly_breakable_by_hand = 3,

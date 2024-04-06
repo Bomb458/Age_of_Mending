@@ -3,7 +3,7 @@ local S = minetest.get_translator(mod_name)
 
 
 minetest.register_node('gm_windmills:windmill', {
-    description = pmb_util.desc(S("windmill"), "grey"),
+    description = S("windmill"),
     _tt_long_desc = S(""),
     groups = { solid = 1, full_solid = 1, not_in_creative_inventory = 1 },
     drawtype = "mesh",

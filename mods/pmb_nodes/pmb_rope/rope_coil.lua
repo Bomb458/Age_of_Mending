@@ -110,7 +110,7 @@ minetest.register_entity("pmb_rope:rope_coil_ENTITY", {
 
 
 minetest.register_craftitem("pmb_rope:rope_coil", {
-    description = pmb_util.desc(S("Rope Coil"), "green"),
+    description = S("Rope Coil"),
     _tt_long_desc = S("Can be thrown at a wall or ceiling and will uncoil into rope you can climb on."),
     _tt_how_to_use = S("Use: [place node]").."\n"..S("aim at walls and overhangs"),
     inventory_image = "pmb_rope_coil.png",

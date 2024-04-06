@@ -7,7 +7,7 @@ pmb_stone = {}
 
 
 minetest.register_node("pmb_stone:stone", {
-    description = pmb_util.desc(S("Stone"), "grey"),
+    description = S("Stone"),
     _tt_long_desc = S("What type of stone? Yes."),
     groups = {
         full_solid = 1, nature = 1, stone = 1, oddly_breakable_by_hand = 3,
@@ -19,7 +19,7 @@ minetest.register_node("pmb_stone:stone", {
 }) pmb_util.register_all_shapes("pmb_stone:stone")
 
 minetest.register_node("pmb_stone:sandstone", {
-    description = pmb_util.desc(S("Sandstone"), "grey"),
+    description = S("Sandstone"),
     _tt_long_desc = S(""),
     groups = {
         full_solid = 1, nature = 1, sandstone = 1, oddly_breakable_by_hand = 3,
@@ -29,7 +29,7 @@ minetest.register_node("pmb_stone:sandstone", {
 }) pmb_util.register_all_shapes("pmb_stone:sandstone", {}, {remove_groups={"natural_stone"}})
 
 minetest.register_node("pmb_stone:granite", {
-    description = pmb_util.desc(S("Granite"), "grey"),
+    description = S("Granite"),
     groups = {
         full_solid = 1, nature = 1, granite = 1, oddly_breakable_by_hand = 3,
         solid = 1, suffocates = 2, cracky = 1, stone = 1, natural_stone = 1 },
@@ -38,7 +38,7 @@ minetest.register_node("pmb_stone:granite", {
 }) pmb_util.register_all_shapes("pmb_stone:granite", {}, {remove_groups={"natural_stone"}})
 
 minetest.register_node("pmb_stone:limestone", {
-    description = pmb_util.desc(S("Limestone"), "grey"),
+    description = S("Limestone"),
     groups = {
         full_solid = 1, nature = 1, limestone = 1, oddly_breakable_by_hand = 3,
         solid = 1, suffocates = 2, cracky = 1, stone = 1, natural_stone = 1 },
@@ -47,7 +47,7 @@ minetest.register_node("pmb_stone:limestone", {
 }) pmb_util.register_all_shapes("pmb_stone:limestone", {}, {remove_groups={"natural_stone"}})
 
 minetest.register_node("pmb_stone:limestone_cobble", {
-    description = pmb_util.desc(S("Cobbled Limestone"), "grey"),
+    description = S("Cobbled Limestone"),
     groups = {
         full_solid = 1, nature = 1, limestone_cobble = 1, oddly_breakable_by_hand = 3,
         solid = 1, suffocates = 2, cracky = 1, stone = 1 },
@@ -60,7 +60,7 @@ minetest.register_craft({
 })
 
 minetest.register_node("pmb_stone:cobble", {
-    description = pmb_util.desc(S("Cobblestone"), "grey"),
+    description = S("Cobblestone"),
     groups = {
         full_solid = 1, nature = 1, cobble = 1, oddly_breakable_by_hand = 3,
         solid = 1, suffocates = 2, cracky = 1, stone = 1, natural_stone = 1},
@@ -69,7 +69,7 @@ minetest.register_node("pmb_stone:cobble", {
 }) pmb_util.register_all_shapes("pmb_stone:cobble", {}, {remove_groups={"cobble"}})
 
 minetest.register_node("pmb_stone:cobble_moss_1", {
-    description = pmb_util.desc(S("Slightly Mossy Cobble"), "grey"),
+    description = S("Slightly Mossy Cobble"),
     groups = {
         full_solid = 1, nature = 1, cobble_moss_1 = 1, oddly_breakable_by_hand = 3,
         solid = 1, suffocates = 2, cracky = 1, stone = 1, mossy_stone = 1, },
@@ -79,7 +79,7 @@ minetest.register_node("pmb_stone:cobble_moss_1", {
 }) pmb_util.register_all_shapes("pmb_stone:cobble_moss_1")
 
 minetest.register_node("pmb_stone:cobble_moss_2", {
-    description = pmb_util.desc(S("Very Mossy Cobble"), "grey"),
+    description = S("Very Mossy Cobble"),
     groups = {
         full_solid = 1, nature = 1, cobble_moss_2 = 1, oddly_breakable_by_hand = 3,
         solid = 1, suffocates = 2, cracky = 1,    stone = 1, mossy_stone = 1, },
@@ -89,7 +89,7 @@ minetest.register_node("pmb_stone:cobble_moss_2", {
 }) pmb_util.register_all_shapes("pmb_stone:cobble_moss_2")
 
 minetest.register_node("pmb_stone:obsidian", {
-    description = pmb_util.desc(S("Obsidian"), "grey"),
+    description = S("Obsidian"),
     groups = {
         full_solid = 1, nature = 1, obsidian = 1, oddly_breakable_by_hand = 3,
         cracky = 4, solid = 1, suffocates = 2, },
@@ -246,7 +246,7 @@ pmb_stone.register_ores_for_node("pmb_stone:granite")
 
 
 minetest.register_node("pmb_stone:bedrock", {
-    description = pmb_util.desc(S("Bedrock"), "purple"),
+    description = S("Bedrock"),
     groups = {
         full_solid = 1, nature = 1, solid = 1, suffocates = 2, unobtainable = 1 },
     tiles = { "pmb_bedrock.png" },

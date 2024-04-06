@@ -139,7 +139,7 @@ end)
 minetest.register_on_joinplayer(function(player, last_login)
     -- fix tooltip backgrounds
     player:set_formspec_prepend(
-        "listcolors[#00000000;#00000000;#00000000;#333;#eee]")
+        "listcolors[#00000000;#00000000;#00000000;#111;#eee]")
     player:set_inventory_formspec(pmb_inventory.player.get_craft_menu(player, "normal"))
 end)
 

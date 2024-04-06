@@ -71,7 +71,7 @@ local cook_group = function(pos)
 end
 
 minetest.register_node("pmb_cooking:spit_meat", {
-    description = pmb_util.desc(S("Cooking spit"), "grey"),
+    description = S("Cooking spit"),
     _tt_long_desc = S("Cooks food when placed above a lit fire."),
     groups = { item_cooking_spit = 1, solid = 1, oddly_breakable_by_hand = 2, cracky = 1, iron = 1, cooker = 1, cooker_boil = 1 },
     drawtype = "mesh",
@@ -106,7 +106,7 @@ minetest.register_node("pmb_cooking:spit_meat", {
     end,
 })
 minetest.register_node("pmb_cooking:spit", {
-    description = pmb_util.desc(S("Cooking spit"), "grey"),
+    description = S("Cooking spit"),
     _tt_long_desc = S("Cooks food when placed above a lit fire."),
     groups = { item_cooking_spit = 1, solid = 1, oddly_breakable_by_hand = 2, cracky = 1, iron = 1, cooker = 1, cooker_boil = 1 },
     drawtype = "mesh",

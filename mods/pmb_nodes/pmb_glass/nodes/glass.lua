@@ -7,7 +7,7 @@ local S = minetest.get_translator(mod_name)
 
 
 minetest.register_node('pmb_glass:glass', {
-    description = pmb_util.desc(S("Glass"), "grey"),
+    description = S("Glass"),
     _tt_long_desc = S("Normal glass, inconspicuously made of sand"),
     groups = { full_solid = 1, item_glass = 1, oddly_breakable_by_hand = 1, solid = 1, suffocates = 2, glass = 1,  silk_touchable = 1 },
     drawtype = "glasslike",

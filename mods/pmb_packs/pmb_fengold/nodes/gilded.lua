@@ -2,7 +2,8 @@ local mod_name = minetest.get_current_modname()
 local S = minetest.get_translator(mod_name)
 
 minetest.register_node("pmb_fengold:gilded_stone_brick", {
-    description = pmb_util.desc(S("Gilded Stone"), "green"),
+    description = S("Gilded Stone"),
+    _tt_color = 2,
     groups = { nature = 1, item_gilded_stone_brick = 1, full_solid = 1, gilded = 1,
                stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
@@ -22,7 +23,8 @@ minetest.register_craft({
 
 
 minetest.register_node("pmb_fengold:gilded_stone_brick_ornate", {
-    description = pmb_util.desc(S("Gilded Stone Ornate"), "green"),
+    description = S("Gilded Stone Ornate"),
+    _tt_color = 2,
     groups = { nature = 1, item_gilded_stone_brick = 1, full_solid = 1, gilded = 1,
                stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
@@ -51,7 +53,8 @@ end
 
 
 minetest.register_node("pmb_fengold:gilded_stone_pillar", {
-    description = pmb_util.desc(S("Gilded Stone Pillar"), "green"),
+    description = S("Gilded Stone Pillar"),
+    _tt_color = 2,
     groups = { nature = 1, item_gilded_stone_pillar = 1, full_solid = 1, gilded = 1,
                stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {

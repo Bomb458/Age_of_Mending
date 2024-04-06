@@ -31,7 +31,6 @@ local variant_count = 2
 for i = 0, variant_count do
     minetest.register_node('pmb_flora:rush_grass_' .. i, {
         description = S("Rush Grass"),
-        _tt_tier = 1,
         mesh = "2node_4poly_foliage.b3d",
         use_texture_alpha = "clip",
         drawtype = "mesh",

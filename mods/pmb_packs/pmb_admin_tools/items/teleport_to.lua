@@ -13,7 +13,8 @@ local function teleport_forward(itemstack, player, pointed_thing, mult)
 end
 
 minetest.register_tool("pmb_admin_tools:teleport_to", {
-    description = minetest.get_modpath("pmb_util") and pmb_util.desc(S("Teleport Rod"), "purple") or "Teleport rod",
+    description = S("Teleport Rod"),
+    _tt_color = "#f0f",
     _tt_long_desc = S("Teleports 20 nodes in some direction, or 200 if sprinting"),
     _tt_how_to_use = S("somethiung"),
     inventory_image = "pmb_admin_tools_teleport_to.png",

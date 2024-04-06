@@ -43,7 +43,8 @@ local function use_sceptre(itemstack, user, pointed_thing)
 end
 
 minetest.register_tool("pmb_underworld:cortite_sceptre", {
-    description = pmb_util.desc(S("Cortite Sceptre"), "red"),
+    description = S("Cortite Sceptre"),
+    _tt_color = 5,
     _tt_long_desc = S("Fires a glow light ahead to illuminate the darkness"),
     _tt_how_to_use = S("Use: [dig]"),
     _tt_uses = 128,

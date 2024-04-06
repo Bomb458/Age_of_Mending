@@ -31,7 +31,7 @@ local function do_effects(pos)
 end
 
 minetest.register_node('pmb_cooking:furnace', {
-    description = pmb_util.desc(S("Furnace"), "grey"),
+    description = S("Furnace"),
     _tt_long_desc = S("Can help provide heat to crucibles."),
     groups = { item_furnace = 1, solid = 1, suffocates = 1, oddly_breakable_by_hand = 3, cracky = 2, },
     drawtype = "mesh",

@@ -7,7 +7,8 @@ local nolmer = {
 
 
 minetest.register_node("pmb_mirecaves:nolmer", {
-    description = pmb_util.desc(S("Nolmer"), "green"),
+    description = S("Nolmer"),
+    _tt_color = 2,
     groups = { full_solid = 1, nature = 1, item_nolmer = 1, mirecaves = 1, nolmer = 1, oddly_breakable_by_hand = 1, solid = 1, suffocates = 2 },
     tiles = {"pmb_mirecaves_nolmer.png"},
     drawtype = "normal",
@@ -20,7 +21,8 @@ pmb_util.register_all_shapes("pmb_mirecaves:nolmer")
 
 
 minetest.register_node("pmb_mirecaves:nolmer_stem", {
-    description = pmb_util.desc(S("Nolmer Stem"), "green"),
+    description = S("Nolmer Stem"),
+    _tt_color = 2,
     groups = { full_solid = 1, nature = 1, item_nolmer_stem = 1, mirecaves = 1, nolmer = 1, oddly_breakable_by_hand = 1, solid = 1, suffocates = 2 },
     tiles = {
         "pmb_mirecaves_nolmer_stem_top.png",
@@ -59,7 +61,8 @@ local nolmera_box = {
 local c = 2
 for i=1, c do
     minetest.register_node("pmb_mirecaves:nolmera_"..i, {
-        description = pmb_util.desc(S("Nolmera"), "green"),
+        description = S("Nolmera"),
+        _tt_color = 2,
         drawtype = "plantlike",
         waving = 1,
         paramtype = "light",
@@ -99,7 +102,8 @@ nolmera_box = {
 c = 1
 for i=1, c do
     minetest.register_node("pmb_mirecaves:nolmera_vine_"..i, {
-        description = pmb_util.desc(S("Nolmera"), "green"),
+        description = S("Nolmera"),
+        _tt_color = 2,
         drawtype = "plantlike",
         -- waving = 1,
         paramtype = "light",
@@ -230,7 +234,8 @@ local nolmera_colbox = {
 c = 1
 for i=1, c do
     minetest.register_node("pmb_mirecaves:cave_lily_"..i, {
-        description = pmb_util.desc(S("Cave Lily"), "green"),
+        description = S("Cave Lily"),
+        _tt_color = 2,
         drawtype = "nodebox",
         paramtype = "light",
         -- param2 = 8 + 4 + 32,

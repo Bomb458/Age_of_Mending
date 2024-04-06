@@ -112,9 +112,9 @@ minetest.register_tool("pmb_combat:test_sword", {
 
 
 minetest.register_tool("pmb_combat:test_pants", {
-    description = pmb_util.desc(S("Pants"), "grey"),
+    description = S("Pants"),
     inventory_image = "pmb_combat_test_pants.png",
-    _tt_color = "#fea",
+    _tt_color = 4,
 
     _on_attack_received = function(stack, victim, atk)
         atk.multiplier.cut = (atk.multiplier.cut or 1) * 0.5

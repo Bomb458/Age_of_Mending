@@ -17,7 +17,7 @@ local function put_fire(itemstack, user, pointed_thing)
 end
 
 minetest.register_tool("pmb_fire:flint_and_steel", {
-  description = pmb_util.desc(S("Flint and Steel"), "grey"),
+  description = S("Flint and Steel"),
   _tt_long_desc = S("Lights fires."),
   _tt_how_to_use = S("Use: [place node]"),
   _tt_uses = 90,

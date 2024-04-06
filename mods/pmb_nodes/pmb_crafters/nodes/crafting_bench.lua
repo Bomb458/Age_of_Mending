@@ -5,7 +5,7 @@ local S = minetest.get_translator(mod_name)
 local pl = {}
 
 minetest.register_node("pmb_crafters:crafting_bench", {
-    description = pmb_util.desc(S("Crafting Bench"), "grey"),
+    description = S("Crafting Bench"),
     _tt_long_desc = S("Can craft more things."),
     drawtype = "mesh",
     mesh = "pmb_crafting_bench.b3d",

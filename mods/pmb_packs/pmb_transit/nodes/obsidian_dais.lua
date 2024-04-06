@@ -7,7 +7,8 @@ local slab_box = {
 }
 
 minetest.register_node("pmb_transit:obsidian_dais", {
-    description = pmb_util.desc(S("Obsidian Dais"), "grey"),
+    description = S("Obsidian Dais"),
+    _tt_color = 3,
     groups = { full_solid = 1, item_obsidian_dais = 1, oddly_breakable_by_hand = 3, cracky = 3, solid = 1, suffocates = 2, },
     drawtype = "nodebox",
     paramtype = "light",

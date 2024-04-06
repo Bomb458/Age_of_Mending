@@ -14,7 +14,7 @@ end
 
 
 minetest.register_node("pmb_lights:torch", {
-    description = pmb_util.desc(S("Torch"), "grey"),
+    description = S("Torch"),
     light_source = 14,
     drawtype = "nodebox",
     use_texture_alpha = "opaque",

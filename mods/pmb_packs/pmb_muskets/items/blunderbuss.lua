@@ -86,7 +86,8 @@ local function use_musket(itemstack, user, pointed_thing)
 end
 
 minetest.register_tool("pmb_muskets:blunderbuss", {
-    description = pmb_util.desc(S("Blunderbuss"), "blue"),
+    description = S("Blunderbuss"),
+    _tt_color = 3,
     _tt_long_desc = S("Flintlock Blunderbuss. Slow, shoots buckshot."),
     _tt_how_to_use = S("Fire: [place node]").."\n"..S("Reload: 3-7s"),
     _tt_uses = "Infinite",
@@ -109,7 +110,8 @@ minetest.register_tool("pmb_muskets:blunderbuss", {
     },
 })
 minetest.register_tool("pmb_muskets:blunderbuss_loaded", {
-    description = pmb_util.desc(S("Blunderbuss"), "blue"),
+    description = S("Blunderbuss"),
+    _tt_color = 3,
     _tt_long_desc = S("Flintlock Blunderbuss. Slow, shoots buckshot."),
     _tt_how_to_use = S("Fire: [place node]").."\n"..S("Reload: 3-7s"),
     _tt_uses = "Infinite",

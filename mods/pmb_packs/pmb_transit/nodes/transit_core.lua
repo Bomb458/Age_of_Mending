@@ -135,7 +135,8 @@ function me.on_rightclick(pos, node, clicker, itemstack, pointed_thing)
 end
 
 minetest.register_node("pmb_transit:transit_core", {
-    description = pmb_util.desc(S("Transit Core"), "purple"),
+    description = S("Transit Core"),
+    _tt_color = 6,
     groups = { full_solid = 1, item_transit_core = 1, oddly_breakable_by_hand = 3, cracky = 3, solid = 1, suffocates = 2, pmb_transit_core = 1 },
     tiles = {"pmb_transit_core.png"},
     sounds = pmb_sounds.default_stone(),

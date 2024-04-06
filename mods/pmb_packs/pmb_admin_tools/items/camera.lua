@@ -33,7 +33,9 @@ local function zoom_player(player, relative)
 end
 
 minetest.register_tool("pmb_admin_tools:camera", {
-    description = S("For screenshots"),
+    description = S("Camera"),
+    _tt_color = "#f0f",
+    _tt_long_desc = S("For screenshots"),
     inventory_image = "pmb_admin_tools_camera.png",
     wield_scale = {
         x=0.5,y=0.5,z=0.5

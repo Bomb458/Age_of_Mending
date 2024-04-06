@@ -217,7 +217,8 @@ end
 
 
 minetest.register_tool("pmb_wrench:wrench", {
-    description = pmb_util.desc(S("Wrench"), "red"),
+    description = S("Wrench"),
+    _tt_color = 5,
     _tt_long_desc = S("Fill tool for faster and more convenient building"),
     _tt_how_to_use = S("Right click to select a node, left click drag to wrench between points"),
     inventory_image = "pmb_wrench.png",

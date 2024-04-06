@@ -102,7 +102,8 @@ end
 ----------------------------
 
 minetest.register_node("pmb_seelie:seelie_shrine", {
-    description = pmb_util.desc(S("Seelie Shrine"), "yellow"),
+    description = S("Seelie Shrine"),
+    _tt_color = 4,
     _tt_long_desc = S("Prevents mobs from spawning nearby."),
     groups = { item_cooking_pot = 1, solid = 0, oddly_breakable_by_hand = 2, cracky = 1, },
     drawtype = "mesh",

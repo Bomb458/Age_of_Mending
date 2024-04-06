@@ -6,7 +6,8 @@ local uses
 
 uses = 2048
 minetest.register_tool("pmb_underworld:mythril_hammer", {
-    description = pmb_util.desc(S("Mythril Hammer"), "grey"),
+    description = S("Mythril Hammer"),
+    _tt_color = 2,
     inventory_image = "pmb_underworld_mythril_hammer.png",
     _tt_long_desc = S("Replaces nodes quickly without having to dig and fill nodes back in."),
     _tt_how_to_use = S("Paint: [place node]").."\n"..S("Pick: [dig]"),

@@ -70,7 +70,7 @@ local function valid_location_to_place_two_high(pos)
 end
 
 minetest.register_node('pmb_cooking:oven', {
-    description = pmb_util.desc(S("Oven"), "grey"),
+    description = S("Oven"),
     _tt_long_desc = S(""),
     groups = { item_oven = 1, solid = 1, suffocates = 1, oddly_breakable_by_hand = 2, cracky = 2, },
     use_texture_alpha = "opaque",
@@ -220,7 +220,7 @@ local pot_size = {
 }
 
 minetest.register_node('pmb_cooking:oven_top', {
-    description = pmb_util.desc(S("Cooking Pot"), "grey"),
+    description = S("Cooking Pot"),
     _tt_long_desc = S("Cooks food when placed above a lit fire.")..
         S("Cooks ores when placed above a lit furnace."),
     groups = { item_cooking_pot = 1, solid = 1, oddly_breakable_by_hand = 2, cracky = 1, iron = 1, cooker = 1, cooker_boil = 1 },

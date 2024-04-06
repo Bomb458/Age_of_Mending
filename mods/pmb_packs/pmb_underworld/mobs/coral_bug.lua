@@ -221,7 +221,8 @@ minetest.register_entity("pmb_underworld:coral_bug", {
     _pmb_range = 20,
 })
 minetest.register_craftitem("pmb_underworld:lava_coral_bulb", {
-    description = pmb_util.desc(S("Lava Coral Bulb"), "red"),
+    description = S("Lava Coral Bulb"),
+    _tt_color = 5,
     _tt_long_desc = S("It's... Moving."),
     inventory_image = "pmb_underworld_lava_coral_bulb.png",
     groups = { item_lava_coral_bulb = 1, craftitem = 1, lava_coral = 1, },

@@ -59,7 +59,8 @@ local fire_size = {
   fixed = {-4/16, -8/16, -4/16, 4/16, 3/16, 4/16},}
 
 minetest.register_node('pmb_fire:fire', {
-  description = pmb_util.desc(S("Fire"), "purple"),
+  description = S("Fire"),
+  _tt_color = 6,
   groups = { item_fire = 1, nature = 1, dig_immediate = 1, fire = 1, lights_fires = 1, spreads_fire = 1, },
     drawtype = "mesh",
   use_texture_alpha = "clip",

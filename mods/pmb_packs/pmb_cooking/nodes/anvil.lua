@@ -7,7 +7,8 @@ local anvil_size = {
 }
 
 minetest.register_node('pmb_cooking:anvil', {
-    description = pmb_util.desc(S("Iron Anvil"), "grey"),
+    description = S("Iron Anvil"),
+    _tt_color = 2,
     _tt_long_desc = S("Can flatten bars into sheets."),
     groups = { item_anvil = 1, solid = 1, oddly_breakable_by_hand = 2, iron = 1, cooker = 1, cooker_anvil = 1, cracky = 1, },
     drawtype = "mesh",

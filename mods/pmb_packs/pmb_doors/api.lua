@@ -75,7 +75,7 @@ local wood_door_sound_close = {
     pitch = (math.random()*0.1) + 1
 }
 minetest.register_node('pmb_doors:blocking_node', {
-    description = pmb_util.desc(S("Door Blocking Node"), "grey"),
+    description = S("Door Blocking Node"),
     groups = { not_in_creative_inventory = 1 },
     drawtype = "airlike",
     paramtype = "light",
@@ -97,7 +97,7 @@ function pmb_doors.register_standard_door(name, options)
     if options == nil then options = {} end
     local node_name = options.node_name or string.lower(name)
     minetest.register_node('pmb_doors:' .. node_name .. '_door', {
-        description = pmb_util.desc(S(name.." Door"), "grey"),
+        description = S(name.." Door"),
         groups = options.groups or { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_plank"] = 1, flammable = 1, wire = 1, door = 1},
         drawtype = "mesh",
         paramtype = "light",
@@ -128,7 +128,7 @@ function pmb_doors.register_standard_door(name, options)
         _on_node_update = options._on_node_update or pmb_doors.on_update,
     })
     minetest.register_node('pmb_doors:' .. node_name .. '_door_open', {
-        description = pmb_util.desc(S(name.." Door"), "grey"),
+        description = S(name.." Door"),
         groups = options.groups or { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_plank"] = 1, flammable = 1, wire = 1, door = 1},
         drawtype = "mesh",
         paramtype = "light",

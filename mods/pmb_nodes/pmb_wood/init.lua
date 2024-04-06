@@ -44,7 +44,7 @@ local planks_per_log = 4
 function pmb_wood.register_planks(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_planks', {
-    description = pmb_util.desc(S(name.." Planks"), "grey"),
+    description = S(name.." Planks"),
     groups = { full_solid = 1, oddly_breakable_by_hand = 1, choppy = 1, solid = 1, suffocates = 2, wood = 1, ["item_"..name.."_planks"] = 1, planks = 1, flammable = 1, fuel = log_fuel/2 },
     tiles = tiles,
     sounds = pmb_sounds.default_wood(),
@@ -79,7 +79,7 @@ local plank_per_planks = 2
 function pmb_wood.register_plank(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_plank', {
-    description = pmb_util.desc(S("Single "..name.." Plank"), "grey"),
+    description = S("Single "..name.." Plank"),
     groups = { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_plank"] = 1, plank = 1, flammable = 1, fuel = log_fuel/4 },
     drawtype = "nodebox",
     paramtype = "light",
@@ -105,7 +105,7 @@ end
 function pmb_wood.register_log(name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_log', {
-    description = pmb_util.desc(S(name.." Log"), "grey"),
+    description = S(name.." Log"),
     groups = { full_solid = 1, nature = 1, oddly_breakable_by_hand = 2, choppy = 1, solid = 1, suffocates = 2, wood = 1, ["item_"..name.."_log"] = 1, wood_log = 1, flammable = 1, fuel = log_fuel },
     tiles = tiles,
     sounds = pmb_sounds.default_wood(),
@@ -141,7 +141,7 @@ end
 function pmb_wood.register_leaves(name, tiles, tiles_simple)
   local node_name = string.lower(name)
   minetest.register_node('pmb_wood:' .. node_name .. '_leaves', {
-    description = pmb_util.desc(S(name.." Leaves"), "grey"),
+    description = S(name.." Leaves"),
     drawtype = "allfaces_optional",
     waving = 1,
     tiles = tiles,
@@ -213,7 +213,7 @@ pmb_util.register_all_shapes("pmb_wood:spruce_planks", {}, {remove_groups={"plan
 
 -- CHARCOAL
 minetest.register_node('pmb_wood:charcoal_block', {
-  description = pmb_util.desc(S("Block of Charcoal"), "grey"),
+  description = S("Block of Charcoal"),
   groups = {
     full_solid = 1, nature = 1, item_charcoal_block = 1, oddly_breakable_by_hand = 3,
     cracky = 1, solid = 1, suffocates = 2, flammable = 1, fuel = 60 },
@@ -223,7 +223,7 @@ minetest.register_node('pmb_wood:charcoal_block', {
 })
 
 minetest.register_node('pmb_wood:hot_coals', {
-  description = pmb_util.desc(S("Hot Coals"), "grey"),
+  description = S("Hot Coals"),
   groups = {
     full_solid = 1, nature = 1, item_hot_coals = 1, oddly_breakable_by_hand = 3,
     cracky = 1, solid = 1, suffocates = 2, flammable = 1, fuel = 60 },

@@ -3,7 +3,7 @@ local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
 minetest.register_node('pmb_liquids:ice', {
-    description = pmb_util.desc(S("Ice"), "grey"),
+    description = S("Ice"),
     _tt_long_desc = S("Normal ice, inconspicuously made of dihydrogen monoxide"),
     groups = { full_solid = 1, item_ice = 1, oddly_breakable_by_hand = 1, solid = 1, suffocates = 2, ice = 1,  silk_touchable = 1 },
     drawtype = "glasslike",

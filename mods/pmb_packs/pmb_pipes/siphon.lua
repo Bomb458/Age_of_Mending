@@ -97,7 +97,8 @@ local function fix_formspec(pos)
 end
 
 minetest.register_node('pmb_pipes:siphon', {
-    description = pmb_util.desc(S("Pipe Siphon"), "blue"),
+    description = S("Pipe Siphon"),
+    _tt_color = 3,
     _tt_long_desc = S("Takes items from any \"main\" inventory behind it if they match the filter,"..
         "and then puts them in the pipe or inventory it's facing."),
     groups = { cracky = 1, oddly_breakable_by_hand = 2, solid = 1, suffocates = 0, pipe = 1, siphon = 1},

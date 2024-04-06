@@ -120,7 +120,7 @@ local function finish_grass_spread(pos)
 end
 
 minetest.register_node('pmb_soil:sand', {
-    description = pmb_util.desc(S("Sand"), "grey"),
+    description = S("Sand"),
     groups = {
         full_solid = 1, nature = 1, item_sand = 1, sand = 1, solid = 1, suffocates = 2,
         oddly_breakable_by_hand = 2, crumbly = 1, falling_node = 1, },
@@ -131,7 +131,7 @@ pmb_util.register_slab("pmb_soil:sand", {drop="pmb_soil:dirt_slab"})
 pmb_util.register_stair("pmb_soil:sand", {drop="pmb_soil:dirt_stair"})
 
 minetest.register_node('pmb_soil:gravel', {
-    description = pmb_util.desc(S("Gravel"), "grey"),
+    description = S("Gravel"),
     groups = {
         full_solid = 1, nature = 1, item_gravel = 1, solid = 1, suffocates = 2,
         oddly_breakable_by_hand = 2, crumbly = 1, falling_node = 1, },
@@ -142,7 +142,7 @@ pmb_util.register_slab("pmb_soil:gravel", {drop="pmb_soil:dirt_slab"})
 pmb_util.register_stair("pmb_soil:gravel", {drop="pmb_soil:dirt_stair"})
 
 minetest.register_node('pmb_soil:dirt', {
-    description = pmb_util.desc(S("Dirt"), "grey"),
+    description = S("Dirt"),
     _tt_long_desc = S("Dirty."),
     _grass_type = "dirt",
     groups = {
@@ -163,7 +163,7 @@ pmb_util.register_slab("pmb_soil:dirt", {drop="pmb_soil:dirt_slab"})
 pmb_util.register_stair("pmb_soil:dirt", {drop="pmb_soil:dirt_stair"})
 
 minetest.register_node('pmb_soil:clay', {
-    description = pmb_util.desc(S("Clay"), "grey"),
+    description = S("Clay"),
     groups = {
         full_solid = 1, nature = 1, item_clay = 1, solid = 1, suffocates = 2, oddly_breakable_by_hand = 2,
         crumbly = 1, soil = 1, clay = 1, },
@@ -175,7 +175,7 @@ minetest.register_node('pmb_soil:clay', {
 -- NORMAL GRASS
 ---------------
 minetest.register_node("pmb_soil:grass", {
-    description = pmb_util.desc(S("Grassy Dirt"), "grey"),
+    description = S("Grassy Dirt"),
     _tt_long_desc = S("Spreads to dirt"),
     _grass_type = "grass",
     groups = {
@@ -202,7 +202,7 @@ minetest.register_alias("pmb_soil:dirt_with_grass", "pmb_soil:grass")
 ---------------
 for i=1, 4 do
     minetest.register_node('pmb_soil:grass_variant_'..i, {
-        description = pmb_util.desc(S("Grassy Dirt"), "grey"),
+        description = S("Grassy Dirt"),
         _tt_long_desc = S("Spreads to dirt"),
         _grass_type = 'grass_variant_'..i,
         groups = {
@@ -226,7 +226,7 @@ end
 -- FOREST GRASS
 ---------------
 minetest.register_node('pmb_soil:forest_grass', {
-    description = pmb_util.desc(S("Forest Grass"), "grey"),
+    description = S("Forest Grass"),
     _grass_type = 'forest_grass',
     groups = {
         full_solid = 1, nature = 1, item_forest_grass = 1, solid = 1, suffocates = 2, topsoil = 1, forest = 1,
@@ -246,7 +246,7 @@ pmb_util.register_slab("pmb_soil:forest_grass", {drop="pmb_soil:dirt_slab", offs
 pmb_util.register_stair("pmb_soil:forest_grass", {drop="pmb_soil:dirt_stair", offset_textures=true})
 
 minetest.register_node('pmb_soil:forest_dirt', {
-    description = pmb_util.desc(S("Forest Dirt"), "grey"),
+    description = S("Forest Dirt"),
     _grass_type = 'forest_dirt',
     groups = {
         full_solid = 1, nature = 1, item_forest_dirt = 1, solid = 1, suffocates = 2, topsoil = 1, forest = 1,
@@ -267,7 +267,7 @@ pmb_util.register_stair("pmb_soil:forest_dirt", {drop="pmb_soil:dirt_stair", off
 
 for i = 1, 2 do
     minetest.register_node('pmb_soil:forest_grass_'..i, {
-        description = pmb_util.desc(S("Forest Grass"), "grey"),
+        description = S("Forest Grass"),
         _grass_type = 'forest_grass_'..i,
         groups = {
             full_solid = 1, nature = 1, item_forest_grass = 1, solid = 1, suffocates = 2, topsoil = 1, forest = 1,
@@ -290,7 +290,7 @@ end
 -- SNOW GRASS
 ---------------
 minetest.register_node('pmb_soil:grass_snow', {
-    description = pmb_util.desc(S("Snowy Grass"), "grey"),
+    description = S("Snowy Grass"),
     _grass_type = 'grass_snow',
     groups = {
         full_solid = 1, nature = 1, item_grass_snow = 1, solid = 1, suffocates = 2, topsoil = 1, snow = 1,
@@ -313,7 +313,7 @@ pmb_util.register_stair("pmb_soil:grass_snow", {drop="pmb_soil:dirt_stair", offs
 -- SNOW BLOCK
 ---------------
 minetest.register_node('pmb_soil:snow', {
-    description = pmb_util.desc(S("Snow"), "grey"),
+    description = S("Snow"),
     groups = {
         full_solid = 1, nature = 1, item_snow = 1, solid = 1,
         oddly_breakable_by_hand = 1, crumbly = 1, snow = 1, suffocates = 2, cold = 1, silk_touchable = 1, },

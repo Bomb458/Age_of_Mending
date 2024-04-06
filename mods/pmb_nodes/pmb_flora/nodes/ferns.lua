@@ -12,7 +12,7 @@ local fern_box = {
 local function register_fern(node_name, tiles)
     local name = string.lower(node_name)
     minetest.register_node('pmb_flora:' .. name, {
-        description = pmb_util.desc(S("Some fern"), "grey"),
+        description = S("Some fern"),
         drawtype = "plantlike",
         walkable = false,
         waving = 1,

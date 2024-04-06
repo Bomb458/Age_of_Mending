@@ -12,7 +12,7 @@ local grass_box = {
 local function register_grass(node_name, tiles)
     local name = string.lower(node_name)
     minetest.register_node('pmb_flora:' .. name, {
-        description = pmb_util.desc(S("Some grass"), "grey"),
+        description = S("Some grass"),
         drawtype = "plantlike",
         walkable = false,
         waving = 1,

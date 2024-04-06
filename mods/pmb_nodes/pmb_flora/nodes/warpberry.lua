@@ -22,13 +22,13 @@ local function grow_warpberry(pos, node, active_object_count, active_object_coun
 end
 
 minetest.register_craftitem("pmb_flora:warpberry_purple", {
-    description = pmb_util.desc(S("Warpberry"), "blue"),
+    description = S("Warpberry"),
     _tt_long_desc = S("Teleports you to where you last ate a Gold Warpberry"),
     inventory_image = "pmb_warpberry_purple.png",
     groups = { item_warpberry = 1, craftitem = 1, warpberry = 1, produce = 1, },
 })
 minetest.register_craftitem("pmb_flora:warpberry_gold", {
-    description = pmb_util.desc(S("Warpberry"), "blue"),
+    description = S("Warpberry"),
     _tt_long_desc = S("Teleports you to where you last ate a Purple Warpberry"),
     inventory_image = "pmb_warpberry_gold.png",
     groups = { item_warpberry = 1, craftitem = 1, warpberry = 1, produce = 1, },
@@ -116,7 +116,7 @@ pmb_util.register_wield_use_delay("pmb_flora:warpberry_purple", {
 
 
 minetest.register_node("pmb_flora:warpberry_seeds", {
-    description = pmb_util.desc(S("Warpberry Seed"), "grey"),
+    description = S("Warpberry Seed"),
     _tt_long_desc = S("Can be planted"),
     inventory_image = "pmb_warpberry_seeds.png",
     wield_image = "pmb_warpberry_seeds.png",
@@ -159,7 +159,7 @@ minetest.register_lbm({
 })
 
 minetest.register_node("pmb_flora:warpberry_stem", {
-    description = pmb_util.desc(S("Warpberry Plant"), "grey"),
+    description = S("Warpberry Plant"),
     _tt_long_desc = S("Needs sunlight to grow"),
     drawtype = "plantlike",
     walkable = false,
@@ -200,7 +200,7 @@ minetest.register_node("pmb_flora:warpberry_stem", {
 })
 
 minetest.register_node("pmb_flora:warpberry_bush", {
-    description = pmb_util.desc(S("Warpberry Bush"), "grey"),
+    description = S("Warpberry Bush"),
     drawtype = "allfaces_optional",
     waving = 1,
     tiles = {
@@ -238,7 +238,7 @@ minetest.register_node("pmb_flora:warpberry_bush", {
 })
 
 minetest.register_node("pmb_flora:warpberry_bush_fruit", {
-    description = pmb_util.desc(S("Warpberry Bush"), "grey"),
+    description = S("Warpberry Bush"),
     drawtype = "allfaces_optional",
     waving = 1,
     tiles = {

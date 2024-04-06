@@ -6,7 +6,7 @@ local tier_color = {
     "#ffff99", -- 4, yellow
     "#ff4422", -- 5, red
     "#a744ff", -- 6, purple
-    "#1a2183", -- 7, deep blue
+    "#5544ff", -- 7, deep blue
 }
 
 -- description
@@ -39,7 +39,8 @@ tt.register_snippet(function(itemstring, def)
 end)
 
 --[[
-description = pmb_util.desc(S("NAMEHERE"), "grey"),
+description = S("NAMEHERE"),
+_tt_color = 1 or "#ffeeaa",
 _tt_long_desc = S("LONGDESC"),
 _tt_how_to_use = S("HOWTOUSE").."\n"..S("SOMETHINGELSE"),
 _tt_uses = SOMENUMBER,

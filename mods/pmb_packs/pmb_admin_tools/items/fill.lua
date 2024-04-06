@@ -124,8 +124,8 @@ local function send_message(player, color, message)
 end
 
 minetest.register_tool("pmb_admin_tools:fill", {
-    description = minetest.get_modpath("pmb_util") and pmb_util.desc(S("Fill tool"), "purple") or "Fill tool",
-    -- _tt_long_desc = S("Fill tool"),
+    description = S("Fill tool"),
+    _tt_color = "#f0f",
     _tt_how_to_use = S("Right click to select a node, left click drag to fill between points. Use aux1 to select \"under\" the pointed position."),
     inventory_image = "pmb_admin_tools_fill.png",
     wield_image = "pmb_admin_tools_fill.png",

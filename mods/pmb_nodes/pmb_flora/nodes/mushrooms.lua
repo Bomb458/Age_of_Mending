@@ -13,7 +13,7 @@ local mushroom_box = {
 function pmb_flora.register_mushroom(name, params)
     local node_name = string.lower(name)
     minetest.register_node('pmb_flora:mushroom_'..node_name, {
-        description = pmb_util.desc(S(name.." Mushroom"), "grey"),
+        description = S(name.." Mushroom"),
         drawtype = "plantlike",
         walkable = false,
         -- waving = 1,

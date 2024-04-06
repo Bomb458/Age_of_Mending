@@ -134,7 +134,8 @@ local anchor_box = {
 }
 
 minetest.register_node("pmb_rope:rope_anchor", {
-    description = pmb_util.desc(S("Rope"), "grey"),
+    description = S("Rope"),
+    _tt_color = 2,
     _tt_long_desc = S("Can be climbed on"),
     groups = { item_rope_anchor = 1, solid = 0, snappy = 3, oddly_breakable_by_hand = 1, anchor = 1, },
     tiles = { "pmb_rope_anchor.png" },

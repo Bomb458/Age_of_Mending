@@ -14,7 +14,8 @@ pmb_underworld.arlior = {}
 function pmb_underworld.arlior.register_arlior(name, color, node_name)
     node_name = node_name or string.lower(name)
     minetest.register_node('pmb_underworld:arlior_'..node_name, {
-        description = pmb_util.desc(S("Arlior "..name), "green"),
+        description = S("Arlior "..name),
+        _tt_color = 2,
         drawtype = "plantlike",
         waving = 1,
         paramtype = "light",
@@ -45,7 +46,8 @@ pmb_underworld.arlior.register_arlior("Stem", "blue", "stem")
 -- pmb_underworld.arlior.register_arlior("Fola", "blue", "fola")
 
 minetest.register_node('pmb_underworld:arlior_fola', {
-    description = pmb_util.desc(S("Arlior Fola"), "grey"),
+    description = S("Arlior Fola"),
+    _tt_color = 2,
     drawtype = "plantlike",
     waving = 1,
     paramtype = "light",
@@ -88,7 +90,8 @@ minetest.register_abm({
 
 
 minetest.register_node('pmb_underworld:arlior_mushroom_blue', {
-    description = pmb_util.desc(S("Arlior Blue Mushroom"), "blue"),
+    description = S("Arlior Blue Mushroom"),
+    _tt_color = 3,
     drawtype = "plantlike",
     waving = 1,
     paramtype = "light",

@@ -3,7 +3,7 @@ local S = minetest.get_translator(mod_name)
 
 
 minetest.register_node('pmb_stone:obsidian_brick', {
-    description = pmb_util.desc(S("Obsidian Brick"), "grey"),
+    description = S("Obsidian Brick"),
     groups = { full_solid = 1, item_obsidian_brick = 1, oddly_breakable_by_hand = 3, cracky = 4, solid = 1, suffocates = 2 },
     tiles = {"pmb_stone_obsidian_brick.png"},
     sounds = pmb_sounds.default_stone(),
@@ -22,7 +22,7 @@ pmb_util.register_all_shapes("pmb_stone:obsidian_brick")
 
 
 minetest.register_node('pmb_stone:obsidian_brick_fine', {
-    description = pmb_util.desc(S("Fine Obsidian Brick"), "grey"),
+    description = S("Fine Obsidian Brick"),
     groups = { full_solid = 1, item_obsidian_brick_fine = 1, oddly_breakable_by_hand = 3, cracky = 4, solid = 1, suffocates = 2 },
     tiles = {"pmb_stone_obsidian_brick_fine.png"},
     sounds = pmb_sounds.default_stone(),
@@ -44,7 +44,7 @@ pmb_util.register_all_shapes("pmb_stone:obsidian_brick_fine")
 
 
 minetest.register_node('pmb_stone:obsidian_brick_ornate', {
-    description = pmb_util.desc(S("Obsidian Brick Ornate"), "grey"),
+    description = S("Obsidian Brick Ornate"),
     groups = { full_solid = 1, item_obsidian_brick_ornate = 1, oddly_breakable_by_hand = 3, cracky = 4, solid = 1, suffocates = 2 },
     tiles = {"pmb_stone_obsidian_brick_ornate.png"},
     sounds = pmb_sounds.default_stone(),
@@ -64,7 +64,7 @@ pmb_util.register_all_shapes("pmb_stone:obsidian_brick_ornate")
 
 
 minetest.register_node('pmb_stone:obsidian_brick_pillar', {
-    description = pmb_util.desc(S("Obsidian Brick Pillar"), "grey"),
+    description = S("Obsidian Brick Pillar"),
     groups = { full_solid = 1, item_obsidian_brick_pillar = 1, oddly_breakable_by_hand = 3, cracky = 4, solid = 1, suffocates = 2 },
     tiles = {"pmb_stone_obsidian_brick_pillar_top.png", "pmb_stone_obsidian_brick_pillar_top.png", "pmb_stone_obsidian_brick_pillar.png"},
     sounds = pmb_sounds.default_stone(),
@@ -88,7 +88,7 @@ pmb_util.register_all_shapes("pmb_stone:obsidian_brick_pillar")
 
 
 minetest.register_node('pmb_stone:obsidian_brick_lamp', {
-    description = pmb_util.desc(S("Obsidian Brick Lamp"), "grey"),
+    description = S("Obsidian Brick Lamp"),
     groups = { full_solid = 1, item_obsidian_brick_lamp = 1, oddly_breakable_by_hand = 3, cracky = 4, solid = 1, suffocates = 2 },
     tiles = pmb_util.node_light_unfck("pmb_stone_obsidian_brick_lamp.png"),
     sounds = pmb_sounds.default_stone(),
@@ -124,7 +124,7 @@ end
 
 minetest.register_node('pmb_stone:obsidian_brick_left', {
     _tt_long_desc = S("The Left side of a long obsidian brick."),
-    description = pmb_util.desc(S("Double Obsidian Brick (left)"), "grey"),
+    description = S("Double Obsidian Brick (left)"),
     groups = { full_solid = 1, item_obsidian_brick_long = 1, oddly_breakable_by_hand = 3, cracky = 4, solid = 1, suffocates = 2 },
     tiles = {
         -- top
@@ -156,7 +156,7 @@ if true then
     })
 end
 minetest.register_node('pmb_stone:obsidian_brick_right', {
-    description = pmb_util.desc(S("Double Obsidian Brick (right)"), "grey"),
+    description = S("Double Obsidian Brick (right)"),
     _tt_long_desc = S("The right side of a long obsidian brick."),
     groups = { full_solid = 1, item_obsidian_brick_long = 1, oddly_breakable_by_hand = 3, cracky = 4, solid = 1, suffocates = 2 },
     tiles = {

@@ -47,7 +47,7 @@ local function get_adjacent_count(pos, group)
 end
 
 minetest.register_node("pmb_flora:pumpkin_plant", {
-    description = pmb_util.desc(S("Pumpkin"), "grey"),
+    description = S("Pumpkin"),
     _tt_long_desc = S("Pumpkin leaves"),
     groups = { item_pumpkin = 1, dig_immediate = 3, solid = 1, pumpkin_plant = 1 },
     drawtype = "nodebox",
@@ -113,7 +113,7 @@ minetest.register_node("pmb_flora:pumpkin_plant", {
 })
 
 minetest.register_node("pmb_flora:pumpkin_plant_inactive", {
-    description = pmb_util.desc(S("Pumpkin"), "grey"),
+    description = S("Pumpkin"),
     _tt_long_desc = S("Pumpkin leaves"),
     groups = { item_pumpkin = 1, dig_immediate = 3, solid = 1, pumpkin = 1 },
     drawtype = "nodebox",
@@ -135,7 +135,7 @@ minetest.register_node("pmb_flora:pumpkin_plant_inactive", {
 })
 
 minetest.register_node("pmb_flora:pumpkin_plant_dead", {
-    description = pmb_util.desc(S("Pumpkin"), "grey"),
+    description = S("Pumpkin"),
     _tt_long_desc = S("Pumpkin leaves"),
     groups = { item_pumpkin = 1, dig_immediate = 3, solid = 1, pumpkin = 1 },
     drawtype = "signlike",
@@ -159,7 +159,7 @@ minetest.register_node("pmb_flora:pumpkin_plant_dead", {
 })
 
 minetest.register_node("pmb_flora:pumpkin", {
-    description = pmb_util.desc(S("Pumpkin"), "grey"),
+    description = S("Pumpkin"),
     _tt_long_desc = S("Pumpkin"),
     groups = { item_pumpkin = 1, dig_immediate = 3, solid = 1, pumpkin = 1 },
     tiles = {
@@ -185,7 +185,7 @@ local pumpkin_box_2 = {
 }
 
 minetest.register_node("pmb_flora:pumpkin_1", {
-    description = pmb_util.desc(S("Pumpkin"), "grey"),
+    description = S("Pumpkin"),
     _tt_long_desc = S("Pumpkin"),
     groups = { item_pumpkin = 1, dig_immediate = 3, solid = 1, pumpkin = 1 },
     drawtype = "nodebox",
@@ -216,7 +216,7 @@ minetest.register_node("pmb_flora:pumpkin_1", {
     end,
 })
 minetest.register_node("pmb_flora:pumpkin_2", {
-    description = pmb_util.desc(S("Pumpkin"), "grey"),
+    description = S("Pumpkin"),
     _tt_long_desc = S("Pumpkin"),
     groups = { item_pumpkin = 1, dig_immediate = 3, solid = 1, pumpkin = 1 },
     drawtype = "nodebox",
@@ -250,7 +250,7 @@ minetest.register_node("pmb_flora:pumpkin_2", {
 
 
 minetest.register_node("pmb_flora:pumpkin_seeds", {
-    description = pmb_util.desc(S("Pumpkin Seed"), "grey"),
+    description = S("Pumpkin Seed"),
     _tt_long_desc = S("Pumpkin seeds for planting"),
     groups = { item_pumpkin = 1, dig_immediate = 3, solid = 1, pumpkin = 1 },
     drawtype = "signlike",

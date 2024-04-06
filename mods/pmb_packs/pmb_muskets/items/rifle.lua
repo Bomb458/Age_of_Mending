@@ -82,7 +82,8 @@ local function use_musket(itemstack, user, pointed_thing)
 end
 
 minetest.register_tool("pmb_muskets:rifle", {
-    description = pmb_util.desc(S("Rifle"), "blue"),
+    description = S("Rifle"),
+    _tt_color = 3,
     _tt_long_desc = S("Flintlock rifle. Slow to reload but very accurate and powerful."),
     _tt_how_to_use = S("Fire: [place node]").."\n"..S("Reload: 4-8s"),
     _tt_uses = "Infinite",
@@ -112,7 +113,8 @@ local on_fire = function(itemstack, player)
     end
 end
 minetest.register_tool("pmb_muskets:rifle_loaded", {
-    description = pmb_util.desc(S("Rifle"), "blue"),
+    description = S("Rifle"),
+    _tt_color = 3,
     _tt_long_desc = S("Flintlock rifle. Slow to reload but very accurate and powerful."),
     _tt_how_to_use = S("Fire: [place node]").."\n"..S("Reload: 2-4s"),
     _tt_uses = "Infinite",
