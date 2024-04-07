@@ -183,3 +183,54 @@ minetest.register_ore({
     y_min = alt_min,
     biomes = {this_biome,"grasslands"},
 })
+
+
+local function do_rush_grass_stuff(num, seed, offset)
+    minetest.register_decoration({
+        deco_type = "simple",
+        place_on = {"group:grass_block"},
+        sidelen = 1,
+        noise_params = {
+            offset = -3 + (offset or 0),
+            scale = 10,
+            spread = {x = 16, y = 16, z = 16},
+            seed = seed,
+            octaves = 2,
+            persist = 0.8,
+            lucanarity = 2.78,
+        },
+        biomes = {this_biome},
+        y_max = alt_max+1,
+        y_min = sealevel,
+        decoration = "pmb_flora:rush_grass_"..num,
+    })
+end
+
+do_rush_grass_stuff(1, 5546)
+do_rush_grass_stuff(0, 5546, 2)
+
+local function do_grass_stuff(num, seed, offset)
+    minetest.register_decoration({
+        deco_type = "simple",
+        place_on = {"group:grass_block"},
+        sidelen = 1,
+        noise_params = {
+            offset = -0 + (offset or 0) * 0.2,
+            scale = 3,
+            spread = {x = 16, y = 16, z = 16},
+            seed = seed,
+            octaves = 2,
+            persist = 0.8,
+            lucanarity = 2.78,
+        },
+        biomes = {this_biome},
+        y_max = alt_max,
+        y_min = sealevel,
+        decoration = "pmb_flora:grass_"..num,
+    })
+end
+
+do_grass_stuff(3, 5546, 2)
+do_grass_stuff(2, 5546, 3)
+do_grass_stuff(1, 5546, 4)
+do_grass_stuff(0, 5546, 6)

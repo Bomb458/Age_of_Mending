@@ -28,10 +28,25 @@ local function clamp(v, min, max)
 end
 
 local variant_count = 2
+
+local function on_generated(pos, force_variant)
+    local nv
+    if force_variant then
+        nv = force_variant
+    else
+        nv = clamp(iperlin:get_3d(pos), 0, 0.99)
+        nv = math.floor(nv * (variant_count+1))
+    end
+    minetest.swap_node(pos, {
+        name = 'pmb_flora:' .. "rush_grass_" .. nv,
+        param2 = math.random(0, 239)
+    })
+end
+
 for i = 0, variant_count do
     minetest.register_node('pmb_flora:rush_grass_' .. i, {
         description = S("Rush Grass"),
-        mesh = "2node_4poly_foliage.b3d",
+        mesh = "2node_3poly_foliage.b3d",
         use_texture_alpha = "clip",
         drawtype = "mesh",
         walkable = false,
@@ -44,19 +59,15 @@ for i = 0, variant_count do
         groups = { nature = 1, attached_node = 1, item_grass = 1, dig_immediate = 3, flora = 1, },
         drop = "pmb_flora:rush_grass_0",
         tiles = {"pmb_rush_grass_" .. i .. ".png"},
+        light_source = 0.01,
         buildable_to = true,
         sounds = pmb_sounds.default_plant(),
         on_place = function(itemstack, placer, pointed_thing)
             return pmb_util.only_place_above(itemstack, placer, pointed_thing, {"soil"})
         end,
-        on_generated = (i==0) and function(pos)
-            local nv = clamp(iperlin:get_3d(pos), 0, 0.99)
-            nv = math.floor(nv * (variant_count+1))
-            minetest.swap_node(pos, {
-                name = 'pmb_flora:' .. "rush_grass_" .. nv,
-                param2 = math.random(0, 239)
-            })
-        end or nil,
+        on_generated = function(pos)
+            on_generated(pos, (i==0) and 0)
+        end,
         on_construct = (i>=0) and function(pos)
             local nv = clamp(iperlin:get_3d(pos), 0, 0.99)
             nv = math.floor(nv * (variant_count+1))
