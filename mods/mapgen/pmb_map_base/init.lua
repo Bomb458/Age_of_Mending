@@ -55,3 +55,46 @@ minetest.register_chatcommand("biome", {
                 return true, S("Biome: "..minetest.get_biome_name(b.biome).."    Heat: "..b.heat.."    Humid: "..b.humidity)
         end
 })
+
+local function is_ocean(name)
+    local l = string.len(name)
+    if string.sub(name, l-5, l) == "_OCEAN" then
+        return true
+    end
+end
+
+minetest.register_chatcommand("biomelistoutput", {
+    params = "",
+    description = S("Tells the biome"),
+    privs = {give=true},
+    func = function(name, param)
+        local str = "["
+        local len = 0
+        for bname, def in pairs(minetest.registered_biomes) do
+            if not is_ocean(bname) then
+                len = len +1
+            end
+        end
+        local i = 0
+        for bname, def in pairs(minetest.registered_biomes) do
+            if not is_ocean(bname) then
+                i = i + 1
+                local t = (
+                    '{"name": "'..bname..'",'..
+                    '"heat_point": '..def.heat_point..','..
+                    '"humidity_point": '..def.humidity_point..
+                    ',"y_min": '..def.y_min..''..
+                    ',"y_max": '..def.y_max..''..
+                    '}'
+                )
+                if i<len then t = t .. ',' end
+                str = str..t
+            end
+        end
+        str = str .. "]"
+        local filepath = minetest.get_worldpath().."/debugoutput.txt"
+        local file = io.open(filepath, "w")
+        file:write(str)
+    end,
+})
+

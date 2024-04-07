@@ -29,8 +29,8 @@ pmb_biomes.register_biome({
     y_min = alt_min,
     -- y_min_ocean = sealevel - 80,
 
-    heat_point = 87,
-    humidity_point = 91,
+    heat_point = 90,
+    humidity_point = 98,
     vertical_blend = 10,
 }, {"mirecaves", "caves"})
 

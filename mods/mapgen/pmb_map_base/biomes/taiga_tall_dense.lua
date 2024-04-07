@@ -30,7 +30,7 @@ pmb_biomes.register_biome({
     vertical_blend = 1,
 
     heat_point = 12,
-    humidity_point = 23,
+    humidity_point = 74,
 }, {"spruce", "overworld"})
 
 

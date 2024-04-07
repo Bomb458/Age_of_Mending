@@ -26,9 +26,9 @@ pmb_biomes.register_biome({
     y_min_ocean = sealevel - 80,
     vertical_blend = 1,
 
-    heat_point = 22,
-    humidity_point = 84,
-}, {"forest", "ash", "overworld", "flowers"})
+    heat_point = 77,
+    humidity_point = 60,
+}, {"forest", "ash", "overworld", "flowers", "grass"})
 
 -------------------------------
 --------- DECORATIONS ---------
@@ -36,28 +36,14 @@ pmb_biomes.register_biome({
 
 local sch = pmb_sch.get_schematic_path
 
-
-
--- lots of bunched up trees
-minetest.register_decoration({
-    deco_type = "schematic",
-    place_on = {"group:soil"},
-    sidelen = 80,
-    noise_params = {
-        offset = -0,
-        scale = 0.0095,
-        spread = {x = 5, y = 200, z = 5},
-        seed = 354,
-        octaves = 3,
-        persistence = 0.7,
-        lacunarity = 2.0,
-    },
-    biomes = {this_biome},
-    y_max = alt_max,
-    y_min = sealevel,
-    schematic = sch("tree_oak_bush_0"),
-    flags = "place_center_x, place_center_z",
-    rotation = "random",
+pmb_biomes.add_boulders(this_biome, 1, 0, {
+    offset = -0.01,
+    scale = 0.02,
+    spread = {x = 10, y = 10, z = 10},
+    seed = 64758,
+    octaves = 3,
+    persistence = 0.7,
+    lacunarity = 1.7,
 })
 
 -- GIANT ash
@@ -133,9 +119,9 @@ minetest.register_decoration({
 -- also do some OAK trees
 minetest.register_decoration({
     deco_type = "schematic",
-    place_on = {"pmb_soil:forest_dirt", "pmb_soil:forest_grass"},
+    place_on = {"pmb_soil:grass"},
     sidelen = 80,
-    fill_ratio = 0.005,
+    fill_ratio = 0.0005,
     biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
@@ -146,9 +132,9 @@ minetest.register_decoration({
 })
 minetest.register_decoration({
     deco_type = "schematic",
-    place_on = {"pmb_soil:forest_dirt", "pmb_soil:forest_grass"},
+    place_on = {"pmb_soil:grass"},
     sidelen = 80,
-    fill_ratio = 0.005,
+    fill_ratio = 0.0005,
     biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
@@ -159,9 +145,9 @@ minetest.register_decoration({
 })
 minetest.register_decoration({
     deco_type = "schematic",
-    place_on = {"pmb_soil:forest_dirt", "pmb_soil:forest_grass"},
+    place_on = {"pmb_soil:grass"},
     sidelen = 80,
-    fill_ratio = 0.005,
+    fill_ratio = 0.0005,
     biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
@@ -169,4 +155,49 @@ minetest.register_decoration({
     flags = "place_center_x, place_center_z",
     rotation = "random",
     place_offset_y = -0
+})
+-- bushes
+minetest.register_decoration({
+    deco_type = "schematic",
+    place_on = {"pmb_soil:grass"},
+    sidelen = 8,
+    -- fill_ratio = 0.006,
+    biomes = {this_biome},
+    noise_params = {
+      offset = -0.1,
+      scale = 0.2,
+      spread = {x = 10, y = 10, z = 10},
+      seed = 6,
+      octaves = 8,
+      persistence = 0.7,
+      lacunarity = 2.0,
+    },
+    y_max = alt_max,
+    y_min = sealevel,
+    schematic = sch("tree_ash_bush_0"),
+    flags = "place_center_x, place_center_z",
+    rotation = "random",
+    place_offset_y = 1,
+})
+minetest.register_decoration({
+    deco_type = "schematic",
+    place_on = {"pmb_soil:grass"},
+    sidelen = 8,
+    -- fill_ratio = 0.006,
+    biomes = {this_biome},
+    noise_params = {
+      offset = -0.1,
+      scale = 0.2,
+      spread = {x = 10, y = 10, z = 10},
+      seed = 6,
+      octaves = 8,
+      persistence = 0.7,
+      lacunarity = 2.0,
+    },
+    y_max = alt_max,
+    y_min = sealevel,
+    schematic = sch("tree_ash_bush_1"),
+    flags = "place_center_x, place_center_z",
+    rotation = "random",
+    place_offset_y = 1,
 })

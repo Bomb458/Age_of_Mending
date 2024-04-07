@@ -25,7 +25,7 @@ pmb_biomes.register_biome({
     depth_riverbed = 3,
 
     y_max = sealevel + 40,
-    y_min = sealevel - 13,
+    y_min = sealevel + 1,
     y_min_ocean = sealevel - 80,
     vertical_blend = 1,
 

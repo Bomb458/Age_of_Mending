@@ -29,8 +29,8 @@ pmb_biomes.register_biome({
     y_min_ocean = sealevel - 80,
     vertical_blend = 1,
 
-    heat_point = 16,
-    humidity_point = 28,
+    heat_point = 20,
+    humidity_point = 68,
 }, {"spruce", "overworld"})
 
 
@@ -364,10 +364,11 @@ minetest.register_ore({
 local function do_fern_stuff(num, seed)
     minetest.register_decoration({
         deco_type = "simple",
-        place_on = {"pmb_soil:dirt_with_grass"},
+        place_on = {"pmb_soil:grass"},
+        sidelen = 4,
         noise_params = {
-            offset = 0.10,
-            scale = 0.03,
+            offset = -0.2,
+            scale = 0.5,
             spread = {x = 20, y = 20, z = 20},
             seed = seed,
             octaves = 1,

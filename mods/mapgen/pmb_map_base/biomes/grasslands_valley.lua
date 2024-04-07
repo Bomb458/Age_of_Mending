@@ -26,8 +26,8 @@ pmb_biomes.register_biome({
     y_min_ocean = sealevel - 80,
     vertical_blend = 1,
 
-    heat_point = 52,
-    humidity_point = 40,
+    heat_point = 87,
+    humidity_point = 18,
 }, {"field", "overworld", "clearing", "flowers"})
 
 -------------------------------
@@ -38,62 +38,7 @@ local sch = pmb_sch.get_schematic_path
 
 -- minetest.place_schematic(pos, schematic_path, "random", nil, false)
 
-
-
--- BOULDERS
-minetest.register_decoration({
-    deco_type = "schematic",
-    place_on = {"group:soil"},
-    sidelen = 20,
-    fill_ratio = 0.0007,
-    biomes = {this_biome},
-    y_min = -10,
-    y_max = 200,
-    schematic = sch("boulder_0"),
-    flags = "place_center_x, place_center_z, force_placement",
-    rotation = "random",
-    place_offset_y = -2
-})
-minetest.register_decoration({
-    deco_type = "schematic",
-    place_on = {"group:soil"},
-    sidelen = 20,
-    fill_ratio = 0.0007,
-    biomes = {this_biome},
-    y_min = -10,
-    y_max = 200,
-    schematic = sch("boulder_1"),
-    flags = "place_center_x, place_center_z, force_placement",
-    rotation = "random",
-    place_offset_y = -2
-})
-minetest.register_decoration({
-    deco_type = "schematic",
-    place_on = {"group:soil"},
-    sidelen = 20,
-    fill_ratio = 0.0007,
-    biomes = {this_biome},
-    y_min = -10,
-    y_max = 200,
-    schematic = sch("boulder_2"),
-    flags = "place_center_x, place_center_z, force_placement",
-    rotation = "random",
-    place_offset_y = -5
-})
-minetest.register_decoration({
-    deco_type = "schematic",
-    place_on = {"group:soil"},
-    sidelen = 20,
-    fill_ratio = 0.0007,
-    biomes = {this_biome},
-    y_min = -10,
-    y_max = 200,
-    schematic = sch("boulder_3"),
-    flags = "place_center_x, place_center_z, force_placement",
-    rotation = "random",
-    place_offset_y = -7
-})
-
+pmb_biomes.add_boulders(this_biome, 1, 0)
 
 -- bushes in large sparse clumps
 minetest.register_decoration({
@@ -315,39 +260,3 @@ do_grass_stuff(2, 5546, 3)
 do_grass_stuff(1, 5546, 4)
 do_grass_stuff(0, 5546, 6)
 
-local function is_ocean(name)
-    local l = string.len(name)
-    if string.sub(name, l-5, l) == "_OCEAN" then
-        return true
-    end
-end
-
-minetest.register_on_mods_loaded(function()
-    local str = "["
-    local len = 0
-    for bname, def in pairs(minetest.registered_biomes) do
-        if not is_ocean(bname) then
-            len = len +1
-        end
-    end
-    local i = 0
-    for bname, def in pairs(minetest.registered_biomes) do
-        if not is_ocean(bname) then
-            i = i + 1
-            local t = (
-                '{"name": "'..bname..'",'..
-                '"heat_point": '..def.heat_point..','..
-                '"humidity_point": '..def.humidity_point..
-                ',"y_min": '..def.y_min..''..
-                ',"y_max": '..def.y_max..''..
-                '}'
-            )
-            if i<len then t = t .. ',' end
-            str = str..t
-        end
-    end
-    str = str .. "]"
-    local filepath = minetest.get_worldpath().."/debugoutput.txt"
-    local file = io.open(filepath, "w")
-    file:write(str)
-end)

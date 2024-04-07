@@ -27,9 +27,9 @@ pmb_biomes.register_biome({
 
     vertical_blend = 1,
 
-    heat_point = 28,
-    humidity_point = 83,
-}, {"forest", "ash", "overworld", "mushrooms"})
+    heat_point = 73,
+    humidity_point = 69,
+}, {"forest", "ash", "overworld", "mushrooms_dense", "grass"})
 
 -------------------------------
 --------- DECORATIONS ---------
@@ -143,7 +143,34 @@ minetest.register_ore({
     biomes = {this_biome},
 })
 
-
+size = 30
+minetest.register_ore({
+    ore_type	= "stratum",
+    ore		    = "pmb_soil:grass",
+    wherein		= {"group:topsoil"},
+    y_max = alt_max,
+    y_min = sealevel,
+    clust_scarcity    = 1,
+    noise_params        = {
+        offset = sealevel+10,
+        scale = 100,
+        spread = {x = size, y = size, z = size},
+        seed = 765,
+        octaves = 2,
+        lacunarity = 2.3,
+    },
+    np_stratum_thickness = {
+        offset = -20,
+        scale = 190,
+        spread = {x = 20, y = 20, z = 20},
+        seed = 987,
+        octaves = 3,
+        persistence = 0.2,
+        lacunarity = 2.3,
+    },
+    stratum_thickness = 20,
+    biomes = {this_biome},
+})
 
 
 if true then
@@ -289,7 +316,7 @@ minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"pmb_soil:dirt_with_grass"},
     sidelen = 80,
-    fill_ratio = 0.06,
+    fill_ratio = 0.006,
     biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
@@ -302,7 +329,7 @@ minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"pmb_soil:dirt_with_grass"},
     sidelen = 80,
-    fill_ratio = 0.06,
+    fill_ratio = 0.006,
     biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,

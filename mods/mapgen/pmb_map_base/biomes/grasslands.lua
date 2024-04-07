@@ -26,9 +26,9 @@ pmb_biomes.register_biome({
     y_min_ocean = sealevel - 80,
     vertical_blend = 1,
 
-    heat_point = 50,
-    humidity_point = 50,
-}, {"field", "overworld", "clearing", "flowers", "shore"})
+    heat_point = 46,
+    humidity_point = 34,
+}, {"field", "overworld", "clearing", "flowers", "grass"})
 
 -------------------------------
 --------- DECORATIONS ---------
@@ -148,27 +148,3 @@ minetest.register_decoration({
     rotation = "random",
 })
 
-local function do_grass_stuff(num, seed)
-    minetest.register_decoration({
-        deco_type = "simple",
-        place_on = {"pmb_soil:dirt_with_grass"},
-        sidelen = 4,
-        noise_params = {
-            offset = 0.1,
-            scale = 0.4,
-            spread = {x = 4, y = 8, z = 4},
-            seed = seed,
-            octaves = 1,
-            persist = 0.2
-        },
-        biomes = {this_biome},
-        y_max = alt_max,
-        y_min = sealevel,
-        decoration = "pmb_flora:grass_"..num,
-    })
-end
-
-do_grass_stuff(0, 6546)
-do_grass_stuff(1, 6546)
-do_grass_stuff(2, 6546)
-do_grass_stuff(3, 6546)

@@ -36,7 +36,7 @@ pmb_biomes.register_biome({
 
 local sch = pmb_sch.get_schematic_path
 
-pmb_biomes.add_boulders({this_biome}, 0.5)
+pmb_biomes.add_boulders({this_biome}, 0.5, 3)
 
 -- ORES
 
