@@ -45,7 +45,7 @@ local drops = {
                 items = {'pmb_flora:flax_seeds 1'},
             },
             {
-                items = {'pmb_flora:flax_seeds 2'},
+                items = {'pmb_flora:flax_seeds 1'},
                 rarity = 3
             },
         },

@@ -7,7 +7,7 @@ local alt_min = pmb_vars.overworld.alt_min
 local size = 10
 
 
-
+local biomes = {"grasslands", "oak_forest", "taiga_tall_dense"}
 local function do_flax_stuff(num, seed)
     minetest.register_decoration({
         -- name = "pmb_flora:flax_"..num,
@@ -15,14 +15,14 @@ local function do_flax_stuff(num, seed)
         place_on = {"group:soil"}, -- only on grasslike nodes
         sidelen = 2,
         noise_params = {
-            offset = -1.6 - num*0.02,
-            scale = 1.8,
+            offset = -4.6 - num*0.04,
+            scale = 8.8,
             spread = {x = size, y = size, z = size},
             seed = seed,
             octaves = 3,
             persist = 0.1
         },
-        biomes = {"grasslands", "grasslands_valley"},
+        biomes = biomes,
         y_max = alt_max,
         y_min = sealevel + 1,
         decoration = "pmb_flora:flax_"..num,
@@ -42,17 +42,17 @@ local function do_grass_stuff(num, seed)
     minetest.register_decoration({
         -- name = "pmb_flora:grass_"..num.."_for_flax",
         deco_type = "simple",
-        place_on = {"group:solid"}, -- only on grasslike nodes
+        place_on = {"group:soil"}, -- only on grasslike nodes
         sidelen = 2,
         noise_params = {
-            offset = -1.35,
-            scale = 1.8,
+            offset = -4.35,
+            scale = 8.8,
             spread = {x = size, y = size, z = size},
             seed = seed,
             octaves = 2,
             persist = 0.2
         },
-        biomes = {"grasslands", "grasslands_valley"},
+        biomes = biomes,
         y_max = alt_max,
         y_min = sealevel + 1,
         decoration = "pmb_flora:grass_"..num,
