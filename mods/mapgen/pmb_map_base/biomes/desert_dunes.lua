@@ -1,7 +1,7 @@
 
 local sealevel = pmb_vars.overworld.sea_level
-local alt_max = pmb_vars.overworld.alt_max
-local alt_min = pmb_vars.overworld.alt_min
+local alt_max = pmb_vars.overworld.sea_level + 40
+local alt_min = pmb_vars.overworld.sea_level + 1
 
 -------------------------------
 ------------ BIOME ------------
@@ -24,8 +24,8 @@ pmb_biomes.register_biome({
     node_riverbed = "pmb_soil:sand",
     depth_riverbed = 3,
 
-    y_max = sealevel + 40,
-    y_min = sealevel + 1,
+    y_max = alt_max,
+    y_min = alt_min,
     y_min_ocean = sealevel - 80,
     vertical_blend = 1,
 
