@@ -27,7 +27,7 @@ function pmb_biomes.register_biome(biome, groups)
         biome.y_min = biome.y_min_ocean
         biome.name = biome.name.."_OCEAN"
         biome.node_top = biome.node_riverbed
-        biome.vertical_blend = biome.ocean_vertical_blend or 3
+        biome.vertical_blend = biome.ocean_vertical_blend or 0
         pmb_biomes.register_biome(biome, groups)
     end
 end
