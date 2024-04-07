@@ -37,6 +37,7 @@ dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "manual_wield_image.lu
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "item_use.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "formspec_actions.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "try_rightclick.lua")
+dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "find_biome.lua")
 
 -- nodes
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "air_lights.lua")
