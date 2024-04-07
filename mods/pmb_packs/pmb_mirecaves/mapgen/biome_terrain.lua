@@ -29,7 +29,7 @@ local npt = {
     persistence = 0.2
 }
 
-------------------- make canyons
+------------------- MASK for canyons using w.temp_node
 -- USE WORKNODE
 minetest.register_ore({
     ore_type	= "stratum",
@@ -42,24 +42,36 @@ minetest.register_ore({
     biomes = {this_biome},
 })
 
+-- put stone as a border near liquids
 npt.offset = npt.offset * 2
+-- leave top as topsoil
+minetest.register_ore({
+    ore_type	= "stratum",
+    ore		    = w.topsoil2,
+    wherein		= {"group:liquid"},
+    y_min = sealevel,
+    y_max = sealevel,
+    noise_params = np,
+    np_stratum_thickness = npt,
+    biomes = {this_biome},
+})
 minetest.register_ore({
     ore_type	= "stratum",
     ore		    = "pmb_mirecaves:stone",
-    wherein		= {"group:liquid"},
+    wherein		= {"group:liquid", w.topsoil2},
     y_min = sealevel - 20,
-    y_max = sealevel + 40,
+    y_max = sealevel-1,
     noise_params = np,
     np_stratum_thickness = npt,
     biomes = {this_biome},
 })
 
--- steps in canyons
+-- MASK for DEEPER steps in canyons using w.temp_node2
 npt.offset = 0
 npt.scale = 100
 minetest.register_ore({
     ore_type	= "stratum",
-    ore		    = w.temp_node,
+    ore		    = w.temp_node2,
     wherein		= {"group:solid", "group:liquid", w.topsoil2},
     y_min = sealevel - 10 - 10,
     y_max = sealevel + 10,
@@ -71,18 +83,19 @@ minetest.register_ore({
 
 
 -- ACTUALLY MAKE CANYONS BY REPLACING WORKNODE
-size = 10
+-- FIRST, do the mid level
+size = 30
 np = {
-    offset = sealevel-10,
-    scale = 8,
+    offset = sealevel + 2 + 10,
+    scale = 1,
     spread = {x = size, y = size, z = size},
     seed = 11234,
     octaves = 2,
 }
 npt = {
     offset = 40,
-    scale = 10,
-    spread = {x = 10, y = 10, z = 10},
+    scale = 3,
+    spread = {x = 30, y = 30, z = 30},
     seed = 8753434,
     octaves = 2,
     persistence = 0.2
@@ -112,6 +125,32 @@ minetest.register_ore({
 })
 
 
+
+-- NOW CLEAR DEEP LEVEL
+np.offset = np.offset - 10 +1
+minetest.register_ore({
+    ore_type	= "stratum",
+    ore		    = "air",
+    wherein		= {w.temp_node2},
+    y_min = sealevel - 50,
+    y_max = sealevel + 50,
+    noise_params = np,
+    np_stratum_thickness = npt,
+    biomes = {this_biome},
+})
+
+-- SOILS for deep level
+np.offset = np.offset-1
+minetest.register_ore({
+    ore_type	= "stratum",
+    ore		    = w.topsoil2,
+    wherein		= {w.temp_node2},
+    y_min = sealevel - 50,
+    y_max = sealevel + 50,
+    noise_params = np,
+    np_stratum_thickness = npt,
+    biomes = {this_biome},
+})
 
 
 ------------------- MESAs

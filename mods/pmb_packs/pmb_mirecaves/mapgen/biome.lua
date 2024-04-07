@@ -14,7 +14,7 @@ local this_biome = 'mirecaves'
 pmb_biomes.register_biome({
     name = this_biome,
 
-    node_top = 'pmb_mirecaves:topsoil2',
+    node_top = pmb_mirecaves.worknodes.topsoil2,
     depth_top = 1,
 
     node_filler = 'pmb_mirecaves:stone',
@@ -41,7 +41,7 @@ if minetest.get_modpath("pmb_weather") then
         "light_rain",
         "heavy_rain",
     }, false)
-    minetest.log("adding weathers")
+    -- minetest.log("adding weathers")
 end
 
 --|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
