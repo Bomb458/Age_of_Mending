@@ -42,83 +42,83 @@ local sch = pmb_sch.get_schematic_path
 local size = 100
 -- GRASS VAR 4
 minetest.register_ore({
-        ore_type	= "stratum",
-        ore		    = "pmb_soil:grass_variant_4",
-        wherein		= {"group:topsoil"},
-        y_min = sealevel-20,
-        y_max = sealevel+200,
-        clust_scarcity    = 1,
-        noise_params        = {
-                offset = sealevel+10,
-                scale = 200,
-                spread = {x = size, y = size, z = size},
-                seed = 354387,
-                octaves = 4,
-                lacunarity = 3,
-        },
-        np_stratum_thickness = {
-                offset = 20,
-                scale = 240,
-                spread = {x = 100, y = 100, z = 100},
-                seed = 89567864,
-                octaves = 4,
-                lacunarity = 3,
-                persistence = 0.2
-        },
-        stratum_thickness = 20,
-        biomes = {this_biome},
+    ore_type	= "stratum",
+    ore		    = "pmb_soil:grass_variant_4",
+    wherein		= {"group:topsoil"},
+    y_min = sealevel-20,
+    y_max = sealevel+200,
+    clust_scarcity    = 1,
+    noise_params        = {
+        offset = sealevel+10,
+        scale = 200,
+        spread = {x = size, y = size, z = size},
+        seed = 354387,
+        octaves = 4,
+        lacunarity = 3,
+    },
+    np_stratum_thickness = {
+        offset = 20,
+        scale = 240,
+        spread = {x = 100, y = 100, z = 100},
+        seed = 89567864,
+        octaves = 4,
+        lacunarity = 3,
+        persistence = 0.2
+    },
+    stratum_thickness = 20,
+    biomes = {this_biome},
 })
 
 size = 30
 minetest.register_ore({
-        ore_type	= "stratum",
-        ore		    = "pmb_soil:forest_grass_1",
-        wherein		= {"group:topsoil"},
-        y_min = sealevel-20,
-        y_max = sealevel+200,
-        clust_scarcity    = 1,
-        noise_params        = {
-                offset = sealevel+10,
-                scale = 200,
-                spread = {x = size, y = size, z = size},
-                seed = 5643,
-                octaves = 2,
-        },
-        np_stratum_thickness = {
-                offset = 50,
-                scale = 240,
-                spread = {x = 20, y = 20, z = 20},
-                seed = 900786,
-                octaves = 4,
-                persistence = 0.2
-        },
-        stratum_thickness = 20,
-        biomes = {this_biome},
+    ore_type	= "stratum",
+    ore		    = "pmb_soil:forest_grass_1",
+    wherein		= {"group:topsoil"},
+    y_min = sealevel-20,
+    y_max = sealevel+200,
+    clust_scarcity    = 1,
+    noise_params        = {
+        offset = sealevel+10,
+        scale = 200,
+        spread = {x = size, y = size, z = size},
+        seed = 5643,
+        octaves = 2,
+    },
+    np_stratum_thickness = {
+        offset = 50,
+        scale = 240,
+        spread = {x = 20, y = 20, z = 20},
+        seed = 900786,
+        octaves = 4,
+        persistence = 0.2
+    },
+    stratum_thickness = 20,
+    biomes = {this_biome},
 })
 minetest.register_ore({
-        ore_type	= "stratum",
-        ore		    = "pmb_soil:forest_grass_2",
-        wherein		= {"pmb_soil:forest_grass_1"},
-        y_min = sealevel-20,
-        y_max = sealevel+200,
-        clust_scarcity    = 1,
-        noise_params        = {
-                offset = sealevel+10,
-                scale = 200,
-                spread = {x = size, y = size, z = size},
-                seed = 5643,
-                octaves = 2,
-        },
-        np_stratum_thickness = {
-                offset = 0,
-                scale = 190,
-                spread = {x = 20, y = 20, z = 20},
-                seed = 900786,
-                octaves = 5,
-                persistence = 0.2
-        },
-        stratum_thickness = 20,
-        biomes = {this_biome},
+    ore_type	= "stratum",
+    ore		    = "pmb_soil:forest_grass_2",
+    wherein		= {"pmb_soil:forest_grass_1"},
+    y_min = sealevel-20,
+    y_max = sealevel+200,
+    clust_scarcity    = 1,
+    noise_params        = {
+        offset = sealevel+10,
+        scale = 200,
+        spread = {x = size, y = size, z = size},
+        seed = 5643,
+        octaves = 2,
+    },
+    np_stratum_thickness = {
+        offset = 0,
+        scale = 190,
+        spread = {x = 20, y = 20, z = 20},
+        seed = 900786,
+        octaves = 5,
+        persistence = 0.2
+    },
+    stratum_thickness = 20,
+    biomes = {this_biome},
 })
 
 
@@ -137,13 +137,13 @@ minetest.register_decoration({
     place_on = {"pmb_soil:forest_grass_2"},
     sidelen = 80,
     noise_params = {
-            offset = 0.01,
-            scale = 0.0035,
-            spread = {x = 50, y = 50, z = 50},
-            seed = 354,
-            octaves = 3,
-            persistence = 0.7,
-            lacunarity = 2.0,
+        offset = 0.01,
+        scale = 0.0035,
+        spread = {x = 50, y = 50, z = 50},
+        seed = 354,
+        octaves = 3,
+        persistence = 0.7,
+        lacunarity = 2.0,
     },
     biomes = {this_biome},
     y_max = alt_max,
@@ -158,13 +158,13 @@ minetest.register_decoration({
     place_on = {"pmb_soil:forest_grass_2"},
     sidelen = 80,
     noise_params = {
-            offset = 0.01,
-            scale = 0.0035,
-            spread = {x = 50, y = 50, z = 50},
-            seed = 234,
-            octaves = 3,
-            persistence = 0.7,
-            lacunarity = 2.0,
+        offset = 0.01,
+        scale = 0.0035,
+        spread = {x = 50, y = 50, z = 50},
+        seed = 234,
+        octaves = 3,
+        persistence = 0.7,
+        lacunarity = 2.0,
     },
     biomes = {this_biome},
     y_max = alt_max,
@@ -217,20 +217,20 @@ end
 
 local function do_grasses(num, seed)
     minetest.register_decoration({
-            deco_type = "simple",
-            place_on = {"pmb_soil:dirt_with_grass"},
-            noise_params = {
-                    offset = -0.11,
-                    scale = 0.19,
-                    spread = {x = 20, y = 20, z = 20},
-                    seed = seed,
-                    octaves = 1,
-                    persist = 1.2
-            },
-            biomes = {this_biome},
-            y_max = alt_max,
-            y_min = sealevel,
-            decoration = num,
+        deco_type = "simple",
+        place_on = {"pmb_soil:dirt_with_grass"},
+        noise_params = {
+            offset = -0.11,
+            scale = 0.19,
+            spread = {x = 20, y = 20, z = 20},
+            seed = seed,
+            octaves = 1,
+            persist = 1.2
+        },
+        biomes = {this_biome},
+        y_max = alt_max,
+        y_min = sealevel,
+        decoration = num,
     })
 end
 
@@ -250,12 +250,12 @@ minetest.register_decoration({
     deco_type = "simple",
     place_on = {"pmb_soil:dirt_with_grass"},
     noise_params = {
-            offset = -0.49,
-            scale = 0.53,
-            spread = {x = 2, y = 2, z = 2},
-            seed = 9087,
-            octaves = 1,
-            persist = 1.2
+        offset = -0.49,
+        scale = 0.53,
+        spread = {x = 2, y = 2, z = 2},
+        seed = 9087,
+        octaves = 1,
+        persist = 1.2
     },
     biomes = {this_biome},
     y_max = alt_max,
@@ -263,20 +263,20 @@ minetest.register_decoration({
     decoration = "pmb_flora:potato_2",
 })
 minetest.register_decoration({
-        deco_type = "simple",
-        place_on = {"pmb_soil:dirt_with_grass"},
-        noise_params = {
-                offset = -0.49,
-                scale = 0.53,
-                spread = {x = 2, y = 2, z = 2},
-                seed = 9087,
-                octaves = 1,
-                persist = 1.2
-        },
-        biomes = {this_biome},
-        y_max = alt_max,
-        y_min = sealevel,
-        decoration = "pmb_flora:potato_3",
+    deco_type = "simple",
+    place_on = {"pmb_soil:dirt_with_grass"},
+    noise_params = {
+        offset = -0.49,
+        scale = 0.53,
+        spread = {x = 2, y = 2, z = 2},
+        seed = 9087,
+        octaves = 1,
+        persist = 1.2
+    },
+    biomes = {this_biome},
+    y_max = alt_max,
+    y_min = sealevel,
+    decoration = "pmb_flora:potato_3",
 })
 
 
