@@ -6,7 +6,7 @@ local uses
 
 local enable_durability = minetest.settings:get("aom_tool_durability") == true
 
-uses = 2048
+uses = 2048*2
 minetest.register_tool("pmb_underworld:mythril_hammer", {
     description = S("Mythril Hammer"),
     _tt_color = 2,

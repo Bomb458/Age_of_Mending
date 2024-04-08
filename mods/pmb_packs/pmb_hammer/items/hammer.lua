@@ -6,7 +6,7 @@ local uses
 
 local enable_durability = minetest.settings:get("aom_tool_durability") == true
 
-uses = 256
+uses = 1024
 minetest.register_tool("pmb_hammer:iron_hammer", {
     description = S("Iron Hammer"),
     inventory_image = "pmb_hammer_iron_hammer.png",
