@@ -4,6 +4,8 @@ local S = minetest.get_translator(mod_name)
 
 local uses
 
+local enable_durability = minetest.settings:get("aom_tool_durability") == true
+
 uses = 256
 minetest.register_tool("pmb_hammer:iron_hammer", {
     description = S("Iron Hammer"),
@@ -17,19 +19,19 @@ minetest.register_tool("pmb_hammer:iron_hammer", {
         groupcaps = {
             cracky = {
                 maxlevel = 3,
-                uses = uses,
+                uses = ((not enable_durability) and 0) or uses,
             },
             crumbly = {
                 maxlevel = 3,
-                uses = uses,
+                uses = ((not enable_durability) and 0) or uses,
             },
             choppy = {
                 maxlevel = 3,
-                uses = uses,
+                uses = ((not enable_durability) and 0) or uses,
             },
             snappy = {
                 maxlevel = 3,
-                uses = uses,
+                uses = ((not enable_durability) and 0) or uses,
             },
         },
         damage_groups = {

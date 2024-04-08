@@ -4,6 +4,8 @@ local S = minetest.get_translator(mod_name)
 
 local uses
 
+local enable_durability = minetest.settings:get("aom_tool_durability") == true
+
 uses = 2048
 minetest.register_tool("pmb_underworld:mythril_hammer", {
     description = S("Mythril Hammer"),
@@ -18,23 +20,23 @@ minetest.register_tool("pmb_underworld:mythril_hammer", {
         groupcaps = {
             cracky = {
                 maxlevel = 5,
-                uses = uses,
+                uses = ((not enable_durability) and 0) or uses,
             },
             crumbly = {
                 maxlevel = 3,
-                uses = uses,
+                uses = ((not enable_durability) and 0) or uses,
             },
             choppy = {
                 maxlevel = 3,
-                uses = uses,
+                uses = ((not enable_durability) and 0) or uses,
             },
             snappy = {
                 maxlevel = 3,
-                uses = uses,
+                uses = ((not enable_durability) and 0) or uses,
             },
             magicky = {
                 maxlevel = 2,
-                uses = uses,
+                uses = ((not enable_durability) and 0) or uses,
             },
         },
         damage_groups = {

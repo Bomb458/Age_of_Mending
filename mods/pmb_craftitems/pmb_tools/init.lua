@@ -8,6 +8,8 @@ local S = minetest.get_translator(mod_name)
 -----------------------STONE-----------------------
 ---------------------------------------------------
 
+local enable_durability = minetest.settings:get("aom_tool_durability") == true
+
 minetest.register_tool("pmb_tools:stone_pickaxe", {
     description = S("Stone Pickaxe"),
     _tt_uses = 64,
@@ -18,22 +20,22 @@ minetest.register_tool("pmb_tools:stone_pickaxe", {
             cracky = {
                 max_drop_level = 3,
                 times = { 0.5, 0.7, 1 },
-                uses = 128,
+                uses = ((not enable_durability) and 0) or 128,
             },
             choppy = {
                 max_drop_level = 3,
                 times = { 0.3 },
-                uses = 128,
+                uses = ((not enable_durability) and 0) or 128,
             },
             snappy = {
                 max_drop_level = 3,
                 times = { 0.3 },
-                uses = 0,
+                uses = ((not enable_durability) and 0) or 0,
             },
             crumbly = {
                 max_drop_level = 3,
                 times = { 0.225 },
-                uses = 128,
+                uses = ((not enable_durability) and 0) or 128,
             },
         },
         damage_groups = {
@@ -53,12 +55,12 @@ minetest.register_tool("pmb_tools:stone_axe", {
             choppy = {
                 max_drop_level = 3,
                 times = { 8 },
-                uses = 64,
+                uses = ((not enable_durability) and 0) or 64,
             },
             snappy = {
                 max_drop_level = 3,
                 times = { 0.25 },
-                uses = 0,
+                uses = ((not enable_durability) and 0) or 0,
             },
         },
         damage_groups = {
@@ -84,22 +86,22 @@ minetest.register_tool("pmb_tools:iron_pickaxe", {
             cracky = {
                 max_drop_level = 3,
                 times = { 0.25, 0.5, 1 },
-                uses = 600,
+                uses = ((not enable_durability) and 0) or 600,
             },
             choppy = {
                 max_drop_level = 3,
                 times = { 0.3 },
-                uses = 600,
+                uses = ((not enable_durability) and 0) or 600,
             },
             snappy = {
                 max_drop_level = 3,
                 times = { 0.3 },
-                uses = 0,
+                uses = ((not enable_durability) and 0) or 0,
             },
             crumbly = {
                 max_drop_level = 3,
                 times = { 0.2 },
-                uses = 600,
+                uses = ((not enable_durability) and 0) or 600,
             },
         },
         damage_groups = {
@@ -120,12 +122,12 @@ minetest.register_tool("pmb_tools:iron_axe", {
             choppy = {
                 max_drop_level = 3,
                 times = { 6 },
-                uses = 600,
+                uses = ((not enable_durability) and 0) or 600,
             },
             snappy = {
                 max_drop_level = 3,
                 times = { 0.15 },
-                uses = 0,
+                uses = ((not enable_durability) and 0) or 0,
             },
         },
         damage_groups = {
@@ -151,22 +153,22 @@ minetest.register_tool("pmb_tools:bronze_pickaxe", {
             cracky = {
                 max_drop_level = 3,
                 times = { 0.3, 0.5, 1 },
-                uses = 400,
+                uses = ((not enable_durability) and 0) or 400,
             },
             choppy = {
                 max_drop_level = 3,
                 times = { 0.3 },
-                uses = 400,
+                uses = ((not enable_durability) and 0) or 400,
             },
             snappy = {
                 max_drop_level = 3,
                 times = { 0.3 },
-                uses = 0,
+                uses = ((not enable_durability) and 0) or 0,
             },
             crumbly = {
                 max_drop_level = 3,
                 times = { 0.2 },
-                uses = 400,
+                uses = ((not enable_durability) and 0) or 400,
             },
         },
         damage_groups = {
@@ -187,12 +189,12 @@ minetest.register_tool("pmb_tools:bronze_axe", {
             choppy = {
                 max_drop_level = 3,
                 times = { 6 },
-                uses = 128,
+                uses = ((not enable_durability) and 0) or 128,
             },
             snappy = {
                 max_drop_level = 3,
                 times = { 0.15 },
-                uses = 0,
+                uses = ((not enable_durability) and 0) or 0,
             },
         },
         damage_groups = {
@@ -218,27 +220,27 @@ minetest.register_tool("pmb_tools:diamond_pickaxe", {
             magicky = {
                 max_drop_level = 1,
                 times = { 0.3, 0.5, 4, },
-                uses = 5000,
+                uses = ((not enable_durability) and 0) or 5000,
             },
             cracky = {
                 max_drop_level = 3,
                 times = { 0.2, 0.25, 1, 2 },
-                uses = 5000,
+                uses = ((not enable_durability) and 0) or 5000,
             },
             choppy = {
                 max_drop_level = 3,
                 times = { 0.1 },
-                uses = 5000,
+                uses = ((not enable_durability) and 0) or 5000,
             },
             snappy = {
                 max_drop_level = 3,
                 times = { 0.1 },
-                uses = 0,
+                uses = ((not enable_durability) and 0) or 0,
             },
             crumbly = {
                 max_drop_level = 3,
                 times = { 0.1 },
-                uses = 5000,
+                uses = ((not enable_durability) and 0) or 5000,
             },
         },
         damage_groups = {
@@ -259,12 +261,12 @@ minetest.register_tool("pmb_tools:diamond_axe", {
             choppy = {
                 max_drop_level = 3,
                 times = { 3, 1.5, 1.5 },
-                uses = 1024,
+                uses = ((not enable_durability) and 0) or 1024,
             },
             snappy = {
                 max_drop_level = 3,
                 times = { 0.1 },
-                uses = 0,
+                uses = ((not enable_durability) and 0) or 0,
             },
         },
         damage_groups = {

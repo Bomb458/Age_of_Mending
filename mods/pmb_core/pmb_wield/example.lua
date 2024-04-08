@@ -52,7 +52,7 @@ minetest.register_tool("pmb_wield:test", {
             choppy = {
                 max_drop_level = 3,
                 times = { 8 },
-                uses = 64,
+                uses = 0,
             },
             snappy = {
                 max_drop_level = 3,
