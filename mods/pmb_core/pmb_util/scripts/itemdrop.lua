@@ -27,11 +27,18 @@ local function drop(pos, items)
     for _, item in ipairs(items) do
         pos = vector.offset(
             pos,
-            math.random()-0.5,
-            math.random()-0.5,
-            math.random()-0.5
+            (math.random()*2-1)*0.2,
+            (math.random()*2-1)*0.2,
+            (math.random()*2-1)*0.2
         )
-        minetest.add_item(pos, item)
+        local obj = minetest.add_item(pos, item)
+        if obj then
+            obj:set_velocity(vector.new(
+                (math.random()*2-1),
+                (math.random()*2-1),
+                (math.random()*2-1)
+            ))
+        end
     end
 end
 
