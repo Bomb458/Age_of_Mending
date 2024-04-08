@@ -1,0 +1,10 @@
+
+Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
+License: CC0 <https://creativecommons.org/public-domain/cc0/>
+aom_explosives_lighter.0.ogg
+aom_explosives_lighter.1.ogg
+aom_explosives_lighter.2.ogg
+
+aom_explosives_fuse.0.ogg
+    by j1987 -- https://freesound.org/s/140715/ -- License: Creative Commons 0
+
