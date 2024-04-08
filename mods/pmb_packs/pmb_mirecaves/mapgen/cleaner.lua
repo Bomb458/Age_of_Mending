@@ -49,5 +49,5 @@ minetest.register_ore({
     wherein        = {n.topsoil2},
     y_min = alt_min,
     y_max = alt_max,
-    biomes = {},
+    biomes = pmb_mirecaves.biome_list,
 })

@@ -27,8 +27,8 @@ pmb_biomes.register_biome({
 
     vertical_blend = 1,
 
-    heat_point = 73,
-    humidity_point = 69,
+    heat_point = 83,
+    humidity_point = 51,
 }, {"forest", "ash", "overworld", "mushrooms_dense", "grass"})
 
 -------------------------------

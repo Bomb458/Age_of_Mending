@@ -26,8 +26,8 @@ pmb_biomes.register_biome({
     y_min_ocean = sealevel - 80,
     vertical_blend = 1,
 
-    heat_point = 46,
-    humidity_point = 34,
+    heat_point = 49,
+    humidity_point = 46,
 }, {"field", "overworld", "clearing", "flowers", "grass"})
 
 -------------------------------
