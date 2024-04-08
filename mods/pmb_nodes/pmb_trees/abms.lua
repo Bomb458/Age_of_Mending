@@ -8,7 +8,7 @@ local function is_air_above(pos, limit)
         v = vector.offset(v, 0, 1, 0)
         local node = minetest.get_node(v)
         local def = minetest.registered_nodes[node.name]
-        if (not def) or def.buildable_to then
+        if (not def) or not def.buildable_to then
             return false
         end
     end
