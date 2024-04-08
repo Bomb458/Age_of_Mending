@@ -94,7 +94,9 @@ minetest.register_chatcommand("biomelistoutput", {
         str = str .. "]"
         local filepath = minetest.get_worldpath().."/debugoutput.txt"
         local file = io.open(filepath, "w")
-        file:write(str)
+        if file then
+            file:write(str)
+        end
     end,
 })
 
