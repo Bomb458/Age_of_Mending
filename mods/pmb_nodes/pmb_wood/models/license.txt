@@ -1,0 +1,5 @@
+
+Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
+License: CC0 <https://creativecommons.org/public-domain/cc0/>
+pmb_meshleaves_2poly.b3d
+pmb_meshleaves_3poly.b3d
