@@ -2,11 +2,19 @@ local mod_name = minetest.get_current_modname()
 local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
+
+local function ends_in(input, ending)
+  if string.sub(input, string.len(input) - (string.len(ending)-1), string.len(input)) == ending then
+    return true
+  end
+  return false
+end
+
 local function test_for_break_me(pos, cause, user, count, payload)
   -- if not can_tree_fell then return false end
   if cause == "treefeller" and payload and payload.start_pos then
-    local cpos = vector.new(pos.x,payload.start_pos.y,pos.z)
-    if vector.distance(cpos, payload.start_pos) < 4.4 then
+    local cpos = vector.new(pos.x, payload.start_pos.y, pos.z)
+    if pmb_util.math.dist2(cpos, payload.start_pos) < (6.4)^2 then
       local node = minetest.get_node(pos)
       local drops = minetest.get_node_drops(node, payload.tool_name)
       minetest.set_node(pos, {name="air"})
@@ -19,6 +27,7 @@ local function test_for_break_me(pos, cause, user, count, payload)
         )
         minetest.add_item(p, stack)
       end
+      if ends_in(node.name, "_mesh_leaves") then return false end
       return payload
     end
   elseif cause == "treefeller_start" and minetest.is_player(user) then
@@ -138,7 +147,7 @@ local function leaf_decay(pos)
   if n then return false end
   n = minetest.find_node_near(pos, 3, {"group:leaf_decay"})
   if n and not minetest.get_node_timer(n):is_started() then
-    minetest.get_node_timer(n):start(math.random()*10 + 2)
+    minetest.get_node_timer(n):start(math.random(1,4))
   end
   minetest.dig_node(pos)
   return false
@@ -147,7 +156,7 @@ end
 function pmb_wood.leaves_on_update(pos, cause, user, count, payload)
   local nt = minetest.get_node_timer(pos)
   if nt:is_started() then return false end
-  nt:start(math.random()*10 + 2)
+  nt:start(math.random(1,2))
   return test_for_break_me(pos, cause, user, count, payload)
 end
 
@@ -249,8 +258,8 @@ end
 minetest.register_abm({
   nodenames = {"group:leaf_decay"},
   neighbors = {'air'},
-  interval = 40.0,
-  chance = 200,
+  interval = 20.0,
+  chance = 100,
   action = function(pos, node, active_object_count, active_object_count_wider)
     leaf_decay(pos)
   end
