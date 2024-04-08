@@ -23,7 +23,7 @@ if minetest.get_modpath("pmb_mob_spawn") then
             -- not near artificial light, not in sunlight unless it's nighttime
             if pmb_mob_spawn.has_light(pos, 0, 2, nil) then
                 if pmb_mob_spawn.has_light(pos, 0, 0, 0.5)
-                or not pmb_entity_api.has_mobs_in_radius(pos, 80, {"pmb_kelar:kelar"}, 0, 1) then
+                or pmb_entity_api.has_mobs_in_radius(pos, 40, {"pmb_kelar:kelar"}, 0, 1) then
                     return true
                 end
             end
@@ -52,7 +52,7 @@ if minetest.get_modpath("pmb_mob_spawn") then
             if minetest.get_item_group(minetest.get_node(vector.offset(pos, 0, -1, 0)).name, "lava_rock") == 0 then return false end
             if not pmb_mob_spawn.has_head_room(pos, 2) then return false end
             if pmb_mob_spawn.has_light(pos, 0, 7) then
-                if pmb_entity_api.has_mobs_in_radius(pos, 100, {"pmb_kelar:kelar_underworld"}, 0, 1) then
+                if pmb_entity_api.has_mobs_in_radius(pos, 40, {"pmb_kelar:kelar_underworld"}, 0, 1) then
                     return true
                 end
             end
