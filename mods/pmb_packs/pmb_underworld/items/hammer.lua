@@ -44,8 +44,9 @@ minetest.register_tool("pmb_underworld:mythril_hammer", {
         },
     },
     groups = { hammer = 3 },
-    on_use = pmb_hammer.get_paint_node_from_pointed,
-    on_place = pmb_hammer.paint_node,
+    on_place = pmb_hammer.get_paint_node_from_pointed,
+    on_use = pmb_hammer.paint_node,
+    on_step = pmb_hammer.paint_node_on_step,
 })
 if true then
     local m = "pmb_underworld:cortite_rod"

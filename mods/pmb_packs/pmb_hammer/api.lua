@@ -58,8 +58,30 @@ local function do_node_sound(pos, node)
     })
 end
 
+function pmb_hammer.get_pointed_thing(player, eyepos, liquids)
+    if not eyepos then eyepos = pmb_util.get_eyepos(player) end
+    local range = pmb_util.get_tool_range(player:get_wielded_item())
+    local ray = minetest.raycast(eyepos, vector.add(eyepos, vector.multiply(player:get_look_dir(), range)), false, (liquids == true))
+    for pointed_thing in ray do
+        if pointed_thing.type == "node" then
+            return pointed_thing
+        end
+    end
+    return
+end
+
+function pmb_hammer.paint_node_on_step(itemstack, player)
+    local ctrl = player:get_player_control()
+    if ctrl and ctrl.dig then
+        pmb_hammer.paint_node(itemstack, player)
+    end
+end
+
 function pmb_hammer.paint_node(itemstack, player, pointed_thing)
-    if (not pointed_thing) or (pointed_thing.type ~= "node") then return end
+    if (not pointed_thing) or (pointed_thing.type ~= "node") then
+        pointed_thing = pmb_hammer.get_pointed_thing(player, false)
+    end
+    if not pointed_thing then return end
     if not pl[player].node then return end
     -- make sure you have a stack
     local inv = player:get_inventory()
@@ -105,6 +127,6 @@ end
 
 function pmb_hammer.init_player(player, last_login)
     pl[player] = pmb_hammer.get_player_defaults()
-    pmb_hammer.set_paint_node(player, "pmb_soil:dirt")
+    pmb_hammer.set_paint_node(player, nil)
 end
 minetest.register_on_joinplayer(pmb_hammer.init_player)
