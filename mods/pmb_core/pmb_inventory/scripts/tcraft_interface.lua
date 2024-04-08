@@ -14,7 +14,7 @@ local recipe_spacing_x = 1.0 -- extra dist per column
 local scroll_per_formspec_unit = 11.626 -- magic number
 local scroll_per_index = (scroll_per_formspec_unit * recipe_spacing_y) / recipes_per_row
 
-minetest.register_globalstep(function(dtime)
+local on_globalstep = function(dtime)
     for i, player in ipairs(minetest.get_connected_players()) do
         if not pl[player] then pl[player] = {scroll = 0, stash = {}} end
         if pl[player].refresh_grace then
@@ -25,7 +25,8 @@ minetest.register_globalstep(function(dtime)
             pl[player].stash[k].time = methodstash.time - dtime
         end
     end
-end)
+end
+minetest.register_globalstep(on_globalstep)
 
 local function index_to_pos(c)
     return (c / recipes_per_row) * recipe_spacing_y

@@ -362,16 +362,6 @@ function pmb_entity_api.set_state(self, state)
     pmb_entity_api.set_my_animation(self, self._states[self._state].animation)
 end
 
-local _time = 0
-if true then
-    local t = 0
-    minetest.register_globalstep(function(dtime)
-        if t > 0 then t = t - dtime return end
-        t = 1
-        _time = 0
-    end)
-end
-
 function pmb_entity_api.mob_on_step(self, dtime, moveresult)
     local ss = os.clock()
     -- make sure all the timers are set

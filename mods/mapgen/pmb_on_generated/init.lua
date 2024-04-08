@@ -16,7 +16,7 @@ minetest.register_on_mods_loaded(function()
 end)
 
 local data = {}
-minetest.register_on_generated(function(minp, maxp, seed)
+local on_generated = function(minp, maxp, seed)
 	local vm, emin, emax = minetest.get_mapgen_object("voxelmanip")
 	local area = VoxelArea:new{MinEdge = emin, MaxEdge = emax}
 
@@ -39,4 +39,5 @@ minetest.register_on_generated(function(minp, maxp, seed)
     for i, callback in ipairs(after) do
         callback[1](callback[2])
     end
-end)
+end
+minetest.register_on_generated(on_generated)

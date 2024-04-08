@@ -232,7 +232,7 @@ minetest.register_abm({
 
 -- despawn mobs and recalculate mob cap manually for now until it can be made better
 local despawn_timer = 1
-minetest.register_globalstep(function(dtime)
+local on_globalstep = function(dtime)
     if not me.enabled then return false end
     despawn_timer = despawn_timer - dtime
     if despawn_timer < 0 then
@@ -244,5 +244,6 @@ minetest.register_globalstep(function(dtime)
         me.despawn_all()
         -- minetest.log(minetest.colorize("#f0f", me.cap.all.cur))
     end
-end)
+end
+minetest.register_globalstep(on_globalstep)
 

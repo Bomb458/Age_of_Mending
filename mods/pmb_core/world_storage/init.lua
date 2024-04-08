@@ -126,7 +126,7 @@ else
     end
 end
 
-minetest.register_globalstep(function(dtime)
+local on_globalstep = function(dtime)
     for d, val in pairs(world_storage.domain) do
         if world_storage.domain[d].time and world_storage.domain[d].time > 0 then
             world_storage.domain[d].time = world_storage.domain[d].time - dtime
@@ -136,7 +136,8 @@ minetest.register_globalstep(function(dtime)
             world_storage.save(d)
         end
     end
-end)
+end
+minetest.register_globalstep(on_globalstep)
 
 function world_storage.wget(setting_name)
     if not world_storage.domain._ws then return end

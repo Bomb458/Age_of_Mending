@@ -4,3 +4,4 @@ copy.sh
 *.xcf
 *~
 .*
+_ignore*

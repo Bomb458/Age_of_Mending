@@ -66,7 +66,7 @@ pmb_ambiance.register_ambience("pmb_crickets", {
     end,
 })
 
-minetest.register_globalstep(function(dtime)
+local on_globalstep = function(dtime)
     if true then return end -- disable for now
     for i, player in ipairs(minetest.get_connected_players()) do
     repeat
@@ -85,5 +85,6 @@ minetest.register_globalstep(function(dtime)
         end
     until true
     end
-end)
+end
+minetest.register_globalstep(on_globalstep)
 

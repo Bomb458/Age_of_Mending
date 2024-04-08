@@ -289,12 +289,12 @@ function pmb_combat.attack.blindly_attack_with_raycast(itemstack, attacker, dist
 end
 
 
-
-minetest.register_globalstep(function(dtime)
+local on_globalstep = function(dtime)
     for i, player in ipairs(minetest.get_connected_players()) do
         pmb_combat.attack.player_tick(player, dtime)
     end
-end)
+end
+minetest.register_globalstep(on_globalstep)
 
 
 

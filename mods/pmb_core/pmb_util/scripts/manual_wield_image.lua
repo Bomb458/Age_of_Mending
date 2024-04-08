@@ -44,7 +44,7 @@ end
 -- end)
 
 local t = 0
-minetest.register_globalstep(function(dtime)
+local on_globalstep = function(dtime)
     if t > 0 then t = t - dtime return else t = 1 end
 
     for i, player in ipairs(minetest.get_connected_players()) do
@@ -67,4 +67,5 @@ minetest.register_globalstep(function(dtime)
             })
         until true
     end
-end)
+end
+minetest.register_globalstep(on_globalstep)

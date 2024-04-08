@@ -36,7 +36,8 @@ minetest.register_on_player_receive_fields(function(player, formname, fields)
     end
 end)
 
-minetest.register_globalstep(function(dtime)
+-- PERFORMANCECHECK
+local on_globalstep = function(dtime)
     for player, def in pairs(pl) do
         def.time = def.time - dtime
         if def.time <= 0 then
@@ -48,7 +49,8 @@ minetest.register_globalstep(function(dtime)
             end
         end
     end
-end)
+end
+minetest.register_globalstep(on_globalstep)
 
 pmb_tcraft.register_craft({
     output = "pmb_items:wooden_bowl",

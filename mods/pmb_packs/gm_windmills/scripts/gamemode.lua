@@ -359,7 +359,7 @@ end
 local t = 1
 local game_time = 0
 local next_spawn = 3
-minetest.register_globalstep(function(dtime)
+local on_globalstep = function(dtime)
     if t > 0 then t = t - dtime return end t = 1
     if gm_windmills.gamestate ~= "waiting" and gm_windmills.until_next_state > 0 then
         gm_windmills.until_next_state = gm_windmills.until_next_state - 1
@@ -411,7 +411,8 @@ minetest.register_globalstep(function(dtime)
 
         clear_fallen()
     end
-end)
+end
+minetest.register_globalstep(on_globalstep)
 
 pmb_gamemodes.register_on_start_gamemode("gm_windmills", function(player)
     local name = player:get_player_name()

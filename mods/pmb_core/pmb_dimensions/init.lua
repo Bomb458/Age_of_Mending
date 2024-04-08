@@ -80,22 +80,23 @@ end
 
 
 local t = 1
-minetest.register_globalstep(function(dtime)
-    if t > 0 then t = t - dtime return end t = 1
+local on_globalstep = function(dtime)
+if t > 0 then t = t - dtime return end t = 1
 
-    for i, player in ipairs(minetest.get_connected_players()) do
-        if not pl[player] then pl[player] = {last_dimension="none"} end
-        local pos = player:get_pos()
-        if not pmb_dimensions.is_in(pl[player].last_dimension, pos) then
-            for dimensionname, def in pairs(pmb_dimensions.registered_dimensions) do
-                if dimensionname ~= pl[player].last_dimension
-                and pmb_dimensions.is_in(dimensionname, pos) then
-                    pmb_dimensions.on_leave_dimension(pl[player].last_dimension)
-                    pl[player].last_dimension = dimensionname
-                    pmb_dimensions.on_enter_dimension(dimensionname)
-                    return
-                end
+for i, player in ipairs(minetest.get_connected_players()) do
+    if not pl[player] then pl[player] = {last_dimension="none"} end
+    local pos = player:get_pos()
+    if not pmb_dimensions.is_in(pl[player].last_dimension, pos) then
+        for dimensionname, def in pairs(pmb_dimensions.registered_dimensions) do
+            if dimensionname ~= pl[player].last_dimension
+            and pmb_dimensions.is_in(dimensionname, pos) then
+                pmb_dimensions.on_leave_dimension(pl[player].last_dimension)
+                pl[player].last_dimension = dimensionname
+                pmb_dimensions.on_enter_dimension(dimensionname)
+                return
             end
         end
     end
-end)
+end
+end
+minetest.register_globalstep(on_globalstep)

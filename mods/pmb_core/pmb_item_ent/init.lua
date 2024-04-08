@@ -145,7 +145,7 @@ local function process_item_ent(self, player)
     self._set_magnet(self, player)
 end
 
-minetest.register_globalstep(function(dtime)
+local on_globalstep = function(dtime)
     for i, player in pairs(minetest.get_connected_players()) do
         if not pl[player] then pl[player] = {t=1} end
         if pl[player].t > 0 then
@@ -166,6 +166,7 @@ minetest.register_globalstep(function(dtime)
             end
         end
     end
-end)
+end
+minetest.register_globalstep(on_globalstep)
 
 

@@ -112,7 +112,7 @@ pmb_inventory.player.get_craft_menu = get_craft_menu
 
 local pl = {}
 local _t = 0.1
-minetest.register_globalstep(function(dtime)
+local on_globalstep = function(dtime)
     _t = _t - dtime
     if _t > 0 then return end
     _t = 0.2
@@ -134,7 +134,8 @@ minetest.register_globalstep(function(dtime)
             end
         until true
     end
-end)
+end
+minetest.register_globalstep(on_globalstep)
 
 minetest.register_on_joinplayer(function(player, last_login)
     -- fix tooltip backgrounds

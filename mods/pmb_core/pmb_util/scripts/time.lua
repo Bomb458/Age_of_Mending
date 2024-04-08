@@ -26,12 +26,13 @@ function pmb_util.time.set_time(time)
     minetest.set_timeofday(time)
 end
 
-minetest.register_globalstep(function(dtime)
+local on_globalstep = function(dtime)
     if pmb_util.time.force_time then
         minetest.set_timeofday(pmb_util.time.force_time)
         return
     end
-end)
+end
+minetest.register_globalstep(on_globalstep)
 
 minetest.unregister_chatcommand("time")
 minetest.register_chatcommand("time", {
