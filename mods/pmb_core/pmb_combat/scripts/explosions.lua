@@ -62,8 +62,8 @@ function pmb_combat.explosions.explode(pos, def)
     if def.no_terrain_damage then return end
 
     for z = minp.z, maxp.z, 1 do
-    for y = minp.y, maxp.y, 1 do
     for x = minp.x, maxp.x, 1 do
+    for y = maxp.y, minp.y, -1 do
     repeat
         local p = vector.new(x, y, z)
         local dist2 = (p.x-pos.x)^2 + (p.y-pos.y)^2 + (p.z-pos.z)^2
