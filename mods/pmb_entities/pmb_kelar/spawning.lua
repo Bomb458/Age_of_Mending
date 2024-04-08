@@ -23,7 +23,7 @@ if minetest.get_modpath("pmb_mob_spawn") then
             -- not near artificial light, not in sunlight unless it's nighttime
             if pmb_mob_spawn.has_light(pos, 0, 2, nil) then
                 if pmb_mob_spawn.has_light(pos, 0, 0, 0.5)
-                or pmb_entity_api.has_mobs_in_radius(pos, 80, {"pmb_kelar:kelar"}, 0, 1) then
+                or not pmb_entity_api.has_mobs_in_radius(pos, 80, {"pmb_kelar:kelar"}, 0, 1) then
                     return true
                 end
             end
