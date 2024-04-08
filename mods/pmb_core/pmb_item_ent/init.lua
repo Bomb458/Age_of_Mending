@@ -5,7 +5,7 @@ pmb_item_ent = {}
 
 pmb_item_ent.magnet_radius = 3
 pmb_item_ent.magnet_speed = 8
-pmb_item_ent.grace_period = 2
+pmb_item_ent.grace_period = 0.5
 pmb_item_ent.key = "sneak"
 
 local function get_eyepos(player, y)
