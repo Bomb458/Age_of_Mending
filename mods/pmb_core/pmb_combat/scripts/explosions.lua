@@ -27,6 +27,22 @@ local function hit_object(pos, obj, def, range)
     }, vector.direction(pos, p))
 end
 
+local function can_dig_node(groupcaps, node)
+    local can_drop = true
+    for group, def in pairs(groupcaps or {}) do
+        local gval = minetest.get_item_group(node.name, group)
+        if gval > 0 then
+            can_drop = false
+            if ((not def.max_drop_level)
+            or (def.max_drop_level and def.max_drop_level >= gval)) then
+                can_drop = true
+                break
+            end
+        end
+    end
+    return can_drop
+end
+
 function pmb_combat.explosions.explode(pos, def)
     def.radius = def.radius or 3
     local particles = def.particles
@@ -50,20 +66,21 @@ function pmb_combat.explosions.explode(pos, def)
     for x = minp.x, maxp.x, 1 do
     repeat
         local p = vector.new(x, y, z)
-        local dist = vector.distance(p, pos)
+        local dist2 = (p.x-pos.x)^2 + (p.y-pos.y)^2 + (p.z-pos.z)^2
 
         -- minetest.dig_node will not work if it's exactly 0 or something idk #no-bugs
         if p.x == 0 then p.x = 0.001 end
         if p.y == 0 then p.y = 0.001 end
         if p.z == 0 then p.z = 0.001 end
 
-        if dist > def.radius then break end
+        if (not def.cubic_radius) and (dist2 > def.radius^2) then break end
 
         local node = minetest.get_node(p)
         if node.name == "air" then break end
+        if def.groupcaps and not can_dig_node(def.groupcaps, node) then break end
 
         local igroup = minetest.get_item_group(node.name, "blast_resistance")
-        if (igroup > def.radius - dist) or (igroup == -1) then break end
+        if (igroup > 0) and (igroup^2 > def.radius^2 - dist2) or (igroup == -1) then break end
 
         local ndef = minetest.registered_nodes[node.name] or {}
         if ndef._pmb_on_explode then
