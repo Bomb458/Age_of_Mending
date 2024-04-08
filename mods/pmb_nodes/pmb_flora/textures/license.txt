@@ -42,6 +42,9 @@ pmb_pumpkin_plant_dead.png
 pmb_pumpkin_seed.png
 pmb_pumpkin_side.png
 pmb_pumpkin_top.png
+pmb_rush_grass_0.png
+pmb_rush_grass_1.png
+pmb_rush_grass_2.png
 pmb_warpberry.png
 pmb_warpberry_bush.png
 pmb_warpberry_bush_fruit.png
