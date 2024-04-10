@@ -12,8 +12,9 @@ pmb_util.register_wield_use_delay("pmb_food:wooden_bowl_mushroom_soup", {
     sound = pmb_food.sound.gulp({gain=0.2}),
     sound_per_sec = 2,
     on_use = pmb_food.eat({
-        ["regeneration_3"] = 3*4+1,
-        ["regeneration_8"] = 8*4+1,
+        ["regeneration_1"] = 4,
+        ["regeneration_3"] = 3*8+1,
+        ["regeneration_8"] = 4*8+1,
     }, "pmb_items:wooden_bowl", pmb_food.sound.gulp())
 })
 
@@ -56,8 +57,8 @@ pmb_util.register_wield_use_delay("pmb_food:wooden_bowl_pumpkin_soup", {
     sound = pmb_food.sound.gulp({gain=0.8}),
     sound_per_sec = 2,
     on_use = pmb_food.eat({
-        ["regeneration_3"] = 3*4+1,
-        ["regeneration_8"] = 8*4+1,
+        ["regeneration_3"] = 3*8+1,
+        ["regeneration_8"] = 4*8+1,
     }, "pmb_items:wooden_bowl", pmb_food.sound.gulp())
 })
 pmb_tcraft.register_craft({

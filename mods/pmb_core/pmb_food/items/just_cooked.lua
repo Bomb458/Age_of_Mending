@@ -17,6 +17,7 @@ pmb_util.register_wield_use_delay("pmb_food:baked_potato", {
     },
     sound_per_sec = 2,
     on_use = pmb_food.eat({
+        ["regeneration_1"] = 2,
         ["regeneration_3"] = 3*2+1,
         ["regeneration_8"] = 8*4+1,
     })
@@ -81,6 +82,7 @@ pmb_util.register_wield_use_delay("pmb_food:cooked_animal_meat", {
     },
     sound_per_sec = 2,
     on_use = pmb_food.eat({
+        ["regeneration_1"] = 4,
         ["regeneration_3"] = 3*4+1,
         ["regeneration_8"] = 8*4+1,
       })

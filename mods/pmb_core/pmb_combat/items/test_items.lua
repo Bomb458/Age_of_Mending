@@ -11,10 +11,10 @@ minetest.register_tool("pmb_combat:test_sword", {
     _pmb_combat_get_attack = function(itemstack)
         return {
             base_damage = {
-                cut = 5,
-                blunt = 2,
+                cut = 8,
+                blunt = 3,
             },
-            max_base_damage = 5,
+            max_base_damage = 8,
             knockback_mult = 4,
         }
     end,
@@ -101,7 +101,7 @@ minetest.register_tool("pmb_combat:test_sword", {
         minetest.log("custom cooldown complete.")
     end,
 
-    _windup = 0.5,
+    _windup = 0.2,
     _cooldown = 0.0,
 
     tool_capabilities = {
