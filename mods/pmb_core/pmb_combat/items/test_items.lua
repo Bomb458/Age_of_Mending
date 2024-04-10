@@ -21,6 +21,11 @@ minetest.register_tool("pmb_combat:test_sword", {
     _on_attack_sent = function(stack, attacker, atk)
         atk.multiplier.cut = (atk.multiplier.cut or 1) * 1.2
         minetest.log("sword used, sent attack and added mults")
+        minetest.sound_play(("pmb_combat_metal_hit"), {
+            gain = 0.3,
+            object = player,
+            max_hear_distance = 30,
+        })
         return atk
     end,
     _on_block_attack = function(stack, player, atk)

@@ -248,7 +248,7 @@ function pmb_combat.attack.send_attack(itemstack, attacker, victim, flags)
             }, dir)
         end
     else
-        victim:set_hp(hp - maxdmg, "combat")
+        victim:set_hp(math.max(hp - maxdmg, 1), "combat")
     end
 
     dir.y = 0.6
