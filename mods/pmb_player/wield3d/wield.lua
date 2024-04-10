@@ -1,6 +1,7 @@
 
 wield3d.player = {}
 wield3d.ent = {}
+wield3d.force_visible = false
 local pl = wield3d.player
 local en = wield3d.ent
 
@@ -40,7 +41,7 @@ function wield3d.update(player, override)
             visual = o.visual or "wielditem",
             mesh = o.mesh or nil,
         })
-        pl[player].ent.object:set_attach(player, o.bone, o.off, o.rot, nil)
+        pl[player].ent.object:set_attach(player, o.bone, o.off, o.rot, o.force_visible or wield3d.force_visible)
     end
 end
 
@@ -53,7 +54,7 @@ function wield3d.init(player)
     local obj = minetest.add_entity(player:get_pos(), "wield3d:wield_ENTITY")
     pl[player].ent = obj:get_luaentity()
     en[obj:get_luaentity()] = player
-    obj:set_attach(player, o.bone, o.off, o.rot, nil)
+    obj:set_attach(player, o.bone, o.off, o.rot, o.force_visible or wield3d.force_visible)
 end
 
 minetest.register_on_joinplayer(wield3d.init)
