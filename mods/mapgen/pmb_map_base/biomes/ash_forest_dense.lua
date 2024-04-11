@@ -37,7 +37,6 @@ pmb_biomes.register_biome({
 
 local sch = pmb_sch.get_schematic_path
 
--- pmb_biomes.add_boulders({this_biome}, 0.01)
 
 -- FOREST GRASS
 local size = 20
@@ -307,7 +306,7 @@ minetest.register_decoration({
     schematic = sch("tree_oak_bush_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
-    place_offset_y = -0
+    place_offset_y = 1,
 })
 
 
@@ -341,5 +340,4 @@ minetest.register_decoration({
 
 end
 
--- pmb_biomes.add_boulders({this_biome}, 0.01)
 

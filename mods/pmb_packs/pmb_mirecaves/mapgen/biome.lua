@@ -327,7 +327,7 @@ minetest.register_decoration({
     schematic = sch("tree_oak_bush_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
-    place_offset_y = 0
+    place_offset_y = 1,
 })
 
 

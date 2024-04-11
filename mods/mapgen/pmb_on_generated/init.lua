@@ -15,8 +15,10 @@ minetest.register_on_mods_loaded(function()
     end
 end)
 
+-- local avgtime = 0
 local data = {}
 local on_generated = function(minp, maxp, seed)
+    -- local cl = os.clock()
 	local vm, emin, emax = minetest.get_mapgen_object("voxelmanip")
 	local area = VoxelArea:new{MinEdge = emin, MaxEdge = emax}
 
@@ -39,5 +41,7 @@ local on_generated = function(minp, maxp, seed)
     for i, callback in ipairs(after) do
         callback[1](callback[2])
     end
+    -- avgtime = ((avgtime * 9) + (os.clock()-cl)) * 0.1
+    -- minetest.log(avgtime)
 end
 minetest.register_on_generated(on_generated)

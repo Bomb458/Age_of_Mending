@@ -38,7 +38,12 @@ local sch = pmb_sch.get_schematic_path
 
 -- minetest.place_schematic(pos, schematic_path, "random", nil, false)
 
-pmb_biomes.add_boulders(this_biome, 1, 0)
+pmb_biomes.add_boulders({
+    biomes = {this_biome},
+    place_on = {"group:soil", "group:stone"},
+    chance = 1,
+    height_offset = 0,
+})
 
 -- bushes in large sparse clumps
 minetest.register_decoration({
@@ -60,6 +65,7 @@ minetest.register_decoration({
     schematic = sch("tree_oak_bush_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    place_offset_y = 1,
 })
 
 
@@ -130,19 +136,48 @@ minetest.register_decoration({
     flags = "place_center_x, place_center_z",
     rotation = "random",
 })
+
+minetest.register_decoration({
+    deco_type = "simple",
+    place_on = {"group:grass_block"},
+    sidelen = 1,
+    noise_params = {
+        offset = -0.1,
+        scale = 0.2,
+        spread = {x = 16, y = 16, z = 16},
+        seed = 5546,
+        octaves = 2,
+        persist = 0.2,
+        lucanarity = 2.78,
+    },
+    biomes = {this_biome},
+    y_max = alt_max,
+    y_min = sealevel,
+    decoration = "pmb_flora:shrub_1",
+})
 -- bushes in large sparse clumps
 minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
-    sidelen = 80,
-    fill_ratio = 0.0002,
+    sidelen = 1,
+    noise_params = {
+        offset = -0.1,
+        scale = 0.2,
+        spread = {x = 16, y = 16, z = 16},
+        seed = 5546,
+        octaves = 2,
+        persist = 0.2,
+        lucanarity = 2.78,
+    },
     biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
     schematic = sch("tree_oak_bush_0"),
-    flags = "place_center_x, place_center_z",
+    flags = "place_center_x, place_center_z, force_placement",
     rotation = "random",
+    place_offset_y = 1,
 })
+
 
 local size = 10
 minetest.register_ore({

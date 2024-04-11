@@ -36,14 +36,20 @@ pmb_biomes.register_biome({
 
 local sch = pmb_sch.get_schematic_path
 
-pmb_biomes.add_boulders(this_biome, 1, 0, {
-    offset = -0.01,
-    scale = 0.02,
-    spread = {x = 10, y = 10, z = 10},
-    seed = 64758,
-    octaves = 3,
-    persistence = 0.7,
-    lacunarity = 1.7,
+pmb_biomes.add_boulders({
+    biomes = {this_biome},
+    place_on = {"group:soil", "group:stone"},
+    chance = 1,
+    height_offset = 0,
+    np = {
+        offset = -0.01,
+        scale = 0.02,
+        spread = {x = 10, y = 10, z = 10},
+        seed = 64758,
+        octaves = 3,
+        persistence = 0.7,
+        lacunarity = 1.7,
+    },
 })
 
 -- GIANT ash

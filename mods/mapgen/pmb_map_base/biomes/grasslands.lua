@@ -66,12 +66,22 @@ minetest.register_ore({
         biomes = {this_biome},
 })
 
+
+local tree_np = {
+    offset = -0.0015,
+    scale = 0.003,
+    spread = {x = 16, y = 16, z = 16},
+    seed = 5546,
+    octaves = 2,
+    persist = 0.2,
+    lucanarity = 2.78,
+}
 -- huge oak
 minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
-    sidelen = 80,
-    fill_ratio = 0.0002,
+    sidelen = 8,
+    noise_params = tree_np,
     biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
@@ -83,12 +93,36 @@ minetest.register_decoration({
 minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
-    sidelen = 80,
-    fill_ratio = 0.0002,
+    sidelen = 8,
+    noise_params = tree_np,
     biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
     schematic = sch("tree_oak_huge_0"),
+    flags = "place_center_x, place_center_z",
+    rotation = "random",
+})
+minetest.register_decoration({
+    deco_type = "schematic",
+    place_on = {"group:soil"},
+    sidelen = 8,
+    noise_params = tree_np,
+    biomes = {this_biome},
+    y_max = alt_max,
+    y_min = sealevel,
+    schematic = sch("tree_oak_0"),
+    flags = "place_center_x, place_center_z",
+    rotation = "random",
+})
+minetest.register_decoration({
+    deco_type = "schematic",
+    place_on = {"group:soil"},
+    sidelen = 8,
+    noise_params = tree_np,
+    biomes = {this_biome},
+    y_max = alt_max,
+    y_min = sealevel,
+    schematic = sch("tree_oak_1"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
 })
@@ -97,8 +131,8 @@ minetest.register_decoration({
 minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
-    sidelen = 80,
-    fill_ratio = 0.0001,
+    sidelen = 8,
+    noise_params = tree_np,
     biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
@@ -111,8 +145,8 @@ minetest.register_decoration({
 minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
-    sidelen = 80,
-    fill_ratio = 0.0001,
+    sidelen = 8,
+    noise_params = tree_np,
     biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
@@ -121,25 +155,59 @@ minetest.register_decoration({
     rotation = "random",
 })
 
+
+local bush_np = {
+    offset = -0.0015,
+    scale = 0.005,
+    spread = {x = 16, y = 16, z = 16},
+    seed = 10843,
+    octaves = 1,
+    persist = 0.2,
+    lucanarity = 2.78,
+}
 -- bushes in large sparse clumps
 minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
-    sidelen = 80,
-    fill_ratio = 0.0002,
+    sidelen = 4,
+    noise_params = bush_np,
     biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
     schematic = sch("tree_oak_bush_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    place_offset_y = 1,
+})
+minetest.register_decoration({
+    deco_type = "schematic",
+    place_on = {"group:soil"},
+    sidelen = 4,
+    noise_params = bush_np,
+    biomes = {this_biome},
+    y_max = alt_max,
+    y_min = sealevel,
+    schematic = sch("tree_oak_bush_1"),
+    flags = "place_center_x, place_center_z",
+    rotation = "random",
+    place_offset_y = 1,
+})
+minetest.register_decoration({
+    deco_type = "simple",
+    place_on = {"group:soil"},
+    sidelen = 4,
+    noise_params = bush_np,
+    biomes = {this_biome},
+    y_max = alt_max,
+    y_min = sealevel,
+    decoration = "pmb_flora:shrub_1",
 })
 -- huge oak
 minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
-    sidelen = 80,
-    fill_ratio = 0.0001,
+    sidelen = 8,
+    noise_params = tree_np,
     biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,

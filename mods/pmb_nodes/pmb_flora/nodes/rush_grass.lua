@@ -59,7 +59,6 @@ for i = 0, variant_count do
         groups = { nature = 1, attached_node = 1, item_grass = 1, dig_immediate = 3, flora = 1, },
         drop = "pmb_flora:rush_grass_0",
         tiles = {"pmb_rush_grass_" .. i .. ".png"},
-        light_source = 0.01,
         buildable_to = true,
         sounds = pmb_sounds.default_plant(),
         on_place = function(itemstack, placer, pointed_thing)

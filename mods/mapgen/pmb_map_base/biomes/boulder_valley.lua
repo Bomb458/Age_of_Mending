@@ -36,7 +36,6 @@ pmb_biomes.register_biome({
 
 local sch = pmb_sch.get_schematic_path
 
-pmb_biomes.add_boulders({this_biome}, 0.5, 3)
 
 -- ORES
 
@@ -146,9 +145,9 @@ if true then
 minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
-    sidelen = 80,
+    sidelen = 16,
     noise_params = {
-        offset = 0.0007,
+        offset = 0.0001,
         scale = 0.0015,
         spread = {x = 10, y = 10, z = 10},
         seed = 654,
@@ -166,13 +165,13 @@ minetest.register_decoration({
 minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
-    sidelen = 80,
+    sidelen = 16,
     noise_params = {
-        offset = 0.0007,
-        scale = 0.0015,
-        spread = {x = 10, y = 10, z = 10},
+        offset = 0.0001,
+        scale = 0.0025,
+        spread = {x = 4, y = 4, z = 4},
         seed = 654,
-        octaves = 3,
+        octaves = 1,
         persistence = 0.2,
         lacunarity = 2.0,
     },
@@ -186,13 +185,13 @@ minetest.register_decoration({
 minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
-    sidelen = 80,
+    sidelen = 16,
     noise_params = {
-        offset = 0.0007,
-        scale = 0.0015,
-        spread = {x = 10, y = 10, z = 10},
+        offset = 0.0001,
+        scale = 0.0025,
+        spread = {x = 4, y = 4, z = 4},
         seed = 654,
-        octaves = 3,
+        octaves = 1,
         persistence = 0.2,
         lacunarity = 2.0,
     },
@@ -206,10 +205,10 @@ minetest.register_decoration({
 minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
-    sidelen = 80,
+    sidelen = 16,
     noise_params = {
         offset = 0.0015,
-        scale = 0.0010,
+        scale = 0.0030,
         spread = {x = 10, y = 10, z = 10},
         seed = 7856,
         octaves = 3,
@@ -222,18 +221,19 @@ minetest.register_decoration({
     schematic = sch("tree_oak_bush_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    place_offset_y = 1,
 })
 -- ash
 minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
-    sidelen = 80,
+    sidelen = 16,
     noise_params = {
-        offset = 0.003,
-        scale = 0.009,
-        spread = {x = 10, y = 10, z = 10},
+        offset = 0.002,
+        scale = 0.004,
+        spread = {x = 6, y = 6, z = 6},
         seed = 64758,
-        octaves = 3,
+        octaves = 2,
         persistence = 0.2,
         lacunarity = 2.0,
     },
@@ -247,14 +247,14 @@ minetest.register_decoration({
 minetest.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
-    sidelen = 80,
+    sidelen = 16,
     noise_params = {
-        offset = 0.003,
-        scale = 0.007,
-        spread = {x = 10, y = 10, z = 10},
+        offset = -0.05,
+        scale = 0.1,
+        spread = {x = 4, y = 4, z = 4},
         seed = 64758,
-        octaves = 3,
-        persistence = 0.2,
+        octaves = 2,
+        persistence = 0.7,
         lacunarity = 2.0,
     },
     biomes = {this_biome},
@@ -267,4 +267,99 @@ minetest.register_decoration({
 })
 end
 
+
+
+minetest.register_decoration({
+    deco_type = "simple",
+    place_on = {"group:soil"},
+    sidelen = 1,
+    noise_params = {
+        offset = -0.55,
+        scale = 0.7,
+        spread = {x = 16, y = 16, z = 16},
+        seed = 5546,
+        octaves = 2,
+        persist = 0.2,
+        lucanarity = 2.78,
+    },
+    biomes = {this_biome},
+    y_max = alt_max,
+    y_min = sealevel,
+    decoration = "pmb_flora:shrub_0",
+})
+minetest.register_decoration({
+    deco_type = "simple",
+    place_on = {"group:soil"},
+    sidelen = 1,
+    noise_params = {
+        offset = -0.6,
+        scale = 0.7,
+        spread = {x = 16, y = 16, z = 16},
+        seed = 5546,
+        octaves = 2,
+        persist = 0.2,
+        lucanarity = 2.78,
+    },
+    biomes = {this_biome},
+    y_max = alt_max,
+    y_min = sealevel,
+    decoration = "pmb_flora:shrub_1",
+})
+
+
+
+pmb_biomes.add_boulders({
+    biomes = {this_biome},
+    place_on = {"group:soil", "group:stone"},
+    chance = 1,
+    height_offset = 1,
+    np = {
+        offset  = -0.001,
+        scale   = 0.007,
+        spread  = {x=4, y=4, z=4},
+        seed    = 12345,
+        octaves = 3,
+        persist = 0.6,
+        lacunarity = 2,
+    },
+})
+pmb_biomes.add_boulders({
+    biomes = {this_biome},
+    place_on = {"group:soil", "group:stone"},
+    chance = 1,
+    height_offset = -4,
+    np = {
+        offset  = -0.001,
+        scale   = 0.006,
+        spread  = {x=4, y=4, z=4},
+        seed    = 12345,
+        octaves = 3,
+        persist = 0.6,
+        lacunarity = 2,
+    },
+})
+
+local function do_rush_grass_stuff(num, seed, offset)
+    minetest.register_decoration({
+        deco_type = "simple",
+        place_on = {"group:soil"},
+        sidelen = 1,
+        noise_params = {
+            offset = -7 + (offset or 0),
+            scale = 8,
+            spread = {x = 16, y = 16, z = 16},
+            seed = seed,
+            octaves = 2,
+            persist = 0.8,
+            lucanarity = 2.78,
+        },
+        biomes = {this_biome},
+        y_max = alt_max+1,
+        y_min = sealevel,
+        decoration = "pmb_flora:rush_grass_"..num,
+    })
+end
+
+do_rush_grass_stuff(1, 5546)
+do_rush_grass_stuff(0, 5546, 2)
 

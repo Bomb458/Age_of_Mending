@@ -80,8 +80,8 @@ minetest.register_ore({
         octaves = 2,
     },
     np_stratum_thickness = {
-        offset = 0,
-        scale = 140,
+        offset = 40,
+        scale = 90,
         spread = {x = 20, y = 20, z = 20},
         seed = 900786,
         octaves = 4,
@@ -386,3 +386,48 @@ do_fern_stuff(0, 6546)
 do_fern_stuff(1, 6546)
 -- do_fern_stuff(1, 90)
 -- do_fern_stuff(2, 345)
+
+for i = 2, 0, -1 do
+    -- bushes in large sparse clumps
+    minetest.register_decoration({
+        deco_type = "schematic",
+        place_on = {"pmb_soil:forest_grass_1"},
+        sidelen = 1,
+        noise_params = {
+            offset = -0.1,
+            scale = 0.3,
+            spread = {x = 4, y = 4, z = 4},
+            seed = 654,
+            octaves = 2,
+            persist = 0.2,
+            lucanarity = 2.78,
+        },
+        biomes = {this_biome},
+        y_max = alt_max,
+        y_min = sealevel,
+        schematic = sch("tree_spruce_bush_" .. i),
+        flags = "place_center_x, place_center_z",
+        place_offset_y = 1,
+        rotation = "random",
+    })
+end
+
+minetest.register_decoration({
+    deco_type = "simple",
+    place_on = {"pmb_soil:forest_grass_1"},
+    sidelen = 1,
+    noise_params = {
+        offset = -0.1,
+        scale = 0.4,
+        spread = {x = 4, y = 4, z = 4},
+        seed = 654,
+        octaves = 2,
+        persist = 0.2,
+        lucanarity = 2.78,
+    },
+    biomes = {this_biome},
+    y_max = alt_max,
+    y_min = sealevel,
+    decoration = "pmb_flora:shrub_0",
+})
+
