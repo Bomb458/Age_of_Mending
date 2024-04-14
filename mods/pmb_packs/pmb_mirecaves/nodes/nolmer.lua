@@ -254,7 +254,7 @@ for i=1, c do
         sounds = pmb_sounds.default_plant(),
         liquids_pointable = true,
         on_place = function(itemstack, placer, pointed_thing)
-            return pmb_util.only_place_above_buildable_to(itemstack, placer, pointed_thing, {"cave_water"})
+            return pmb_util.only_place_above(itemstack, placer, pointed_thing, {"cave_water"})
         end,
         on_construct = function(pos)
             local node = minetest.get_node(pos)
