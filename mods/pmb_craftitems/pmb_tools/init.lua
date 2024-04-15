@@ -12,7 +12,7 @@ local enable_durability = minetest.settings:get("aom_tool_durability") == true
 
 minetest.register_tool("pmb_tools:stone_pickaxe", {
     description = S("Stone Pickaxe"),
-    _tt_uses = 64,
+    -- _tt_uses = 64,
     inventory_image = "pmb_stone_pickaxe.png",
     tool_capabilities = pmb_util.register_tool_cap("pmb_tools:stone_pickaxe", {
         full_punch_interval = 1,
@@ -47,7 +47,7 @@ minetest.register_tool("pmb_tools:stone_pickaxe", {
 
 minetest.register_tool("pmb_tools:stone_axe", {
     description = S("Stone Axe"),
-    _tt_uses = 64,
+    -- _tt_uses = 64,
     inventory_image = "pmb_stone_axe.png",
     tool_capabilities = pmb_util.register_tool_cap("pmb_tools:stone_axe", {
         full_punch_interval = 1,
@@ -78,7 +78,7 @@ minetest.register_tool("pmb_tools:stone_axe", {
 minetest.register_tool("pmb_tools:iron_pickaxe", {
     description = S("Iron Pickaxe"),
     _tt_color = 2,
-    _tt_uses = 600,
+    -- _tt_uses = 600,
     inventory_image = "pmb_iron_pickaxe.png",
     tool_capabilities = pmb_util.register_tool_cap("pmb_tools:iron_pickaxe", {
         full_punch_interval = 1,
@@ -114,7 +114,7 @@ minetest.register_tool("pmb_tools:iron_pickaxe", {
 minetest.register_tool("pmb_tools:iron_axe", {
     description = S("Iron Axe"),
     _tt_color = 2,
-    _tt_uses = 192,
+    -- _tt_uses = 192,
     inventory_image = "pmb_iron_axe.png",
     tool_capabilities = pmb_util.register_tool_cap("pmb_tools:iron_axe", {
         full_punch_interval = 1,
@@ -145,7 +145,7 @@ minetest.register_tool("pmb_tools:iron_axe", {
 minetest.register_tool("pmb_tools:bronze_pickaxe", {
     description = S("Bronze Pickaxe"),
     _tt_color = 2,
-    _tt_uses = 400,
+    -- _tt_uses = 400,
     inventory_image = "pmb_bronze_pickaxe.png",
     tool_capabilities = pmb_util.register_tool_cap("pmb_tools:bronze_pickaxe", {
         full_punch_interval = 1,
@@ -181,7 +181,7 @@ minetest.register_tool("pmb_tools:bronze_pickaxe", {
 minetest.register_tool("pmb_tools:bronze_axe", {
     description = S("Bronze Axe"),
     _tt_color = 2,
-    _tt_uses = 128,
+    -- _tt_uses = 128,
     inventory_image = "pmb_bronze_axe.png",
     tool_capabilities = pmb_util.register_tool_cap("pmb_tools:bronze_axe", {
         full_punch_interval = 1,
@@ -212,7 +212,7 @@ minetest.register_tool("pmb_tools:bronze_axe", {
 minetest.register_tool("pmb_tools:diamond_pickaxe", {
     description = S("Diamond Pickaxe"),
     _tt_color = 3,
-    _tt_uses = 5000,
+    -- _tt_uses = 5000,
     inventory_image = "pmb_diamond_pickaxe.png",
     tool_capabilities = pmb_util.register_tool_cap("pmb_tools:diamond_pickaxe", {
         full_punch_interval = 1,
@@ -253,7 +253,7 @@ minetest.register_tool("pmb_tools:diamond_pickaxe", {
 minetest.register_tool("pmb_tools:diamond_axe", {
     description = S("Diamond Axe"),
     _tt_color = 3,
-    _tt_uses = 1024,
+    -- _tt_uses = 1024,
     inventory_image = "pmb_diamond_axe.png",
     tool_capabilities = pmb_util.register_tool_cap("pmb_tools:diamond_axe", {
         full_punch_interval = 1,

@@ -5,7 +5,7 @@ local S = minetest.get_translator(mod_name)
 minetest.register_tool("pmb_underworld:mythril_pickaxe", {
     description = S("Mythril Pickaxe"),
     _tt_color = 5,
-    _tt_uses = 2048,
+    -- _tt_uses = 10000,
     inventory_image = "pmb_underworld_mythril_pickaxe.png",
     tool_capabilities = pmb_util.register_tool_cap("pmb_underworld:mythril_pickaxe", {
         groupcaps = {

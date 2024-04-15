@@ -13,8 +13,7 @@ minetest.register_tool("pmb_underworld:mythril_hammer", {
     inventory_image = "pmb_underworld_mythril_hammer.png",
     _tt_long_desc = S("Replaces nodes quickly without having to dig and fill nodes back in."),
     _tt_how_to_use = S("Paint: [place node]").."\n"..S("Pick: [dig]"),
-    _tt_uses = uses,
-    _uses = uses,
+    -- _tt_uses = uses,
     tool_capabilities = {
         full_punch_interval = 2,
         groupcaps = {
