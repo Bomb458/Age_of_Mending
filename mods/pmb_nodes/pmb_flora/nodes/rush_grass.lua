@@ -64,7 +64,7 @@ for i = 0, variant_count do
         on_place = function(itemstack, placer, pointed_thing)
             return pmb_util.only_place_above(itemstack, placer, pointed_thing, {"soil"})
         end,
-        on_generated = function(pos)
+        after_generated = function(pos)
             on_generated(pos, (i==0) and 0)
         end,
         on_construct = (i>=0) and function(pos)

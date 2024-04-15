@@ -48,7 +48,7 @@ function pmb_flora.register_shrub(name, tiles)
         on_place = function(itemstack, placer, pointed_thing)
             return pmb_util.only_place_above(itemstack, placer, pointed_thing, {"soil"})
         end,
-        on_generated = on_construct,
+        after_generated = on_construct,
         on_construct = on_construct,
     })
 end

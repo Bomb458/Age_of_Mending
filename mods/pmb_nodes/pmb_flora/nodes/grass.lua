@@ -33,7 +33,7 @@ local function register_grass(node_name, tiles)
         on_place = function(itemstack, placer, pointed_thing)
             return pmb_util.only_place_above(itemstack, placer, pointed_thing, {"soil"})
         end,
-        on_generated = function(pos)
+        after_generated = function(pos)
             minetest.swap_node(pos, {
                 name = 'pmb_flora:' .. name,
                 param2 = 3+8+(math.random(0,1)*16)
