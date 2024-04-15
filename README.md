@@ -3,7 +3,7 @@
 
 A game about worldbuilding, homeliness, exploration and more.
 
-![](https://codeberg.org/Possible_MT_Blockgame/Possible_MT_Blockgame/raw/branch/master/mods/pmb_core/pmb_warning/textures/pmb_warning.png)
+![](https://codeberg.org/Age_of_Mending/Age_of_Mending/raw/branch/master/mods/pmb_core/pmb_warning/textures/pmb_warning.png)
 
 # WARNING
 This game is **in development**. Expect **sporadic**, game-breaking, **world corrupting** updates to happen **indiscriminately and at random**. Assume that updating to the next version will **corrupt all worlds irreversably**. The entire design and structure of the game may change without notice.
@@ -54,7 +54,7 @@ VERSION_OR_GIT_TAG_OR_COMMIT_HERE
 
 
 ## Contributing Code
-Code contributions outside the core development team are currently not endorsed. If you want a feature, please make an issue instead of making a PR. This is a game designed and built mostly by a single person, **and with a very specific goal and direction in mind**. If you want to be a part of the team, please contact Sumi directly. It is very much a creative endeavour with an existing artistic direction. It is not like many other open source software projects where random changes to the project can be made by anyone and it becomes a communally owned property. It *is* open source but it isn't open *development*.
+Code contributions outside the core development team are currently not endorsed. If you want a feature, please make an issue instead of making a PR. This is a game designed and built mostly by a single person, **and with a very specific goal and direction in mind**. If you want to be a part of the team, please contact Sumi directly. It is very much a creative endeavour with an existing artistic direction. It *is* open source but it isn't open *development*.
 
 The rest of this readme is mostly just info specifically for team members / contributors.
 
