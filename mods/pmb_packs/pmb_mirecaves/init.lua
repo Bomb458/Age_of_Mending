@@ -8,7 +8,7 @@ pmb_mirecaves.min = pmb_vars.overworld.alt_min + 20
 
 pmb_mirecaves.biome_list = {"mirecaves"}
 
-pmb_mirecaves.mgname = minetest.get_mapgen_setting("mg_name")
+pmb_mirecaves.mg_name = minetest.get_mapgen_setting("mg_name")
 
 -- util
 dofile(mod_path .. DIR_DELIM .. "utilities.lua")

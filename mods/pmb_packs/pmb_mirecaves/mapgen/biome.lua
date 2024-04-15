@@ -69,7 +69,7 @@ local npt = {
     persistence = 0.2
 }
 
-if (pmb_mirecaves.mgname ~= "flat") and (pmb_mirecaves.mgname ~= "singlenode") then
+if (pmb_mirecaves.mg_name ~= "flat") and (pmb_mirecaves.mg_name ~= "singlenode") then
     dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "biome_terrain.lua")
 end
 

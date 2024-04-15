@@ -22,8 +22,8 @@ local np = {
 
 local iperlin = PerlinNoise(np)
 
-local mgname = minetest.get_mapgen_setting("mg_name")
-if mgname and (mgname ~= "flat") and (mgname ~= "singlenode") then
+local mg_name = minetest.get_mapgen_setting("mg_name")
+if mg_name and (mg_name ~= "flat") and (mg_name ~= "singlenode") then
     minetest.register_abm({
         nodenames = {"group:grass_block"},
         -- interval = 2.0,
