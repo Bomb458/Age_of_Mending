@@ -1,13 +1,3 @@
-local mod_name = minetest.get_current_modname()
-local S = minetest.get_translator(mod_name)
-
-local grass_box = {
-    type = "fixed",
-    fixed = {
-        -6/16, -8/16, -6/16,
-         6/16, -4/16,  6/16,
-    }
-}
 
 local grassnodelist = {
     "pmb_flora:grass_0",
