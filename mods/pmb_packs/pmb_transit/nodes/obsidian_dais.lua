@@ -16,7 +16,7 @@ minetest.register_node("pmb_transit:obsidian_dais", {
         type = "fixed",
         fixed = slab_box
     },
-    use_texture_alpha = "clip",
+    use_texture_alpha = "opaque",
     tiles = {
         "pmb_transit_obsidian_dais.png",
         "pmb_obsidian.png",

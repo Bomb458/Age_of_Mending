@@ -67,7 +67,9 @@ local function start_teleport_sequence(user, data)
         minetest.after(8, function()
             if (not user) or (not data.pos) then return end
             user:set_pos(data.pos)
-            pmb_weather.force_stop_weather(user)
+            if minetest.get_modpath("pmb_weather") then
+                pmb_weather.force_stop_weather(user)
+            end
             pmb_statusfx.apply_status(user, "blindness", 8, {blend_in=0.01, blend_out=8})
         end)
     end
