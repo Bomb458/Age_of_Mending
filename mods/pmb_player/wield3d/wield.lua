@@ -23,8 +23,8 @@ function wield3d.get_wield_def(item_name, override)
     offset.rot   = def._wield3d_rotation or offset.rot
     offset.bone  = def._wield3d_bone     or offset.bone
     offset.tex   = def._wield3d_textures or offset.tex
-    offset.visual= def._wield3d_visual   or offset.tex
-    offset.mesh  = def._wield3d_mesh     or offset.tex
+    offset.visual= def._wield3d_visual   or offset.visual
+    offset.mesh  = def._wield3d_mesh     or offset.mesh
     return offset
 end
 
