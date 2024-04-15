@@ -24,12 +24,6 @@ end)
 -- local avgtime = 0
 local data = {}
 local after_generated = function(minp, maxp, seed)
-    local chi = vector.new(
-        ((minp.x - 48)/80),
-        ((minp.y - 48)/80),
-        ((minp.z - 48)/80)
-    )
-    minetest.log(tostring(chi))
     -- local cl = os.clock()
 	local vm, emin, emax = minetest.get_mapgen_object("voxelmanip")
 	local area = VoxelArea:new{MinEdge = emin, MaxEdge = emax}
