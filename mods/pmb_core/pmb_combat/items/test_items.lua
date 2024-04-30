@@ -18,7 +18,7 @@ minetest.register_tool("pmb_combat:test_sword", {
             knockback_mult = 4,
         }
     end,
-    _on_attack_sent = function(stack, attacker, atk)
+    _on_attack_sent = function(stack, player, atk)
         atk.multiplier.cut = (atk.multiplier.cut or 1) * 1.2
         minetest.log("sword used, sent attack and added mults")
         minetest.sound_play(("pmb_combat_metal_hit"), {

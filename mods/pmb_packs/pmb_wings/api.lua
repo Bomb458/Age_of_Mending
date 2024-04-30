@@ -221,6 +221,9 @@ function pmb_wings.to_walking(itemstack, player, w, is_from_joining)
     end
     pmb_util.unset_fov(player, "pmb_wings:fov")
 
+    player_model.unset_anim(player, "pmb_wings")
+    player_model.to_standing(player)
+
     local idef = itemstack and itemstack:get_definition()
     if (not is_from_joining) and idef and idef._wings_on_land then
         itemstack = idef._wings_on_land(ItemStack(itemstack), player) or itemstack
@@ -251,6 +254,15 @@ function pmb_wings.to_flying(itemstack, player, gravity, w)
     pi.last_real_speed = nil
     pi.last_yaw = nil
     pi.last_pos = player:get_pos()
+
+    player_model.set_anim(player, {tag="pmb_wings", actions={"fly"}})
+    player:set_properties({
+        eye_height = 1,
+        collisionbox = {
+            -0.3,  0.0, -0.3,
+             0.3,  1.7,  0.3
+        }
+    })
 
     local idef = (itemstack and itemstack:get_definition())
     if idef and idef._wings_on_fly then

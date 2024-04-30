@@ -65,18 +65,18 @@ local anim = {
         loop = true,
         blend = 0.2,
     },
-    sit = {
-        frames = {x=475, y=484},
+    fly = {
+        frames = {x=455, y=475},
         loop = true,
         blend = 0.2,
     },
-    sitpunch = {
-        frames = {x=490, y=499},
+    flypunch = {
+        frames = {x=455, y=475},
         loop = true,
         blend = 0.2,
     },
-    sitaim = {
-        frames = {x=505, y=514},
+    flyaim = {
+        frames = {x=455, y=475},
         loop = true,
         blend = 0.2,
     },
@@ -148,7 +148,7 @@ local selectionbox = function()
      0.5,  default_height * player_height_mult + (4/16) + (8/16),  0.5}
 end
 
-local function to_standing(player)
+function player_model.to_standing(player)
     pl[player].was_sneaking = false
     player:set_properties({
         collisionbox = collisionbox(),
@@ -157,7 +157,7 @@ local function to_standing(player)
     })
     player:set_eye_offset(vector.new(0, 0, 0), tpv_camera_offset)
 end
-local function to_sneaking(player)
+function player_model.to_sneaking(player)
     pl[player].was_sneaking = true
     local cbox = collisionbox()
     cbox[5] = cbox[5] - (12/16)
@@ -173,7 +173,7 @@ end
 
 minetest.register_on_joinplayer(function(player)
     player_model.pl[player] = get_player_default()
-    to_standing(player)
+    player_model.to_standing(player)
     -- player:set_eye_offset(vector.new(0, 0, 0), vector.new(4, 5, 0)) -- enable for slightly more usable 3rd person
     player:set_properties({
         mesh = 'humanoid.b3d',
@@ -236,9 +236,7 @@ function player_model.set_anim(player, an)
     pl[player].changed_this_step = true
     pl[player].tags[an.tag] = an
     for _, act in pairs(an.actions) do
-        if pl[player].actions[act] ~= nil then
-            pl[player].actions[act] = pl[player].actions[act] + 1
-        end
+        pl[player].actions[act] = (pl[player].actions[act] or 0) + 1
     end
 end
 function player_model.unset_anim(player, tagname)
@@ -282,10 +280,10 @@ local function do_stand_sneak_check(player)
     pli.can_sprint = can_stand
 
     if (not pl[player].was_sneaking) and (not can_stand) then
-        to_sneaking(player)
+        player_model.to_sneaking(player)
         -- minetest.chat_send_all("sneaking under roof now")
     elseif pl[player].was_sneaking and can_stand and not pli.ctrl.sneak then
-        to_standing(player)
+        player_model.to_standing(player)
         -- minetest.chat_send_all("standing up now")
     else
         return false
@@ -316,17 +314,17 @@ function player_model.do_animations(player, dtime)
     local ani = ""
 
     if #pl[player].overrides > 0 then
-        ani = pl[player].overrides[#pl[player].overrides].override
+        ani = pl[player].overrides[#pl[player].overrides]
     end
 
     local is_sneaking = false
 
     if not anim[ani] then
-
         -- check tag list for animation requests
-        if a.sneak > 0 and a.sneak > a.sit then ani = ani.."sneak" is_sneaking = true
-        elseif a.sit > 0 then ani = ani.."sit" end
-        if a.sit <= 0 and a.walk > 0 then ani = ani.."walk" end
+        if a.fly and a.fly > 0 then ani = ani .. "fly"
+        elseif a.sneak > 0 and a.sneak > a.sit then ani = ani.."sneak" is_sneaking = true
+        elseif a.sit > 0 then ani = ani.."sit"
+        elseif a.sit <= 0 and a.walk > 0 then ani = ani.."walk" end
         if a.punch > 0 and a.punch > a.aim then ani = ani.."punch"
         elseif a.aim > 0 then ani = ani.."aim" end
 
@@ -358,7 +356,7 @@ function player_model.do_animations(player, dtime)
     end
     local fpo, tpo = player:get_eye_offset()
     if changed_animation and is_sneaking then
-        to_sneaking(player)
+        player_model.to_sneaking(player)
     end
 end
 
