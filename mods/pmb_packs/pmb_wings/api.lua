@@ -196,7 +196,6 @@ local function get_is_on_floor(player)
         if ndef and ndef.walkable then
             return true
         end
-        return false
     end
     local ndef = minetest.registered_nodes[minetest.get_node(pos).name]
     if ndef and ndef.walkable then
