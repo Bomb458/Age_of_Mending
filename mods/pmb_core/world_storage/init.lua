@@ -7,7 +7,7 @@ local save_path = minetest.get_worldpath()
 local function find_backend()
     local file = io.open(save_path..DIR_DELIM.."world.mt", "r")
     if not file then
-        minetest.log("warning", "CANNOT OPEN world.mt TO CHECK BACKEND. ASSUMING \"sqlite3\".")
+        minetest.chat_send_all("ERROR: CANNOT OPEN world.mt TO CHECK BACKEND. ASSUMING \"sqlite3\".")
         return "sqlite3"
     end
     local content = file:read("*a")
@@ -126,7 +126,7 @@ else
     end
 end
 
-local on_globalstep = function(dtime)
+minetest.register_globalstep(function(dtime)
     for d, val in pairs(world_storage.domain) do
         if world_storage.domain[d].time and world_storage.domain[d].time > 0 then
             world_storage.domain[d].time = world_storage.domain[d].time - dtime
@@ -136,8 +136,7 @@ local on_globalstep = function(dtime)
             world_storage.save(d)
         end
     end
-end
-minetest.register_globalstep(on_globalstep)
+end)
 
 function world_storage.wget(setting_name)
     if not world_storage.domain._ws then return end
@@ -145,6 +144,11 @@ function world_storage.wget(setting_name)
 end
 function world_storage.wset(setting_name, value)
     world_storage.set("_ws", setting_name, value)
+end
+function world_storage.wcheck(setting_name, default_value)
+    if world_storage.wget(setting_name) == nil then
+        world_storage.set("_ws", setting_name, default_value)
+    end
 end
 
 -- allow users to set custom settings by command if admin; only supports numbers (n) or strings (s)
@@ -178,8 +182,14 @@ minetest.register_chatcommand("wset", {
             return false, "no"
         end
 
+        if type(world_storage.wget(key)) ~= type(val) then
+            return false, (
+                "[world_storage] Cannot set key to that value, it is not of the same type. '"..
+                (key).."' is of type '"..type(world_storage.wget(key)).."'"
+            )
+        end
         world_storage.wset(key, val)
 
-        return true, "Set key " .. key .. " to " .. tostring(val)
+        return true, "[world_storage] Set key " .. key .. " to " .. tostring(val)
     end
 })

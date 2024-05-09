@@ -13,7 +13,7 @@ world_storage.set(domain, key, val, flags)
 
 
 # As a world settings solution
-You can also use the chat command to set custom settings that can be used by your mods instead of the global minetest server settings. Note this cannot affect domains other than "_ws", and this is its intended and only valid use. The first param is n for number or s for string / raw.
+You can also use the chat command to set custom settings that can be used by your mods instead of the global minetest server settings. Note this cannot affect domains other than "_ws", and this is its intended and only valid use. The first param is `n` for number or `s` for string / raw. If it is not of the same type, it will reject your attempt to change it, to prevent this from being used to crash a server.
 ```
 wset n key 389.2
 wset s key some string of letters, even with spaces
@@ -25,11 +25,10 @@ local value = world_storage.wget("my_mod:setting_name")
 -- e.g.
 local reload_time = world_storage.wget("pmb_muskets:reload_speed")
 ```
-To make sure you don't get nil or have to check for it all the time, you can do this with all of your stored variables:
+To make sure you don't get nil or have to check for it all the time, you can use `world_storage.wcheck` with all of your stored variables. This will only set the var if it was nil, so you don't have to make your own logic for it. For this, you may want to put this in an `on_mods_loaded` callback.
 ```lua
-if world_storage.wget("pmb_muskets:reload_speed") == nil then
-    world_storage.wset("pmb_muskets:reload_speed", "my_default_value")
-end
+-- world_storage.wcheck(setting_name, default_value)
+world_storage.wcheck("pmb_muskets:reload_speed", 1)
 ```
 
 
