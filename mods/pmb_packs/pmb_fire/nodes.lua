@@ -39,9 +39,14 @@ function pmb_fire.burn_up_node(pos)
   if not is_above_flammable then
     minetest.dig_node(pos)
   elseif is_above_flammable then
-    if below.name == "pmb_wood:hot_coals" and math.random() < 0.1 then
-      minetest.set_node(vector.offset(pos, 0, -1, 0), {name = "pmb_fire:fire"})
+    if below.name == "pmb_wood:hot_coals" then
       minetest.dig_node(pos)
+      if math.random() < 0.1 then
+        local above = minetest.get_node_or_nil(vector.offset(pos, 0, 1, 0))
+        if above and above.name ~= "air" then
+          minetest.set_node(vector.offset(pos, 0, -1, 0), {name = "pmb_fire:fire"})
+        end
+      end
     elseif minetest.get_item_group(below.name, "wood_log") == 0
     and below.name ~= "pmb_wood:charcoal_block"
     and math.random() < 0.7 then
