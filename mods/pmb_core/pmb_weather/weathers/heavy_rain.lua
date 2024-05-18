@@ -40,8 +40,8 @@ local function do_lightning(player, meta)
         pmb_weather.fix_timeofday(player, 1, true)
     end)
     minetest.after(math.max(dist * 3 - 2, 0.1), minetest.sound_play, "pmb_weather_thunder", {
-        gain = 5 * dist * (meta.light_gain ^ 2),
-        pitch = (math.random() * 0.2 + 0.8) * dist * math.max(meta.light_gain, 0.7),
+        gain = 5 * dist * ((meta.light_gain or 0) ^ 2),
+        pitch = (math.random() * 0.2 + 0.8) * dist * math.max((meta.light_gain or 0), 0.7),
         pos = lpos,
         max_hear_distance = 100,
     })
