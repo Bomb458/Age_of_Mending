@@ -322,7 +322,7 @@ function ship.on_step(self, dtime, moveresult)
 
     if pi then
         if pi.up then forward = 1
-        elseif pi.down then forward = -1 end
+        elseif pi.cl.down then forward = -1 end
         if pi.jump then climb = 1
         elseif pi.aux1 then climb = -1 end
         if pi.right then right = 1
@@ -439,10 +439,3 @@ minetest.register_craftitem("sum_airship:boat", {
     end,
 })
 
-
--- Support SilverSandstone's subtitles mod:
-if minetest.get_modpath("subtitles") then
-    subtitles.register_description('sum_airship_lip_trill',     'Engine purring');
-    subtitles.register_description('sum_airship_lip_trill_end', 'Engine sputtering');
-    subtitles.register_description('sum_airship_fire',          'Engine stoked');
-end

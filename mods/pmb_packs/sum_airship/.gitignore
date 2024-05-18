@@ -1,6 +1,8 @@
 *.blend1
 *.blend
 
+.*
+
 # ---> Lua
 # Compiled Lua sources
 luac.out
