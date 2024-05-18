@@ -1,7 +1,7 @@
 local mod_name = minetest.get_current_modname()
 local mod_path = minetest.get_modpath(mod_name)
 
-local me = {
+sum_airship = {
     lift = 4,
     speed = 4,
     fuel_time = 10,
@@ -60,7 +60,7 @@ local sounds = {
     },
 }
 
-function me.sound_play(self, sound_obj, sound_instance)
+function sum_airship.sound_play(self, sound_obj, sound_instance)
     sound_instance.handle = minetest.sound_play(sound_obj.sound_name, {
         gain = sound_obj.gain,
         max_hear_distance = sound_obj.max_hear_distance,
@@ -72,7 +72,7 @@ function me.sound_play(self, sound_obj, sound_instance)
     sound_instance.time_elapsed = 0
 end
 
-function me.sound_stop(sound_instance)
+function sum_airship.sound_stop(sound_instance)
     if sound_instance.handle then
         minetest.sound_stop(sound_instance.handle)
     end
@@ -81,7 +81,7 @@ function me.sound_stop(sound_instance)
     sound_instance.handle = nil
 end
 
-function me.sound_countdown(self, dtime)
+function sum_airship.sound_countdown(self, dtime)
     for _, sound in pairs(self._sounds) do
         if sound.playing then
             sound.time_elapsed = sound.time_elapsed + dtime
@@ -89,36 +89,36 @@ function me.sound_countdown(self, dtime)
     end
 end
 
-function me.update_sound(self, dtime, forward)
-    me.sound_countdown(self, dtime)
+function sum_airship.update_sound(self, dtime, forward)
+    sum_airship.sound_countdown(self, dtime)
 
     local is_thrust = (forward ~= 0) and self._driver
 
     if self._sounds.engine.time_elapsed > 2.1
     and self._sounds.engine.handle
     and self._sounds.engine.playing then
-        me.sound_stop(self._sounds.engine)
+        sum_airship.sound_stop(self._sounds.engine)
     end
     if not self._sounds.engine.playing then
         if self._fuel > 1 then
-            me.sound_play(self, sounds.engine_boost, self._sounds.engine)
+            sum_airship.sound_play(self, sounds.engine_boost, self._sounds.engine)
         elseif is_thrust then
-            me.sound_play(self, sounds.engine_idle, self._sounds.engine)
+            sum_airship.sound_play(self, sounds.engine_idle, self._sounds.engine)
         end
         if self._fuel > 1 and self._sounds.engine_stop.playing then
-            me.sound_stop(self._sounds.engine_stop)
+            sum_airship.sound_stop(self._sounds.engine_stop)
         end
     end
 
     if self._fuel <= 1 and self._sounds.engine.playing then
         if self._fuel > 0 and not self._sounds.engine_stop.playing
         and self._sounds.engine_stop.time_elapsed == 0 then
-            me.sound_play(self, sounds.engine_stop, self._sounds.engine_stop)
+            sum_airship.sound_play(self, sounds.engine_stop, self._sounds.engine_stop)
         end
         if not is_thrust
         or (self._sounds.engine_stop.time_elapsed == 0
         and self._sounds.engine_stop.playing) then
-            me.sound_stop(self._sounds.engine)
+            sum_airship.sound_stop(self._sounds.engine)
         end
     end
 end
@@ -136,7 +136,7 @@ function ship.on_activate(self, staticdata, dtime_s)
             self._driver = nil
         end
         self._flags = data._flags
-        if self._driver then me.detach(self) end
+        if self._driver then sum_airship.detach(self) end
     end
     self.object:set_armor_groups({
         pierce=100,
@@ -174,7 +174,7 @@ function ship.get_staticdata(self)
     })
 end
 
-function me.attach(self, player)
+function sum_airship.attach(self, player)
     if not (player and player:is_player()) then
         return false
     end
@@ -184,7 +184,7 @@ function me.attach(self, player)
     self._driver:set_look_horizontal(self.object:get_yaw())
 end
 
-function me.detach(self)
+function sum_airship.detach(self)
     if not self._driver then return false end
     self._driver:set_detach()
     self._driver = nil
@@ -200,7 +200,7 @@ function ship.on_death(self, killer)
     else
         minetest.add_item(self.object:get_pos(), self._itemstring)
     end
-    me.detach(self)
+    sum_airship.detach(self)
     self._driver = nil
 end
 
@@ -214,14 +214,14 @@ function ship.on_rightclick(self, clicker)
             item:take_item()
             clicker:set_wielded_item(item)
         end
-        self._fuel = self._fuel + me.fuel_time
-        me.sound_stop(self._sounds.engine)
+        self._fuel = self._fuel + sum_airship.fuel_time
+        sum_airship.sound_stop(self._sounds.engine)
         minetest.sound_play("sum_airship_fire", {
             gain = 1,
             object = self.object,
         })
     else
-        me.attach(self, clicker)
+        sum_airship.attach(self, clicker)
     end
 end
 
@@ -264,7 +264,7 @@ balloon_nodes[8] = {
     p = vector.new(balloon.length*vdiag, balloon.offset, balloon.length*vdiag),
     dir = vector.new(-vdiag, 0, -vdiag),}
 
-function me.get_balloon_collide(self)
+function sum_airship.get_balloon_collide(self)
     local force = vector.new()
     local o = self.object:get_pos()
     for _, check in pairs(balloon_nodes) do
@@ -277,16 +277,16 @@ function me.get_balloon_collide(self)
     return force
 end
 
-me.chimney_dist = -0.8
-me.chimney_yaw = 0.13
-me.chimney_height = 1.5
-function me.get_chimney_pos(self)
+sum_airship.chimney_dist = -0.8
+sum_airship.chimney_yaw = 0.13
+sum_airship.chimney_height = 1.5
+function sum_airship.get_chimney_pos(self)
     local p = self.object:get_pos()
     local yaw = self.object:get_yaw()
     local ret = {
-    x = p.x + (me.chimney_dist * math.sin(-yaw + me.chimney_yaw)),
-    y = p.y + me.chimney_height,
-    z = p.z + (me.chimney_dist * math.cos(-yaw + me.chimney_yaw))}
+    x = p.x + (sum_airship.chimney_dist * math.sin(-yaw + sum_airship.chimney_yaw)),
+    y = p.y + sum_airship.chimney_height,
+    z = p.z + (sum_airship.chimney_dist * math.cos(-yaw + sum_airship.chimney_yaw))}
     return ret
 end
 
@@ -300,7 +300,7 @@ function ship.on_step(self, dtime, moveresult)
         exit = pi.sneak
     end
     if exit then
-        me.detach(self)
+        sum_airship.detach(self)
         return false
     end
 
@@ -322,7 +322,7 @@ function ship.on_step(self, dtime, moveresult)
 
     if pi then
         if pi.up then forward = 1
-        elseif pi.cl.down then forward = -1 end
+        elseif pi.down then forward = -1 end
         if pi.jump then climb = 1
         elseif pi.aux1 then climb = -1 end
         if pi.right then right = 1
@@ -331,13 +331,13 @@ function ship.on_step(self, dtime, moveresult)
         local yaw = self.object:get_yaw()
         local dir = minetest.yaw_to_dir(yaw)
         self.object:set_yaw(yaw - right * dtime)
-        local added_vel = vector.multiply(dir, forward * dtime * me.speed * speedboost)
-        added_vel.y = added_vel.y + (climb * dtime * me.lift)
+        local added_vel = vector.multiply(dir, forward * dtime * sum_airship.speed * speedboost)
+        added_vel.y = added_vel.y + (climb * dtime * sum_airship.lift)
         v = vector.add(v, added_vel)
     end
 
     if self._driver then
-        local collide_force = me.get_balloon_collide(self)
+        local collide_force = sum_airship.get_balloon_collide(self)
         if collide_force ~= vector.new() then
             collide_force = vector.multiply(collide_force, 0.1)
             v = vector.multiply(v, 0.95)
@@ -383,12 +383,12 @@ function ship.on_step(self, dtime, moveresult)
 
     self.object:set_velocity(v)
 
-    me.update_sound(self, dtime, forward)
+    sum_airship.update_sound(self, dtime, forward)
 
 
     local is_thrust = self._driver and forward ~= 0
 
-    local chimney_pos = me.get_chimney_pos(self)
+    local chimney_pos = sum_airship.get_chimney_pos(self)
 
     local spread = 0.06
     if self._fuel > 0 or (math.random(0,100) > 80 and is_thrust) or math.random(0,100) > 95 then
@@ -413,9 +413,9 @@ function ship.on_step(self, dtime, moveresult)
 end
 
 
-minetest.register_entity("sum_airship:boat", ship)
+minetest.register_entity("sum_airship:airship_ENTITY", ship)
 
-minetest.register_craftitem("sum_airship:boat", {
+minetest.register_craftitem("sum_airship:airship", {
     description = "Airship",
     inventory_image = "sum_airship.png",
     groups = { vehicle = 1, airship = 1, transport = 1},
@@ -431,11 +431,18 @@ minetest.register_craftitem("sum_airship:boat", {
             end
         end
         local pos = vector.offset(pointed_thing.above, 0, 0, 0)
-        local self = minetest.add_entity(pos, "sum_airship:boat"):get_luaentity()
+        local self = minetest.add_entity(pos, "sum_airship:airship_ENTITY"):get_luaentity()
         if not minetest.is_creative_enabled(placer:get_player_name()) then
             itemstack:take_item()
         end
         return itemstack
     end,
 })
+minetest.register_alias("sum_airship:boat", "sum_airship:airship")
 
+
+if minetest.get_modpath("subtitles") ~= nil then
+    subtitles.register_description("sum_airship_lip_trill", "Engine")
+    subtitles.register_description("sum_airship_lip_trill_end", "Engine sputtering")
+    subtitles.register_description("sum_airship_fire", "Engine roaring")
+end

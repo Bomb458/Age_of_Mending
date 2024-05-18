@@ -27,7 +27,12 @@ local function test_for_break_me(pos, cause, user, count, payload)
         )
         minetest.add_item(p, stack)
       end
-      if ends_in(node.name, "_mesh_leaves") then return false end
+      if ends_in(node.name, "_mesh_leaves") then
+        local n = minetest.find_node_near(pos, 3, {"group:mesh_leaves"})
+        if n then
+          test_for_break_me(n, cause, user, count-1, payload)
+        end
+        return end
       return payload
     end
   elseif cause == "treefeller_start" and minetest.is_player(user) then
@@ -38,7 +43,7 @@ local function test_for_break_me(pos, cause, user, count, payload)
         start_pos = pos,
         tool_name = wieldname
       })
-      return false
+      return
     end
   end
 end
@@ -204,7 +209,7 @@ function pmb_wood.register_leaves2(name, tiles, tiles_simple)
     paramtype2 = "degrotate",
     groups = {
       oddly_breakable_by_hand = 1, nature = 1, snappy = 1, solid = 1, suffocates = 0,
-      leaves = 1, leaf_decay = 1, ["item_"..name.."_leaves"] = 1, flammable = 1 },
+      leaves = 1, mesh_leaves = 1, leaf_decay = 1, ["item_"..name.."_leaves"] = 1, flammable = 1 },
     is_ground_content = false,
     drop = drop,
     sounds = pmb_sounds.default_plant(), -- #TODO add leaf sounds
@@ -258,7 +263,7 @@ end
 minetest.register_abm({
   nodenames = {"group:leaf_decay"},
   neighbors = {'air'},
-  interval = 20.0,
+  interval = 10.0,
   chance = 100,
   action = function(pos, node, active_object_count, active_object_count_wider)
     leaf_decay(pos)
