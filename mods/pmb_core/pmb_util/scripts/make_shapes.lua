@@ -270,11 +270,70 @@ function pmb_util.register_post(node_name, flags)
 end
 
 
+w = 8
+local quarter_box = {
+    {-8/16, -8/16, -8/16,
+      0/16,  0/16,  8/16},
+}
+function pmb_util.register_quarter(node_name, flags)
+    if not flags then flags = {} end
+    local def = table.copy(minetest.registered_nodes[node_name])
+    def.groups = table.copy(def.groups)
+    if not def then error(node_name.." is not a real node! Cannot make a quarter!") end
+    local name = string.split(node_name, ":")[1]
+    def.groups.post = 1
+    def.groups["item_"..name.."_quarter"] = 1
+    def.groups.full_solid = 0
+    for i, group in pairs(flags and flags.remove_groups or {}) do
+        if def.groups[group] then
+            def.groups[group] = nil
+        end
+    end
+    if def.groups.fuel then def.groups.fuel = math.floor(def.groups.fuel * 0.25) end
+    def.description = (def.description .. " quarter")
+    def.drawtype = "nodebox"
+    def.paramtype = "light"
+    def.paramtype2 = "facedir"
+    if flags.drop then def.drop = flags.drop end
+    if flags.tiles then
+        def.tiles = flags.tiles
+    elseif not flags.no_world_align then
+        def.tiles = texture_align_world(def.tiles)
+    end
+    def.node_box = {
+        type = "fixed",
+        fixed = quarter_box
+    }
+    def.use_texture_alpha = "clip"
+    def.on_place = function(itemstack, placer, pointed_thing)
+        local pi = player_info.get(placer)
+        if pi and not (pi.ctrl.sneak and pi.ctrl.aux1) then
+            return pmb_util.rotate_and_place_quarter(itemstack, placer, pointed_thing, {no_yaw=false})
+        else
+            return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_facedir=nil,})
+        end
+    end
+    def._full_block = node_name
+
+    minetest.register_node(node_name .. "_quarter", def)
+
+    if minetest.get_modpath("pmb_tcraft") then
+        pmb_tcraft.register_craft({
+            output = node_name.."_quarter".." 8",
+            items = {
+                [node_name] = 4,
+            }
+        })
+    end
+end
+
+
 local shapes = {
     slab = pmb_util.register_slab,
     stair = pmb_util.register_stair,
     post = pmb_util.register_post,
     beam = pmb_util.register_beam,
+    quarter = pmb_util.register_quarter,
 }
 function pmb_util.register_all_shapes(node_name, exclude, flags)
     exclude = exclude or {}

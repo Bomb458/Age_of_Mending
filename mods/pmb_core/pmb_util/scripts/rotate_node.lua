@@ -87,19 +87,11 @@ local stair_look_dir = {
     [tostring(vector.new(-1, 0, 0))] = 3,
 }
 
-function pmb_util.rotate_and_place_stair(itemstack, placer, pointed_thing, flags)
-    local ret = pmb_util.try_rightclick(itemstack, placer, nil)
-    if ret then
-        return ret
-    end
-    if not pointed_thing then return itemstack end
-    if pointed_thing.type ~= "node" then return itemstack end
-    local def = minetest.registered_nodes[minetest.get_node(pointed_thing.above).name]
-    if (not def) or not (def.buildable_to) then return itemstack end
 
-    local lookdir = vector.normalize(placer:get_look_dir())
-    local pos = get_eyepos(placer)
-    local range = 12
+function pmb_util.get_ray_intersect_from_look(itemstack, player, pointed_thing, flags)
+    local lookdir = vector.normalize(player:get_look_dir())
+    local pos = get_eyepos(player)
+    local range = itemstack:get_definition().range or 12
     local lookpos = vector.multiply(lookdir, range)
     lookpos = vector.add(lookpos, pos)
     pointed_thing = nil
@@ -111,12 +103,26 @@ function pmb_util.rotate_and_place_stair(itemstack, placer, pointed_thing, flags
             break
         end
     end
+    return pointed_thing
+end
+
+
+function pmb_util.rotate_and_place_stair(itemstack, placer, pointed_thing, flags)
+    local ret = pmb_util.try_rightclick(itemstack, placer, nil)
+    if ret then return ret end
+    if not pointed_thing then return itemstack end
+    if pointed_thing.type ~= "node" then return itemstack end
+    local def = minetest.registered_nodes[minetest.get_node(pointed_thing.above).name]
+    if (not def) or not (def.buildable_to) then return itemstack end
+
+    pointed_thing = pmb_util.get_ray_intersect_from_look(itemstack, placer, pointed_thing, flags)
 
     if (not pointed_thing) or not pointed_thing.intersection_point then
         return itemstack end
-    local facedir = 0
 
+    local facedir = 0
     local intpos = pointed_thing.intersection_point
+    intpos.x = math.abs(intpos.x); intpos.y = math.abs(intpos.y); intpos.z = math.abs(intpos.z)
     if (intpos.y % 1 < 0.5) then
         facedir = 20
     elseif intpos.y % 1 == 0.5 and pointed_thing.under.y > pointed_thing.above.y then
@@ -139,6 +145,94 @@ function pmb_util.rotate_and_place_stair(itemstack, placer, pointed_thing, flags
         end
         facedir = (facedir + to_facedir) % 25
     end
+
+    minetest.set_node(pointed_thing.above, {name = itemstack:get_name(), param2 = facedir})
+    pmb_node_update.update_node_propagate(pointed_thing.above, "place", placer, 15)
+    if placer:is_player() and not minetest.is_creative_enabled(placer:get_player_name()) then
+        itemstack:take_item()
+    end
+    return itemstack
+end
+
+
+pmb_util.quarter_facedir_array = {
+    get_facedir = function(self, pos, face)
+        local ta = {
+            tostring(face)..":",
+            tostring(math.floor(math.abs(pos.x)*2) % 2),
+            tostring(math.floor(math.abs(pos.y)*2) % 2),
+            tostring(math.floor(math.abs(pos.z)*2) % 2)
+        }
+        -- ignore axis of face
+        local fi = self.face_axis_ignore[face]
+        ta[fi] = "1"
+
+        local t = ""
+        for i, v in pairs(ta) do
+            t = t..v
+        end
+
+        minetest.log(t.." : "..face)
+        return self[t] or 0
+    end,
+    face_axis_ignore = {
+        [5]=4,
+        [4]=4,
+        [3]=2,
+        [2]=2,
+        [1]=3,
+        [0]=3,
+    },
+
+    ["5:111"] = 0,
+    ["5:011"] = 2,
+    ["5:001"] = 20,
+    ["5:101"] = 22,
+
+    ["4:101"] = 22,
+    ["4:001"] = 20,
+    ["4:111"] = 0,
+    ["4:011"] = 2,
+
+    ["2:100"] = 23,
+    ["2:101"] = 21,
+    ["2:111"] = 1,
+    ["2:110"] = 3,
+
+    ["3:100"] = 23,
+    ["3:101"] = 21,
+    ["3:111"] = 1,
+    ["3:110"] = 3,
+
+    ["1:111"] = 8,
+    ["1:011"] = 10,
+    ["1:010"] = 6,
+    ["1:110"] = 4,
+
+    ["0:110"] = 4,
+    ["0:010"] = 6,
+    ["0:111"] = 8,
+    ["0:011"] = 10,
+}
+
+function pmb_util.rotate_and_place_quarter(itemstack, placer, pointed_thing, flags)
+    local ret = pmb_util.try_rightclick(itemstack, placer, nil)
+    if ret then return ret end
+    if not pointed_thing then return itemstack end
+    if pointed_thing.type ~= "node" then return itemstack end
+    local def = minetest.registered_nodes[minetest.get_node(pointed_thing.above).name]
+    if (not def) or not (def.buildable_to) then return itemstack end
+
+    pointed_thing = pmb_util.get_ray_intersect_from_look(itemstack, placer, pointed_thing, flags)
+
+    if (not pointed_thing) or not pointed_thing.intersection_point then
+        return itemstack end
+
+    local facedir = 0
+    local intpos = pointed_thing.intersection_point
+    facedir = pmb_util.quarter_facedir_array:get_facedir(
+        intpos,
+        minetest.dir_to_wallmounted(pointed_thing.under - pointed_thing.above))
 
     minetest.set_node(pointed_thing.above, {name = itemstack:get_name(), param2 = facedir})
     pmb_node_update.update_node_propagate(pointed_thing.above, "place", placer, 15)
