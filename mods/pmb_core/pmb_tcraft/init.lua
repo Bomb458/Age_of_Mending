@@ -287,16 +287,18 @@ function pmb_tcraft.try_to_craft_uid(player, uid, count)
 
     -- we can be sure the player can craft this now, so we just need to subtract the items and add the crafted ones
     local inv = player:get_inventory()
-    for i = 0, inv:get_size("main") do
-        local stack = inv:get_stack("main", i)
-        local name = stack:get_name()
-        if to_take[name] and to_take[name] > 0 then
-            local tmp_count = to_take[name]
-            to_take[name] = to_take[name] - stack:get_count()
-            stack:take_item(tmp_count)
-            inv:set_stack("main", i, stack)
-        elseif to_take[name] then
-            to_take[name] = nil
+    if not minetest.is_creative_enabled(player:get_player_name()) then
+        for i = 0, inv:get_size("main") do
+            local stack = inv:get_stack("main", i)
+            local name = stack:get_name()
+            if to_take[name] and to_take[name] > 0 then
+                local tmp_count = to_take[name]
+                to_take[name] = to_take[name] - stack:get_count()
+                stack:take_item(tmp_count)
+                inv:set_stack("main", i, stack)
+            elseif to_take[name] then
+                to_take[name] = nil
+            end
         end
     end
 
