@@ -171,8 +171,6 @@ pmb_util.quarter_facedir_array = {
         for i, v in pairs(ta) do
             t = t..v
         end
-
-        minetest.log(t.." : "..face)
         return self[t] or 0
     end,
     face_axis_ignore = {
