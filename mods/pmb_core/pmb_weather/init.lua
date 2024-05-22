@@ -4,7 +4,7 @@ local S = minetest.get_translator(mod_name)
 
 pmb_weather = {}
 
-pmb_weather.regisered_weathers = {}
+pmb_weather.registered_weathers = {}
 
 
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "internal.lua")

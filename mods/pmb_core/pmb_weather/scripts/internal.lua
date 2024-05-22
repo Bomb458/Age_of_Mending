@@ -2,7 +2,7 @@ local clamp = function(a, min, max)
     return math.min(math.max(a, min), max)
 end
 
-local regw = pmb_weather.regisered_weathers
+local regw = pmb_weather.registered_weathers
 
 pmb_weather.night_brightness = world_storage.wget("pmb_weather_night_brightness") or 0.15
 
