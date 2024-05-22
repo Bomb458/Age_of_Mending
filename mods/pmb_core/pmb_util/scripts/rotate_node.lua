@@ -146,10 +146,10 @@ function pmb_util.rotate_and_place_stair(itemstack, placer, pointed_thing, flags
         facedir = (facedir + to_facedir) % 25
     end
 
-    minetest.set_node(pointed_thing.above, {name = itemstack:get_name(), param2 = facedir})
-    pmb_node_update.update_node_propagate(pointed_thing.above, "place", placer, 15)
     if placer:is_player() and not minetest.is_creative_enabled(placer:get_player_name()) then
-        itemstack:take_item()
+        return minetest.item_place(itemstack, placer, pointed_thing, facedir)
+    else
+        minetest.item_place(ItemStack(itemstack), placer, pointed_thing, facedir)
     end
     return itemstack
 end
@@ -232,10 +232,10 @@ function pmb_util.rotate_and_place_quarter(itemstack, placer, pointed_thing, fla
         intpos,
         minetest.dir_to_wallmounted(pointed_thing.under - pointed_thing.above))
 
-    minetest.set_node(pointed_thing.above, {name = itemstack:get_name(), param2 = facedir})
-    pmb_node_update.update_node_propagate(pointed_thing.above, "place", placer, 15)
     if placer:is_player() and not minetest.is_creative_enabled(placer:get_player_name()) then
-        itemstack:take_item()
+        return minetest.item_place(itemstack, placer, pointed_thing, facedir)
+    else
+        minetest.item_place(ItemStack(itemstack), placer, pointed_thing, facedir)
     end
     return itemstack
 end
