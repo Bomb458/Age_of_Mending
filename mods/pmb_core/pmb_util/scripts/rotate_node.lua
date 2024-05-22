@@ -159,9 +159,9 @@ pmb_util.quarter_facedir_array = {
     get_facedir = function(self, pos, face)
         local ta = {
             tostring(face)..":",
-            tostring(math.floor(math.abs(pos.x)*2) % 2),
-            tostring(math.floor(math.abs(pos.y)*2) % 2),
-            tostring(math.floor(math.abs(pos.z)*2) % 2)
+            tostring(math.floor(math.abs(pos.x % 1)*2)),
+            tostring(math.floor(math.abs(pos.y % 1)*2)),
+            tostring(math.floor(math.abs(-pos.z % 1)*2))
         }
         -- ignore axis of face
         local fi = self.face_axis_ignore[face]
