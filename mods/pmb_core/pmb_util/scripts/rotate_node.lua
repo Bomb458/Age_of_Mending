@@ -70,8 +70,12 @@ function pmb_util.rotate_and_place_against(position, placer, itemstack, pointed_
         end
     end
 
-    minetest.set_node(position, {name = wield_name, param2 = facedir2})
-    pmb_node_update.update_node_propagate(pointed_thing.above, "place", placer, 15)
+    if placer:is_player() and not minetest.is_creative_enabled(placer:get_player_name()) then
+        return minetest.item_place(itemstack, placer, pointed_thing, facedir2)
+    else
+        minetest.item_place(ItemStack(itemstack), placer, pointed_thing, facedir2)
+    end
+    return itemstack
 end
 
 local function get_eyepos(player)

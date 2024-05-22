@@ -39,8 +39,11 @@ function pmb_items.bucket.put_liquid(itemstack, user, pointed_thing, liquid_node
         end
     end
 
-    minetest.set_node(pos, {name=liquid_node_name}, true)
-
+    if placer:is_player() and not minetest.is_creative_enabled(placer:get_player_name()) then
+        return minetest.item_place(itemstack, placer, pointed_thing, facedir)
+    else
+        minetest.item_place(ItemStack(itemstack), placer, pointed_thing, facedir)
+    end
     return itemstack
 end
 
