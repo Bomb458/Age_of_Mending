@@ -221,6 +221,47 @@ local function do_all_group_crafts()
     _tracked_groups = nil
 end
 
+local function is_item_craftable(itemname)
+    for i, recipe in pairs(recipe_index) do
+        if ItemStack(recipe.output):get_name() == itemname then
+            return true
+        end
+    end
+    return false
+end
+
+minetest.register_node("pmb_tcraft:unobtainium", {
+    description = "unobtainium",
+    groups = { not_in_creative_inventory = 1, blast_resistance = -1 },
+    paramtype = 'light',
+    drawtype = "glasslike",
+    tiles = {"blank.png"},
+    sunlight_propagates = true,
+    floodable = false,
+    pointable = false,
+    walkable = true,
+    buildable_to = false,
+    diggable = false,
+    _on_node_update = function(pos, cause, user, count, payload)
+        minetest.set_node(pos, {name="air"})
+    end,
+    drop = "",
+})
+
+local function add_crafts_for_noncraftable_nodes()
+    for itemname, itemdef in pairs(minetest.registered_items) do
+        if (minetest.get_item_group(itemname, "not_in_creative_inventory") == 0)
+        and (not is_item_craftable(itemname)) then
+            pmb_tcraft.register_craft({
+                output = itemname .. " 10",
+                items = {
+                    ["unobtanable"] = 1
+                }
+            })
+        end
+    end
+end
+
 minetest.register_on_mods_loaded(function()
     local _start = os.clock()
 
@@ -250,6 +291,7 @@ minetest.register_on_mods_loaded(function()
 
 
     do_all_group_crafts()
+    add_crafts_for_noncraftable_nodes()
     -- sort_crafts()
 end)
 

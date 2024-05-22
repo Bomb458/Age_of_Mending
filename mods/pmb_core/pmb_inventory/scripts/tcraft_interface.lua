@@ -133,7 +133,8 @@ function pmb_inventory.tcraft_get_formspec(player, method, flags)
     "bgimg_hovered=pmb_tcraft_circle.png^[colorize:#111111a0:255]"
     fs = fs .. "style_type[label;font_size=*0.75;textcolor=#fff;font=normal]"
     local id = 0
-    for k, recipe in ipairs(craftable) do
+    for k, recipe in ipairs(craftable) do repeat
+        if recipe.items.unobtanable then break end
         local l = -0.2
         for name, count in pairs(recipe.items) do
             -- item_image_button[<X>,<Y>;<W>,<H>;<item name>;<name>;<label>]
@@ -151,7 +152,7 @@ function pmb_inventory.tcraft_get_formspec(player, method, flags)
             l = l + 0.28
             id = id + 1
         end
-    end
+    until true end
 
     -- x10 craft button
     fs = fs .. "style_type[image_button;bgimg=pmb_tcraft_x10.png;bgimg_hovered=pmb_tcraft_x10_hover.png]"
