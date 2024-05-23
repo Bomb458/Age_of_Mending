@@ -73,7 +73,6 @@ local function craft_index_to_fsu_x(k)
 end
 
 function pmb_inventory.tcraft_get_formspec(player, method, flags)
-    local clock = os.clock()
     if not method then method = "normal" end
     if not flags then flags = {} end
     if not pl[player] then pl[player] = {scroll = 0, stash = {}, craftable = {}} end
@@ -183,7 +182,6 @@ function pmb_inventory.tcraft_get_formspec(player, method, flags)
     if minetest.is_creative_enabled(player:get_player_name()) and len > 1000 then
         pl[player].stash[method].creative = true
     end
-    minetest.log(os.clock() - clock)
     return fs
 end
 
