@@ -50,9 +50,7 @@ minetest.register_node('pmb_underworld:arlior_brick_ornate', {
     tiles = {"pmb_underworld_arlior_brick_ornate_top.png", "pmb_underworld_arlior_brick_ornate_top.png", "pmb_underworld_arlior_brick_ornate.png", },
     sounds = pmb_sounds.default_stone(),
     paramtype2 = "facedir",
-    after_place_node = function(pos, placer, itemstack, pointed_thing)
-        pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0})
-    end,
+    on_place = pmb_util.rotate_and_place,
 })
 if true then
     local s = "pmb_underworld:arlior_brick"

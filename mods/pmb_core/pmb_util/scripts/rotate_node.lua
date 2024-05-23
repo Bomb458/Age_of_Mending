@@ -26,6 +26,14 @@ function pmb_util.get_face_dir_vector(v)
 end
 
 -- places the node so that the base of the node is attached to the face of the node you're pointing at
+function pmb_util.rotate_and_place(itemstack, placer, pointed_thing)
+    local stack = minetest.rotate_and_place(ItemStack(itemstack), placer, pointed_thing, nil, {})
+    if placer and placer:is_player() and minetest.is_creative_enabled(placer:get_player_name()) then
+        return itemstack
+    end
+    return stack
+end
+
 function pmb_util.rotate_and_place_against(position, placer, itemstack, pointed_thing, flags)
     if not placer then return itemstack end
     local ret = pmb_util.try_rightclick(itemstack, placer, nil, true)
@@ -70,11 +78,9 @@ function pmb_util.rotate_and_place_against(position, placer, itemstack, pointed_
         end
     end
 
-    if placer:is_player() and not minetest.is_creative_enabled(placer:get_player_name()) then
-        return minetest.item_place(itemstack, placer, pointed_thing, facedir2)
-    else
-        minetest.item_place(ItemStack(itemstack), placer, pointed_thing, facedir2)
-    end
+    node.param2 = facedir2
+    minetest.set_node(position, node)
+
     return itemstack
 end
 

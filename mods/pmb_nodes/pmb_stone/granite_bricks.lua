@@ -66,9 +66,7 @@ minetest.register_node('pmb_stone:granite_brick_pillar', {
     tiles = {"pmb_stone_granite_brick_pillar_top.png", "pmb_stone_granite_brick_pillar_top.png", "pmb_stone_granite_brick_pillar.png"},
     sounds = pmb_sounds.default_stone(),
     paramtype2 = "facedir",
-    after_place_node = function(pos, placer, itemstack, pointed_thing)
-        pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0})
-    end,
+    on_place = pmb_util.rotate_and_place,
 })
 if true then
     local g = "pmb_stone:granite_brick"

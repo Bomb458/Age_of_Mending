@@ -91,6 +91,9 @@ minetest.register_node('pmb_pipes:pipe', {
     connects_to = { "group:pipe", "group:storage", "group:chest", "group:cooker" },
     collision_box = pipe_box1,
     selection_box = pipe_box1,
+    -- on_place = function(itemstack, placer, pointed_thing)
+    --     return pmb_util.rotate_and_place(itemstack, placer, pointed_thing)
+    -- end,
     after_place_node = function(pos, placer, itemstack, pointed_thing)
         pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing)
         -- tell the game what node it's pointing into

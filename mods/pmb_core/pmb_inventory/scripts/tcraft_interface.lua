@@ -79,7 +79,13 @@ function pmb_inventory.tcraft_get_formspec(player, method, flags)
 
     if not pl[player].stash[method] then
         pl[player].stash[method] = {time = 1}
-    elseif pl[player].stash[method].time > 0 and pl[player].stash[method].last_formspec ~= nil then
+    end
+
+    if pl[player].stash[method].creative then
+        return pl[player].stash[method].last_formspec
+    end
+
+    if pl[player].stash[method].time > 0 and pl[player].stash[method].last_formspec ~= nil then
         return pl[player].stash[method].last_formspec
     else
         pl[player].stash[method].time = 1
@@ -164,10 +170,15 @@ function pmb_inventory.tcraft_get_formspec(player, method, flags)
     end
 
     fs = fs .. "scroll_container_end[]"
-    if string.len(fs) ~= string.len(pl[player].stash[method].last_formspec or "") then
+    local len = string.len(fs)
+    if len ~= pl[player].stash[method].last_length or -1 then
         pl[player].refresh_grace = 0.5
     end
     pl[player].stash[method].last_formspec = fs
+    pl[player].stash[method].last_length = fs
+    if minetest.is_creative_enabled(player:get_player_name()) and len > 1000 then
+        pl[player].stash[method].creative = true
+    end
     return fs
 end
 

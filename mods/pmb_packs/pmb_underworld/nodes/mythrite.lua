@@ -95,9 +95,7 @@ minetest.register_node('pmb_underworld:mythrite_brick_pillar', {
     sounds = pmb_sounds.default_stone(),
     light_source = pmb_underworld.lava_rock_light + 2,
     paramtype2 = "facedir",
-    after_place_node = function(pos, placer, itemstack, pointed_thing)
-        pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0})
-    end,
+    on_place = pmb_util.rotate_and_place,
 })
 if true then
     local g = "pmb_underworld:mythrite_brick"

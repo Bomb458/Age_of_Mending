@@ -109,7 +109,7 @@ function pmb_wood.register_plank(name, tiles)
     },
     tiles = tiles,
     sounds = pmb_sounds.default_wood(),
-    after_place_node = pmb_wood.on_place_plank,
+    on_place = pmb_util.rotate_and_place,
   })
   minetest.register_craft({
     output = 'pmb_wood:' .. node_name .. '_plank ' .. plank_per_planks,
@@ -130,9 +130,7 @@ function pmb_wood.register_log(name, tiles)
     tiles = tiles,
     sounds = pmb_sounds.default_wood(),
     paramtype2 = "facedir",
-    after_place_node = function(pos, placer, itemstack, pointed_thing)
-        pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0})
-    end,
+    on_place = pmb_util.rotate_and_place,
     _on_node_update = test_for_break_me,
     after_dig_node = function(pos, oldnode, oldmetadata, digger)
       test_for_break_me(pos, "treefeller_start", digger, 1)
