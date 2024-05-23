@@ -73,6 +73,7 @@ local function craft_index_to_fsu_x(k)
 end
 
 function pmb_inventory.tcraft_get_formspec(player, method, flags)
+    local clock = os.clock()
     if not method then method = "normal" end
     if not flags then flags = {} end
     if not pl[player] then pl[player] = {scroll = 0, stash = {}, craftable = {}} end
@@ -127,33 +128,36 @@ function pmb_inventory.tcraft_get_formspec(player, method, flags)
     -- button to craft and visual for item crafted
     fs = fs .. "style_type[item_image_button;bgimg=pmb_tcraft_bg.png^[opacity:100;bgimg_hovered=pmb_tcraft_bg.png^[opacity:180]"
 
+    local t = {fs}
     for k, recipe in ipairs(craftable) do
-        local dims = tostring(-0.1 + craft_index_to_fsu_x(k))..","..tostring(craft_index_to_fsu_y(k))..";1,1;"
-
-        fs = fs .. "item_image_button["..dims..recipe.output..";".."tcraftid_"..tostring(recipe.uid).."_1".."; ]"
+        table.insert(t, "item_image_button["..
+        tostring(-0.1 + craft_index_to_fsu_x(k))..","..tostring(craft_index_to_fsu_y(k))..";1,1;"..
+        recipe.output..";".."tcraftid_"..tostring(recipe.uid).."_1".."; ]")
     end
 
     -- visual for recipe ingredients
-    fs = fs .. "style_type[item_image_button;"..
-            "bgimg=pmb_tcraft_circle.png^[colorize:#333333a0:255;"..
-    "bgimg_hovered=pmb_tcraft_circle.png^[colorize:#111111a0:255]"
-    fs = fs .. "style_type[label;font_size=*0.75;textcolor=#fff;font=normal]"
+    table.insert(t, "style_type[item_image_button;"..
+        "bgimg=pmb_tcraft_circle.png^[colorize:#333333a0:255;"..
+        "bgimg_hovered=pmb_tcraft_circle.png^[colorize:#111111a0:255]")
+    table.insert(t, "style_type[label;font_size=*0.75;textcolor=#fff;font=normal]")
     local id = 0
     for k, recipe in ipairs(craftable) do repeat
         if recipe.items.unobtanable then break end
         local l = -0.2
         for name, count in pairs(recipe.items) do
             -- item_image_button[<X>,<Y>;<W>,<H>;<item name>;<name>;<label>]
-            fs = fs .. "item_image_button["..
-            tostring(l + craft_index_to_fsu_x(k))..","..
-            tostring(0.75 + craft_index_to_fsu_y(k))..";0.5,0.5;"..
-            name..";tcinf_"..tostring(id).. "; "..--tostring(count > 1 and count or "")..
-            "]"
+            table.insert(t, "item_image_button["..
+                tostring(l + craft_index_to_fsu_x(k))..","..
+                tostring(0.75 + craft_index_to_fsu_y(k))..";0.5,0.5;"..
+                name..";tcinf_"..tostring(id).. "; "..--tostring(count > 1 and count or "")..
+                "]"
+            )
 
-            fs = fs .. "label["..
-            tostring(l + 0.1 + craft_index_to_fsu_x(k))..","..
-            tostring(0.8 + craft_index_to_fsu_y(k))..";"..
-            tostring(tostring(count > 1 and count or "")).."]"
+            table.insert(t, "label["..
+                tostring(l + 0.1 + craft_index_to_fsu_x(k))..","..
+                tostring(0.8 + craft_index_to_fsu_y(k))..";"..
+                tostring(tostring(count > 1 and count or "")).."]"
+            )
 
             l = l + 0.28
             id = id + 1
@@ -161,15 +165,15 @@ function pmb_inventory.tcraft_get_formspec(player, method, flags)
     until true end
 
     -- x10 craft button
-    fs = fs .. "style_type[image_button;bgimg=pmb_tcraft_x10.png;bgimg_hovered=pmb_tcraft_x10_hover.png]"
-    fs = fs .. "style_type[image_button;border=false]"
+    table.insert(t, "style_type[image_button;bgimg=pmb_tcraft_x10.png;bgimg_hovered=pmb_tcraft_x10_hover.png]")
+    table.insert(t, "style_type[image_button;border=false]")
     for k, recipe in ipairs(craftable) do
-        local dims = tostring(-0.2 + craft_index_to_fsu_x(k))..","..tostring(0.5 + craft_index_to_fsu_y(k))..";0.4,0.4;"
-
-        fs = fs .. "image_button["..dims.."blank.png;".."tcraftid_"..tostring(recipe.uid).."_10".."; ]"
+        table.insert(t, "image_button["..tostring(-0.2 + craft_index_to_fsu_x(k))..","..tostring(0.5 + craft_index_to_fsu_y(k))..
+        ";0.4,0.4;".."blank.png;".."tcraftid_"..tostring(recipe.uid).."_10".."; ]")
     end
 
-    fs = fs .. "scroll_container_end[]"
+    table.insert(t, "scroll_container_end[]")
+    fs = table.concat(t, "")
     local len = string.len(fs)
     if len ~= pl[player].stash[method].last_length or -1 then
         pl[player].refresh_grace = 0.5
@@ -179,6 +183,7 @@ function pmb_inventory.tcraft_get_formspec(player, method, flags)
     if minetest.is_creative_enabled(player:get_player_name()) and len > 1000 then
         pl[player].stash[method].creative = true
     end
+    minetest.log(os.clock() - clock)
     return fs
 end
 
