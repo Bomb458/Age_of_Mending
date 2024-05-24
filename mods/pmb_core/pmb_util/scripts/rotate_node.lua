@@ -156,12 +156,7 @@ function pmb_util.rotate_and_place_stair(itemstack, placer, pointed_thing, flags
         facedir = (facedir + to_facedir) % 25
     end
 
-    if placer:is_player() and not minetest.is_creative_enabled(placer:get_player_name()) then
-        return minetest.item_place(itemstack, placer, pointed_thing, facedir)
-    else
-        minetest.item_place(ItemStack(itemstack), placer, pointed_thing, facedir)
-    end
-    return itemstack
+    return minetest.item_place(itemstack, placer, pointed_thing, facedir)
 end
 
 
@@ -242,12 +237,7 @@ function pmb_util.rotate_and_place_quarter(itemstack, placer, pointed_thing, fla
         intpos,
         minetest.dir_to_wallmounted(pointed_thing.under - pointed_thing.above))
 
-    if placer:is_player() and not minetest.is_creative_enabled(placer:get_player_name()) then
-        return minetest.item_place(itemstack, placer, pointed_thing, facedir)
-    else
-        minetest.item_place(ItemStack(itemstack), placer, pointed_thing, facedir)
-    end
-    return itemstack
+    return minetest.item_place(itemstack, placer, pointed_thing, facedir)
 end
 
 local adjacent = {
