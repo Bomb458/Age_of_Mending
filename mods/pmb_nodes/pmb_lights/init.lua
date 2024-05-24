@@ -28,7 +28,7 @@ minetest.register_node("pmb_lights:torch", {
     _on_node_update = function(pos, cause, user, count, payload)
         if pmb_util.has_adjacent(pos, "full_solid") > 0 then
             pmb_util.rotate_to_group(pos, "full_solid")
-        elseif not pmb_util.has_pointable_node_at(vector.offset(pos, 0, -0.5, 0)) then
+        elseif not pmb_util.has_pointable_node_at(vector.offset(pos, 0, -0.51, 0)) then
             minetest.dig_node(pos)
         end
     end
