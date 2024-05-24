@@ -3,8 +3,8 @@ local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
 local damage_groups = {
-    pierce=1,
-    blunt=5,
+    pierce=2,
+    blunt=3,
     projectile=1,
 }
 
@@ -24,8 +24,20 @@ minetest.register_entity("pmb_kelar:rock_ENTITY", {
     },
     on_step = function(self, dtime)
         if self._age > 10 then
-            
             self.object:remove()
+        end
+        self._tsound = (self._tsound or 0) + dtime
+        if self._tsound > 0.2 then
+            self._tsound = 0
+            if self._pmb_sound_id then
+                minetest.sound_fade(self._pmb_sound_id, 1, 0)
+            end
+            self._pmb_sound_id = minetest.sound_play(("pmb_wind_rush_loop_high"), {
+                gain = 0.2,
+                object = self.object,
+                max_hear_distance = 20,
+                pitch = 2,
+            })
         end
         pmb_combat.projectile.on_step(self, dtime, {})
     end,
@@ -41,6 +53,12 @@ minetest.register_entity("pmb_kelar:rock_ENTITY", {
         end
     end,
     _prj_on_collide = function(self, pointed_thing)
+        minetest.sound_play(("pmb_stone_step"), {
+            gain = 6,
+            pos = self.object:get_pos(),
+            max_hear_distance = 30,
+            pitch = 0.8,
+        })
         if pointed_thing.type == "node" then
             self.object:set_velocity(vector.new(0,0,0))
         elseif (not self._prj_skip_objects) and pointed_thing.ref and pointed_thing.ref ~= self._prj_owner then
@@ -55,13 +73,6 @@ minetest.register_entity("pmb_kelar:rock_ENTITY", {
                 self._avg_vel
             )
             self.object:set_velocity(vector.new(0,0,0))
-            minetest.sound_play(("pmb_kelar_rock_hit"), {
-                gain = 1.0,
-                pos = self._last_pos,
-                object = self.object,
-                max_hear_distance = 20,
-                pitch = (math.random()*0.1) + 0.90
-            })
             self._prj_skip_objects = true
         end
         self.object:remove()
@@ -91,9 +102,9 @@ minetest.register_entity("pmb_kelar:rock_ENTITY", {
             maxexptime = 0.2,
         })
         self._pmb_sound_id = minetest.sound_play(("pmb_wind_rush_loop"), {
-            gain = 0.1,
+            gain = 0.5,
             object = self.object,
-            max_hear_distance = 20,
+            max_hear_distance = 30,
             pitch = 2,
         })
     end,
