@@ -27,16 +27,16 @@ minetest.register_entity("pmb_kelar:rock_ENTITY", {
             self.object:remove()
         end
         self._tsound = (self._tsound or 0) + dtime
-        if self._tsound > 0.8 then
+        if self._tsound > 0.5 then
             self._tsound = 0
             if self._pmb_sound_id then
                 minetest.sound_fade(self._pmb_sound_id, 1, 0)
             end
             self._pmb_sound_id = minetest.sound_play(("pmb_wind_rush_loop_high"), {
-                gain = 0.2,
+                gain = 0.1,
                 object = self.object,
                 max_hear_distance = 20,
-                pitch = 2,
+                pitch = 1.5,
             })
         end
         pmb_combat.projectile.on_step(self, dtime, {})
@@ -102,10 +102,10 @@ minetest.register_entity("pmb_kelar:rock_ENTITY", {
             maxexptime = 0.2,
         })
         self._pmb_sound_id = minetest.sound_play(("pmb_wind_rush_loop"), {
-            gain = 0.5,
+            gain = 0.1,
             object = self.object,
-            max_hear_distance = 30,
-            pitch = 2,
+            max_hear_distance = 20,
+            pitch = 1.5,
         })
     end,
     get_staticdata = function(self)

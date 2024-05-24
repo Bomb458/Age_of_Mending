@@ -176,7 +176,13 @@ local kelar = {
             end,
             -- animation = "charge",
             step = function(self, dtime, moveresult)
-                if not self._pmb_attack_cooldown then self._pmb_attack_cooldown = 2 end
+                if not self._pmb_attack_cooldown then
+                    if math.random() < 0.3 then
+                        self._pmb_attack_cooldown = 0.3
+                    else
+                        self._pmb_attack_cooldown = math.random() * 4 + 1
+                    end
+                end
                 if self._pmb_attack_cooldown > 0 then self._pmb_attack_cooldown = self._pmb_attack_cooldown - dtime end
                 local dist = pmb_entity_api.get_target_dist(self)
 
@@ -233,8 +239,10 @@ local kelar = {
                     end
                 end
 
-                if has_los and (self._pmb_attack_cooldown <= 0) and (dist and dist < 25) then
-                    if (dist < 7) and (math.random() < 0.7) then
+                if (dist < 12) and self._pmb_attack_cooldown > 0.5 then
+                    self._pmb_attack_cooldown = self._pmb_attack_cooldown - dtime * 2 end
+                if has_los and (self._pmb_attack_cooldown <= 0) and (dist and dist < 30) then
+                    if (dist < 12) and (math.random() < 0.7) then
                         self._pmb_attack_cooldown = nil
                         return "pre_lunge"
                     else
@@ -269,21 +277,21 @@ local kelar = {
                     if tpos then
                         local tvel = self._pmb_target:get_velocity()
                         local dist = vector.distance(pos, tpos)
-                        tvel = vector.multiply(tvel, 0.5)
+                        tvel = vector.multiply(tvel, (dist / 20) * (math.random()/2 + 0.5))
 
                         tpos = vector.add(tpos, tvel)
-                        -- tpos = vector.offset(tpos,
-                        --     ((math.random() - 0.5) * 1.5),
-                        --     ((math.random() - 0.5) * 1.5),
-                        --     ((math.random() - 0.5) * 1.5))
+                        tpos = vector.offset(tpos,
+                            ((math.random() - 0.5) * 1),
+                            ((math.random() - 0.5) * 1),
+                            ((math.random() - 0.5) * 1))
 
                         dir = vector.direction(pos, tpos)
-                        dir.y = dir.y + 0.010 * (dist*0.8) + 0.05
+                        dir.y = dir.y + 0.017 * (dist) + 0.05
                     else break end
 
                     local ent = pmb_combat.projectile.add_projectile(self.object,
                         "pmb_kelar:rock_ENTITY",
-                        pos, dir, 30
+                        pos, dir, 20
                     )
                     minetest.sound_play(("pmb_whap"), {
                         gain = 1.4,
@@ -340,7 +348,7 @@ local kelar = {
                 local dir = vector.direction(pos, target_pos)
                 local yaw = minetest.dir_to_yaw(dir)
                 self.object:set_yaw(yaw)
-                dir = vector.multiply(dir, self._pmb_speed * 1.3)
+                dir = vector.multiply(dir, self._pmb_speed * 2.5)
                 dir.y = 4
                 self.object:set_velocity(dir)
                 self._pmb_lunge_jump = true
@@ -348,9 +356,14 @@ local kelar = {
             step = function(self, dtime, moveresult)
 
                 if self._pmb_state_time >= 34 * (1 / pmb_entity_api.get_current_animation_length(self)) then
+                    local vel = self.object:get_velocity() * 0.5
+                    self.object:set_velocity(vel)
                     return "charge"
                 end
-
+                if self._pmb_state_time > 0.7 then
+                    local vel = self.object:get_velocity() * 0.99
+                    self.object:set_velocity(vel)
+                end
                 if self._pmb_lunge_jump and self._pmb_state_time > 3 * (1 / pmb_entity_api.get_current_animation_length(self)) then
                     self._pmb_lunge_jump = false
                     local vel = self.object:get_velocity()
@@ -471,7 +484,7 @@ local kelar = {
         idle = {frames={x=0, y=39}, blend=0.2},
         charge = {frames={x=40, y=57}, blend=0.2},
         pre_lunge = {frames={x=110, y=114}, blend=0.2, speed = 24, loop = false},
-        lunge = {frames={x=115, y=149}, blend=0.2, speed = 24, loop = false},
+        lunge = {frames={x=115, y=149}, blend=0.2, speed = 32, loop = false},
         throw = {frames={x=60, y=106}, blend=0.2, speed = 24, loop = false},
         death = {frames={x=150, y=169}, blend=0.2, speed = 24, loop = false},
     },
