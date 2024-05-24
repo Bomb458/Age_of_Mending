@@ -54,9 +54,7 @@ function pmb_combat.projectile.on_step(self, dtime, flags)
 
     if self._last_pos and self._prj_do_collision_checks then
         local lastpos = self._last_pos
-        if vector.distance(lastpos, pos) < 1 then
-            lastpos = vector.direction(pos, self._last_pos) + pos
-        end
+        lastpos = lastpos + vector.direction(pos, lastpos)
         local ray = minetest.raycast(lastpos, pos, true, false)
         for pointed_thing in ray do
             if pointed_thing.ref ~= self.object and pointed_thing.ref ~= self._prj_owner
