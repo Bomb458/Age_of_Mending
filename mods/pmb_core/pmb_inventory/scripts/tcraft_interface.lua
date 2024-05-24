@@ -174,11 +174,11 @@ function pmb_inventory.tcraft_get_formspec(player, method, flags)
     table.insert(t, "scroll_container_end[]")
     fs = table.concat(t, "")
     local len = string.len(fs)
-    if len ~= pl[player].stash[method].last_length or -1 then
+    if len ~= pl[player].stash[method].last_length then
         pl[player].refresh_grace = 0.5
     end
     pl[player].stash[method].last_formspec = fs
-    pl[player].stash[method].last_length = fs
+    pl[player].stash[method].last_length = len
     if minetest.is_creative_enabled(player:get_player_name()) and len > 1000 then
         pl[player].stash[method].creative = true
     end
