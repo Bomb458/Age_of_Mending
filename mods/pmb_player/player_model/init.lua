@@ -140,12 +140,12 @@ local tpv_camera_offset = vector.new(6, -1 + ((default_height * player_height_mu
 local collisionbox = function()
     return {
     -0.3,  0.0, -0.3,
-     0.3,  default_height * player_height_mult + (4/16),  0.3}
+     0.3,  default_height * player_height_mult + (6/16),  0.3}
 end
 local selectionbox = function()
     return {
     -0.5,  0.0, -0.5,
-     0.5,  default_height * player_height_mult + (4/16) + (8/16),  0.5}
+     0.5,  default_height * player_height_mult + (6/16),  0.5}
 end
 
 function player_model.to_standing(player)
@@ -153,20 +153,20 @@ function player_model.to_standing(player)
     player:set_properties({
         collisionbox = collisionbox(),
         selectionbox = selectionbox(),
-        eye_height = default_height*player_height_mult,
+        eye_height = default_height*player_height_mult + (2/16),
     })
     player:set_eye_offset(vector.new(0, 0, 0), tpv_camera_offset)
 end
 function player_model.to_sneaking(player)
     pl[player].was_sneaking = true
     local cbox = collisionbox()
-    cbox[5] = cbox[5] - (12/16)
+    cbox[5] = cbox[5] - (14/16)
     local sbox = selectionbox()
     sbox[5] = sbox[5] - (12/16)
     player:set_properties({
         collisionbox = cbox,
         selectionbox = sbox,
-        eye_height = default_height*player_height_mult - (12/16),
+        eye_height = default_height*player_height_mult - (10/16),
     })
     player:set_eye_offset(vector.new(0, 0, 0), vector.add(tpv_camera_offset, vector.new(0, -2, 0)))
 end

@@ -27,7 +27,7 @@ minetest.register_entity("pmb_kelar:rock_ENTITY", {
             self.object:remove()
         end
         self._tsound = (self._tsound or 0) + dtime
-        if self._tsound > 0.2 then
+        if self._tsound > 0.8 then
             self._tsound = 0
             if self._pmb_sound_id then
                 minetest.sound_fade(self._pmb_sound_id, 1, 0)

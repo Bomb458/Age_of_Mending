@@ -272,18 +272,18 @@ local kelar = {
                         tvel = vector.multiply(tvel, 0.5)
 
                         tpos = vector.add(tpos, tvel)
-                        tpos = vector.offset(tpos,
-                            ((math.random() - 0.5) * 2),
-                            ((math.random() - 0.5) * 2),
-                            ((math.random() - 0.5) * 2))
+                        -- tpos = vector.offset(tpos,
+                        --     ((math.random() - 0.5) * 1.5),
+                        --     ((math.random() - 0.5) * 1.5),
+                        --     ((math.random() - 0.5) * 1.5))
 
                         dir = vector.direction(pos, tpos)
-                        dir.y = dir.y + 0.20 * (dist / 80) + 0.05
+                        dir.y = dir.y + 0.010 * (dist*0.8) + 0.05
                     else break end
 
                     local ent = pmb_combat.projectile.add_projectile(self.object,
                         "pmb_kelar:rock_ENTITY",
-                        pos, dir, 40
+                        pos, dir, 30
                     )
                     minetest.sound_play(("pmb_whap"), {
                         gain = 1.4,
