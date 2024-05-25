@@ -5,7 +5,7 @@ local S = minetest.get_translator(mod_name)
 minetest.register_craftitem("pmb_food:baked_potato", {
     description = S("Baked potato"),
     inventory_image = "pmb_baked_potato.png",
-    groups = { item_baked_potato = 1, craftitem = 1, },
+    groups = { item_baked_potato = 1, craftitem = 1, food = 1, },
 })
 pmb_util.register_wield_use_delay("pmb_food:baked_potato", {
     windup = 2,
@@ -70,7 +70,7 @@ pmb_cooking.register_cooking({
 minetest.register_craftitem("pmb_food:cooked_animal_meat", {
     description = S("Animal Meat"),
     inventory_image = "pmb_cooked_animal_meat.png",
-    groups = { item_cooked_animal_meat = 1, craftitem = 1, },
+    groups = { item_cooked_animal_meat = 1, craftitem = 1, food = 1, },
 })
 pmb_util.register_wield_use_delay("pmb_food:cooked_animal_meat", {
     windup = 2,

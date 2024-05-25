@@ -80,7 +80,7 @@ minetest.register_node('pmb_pipes:pipe', {
     description = S("Copper Item Pipe"),
     _tt_color = 3,
     _tt_long_desc = S("Moves items to the next pipe or any inventory with a \"main\" list it's facing."),
-    groups = { cracky = 1, oddly_breakable_by_hand = 2, solid = 1, suffocates = 0, pipe = 1},
+    groups = { cracky = 1, oddly_breakable_by_hand = 2, solid = 1, furniture = 1, suffocates = 0, pipe = 1},
     tiles = {"pmb_pipes_siphon.png", "pmb_pipes_siphon.png", "pmb_pipes_pipe.png"},
     sounds = pmb_sounds.default_wood(),
     paramtype = "light",

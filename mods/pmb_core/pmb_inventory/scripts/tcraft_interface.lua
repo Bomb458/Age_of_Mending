@@ -11,6 +11,7 @@ pmb_inventory.tcraft.tabs_index = {
     {"blocks", "pmb_inv_tblocks.png"},
     {"shapes", "pmb_inv_tshapes.png"},
     {"furniture", "pmb_inv_tfurniture.png"},
+    {"food", "pmb_inv_tfood.png"},
     {"tools", "pmb_inv_ttools.png"},
     {"goods", "pmb_inv_tgoods.png"},
     {"misc", "pmb_inv_tmisc.png"},
@@ -244,6 +245,7 @@ function pmb_inventory.on_fields_tcraft(player, formname, fields)
                 pi.stash["normal"].time = 0
                 pi.stash["normal"].has_creative_fs = false
                 pi.stash["normal"].last_formspec = nil
+                pi.last_viewed_uid = -1
                 pi.scroll = 0
                 pmb_inventory.player.force_update_formspec(player)
             end

@@ -71,8 +71,9 @@ end
 
 minetest.register_node('pmb_cooking:oven', {
     description = S("Oven"),
-    _tt_long_desc = S(""),
-    groups = { item_oven = 1, solid = 1, suffocates = 1, oddly_breakable_by_hand = 2, cracky = 2, },
+    _tt_long_desc = S("Cooks food, using fuel such as wood or charcoal."),
+    _tt_how_to_use = S("Give fuel to fire box, give raw food to top of oven when already lit."),
+    groups = { item_oven = 1, solid = 1, furniture = 1, suffocates = 1, oddly_breakable_by_hand = 2, cracky = 2, },
     use_texture_alpha = "opaque",
     tiles = {
         -- top
@@ -221,8 +222,6 @@ local pot_size = {
 
 minetest.register_node('pmb_cooking:oven_top', {
     description = S("Cooking Pot"),
-    _tt_long_desc = S("Cooks food when placed above a lit fire.")..
-        S("Cooks ores when placed above a lit furnace."),
     groups = { item_cooking_pot = 1, solid = 1, oddly_breakable_by_hand = 2, cracky = 1, iron = 1, cooker = 1, cooker_boil = 1 },
     drawtype = "mesh",
     use_texture_alpha = "opaque",

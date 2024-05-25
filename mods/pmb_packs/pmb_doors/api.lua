@@ -98,7 +98,8 @@ function pmb_doors.register_standard_door(name, options)
     local node_name = options.node_name or string.lower(name)
     minetest.register_node('pmb_doors:' .. node_name .. '_door', {
         description = S(name.." Door"),
-        groups = options.groups or { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, ["item_"..name.."_plank"] = 1, flammable = 1, wire = 1, door = 1},
+        groups = options.groups or { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, furniture = 1,
+            wood = 1, ["item_"..name.."_plank"] = 1, flammable = 1, wire = 1, door = 1},
         drawtype = "mesh",
         paramtype = "light",
         sunlight_propagates = true,

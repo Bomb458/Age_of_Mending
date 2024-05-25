@@ -193,11 +193,11 @@ end
 pmb_tcraft.register_craft_process(function (def, item_name)
     local ndef = minetest.registered_nodes[item_name]
     if not ndef then return end
-    if (ndef.drawtype == "") or (ndef.drawtype == "normal") then
+    if minetest.get_item_group(item_name, "full_solid") > 0 then
         if table.indexof(def.tags, "blocks") <= 0 then
             table.insert(def.tags, "blocks")
         end
-    else
+    elseif minetest.get_item_group(item_name, "shape") > 0 then
         if table.indexof(def.tags, "shapes") <= 0 then
             table.insert(def.tags, "shapes")
         end
@@ -206,7 +206,7 @@ end)
 
 pmb_tcraft.register_craft_process(function (def, item_name)
     local tdef = minetest.registered_tools[item_name]
-    if tdef then
+    if tdef or (minetest.get_item_group(item_name, "tool") > 0) then
         if table.indexof(def.tags, "tools") <= 0 then
             table.insert(def.tags, "tools")
         end
@@ -217,6 +217,19 @@ pmb_tcraft.register_craft_process(function (def, item_name)
     if idef.type == "node" then return end
     if table.indexof(def.tags, "goods") <= 0 then
         table.insert(def.tags, "goods")
+    end
+end)
+
+pmb_tcraft.register_craft_process(function (def, item_name)
+    if minetest.get_item_group(item_name, "furniture") > 0 then
+        if table.indexof(def.tags, "furniture") <= 0 then
+            table.insert(def.tags, "furniture")
+        end
+    end
+    if minetest.get_item_group(item_name, "food") > 0 then
+        if table.indexof(def.tags, "food") <= 0 then
+            table.insert(def.tags, "food")
+        end
     end
 end)
 
@@ -239,7 +252,7 @@ function pmb_tcraft.register_craft(_def)
 
     if not def.tags then def.tags = {} end
     do_all_craft_processes(def, item_name)
-    if #def.tags == 0 then def.tags = nil end
+    if #def.tags == 0 then def.tags = {"misc"} end
 
     if not def.method then
         def.method = {"normal"}

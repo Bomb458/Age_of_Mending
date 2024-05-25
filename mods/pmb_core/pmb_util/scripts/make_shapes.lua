@@ -26,6 +26,7 @@ function pmb_util.register_slab(node_name, flags)
     if not def then error(node_name.." is not a real node! Cannot make a slab!") end
     local name = string.split(node_name, ":")[1]
     def.groups.slab = 1
+    def.groups.shape = 1
     def.groups["item_"..name.."_slab"] = 1
     def.groups.full_solid = 0
     for i, group in pairs(flags and flags.remove_groups or {}) do
@@ -104,6 +105,7 @@ function pmb_util.register_stair(node_name, flags)
     if not def then error(node_name.." is not a real node! Cannot make a stair!") end
     local name = string.split(node_name, ":")[1]
     def.groups.stair = 1
+    def.groups.shape = 1
     def.groups["item_"..name.."_stair"] = 1
     def.groups.full_solid = 0
     for i, group in pairs(flags and flags.remove_groups or {}) do
@@ -169,6 +171,7 @@ function pmb_util.register_beam(node_name, flags)
     if not def then error(node_name.." is not a real node! Cannot make a beam!") end
     local name = string.split(node_name, ":")[1]
     def.groups.beam = 1
+    def.groups.shape = 1
     def.groups["item_"..name.."_beam"] = 1
     def.groups.full_solid = 0
     for i, group in pairs(flags and flags.remove_groups or {}) do
@@ -229,6 +232,7 @@ function pmb_util.register_post(node_name, flags)
     if not def then error(node_name.." is not a real node! Cannot make a post!") end
     local name = string.split(node_name, ":")[1]
     def.groups.post = 1
+    def.groups.shape = 1
     def.groups["item_"..name.."_post"] = 1
     def.groups.full_solid = 0
     for i, group in pairs(flags and flags.remove_groups or {}) do
@@ -282,6 +286,7 @@ function pmb_util.register_quarter(node_name, flags)
     if not def then error(node_name.." is not a real node! Cannot make a quarter!") end
     local name = string.split(node_name, ":")[1]
     def.groups.post = 1
+    def.groups.shape = 1
     def.groups["item_"..name.."_quarter"] = 1
     def.groups.full_solid = 0
     for i, group in pairs(flags and flags.remove_groups or {}) do

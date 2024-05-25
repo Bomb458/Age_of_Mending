@@ -105,7 +105,7 @@ minetest.register_node("pmb_seelie:seelie_shrine", {
     description = S("Seelie Shrine"),
     _tt_color = 4,
     _tt_long_desc = S("Prevents mobs from spawning nearby."),
-    groups = { item_cooking_pot = 1, solid = 0, oddly_breakable_by_hand = 2, cracky = 1, },
+    groups = { item_cooking_pot = 1, solid = 0, furniture = 1, oddly_breakable_by_hand = 2, cracky = 1, },
     drawtype = "mesh",
     use_texture_alpha = "opaque",
     paramtype = "light",

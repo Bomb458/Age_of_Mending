@@ -233,7 +233,7 @@ minetest.register_tool("pmb_lantern:iron", {
     _tt_long_desc = S("Lights up when worn"),
     inventory_image = "pmb_lantern_iron.png",
     stack_max = 1,
-    groups = { usable = 1, light = 1, accessory = 1, },
+    groups = { usable = 1, light = 1, accessory = 1, tool = 1, },
     _on_equipped = function(itemstack, player, info)
         pmb_lantern.item.take_out(itemstack, player, info.to_list, info.to_index)
     end,

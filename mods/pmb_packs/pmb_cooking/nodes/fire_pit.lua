@@ -34,7 +34,7 @@ end
 minetest.register_node('pmb_cooking:fire_pit', {
     description = S("Fire Pit"),
     _tt_long_desc = S("Can help provide heat to cooking nodes above it."),
-    groups = { item_fire_pit = 1, solid = 1, oddly_breakable_by_hand = 2, stone = 1, cracky = 1, },
+    groups = { item_fire_pit = 1, solid = 1, furniture = 1, oddly_breakable_by_hand = 2, stone = 1, cracky = 1, },
     drawtype = "mesh",
     use_texture_alpha = "opaque",
     tiles = {"pmb_fire_pit.png",},

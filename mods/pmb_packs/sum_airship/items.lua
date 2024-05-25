@@ -6,7 +6,7 @@ minetest.register_craftitem("sum_airship:canvas_roll", {
     _doc_items_longdesc = S("Used in crafting airships."),
     inventory_image = "sum_airship_canvas.png",
     stack_max = 64,
-    groups = { craftitem = 1 },
+    groups = { craftitem = 1, goods = 1, },
 })
 minetest.register_craftitem("sum_airship:hull", {
     description = S("Airship Hull"),
@@ -14,5 +14,5 @@ minetest.register_craftitem("sum_airship:hull", {
     _doc_items_longdesc = S("Used in crafting airships."),
     inventory_image = "sum_airship_hull.png",
     stack_max = 1,
-    groups = { craftitem = 1 },
+    groups = { craftitem = 1, goods = 1, },
 })

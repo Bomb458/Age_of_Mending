@@ -114,7 +114,7 @@ minetest.register_craftitem("pmb_rope:rope_coil", {
     _tt_long_desc = S("Can be thrown at a wall or ceiling and will uncoil into rope you can climb on."),
     _tt_how_to_use = S("Use: [place node]").."\n"..S("aim at walls and overhangs"),
     inventory_image = "pmb_rope_coil.png",
-    groups = { item_rope_coil = 1, craftitem = 1, rope_coil = 1, },
+    groups = { item_rope_coil = 1, craftitem = 1, tool = 1, rope_coil = 1, },
     on_secondary_use = function(itemstack, user, pointed_thing)
         if not user:is_player() then return itemstack end
         local dir = user:get_look_dir()

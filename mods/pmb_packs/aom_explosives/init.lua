@@ -82,7 +82,7 @@ minetest.register_node('aom_explosives:dynamite', {
         "aom_explosives_dynamite.png",
     },
     inventory_image = "aom_explosives_dynamite.png",
-    groups = { item_dynamite = 1, dig_immediate = 3, explosive = 1 },
+    groups = { item_dynamite = 1, dig_immediate = 3, explosive = 1, tool = 1, },
     drawtype = "signlike",
     selection_box = flat_box,
     sunlight_propagates = true,

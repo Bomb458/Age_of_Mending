@@ -66,7 +66,7 @@ local fire_size = {
 minetest.register_node('pmb_fire:fire', {
   description = S("Fire"),
   _tt_color = 6,
-  groups = { item_fire = 1, nature = 1, dig_immediate = 1, fire = 1, lights_fires = 1, spreads_fire = 1, },
+  groups = { item_fire = 1, nature = 1, dig_immediate = 1, fire = 1, lights_fires = 1, spreads_fire = 1, not_in_creative_inventory = 1, },
     drawtype = "mesh",
   use_texture_alpha = "clip",
     tiles = {{

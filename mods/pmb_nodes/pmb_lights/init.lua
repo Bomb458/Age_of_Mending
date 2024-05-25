@@ -22,7 +22,7 @@ minetest.register_node("pmb_lights:torch", {
             -torch.width/2, -0.5, -torch.width/2,
             torch.width/2, -0.5 + torch.height, torch.width/2,},
     },
-    groups = { dig_immediate = 3, deco_block = 1, },
+    groups = { dig_immediate = 3, deco_block = 1, furniture = 1, },
     sounds = pmb_sounds.default_stone(),
     on_place = pmb_util.rotate_and_place,
     _on_node_update = function(pos, cause, user, count, payload)
