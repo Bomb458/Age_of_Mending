@@ -11,7 +11,7 @@ pmb_tcraft.checks_per_step = 100
 local all_crafts_size = 0
 local all_craft_recipes = {}
 local recipe_index = {}
-local index_of_item = {}
+local index_of_item = {} -- index_of_item[name] --> index to put into all_craft_recipes[index] to get recipes for that item
 
 function pmb_tcraft.get_all_recipes_for_item(name)
     if not index_of_item[name] then return nil end
@@ -163,12 +163,13 @@ function pmb_tcraft.register_craft(_def)
     cur_uid = cur_uid + 1
     local def = table.copy(_def)
     local item_name = string.split(def.output, " ", true)[1] or "nil"
-    local _index = index_of_item[item_name]
+    -- _item_index tells you where in all_craft_recipes
+    local _item_index = index_of_item[item_name]
     -- if there is no list for this item, make one
-    if _index == nil then
-        _index = #all_craft_recipes+1
-        all_craft_recipes[_index] = {}
-        index_of_item[item_name] = _index
+    if _item_index == nil then
+        _item_index = #all_craft_recipes+1
+        all_craft_recipes[_item_index] = {}
+        index_of_item[item_name] = _item_index
         all_crafts_size = all_crafts_size + 1
     end
     -- set the uid so you can find it later
@@ -177,9 +178,10 @@ function pmb_tcraft.register_craft(_def)
         def.method = {"normal"}
     elseif type(def.method) ~= "table" then
         minetest.log("warning", def.output .. " def.method is not a table, ignoring and setting to \"normal\"")
+        def.method = {"normal"}
     end
-    -- add them to the list
-    all_craft_recipes[_index][#all_craft_recipes[_index]+1] = def
+    -- add them to the list of recipes per item index
+    all_craft_recipes[_item_index][#all_craft_recipes[_item_index]+1] = def
     recipe_index[def.uid] = def
 end
 
