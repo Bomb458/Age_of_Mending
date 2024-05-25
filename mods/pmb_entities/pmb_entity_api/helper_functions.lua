@@ -310,6 +310,13 @@ function pmb_entity_api.run_from(self, from_pos, flag)
     if not self._pmb_to_pos then
         local pos = self.object:get_pos()
         local dir = vector.normalize(vector.subtract(from_pos, pos))
+        local yaw = minetest.dir_to_yaw(dir)
+        if flag.angle_deviation then
+            yaw = yaw + (math.random()*2-1) * flag.angle_deviation
+        end
+        if flag.angle then
+            yaw = yaw + flag.angle
+        end
         pos = vector.add(pos, vector.multiply(dir, -(flag.distance or 20)))
 
         local ground = pmb_entity_api.find_ground_at(pos, 10) or pos
@@ -406,8 +413,11 @@ function pmb_entity_api.has_los_to_object(self, object, force)
     local op = object:get_pos()
     local p = self.object:get_pos()
     if (not p) or (not op) then return false end
+    local eye_pos = 1.7
+    if ent and ent._eye_height then eye_pos = ent._eye_height end
+    if minetest.is_player(object) then eye_pos = object:get_properties().eye_height + object:get_eye_offset().y * 2 end
 
-    op = vector.offset(op, 0, (ent and ent._eye_height) or 1.7, 0)
+    op = vector.offset(op, 0, eye_pos, 0)
     p = vector.offset(p, 0, self._eye_height or 0.9, 0)
 
     self._has_los_to_target = false

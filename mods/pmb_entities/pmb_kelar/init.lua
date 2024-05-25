@@ -84,6 +84,21 @@ local kelar = {
             if not self.object:get_pos() then
                 return "die"
             end
+            if not self._pmb_combat_bias then
+                -- gives a bias toward melee (0) or ranged (1)
+                self._pmb_combat_bias = math.random(0,1)
+            end
+
+            local los = self._pmb_target and pmb_entity_api.has_los_to_object(self, self._pmb_target, nil)
+            if los then self._pmb_time_since_los = 0
+            else self._pmb_time_since_los = (self._pmb_time_since_los or 0) + dtime
+            end
+
+            local dist = pmb_entity_api.get_target_dist(self)
+            if dist and (self._pmb_time_since_los > 10 and (dist > 15) or (dist > 60)) then
+                self._pmb_target = nil
+            end
+
             if self._state ~= "death" then
                 local in_or_above_water = pmb_entity_api.float_in_liquids(self, dtime * 20, {offset=vector.new(0, 1.2, 0)})
                 if not in_or_above_water then
@@ -195,10 +210,24 @@ local kelar = {
                     pmb_entity_api.set_my_animation(self, "idle")
                 end
 
-                if dist and dist > 5 then
-                    pmb_entity_api.get_and_follow_target(self, 2.5)
-                else
-                    pmb_entity_api.get_and_follow_target(self, 1)
+                if self._pmb_combat_bias == 0 then -- MELEE FOCUS, CHARGE AT ENEMY
+                    if dist and dist > 8 then
+                        pmb_entity_api.get_and_follow_target(self, 2.5)
+                    else
+                        pmb_entity_api.get_and_follow_target(self, 1)
+                    end
+                elseif dist and (self._pmb_combat_bias == 1) then -- RANGED ONLY, KEEP DISTANCE
+                    if dist > 20 then
+                        pmb_entity_api.get_and_follow_target(self, 2.5)
+                    elseif (not self._pmb_to_pos) then
+                        if math.random() < 0.5 then
+                            pmb_entity_api.find_roam_target(self, 10)
+                            -- pmb_entity_api.run_from(self, self._pmb_target:get_pos(), {angle_deviation = math.pi*0.5, distance = 12})
+                        else
+                            pmb_entity_api.find_roam_target(self, 10)
+                            -- pmb_entity_api.run_from(self, self._pmb_target:get_pos(), {angle = (math.random(0,1)*2-1)*2, distance = 6})
+                        end
+                    end
                 end
 
                 if (not self._pmb_to_pos) then
@@ -231,7 +260,7 @@ local kelar = {
                 end
 
                 if (dist and (dist > 50) or (not has_los)) then
-                    if self._pmb_time_since_target > 3 then
+                    if self._pmb_time_since_target > ((self._pmb_combat_bias == 0 and 8) or 3) then
                         self._pmb_target = nil
                         pmb_entity_api.get_target(self)
                     else
@@ -239,15 +268,26 @@ local kelar = {
                     end
                 end
 
-                if (dist < 12) and self._pmb_attack_cooldown > 0.5 then
-                    self._pmb_attack_cooldown = self._pmb_attack_cooldown - dtime * 2 end
-                if has_los and (self._pmb_attack_cooldown <= 0) and (dist and dist < 30) then
-                    if (dist < 12) and (math.random() < 0.7) then
+                if (math.random() < 0.4) and (self._pmb_combat_bias == 1) and (not has_los)
+                and (not self._pmb_to_pos) and (self._pmb_attack_cooldown <= 0) and (dist > 6) then
+                    self._pmb_attack_cooldown = 2
+                    if math.random() < 0.5 then
+                        pmb_entity_api.find_roam_target(self, 10)
+                        -- pmb_entity_api.run_from(self, self._pmb_target:get_pos(), {angle_deviation = math.pi*0.5, distance = 12})
+                    else
+                        pmb_entity_api.find_roam_target(self, 10)
+                        -- pmb_entity_api.run_from(self, self._pmb_target:get_pos(), {angle = (math.random(0,1)*2-1), distance = 6})
+                    end
+                end
+                if (self._pmb_attack_cooldown <= 0) and (dist and dist < 30) then
+                    if has_los and (dist < 12) and (math.random() < ((self._pmb_combat_bias == 0 and 0.7) or 0.1)) then
                         self._pmb_attack_cooldown = nil
                         return "pre_lunge"
-                    else
+                    elseif (has_los) or (self._pmb_combat_bias == 1) then
                         self._pmb_attack_cooldown = nil
                         return "throw"
+                    elseif (math.random() < 0.1) and (not has_los) and (self._pmb_combat_bias == 0) then
+                        self._pmb_combat_bias = 1
                     end
                 end
             end,
@@ -280,10 +320,16 @@ local kelar = {
                         tvel = vector.multiply(tvel, (dist / 20) * (math.random()/2 + 0.5))
 
                         tpos = vector.add(tpos, tvel)
+
+                        local has_los = pmb_entity_api.has_los_to_object(self, self._pmb_target)
+                        local inaccuracy = (has_los and 1) or 6
                         tpos = vector.offset(tpos,
-                            ((math.random() - 0.5) * 1),
-                            ((math.random() - 0.5) * 1),
-                            ((math.random() - 0.5) * 1))
+                            ((math.random() - 0.5) * inaccuracy),
+                            ((math.random() - 0.5) * inaccuracy),
+                            ((math.random() - 0.5) * inaccuracy))
+                        if not has_los then
+                            tpos.y = tpos.y + math.random() * 6
+                        end
 
                         dir = vector.direction(pos, tpos)
                         dir.y = dir.y + 0.017 * (dist) + 0.05
