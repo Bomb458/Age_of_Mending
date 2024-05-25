@@ -37,10 +37,10 @@ end
 
 function pmb_entity_api.move_toward_target(self, speed, do_vertical)
     if not self._pmb_target then return false end
-    local dir = vector.distance(self.object:get_pos(), self._pmb_target:get_pos())
+    local dir = vector.direction(self.object:get_pos(), self._pmb_target:get_pos())
     local vel = self.object:get_velocity()
-    if do_vertical then dir.y = 0 end
-    vel = vector.add(vector.multiply(vel, 0.91), vector.multiply(dir, 0.09))
+    if not do_vertical then dir.y = 0 end
+    vel = vector.add(vector.multiply(vel, 0.91), vector.multiply(dir * speed, 0.09))
     self.object:set_velocity(vel)
 end
 
