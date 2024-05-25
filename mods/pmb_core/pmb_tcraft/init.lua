@@ -60,10 +60,27 @@ end
 pmb_tcraft.player_has_items = player_has_items
 
 -- check things you think you can craft to make sure you still can craft them
-local function iterate_craftable_list(player, clear_all)
+local function iterate_craftable_list(player, iterations, clear_all)
+    local pi = pl[player]
     if clear_all then
-        pl[player].craftable = {}
+        pi.craftable = {}
     end
+    -- NOT IMPLEMENTED YET, CAUSES OVERFLOW
+    pi.craftable_iter = (pi.craftable_iter or #pi.craftable)
+    if pi.craftable_iter > #pi.craftable then
+        pi.craftable_iter = #pi.craftable
+    end
+    for i = 0, iterations-1 do
+        if pi.craftable_iter - i < 1 then
+            pi.craftable_iter = #pi.craftable
+            return
+        end
+        local recipe = pi.craftable[pi.craftable_iter - i]
+        if not player_has_items(player, recipe.items) then
+            table.remove(pi.craftable, pi.craftable_iter - i)
+        end
+    end
+    pi.craftable_iter = pi.craftable_iter + iterations + 1
 end
 
 -- check new things from the list of recipes to see if there are any new items you can craft
@@ -71,6 +88,9 @@ local function iterate_all_registered_crafts(player, force_all)
     if minetest.get_modpath("pmb_gamemodes") and not pmb_gamemodes.player_has_tag(player, "crafting") then
         pl[player].craftable = {}
         return
+    end
+    if force_all then
+        pl[player].craftable = {}
     end
     local start_i = (force_all and 1) or pl[player].cur_item_i
     local end_i = (force_all and all_crafts_size) or start_i + pmb_tcraft.checks_per_step
@@ -95,10 +115,10 @@ local function on_step(dtime)
         check_player(player)
         pl[player].timer = (pl[player].timer or 1) - dtime
         if pl[player].timer <= 0 and (pl[player].changes_made or pl[player].timer < -5) then
-            pl[player].timer = 1
+            pl[player].timer = pl[player].timer - (math.random() * 0.1 + 1)
             -- minetest.chat_send_all("Iterating everything")
             get_inv(player)
-            iterate_craftable_list(player, true)
+            iterate_craftable_list(player, 100)
             iterate_all_registered_crafts(player, true)
             pl[player].changes_made = false
         end
