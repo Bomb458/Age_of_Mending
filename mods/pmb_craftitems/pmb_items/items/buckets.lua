@@ -9,20 +9,13 @@ function pmb_items.bucket.put_liquid(itemstack, user, pointed_thing, liquid_node
     if not itemstack then return nil end
 
     -- check to make sure it can be placed here
-    local pos
-    local udef = minetest.registered_nodes[minetest.get_node(pointed_thing.under).name]
-    local adef = minetest.registered_nodes[minetest.get_node(pointed_thing.above).name]
-    if udef and udef.buildable_to then
-        pos = pointed_thing.under
-    elseif adef and adef.buildable_to then
-        pos = pointed_thing.above
-    else
-        return itemstack
-    end
+    local backstack, placepos = minetest.item_place(ItemStack(liquid_node_name), user, pointed_thing)
+    if not placepos then return itemstack end
 
     -- deal with items
     local name = user:get_player_name()
     local sdef = minetest.registered_items[itemstack:get_name()]
+
     if not minetest.is_creative_enabled(name) then
         local leftover = ItemStack(sdef._empty)
         itemstack:take_item(1)
@@ -39,11 +32,6 @@ function pmb_items.bucket.put_liquid(itemstack, user, pointed_thing, liquid_node
         end
     end
 
-    if placer:is_player() and not minetest.is_creative_enabled(placer:get_player_name()) then
-        return minetest.item_place(itemstack, placer, pointed_thing, facedir)
-    else
-        minetest.item_place(ItemStack(itemstack), placer, pointed_thing, facedir)
-    end
     return itemstack
 end
 
@@ -107,7 +95,7 @@ end
 minetest.register_craftitem("pmb_items:wooden_bucket", {
     description = S("Wooden Bucket"),
     inventory_image = "pmb_wooden_bucket.png",
-    groups = { item_wooden_bucket = 1, craftitem = 1, wooden_bucket = 1, },
+    groups = { item_wooden_bucket = 1, craftitem = 1, tool = 1, wooden_bucket = 1, },
     -- liquids_pointable = true,
     _filled = {
         ["pmb_liquids:water_source"] = "pmb_items:wooden_bucket_water",
@@ -124,7 +112,7 @@ minetest.register_craftitem("pmb_items:wooden_bucket", {
 minetest.register_craftitem("pmb_items:wooden_bucket_water", {
     description = S("Wooden Bucket of Water"),
     inventory_image = "pmb_wooden_bucket_water.png",
-    groups = { item_wooden_bucket_water = 1, craftitem = 1, wooden_bucket = 1, water_bucket = 1},
+    groups = { item_wooden_bucket_water = 1, craftitem = 1, tool = 1, wooden_bucket = 1, water_bucket = 1},
     stack_max = 1,
     _empty = "pmb_items:wooden_bucket",
     on_place = function(itemstack, user, pointed_thing)
@@ -134,7 +122,7 @@ minetest.register_craftitem("pmb_items:wooden_bucket_water", {
 minetest.register_craftitem("pmb_items:wooden_bucket_river_water", {
     description = S("Wooden Bucket of River Water"),
     inventory_image = "pmb_wooden_bucket_water.png",
-    groups = { item_wooden_bucket_water = 1, craftitem = 1, wooden_bucket = 1, water_bucket = 1},
+    groups = { item_wooden_bucket_water = 1, craftitem = 1, tool = 1, wooden_bucket = 1, water_bucket = 1},
     stack_max = 1,
     _empty = "pmb_items:wooden_bucket",
     on_place = function(itemstack, user, pointed_thing)
