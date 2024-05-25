@@ -42,7 +42,8 @@ minetest.register_tool("pmb_wings:canvas", {
         -- lift_min = 0.3,
         start_mult_y = 0.0, -- for each vel.y
         start_mult_vel = 0.6, -- for each length(vel)
-        start_vel_cancel = 1.0, -- cancel out real vel
+        start_vel_cancel = 0.8, -- cancel out real vel
+        start_vel_cancel_max = 10, -- max to cancel Y vel
         start_vel_add = 0.5, -- add more real vel (1 means double cur vel)
         low_speed_threshold = 10,
         low_speed_bonus = 0.5,

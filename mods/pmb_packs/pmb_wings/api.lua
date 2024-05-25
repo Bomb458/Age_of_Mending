@@ -240,7 +240,7 @@ function pmb_wings.to_flying(itemstack, player, gravity, w)
     if w.start_vel_cancel then
         local nvel = vector.new(
             vel.x * (w.start_vel_add or 0),
-            vel.y * -w.start_vel_cancel,
+            math.max(0, math.min((w.start_vel_cancel_max or 10), vel.y * -w.start_vel_cancel)),
             vel.z * (w.start_vel_add or 0)
         )
         player:add_velocity(nvel)
