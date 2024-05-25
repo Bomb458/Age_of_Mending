@@ -12,6 +12,7 @@ local all_crafts_size = 0
 local all_craft_recipes = {}
 local recipe_index = {}
 local index_of_item = {} -- index_of_item[name] --> index to put into all_craft_recipes[index] to get recipes for that item
+local all_recipes_by_method = {}
 
 function pmb_tcraft.get_all_recipes_for_item(name)
     if not index_of_item[name] then return nil end
@@ -178,6 +179,47 @@ local function sort_crafts()
     all_craft_recipes = copy
 end
 
+local craft_process_callbacks = {}
+function pmb_tcraft.register_craft_process(callback)
+    craft_process_callbacks[#craft_process_callbacks+1] = callback
+end
+
+local function do_all_craft_processes(def, item_name)
+    for i, callback in ipairs(craft_process_callbacks) do
+        callback(def, item_name)
+    end
+end
+
+pmb_tcraft.register_craft_process(function (def, item_name)
+    local ndef = minetest.registered_nodes[item_name]
+    if not ndef then return end
+    if (ndef.drawtype == "") or (ndef.drawtype == "normal") then
+        if table.indexof(def.tags, "blocks") <= 0 then
+            table.insert(def.tags, "blocks")
+        end
+    else
+        if table.indexof(def.tags, "shapes") <= 0 then
+            table.insert(def.tags, "shapes")
+        end
+    end
+end)
+
+pmb_tcraft.register_craft_process(function (def, item_name)
+    local tdef = minetest.registered_tools[item_name]
+    if tdef then
+        if table.indexof(def.tags, "tools") <= 0 then
+            table.insert(def.tags, "tools")
+        end
+        return
+    end
+    local idef = minetest.registered_items[item_name]
+    if not idef then return end
+    if idef.type == "node" then return end
+    if table.indexof(def.tags, "goods") <= 0 then
+        table.insert(def.tags, "goods")
+    end
+end)
+
 local cur_uid = 1
 function pmb_tcraft.register_craft(_def)
     cur_uid = cur_uid + 1
@@ -194,12 +236,25 @@ function pmb_tcraft.register_craft(_def)
     end
     -- set the uid so you can find it later
     def.uid = cur_uid
+
+    if not def.tags then def.tags = {} end
+    do_all_craft_processes(def, item_name)
+    if #def.tags == 0 then def.tags = nil end
+
     if not def.method then
         def.method = {"normal"}
     elseif type(def.method) ~= "table" then
         minetest.log("warning", def.output .. " def.method is not a table, ignoring and setting to \"normal\"")
         def.method = {"normal"}
     end
+
+    for i, methodname in ipairs(def.method) do
+        if not all_recipes_by_method[methodname] then
+            all_recipes_by_method[methodname] = {}
+        end
+        table.insert(all_recipes_by_method[methodname], def)
+    end
+
     -- add them to the list of recipes per item index
     all_craft_recipes[_item_index][#all_craft_recipes[_item_index]+1] = def
     recipe_index[def.uid] = def

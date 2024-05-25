@@ -6,6 +6,15 @@ local function p(x,y)
     return tostring(x+_offset.x) .. "," .. tostring(y + _offset.y)
 end
 
+pmb_inventory.tcraft = {}
+pmb_inventory.tcraft.tabs_index = {
+    {"blocks", "pmb_inv_tblocks.png"},
+    {"shapes", "pmb_inv_tshapes.png"},
+    {"furniture", "pmb_inv_tfurniture.png"},
+    {"tools", "pmb_inv_ttools.png"},
+    {"goods", "pmb_inv_tgoods.png"},
+    {"misc", "pmb_inv_tmisc.png"},
+}
 
 local scroll_start_y = 3 -- base offset
 local recipes_per_row = 3
@@ -17,12 +26,13 @@ local scroll_per_index = (scroll_per_formspec_unit * recipe_spacing_y) / recipes
 local on_globalstep = function(dtime)
     for i, player in ipairs(minetest.get_connected_players()) do
         if not pl[player] then pl[player] = {scroll = 0, stash = {}} end
-        if pl[player].refresh_grace then
-            pl[player].refresh_grace = pl[player].refresh_grace - dtime
-            if pl[player].refresh_grace < 0 then pl[player].refresh_grace = nil end
+        local pi = pl[player]
+        if pi.refresh_grace then
+            pi.refresh_grace = pi.refresh_grace - dtime
+            if pi.refresh_grace < 0 then pi.refresh_grace = nil end
         end
-        for k, methodstash in pairs(pl[player].stash) do
-            pl[player].stash[k].time = methodstash.time - dtime
+        for k, methodstash in pairs(pi.stash) do
+            pi.stash[k].time = methodstash.time - dtime
         end
     end
 end
@@ -76,58 +86,67 @@ function pmb_inventory.tcraft_get_formspec(player, method, flags)
     if not method then method = "normal" end
     if not flags then flags = {} end
     if not pl[player] then pl[player] = {scroll = 0, stash = {}, craftable = {}} end
+    local pi = pl[player]
 
-    if not pl[player].stash[method] then
-        pl[player].stash[method] = {time = 1}
+    if not pi.tab then pi.tab = "blocks" end
+    if not pi.stash[method] then
+        pi.stash[method] = {time = 1}
     end
 
-    if pl[player].stash[method].creative then
-        return pl[player].stash[method].last_formspec
+    if pi.stash[method].has_creative_fs then
+        return pi.stash[method].last_formspec
     end
 
-    if pl[player].stash[method].time > 0 and pl[player].stash[method].last_formspec ~= nil then
-        return pl[player].stash[method].last_formspec
+    if pi.stash[method].time > 0 and pi.stash[method].last_formspec ~= nil then
+        return pi.stash[method].last_formspec
     else
-        pl[player].stash[method].time = 1
+        pi.stash[method].time = 1
     end
 
-    local scroll = pl[player].scroll
+    local scroll = pi.scroll
 
-    local fs = ""
     local pli = pmb_tcraft.get_player_craftable(player)
-    pl[player].craftable[method] = {}
-    local craftable = pl[player].craftable[method]
-    for i, def in ipairs(pli.craftable) do
-        if ((not def.method) and method == "normal") or table.indexof(def.method, method) > 0 then
+    pi.craftable[method] = {}
+    local craftable = pi.craftable[method]
+    for i, def in ipairs(pli.craftable) do repeat
+        if def.method ~= method and (def.method and method ~= "normal") then break end
+        if (table.indexof(def.method, method) > 0) and ((not def.tags) or (table.indexof(def.tags, pi.tab) > 0)) then
             craftable[#craftable+1] = def
             -- this scrolls to the last item you were looking at if it's available
-            if pl[player].last_viewed_uid == def.uid then
-                scroll = index_to_scroll_position(i) + (pl[player].scroll_offset or 0)
+            if pi.last_viewed_uid == def.uid then
+                scroll = index_to_scroll_position(i) + (pi.scroll_offset or 0)
             end
         end
-    end
+    until true end
 
     -- so that the scroll doesn't affect the formspec refresh
     -- TODO: stop doing hacky stuff like this
-    scroll = leftpad(tostring(math.floor(scroll)), 12, " ")
+    scroll = leftpad(tostring(math.floor(scroll)), 16, " ")
     local maxscroll = (#craftable) * (scroll_per_index)
 
     local scrollcontwidth = (craft_index_to_fsu_x(recipes_per_row)) + 2.3
     local scrollcontx = 0
 
-    fs = fs ..
-    "background9["..p(scrollcontx-0.54, 0.18)..";"..tostring(scrollcontwidth-0.9)..","..tostring(11.20)..
-    ";pmb_tcraft_panel.png^[multiply:"..(flags.color or "#637aa6").."^pmb_tcraft_panel_overlay.png;false;32]"..
-    "scrollbaroptions[arrows=hide;smallstep="..tostring(math.round(scroll_per_index * recipes_per_row))..";thumbsize=100;max="..tostring(maxscroll).."]"..
-    "scrollbar["..p(scrollcontx - 1.04, 0.5)..";0.45,10.5;vertical;tcraft_scroll;"..tostring(scroll).."]"..
-    "scroll_container["..p(scrollcontx, 1)..";"..tostring(scrollcontwidth+recipe_spacing_x)..",12;tcraft_scroll;vertical;0.1]"..
-    "style_type[item_image_button;bgcolor=#fff;bgcolor_hovered=#fff;bgcolor_pressed=#fff]"..
-    "style_type[item_image_button;textcolor=#8c3f5d;border=false]"
+    local t = {}
 
-    -- button to craft and visual for item crafted
-    fs = fs .. "style_type[item_image_button;bgimg=pmb_tcraft_bg.png^[opacity:100;bgimg_hovered=pmb_tcraft_bg.png^[opacity:180]"
+    -- background
+    table.insert(t, "background9["..p(scrollcontx-0.54, 0.18)..";"..tostring(scrollcontwidth-0.9)..","..tostring(11.20)..
+        ";pmb_tcraft_panel.png^[multiply:"..(flags.color or "#637aa6").."^pmb_tcraft_panel_overlay.png;false;32]")
 
-    local t = {fs}
+    -- global styles
+    table.insert(t, "style_type[item_image_button;bgcolor=#fff;bgcolor_hovered=#fff;bgcolor_pressed=#fff]")
+    table.insert(t, "style_type[item_image_button;textcolor=#8c3f5d;border=false]")
+
+    -- scroll container
+    table.insert(t, "scrollbaroptions[arrows=hide;smallstep="..tostring(math.round(scroll_per_index * recipes_per_row))..
+        ";thumbsize=100;max="..tostring(maxscroll).."]")
+    table.insert(t, "scrollbar["..p(scrollcontx - 1.04, 0.5)..";0.45,10.5;vertical;tcraft_scroll;"..tostring(scroll).."]")
+    table.insert(t, "scroll_container["..p(scrollcontx, 1)..";"..tostring(scrollcontwidth+recipe_spacing_x)..",12;tcraft_scroll;vertical;0.1]")
+
+    -- styles
+    table.insert(t, "style_type[item_image_button;bgimg=pmb_tcraft_bg.png^[opacity:100;bgimg_hovered=pmb_tcraft_bg.png^[opacity:180]")
+
+    -- visual for item output
     for k, recipe in ipairs(craftable) do
         table.insert(t, "item_image_button["..
         tostring(-0.1 + craft_index_to_fsu_x(k))..","..tostring(craft_index_to_fsu_y(k))..";1,1;"..
@@ -172,25 +191,63 @@ function pmb_inventory.tcraft_get_formspec(player, method, flags)
     end
 
     table.insert(t, "scroll_container_end[]")
-    fs = table.concat(t, "")
-    local len = string.len(fs)
-    if len ~= pl[player].stash[method].last_length then
-        pl[player].refresh_grace = 0.5
+
+    -- tabs
+    if (method == "normal") then
+        table.insert(t, "style_type[image_button;bgimg=pmb_inv_tagbg.png;bgimg_hovered=pmb_inv_tagbg_hover.png]")
+        table.insert(t, "style_type[image_button;bgcolor=#fff;bgcolor_hovered=#fff;bgcolor_pressed=#fff]")
+        local tab_pos_y = 1
+        for i, tex in ipairs(pmb_inventory.tcraft.tabs_index) do
+            local tabname = tex[1]
+            local is_selected = (pi.tab == tabname)
+            local size = tostring((is_selected and 1) or 0.9)
+            local texture = tex[2]
+            if not is_selected then
+                texture = texture.."^[colorize:#322947:255"
+            else
+                texture = "pmb_inv_tagbg_sel.png^"..texture
+            end
+            table.insert(t, "image_button["..p(scrollcontx + scrollcontwidth / 2 + 0.46, tab_pos_y))
+            table.insert(t, ";"..size..","..size..";")
+            table.insert(t, texture..";tab_"..tabname.."; ;false;false;".."]")
+            if is_selected then
+                tab_pos_y = tab_pos_y + 0.86
+            else
+                tab_pos_y = tab_pos_y + 0.75
+            end
+        end
     end
-    pl[player].stash[method].last_formspec = fs
-    pl[player].stash[method].last_length = len
+
+    local fs = table.concat(t, "")
+    local len = string.len(fs)
+    if len ~= pi.stash[method].last_length then
+        pi.refresh_grace = 0.5
+    end
+    pi.stash[method].last_formspec = fs
+    pi.stash[method].last_length = len
     if minetest.is_creative_enabled(player:get_player_name()) and len > 1000 then
-        pl[player].stash[method].creative = true
+        pi.stash[method].has_creative_fs = true
     end
     return fs
 end
 
 function pmb_inventory.on_fields_tcraft(player, formname, fields)
     if not pl[player] then pl[player] = {scroll = 0} end
-
+    local pi = pl[player]
     for field, val in pairs(fields) do
         local _split = string.split(field, "_", false, 3)
-        if _split and _split[1] == "tcraftid" and (not pl[player].refresh_grace) then
+        if _split and _split[1] == "tab" then
+            local tab = _split[2]
+            if pi.tab ~= tab then
+                pi.tab = tab
+                pi.stash["normal"].last_length = 0
+                pi.stash["normal"].time = 0
+                pi.stash["normal"].has_creative_fs = false
+                pi.stash["normal"].last_formspec = nil
+                pi.scroll = 0
+                pmb_inventory.player.force_update_formspec(player)
+            end
+        elseif _split and _split[1] == "tcraftid" and (not pi.refresh_grace) then
             local uid = tonumber(_split[2] or "-1")
             local count = tonumber(_split[3] or "1")
             local success = pmb_tcraft.try_to_craft_uid(player, uid, count)
@@ -213,17 +270,17 @@ function pmb_inventory.on_fields_tcraft(player, formname, fields)
     if fields.tcraft_scroll then
         local scroll_event = minetest.explode_scrollbar_event(fields.tcraft_scroll)
         if scroll_event.type == "CHG" then
-            pl[player].scroll = scroll_event.value
+            pi.scroll = scroll_event.value
             local method = (formname == "" and "normal") or string.split(formname, ":")[2]
             if not method then
-                pl[player].scroll_offset = 0
-                pl[player].last_viewed_uid = -1
+                pi.scroll_offset = 0
+                pi.last_viewed_uid = -1
                 return
             end
-            pl[player].last_viewed_uid = scroll_position_to_uid(player, method, scroll_event.value)
+            pi.last_viewed_uid = scroll_position_to_uid(player, method, scroll_event.value)
 
             local sp = scroll_position_to_index(scroll_event.value) % 1
-            pl[player].scroll_offset = math.floor(sp * scroll_per_index)
+            pi.scroll_offset = math.floor(sp * scroll_per_index)
             pmb_tcraft.delay_recalc(player, 0.1)
         end
     end

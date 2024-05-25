@@ -109,8 +109,14 @@ local function get_craft_menu(player, method)
 end
 pmb_inventory.player.get_craft_menu = get_craft_menu
 
-
 local pl = {}
+
+function pmb_inventory.player.force_update_formspec(player)
+    if not pl[player] then pl[player] = {} end
+    pl[player].force_update = true
+    player:set_inventory_formspec(pmb_inventory.player.get_craft_menu(player))
+end
+
 local _t = 0.1
 local on_globalstep = function(dtime)
     _t = _t - dtime
@@ -119,16 +125,18 @@ local on_globalstep = function(dtime)
 
     for i, player in ipairs(minetest.get_connected_players()) do
         local new_spec = ""
+        if not pl[player] then pl[player] = {} end
         repeat
             if (minetest.get_modpath("pmb_gamemodes")) and not pmb_gamemodes.player_has_tag(player, "inventory") then
-                pl[player] = new_spec
+                pl[player].last_fs = new_spec
                 player:set_inventory_formspec(new_spec)
                 break
             end
 
             new_spec = pmb_inventory.player.get_craft_menu(player)
-            if string.len(new_spec) ~= string.len(pl[player] or "") then
-                pl[player] = new_spec
+            if (pl[player].force_update) or (string.len(new_spec) ~= string.len(pl[player].last_fs or "")) then
+                pl[player].last_fs = new_spec
+                pl[player].force_update = false
                 player:set_inventory_formspec(new_spec)
                 break
             end
