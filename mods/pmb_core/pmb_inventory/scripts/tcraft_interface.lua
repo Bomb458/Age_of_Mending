@@ -206,7 +206,6 @@ function pmb_inventory.tcraft_get_formspec(player, method, flags)
             if not is_selected then
                 texture = texture.."^[colorize:#322947:255"
             else
-                -- texture = "pmb_inv_tagbg_sel.png^\\("..texture.."^[colorize:#4da6ff:255\\)"
                 texture = "pmb_inv_tagbg_sel.png^"..texture
             end
             table.insert(t, "image_button["..p(scrollcontx + scrollcontwidth / 2 + 0.46, tab_pos_y))
