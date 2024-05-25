@@ -267,7 +267,7 @@ function pmb_util.register_post(node_name, flags)
         pmb_tcraft.register_craft({
             output = node_name..'_post'.." ".."8",
             items = {
-                [node_name] = 4,
+                [node_name] = 2,
             }
         })
     end
@@ -326,7 +326,7 @@ function pmb_util.register_quarter(node_name, flags)
         pmb_tcraft.register_craft({
             output = node_name.."_quarter".." 8",
             items = {
-                [node_name] = 4,
+                [node_name] = 2,
             }
         })
     end
