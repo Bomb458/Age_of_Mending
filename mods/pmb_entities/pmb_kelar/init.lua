@@ -81,6 +81,9 @@ local kelar = {
     _states = {
         on_step = function(self, dtime, moveresult)
             pmb_entity_api.test_fall_damage(self, dtime, false)
+            if self._state == "death" then
+                return
+            end
             if not self.object:get_pos() then
                 return "die"
             end
