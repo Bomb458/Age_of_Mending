@@ -491,7 +491,7 @@ local kelar = {
         pmb_entity_api.on_deactivate(self, removal)
     end,
     on_punch = function(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
-        alert_nearby_kelar(self, puncher, 15)
+        alert_nearby_kelar(self, puncher, 30)
         if damage and damage > 0 then
             pmb_kelar.do_sound(self, "hurt_0", 1)
             if puncher and puncher ~= self.object and not self._pmb_target then
