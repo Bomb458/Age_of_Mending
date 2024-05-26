@@ -96,3 +96,5 @@ minetest.register_tool("pmb_admin_tools:paint", {
     on_deselect = function(itemstack, player)
     end,
 })
+
+pmb_kits.add_to_kit("admin", {"pmb_admin_tools:paint"})
