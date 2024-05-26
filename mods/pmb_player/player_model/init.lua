@@ -61,7 +61,7 @@ local anim = {
         blend = 0.1,
     },
     sneakaim = {
-        frames = {x=451, y=470},
+        frames = {x=411, y=411},
         loop = true,
         blend = 0.2,
     },
@@ -323,8 +323,8 @@ function player_model.do_animations(player, dtime)
         -- check tag list for animation requests
         if a.fly and a.fly > 0 then ani = ani .. "fly"
         elseif a.sneak > 0 and a.sneak > a.sit then ani = ani.."sneak" is_sneaking = true
-        elseif a.sit > 0 then ani = ani.."sit"
-        elseif a.sit <= 0 and a.walk > 0 then ani = ani.."walk" end
+        elseif a.sit > 0 then ani = ani.."sit" end
+        if a.sit <= 0 and a.walk > 0 then ani = ani.."walk" end
         if a.punch > 0 and a.punch > a.aim then ani = ani.."punch"
         elseif a.aim > 0 then ani = ani.."aim" end
 
