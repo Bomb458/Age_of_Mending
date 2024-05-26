@@ -85,7 +85,7 @@ minetest.register_tool("pmb_tools:iron_pickaxe", {
         groupcaps = {
             cracky = {
                 max_drop_level = 3,
-                times = { 0.25, 0.5, 1 },
+                times = { 0.2, 0.2, 0.4 },
                 uses = ((not enable_durability) and 0) or 600,
             },
             choppy = {
@@ -152,7 +152,7 @@ minetest.register_tool("pmb_tools:bronze_pickaxe", {
         groupcaps = {
             cracky = {
                 max_drop_level = 3,
-                times = { 0.3, 0.5, 1 },
+                times = { 0.2, 0.2, 0.4 },
                 uses = ((not enable_durability) and 0) or 400,
             },
             choppy = {
@@ -219,12 +219,12 @@ minetest.register_tool("pmb_tools:diamond_pickaxe", {
         groupcaps = {
             magicky = {
                 max_drop_level = 1,
-                times = { 0.3, 0.5, 4, },
+                times = { 0.2, 0.3, 4, },
                 uses = ((not enable_durability) and 0) or 5000,
             },
             cracky = {
                 max_drop_level = 3,
-                times = { 0.2, 0.25, 1, 2 },
+                times = { 0.1, 0.1, 01, 1 },
                 uses = ((not enable_durability) and 0) or 5000,
             },
             choppy = {
