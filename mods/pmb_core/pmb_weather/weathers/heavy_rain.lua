@@ -1,6 +1,6 @@
 
 local function light_gain(player)
-    local light = minetest.get_natural_light(vector.offset(player:get_pos(), 0, 0.5, 0), 0.5)
+    local light = minetest.get_natural_light(vector.offset(player:get_pos(), 0, 1.5, 0), 0.5)
     if not light then return 0 end
     light = math.min(light, 14)
     light = math.max(light / 14, 0.0001)
@@ -17,9 +17,8 @@ local function do_rain_sound(player, meta)
         to_player = player:get_player_name(),
         loop = true,
         pitch = (meta.light_gain or 1) * 0.5 + 0.5,
-        start_time = math.random() * 2 + 1
     })
-    minetest.sound_fade(meta.sound_rain, 0.3, meta.light_gain * 0.7)
+    minetest.sound_fade(meta.sound_rain, 0.5, meta.light_gain * 0.7)
 end
 
 local function do_lightning(player, meta)
