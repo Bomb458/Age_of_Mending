@@ -38,16 +38,16 @@ local function start_weather(player, meta, from_weather)
         texture = "pmb_weather_rain.png",
         playername = player:get_player_name(), -- only to this player
         glow = 0,
-        minpos = vector.new(-rain_spawn_size, 15, -rain_spawn_size),
-        maxpos = vector.new(rain_spawn_size, 20, rain_spawn_size),
+        minpos = vector.new(-rain_spawn_size*0.5, 30, -rain_spawn_size*0.5),
+        maxpos = vector.new(rain_spawn_size*0.5, 30, rain_spawn_size*0.7),
         minvel = vector.new(-1, -30, -1),
         maxvel = vector.new(1, -20, 1),
         minacc = {x=0, y=0, z=0},
         maxacc = {x=0, y=0, z=0},
         minexptime = 3,
         maxexptime = 5,
-        minsize = 4,
-        maxsize = 4,
+        minsize = 10,
+        maxsize = 10,
     })
     pmb_weather.request_sky(player, {
         base_color = "#e3e3e3",

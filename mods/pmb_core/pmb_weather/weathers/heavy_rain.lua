@@ -53,26 +53,26 @@ local function start_weather(player, meta, from_weather)
     meta.active = true
 
     meta.particlespawners[#meta.particlespawners+1] = minetest.add_particlespawner({
-        amount = 100,
+        amount = 50,
         time = 0,
-        collisiondetection = true,
-        collision_removal = true,
+        -- collisiondetection = true,
+        -- collision_removal = true,
         object_collision = false,
         attached = player, -- to object ref
         vertical = true, -- If true face player using y axis only:-- If true face player using y axis only:
         texture = "pmb_weather_rain_heavy.png",
         playername = player:get_player_name(), -- only to this player
         glow = 0,
-        minpos = vector.new(-rain_spawn_size, 15, -rain_spawn_size),
-        maxpos = vector.new(rain_spawn_size, 20, rain_spawn_size),
-        minvel = vector.new(-1, -20, -1),
-        maxvel = vector.new(1, -10, 1),
+        minpos = vector.new(-rain_spawn_size*2.7, 60, rain_spawn_size*0.8),
+        maxpos = vector.new(rain_spawn_size*2.7, 60, rain_spawn_size*1.7),
+        minvel = vector.new(-1, -60, -1),
+        maxvel = vector.new(1, -60, 1),
         minacc = {x=0, y=0, z=0},
         maxacc = {x=0, y=0, z=0},
         minexptime = 3,
         maxexptime = 5,
-        minsize = 50,
-        maxsize = 50,
+        minsize = 260,
+        maxsize = 260,
     })
     meta.particlespawners[#meta.particlespawners+1] = minetest.add_particlespawner({
         amount = 200,
@@ -85,10 +85,10 @@ local function start_weather(player, meta, from_weather)
         texture = "pmb_weather_rain_medium.png",
         playername = player:get_player_name(), -- only to this player
         glow = 0,
-        minpos = vector.new(-rain_spawn_size*0.5, 15, -rain_spawn_size*0.5),
-        maxpos = vector.new(rain_spawn_size*0.5, 20, rain_spawn_size*0.5),
-        minvel = vector.new(-1, -20, -1),
-        maxvel = vector.new(1, -10, 1),
+        minpos = vector.new(-rain_spawn_size*0.5, 30, -rain_spawn_size*0.1),
+        maxpos = vector.new(rain_spawn_size*0.5, 30, rain_spawn_size*0.5),
+        minvel = vector.new(-1, -30, -1),
+        maxvel = vector.new(1, -20, 1),
         minacc = {x=0, y=0, z=0},
         maxacc = {x=0, y=0, z=0},
         minexptime = 3,
@@ -107,10 +107,10 @@ local function start_weather(player, meta, from_weather)
         texture = "pmb_weather_rain.png",
         playername = player:get_player_name(), -- only to this player
         glow = 0,
-        minpos = vector.new(-rain_spawn_size*0.2, 15, -rain_spawn_size*0.2),
-        maxpos = vector.new(rain_spawn_size*0.2, 20, rain_spawn_size*0.2),
-        minvel = vector.new(-1, -20, -1),
-        maxvel = vector.new(1, -10, 1),
+        minpos = vector.new(-rain_spawn_size*0.2, 30, -rain_spawn_size*0.1),
+        maxpos = vector.new(rain_spawn_size*0.2, 30, rain_spawn_size*0.2),
+        minvel = vector.new(-1, -30, -1),
+        maxvel = vector.new(1, -20, 1),
         minacc = {x=0, y=0, z=0},
         maxacc = {x=0, y=0, z=0},
         minexptime = 3,
