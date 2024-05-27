@@ -35,7 +35,7 @@ if mg_name and (mg_name ~= "flat") and (mg_name ~= "singlenode") then
             local b = minetest.get_node(pos)
             if minetest.get_item_group(b.name, "full_solid") == 0 then return end
             local p = vector.new(pos.x, pos.y+1, pos.z)
-            if minetest.get_node_light(p, 0.5) < 4 then return end
+            if (minetest.get_node_light(p, 0.5) or 0) < 4 then return end
             local n = minetest.get_node(p)
             if (n.name ~= "air") then return end
             local shape = math.random(0,3)
