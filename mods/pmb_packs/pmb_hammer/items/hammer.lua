@@ -32,6 +32,10 @@ minetest.register_tool("pmb_hammer:iron_hammer", {
                 maxlevel = 3,
                 uses = ((not enable_durability) and 0) or uses,
             },
+            dig_immediate = {
+                maxlevel = 8,
+                uses = ((not enable_durability) and 0) or uses,
+            },
         },
         damage_groups = {
             blunt=5,
