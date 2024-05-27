@@ -30,7 +30,7 @@ local function test_for_break_me(pos, cause, user, count, payload)
       if ends_in(node.name, "_mesh_leaves") then
         local n = minetest.find_node_near(pos, 3, {"group:mesh_leaves"})
         if n then
-          test_for_break_me(n, cause, user, count-1, payload)
+          minetest.after(2, test_for_break_me, n, cause, user, count-1, payload)
         end
         return end
       return payload
