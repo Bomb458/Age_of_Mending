@@ -40,7 +40,7 @@ end
 
 local function update_hud(player)
     if not pl[player] then return end
-    local imagename = "(pmb_wrench_wrench_ENTITY.png^[opacity:100)"
+    local imagename = "pmb_wrench_wrench_ENTITY.png\\^\\[opacity\\:100"
     while pl[player].node do
         local def = minetest.registered_nodes[pl[player].node.name]
         if not def then break end
@@ -61,7 +61,7 @@ local function update_hud(player)
     --     pl[player].node_hud = nil
     -- end
 
-    imagename = imagename.."^(pmb_wrench_wrench_ENTITY.png^[colorize:#ffffff40:250)"
+    imagename = "[combine:16x16:0,0="..imagename..":0,0=".."pmb_wrench_wrench_ENTITY.png\\^\\[colorize\\:#ffffff40\\:250"
     if pl[player].node_hud then
         player:hud_change(pl[player].node_hud, "text", imagename)
     else
@@ -108,6 +108,11 @@ local function do_building(player, dtime, itemstack)
             pl[player].build_list = nil
             pl[player].build_index = nil
             minetest.chat_send_player(player:get_player_name(), "[wrench-info] Finished building!")
+            minetest.sound_play(("pmb_wrench_plip"), {
+                gain = 0.2,
+                pitch = 0.4,
+                object = player,
+            })
             break
         end
 
