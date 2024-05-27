@@ -14,26 +14,48 @@ local function start_weather(player, meta, from_weather)
     meta.active = true
 
     meta.particlespawners[#meta.particlespawners+1] = minetest.add_particlespawner({
-        amount = 200,
+        amount = 100,
         time = 0,
         collisiondetection = true,
         collision_removal = true,
         object_collision = false,
         attached = player, -- to object ref
         vertical = true, -- If true face player using y axis only:-- If true face player using y axis only:
-        texture = "pmb_weather_snow.png",
+        texture = "pmb_weather_snow_1.png",
         playername = player:get_player_name(), -- only to this player
         glow = 0,
-        minpos = vector.new(-rain_spawn_size, 15, -rain_spawn_size),
+        minpos = vector.new(-rain_spawn_size, 20, -rain_spawn_size),
         maxpos = vector.new(rain_spawn_size, 20, rain_spawn_size),
         minvel = vector.new(-1, -8, -1),
-        maxvel = vector.new(1, -4, 1),
+        maxvel = vector.new(1, -6, 1),
         minacc = {x=0, y=0, z=0},
         maxacc = {x=0, y=0, z=0},
         minexptime = 7,
         maxexptime = 9,
-        minsize = 4,
-        maxsize = 4,
+        minsize = 1,
+        maxsize = 1,
+    })
+    meta.particlespawners[#meta.particlespawners+1] = minetest.add_particlespawner({
+        amount = 100,
+        time = 0,
+        collisiondetection = true,
+        collision_removal = true,
+        object_collision = false,
+        attached = player, -- to object ref
+        vertical = true, -- If true face player using y axis only:-- If true face player using y axis only:
+        texture = "pmb_weather_snow_2.png",
+        playername = player:get_player_name(), -- only to this player
+        glow = 0,
+        minpos = vector.new(-rain_spawn_size, 20, -rain_spawn_size),
+        maxpos = vector.new(rain_spawn_size, 20, rain_spawn_size),
+        minvel = vector.new(-1, -8, -1),
+        maxvel = vector.new(1, -6, 1),
+        minacc = {x=0, y=0, z=0},
+        maxacc = {x=0, y=0, z=0},
+        minexptime = 7,
+        maxexptime = 9,
+        minsize = 1,
+        maxsize = 1,
     })
     pmb_weather.request_sky(player, {
         base_color = "#e3e3e3",
