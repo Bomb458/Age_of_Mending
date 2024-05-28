@@ -144,6 +144,7 @@ function world_storage.wget(setting_name)
 end
 function world_storage.wset(setting_name, value)
     world_storage.set("_ws", setting_name, value)
+    world_storage.set_timeout("_ws", 0.1)
 end
 function world_storage.wcheck(setting_name, default_value)
     if world_storage.wget(setting_name) == nil then
