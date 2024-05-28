@@ -497,10 +497,6 @@ local kelar = {
         alert_nearby_kelar(self, puncher, 30)
         if damage and damage > 0 then
             pmb_kelar.do_sound(self, "hurt_0", 1)
-            if puncher and puncher ~= self.object and not self._pmb_target then
-                self._pmb_target = puncher
-                pmb_entity_api.set_state(self, "charge")
-            end
 
             local hp = self.object:get_hp() - damage
             if hp <= 0 then
@@ -508,6 +504,11 @@ local kelar = {
                 self.object:set_hp(self._pmb_max_health)
                 self.object:set_armor_groups({fleshy=0})
                 return true
+            end
+
+            if puncher and puncher ~= self.object and not self._pmb_target then
+                self._pmb_target = puncher
+                pmb_entity_api.set_state(self, "charge")
             end
         end
         return pmb_entity_api.damage.on_punch(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
