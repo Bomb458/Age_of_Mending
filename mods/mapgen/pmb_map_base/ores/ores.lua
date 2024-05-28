@@ -13,7 +13,7 @@ function pmb_map_base.register_ores_for_node(in_node, flags)
         ore_type       = "scatter",
         ore            = (flags.node_prefix or in_node).."_coal_ore",
         wherein        = {in_node},
-        clust_scarcity = 309050 / ore_mult,
+        clust_scarcity = 209050 / ore_mult,
         clust_num_ores = 100,
         clust_size     = 8,
         y_min = alt_min,
@@ -23,7 +23,7 @@ function pmb_map_base.register_ores_for_node(in_node, flags)
         ore_type       = "scatter",
         ore            = (flags.node_prefix or in_node).."_coal_ore", --"pmb_lights:torch", -- use this for testing
         wherein        = {in_node},
-        clust_scarcity = 109050 / ore_mult,
+        clust_scarcity = 10900 / ore_mult,
         clust_num_ores = 20,
         clust_size     = 9,
         y_min = alt_min,
@@ -135,11 +135,11 @@ function pmb_map_base.register_ores_for_node(in_node, flags)
         ore_type       = "scatter",
         ore            = (flags.node_prefix or in_node).."_lapis_ore",
         wherein        = {in_node},
-        clust_scarcity = 6000 / ore_mult,
+        clust_scarcity = 5000 / ore_mult,
         clust_num_ores = 5,
         clust_size     = 4,
-        y_min = sealevel - 100,
-        y_max = sealevel - 50,
+        y_min = sealevel - 550,
+        y_max = sealevel - 40,
     })
     minetest.register_ore({
         ore_type       = "scatter",
@@ -148,7 +148,7 @@ function pmb_map_base.register_ores_for_node(in_node, flags)
         clust_scarcity = 3500 / ore_mult,
         clust_num_ores = 2,
         clust_size     = 4,
-        y_min = sealevel + math.abs(alt_max - sealevel) * 0.6,
+        y_min = alt_min,
         y_max = alt_max,
     })
     end
