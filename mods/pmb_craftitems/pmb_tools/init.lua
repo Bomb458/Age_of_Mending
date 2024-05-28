@@ -223,7 +223,7 @@ minetest.register_tool("pmb_tools:diamond_pickaxe", {
                 uses = ((not enable_durability) and 0) or 5000,
             },
             cracky = {
-                max_drop_level = 3,
+                max_drop_level = 4,
                 times = { 0.1, 0.1, 01, 1 },
                 uses = ((not enable_durability) and 0) or 5000,
             },
