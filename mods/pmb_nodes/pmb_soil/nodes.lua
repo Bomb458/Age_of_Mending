@@ -1,6 +1,18 @@
 local mod_name = minetest.get_current_modname()
 local S = minetest.get_translator(mod_name)
 
+-- use world setting
+local craftable_grass = false
+if (minetest.get_modpath("world_storage") ~= nil) then
+    world_storage.wcheck("is_grass_craftable", 1)
+    craftable_grass = (world_storage.wget("is_grass_craftable") == 1)
+end
+
+local function register_grass_craft(def)
+    if not craftable_grass then return end
+    pmb_tcraft.register_craft(def)
+end
+
 local function node_to_dirt_timeout()
     return math.random(4, 6)
 end
@@ -197,6 +209,17 @@ pmb_util.register_stair("pmb_soil:grass", {drop="pmb_soil:dirt_stair", offset_te
 
 minetest.register_alias("pmb_soil:dirt_with_grass", "pmb_soil:grass")
 
+register_grass_craft({
+    output = "pmb_soil:grass 20",
+    extra_items = {
+        "pmb_items:wooden_cup",
+    },
+    items = {
+        ["pmb_items:wooden_cup_water"] = 1,
+        ["pmb_soil:dirt"] = 20,
+    },
+})
+
 ---------------
 -- GRASS VARIANTS
 ---------------
@@ -221,6 +244,15 @@ for i=1, 4 do
     })
     pmb_util.register_slab("pmb_soil:grass_variant_"..i, {drop="pmb_soil:dirt_slab", offset_textures=true})
     pmb_util.register_stair("pmb_soil:grass_variant_"..i, {drop="pmb_soil:dirt_stair", offset_textures=true})
+
+    register_grass_craft({
+        output = "pmb_soil:grass_variant_"..i.." 10",
+        items = {["pmb_soil:grass"] = 10},
+    })
+    register_grass_craft({
+        output = "pmb_soil:dirt 1",
+        items = {["pmb_soil:grass_variant_"..i] = 1},
+    })
 end
 ---------------
 -- FOREST GRASS
@@ -244,6 +276,20 @@ minetest.register_node('pmb_soil:forest_grass', {
 })
 pmb_util.register_slab("pmb_soil:forest_grass", {drop="pmb_soil:dirt_slab", offset_textures=true})
 pmb_util.register_stair("pmb_soil:forest_grass", {drop="pmb_soil:dirt_stair", offset_textures=true})
+register_grass_craft({
+    output = "pmb_soil:forest_grass 20",
+    extra_items = {
+        "pmb_items:wooden_cup",
+    },
+    items = {
+        ["pmb_items:wooden_cup_water"] = 1,
+        ["pmb_soil:forest_dirt"] = 20,
+    },
+})
+register_grass_craft({
+    output = "pmb_soil:dirt 1",
+    items = {["pmb_soil:forest_grass"] = 1},
+})
 
 minetest.register_node('pmb_soil:forest_dirt', {
     description = S("Forest Dirt"),
@@ -264,6 +310,14 @@ minetest.register_node('pmb_soil:forest_dirt', {
 })
 pmb_util.register_slab("pmb_soil:forest_dirt", {drop="pmb_soil:dirt_slab", offset_textures=true})
 pmb_util.register_stair("pmb_soil:forest_dirt", {drop="pmb_soil:dirt_stair", offset_textures=true})
+register_grass_craft({
+    output = "pmb_soil:forest_dirt 10",
+    items = {["pmb_soil:grass"] = 10, ["pmb_items:stick"] = 1,},
+})
+register_grass_craft({
+    output = "pmb_soil:dirt 1",
+    items = {["pmb_soil:forest_dirt"] = 1},
+})
 
 for i = 1, 2 do
     minetest.register_node('pmb_soil:forest_grass_'..i, {
@@ -285,6 +339,14 @@ for i = 1, 2 do
     })
     pmb_util.register_slab("pmb_soil:forest_grass_"..i, {drop="pmb_soil:dirt_slab", offset_textures=true})
     pmb_util.register_stair("pmb_soil:forest_grass_"..i, {drop="pmb_soil:dirt_stair", offset_textures=true})
+    register_grass_craft({
+        output = "pmb_soil:forest_dirt"..i.." 10",
+        items = {["pmb_soil:forest_dirt"] = 10,},
+    })
+    register_grass_craft({
+        output = "pmb_soil:dirt 1",
+        items = {["pmb_soil:forest_dirt"..i] = 1},
+    })
 end
 ---------------
 -- SNOW GRASS
