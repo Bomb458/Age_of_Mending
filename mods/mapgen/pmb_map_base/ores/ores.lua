@@ -148,11 +148,48 @@ function pmb_map_base.register_ores_for_node(in_node, flags)
         clust_scarcity = 3500 / ore_mult,
         clust_num_ores = 2,
         clust_size     = 4,
-        y_min = alt_min,
+        y_min = sealevel + 300,
         y_max = alt_max,
     })
     end
 
+
+    -- GOLD
+    if not flags.skip.gold then
+    minetest.register_ore({
+        ore_type       = "scatter",
+        -- ore            = "pmb_util:light_node_14",
+        ore            = (flags.node_prefix or in_node).."_gold_ore",
+        wherein        = {in_node},
+        clust_scarcity = 6000 / ore_mult,
+        clust_num_ores = 6,
+        clust_size     = 4,
+        y_min = alt_min,
+        y_max = sealevel - 50,
+    })
+    minetest.register_ore({
+        ore_type       = "scatter",
+        -- ore            = "pmb_util:light_node_14",
+        ore            = (flags.node_prefix or in_node).."_gold_ore",
+        wherein        = {in_node},
+        clust_scarcity = 8000 / ore_mult,
+        clust_num_ores = 7,
+        clust_size     = 3,
+        y_min = sealevel - 4,
+        y_max = sealevel + 3,
+    })
+    minetest.register_ore({
+        ore_type       = "scatter",
+        -- ore            = "pmb_util:light_node_14",
+        ore            = (flags.node_prefix or in_node).."_gold_ore",
+        wherein        = {in_node},
+        clust_scarcity = 3500 / ore_mult,
+        clust_num_ores = 2,
+        clust_size     = 4,
+        y_min = sealevel + 300,
+        y_max = alt_max,
+    })
+    end
 
 
     -- DIAMOND
