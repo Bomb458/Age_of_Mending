@@ -68,6 +68,13 @@ minetest.register_node("pmb_stone:cobble", {
     sounds = pmb_sounds.default_stone(),
 }) pmb_util.register_all_shapes("pmb_stone:cobble", {}, {remove_groups={"cobble"}})
 
+pmb_tcraft.register_craft({
+    output = "pmb_stone:stone 10",
+    items = {
+        ["pmb_stone:cobble"] = 10,
+    }
+})
+
 minetest.register_node("pmb_stone:cobble_moss_1", {
     description = S("Slightly Mossy Cobble"),
     groups = {
@@ -77,6 +84,17 @@ minetest.register_node("pmb_stone:cobble_moss_1", {
     drop = "pmb_stone:cobble_moss_1",
     sounds = pmb_sounds.default_stone(),
 }) pmb_util.register_all_shapes("pmb_stone:cobble_moss_1")
+
+pmb_tcraft.register_craft({
+    output = "pmb_stone:cobble_moss_1 10",
+    extra_items = {
+        "pmb_items:wooden_cup",
+    },
+    items = {
+        ["pmb_items:wooden_cup_water"] = 1,
+        ["pmb_stone:cobble"] = 10,
+    },
+})
 
 minetest.register_node("pmb_stone:cobble_moss_2", {
     description = S("Very Mossy Cobble"),
@@ -88,6 +106,17 @@ minetest.register_node("pmb_stone:cobble_moss_2", {
     sounds = pmb_sounds.default_stone(),
 }) pmb_util.register_all_shapes("pmb_stone:cobble_moss_2")
 
+pmb_tcraft.register_craft({
+    output = "pmb_stone:cobble_moss_2 10",
+    extra_items = {
+        "pmb_items:wooden_cup",
+    },
+    items = {
+        ["pmb_items:wooden_cup_water"] = 1,
+        ["pmb_stone:cobble_moss_1"] = 10,
+    },
+})
+
 minetest.register_node("pmb_stone:obsidian", {
     description = S("Obsidian"),
     groups = {
@@ -97,6 +126,17 @@ minetest.register_node("pmb_stone:obsidian", {
     sounds = pmb_sounds.default_stone(),
 }) pmb_util.register_all_shapes("pmb_stone:obsidian", {}, {remove_groups={"obsidian"}})
 
+pmb_tcraft.register_craft({
+    output = "pmb_stone:obsidian 80",
+    extra_items = {
+        "pmb_elementals:elemental_core_stone",
+    },
+    items = {
+        ["pmb_elementals:elemental_core_stone"] = 1,
+        ["pmb_items:iron_nugget"] = 1,
+        ["pmb_stone:cobble"] = 80,
+    },
+})
 
 -- copy an existing node and make it an ore
 function pmb_stone.register_ore(in_node, oredef, flags)
