@@ -80,7 +80,7 @@ minetest.register_node("pmb_stone:cobble_moss_1", {
     groups = {
         full_solid = 1, nature = 1, cobble_moss_1 = 1, oddly_breakable_by_hand = 3,
         solid = 1, suffocates = 2, cracky = 1, stone = 1, mossy_stone = 1, },
-    tiles = { "pmb_stone_cobble_moss_1.png" },
+    tiles = { "pmb_stone_cobble.png^pmb_stone_cobble_moss_1.png" },
     drop = "pmb_stone:cobble_moss_1",
     sounds = pmb_sounds.default_stone(),
 }) pmb_util.register_all_shapes("pmb_stone:cobble_moss_1")
@@ -101,7 +101,7 @@ minetest.register_node("pmb_stone:cobble_moss_2", {
     groups = {
         full_solid = 1, nature = 1, cobble_moss_2 = 1, oddly_breakable_by_hand = 3,
         solid = 1, suffocates = 2, cracky = 1,    stone = 1, mossy_stone = 1, },
-    tiles = { "pmb_stone_cobble_moss_2.png" },
+    tiles = { "pmb_stone_cobble.png^pmb_stone_cobble_moss_2.png" },
     drop = "pmb_stone:cobble_moss_2",
     sounds = pmb_sounds.default_stone(),
 }) pmb_util.register_all_shapes("pmb_stone:cobble_moss_2")
