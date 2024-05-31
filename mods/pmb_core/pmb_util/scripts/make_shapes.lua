@@ -15,34 +15,6 @@ local function texture_align_world(tiles)
     return r
 end
 
-pmb_util.shapes = {}
-function pmb_util.shapes.rotate_fix(tiles)
-    local ret = {}
-    local fallback
-    if type(tiles[1]) == "table" then fallback = tiles[1].name
-    else fallback = tiles[1] end
-
-    -- fill the slots
-    for i = 1, 6 do
-        if tiles[i] and (type(tiles[i]) == "table") then
-            ret[i] = table.copy(tiles[i])
-        elseif tiles[i] then
-            ret[i] = {
-                name = tiles[i]
-            }
-        else
-            ret[i] = {
-                name = fallback
-            }
-        end
-    end
-
-    -- actually fix stuff now
-    local k = 1
-    ret[k].name = ret[k].name .. "^[transformFX"
-    -- ret[k].name = "white.png"
-    return ret
-end
 
 local slab_box = {
     -8/16,  -8/16, -8/16,
@@ -221,9 +193,6 @@ function pmb_util.register_beam(node_name, flags)
     elseif not flags.no_world_align then
         def.tiles = texture_align_world(def.tiles)
     end
-    if not flags.no_texture_fix then
-        def.tiles = pmb_util.shapes.rotate_fix(def.tiles)
-    end
     def.use_texture_alpha = "clip"
     def.node_box = {
         type = "fixed",
@@ -283,9 +252,6 @@ function pmb_util.register_post(node_name, flags)
     elseif not flags.no_world_align then
         def.tiles = texture_align_world(def.tiles)
     end
-    if not flags.no_texture_fix then
-        def.tiles = pmb_util.shapes.rotate_fix(def.tiles)
-    end
     def.node_box = {
         type = "fixed",
         fixed = post_box
@@ -339,9 +305,6 @@ function pmb_util.register_quarter(node_name, flags)
         def.tiles = flags.tiles
     elseif not flags.no_world_align then
         def.tiles = texture_align_world(def.tiles)
-    end
-    if not flags.no_texture_fix then
-        def.tiles = pmb_util.shapes.rotate_fix(def.tiles)
     end
     def.node_box = {
         type = "fixed",
