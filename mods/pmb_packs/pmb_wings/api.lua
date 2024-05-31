@@ -245,7 +245,7 @@ function pmb_wings.to_flying(itemstack, player, gravity, w)
         )
         player:add_velocity(nvel)
     end
-    pl[player].last_speed = vector.length(vel) * (w.start_mult_vel or 1) - (vel.y + 2) * (w.start_mult_vel or 1)
+    pl[player].last_speed = vector.length(vel) * (w.start_mult_vel or 1) + (-vel.y) * (w.start_mult_y or 1)
     playerphysics.add_physics_factor(player, "gravity", "pmb_wings:internal", gravity or 0.2)
     playerphysics.add_physics_factor(player, "speed", "pmb_wings:internal", 0.2)
 
@@ -449,25 +449,28 @@ function pmb_wings.get_glide_velocity(w, player, dtime)
 
 
     pi.last_speed = add_speed * (1 - (w.deceleration or 0) * dtimeavg)
+    pi.last_speed = math.max(pi.last_speed, -10)
 
     if w.pitch_clamp and look_dir.y > w.pitch_clamp then
         look_dir.y = w.pitch_clamp + (look_dir.y - w.pitch_clamp) * 0.1
     end
 
+    local pitch_up = w.auto_pitch_up + (w.auto_pitch_up_scale_factor or 0) * pi.last_speed
     local glide_dir = vector.new(
         look_dir.x,
-        look_dir.y + w.auto_pitch_up,
+        look_dir.y + pitch_up,
         look_dir.z
     )
+    glide_dir.y = math.max(-1, math.min(1, glide_dir.y))
 
     local add_vel = glide_dir * (add_speed * dtimeavg)
 
     local take_vel = vel * -dtimeavg
 
     if w.lift_factor then
-        local speed_p = (add_speed / (w.max_speed or 100)) * (w.lift_factor or 0)
+        local speed_p = (pi.last_speed / (w.max_speed or 100)) * (w.lift_factor or 0)
         speed_p = math.max(w.lift_min or 0.2, math.min(w.lift_max or 0.9, speed_p))
-        take_vel.y = take_vel.y * speed_p
+        take_vel.y = take_vel.y + speed_p
     end
 
     add_vel = add_vel + take_vel
