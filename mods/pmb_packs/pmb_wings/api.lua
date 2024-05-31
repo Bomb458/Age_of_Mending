@@ -377,7 +377,7 @@ end
 local function anglediff(a0, a1)
     local max = math.pi * 2
     local da = (a1 - a0) % max
-    return 2 * da % max - da
+    return math.abs(2 * da % max - da)
 end
 
 function pmb_wings.get_glide_velocity(w, player, dtime)
@@ -418,13 +418,14 @@ function pmb_wings.get_glide_velocity(w, player, dtime)
         end
     end
     if w.yaw_deceleration then
-        local yaw = minetest.dir_to_yaw(look_dir)
+        local dir = vector.new(look_dir.x, 0, look_dir.z):normalize()
+        local yaw = minetest.dir_to_yaw(dir)
         local diff = anglediff(yaw, pi.last_yaw or yaw)
         local factor = (diff / 3.14) * w.yaw_deceleration
         if diff < w.yaw_deceleration_threshold * dtimeavg then
             factor = factor * 0.02
         end
-        add_speed = add_speed * (1-factor)
+        add_speed = add_speed - factor
         pi.last_yaw = yaw
     end
     -- don't accelerate too fast
