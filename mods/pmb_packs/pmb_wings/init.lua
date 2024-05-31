@@ -6,4 +6,5 @@ pmb_wings = {}
 
 dofile(mod_path .. "/api.lua")
 dofile(mod_path .. "/items/canvas.lua")
+dofile(mod_path .. "/items/glowfibre.lua")
 

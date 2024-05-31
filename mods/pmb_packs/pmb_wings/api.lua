@@ -247,7 +247,7 @@ function pmb_wings.to_flying(itemstack, player, gravity, w)
     end
     pl[player].last_speed = vector.length(vel) * (w.start_mult_vel or 1) + (-vel.y) * (w.start_mult_y or 1)
     playerphysics.add_physics_factor(player, "gravity", "pmb_wings:internal", gravity or 0.2)
-    playerphysics.add_physics_factor(player, "speed", "pmb_wings:internal", 0.2)
+    playerphysics.add_physics_factor(player, "speed", "pmb_wings:internal", w.walk_speed or 0.2)
 
     local pi = pl[player]
     pi.flying = true
@@ -307,7 +307,7 @@ local function handle_wind_sounds(w, player, dtime)
     local windfactor = (speed - 1) / (w.max_speed or 50)
     windfactor = math.min(1, math.max(0, windfactor))
 
-    local gain = (windfactor - 0.1) * 0.3
+    local gain = (windfactor - 0.1) * 0.3 * (w.sound_wind_factor or 1)
 
     if not pi._wind_sound then
         pi._wind_sound = minetest.sound_play((w.sound_wind or "pmb_wings_wind"), {
@@ -399,8 +399,7 @@ function pmb_wings.get_glide_velocity(w, player, dtime)
         add_speed = add_speed - fall * w.fall_bonus
     end
     if w.low_speed_bonus and add_speed < (w.low_speed_threshold or 20) and (fall < 0) then
-        local factor = 1
-        add_speed = add_speed - fall * w.low_speed_bonus * factor
+        add_speed = add_speed - fall * w.low_speed_bonus
     end
     if w.climb_penalty and (fall > 0) then
         add_speed = add_speed - fall * w.climb_penalty
@@ -411,7 +410,7 @@ function pmb_wings.get_glide_velocity(w, player, dtime)
             add_speed = add_speed + w.pitch_acc * -pitch
         end
     end
-    if w.pitch_up_penalty then
+    if w.pitch_up_penalty and look_dir.y > 0 then
         local pitch = look_dir.y - (w.pitch_acc_bonus or 0)
         if pitch > 0 then
             add_speed = add_speed + w.pitch_up_penalty * -pitch
@@ -465,8 +464,14 @@ function pmb_wings.get_glide_velocity(w, player, dtime)
     glide_dir.y = math.max(-1, math.min(1, glide_dir.y))
 
     local add_vel = glide_dir * (add_speed * dtimeavg)
+    if w.speed_factor then
+        add_vel = vector.multiply(add_vel, w.speed_factor)
+    end
 
-    local take_vel = vel * -dtimeavg
+    local take_vel = vel * (-dtimeavg)
+    if w.take_vel_factor then
+        take_vel = vector.multiply(take_vel, w.take_vel_factor)
+    end
 
     if w.lift_factor then
         local speed_p = (pi.last_speed / (w.max_speed or 100)) * (w.lift_factor or 0)
@@ -508,7 +513,7 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
     local ctrl = player:get_player_control() or {}
 
     if not is_on_floor then
-        if math.abs(vel.y) <= 0.1 then
+        if (math.abs(vel.y) <= 0.1) and (vel:length() < 4) then
             pi.stuck_time = (pi.stuck_time or 0) + dtime
         elseif pi.stuck_time then
             pi.stuck_time = nil
@@ -574,7 +579,9 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
         handle_fov(w, player, dtime)
     end
 
-    local add_vel = pmb_wings.get_glide_velocity(w, player, dtime)
+    local add_vel
+    if w.get_glide_velocity then add_vel = w.get_glide_velocity(w, player, dtime)
+    else add_vel = pmb_wings.get_glide_velocity(w, player, dtime) end
     player:add_velocity(add_vel)
 
     -- so that you can modify the itemstack if need be

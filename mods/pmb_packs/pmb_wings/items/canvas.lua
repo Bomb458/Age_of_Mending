@@ -46,8 +46,8 @@ minetest.register_tool("pmb_wings:canvas", {
         start_vel_cancel = 0.95, -- cancel out real vel
         start_vel_cancel_max = 10, -- max to cancel Y vel
         start_vel_add = 0.3, -- add more real vel (1 means double cur vel)
-        low_speed_threshold = 10,
-        low_speed_bonus = 1.5,
+        -- low_speed_threshold = 10,
+        -- low_speed_bonus = 1.5,
 
         collision_factor = 0.4,
         collision_threshold = 0.1, -- above this, vel will be mult by above
@@ -55,7 +55,7 @@ minetest.register_tool("pmb_wings:canvas", {
         pitch_clamp = 0.8,
         pitch_acc = 0.0, -- how much accel per dir.y down
         pitch_acc_bonus = -0.01, -- pretend looking down this much
-        pitch_up_penalty = 0.001,
+        pitch_up_penalty = 0.01,
         lift_resistance = 0.0, -- resists lift, but doesn't affect inertia
         lift_resistance_threshold = 0.3, -- resists lift only when vel.y > -this
         yaw_deceleration = 4, -- per half rotation (pi)
