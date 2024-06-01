@@ -120,19 +120,17 @@ minetest.register_node('aom_explosives:dynamite', {
     end,
     after_place_node = function(pos, placer, itemstack, pointed_thing)
         local nt = minetest.get_node_timer(pos)
-        if not nt:is_started() then
-            nt:start(2)
-            minetest.sound_play("aom_explosives_lighter", {
-                gain = 2,
-                pos = pos,
-                max_hear_distance = 10,
-            })
-            minetest.sound_play("aom_explosives_fuse", {
-                gain = 1,
-                pos = pos,
-                max_hear_distance = 10,
-            })
-        end
+        nt:start(2)
+        minetest.sound_play("aom_explosives_lighter", {
+            gain = 2,
+            pos = pos,
+            max_hear_distance = 10,
+        })
+        minetest.sound_play("aom_explosives_fuse", {
+            gain = 1,
+            pos = pos,
+            max_hear_distance = 10,
+        })
     end
 })
 
