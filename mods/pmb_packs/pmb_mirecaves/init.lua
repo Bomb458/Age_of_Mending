@@ -22,7 +22,6 @@ dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "workaround.lua")
 -- mapgen
 -- dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "clearer.lua")
 -- dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "streams.lua")
--- dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "trees.lua")
 -- dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "soils.lua")
 
 

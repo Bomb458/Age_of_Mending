@@ -14,7 +14,7 @@ local this_biome = 'mirecaves'
 pmb_biomes.register_biome({
     name = this_biome,
 
-    node_top = pmb_mirecaves.worknodes.topsoil2,
+    node_top = "pmb_mirecaves:stone_moss",
     depth_top = 1,
 
     node_filler = 'pmb_mirecaves:stone',
@@ -76,6 +76,16 @@ end
 --|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 --|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 --|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+
+-- use worknode, since if we put this in biome def it would not get fixed with ores here
+minetest.register_ore({
+    ore_type       = "stratum",
+    ore            = w.topsoil2,
+    wherein        = {"pmb_mirecaves:stone_moss"},
+    y_min = alt_min-50,
+    y_max = alt_max+50,
+    biomes = pmb_mirecaves.biome_list,
+})
 
 ------------------- make soil more interesting
 size = 4

@@ -4,8 +4,8 @@ local mod_name = minetest.get_current_modname()
 local mod_path = minetest.get_modpath(mod_name)
 
 local sealevel = pmb_vars.overworld.sea_level
-local alt_max = pmb_mirecaves.max + 40
-local alt_min = pmb_mirecaves.min
+local alt_max = pmb_mirecaves.max + 40 + 10
+local alt_min = pmb_mirecaves.min - 10
 
 local n = pmb_mirecaves.worknodes
 

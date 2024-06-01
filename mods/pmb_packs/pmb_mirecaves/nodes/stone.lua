@@ -28,7 +28,8 @@ minetest.register_node("pmb_mirecaves:stone_moss", {
         },
     },
     sounds = pmb_sounds.default_soil(),
-    light_source = 3,
+    paramtype = "light",
+    light_source = 4,
 })
 
 minetest.register_node("pmb_mirecaves:stone_moss_glow", {
@@ -49,6 +50,7 @@ minetest.register_node("pmb_mirecaves:stone_moss_glow", {
         },
     },
     sounds = pmb_sounds.default_soil(),
+    paramtype = "light",
     light_source = 3,
 })
 
@@ -56,7 +58,7 @@ if true then
     local g = "pmb_mirecaves:stone"
     local a = "pmb_mirecaves:stone"
     minetest.register_craft({
-        output = "pmb_mirecaves:stone_moss",
+        output = "pmb_mirecaves:stone_moss 2",
         recipe = {
             {g},
             {a},
