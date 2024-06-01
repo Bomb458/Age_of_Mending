@@ -37,6 +37,10 @@ end
 
 
 function pmb_util.only_place_above(itemstack, placer, pointed_thing, groups)
+    local ret = pmb_util.try_rightclick(itemstack, placer, pointed_thing, false)
+    if ret then
+        return ret
+    end
     local pos, node, ndef = pmb_util.get_place_pos_from_pointed_thing(pointed_thing)
     if (not pos) then return end
     if node and node.name ~= "air" then
