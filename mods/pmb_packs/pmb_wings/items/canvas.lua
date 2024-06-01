@@ -32,12 +32,12 @@ minetest.register_tool("pmb_wings:canvas", {
         max_speed = 25,
         gravity = 0.6,
         max_acceleration = 300,
-        deceleration = 0.04,
-        auto_pitch_up = 0.7,
-        auto_pitch_up_scale_factor = -0.1 / 10, -- per speed
+        deceleration = 0.01,
+        auto_pitch_up = 0.6,
+        auto_pitch_up_scale_factor = -0.1 / 20, -- per speed
 
         fall_bonus = 0.5, -- how much accel per pos.y fallen
-        climb_penalty = 0.25, -- how much to slow down per pos.y climbed
+        climb_penalty = 0.5, -- how much to slow down per pos.y climbed
         -- lift_factor = 0.5,
         -- lift_max = 0.1,
         -- lift_min = 0.0,
@@ -45,21 +45,21 @@ minetest.register_tool("pmb_wings:canvas", {
         start_mult_vel = 0.8, -- for each length(vel)
         start_vel_cancel = 0.95, -- cancel out real vel
         start_vel_cancel_max = 10, -- max to cancel Y vel
-        start_vel_add = 0.3, -- add more real vel (1 means double cur vel)
+        start_vel_add = 0.5, -- add more real vel (1 means double cur vel)
         -- low_speed_threshold = 10,
         -- low_speed_bonus = 1.5,
 
         collision_factor = 0.4,
         collision_threshold = 0.1, -- above this, vel will be mult by above
 
-        pitch_clamp = 0.8,
+        pitch_clamp = 0.9,
         pitch_acc = 0.0, -- how much accel per dir.y down
-        pitch_acc_bonus = -0.01, -- pretend looking down this much
-        pitch_up_penalty = 0.01,
-        lift_resistance = 0.0, -- resists lift, but doesn't affect inertia
-        lift_resistance_threshold = 0.3, -- resists lift only when vel.y > -this
-        yaw_deceleration = 4, -- per half rotation (pi)
-        yaw_deceleration_threshold = 7, -- radians per sec, under this, yaw decel is x / 10
+        pitch_acc_bonus = -0.1, -- pretend looking down this much
+        pitch_up_penalty = 0.00,
+        -- lift_resistance = 0.0, -- resists lift, but doesn't affect inertia
+        -- lift_resistance_threshold = 0.3, -- resists lift only when vel.y > -this
+        yaw_deceleration = 9, -- per half rotation (pi)
+        yaw_deceleration_threshold = 8, -- radians per sec, under this, yaw decel is x / 10
 
         slingshot_allow = true, -- allows sprint + rclick to slingshot the player
         slingshot_speed = 20, -- overrides speed after slingshot

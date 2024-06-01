@@ -424,6 +424,9 @@ function pmb_wings.get_glide_velocity(w, player, dtime)
         if diff < w.yaw_deceleration_threshold * dtimeavg then
             factor = factor * 0.02
         end
+        if factor > 0.01 then
+            minetest.log(factor)
+        end
         add_speed = add_speed - factor
         pi.last_yaw = yaw
     end
