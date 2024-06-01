@@ -70,12 +70,22 @@ local anim = {
         loop = true,
         blend = 0.2,
     },
-    flypunch = {
+    flypunch = { -- not implemented
         frames = {x=455, y=475},
         loop = true,
         blend = 0.2,
     },
-    flyaim = {
+    flyaim = { -- not implemented
+        frames = {x=455, y=475},
+        loop = true,
+        blend = 0.2,
+    },
+    flywalk = { -- not implemented
+        frames = {x=455, y=475},
+        loop = true,
+        blend = 0.2,
+    },
+    flywalkpunch = { -- not implemented
         frames = {x=455, y=475},
         loop = true,
         blend = 0.2,
