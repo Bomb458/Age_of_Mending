@@ -118,7 +118,7 @@ pmb_lantern.entity.on_step = function(self, dtime)
     local inv = self._parent:get_inventory()
     self._itemstack = inv:get_stack(self._inv.list, self._inv.index)
     local fuel_time_left = 1
-    if self._itemstack then
+    if self._itemstack and not minetest.is_creative_enabled(self._parent:get_player_name()) then
         local wear = self._itemstack:get_wear()
         self._itemstack:set_wear(math.min(65534, wear + (65535 / pmb_lantern.entity.max_use_time) * dtime))
         fuel_time_left = ((65536 - wear) / pmb_lantern.entity.wear_per_sec)
