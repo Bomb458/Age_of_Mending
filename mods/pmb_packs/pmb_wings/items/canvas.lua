@@ -6,7 +6,7 @@ minetest.register_tool("pmb_wings:canvas", {
     description = S("Canvas Wings"),
     _tt_color = "#f0f",
     _tt_long_desc = "[wip] These are not animated, but work.\n"..
-    "Jump while falling to activate, or use [sprint] + [up] + [place] to slingshot.",
+    "Jump while falling to activate, or use [sprint] + [place] then [jump] to slingshot.",
     inventory_image = "pmb_wings_canvas.png",
 
     _on_equipment_step = function(itemstack, player, dtime)

@@ -12,6 +12,7 @@ function pmb_wings.check_player(player)
             last_pos = player:get_pos(),
             last_speed = 0,
             last_ctrl = {},
+            last_vel = vector.new(0,0,0)
         }
     end
 end
@@ -537,9 +538,9 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
         elseif pi.flying and (is_on_floor or is_in_water or (pi.stuck_time and pi.stuck_time > 0.5)) then
             pi.flying = false
             itemstack = pmb_wings.to_walking(itemstack, player)
-        elseif is_on_floor and w.slingshot_allow
-        and ctrl.up and (ctrl.place and not pi.last_ctrl.place) and ctrl.aux1
-        and (vector.length(vel) < 10) and has_perms(player, "wings_takeoff") then
+        elseif pi.was_on_floor and w.slingshot_allow
+        and (ctrl.jump and not pi.last_ctrl.jump) and ctrl.aux1 and ctrl.place
+        and has_perms(player, "wings_takeoff") then
             itemstack = do_slingshot(ItemStack(itemstack), player, dtime)
         elseif (not pi.flying) and (pi.slingshot_delay ~= nil)
         and (vel.y < (w.slingshot_vel_threshold or -5)) then
@@ -562,6 +563,7 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
 
     -- keep track of last controls so we can use them to determine "I just pressed jump"
     pi.last_ctrl = ctrl
+    pi.was_on_floor = is_on_floor
 
     -- handle hud elements for when the wings are on cooldown from slingshot effect, even when not flying
     if w.hud then
