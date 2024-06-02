@@ -398,9 +398,10 @@ function pmb_tcraft.try_to_craft_uid(player, uid, count)
     local recipe = recipe_index[uid]
     if not recipe then minetest.log("no recipe "..tostring(uid))
         return false end
+    local is_creative_enabled = minetest.is_creative_enabled(player:get_player_name())
     local to_take = table.copy(recipe.items)
     local give_list = {ItemStack(recipe.output)}
-    for i, itemstring in ipairs(recipe.extra_items or {}) do
+    for i, itemstring in ipairs((not is_creative_enabled) and recipe.extra_items or {}) do
         give_list[#give_list+1] = ItemStack(itemstring)
     end
     -- allow for a custom number of crafts
