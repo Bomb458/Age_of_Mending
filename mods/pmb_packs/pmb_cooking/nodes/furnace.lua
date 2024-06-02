@@ -83,6 +83,7 @@ minetest.register_node('pmb_cooking:furnace_active', {
     drop = "pmb_cooking:furnace",
     mesh = "pmb_furnace.b3d",
     light_source = 12,
+    paramtype = "light",
     sounds = (pmb_sounds and pmb_sounds.default_stone()) or {},
     _fuel_use = 2,
     _custom_sounds = {

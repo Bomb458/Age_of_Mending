@@ -73,6 +73,7 @@ minetest.register_node('pmb_underworld:arlior_brick_lamp', {
     tiles = {"pmb_underworld_arlior_brick_lamp.png"},
     sounds = pmb_sounds.default_stone(),
     light_source = 10,
+    paramtype = "light",
 })
 if true then
     local s = "pmb_underworld:arlior_brick"

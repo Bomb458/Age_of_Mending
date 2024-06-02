@@ -8,6 +8,7 @@ minetest.register_node("pmb_underworld:lava_rock_coral", {
     drop = "pmb_underworld:lava_rock",
     sounds = pmb_sounds.default_stone(),
     light_source = pmb_underworld.lava_rock_light,
+    paramtype = "light",
 })
 pmb_util.register_all_shapes("pmb_underworld:lava_rock_coral")
 
@@ -35,6 +36,7 @@ minetest.register_node("pmb_underworld:lava_coral_top", {
     },
     sounds = pmb_sounds.default_stone(),
     light_source = pmb_underworld.lava_rock_light,
+    paramtype = "light",
 })
 pmb_util.register_all_shapes("pmb_underworld:lava_coral_top")
 
@@ -59,6 +61,7 @@ minetest.register_node("pmb_underworld:lava_coral_sparse", {
     },
     sounds = pmb_sounds.default_stone(),
     light_source = pmb_underworld.lava_rock_light,
+    paramtype = "light",
 })
 pmb_util.register_all_shapes("pmb_underworld:lava_coral_sparse")
 
@@ -83,5 +86,6 @@ minetest.register_node("pmb_underworld:lava_coral", {
     },
     sounds = pmb_sounds.default_stone(),
     light_source = pmb_underworld.lava_rock_light,
+    paramtype = "light",
 })
 pmb_util.register_all_shapes("pmb_underworld:lava_coral")

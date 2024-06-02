@@ -11,6 +11,7 @@ pmb_lights = {}
 minetest.register_node("pmb_lights:torch", {
     description = S("Torch"),
     light_source = 14,
+    paramtype = "light",
     drawtype = "nodebox",
     use_texture_alpha = "opaque",
     walkable = false,

@@ -75,6 +75,7 @@ minetest.register_node('pmb_cooking:fire_pit_active', {
     drop = "pmb_cooking:fire_pit",
     mesh = "pmb_fire_pit_active.b3d",
     light_source = 12,
+    paramtype = "light",
     sounds = (pmb_sounds and pmb_sounds.default_stone()) or {},
     _fuel_use = 1,
     _custom_sounds = {

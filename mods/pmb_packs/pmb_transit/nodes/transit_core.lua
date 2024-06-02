@@ -144,6 +144,7 @@ minetest.register_node("pmb_transit:transit_core", {
     tiles = {"pmb_transit_core.png"},
     sounds = pmb_sounds.default_stone(),
     light_source = 6,
+    paramtype = "light",
     on_rightclick = me.on_rightclick,
     on_construct = function(pos)
     end,

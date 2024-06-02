@@ -128,6 +128,7 @@ minetest.register_node('pmb_stone:ironstone_brick_lamp', {
     tiles = pmb_util.node_light_unfck("pmb_stone_ironstone_brick_lamp.png"),
     sounds = pmb_sounds.default_stone(),
     light_source = 14,
+    paramtype = "light",
 })
 if true then
     local g = "pmb_stone:ironstone_brick_ornate"

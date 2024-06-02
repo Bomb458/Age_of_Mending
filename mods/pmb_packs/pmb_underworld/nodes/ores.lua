@@ -37,6 +37,7 @@ minetest.register_node('pmb_underworld:lava_rock_cortite', {
     tiles = {"pmb_underworld_lava_rock.png^pmb_underworld_cortite_ore.png"},
     sounds = pmb_sounds.default_stone(),
     light_source = pmb_underworld.lava_rock_light,
+    paramtype = "light",
     drop = {
         max_items = 1,
         items = {

@@ -7,5 +7,6 @@ minetest.register_node('pmb_underworld:ash', {
   tiles = {"pmb_underworld_ash.png"},
   sounds = pmb_sounds.default_soil(),
   light_source = pmb_underworld.lava_rock_light,
+  paramtype = "light",
 })
 

@@ -7,6 +7,7 @@ minetest.register_node("pmb_underworld:worknode_ceiling", {
     drop = "pmb_underworld:lava_rock",
     sounds = pmb_sounds.default_stone(),
     light_source = pmb_underworld.lava_rock_light,
+    paramtype = "light",
 })
 
 minetest.register_node("pmb_underworld:worknode_soil", {
@@ -16,6 +17,7 @@ minetest.register_node("pmb_underworld:worknode_soil", {
     drop = "pmb_underworld:lava_rock",
     sounds = pmb_sounds.default_stone(),
     light_source = pmb_underworld.lava_rock_light,
+    paramtype = "light",
 })
 
 minetest.register_node("pmb_underworld:worknode_dust", {
@@ -25,6 +27,7 @@ minetest.register_node("pmb_underworld:worknode_dust", {
     drop = "pmb_underworld:lava_rock",
     sounds = pmb_sounds.default_stone(),
     light_source = pmb_underworld.lava_rock_light,
+    paramtype = "light",
 })
 
 minetest.register_node("pmb_underworld:worknode_topsoil", {
@@ -34,6 +37,7 @@ minetest.register_node("pmb_underworld:worknode_topsoil", {
     drop = "pmb_underworld:lava_rock",
     sounds = pmb_sounds.default_stone(),
     light_source = pmb_underworld.lava_rock_light,
+    paramtype = "light",
 })
 
 minetest.register_node("pmb_underworld:workaround_node", {
@@ -42,4 +46,5 @@ minetest.register_node("pmb_underworld:workaround_node", {
     tiles = {"pmb_underworld_glowrock.png^[colorize:#ffffff:255"},
     sounds = pmb_sounds.default_stone(),
     light_source = 14,
+    paramtype = "light",
 })

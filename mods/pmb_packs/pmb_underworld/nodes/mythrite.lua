@@ -8,6 +8,7 @@ minetest.register_node("pmb_underworld:mythrite", {
     tiles = {"pmb_underworld_mythrite.png"},
     sounds = pmb_sounds.default_stone(),
     light_source = pmb_underworld.lava_rock_light + 2,
+    paramtype = "light",
 })
 if true then
     local s = "pmb_underworld:lava_rock"
@@ -31,6 +32,7 @@ minetest.register_node('pmb_underworld:mythrite_brick', {
     tiles = {"pmb_underworld_mythrite_brick.png"},
     sounds = pmb_sounds.default_stone(),
     light_source = pmb_underworld.lava_rock_light + 2,
+    paramtype = "light",
 })
 if true then
     local s = "pmb_underworld:mythrite"
@@ -52,6 +54,7 @@ minetest.register_node('pmb_underworld:mythrite_lamp', {
     tiles = {"pmb_underworld_mythrite_lamp.png"},
     sounds = pmb_sounds.default_stone(),
     light_source = 14,
+    paramtype = "light",
 })
 if true then
     local s = "pmb_underworld:mythrite_brick"
@@ -71,6 +74,7 @@ minetest.register_node('pmb_underworld:mythrite_brick_fine', {
     tiles = {"pmb_underworld_mythrite_brick_fine.png"},
     sounds = pmb_sounds.default_stone(),
     light_source = pmb_underworld.lava_rock_light + 2,
+    paramtype = "light",
 })
 if true then
     local s = "pmb_underworld:mythrite"
@@ -94,6 +98,7 @@ minetest.register_node('pmb_underworld:mythrite_brick_pillar', {
     tiles = {"pmb_underworld_mythrite_brick_pillar_top.png", "pmb_underworld_mythrite_brick_pillar_top.png", "pmb_underworld_mythrite_brick_pillar.png"},
     sounds = pmb_sounds.default_stone(),
     light_source = pmb_underworld.lava_rock_light + 2,
+    paramtype = "light",
     paramtype2 = "facedir",
     on_place = pmb_util.rotate_and_place,
 })

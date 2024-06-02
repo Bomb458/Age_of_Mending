@@ -331,6 +331,7 @@ minetest.register_node('pmb_wood:hot_coals', {
   },
   sounds = pmb_sounds.default_stone(),
   light_source = 6,
+  paramtype = "light",
   on_timer = function(pos, time)
     local above = minetest.get_node(vector.offset(pos, 0, 1, 0))
     if minetest.get_item_group(above.name, "fire") == 0

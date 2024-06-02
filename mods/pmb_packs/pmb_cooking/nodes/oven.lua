@@ -152,7 +152,8 @@ minetest.register_node('pmb_cooking:oven_active', {
         },
     },
     drop = "pmb_cooking:oven",
-    -- light_source = 12,
+    light_source = 4,
+    paramtype = "light",
     sounds = (pmb_sounds and pmb_sounds.default_stone()) or {},
     _fuel_use = 1,
     _custom_sounds = {
