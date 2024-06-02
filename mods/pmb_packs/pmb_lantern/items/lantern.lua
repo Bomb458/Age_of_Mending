@@ -117,8 +117,11 @@ pmb_lantern.entity.on_step = function(self, dtime)
     end
     local inv = self._parent:get_inventory()
     self._itemstack = inv:get_stack(self._inv.list, self._inv.index)
-    local fuel_time_left = 1
-    if self._itemstack and not minetest.is_creative_enabled(self._parent:get_player_name()) then
+    if self._itemstack and minetest.get_item_group(self._itemstack:get_name(), "lantern") <= 0 then
+        return
+    end
+    local fuel_time_left = 10099
+    if not minetest.is_creative_enabled(self._parent:get_player_name()) then
         local wear = self._itemstack:get_wear()
         self._itemstack:set_wear(math.min(65534, wear + (65535 / pmb_lantern.entity.max_use_time) * dtime))
         fuel_time_left = ((65536 - wear) / pmb_lantern.entity.wear_per_sec)
@@ -233,7 +236,7 @@ minetest.register_tool("pmb_lantern:iron", {
     _tt_long_desc = S("Lights up when worn"),
     inventory_image = "pmb_lantern_iron.png",
     stack_max = 1,
-    groups = { usable = 1, light = 1, accessory = 1, tool = 1, },
+    groups = { usable = 1, light = 1, accessory = 1, tool = 1, lantern = 1, },
     _on_equipped = function(itemstack, player, info)
         pmb_lantern.item.take_out(itemstack, player, info.to_list, info.to_index)
     end,
