@@ -1,4 +1,7 @@
 
+local mg_name = minetest.get_mapgen_setting("mg_name")
+local is_flat_creative = mg_name and ((mg_name == "flat") or (mg_name == "singlenode")) and minetest.is_creative_enabled()
+
 minetest.register_node("pmb_util:barrier", {
     description = "barrier",
     groups = { solid = 1, blast_resistance = -1 },
@@ -13,24 +16,56 @@ minetest.register_node("pmb_util:barrier", {
     drop = "",
 })
 
+
+local function destroy_near(pos)
+    minetest.set_node(pos, {name="air"})
+    local size = 4
+    local near = minetest.find_nodes_in_area(
+        vector.offset(pos, -size, -size, -size),
+        vector.offset(pos,  size,  size,  size),
+        {"pmb_util:temp_air"}, true
+    )
+    for i, p in ipairs((near and near["pmb_util:temp_air"]) or {}) do
+        minetest.set_node(p, {name="air"})
+    end
+end
+
+local cid_air = minetest.get_content_id("air")
 minetest.register_node("pmb_util:temp_air", {
     description = "for schematics",
     groups = { blast_resistance = -1, dig_immediate = 3, no_mapgen = 1, },
     paramtype = 'light',
-    drawtype = "nodebox",
+    drawtype = (is_flat_creative and "nodebox") or "airlike",
+    use_texture_alpha = "blend",
     node_box = {
         type = "fixed",
         fixed = {
-            -1/16, -1/16, -1/16,
-             1/16,  1/16,  1/16,
+            -4/16, -4/16, -4/16,
+             4/16,  4/16,  4/16,
         },
     },
-    tiles = {"blank.png^[noalpha^[colorize:#fea:255"},
+    tiles = {"blank.png^[noalpha^[colorize:#ffeeaae0:255"},
     sunlight_propagates = true,
     floodable = false,
-    pointable = true,
+    pointable = is_flat_creative,
+    _on_node_update = is_flat_creative and function(pos, ...)
+        if is_flat_creative then return end
+        destroy_near(pos)
+    end,
     walkable = false,
     buildable_to = true,
     diggable = true,
     drop = "",
 })
+
+if not is_flat_creative then
+    minetest.register_abm({
+        label = "REMOVE_pmb_util:temp_air",
+        nodenames = {"pmb_util:temp_air"},
+        interval = 10,
+        chance = 10,
+        action = function(pos, node, active_object_count, active_object_count_wider)
+            destroy_near(pos)
+        end
+    })
+end

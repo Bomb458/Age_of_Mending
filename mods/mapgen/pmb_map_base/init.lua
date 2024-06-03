@@ -84,7 +84,7 @@ minetest.register_chatcommand("biomelistoutput", {
                     '"heat_point": '..def.heat_point..','..
                     '"humidity_point": '..def.humidity_point..
                     ',"y_min": '..def.y_min..''..
-                    ',"y_max": '..def.y_max..''..
+                    ',"y_max": '..(def.y_max+100)..''..
                     '}'
                 )
                 if i<len then t = t .. ',' end

@@ -28,7 +28,7 @@ local after_generated = function(minp, maxp, seed)
 	local vm, emin, emax = minetest.get_mapgen_object("voxelmanip")
 	local area = VoxelArea:new{MinEdge = emin, MaxEdge = emax}
 
-    local after = {}
+    local do_after = {}
 	vm:get_data(data)
 	for z = minp.z, maxp.z do
 	for y = minp.y, maxp.y do
@@ -37,7 +37,7 @@ local after_generated = function(minp, maxp, seed)
             -- after_generated
             local callback = cidcalls_after[data[di]]
             if callback then
-                table.insert(after, {
+                table.insert(do_after, {
                     callback,
                     vector.new(x, y, z),
                 })
@@ -45,19 +45,20 @@ local after_generated = function(minp, maxp, seed)
             -- on_generated
             callback = cidcalls_on[data[di]]
             if callback then
-                callback(vector.new(x, y, z), vm)
+                local ret = callback(vector.new(x, y, z), vm)
+                if ret then data[di] = ret end
             end
 			di = di + 1
 		end
 	end end
-    -- actually run the after_generated calls
-    for i, callback in ipairs(after) do
-        callback[1](callback[2])
-    end
-    -- vm:set_data(data)
+    vm:set_data(data)
 	vm:calc_lighting()
 	vm:write_to_map()
 	vm:update_liquids()
+    -- actually run the after_generated calls
+    for i, callback in ipairs(do_after) do
+        callback[1](callback[2])
+    end
     -- avgtime = ((avgtime * 9) + (os.clock()-cl)) * 0.1
     -- minetest.log(avgtime)
 end
