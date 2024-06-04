@@ -74,15 +74,6 @@ function pmb_wood.register_planks(name, tiles)
 end
 
 
-function pmb_wood.on_place_plank(pos, placer, itemstack, pointed_thing)
-  local ct = player_info.get(placer)
-  if ct and ct.ctrl.sneak then
-    pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = false, vflip = true})
-  else
-    pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing, {offset = 0, copy_same_node = true,})
-  end
-end
-
 local plank_box = {
   -8/16,   -8/16, -8/16,
   8/16,   -4/16,  8/16
@@ -97,7 +88,7 @@ function pmb_wood.register_plank(name, tiles)
   minetest.register_node('pmb_wood:' .. node_name .. '_plank', {
     description = S("Single "..name.." Plank"),
     groups = {
-      oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1,
+      oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, shape = 1,
       ["item_"..name.."_plank"] = 1, plank = 1, flammable = 1, fuel = log_fuel/4 },
     drawtype = "nodebox",
     paramtype = "light",

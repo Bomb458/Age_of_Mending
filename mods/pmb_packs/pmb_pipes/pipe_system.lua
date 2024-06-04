@@ -41,19 +41,9 @@ function pmb_pipes.start_timer(pos)
     end
 end
 
-local param2_to_dir = {
-    [0] = vector.new(0, 1, 0),
-    [4] = vector.new(0, 0, 1),
-    [8] = vector.new(0, 0, -1),
-    [12] = vector.new(1, 0, 0),
-    [16] = vector.new(-1, 0, 0),
-    [20] = vector.new(0, -1, 0),
-}
-
 function pmb_pipes.get_dir_of_node(pos)
     local node = minetest.get_node(pos)
-    local p = math.floor(node.param2 / 4) * 4
-    return param2_to_dir[p]
+    return minetest.facedir_to_dir(node.param2)
 end
 
 function pmb_pipes.suck_up_items(from_pos, to_pos, amount, options)
@@ -69,7 +59,6 @@ function pmb_pipes.suck_up_items(from_pos, to_pos, amount, options)
         return false
     end
     local to_node_def = minetest.registered_nodes[to_node.name]
-
 
     for i, obj in ipairs(minetest.get_objects_in_area(
         vector.new(
@@ -108,7 +97,6 @@ function pmb_pipes.suck_up_items(from_pos, to_pos, amount, options)
 end
 
 function pmb_pipes.move_item_to(from_pos, to_pos, amount, options)
-
     -- show the items moving for debug
     if false then
         minetest.add_particle({
@@ -174,7 +162,6 @@ function pmb_pipes.move_item_to(from_pos, to_pos, amount, options)
         -- can't put anything here so give up
         return false
     end
-
 
     return true
 end

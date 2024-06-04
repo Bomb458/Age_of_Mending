@@ -9,17 +9,13 @@ if true then
     pipe_box1 = {
         type = "fixed",
         fixed = {
-            -pw, -pl, -pw,
-             pw,  pw,  pw
+            -pw, -pw, -pw,
+             pw,  pw,  pl
         },
     }
     pipe_box = {
         type = "connected",
         fixed = {
-            -- {
-            --     -pw*2,  pw-2/16, -pw*2,
-            --      pw*2,  pw,       pw*2
-            -- },
             {
                 -pw, -pw, -pw,
                  pw,  pw,  pw
@@ -81,7 +77,14 @@ minetest.register_node('pmb_pipes:pipe', {
     _tt_color = 3,
     _tt_long_desc = S("Moves items to the next pipe or any inventory with a \"main\" list it's facing."),
     groups = { cracky = 1, oddly_breakable_by_hand = 2, solid = 1, furniture = 1, suffocates = 0, pipe = 1},
-    tiles = {"pmb_pipes_siphon.png", "pmb_pipes_siphon.png", "pmb_pipes_pipe.png"},
+    tiles = {
+        "pmb_pipes_pipe.png^[transformFY",
+        "pmb_pipes_pipe.png",
+        "pmb_pipes_pipe.png^[transformR90",
+        "pmb_pipes_pipe.png^[transformR270",
+        "pmb_pipes_siphon.png",
+        "pmb_pipes_siphon.png",
+    },
     sounds = pmb_sounds.default_wood(),
     paramtype = "light",
     sunlight_propagates = true,
@@ -96,13 +99,10 @@ minetest.register_node('pmb_pipes:pipe', {
     -- end,
     after_place_node = function(pos, placer, itemstack, pointed_thing)
         pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing)
-        -- tell the game what node it's pointing into
-        local dir = vector.subtract(pos, pointed_thing.under)
-        pmb_pipes.set_meta_vector(pos, dir)
     end,
     on_timer = function(pos, elapsed)
         local metavec = pmb_pipes.get_dir_of_node(pos)
-        local to_pos = vector.multiply(metavec, -1)
+        local to_pos = metavec
         if not to_pos then return true end
         to_pos = vector.add(pos, to_pos)
         local ret = pmb_pipes.move_item_to(pos, to_pos, pmb_pipes.item_move_count)
@@ -116,6 +116,10 @@ minetest.register_node('pmb_pipes:pipe', {
         return ret
     end,
     on_construct = function(pos)
+        -- tell the game what node it's pointing into
+        local node = minetest.get_node(pos)
+        local dir = minetest.facedir_to_dir(node.param2)
+        pmb_pipes.set_meta_vector(pos, dir)
         -- set up the formspec and stuff
         fix_formspec(pos)
         -- start the timer

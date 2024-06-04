@@ -102,7 +102,15 @@ minetest.register_node('pmb_pipes:siphon', {
     _tt_long_desc = S("Takes items from any \"main\" inventory behind it if they match the filter,"..
         "and then puts them in the pipe or inventory it's facing."),
     groups = { cracky = 1, oddly_breakable_by_hand = 2, solid = 1, furniture = 1, suffocates = 0, pipe = 1, siphon = 1},
-    tiles = {"pmb_pipes_siphon.png", "pmb_pipes_siphon.png", "pmb_pipes_siphon_top.png", "pmb_pipes_siphon_top.png",},
+    tiles = {
+        "pmb_pipes_siphon_top.png^[transformFY",
+        "pmb_pipes_siphon_top.png",
+        "pmb_pipes_siphon_top.png^[transformR90",
+        "pmb_pipes_siphon_top.png^[transformR270",
+        "pmb_pipes_siphon.png",
+        "pmb_pipes_siphon.png",
+    },
+    -- tiles = {"pmb_pipes_siphon.png", "pmb_pipes_siphon.png", "pmb_pipes_siphon_top.png", "pmb_pipes_siphon_top.png",},
     sounds = pmb_sounds.default_wood(),
     paramtype = "light",
     sunlight_propagates = true,
@@ -114,14 +122,11 @@ minetest.register_node('pmb_pipes:siphon', {
     selection_box = pipe_box1,
     after_place_node = function(pos, placer, itemstack, pointed_thing)
         pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing)
-        -- tell the game what node it's pointing into
-        local dir = vector.subtract(pos, pointed_thing.under)
-        pmb_pipes.set_meta_vector(pos, dir)
     end,
     on_timer = function(pos, elapsed)
         local metavec = pmb_pipes.get_dir_of_node(pos)
-        local to_pos = vector.add(pos, vector.multiply(metavec, -1))
-        local from_pos = vector.add(pos, metavec)
+        local to_pos = vector.add(pos, metavec)
+        local from_pos = vector.subtract(pos, metavec)
         if (not to_pos) or (not pos) then return true end
         local filter = get_filter(pos)
         if #filter == 0 then filter = nil end
@@ -137,6 +142,10 @@ minetest.register_node('pmb_pipes:siphon', {
         return true
     end,
     on_construct = function(pos)
+        -- tell the game what node it's pointing into
+        local node = minetest.get_node(pos)
+        local dir = minetest.facedir_to_dir(node.param2)
+        pmb_pipes.set_meta_vector(pos, dir)
         fix_formspec(pos)
         -- start the timer
         minetest.get_node_timer(pos):start(1.0)

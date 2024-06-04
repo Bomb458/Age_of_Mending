@@ -49,37 +49,21 @@ function pmb_util.rotate_and_place_against(position, placer, itemstack, pointed_
     local node = minetest.get_node(position)
     local wield_name = node.name
 
-    local facedir2 = 0
+    local facedir = 0
 
     -- copy the node you're placing it to if the flag is set
     local place_node = minetest.get_node_or_nil(pointed_thing.under)
     if flags.copy_same_node and place_node and place_node.name == wield_name then
-        facedir2 = place_node.param2
+        facedir = place_node.param2
     else
-        local norm = vector.subtract(pointed_thing.under, pointed_thing.above)
-        -- gets a lookup value for this normal (it so happens that the above will always give whole number with only one axis as 1 or -1)
-        local str = pmb_util.node_dirs[tostring(norm)]
-        if str then
-            facedir2 = str
-        end
+        local dir = vector.subtract(pointed_thing.under, pointed_thing.above)
+        facedir = minetest.dir_to_facedir(dir, true)
 
-        -- if it's placed on the ground or above you then rotate horizontally
-        if (not flags.no_yaw) and (str == 0 or str == 20) then
-            facedir2 = (facedir2 + (minetest.dir_to_facedir(placer:get_look_dir()) + flags.offset) % 4 + flags.force_offset) % 24
-        end
-
-        local dir = math.floor(facedir2/4)
-        if not flags.vflip then
-            if (dir) % 2 == 0 then
-                facedir2 = (facedir2 + 20) % 24
-            else
-                facedir2 = (facedir2 + 4) % 24
-            end
-        end
+        -- minetest.item_place_node(itemstack, placer, pointed_thing, facedir)
+        node.param2 = facedir
+        minetest.set_node(position, node)
     end
 
-    node.param2 = facedir2
-    minetest.set_node(position, node)
 
     return itemstack
 end
