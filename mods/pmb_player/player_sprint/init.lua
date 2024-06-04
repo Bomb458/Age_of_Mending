@@ -13,6 +13,13 @@ function player_sprint.to_walk(player)
   pmb_util.unset_fov(player, "player_sprint")
 end
 
+local function sneak_allowed(player)
+  local node = minetest.get_node(player:get_pos())
+  local ndef = minetest.registered_nodes[node.name]
+  if ndef.climbable then return false end
+  return true
+end
+
 function player_sprint.on_step(dtime)
   for _, player in pairs(minetest.get_connected_players()) do
 
@@ -23,7 +30,7 @@ function player_sprint.on_step(dtime)
       player_sprint.to_walk(player)
     end
 
-    if ct.is_sneaking and not pl[player].is_sneaking then
+    if ct.is_sneaking and sneak_allowed(player) and not pl[player].is_sneaking then
       playerphysics.add_physics_factor(player, "speed", "player_sprint:sneak", 0.6)
       pl[player].is_sneaking = true
     elseif (not ct.is_sneaking) and pl[player].is_sneaking then

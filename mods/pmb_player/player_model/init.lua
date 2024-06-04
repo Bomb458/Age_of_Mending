@@ -301,10 +301,17 @@ local function do_stand_sneak_check(player)
     return true
 end
 
+local function sneak_allowed(player)
+    local node = minetest.get_node(player:get_pos())
+    local ndef = minetest.registered_nodes[node.name]
+    if ndef.climbable then return false end
+    return true
+end
+
 function player_model.do_move_checks(player, dtime)
     local ct = player_info.get(player)
     if not ct then return end
-    ct.is_sneaking = ct.is_sneaking or not can_stop_sneaking(player)
+    ct.is_sneaking = sneak_allowed(player) and (ct.is_sneaking or not can_stop_sneaking(player))
     -- check movement stuff for basic anims
     local attached = player:get_attach() ~= nil
     if attached then player_model.set_anim(player, {tag="builtinsit", actions={"sneak", "sneak"}})
