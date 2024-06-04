@@ -531,14 +531,14 @@ function pmb_wings.on_equipment_step(itemstack, player, dtime)
 
     -- handle starting and stopping flight, slingshot etc.
     if not pi.takeoff_grace then
-        if (vel.y < 0) and (not pi.flying) and (not is_on_floor)
+        if (vel.y < 0) and (not pi.flying) and (not is_on_floor) and (not is_in_water)
         and (not pi.last_ctrl.jump) and ctrl and ctrl.jump then
             pi.flying = true
             itemstack = pmb_wings.to_flying(itemstack, player, w.gravity)
         elseif pi.flying and (is_on_floor or is_in_water or (pi.stuck_time and pi.stuck_time > 0.5)) then
             pi.flying = false
             itemstack = pmb_wings.to_walking(itemstack, player)
-        elseif pi.was_on_floor and w.slingshot_allow
+        elseif pi.was_on_floor and w.slingshot_allow and (not is_in_water)
         and (ctrl.jump and not pi.last_ctrl.jump) and ctrl.aux1 and ctrl.place
         and has_perms(player, "wings_takeoff") then
             itemstack = do_slingshot(ItemStack(itemstack), player, dtime)
