@@ -1,4 +1,4 @@
-# Age of Mending
+# Age of Mending [CDB](https://content.minetest.net/packages/Sumianvoice/pmb_core/)
 *formerly Parity of the Minor Bearing*
 
 A game about worldbuilding, homeliness, exploration and more.
