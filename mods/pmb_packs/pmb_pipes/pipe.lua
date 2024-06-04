@@ -121,7 +121,7 @@ minetest.register_node('pmb_pipes:pipe', {
         -- start the timer
         minetest.get_node_timer(pos):start(1.0)
     end,
-        on_destruct = function(pos)
+    on_destruct = function(pos)
         pmb_inventory.drop_contents(pos)
     end,
     on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
