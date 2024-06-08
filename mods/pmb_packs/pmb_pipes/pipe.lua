@@ -152,7 +152,7 @@ minetest.register_node('pmb_pipes:pipe', {
 if true then
     local s = "pmb_items:copper_sheet"
     minetest.register_craft({
-        output = "pmb_pipes:pipe 8",
+        output = "pmb_pipes:pipe 16",
         recipe = {
             {"", s, ""},
             { s, "",s},

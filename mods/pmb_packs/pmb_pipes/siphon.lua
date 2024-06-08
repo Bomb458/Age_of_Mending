@@ -180,8 +180,8 @@ if true then
     minetest.register_craft({
         output = "pmb_pipes:siphon 1",
         recipe = {
-            {"", "pmb_items:iron_sheet"},
-            {p, d},
+            {"pmb_items:iron_sheet"},
+            {d},
         },
     })
 end
