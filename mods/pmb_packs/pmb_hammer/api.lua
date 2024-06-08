@@ -91,7 +91,7 @@ function pmb_hammer.paint_node(itemstack, player, pointed_thing)
     -- figure out if the node you're pointing at can actually be painted
     local tool_caps = itemstack:get_tool_capabilities().groupcaps
     local node = minetest.get_node(pointed_thing.under)
-    if node.name == pl[player].node then return end
+    if (node.name == pl[player].node) and (node.param2 == pl[player].param2) then return end
     local def = minetest.registered_nodes[node.name]
     if not def then return itemstack end
     local node_caps = def.groups
