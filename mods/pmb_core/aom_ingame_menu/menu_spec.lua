@@ -16,6 +16,13 @@ local function add_default(fs)
     "bgcolor_hovered=#eee;bgcolor_pressed=#fff]".."style_type[button;border=false]")
 end
 
+local function do_sound_click(player, sound)
+    minetest.sound_play((sound), {
+        gain = 1 * aom_igm.get_setting(player, "sound_menu_volume"),
+        to_player = player:get_player_name(),
+    })
+end
+
 
 -- MAIN MENU
 aom_igm.register_page_process("main", function(player, pagename, fs)
@@ -32,6 +39,7 @@ end)
 
 aom_igm.register_page_action("main", function(player, pagename, fields)
     if fields.settings then
+        do_sound_click(player, "aom_igm_click")
         aom_igm.show_page(player, "settings")
     end
 end)
@@ -51,11 +59,11 @@ aom_igm.register_page_process("settings", function(player, pagename, fs)
     add_default(fs)
 
     table.insert(fs, "box[5,0;13,12;#111111e0]")
-    -- back buttons
-    table.insert(fs, "button[5.1,0.1;1.8,1;back;"..S("back").."]")
     -- delete all button
     table.insert(fs,    "box[5.5,9.1;2,1.2;#ff556680]")
     table.insert(fs, "button[5.6,9.2;1.8,1;reset_all;"..S("reset all").."]")
+    -- back buttons
+    table.insert(fs, "button[5.1,0.1;1.8,1;back;"..S("back").."]set_focus[back;false]")
 
     -- SETTINGS label
     table.insert(fs, "label[8,1.2;These are local to your player character on this world and are sent to the server.]")
@@ -65,10 +73,10 @@ aom_igm.register_page_process("settings", function(player, pagename, fs)
     table.insert(fs, "style_type[label;font_size=*2;textcolor=#fea;font=bold]")
     table.insert(fs, "label[8,0.7;PLAYER SETTINGS]")
 
-    local maxscroll = #aom_igm.registered_settings_array * 10 - 60
+    local maxscroll = #aom_igm.registered_settings_array * 10 * 1.2 - 60
     -- scroll container
     table.insert(fs, "scrollbaroptions[arrows=hide;smallstep=10"..
-        ";thumbsize=100;max="..tostring(maxscroll).."]")
+        ";thumbsize=10;max="..tostring(maxscroll).."]")
     table.insert(fs, "box[8.5,1.5;8,10;#333333c0]")
     table.insert(fs, "scroll_container[8.5,1.5;8,10;scroll;vertical;0.1]")
 
@@ -80,8 +88,8 @@ aom_igm.register_page_process("settings", function(player, pagename, fs)
     local y = 0.5
     local rowindex = 1
     for catname, settinglist in pairs(aom_igm.registered_settings_by_category) do
-        local color = ((rowindex < 0) and "#222") or "#111"
-        local ysize = #settinglist + 1.1
+        local color = "#111"
+        local ysize = #settinglist * 1.2 + 1.1
         table.insert(fs, "box[0.5,"..(y+0.2)..";7,"..ysize..";"..color.."]")
         table.insert(fs, "style_type[label;font_size=*1.5;textcolor=#fff;font=bold]")
         table.insert(fs, "label[1,"..tostring(y+0.6)..";"..catname.."]")
@@ -99,15 +107,15 @@ aom_igm.register_page_process("settings", function(player, pagename, fs)
                 table.insert(fs, "style_type[label;textcolor="..col.."]")
             end
             local is_default = (aom_igm.player_meta[player].settings[settingname] == nil)
-            table.insert(fs, "label[1,"..tostring(y+0.3)..";"..def.type.."]")
-            table.insert(fs, "field[2,"..tostring(y)..";5,0.5;set:"..settingname..";"..settingname..";"..tostring(currentval).."]")
+            table.insert(fs, "label[0.75,"..tostring(y+0.3)..";"..def.type.."]")
+            table.insert(fs, "field[1.75,"..tostring(y)..";5,0.8;set:"..settingname..";"..settingname..";"..tostring(currentval).."]")
             table.insert(fs, "field_close_on_enter[set:"..settingname..";false]")
             if pi.last_setting_set == settingidef.name then
                 table.insert(fs, "image[7.0,"..tostring(y)..";0.5,0.5;aom_igm_tick.png]")
             elseif not is_default then
                 table.insert(fs, "image_button[7.0,"..tostring(y)..";0.5,0.5;".."aom_igm_reset.png;".."reset:"..settingname.."; ]")
             end
-            y = y + 1
+            y = y + 1.2
         end
     end
 
@@ -121,12 +129,18 @@ aom_igm.register_page_action("settings", function(player, pagename, fields)
 
     if fields.back then
         pi.last_setting_set = nil
+        do_sound_click(player, "aom_igm_click")
         return aom_igm.show_page(player, "main")
     end
     if fields.reset_all then
         pi.settings = {}
         pi.last_setting_set = nil
         aom_igm.save_player(player)
+        minetest.sound_play("aom_igm_click", {
+            gain = 1 * aom_igm.get_setting(player, "sound_menu_volume"),
+            pitch = 0.8,
+            to_player = player:get_player_name(),
+        })
         return aom_igm.show_page(player, pagename)
     end
 
@@ -143,7 +157,13 @@ aom_igm.register_page_action("settings", function(player, pagename, fields)
             if action[1] == "reset" then
                 aom_igm.set_setting(player, action[2], nil)
                 aom_igm.show_page(player, pagename)
+                minetest.sound_play("aom_igm_click", {
+                    gain = 1 * aom_igm.get_setting(player, "sound_menu_volume"),
+                    pitch = 0.8,
+                    to_player = player:get_player_name(),
+                })
             elseif key == fields.key_enter_field then
+                do_sound_click(player, "aom_igm_click")
                 aom_igm.set_setting(player, action[2], value)
             end
         end

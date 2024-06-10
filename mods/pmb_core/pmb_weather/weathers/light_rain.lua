@@ -18,7 +18,7 @@ local function do_rain_sound(player, meta)
         loop = true,
         pitch = (meta.light_gain or 1) * 0.5 + 0.4,
     })
-    minetest.sound_fade(meta.sound_rain, 0.4, meta.light_gain)
+    minetest.sound_fade(meta.sound_rain, 0.4, meta.light_gain * pmb_weather.aom_igm_get_setting(player, "sound_weather_volume", 1))
 end
 
 local rain_spawn_size = 30

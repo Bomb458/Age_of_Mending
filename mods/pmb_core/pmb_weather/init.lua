@@ -7,6 +7,7 @@ pmb_weather = {}
 pmb_weather.registered_weathers = {}
 
 
+dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "aom_igm_interface.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "internal.lua")
 -- dofile(mod_path .. DIR_DELIM .. "api.lua")
 

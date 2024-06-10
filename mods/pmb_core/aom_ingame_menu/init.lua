@@ -7,10 +7,15 @@ aom_igm = {}
 
 aom_igm.mod_storage = minetest.get_mod_storage()
 
-
+-- menu system and API
 dofile(mod_path .. "/menu.lua")
-dofile(mod_path .. "/menu_spec.lua")
+-- TODO: separate settings system into own file
 
+-- add settings
+aom_igm.register_setting("sound_menu_volume", 1)
+-- add the inbuilt menu
+dofile(mod_path .. "/menu_spec.lua")
+-- add support to hook into the inventory screen
 if minetest.get_modpath("pmb_inventory") then
     dofile(mod_path .. "/pmb_inventory_interface.lua")
 end

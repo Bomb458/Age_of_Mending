@@ -39,8 +39,8 @@ end
 function aom_igm.get_setting(player, settingname)
     local setting = aom_igm.registered_settings[settingname]
     if not setting then return nil end
-    aom_igm.check_player(player)
-    local plval = pl[player].settings[settingname]
+    local pi = aom_igm.check_player(player)
+    local plval = pi.settings[settingname]
     if plval == nil then plval = setting.default end
     return plval
 end

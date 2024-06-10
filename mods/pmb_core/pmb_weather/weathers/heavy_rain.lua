@@ -18,7 +18,7 @@ local function do_rain_sound(player, meta)
         loop = true,
         pitch = (meta.light_gain or 1) * 0.5 + 0.5,
     })
-    minetest.sound_fade(meta.sound_rain, 0.5, meta.light_gain * 0.7)
+    minetest.sound_fade(meta.sound_rain, 0.5, meta.light_gain * 0.7 * pmb_weather.aom_igm_get_setting(player, "sound_weather_volume", 1))
 end
 
 local function do_lightning(player, meta)
@@ -39,7 +39,7 @@ local function do_lightning(player, meta)
         pmb_weather.fix_timeofday(player, 1, true)
     end)
     minetest.after(math.max(dist * 3 - 2, 0.1), minetest.sound_play, "pmb_weather_thunder", {
-        gain = 5 * dist * ((meta.light_gain or 0) ^ 2),
+        gain = (5 * dist * ((meta.light_gain or 0) ^ 2)) * pmb_weather.aom_igm_get_setting(player, "sound_weather_volume", 1),
         pitch = (math.random() * 0.2 + 0.8) * dist * math.max((meta.light_gain or 0), 0.7),
         pos = lpos,
         max_hear_distance = 100,

@@ -9,6 +9,10 @@ pmb_inventory.register_formspec_process("crafting", "pmb_inventory:main", functi
 end)
 
 pmb_inventory.register_on_formspec_action("", "aom_igm_open", function(player, formname, fields)
+    minetest.sound_play("aom_igm_click", {
+        gain = 1 * aom_igm.get_setting(player, "sound_menu_volume"),
+        to_player = player:get_player_name(),
+    })
     aom_igm.show_page(player, "main")
     return true
 end)
