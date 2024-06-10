@@ -110,6 +110,13 @@ minetest.register_entity("pmb_underworld:coral_bug", {
     end,
 
     _states = {
+        on_step = function(self, dtime, moveresult)
+            if self._pmb_target then
+                self._pmb_speed = 12
+            else
+                self._pmb_speed = 6
+            end
+        end,
         idle = {
             animation = "idle",
             step = function(self, dtime, moveresult)
