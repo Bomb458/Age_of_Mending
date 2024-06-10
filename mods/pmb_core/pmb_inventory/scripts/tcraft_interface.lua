@@ -6,6 +6,12 @@ local function p(x,y)
     return tostring(x+_offset.x) .. "," .. tostring(y + _offset.y)
 end
 
+-- hook into existing formspecs
+pmb_inventory.register_formspec_process("crafting", "pmb_inventory:main", function(flags)
+    local crafting_disabled = (minetest.get_modpath("pmb_gamemodes")) and not pmb_gamemodes.player_has_tag(flags.player, "crafting")
+    return ((crafting_disabled and "") or pmb_inventory.tcraft_get_formspec(flags.player, flags.method))
+end)
+
 pmb_inventory.tcraft = {}
 pmb_inventory.tcraft.tabs_index = {
     {"blocks", "pmb_inv_tblocks.png"},

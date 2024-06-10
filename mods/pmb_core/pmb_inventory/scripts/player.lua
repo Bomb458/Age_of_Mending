@@ -66,11 +66,6 @@ pmb_inventory.register_formspec_process("inventory", "pmb_inventory:main", funct
     )
 end)
 
-pmb_inventory.register_formspec_process("crafting", "pmb_inventory:main", function(flags)
-    local crafting_disabled = (minetest.get_modpath("pmb_gamemodes")) and not pmb_gamemodes.player_has_tag(flags.player, "crafting")
-    return ((crafting_disabled and "") or pmb_inventory.tcraft_get_formspec(flags.player, flags.method))
-end)
-
 local function get_formspec(offset, size)
     return pmb_inventory.get_formspec_of_type("inventory", {offset=offset, size=size}),
         (size or {x=me.width, y=me.height})
