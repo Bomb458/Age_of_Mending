@@ -184,11 +184,11 @@ local function fix_bad_inventory_action_args(player, action, inventory, inventor
     elseif (action == "put") then
         info.to_list = inventory_info.listname
         info.to_index = inventory_info.index
-        info.to_stack = inventory_info.stack
+        info.from_stack = inventory_info.stack
     elseif (action == "take") then
         info.from_list = inventory_info.listname
         info.from_index = inventory_info.index
-        info.to_stack = inventory_info.stack
+        info.from_stack = inventory_info.stack
     end
     return info
 end
