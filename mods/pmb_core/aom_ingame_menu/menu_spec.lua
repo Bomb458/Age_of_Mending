@@ -50,12 +50,15 @@ aom_igm.register_page_process("settings", function(player, pagename, fs)
     table.insert(fs, "box[5,0;13,12;#111111e0]")
     -- back buttons
     table.insert(fs, "button[5.1,0.1;1.8,1;back;"..S("back").."]")
+    -- delete all button
+    table.insert(fs,    "box[5.5,9.1;2,1.2;#ff556680]")
+    table.insert(fs, "button[5.6,9.2;1.8,1;reset_all;"..S("reset all").."]")
 
     -- SETTINGS label
     table.insert(fs, "label[8,1.2;These are local to your player character on this world and are sent to the server.]")
     table.insert(fs, "style_type[label;font_size=*0.8;textcolor=#aaa]")
-    table.insert(fs, "label[5.2,1.75;Inputting an invalid value]")
-    table.insert(fs, "label[5.2,2;will reset it to its default value.]")
+    table.insert(fs, "label[5.2,2.75;Inputting an invalid value]")
+    table.insert(fs, "label[5.2,3;will reset it to its default value.]")
     table.insert(fs, "style_type[label;font_size=*2;textcolor=#fea;font=bold]")
     table.insert(fs, "label[8,0.7;PLAYER SETTINGS]")
 
@@ -67,13 +70,14 @@ aom_igm.register_page_process("settings", function(player, pagename, fs)
     table.insert(fs, "scroll_container[8.5,1.5;8,10;scroll;vertical;0.1]")
 
     table.insert(fs, "style_type[label;font_size=*0.8;textcolor=#ddd;font=normal]")
+    table.insert(fs, "style_type[image_button;border=false]")
 
     local last_col = "#ddd"
 
     local y = 0.5
-    for i, settingindex in ipairs(aom_igm.registered_settings_array) do
-        local def = settingindex.def
-        local settingname = settingindex.name
+    for i, settingidef in ipairs(aom_igm.registered_settings_array) do
+        local def = settingidef.def
+        local settingname = settingidef.name
         local currentval = aom_igm.get_setting(player, settingname)
         -- table.insert(fs, "")
         -- color based on type
@@ -81,11 +85,14 @@ aom_igm.register_page_process("settings", function(player, pagename, fs)
         if col ~= last_col then
             table.insert(fs, "style_type[label;textcolor="..col.."]")
         end
+        local is_default = (aom_igm.player_meta[player].settings[settingname] == nil)
         table.insert(fs, "label[1,"..tostring(y+0.3)..";"..def.type.."]")
-        table.insert(fs, "field[2,"..tostring(y)..";5,0.5;"..settingname..";"..settingname..";"..tostring(currentval).."]")
-        table.insert(fs, "field_close_on_enter["..settingname..";false]")
-        if pi.last_setting_set == settingindex.name then
-            table.insert(fs, "image[7.2,"..tostring(y)..";0.5,0.5;aom_igm_tick.png]")
+        table.insert(fs, "field[2,"..tostring(y)..";5,0.5;set:"..settingname..";"..settingname..";"..tostring(currentval).."]")
+        table.insert(fs, "field_close_on_enter[set:"..settingname..";false]")
+        if pi.last_setting_set == settingidef.name then
+            table.insert(fs, "image[7.0,"..tostring(y)..";0.5,0.5;aom_igm_tick.png]")
+        elseif not is_default then
+            table.insert(fs, "image_button[7.0,"..tostring(y)..";0.5,0.5;".."aom_igm_reset.png;".."reset:"..settingname.."; ]")
         end
         y = y + 1
     end
@@ -95,24 +102,38 @@ aom_igm.register_page_process("settings", function(player, pagename, fs)
 end)
 
 aom_igm.register_page_action("settings", function(player, pagename, fields)
-    if fields.back then
-        aom_igm.show_page(player, "main")
-    end
-    fields.back = nil
     aom_igm.check_player(player)
     local pi = aom_igm.player_meta[player]
+
+    if fields.back then
+        pi.last_setting_set = nil
+        return aom_igm.show_page(player, "main")
+    end
+    if fields.reset_all then
+        pi.settings = {}
+        pi.last_setting_set = nil
+        aom_igm.save_player(player)
+        return aom_igm.show_page(player, pagename)
+    end
 
     if fields.scroll then
         local scroll = minetest.explode_scrollbar_event(fields.scroll)
         pi.last_scroll = ((scroll.type == "CHG") and scroll.value) or pi.last_scroll
     end
 
-    for field, value in pairs(fields) do
-        local setting = aom_igm.registered_settings[field]
-        if (value ~= nil) and (setting ~= nil) then
-            aom_igm.set_setting(player, field, value)
+    for key, value in pairs(fields) do repeat
+        local action = string.split(key, ":")
+        if (not action) or #action < 2 then break end
+        local setting = aom_igm.registered_settings[action[2]]
+        if (setting ~= nil) and (value ~= "") then
+            if action[1] == "reset" then
+                aom_igm.set_setting(player, action[2], nil)
+                aom_igm.show_page(player, pagename)
+            elseif key == fields.key_enter_field then
+                aom_igm.set_setting(player, action[2], value)
+            end
         end
-    end
+    until true end
 
     if fields.key_enter then
         pi.last_setting_set = fields.key_enter_field

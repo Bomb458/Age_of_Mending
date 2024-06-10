@@ -26,12 +26,12 @@ function aom_igm.check_player(player)
             for i, v in pairs(pl[player].settings) do
                 if not aom_igm.registered_settings[i] then
                     pl[player].settings[i] = nil
-                    minetest.log("deleted a field")
                 end
             end
         end
         aom_igm.save_player(player)
     end
+    return pl[player]
 end
 
 
@@ -53,11 +53,17 @@ end
 function aom_igm.set_setting(player, settingname, value)
     local setting = aom_igm.registered_settings[settingname]
     if not setting then return nil end
-    aom_igm.check_player(player)
-    local pi = pl[player]
-    value = sanitise_value(value, setting.type)
-    pl[player].settings[settingname] = value
+    local pi = aom_igm.check_player(player)
+    if value ~= nil then
+        value = sanitise_value(value, setting.type)
+    end
+    local old_value = pl[player].settings[settingname]
+    pi.settings[settingname] = value
     aom_igm.save_player(player)
+
+    local plval = pl[player].settings[settingname]
+    if plval == nil then plval = setting.default end
+    aom_igm.on_change_setting(player, settingname, plval, old_value)
 end
 
 -- if returns false, cancels as if not allowed to show this
@@ -112,6 +118,19 @@ function aom_igm.register_setting(name, default)
 end
 
 
+aom_igm.registered_on_change_setting = {}
+function aom_igm.register_on_change_setting(settingname, callback)
+    if not aom_igm.registered_on_change_setting[settingname] then aom_igm.registered_on_change_setting[settingname] = {} end
+    table.insert(aom_igm.registered_on_change_setting[settingname], callback)
+end
+
+function aom_igm.on_change_setting(player, settingname, new_value, old_value)
+    for i, callback in ipairs(aom_igm.registered_on_change_setting[settingname] or {}) do
+        callback(player, settingname, new_value, old_value)
+    end
+end
+
+
 function aom_igm.show_page(player, pagename)
     local fs = aom_igm.get_formspec(player, pagename)
     if not fs then return false end
@@ -138,4 +157,3 @@ minetest.register_chatcommand("menu", {
 
 
 
-aom_igm.register_setting("music_volume", 1)
