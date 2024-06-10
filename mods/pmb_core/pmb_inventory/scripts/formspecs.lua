@@ -14,3 +14,22 @@ function pmb_inventory.get_formspec_of_type(formspecid, flags)
     end
     return table.concat(out)
 end
+
+
+pmb_inventory.registered_formspec_actions = {}
+-- if returns true, blocks other callbacks
+local reg_actions = pmb_inventory.registered_formspec_actions
+function pmb_inventory.register_on_formspec_action(formname, fieldname, callback)
+    if not reg_actions[formname] then reg_actions[formname] = {} end
+    if not reg_actions[formname][fieldname] then reg_actions[formname][fieldname] = {} end
+    reg_actions[formname][fieldname] = callback
+end
+
+minetest.register_on_player_receive_fields(function(player, formname, fields)
+    if not reg_actions[formname] then return end
+    for key, val in pairs(fields) do
+        if reg_actions[formname][key] then
+            if reg_actions[formname][key](player, formname, fields) then return end
+        end
+    end
+end)
