@@ -4,6 +4,7 @@ local S = minetest.get_translator(mod_name)
 
 aom_igm.registered_settings = {}
 aom_igm.registered_settings_array = {}
+aom_igm.registered_settings_by_category = {}
 aom_igm.registered_pages = {}
 aom_igm.registered_page_actions = {}
 
@@ -137,6 +138,17 @@ function aom_igm.show_page(player, pagename)
     minetest.show_formspec(player:get_player_name(), "aom_igm:" .. pagename, fs)
     return true
 end
+
+function aom_igm.sort_by_category()
+    local cat = aom_igm.registered_settings_by_category
+    for i, def in ipairs(aom_igm.registered_settings_array) do
+        local catname = string.split(def.name, "_")[1] --(ΦωΦ)
+        if not cat[catname] then cat[catname] = {} end
+        table.insert(cat[catname], def)
+    end
+end
+
+minetest.register_on_mods_loaded(aom_igm.sort_by_category)
 
 
 minetest.register_chatcommand("menu", {

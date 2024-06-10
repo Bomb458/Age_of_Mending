@@ -75,26 +75,37 @@ aom_igm.register_page_process("settings", function(player, pagename, fs)
     local last_col = "#ddd"
 
     local y = 0.5
-    for i, settingidef in ipairs(aom_igm.registered_settings_array) do
-        local def = settingidef.def
-        local settingname = settingidef.name
-        local currentval = aom_igm.get_setting(player, settingname)
-        -- table.insert(fs, "")
-        -- color based on type
-        local col = type_colors[def.type] or "#ddd"
-        if col ~= last_col then
-            table.insert(fs, "style_type[label;textcolor="..col.."]")
+    local rowindex = 1
+    for catname, settinglist in pairs(aom_igm.registered_settings_by_category) do
+        local color = ((rowindex < 0) and "#222") or "#111"
+        local ysize = #settinglist + 1.1
+        table.insert(fs, "box[0.5,"..(y+0.2)..";7,"..ysize..";"..color.."]")
+        table.insert(fs, "style_type[label;font_size=*1.5;textcolor=#fff;font=bold]")
+        table.insert(fs, "label[1,"..tostring(y+0.6)..";"..catname.."]")
+        table.insert(fs, "style_type[label;font_size=*0.8;textcolor=#ddd;font=normal]")
+        rowindex = rowindex * -1
+        y = y + 1.3
+        for i, settingidef in ipairs(aom_igm.registered_settings_by_category[catname]) do
+            local def = settingidef.def
+            local settingname = settingidef.name
+            local currentval = aom_igm.get_setting(player, settingname)
+            -- table.insert(fs, "")
+            -- color based on type
+            local col = type_colors[def.type] or "#ddd"
+            if col ~= last_col then
+                table.insert(fs, "style_type[label;textcolor="..col.."]")
+            end
+            local is_default = (aom_igm.player_meta[player].settings[settingname] == nil)
+            table.insert(fs, "label[1,"..tostring(y+0.3)..";"..def.type.."]")
+            table.insert(fs, "field[2,"..tostring(y)..";5,0.5;set:"..settingname..";"..settingname..";"..tostring(currentval).."]")
+            table.insert(fs, "field_close_on_enter[set:"..settingname..";false]")
+            if pi.last_setting_set == settingidef.name then
+                table.insert(fs, "image[7.0,"..tostring(y)..";0.5,0.5;aom_igm_tick.png]")
+            elseif not is_default then
+                table.insert(fs, "image_button[7.0,"..tostring(y)..";0.5,0.5;".."aom_igm_reset.png;".."reset:"..settingname.."; ]")
+            end
+            y = y + 1
         end
-        local is_default = (aom_igm.player_meta[player].settings[settingname] == nil)
-        table.insert(fs, "label[1,"..tostring(y+0.3)..";"..def.type.."]")
-        table.insert(fs, "field[2,"..tostring(y)..";5,0.5;set:"..settingname..";"..settingname..";"..tostring(currentval).."]")
-        table.insert(fs, "field_close_on_enter[set:"..settingname..";false]")
-        if pi.last_setting_set == settingidef.name then
-            table.insert(fs, "image[7.0,"..tostring(y)..";0.5,0.5;aom_igm_tick.png]")
-        elseif not is_default then
-            table.insert(fs, "image_button[7.0,"..tostring(y)..";0.5,0.5;".."aom_igm_reset.png;".."reset:"..settingname.."; ]")
-        end
-        y = y + 1
     end
 
     table.insert(fs, "scroll_container_end[]")
