@@ -79,7 +79,9 @@ do
         ((pmb_inventory.get_itemslot_array(8.5, y-1, 5, 1)) or "")..
         "list[context;filter;8.5,"..tostring(y-1)..";5,1;]"..
         ((pmb_inventory.get_itemslot_array(10.5, y-3, 1, 1)) or "")..
-        "list[context;main;10.5,"..tostring(y-3)..";1,1;]"
+        "list[context;main;10.5,"..tostring(y-3)..";1,1;]"..
+        "listring[context;main]"..
+        "listring[current_player;main]"
     )
 end
 

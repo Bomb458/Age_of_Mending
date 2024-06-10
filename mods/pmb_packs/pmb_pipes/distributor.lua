@@ -29,7 +29,9 @@ do
         fs..
         pmb_inventory.get_9patch(10, y-1.5, 2, 2, pmb_inventory.get_bg9patch_texture("#8e6e59"), "false", "32")..
         ((pmb_inventory and pmb_inventory.get_itemslot_array(10.5, y-1, 1, 1)) or "")..
-        "list[context;main;10.5,"..tostring(y-1)..";1,1;]"
+        "list[context;main;10.5,"..tostring(y-1)..";1,1;]"..
+        "listring[context;main]"..
+        "listring[current_player;main]"
     )
 end
 
