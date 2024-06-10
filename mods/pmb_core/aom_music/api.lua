@@ -118,10 +118,12 @@ function aom_music.on_step(dtime)
         end
         -- update settings
         aom_music.get_igm_settings(player)
-        pi.current = aom_music.get_next(player)
         aom_music.get_next_time(player)
-        if (not pi.current) then break end
+        if pi.music_volume <= 0 then return end
         -- choose next music
+        pi.current = aom_music.get_next(player)
+        if (not pi.current) then break end
+        pi.time_to_end = pi.current.length
         if (not aom_igm) or aom_igm.get_setting(player, "music_notify_track") then
             minetest.chat_send_player(
                 player:get_player_name(),
@@ -131,7 +133,6 @@ function aom_music.on_step(dtime)
         local spec = pi.current.get_soundspec(player)
         spec.to_player = player:get_player_name()
         spec.gain = spec.gain * pi.music_volume
-        pi.time_to_end = pi.current.length
 
         if pi.current.on_play then
             pi.current.on_play(player)
