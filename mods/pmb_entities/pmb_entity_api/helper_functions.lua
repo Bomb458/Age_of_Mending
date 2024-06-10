@@ -147,7 +147,7 @@ function pmb_entity_api.has_mobs_in_radius(pos, radius, names, min, max)
             if names then
                 has_name = false
                 for i,name in pairs(names) do
-                    if (name == mob.name) or (name == mob.name) then
+                    if (name == mob.name) or (name == mob._name) then
                         has_name = true
                         break
                     end

@@ -401,10 +401,10 @@ minetest.register_entity("pmb_elementals:stone", {
     _default_state = "idle",
     _pmb_wander = 3,
     _pmb_range = 20,
+    _pmb_is_mob = true,
     _age = 0,
     _pmb_since_attack = 0,
     _knockback = 0.1,
-    _no_despawn = true,
     on_activate = function(self, staticdata, dtime_s)
         self.object:set_armor_groups({
             pierce=70,
