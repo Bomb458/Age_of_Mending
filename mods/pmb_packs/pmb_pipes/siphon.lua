@@ -73,14 +73,13 @@ do
     local fs, size = pmb_inventory.player.get_formspec(nil)
     local y = 12-size.y-2
     formspec = (
-        "size[24.00,12.0]"..
+        fs..
         pmb_inventory.get_9patch(8, y-3.5, 6, 4, pmb_inventory.get_bg9patch_texture("#8e6e59"), "false", "32")..
         "image[10.2,"..tostring(y-2)..";2,1;pmb_pipes_text_filter.png]"..
-        ((pmb_inventory and pmb_inventory.get_itemslot_array(8.5, y-1, 5, 1)) or "")..
+        ((pmb_inventory.get_itemslot_array(8.5, y-1, 5, 1)) or "")..
         "list[context;filter;8.5,"..tostring(y-1)..";5,1;]"..
-        ((pmb_inventory and pmb_inventory.get_itemslot_array(10.5, y-3, 1, 1)) or "")..
-        "list[context;main;10.5,"..tostring(y-3)..";1,1;]"..
-        fs
+        ((pmb_inventory.get_itemslot_array(10.5, y-3, 1, 1)) or "")..
+        "list[context;main;10.5,"..tostring(y-3)..";1,1;]"
     )
 end
 
