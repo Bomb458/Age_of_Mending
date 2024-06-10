@@ -49,10 +49,10 @@ end
 -- stop music if volume set to 0
 aom_igm.register_on_change_setting("music_volume", function(player, settingname, new_value, old_value)
     local pi = aom_music.check_player(player)
-    if ((not new_value) or new_value <= 0.01) and pi.soundid then
-        minetest.sound_fade(pi.soundid, 1, 0)
-    end
     pi.music_volume = aom_igm.get_setting(player, "music_volume")
+    if new_value and pi.soundid then
+        minetest.sound_fade(pi.soundid, 1, pi.music_volume)
+    end
 end)
 
 
@@ -119,6 +119,7 @@ function aom_music.on_step(dtime)
         -- update settings
         aom_music.get_igm_settings(player)
         pi.current = aom_music.get_next(player)
+        aom_music.get_next_time(player)
         if (not pi.current) then break end
         -- choose next music
         if (not aom_igm) or aom_igm.get_setting(player, "music_notify_track") then
