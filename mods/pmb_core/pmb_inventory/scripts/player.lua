@@ -14,7 +14,7 @@ function pmb_inventory.get_itemslot_array(x, y, width, height, hotbar)
     for k = 0, height - 1, 1 do
         if hotbar and k == height - 1 then y = y + hotbar end
         for i = 0, width - 1, 1 do
-            ret = ret .."image["..(x+i)..","..(y+k)..";"..(1+o)..","..(1+p)..";pmb_inv_itemslot_bg.png^[opacity:70]"
+            ret = ret .."image["..(x+i-0.02)..","..(y+k-0.02)..";"..(1+o)..","..(1+p)..";pmb_inv_itemslot_bg.png^[opacity:70]"
         end
     end
     return ret
@@ -55,7 +55,7 @@ pmb_inventory.register_formspec_process("inventory", "pmb_inventory:main", funct
     return (
         "formspec_version[6]"..
         "size[24.00,12.0]"..
-        "style_type[list;spacing=0.05;size=0.95]"..
+        "style_type[list;spacing=0.1;size=0.9]"..
         "bgcolor[#00000000]"..
         pmb_inventory.get_itemslot_array(offset.x, offset.y - me.height, me.width, me.height, 0.3)..
         "list[current_player;main;"..tostring(offset.x)..","..tostring(offset.y - me.height)..     ";"..(me.width)..","..(me.height-1)..";10]"..
@@ -102,7 +102,7 @@ local function get_craft_menu(player, method)
     return (
         "formspec_version[6]"..
         "size[24.00,12.0]"..
-        "style_type[list;spacing=0.05;size=0.95]"..
+        "style_type[list;spacing=0.1;size=0.9]"..
         pmb_inventory.get_formspec_of_type("crafting", {player=player, method=method}) ..
         pmb_inventory.get_formspec_of_type("inventory", {size={x=me.width, y=me.height}})
     )
