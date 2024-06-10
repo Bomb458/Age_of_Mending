@@ -11,6 +11,9 @@ local function add_default(fs)
     -- table.insert(fs, "bgcolor[#000000a0]")
     table.insert(fs, "style_type[item_image_button;bgcolor=#fff;bgcolor_hovered=#fff;bgcolor_pressed=#fff]")
     table.insert(fs, "style_type[item_image_button;textcolor=#8c3f5d;border=false]")
+    table.insert(fs, "style_type[button;bgimg=pmb_inv_btn.png\\^\\[multiply:#616161;bgimg_middle=8;"..
+    "bgimg_hovered=pmb_inv_btn.png\\^\\[multiply:#616161;bgimg_pressed=pmb_inv_btn_press.png\\^\\[multiply:#616161;"..
+    "bgcolor_hovered=#eee;bgcolor_pressed=#fff]".."style_type[button;border=false]")
 end
 
 
@@ -23,7 +26,7 @@ aom_igm.register_page_process("main", function(player, pagename, fs)
     table.insert(fs, "image[9.6,0.2;4.8,2.0;aom_igm_title.png]")
     -- main buttons
     table.insert(fs, "container[12,4]")
-    table.insert(fs, "button[-3,0;6,1;settings;"..S("settings").."]")
+    table.insert(fs, "button[-2.2,0;4.4,1;settings;"..S("settings").."]")
     table.insert(fs, "container_end[]")
 end)
 

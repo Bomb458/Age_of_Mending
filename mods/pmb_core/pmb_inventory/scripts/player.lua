@@ -50,7 +50,7 @@ end
 
 pmb_inventory.register_formspec_process("inventory", "pmb_inventory:main", function(flags)
     local offset, size = flags.offset, flags.size
-    if offset==nil then offset = {x=5, y=11.5} end
+    if offset==nil then offset = {x=6, y=11.5} end
     if size==nil then size = {x=me.width, y=me.height} end
     return (
         "formspec_version[6]"..
@@ -78,23 +78,23 @@ pmb_inventory.player.get_formspec = get_formspec
 function pmb_inventory.player.get_armor(o)
     return (
         pmb_inventory.get_itemslot_array(o.x, o.y, 1, 4)..
-        "list[current_player;armor;"..(o.x)..","..(o.y)..";1,4;]"..
-        "image["..(o.x)..","..(o.y+0)..";1,1;pmb_inv_head.png^[colorize:#33333344:255]"..
-        "image["..(o.x)..","..(o.y+1)..";1,1;pmb_inv_torso.png^[colorize:#33333344:255]"..
-        "image["..(o.x)..","..(o.y+2)..";1,1;pmb_inv_legs.png^[colorize:#33333344:255]"..
-        "image["..(o.x)..","..(o.y+3)..";1,1;pmb_inv_boots.png^[colorize:#33333344:255]"
+        "image["..(o.x)..","..(o.y+0)..";0.9,0.9;pmb_inv_head.png^[colorize:#33333344:255]"..
+        "image["..(o.x)..","..(o.y+1)..";0.9,0.9;pmb_inv_torso.png^[colorize:#33333344:255]"..
+        "image["..(o.x)..","..(o.y+2)..";0.9,0.9;pmb_inv_legs.png^[colorize:#33333344:255]"..
+        "image["..(o.x)..","..(o.y+3)..";0.9,0.9;pmb_inv_boots.png^[colorize:#33333344:255]"..
+        "list[current_player;armor;"..(o.x)..","..(o.y)..";1,4;]"
     )
 end
 
 function pmb_inventory.player.get_accessories(o)
     return (
         pmb_inventory.get_itemslot_array(o.x, o.y, 1, 1)..
-        "list[current_player;accessories;"..(o.x)..","..(o.y)..";1,1;]"..
-        "image["..(o.x)..","..(o.y+0)..";1,1;pmb_inv_backpack.png^[colorize:#33333344:255]"
+        "image["..(o.x)..","..(o.y)..";0.9,0.9;pmb_inv_backpack.png^[colorize:#33333344:255]"..
         -- left out for now since there probably won't even be items for this
         -- "image["..(o.x)..","..(o.y+3)..";1,1;pmb_inv_necklace.png^[colorize:#33333344:255]"..
         -- "image["..(o.x)..","..(o.y+1)..";1,1;pmb_inv_ring.png^[colorize:#33333344:255]"..
         -- "image["..(o.x)..","..(o.y+2)..";1,1;pmb_inv_ring.png^[colorize:#33333344:255]"
+        "list[current_player;accessories;"..(o.x)..","..(o.y)..";1,1;]"
     )
 end
 
@@ -104,7 +104,7 @@ local function get_craft_menu(player, method)
         "size[24.00,12.0]"..
         "style_type[list;spacing=0.05;size=0.95]"..
         pmb_inventory.get_formspec_of_type("crafting", {player=player, method=method}) ..
-        pmb_inventory.get_formspec_of_type("inventory", {offset={x=5, y=11.5}, size={x=me.width, y=me.height}})
+        pmb_inventory.get_formspec_of_type("inventory", {offset={x=5.75, y=11.5}, size={x=me.width, y=me.height}})
     )
 end
 pmb_inventory.player.get_craft_menu = get_craft_menu

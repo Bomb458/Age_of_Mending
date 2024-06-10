@@ -25,9 +25,10 @@ pmb_inventory.tcraft.tabs_index = {
 
 local scroll_start_y = 3 -- base offset
 local recipes_per_row = 3
-local recipe_spacing_y = 1.2045 -- extra dist per row
-local recipe_spacing_x = 1.0 -- extra dist per column
-local scroll_per_formspec_unit = 11.626 -- magic number
+local recipe_scale = 1
+local recipe_spacing_y = 1.3 -- extra dist per row
+local recipe_spacing_x = 1.2 -- extra dist per column
+local scroll_per_formspec_unit = 10 -- magic number
 local scroll_per_index = (scroll_per_formspec_unit * recipe_spacing_y) / recipes_per_row
 
 local on_globalstep = function(dtime)
@@ -85,7 +86,7 @@ local function craft_index_to_fsu_y(k)
 end
 local function craft_index_to_fsu_x(k)
     return (
-        ((k-1) % recipes_per_row) * (recipe_spacing_x) - 0.1
+        ((k-1) % recipes_per_row) * (recipe_spacing_x) + 0.2
     )
 end
 
@@ -131,13 +132,13 @@ function pmb_inventory.tcraft_get_formspec(player, method, flags)
     scroll = leftpad(tostring(math.floor(scroll)), 16, " ")
     local maxscroll = (#craftable) * (scroll_per_index)
 
-    local scrollcontwidth = (craft_index_to_fsu_x(recipes_per_row)) + 2.3
-    local scrollcontx = 0
+    local scrollcontwidth = (craft_index_to_fsu_x(recipes_per_row)) + 1.4
+    local scrollcontx = -0.5
 
     local t = {}
 
     -- background
-    table.insert(t, "background9["..p(scrollcontx-0.54, 0.18)..";"..tostring(scrollcontwidth-0.9)..","..tostring(11.20)..
+    table.insert(t, "background9["..p(scrollcontx-0.1, 0.0)..";"..tostring(scrollcontwidth)..","..tostring(12)..
         ";pmb_tcraft_panel.png^[multiply:"..(flags.color or "#637aa6").."^pmb_tcraft_panel_overlay.png;false;32]")
 
     -- global styles
@@ -147,16 +148,16 @@ function pmb_inventory.tcraft_get_formspec(player, method, flags)
     -- scroll container
     table.insert(t, "scrollbaroptions[arrows=hide;smallstep="..tostring(math.round(scroll_per_index * recipes_per_row))..
         ";thumbsize=100;max="..tostring(maxscroll).."]")
-    table.insert(t, "scrollbar["..p(scrollcontx - 1.04, 0.5)..";0.45,10.5;vertical;tcraft_scroll;"..tostring(scroll).."]")
-    table.insert(t, "scroll_container["..p(scrollcontx, 1)..";"..tostring(scrollcontwidth+recipe_spacing_x)..",12;tcraft_scroll;vertical;0.1]")
+    table.insert(t, "scrollbar["..p(scrollcontx - 0.5, 0.5)..";0.5,10.5;vertical;tcraft_scroll;"..tostring(scroll).."]")
+    table.insert(t, "scroll_container["..p(scrollcontx, 0.5)..";"..tostring(scrollcontwidth+recipe_spacing_x)..",11;tcraft_scroll;vertical;0.1]")
 
     -- styles
-    table.insert(t, "style_type[item_image_button;bgimg=pmb_tcraft_bg.png^[opacity:100;bgimg_hovered=pmb_tcraft_bg.png^[opacity:180]")
+    table.insert(t, "style_type[item_image_button;bgimg=pmb_inv_itemslot_bg.png^[opacity:100;bgimg_hovered=pmb_inv_itemslot_bg.png^[opacity:180]")
 
     -- visual for item output
     for k, recipe in ipairs(craftable) do
         table.insert(t, "item_image_button["..
-        tostring(-0.1 + craft_index_to_fsu_x(k))..","..tostring(craft_index_to_fsu_y(k))..";1,1;"..
+        tostring(craft_index_to_fsu_x(k))..","..tostring(craft_index_to_fsu_y(k))..";"..recipe_scale..","..recipe_scale..";"..
         recipe.output..";".."tcraftid_"..tostring(recipe.uid).."_1".."; ]")
     end
 
@@ -168,23 +169,23 @@ function pmb_inventory.tcraft_get_formspec(player, method, flags)
     local id = 0
     for k, recipe in ipairs(craftable) do repeat
         if recipe.items.unobtanable then break end
-        local l = -0.2
+        local l = -0.1
         for name, count in pairs(recipe.items) do
             -- item_image_button[<X>,<Y>;<W>,<H>;<item name>;<name>;<label>]
             table.insert(t, "item_image_button["..
                 tostring(l + craft_index_to_fsu_x(k))..","..
-                tostring(0.75 + craft_index_to_fsu_y(k))..";0.5,0.5;"..
+                tostring(0.9 + craft_index_to_fsu_y(k))..";0.3,0.3;"..
                 name..";tcinf_"..tostring(id).. "; "..--tostring(count > 1 and count or "")..
                 "]"
             )
 
             table.insert(t, "label["..
-                tostring(l + 0.1 + craft_index_to_fsu_x(k))..","..
-                tostring(0.8 + craft_index_to_fsu_y(k))..";"..
+                tostring(l + 0.15 + craft_index_to_fsu_x(k))..","..
+                tostring(1.2 + craft_index_to_fsu_y(k))..";"..
                 tostring(tostring(count > 1 and count or "")).."]"
             )
 
-            l = l + 0.28
+            l = l + 0.3
             id = id + 1
         end
     until true end
@@ -193,8 +194,8 @@ function pmb_inventory.tcraft_get_formspec(player, method, flags)
     table.insert(t, "style_type[image_button;bgimg=pmb_tcraft_x10.png;bgimg_hovered=pmb_tcraft_x10_hover.png]")
     table.insert(t, "style_type[image_button;border=false]")
     for k, recipe in ipairs(craftable) do
-        table.insert(t, "image_button["..tostring(-0.2 + craft_index_to_fsu_x(k))..","..tostring(0.5 + craft_index_to_fsu_y(k))..
-        ";0.4,0.4;".."blank.png;".."tcraftid_"..tostring(recipe.uid).."_10".."; ]")
+        table.insert(t, "image_button["..tostring(craft_index_to_fsu_x(k) - 0.15)..","..tostring(0.6 + craft_index_to_fsu_y(k))..
+        ";0.3,0.3;".."blank.png;".."tcraftid_"..tostring(recipe.uid).."_10".."; ]")
     end
 
     table.insert(t, "scroll_container_end[]")
@@ -203,7 +204,7 @@ function pmb_inventory.tcraft_get_formspec(player, method, flags)
     if (method == "normal") then
         table.insert(t, "style_type[image_button;bgimg=pmb_inv_tagbg.png;bgimg_hovered=pmb_inv_tagbg_hover.png]")
         table.insert(t, "style_type[image_button;bgcolor=#fff;bgcolor_hovered=#fff;bgcolor_pressed=#fff]")
-        local tab_pos_y = 1
+        local tab_pos_y = 0.3
         for i, tex in ipairs(pmb_inventory.tcraft.tabs_index) do
             local tabname = tex[1]
             local is_selected = (pi.tab == tabname)
@@ -214,13 +215,13 @@ function pmb_inventory.tcraft_get_formspec(player, method, flags)
             else
                 texture = "pmb_inv_tagbg_sel.png^"..texture
             end
-            table.insert(t, "image_button["..p(scrollcontx + scrollcontwidth / 2 + 0.46, tab_pos_y))
+            table.insert(t, "image_button["..p(scrollcontx + scrollcontwidth - 0.2, tab_pos_y))
             table.insert(t, ";"..size..","..size..";")
             table.insert(t, texture..";tab_"..tabname.."; ;false;false;".."]")
             if is_selected then
-                tab_pos_y = tab_pos_y + 0.86
+                tab_pos_y = tab_pos_y + 1.0-0.05
             else
-                tab_pos_y = tab_pos_y + 0.75
+                tab_pos_y = tab_pos_y + 0.9-0.05
             end
         end
     end
