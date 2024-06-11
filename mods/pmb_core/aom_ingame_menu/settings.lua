@@ -14,6 +14,7 @@ function aom_igm.save_player(player)
     meta:set_string("aom_igm:settings", minetest.serialize(pl[player].settings))
 end
 
+-- make sure the player is tracked
 function aom_igm.check_player(player)
     if not pl[player] then
         local meta = player:get_meta()
@@ -34,9 +35,9 @@ function aom_igm.check_player(player)
 end
 
 -- gets the player setting, or the default if not set
-function aom_igm.get_setting(player, settingname)
+function aom_igm.get_setting(player, settingname, default)
     local setting = aom_igm.registered_settings[settingname]
-    if not setting then return nil end
+    if not setting then return default end
     local pi = aom_igm.check_player(player)
     local plval = pi.settings[settingname]
     if plval == nil then plval = setting.default end
@@ -69,6 +70,7 @@ end
 
 -- register a player setting, using type(default) as a type
 function aom_igm.register_setting(name, default)
+    if aom_igm.registered_settings[name] then return end -- don't allow re-registering
     local t = type(default)
     aom_igm.registered_settings[name] = {type=t, default=default}
     table.insert(aom_igm.registered_settings_array, {name=name, def=aom_igm.registered_settings[name]})
@@ -81,7 +83,16 @@ function aom_igm.register_on_change_setting(settingname, callback)
     table.insert(aom_igm.registered_on_change_setting[settingname], callback)
 end
 
+aom_igm.registered_on_change_any_setting = {}
+-- runs when a setting for a player is changed --> callback(player, settingname, new_value, old_value)
+function aom_igm.register_on_change_any_setting(callback)
+    table.insert(aom_igm.registered_on_change_any_setting, callback)
+end
+
 function aom_igm.on_change_setting(player, settingname, new_value, old_value)
+    for i, callback in ipairs(aom_igm.registered_on_change_any_setting) do
+        callback(player, settingname, new_value, old_value)
+    end
     for i, callback in ipairs(aom_igm.registered_on_change_setting[settingname] or {}) do
         callback(player, settingname, new_value, old_value)
     end
