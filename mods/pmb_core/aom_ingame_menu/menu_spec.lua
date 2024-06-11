@@ -107,13 +107,14 @@ aom_igm.register_page_process("settings", function(player, pagename, fs)
                 table.insert(fs, "style_type[label;textcolor="..col.."]")
             end
             local is_default = (aom_igm.player_meta[player].settings[settingname] == nil)
-            table.insert(fs, "label[0.75,"..tostring(y+0.3)..";"..def.type.."]")
-            table.insert(fs, "field[1.75,"..tostring(y)..";5,0.8;set:"..settingname..";"..settingname..";"..tostring(currentval).."]")
+            table.insert(fs, "label[0.75,"..(y+0.3)..";"..def.type.."]")
+            table.insert(fs, "field[1.75,"..(y)..";5,0.8;set:"..settingname..";"..settingname..";"..tostring(currentval).."]")
             table.insert(fs, "field_close_on_enter[set:"..settingname..";false]")
-            if pi.last_setting_set == settingidef.name then
-                table.insert(fs, "image[7.0,"..tostring(y)..";0.5,0.5;aom_igm_tick.png]")
-            elseif not is_default then
-                table.insert(fs, "image_button[7.0,"..tostring(y)..";0.5,0.5;".."aom_igm_reset.png;".."reset:"..settingname.."; ]")
+            if pi.last_setting_set == "set:"..settingidef.name then
+                table.insert(fs, "image[6.2,"..(y+0.15)..";0.5,0.5;aom_igm_tick.png]")
+            end
+            if not is_default then
+                table.insert(fs, "image_button[6.8,"..(y+0.15)..";0.5,0.5;".."aom_igm_reset.png;".."reset:"..settingname.."; ]")
             end
             y = y + 1.2
         end
@@ -164,13 +165,13 @@ aom_igm.register_page_action("settings", function(player, pagename, fields)
                 })
             elseif key == fields.key_enter_field then
                 do_sound_click(player, "aom_igm_click")
+                pi.last_setting_set = key
                 aom_igm.set_setting(player, action[2], value)
             end
         end
     until true end
 
     if fields.key_enter then
-        pi.last_setting_set = fields.key_enter_field
         aom_igm.show_page(player, pagename)
     end
 end)

@@ -8,6 +8,7 @@ aom_igm = {}
 aom_igm.mod_storage = minetest.get_mod_storage()
 
 -- menu system and API
+dofile(mod_path .. "/settings.lua")
 dofile(mod_path .. "/menu.lua")
 -- TODO: separate settings system into own file
 
