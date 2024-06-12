@@ -13,7 +13,8 @@ dofile(mod_path .. "/menu.lua")
 -- TODO: separate settings system into own file
 
 -- add settings
-aom_igm.register_setting("sound_menu_volume", 1)
+aom_igm.register_setting("sound_menu_volume", 1, "Menu volume")
+aom_igm.register_setting("menu_technical_names", false, "Use technical names of settings")
 -- add the inbuilt menu
 dofile(mod_path .. "/menu_spec.lua")
 -- add support to hook into the inventory screen

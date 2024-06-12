@@ -10,9 +10,9 @@ pmb_item_ent.key = "sneak"
 
 local has_aom_igm = minetest.get_modpath("aom_igm") ~= nil
 if has_aom_igm then
-    aom_igm.register_setting("item_auto_pickup", true)
-    aom_igm.register_setting("item_auto_pickup_delay", 3)
-    aom_igm.register_setting("item_auto_pickup_max_dist", 2.5)
+    aom_igm.register_setting("item_auto_pickup", true, "Enable auto pickup")
+    aom_igm.register_setting("item_auto_pickup_delay", 3, "Pickup delay")
+    aom_igm.register_setting("item_auto_pickup_max_dist", 2.5, "Pickup max distance")
 end
 
 local function get_eyepos(player, offset)

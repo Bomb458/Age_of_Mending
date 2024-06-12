@@ -73,20 +73,17 @@ aom_igm.register_page_process("settings", function(player, pagename, fs)
     table.insert(fs, "style_type[label;font_size=*2;textcolor=#fea;font=bold]")
     table.insert(fs, "label[8,0.7;PLAYER SETTINGS]")
 
-    local maxscroll = #aom_igm.registered_settings_array * 10 * 1.2 - 60
-    -- scroll container
-    table.insert(fs, "scrollbaroptions[arrows=hide;smallstep=10"..
-        ";thumbsize=10;max="..tostring(maxscroll).."]")
     table.insert(fs, "box[8.5,1.5;8,10;#333333c0]")
     table.insert(fs, "scroll_container[8.5,1.5;8,10;scroll;vertical;0.1]")
 
     table.insert(fs, "style_type[label;font_size=*0.8;textcolor=#ddd;font=normal]")
     table.insert(fs, "style_type[image_button;border=false]")
 
-    local last_col = "#ddd"
+    local last_col = "#ddd" -- avoid styling elements when you don't need to
 
     local y = 0.5
     local rowindex = 1
+    local technical_names = aom_igm.get_setting(player, "menu_technical_names", false)
     for catname, settinglist in pairs(aom_igm.registered_settings_by_category) do
         local color = "#111"
         local ysize = #settinglist * 1.2 + 1.1
@@ -99,6 +96,7 @@ aom_igm.register_page_process("settings", function(player, pagename, fs)
         for i, settingidef in ipairs(aom_igm.registered_settings_by_category[catname]) do
             local def = settingidef.def
             local settingname = settingidef.name
+            local desc = (technical_names and settingname) or settingidef.def.desc or settingname
             local currentval = aom_igm.get_setting(player, settingname)
             -- table.insert(fs, "")
             -- color based on type
@@ -108,7 +106,7 @@ aom_igm.register_page_process("settings", function(player, pagename, fs)
             end
             local is_default = (aom_igm.player_meta[player].settings[settingname] == nil)
             table.insert(fs, "label[0.75,"..(y+0.3)..";"..def.type.."]")
-            table.insert(fs, "field[1.75,"..(y)..";5,0.8;set:"..settingname..";"..settingname..";"..tostring(currentval).."]")
+            table.insert(fs, "field[1.75,"..(y)..";5,0.8;set:"..settingname..";"..desc..";"..tostring(currentval).."]")
             table.insert(fs, "field_close_on_enter[set:"..settingname..";false]")
             if pi.last_setting_set == "set:"..settingidef.name then
                 table.insert(fs, "image[6.2,"..(y+0.15)..";0.5,0.5;aom_igm_tick.png]")
@@ -121,6 +119,10 @@ aom_igm.register_page_process("settings", function(player, pagename, fs)
     end
 
     table.insert(fs, "scroll_container_end[]")
+    -- scroll container
+    local maxscroll = y * 10 - 70
+    table.insert(fs, "scrollbaroptions[arrows=hide;smallstep=10"..
+        ";thumbsize=10;max="..tostring(maxscroll).."]")
     table.insert(fs, "scrollbar[8,1.5;0.5,10;vertical;scroll;"..tostring(pi.last_scroll or 0).."]")
 end)
 

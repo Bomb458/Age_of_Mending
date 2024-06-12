@@ -69,10 +69,10 @@ function aom_igm.set_setting(player, settingname, value)
 end
 
 -- register a player setting, using type(default) as a type
-function aom_igm.register_setting(name, default)
+function aom_igm.register_setting(name, default, desc)
     if aom_igm.registered_settings[name] then return end -- don't allow re-registering
     local t = type(default)
-    aom_igm.registered_settings[name] = {type=t, default=default}
+    aom_igm.registered_settings[name] = {type=t, default=default, desc=desc}
     table.insert(aom_igm.registered_settings_array, {name=name, def=aom_igm.registered_settings[name]})
 end
 

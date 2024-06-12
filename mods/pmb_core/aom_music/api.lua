@@ -10,11 +10,11 @@ local pl = aom_music.player_meta
 local has_aom_igm = (minetest.get_modpath("aom_igm") ~= nil)
 
 if has_aom_igm then
-    aom_igm.register_setting("music_volume", 0.3)
-    aom_igm.register_setting("music_notify_track", true)
-    aom_igm.register_setting("music_interval_min", 120)
-    aom_igm.register_setting("music_interval_max", 900)
-    aom_igm.register_setting("music_on_join_chance", 0.05)
+    aom_igm.register_setting("music_volume", 0.3, "Volume")
+    aom_igm.register_setting("music_notify_track", true, "Show track name")
+    aom_igm.register_setting("music_interval_min", 120, "Min time before next track")
+    aom_igm.register_setting("music_interval_max", 900, "Max time before next track")
+    aom_igm.register_setting("music_on_join_chance", 0.05, "Chance to play immediately on join")
 end
 
 function aom_music.get_igm_settings(player)
