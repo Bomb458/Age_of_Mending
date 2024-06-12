@@ -118,7 +118,6 @@ local new_item_ent = {
         local stack = ItemStack(self.itemstring)
         local def = minetest.registered_items[stack:get_name()]
         if def and def._override_item_entity then
-            local ov = def._override_item_entity
             self.object:set_properties(def._override_item_entity)
         end
     end,
