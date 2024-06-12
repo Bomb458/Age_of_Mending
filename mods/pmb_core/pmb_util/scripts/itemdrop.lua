@@ -25,12 +25,6 @@ end
 
 local function drop(pos, items)
     for _, item in ipairs(items) do
-        pos = vector.offset(
-            pos,
-            (math.random()*2-1)*0.2,
-            (math.random()*2-1)*0.2,
-            (math.random()*2-1)*0.2
-        )
         local obj = minetest.add_item(pos, item)
         if obj then
             obj:set_velocity(vector.new(
@@ -128,7 +122,13 @@ function minetest.handle_node_drops(pos, drops, digger)
         return
     end
 
-    if minetest.settings:get_bool("pmb_node_drops", false) then
+    -- drop if set by server or by player
+    local drop_enabled = minetest.settings:get_bool("pmb_node_drops")
+    if (drop_enabled == nil) and minetest.get_modpath("aom_igm") then
+        drop_enabled = aom_igm.get_setting(digger, "gameplay_node_drop", false)
+    end
+
+    if drop_enabled then
         drop(pos, drops)
         -- minetest.log("can drop")
     elseif inv then
@@ -142,3 +142,10 @@ function minetest.handle_node_drops(pos, drops, digger)
         -- minetest.log("gave up and dropped")
     end
 end
+
+minetest.register_on_mods_loaded(function()
+    if minetest.get_modpath("aom_igm") then
+        local disabled = (minetest.settings:get_bool("pmb_node_drops") ~= nil) and " \\[unavailable\\]"
+        aom_igm.register_setting("gameplay_node_drop", true, "Nodes drop items in world"..(disabled or ""))
+    end
+end)
