@@ -126,6 +126,8 @@ function minetest.handle_node_drops(pos, drops, digger)
     local drop_enabled = minetest.settings:get_bool("pmb_node_drops")
     if (drop_enabled == nil) and minetest.get_modpath("aom_igm") then
         drop_enabled = aom_igm.get_setting(digger, "gameplay_node_drop", false)
+    else
+        drop_enabled = minetest.settings:get_bool("pmb_node_drops", false)
     end
 
     if drop_enabled then
