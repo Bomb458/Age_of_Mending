@@ -23,13 +23,13 @@ function pmb_util.get_node_drop(name)
     return nil
 end
 
-local function drop(pos, items)
+function pmb_util.drop_items(pos, items)
     for _, item in ipairs(items) do
         local obj = minetest.add_item(pos, item)
         if obj then
             obj:set_velocity(vector.new(
                 (math.random()*2-1),
-                (math.random()*2-1),
+                2,
                 (math.random()*2-1)
             ))
         end
@@ -117,7 +117,7 @@ function minetest.handle_node_drops(pos, drops, digger)
 
     local inv = digger and digger:get_inventory()
     if not inv then
-        drop(pos, drops)
+        pmb_util.drop_items(pos, drops)
         -- minetest.log("no inventory, dropping on ground")
         return
     end
@@ -131,16 +131,16 @@ function minetest.handle_node_drops(pos, drops, digger)
     end
 
     if drop_enabled then
-        drop(pos, drops)
+        pmb_util.drop_items(pos, drops)
         -- minetest.log("can drop")
     elseif inv then
         for _, item in ipairs(drops) do
             drops[_] = inv:add_item("main", item)
         end
-        drop(pos, drops)
+        pmb_util.drop_items(pos, drops)
         -- minetest.log("given to player")
     else
-        drop(pos, drops)
+        pmb_util.drop_items(pos, drops)
         -- minetest.log("gave up and dropped")
     end
 end
