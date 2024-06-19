@@ -17,7 +17,8 @@ pmb_underworld.topsoil = 2
 pmb_underworld.dust = 1
 pmb_underworld.ceiling = 3
 
-pmb_underworld.lava_rock_light = 5
+pmb_underworld.lava_rock_light = 1
+pmb_underworld.mythrite_light = 7
 
 -- register underworld
 pmb_dimensions.register_dimension({
@@ -34,7 +35,6 @@ dofile(mod_path .. DIR_DELIM .. "utilities.lua")
 
 
 -- nodes
-dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "worknodes.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "glow_rock.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "lava_coral.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "lava_rock.lua")
@@ -47,6 +47,7 @@ dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "arlior.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "arlior_plants.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "arlior_brick.lua")
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "arlior_growth.lua")
+dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "worknodes.lua")
 
 -- items
 dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "craftitems.lua")
