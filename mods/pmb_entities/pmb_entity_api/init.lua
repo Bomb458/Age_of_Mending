@@ -170,13 +170,6 @@ function pmb_entity_api.min_cost(pos1, pos2)
 end
 
 
-minetest.register_on_dieplayer(function(player, reason)
-    player:get_meta():set_string("dead", "true")
-end)
-minetest.register_on_respawnplayer(function(player)
-    player:get_meta():set_string("dead", "")
-end)
-
 function pmb_entity_api.check_has_valid_target(self)
     if self._pmb_ignore_player_death then return end
     if not self._pmb_target then return end
