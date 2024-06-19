@@ -171,17 +171,17 @@ end
 
 
 minetest.register_on_dieplayer(function(player, reason)
-    player:get_meta():set_string("mob_visible", "false")
+    player:get_meta():set_string("dead", "true")
 end)
 minetest.register_on_respawnplayer(function(player)
-    player:get_meta():set_string("mob_visible", "")
+    player:get_meta():set_string("dead", "")
 end)
 
 function pmb_entity_api.check_has_valid_target(self)
     if self._pmb_ignore_player_death then return end
     if not self._pmb_target then return end
     if minetest.is_player(self._pmb_target) then
-        if self._pmb_target:get_meta():get_string("mob_visible") == "false" then
+        if self._pmb_target:get_meta():get_string("dead") == "true" then
             self._pmb_target = nil
         end
     end
@@ -193,7 +193,7 @@ function pmb_entity_api.is_valid_target(self, object, targets, get_all)
     if object ~= self.object and (object:is_player() and targets["player"]) or (
     ((ent and ent.name ~= "__builtin:item") and get_all) or (targets[ent.name] or targets[ent.name])) then
         -- don't pick players that are dead
-        if object:is_player() and object:get_meta():get_string("mob_visible") == "false" then return false end
+        if object:is_player() and object:get_meta():get_string("dead") == "true" then return false end
         return true
     end
     return false
