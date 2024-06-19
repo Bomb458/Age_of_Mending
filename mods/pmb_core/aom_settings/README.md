@@ -8,7 +8,7 @@ In normal use for players, they just type /menu to open the menu. For compatibil
 local function play_music(player, track)
     local volume = 1
     if minetest.get_modpath("aom_igm") then
-        volume = aom_igm.get_setting(player, "music_volume") or 1
+        volume = aom_settings.get_setting(player, "music_volume") or 1
     end
     if volume <= 0 then return end
     minetest.sound_play(track, {

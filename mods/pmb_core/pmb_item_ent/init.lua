@@ -10,9 +10,9 @@ pmb_item_ent.key = "sneak"
 
 local has_aom_igm = minetest.get_modpath("aom_igm") ~= nil
 if has_aom_igm then
-    aom_igm.register_setting("item_auto_pickup", true, "Enable auto pickup")
-    aom_igm.register_setting("item_auto_pickup_delay", 3, "Pickup delay")
-    aom_igm.register_setting("item_auto_pickup_max_dist", 2.5, "Pickup max distance")
+    aom_settings.register_setting("item_auto_pickup", true, "Enable auto pickup")
+    aom_settings.register_setting("item_auto_pickup_delay", 3, "Pickup delay")
+    aom_settings.register_setting("item_auto_pickup_max_dist", 2.5, "Pickup max distance")
 end
 
 local function get_eyepos(player, offset)
@@ -30,16 +30,16 @@ function pmb_item_ent.player_can_pickup(self, player)
     -- for compat with in game settings
     if has_aom_igm then
         -- test for if it actually has the setting enabled
-        local auto_pickup = aom_igm.get_setting(player, "item_auto_pickup", false)
+        local auto_pickup = aom_settings.get_setting(player, "item_auto_pickup", false)
         if not auto_pickup then return false end
         -- no pickup if this player dropped this item within this time
         -- still pick up instantly for things not dropped by the same player though
-        local pickup_delay = aom_igm.get_setting(player, "item_auto_pickup_delay", 2)
+        local pickup_delay = aom_settings.get_setting(player, "item_auto_pickup_delay", 2)
         if pickup_delay <= 0 then pickup_delay = 0.2 end -- prevent drop spam
         local is_dropper = self.dropped_by == player:get_player_name()
         if not ((not is_dropper) or (self.age > pickup_delay)) then return false end
         -- don't pick up items past the player set distance
-        local max_dist = aom_igm.get_setting(player, "item_auto_pickup_max_dist", 1)
+        local max_dist = aom_settings.get_setting(player, "item_auto_pickup_max_dist", 1)
         local pos = self.object:get_pos()
         local ppos = player:get_pos()
         pos.y = ppos.y

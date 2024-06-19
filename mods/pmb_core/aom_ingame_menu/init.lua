@@ -5,18 +5,20 @@ local S = minetest.get_translator(mod_name)
 
 aom_igm = {}
 
-aom_igm.mod_storage = minetest.get_mod_storage()
-
--- menu system and API
-dofile(mod_path .. "/settings.lua")
+-- menu system
 dofile(mod_path .. "/menu.lua")
--- TODO: separate settings system into own file
 
--- add settings
-aom_igm.register_setting("sound_menu_volume", 1, "Menu volume")
-aom_igm.register_setting("menu_technical_names", false, "Use technical names of settings")
--- add the inbuilt menu
-dofile(mod_path .. "/menu_spec.lua")
+-- main menu formspec
+dofile(mod_path .. "/main.lua")
+
+-- add the inbuilt menu for settings
+if minetest.get_modpath("aom_settings") then
+    -- add settings
+    aom_settings.register_setting("sound_menu_volume", 1, "Menu volume")
+    aom_settings.register_setting("menu_technical_names", false, "Use technical names of settings")
+    -- interface / UI for settings
+    dofile(mod_path .. "/aom_settings_interface.lua")
+end
 -- add support to hook into the inventory screen
 if minetest.get_modpath("pmb_inventory") then
     dofile(mod_path .. "/pmb_inventory_interface.lua")

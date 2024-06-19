@@ -10,19 +10,19 @@ local pl = aom_music.player_meta
 local has_aom_igm = (minetest.get_modpath("aom_igm") ~= nil)
 
 if has_aom_igm then
-    aom_igm.register_setting("music_volume", 0.3, "Volume")
-    aom_igm.register_setting("music_notify_track", true, "Show track name")
-    aom_igm.register_setting("music_interval_min", 120, "Min time before next track")
-    aom_igm.register_setting("music_interval_max", 900, "Max time before next track")
-    aom_igm.register_setting("music_on_join_chance", 0.05, "Chance to play immediately on join")
+    aom_settings.register_setting("music_volume", 0.3, "Volume")
+    aom_settings.register_setting("music_notify_track", true, "Show track name")
+    aom_settings.register_setting("music_interval_min", 120, "Min time before next track")
+    aom_settings.register_setting("music_interval_max", 900, "Max time before next track")
+    aom_settings.register_setting("music_on_join_chance", 0.05, "Chance to play immediately on join")
 end
 
 function aom_music.get_igm_settings(player)
     if has_aom_igm then
         local pi = pl[player]
-        pi.music_volume = aom_igm.get_setting(player, "music_volume")
-        pi.music_interval_min = aom_igm.get_setting(player, "music_interval_min")
-        pi.music_interval_max = aom_igm.get_setting(player, "music_interval_max")
+        pi.music_volume = aom_settings.get_setting(player, "music_volume")
+        pi.music_interval_min = aom_settings.get_setting(player, "music_interval_min")
+        pi.music_interval_max = aom_settings.get_setting(player, "music_interval_max")
     end
 end
 
@@ -39,7 +39,7 @@ function aom_music.check_player(player)
         }
         aom_music.get_igm_settings(player)
         aom_music.get_next_time(player)
-        if has_aom_igm and (math.random() < aom_igm.get_setting(player, "music_on_join_chance")) then
+        if has_aom_igm and (math.random() < aom_settings.get_setting(player, "music_on_join_chance")) then
             pl[player].time_to_next = 1
         end
     end
@@ -47,9 +47,9 @@ function aom_music.check_player(player)
 end
 
 -- stop music if volume set to 0
-aom_igm.register_on_change_setting("music_volume", function(player, settingname, new_value, old_value)
+aom_settings.register_on_change_setting("music_volume", function(player, settingname, new_value, old_value)
     local pi = aom_music.check_player(player)
-    pi.music_volume = aom_igm.get_setting(player, "music_volume")
+    pi.music_volume = aom_settings.get_setting(player, "music_volume")
     if new_value and pi.soundid then
         minetest.sound_fade(pi.soundid, 1, pi.music_volume)
     end
@@ -124,7 +124,7 @@ function aom_music.on_step(dtime)
         pi.current = aom_music.get_next(player)
         if (not pi.current) then break end
         pi.time_to_end = pi.current.length
-        if (not aom_igm) or aom_igm.get_setting(player, "music_notify_track") then
+        if (not aom_igm) or aom_settings.get_setting(player, "music_notify_track") then
             minetest.chat_send_player(
                 player:get_player_name(),
                 minetest.colorize("#9ad", "[aom_music] now playing: ")..
