@@ -8,6 +8,16 @@ aom_settings.registered_settings_by_category = {}
 aom_settings.player_meta = {}
 aom_settings.server_settings = {}
 
+do -- get settings persistently
+local past_settings = aom_settings.mod_storage:get_string("server_settings")
+if past_settings ~= "" then
+    past_settings = minetest.deserialize(past_settings, true)
+    if past_settings and type(past_settings) == "table" then
+        aom_settings.server_settings = past_settings
+    end
+end
+end
+
 local pl = aom_settings.player_meta
 
 -- set player meta so that settings are persistent
