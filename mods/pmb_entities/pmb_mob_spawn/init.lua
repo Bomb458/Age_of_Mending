@@ -16,9 +16,12 @@ pmb_mob_spawn = {
 
 pmb_mob_spawn.enabled = minetest.settings:get_bool("pmb_mob_spawning", true)
 
-local save_enabled = world_storage.get("pmb_mob_spawn", "enabled")
-if save_enabled ~= nil then
-    pmb_mob_spawn.enabled = save_enabled
+local has_aom_settings = (minetest.get_modpath("aom_settings") ~= nil)
+if has_aom_settings then
+    aom_settings.register_setting("gameplay_mob_spawning", true, "Mob spawning", "server")
+    aom_settings.register_on_change_setting("gameplay_mob_spawning", function(player, settingname, new_value, old_value)
+        pmb_mob_spawn.enabled = new_value
+    end)
 end
 
 -- contains all grouped caps
@@ -39,10 +42,10 @@ minetest.register_chatcommand("mob_spawning", {
     func = function(name, param)
         if param == "off" then
             pmb_mob_spawn.enabled = false
-            world_storage.set("pmb_mob_spawn", "enabled", pmb_mob_spawn.enabled)
+            if has_aom_settings then aom_settings.set_setting(nil, "gameplay_mob_spawning", false) end
         elseif param == "on" then
             pmb_mob_spawn.enabled = true
-            world_storage.set("pmb_mob_spawn", "enabled", pmb_mob_spawn.enabled)
+            if has_aom_settings then aom_settings.set_setting(nil, "gameplay_mob_spawning", true) end
         else
             return true, "Mob spawning for this world is currently |" ..
             ((pmb_mob_spawn.enabled and "enabled") or "disabled") .. "|"
