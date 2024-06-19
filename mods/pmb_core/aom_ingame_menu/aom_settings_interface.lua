@@ -140,12 +140,13 @@ function aom_igm.handle_settings_page_action(player, pagename, fields)
     if fields.quit then return end
 
     -- security check to prevent impersonation
-    if not check_hash(player, fields) then
+    if (hashes[player] ~= nil) and not check_hash(player, fields) then
         minetest.chat_send_player(
             player:get_player_name(),
             "WARNING: SOMEONE JUST TRIED TO IMPERSONATE YOU IN ORDER TO CHANGE SETTINGS ON YOUR BEHALF. THIS WAS BLOCKED.")
         return
     end
+    hashes[player] = nil -- don't let it hang around
 
     if fields.back then
         pi.last_setting_set = nil
