@@ -6,6 +6,8 @@ aom_igm.registered_settings = {}
 aom_igm.registered_settings_array = {}
 aom_igm.registered_settings_by_category = {}
 aom_igm.player_meta = {}
+aom_igm.server_settings = {}
+
 local pl = aom_igm.player_meta
 
 -- set player meta so that settings are persistent
@@ -38,6 +40,12 @@ end
 function aom_igm.get_setting(player, settingname, default)
     local setting = aom_igm.registered_settings[settingname]
     if not setting then return default end
+    -- server settings
+    if setting.menuname == "server" then
+        local val = aom_igm.server_settings[settingname]
+        if val == nil then val = setting.default end
+        if val == nil then return default else return val end
+    end
     local pi = aom_igm.check_player(player)
     local plval = pi.settings[settingname]
     if plval == nil then plval = setting.default end
@@ -51,10 +59,28 @@ local function sanitise_value(value, val_type)
     if val_type == "boolean" then return (value == "true") or not (value == "false") end
 end
 
+local function try_set_server_setting(player, settingname, value)
+    if not minetest.check_player_privs(player, "server") then return end
+    local setting = aom_igm.registered_settings[settingname]
+    if value ~= nil then
+        value = sanitise_value(value, setting.type)
+    end
+    local old_value = aom_igm.server_settings[settingname]
+    aom_igm.server_settings[settingname] = value
+    local new_value = aom_igm.server_settings[settingname]
+    if new_value == nil then new_value = setting.default end
+    aom_igm.on_change_setting(player, settingname, new_value, old_value)
+end
+
 -- set a player setting with a raw value
 function aom_igm.set_setting(player, settingname, value)
     local setting = aom_igm.registered_settings[settingname]
     if not setting then return nil end
+    -- server settings handled differently
+    if setting.menuname == "server" then
+        minetest.log("trip")
+        return try_set_server_setting(player, settingname, value)
+    end
     local pi = aom_igm.check_player(player)
     if value ~= nil then
         value = sanitise_value(value, setting.type)
@@ -69,11 +95,18 @@ function aom_igm.set_setting(player, settingname, value)
 end
 
 -- register a player setting, using type(default) as a type
-function aom_igm.register_setting(name, default, desc)
+function aom_igm.register_setting(name, default, desc, menuname)
+    if not menuname then menuname = "player" end
     if aom_igm.registered_settings[name] then return end -- don't allow re-registering
     local t = type(default)
-    aom_igm.registered_settings[name] = {type=t, default=default, desc=desc}
-    table.insert(aom_igm.registered_settings_array, {name=name, def=aom_igm.registered_settings[name]})
+    aom_igm.registered_settings[name] = {
+        name = name, -- technical name of setting
+        type = t, -- datatype
+        default = default, -- default value
+        desc = desc, -- non-technical name
+        menuname = menuname, -- which menu the setting is in
+    }
+    table.insert(aom_igm.registered_settings_array, aom_igm.registered_settings[name])
 end
 
 aom_igm.registered_on_change_setting = {}
@@ -102,8 +135,10 @@ function aom_igm.sort_by_category()
     local cat = aom_igm.registered_settings_by_category
     for i, def in ipairs(aom_igm.registered_settings_array) do
         local catname = string.split(def.name, "_")[1] --(ΦωΦ)
-        if not cat[catname] then cat[catname] = {} end
-        table.insert(cat[catname], def)
+        local menuname = def.menuname
+        if not cat[menuname] then cat[menuname] = {} end
+        if not cat[menuname][catname] then cat[menuname][catname] = {} end
+        table.insert(cat[menuname][catname], def)
     end
 end
 minetest.register_on_mods_loaded(aom_igm.sort_by_category)

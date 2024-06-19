@@ -19,7 +19,7 @@ function aom_igm.get_formspec(player, pagename)
     if not calls then return false end
     local fs = {}
     for i, callback in ipairs(calls) do
-        local ret = callback(player, pagename, fs)
+        local ret = callback(fs, player, pagename)
         if ret == false then return false end
     end
     return table.concat(fs, "")
@@ -38,7 +38,7 @@ minetest.register_on_player_receive_fields(function(player, formname, fields)
 end)
 
 -- set up internal stuff
-aom_igm.register_page_process("main", function(player, pagename, fs)
+aom_igm.register_page_process("main", function(fs, player, pagename)
     table.insert(fs, "")
 end)
 
