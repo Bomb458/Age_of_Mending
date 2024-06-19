@@ -24,11 +24,11 @@ end
 
 local has_settings = minetest.get_modpath("aom_settings") ~= nil
 if has_settings then
-    aom_settings.register_setting("drop_items_on_death", false, "Drop items on death", "server")
+    aom_settings.register_setting("gameplay_drop_items_on_death", false, "Drop items on death", "server")
 end
 minetest.register_on_dieplayer(function(player, reason)
     if not has_settings then return
-    elseif not aom_settings.get_setting(player, "drop_items_on_death", false) then return end
+    elseif not aom_settings.get_setting(player, "gameplay_drop_items_on_death", false) then return end
     local inv = player:get_inventory()
     return pmb_inventory.drop_inventory_at_pos(inv, player:get_pos())
 end)
