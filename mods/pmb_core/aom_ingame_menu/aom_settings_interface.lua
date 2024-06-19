@@ -134,8 +134,7 @@ function aom_settings.get_settings_page(fs, player, pagename, settingsmenuname)
 end
 
 function aom_igm.handle_settings_page_action(player, pagename, fields)
-    aom_settings.check_player(player)
-    local pi = aom_settings.player_meta[player]
+    local pi = aom_settings.check_player(player)
 
     if fields.quit then return end
 
