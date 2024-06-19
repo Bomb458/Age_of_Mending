@@ -101,7 +101,6 @@ function aom_settings.set_setting(player, settingname, value)
     if not setting then return nil end
     -- server settings handled differently
     if setting.menuname == "server" then
-        minetest.log("trip")
         return try_set_server_setting(player, settingname, value)
     end
     local pi = aom_settings.check_player(player)
