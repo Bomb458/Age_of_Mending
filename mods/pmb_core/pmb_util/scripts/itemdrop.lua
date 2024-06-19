@@ -123,9 +123,12 @@ function minetest.handle_node_drops(pos, drops, digger)
     end
 
     -- drop if set by server or by player
-    local drop_enabled = minetest.settings:get_bool("pmb_node_drops")
-    if (drop_enabled == nil) and minetest.get_modpath("aom_settings") then
-        drop_enabled = aom_settings.get_setting(digger, "gameplay_node_drop", false)
+    local drop_enabled
+    if minetest.get_modpath("aom_settings") then
+        drop_enabled = aom_settings.get_setting(digger, "gameplay_force_node_drop", true)
+        if (drop_enabled == false) then
+            drop_enabled = aom_settings.get_setting(digger, "gameplay_node_drop", false)
+        end
     else
         drop_enabled = minetest.settings:get_bool("pmb_node_drops", false)
     end
@@ -149,5 +152,6 @@ minetest.register_on_mods_loaded(function()
     if minetest.get_modpath("aom_settings") then
         local disabled = (minetest.settings:get_bool("pmb_node_drops") ~= nil) and " \\[unavailable\\]"
         aom_settings.register_setting("gameplay_node_drop", true, "Nodes drop items in world"..(disabled or ""))
+        aom_settings.register_setting("gameplay_force_node_drop", true, "Force nodes to drop items in world", "server")
     end
 end)
