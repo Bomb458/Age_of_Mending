@@ -8,21 +8,34 @@ local type_colors = {
     string = "#2f5",
 }
 
+-- store the hashes that get sent through the form fields, to authenticate that
+-- the fields actually came from the player we think it did
+local hashes = {}
+
+local function generate_hash(player)
+    hashes[player] = string.sub(minetest.sha1(math.random()), 1, 16)
+    return hashes[player]
+end
+
+local function check_hash(player, fields)
+    if not hashes[player] then return false end
+    return fields._auth_hash == hashes[player]
+end
+
 -- MAIN MENU
 aom_igm.register_page_process("main", function(fs, player, pagename)
     -- main buttons
     table.insert(fs, "container[12,3]")
     table.insert(fs, "button[-2.2,0;4.4,1;settings;"..S("settings").."]")
     -- temporarily disabled
-    -- if minetest.check_player_privs(player, "server") then
-    --     table.insert(fs, "button[-2.2,1;4.4,1;server;"..S("server settings").."]")
-    -- end
+    if minetest.check_player_privs(player, "server") then
+        table.insert(fs, "button[-2.2,1;4.4,1;server;"..S("server settings").."]")
+    end
 end)
 
 -- -- -- MAIN HANDLER FUNCTIONS
 function aom_settings.get_settings_page_header(fs, title, desc, flags)
     if not flags then flags = {} end
-    aom_igm.add_formspec_defaults(fs)
     table.insert(fs, "box[5,0;13,12;#111111e0]")
     -- delete all button
     if not flags.no_reset then
@@ -30,7 +43,8 @@ function aom_settings.get_settings_page_header(fs, title, desc, flags)
         table.insert(fs, "button[5.6,9.2;1.8,1;reset_all;"..S("reset all").."]")
     end
     -- back buttons
-    table.insert(fs, "button[5.1,0.1;1.8,1;back;"..S("back").."]set_focus[back;false]")
+    table.insert(fs, "set_focus[back;false]")
+    table.insert(fs, "button[5.1,0.1;1.8,1;back;"..S("back").."]")
     -- SETTINGS label
     table.insert(fs, "label[8,1.2;"..desc.."]")
     table.insert(fs, "style_type[label;font_size=*0.8;textcolor=#aaa]")
@@ -58,7 +72,13 @@ function aom_settings.get_settings_page(fs, player, pagename, settingsmenuname)
     -- get heading page
     local settingpage = settingpages[settingsmenuname]
     if not settingpage then return end
+
+    aom_igm.add_formspec_defaults(fs)
+
     aom_settings.get_settings_page_header(fs, settingpage.title, settingpage.desc, settingpage.flags)
+
+    -- send the auth hash too, so that it can authenticate this player when they set stuff
+    table.insert(fs, "field[100.75,0;5,0.8;_auth_hash;AUTH HASH;"..generate_hash(player).."]")
 
     -- main container start
     table.insert(fs, "box[8.5,1.5;8,10;#333333c0]")
@@ -116,6 +136,16 @@ end
 function aom_igm.handle_settings_page_action(player, pagename, fields)
     aom_settings.check_player(player)
     local pi = aom_settings.player_meta[player]
+
+    if fields.quit then return end
+
+    -- security check to prevent impersonation
+    if not check_hash(player, fields) then
+        minetest.chat_send_player(
+            player:get_player_name(),
+            "WARNING: SOMEONE JUST TRIED TO IMPERSONATE YOU IN ORDER TO CHANGE SETTINGS ON YOUR BEHALF. THIS WAS BLOCKED.")
+        return
+    end
 
     if fields.back then
         pi.last_setting_set = nil
