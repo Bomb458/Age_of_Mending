@@ -189,8 +189,9 @@ local on_globalstep = function(dtime)
         if not pl[player] then pl[player] = {t=1} end
         if pl[player].t > 0 then
             pl[player].t = pl[player].t - dtime
-        else
+        else repeat
             pl[player].t = 0.5 + math.random()*0.1
+            if player:get_meta():get_string("dead") == "true" then break end
 
             local pos = get_eyepos(player, -1)
             local objects = minetest.get_objects_inside_radius(pos, pmb_item_ent.magnet_radius)
@@ -200,7 +201,7 @@ local on_globalstep = function(dtime)
                     process_item_ent(ent, player)
                 end
             end
-        end
+        until true end
     end
 end
 minetest.register_globalstep(on_globalstep)
