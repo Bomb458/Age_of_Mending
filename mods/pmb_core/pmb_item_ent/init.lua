@@ -8,8 +8,8 @@ pmb_item_ent.magnet_speed = 8
 pmb_item_ent.grace_period = 0.05
 pmb_item_ent.key = "sneak"
 
-local has_aom_igm = minetest.get_modpath("aom_igm") ~= nil
-if has_aom_igm then
+local has_aom_settings = minetest.get_modpath("aom_settings") ~= nil
+if has_aom_settings then
     aom_settings.register_setting("item_auto_pickup", true, "Enable auto pickup")
     aom_settings.register_setting("item_auto_pickup_delay", 3, "Pickup delay")
     aom_settings.register_setting("item_auto_pickup_max_dist", 2.5, "Pickup max distance")
@@ -28,7 +28,7 @@ end
 function pmb_item_ent.player_can_pickup(self, player)
     local ctrl = player:get_player_control() or {}
     -- for compat with in game settings
-    if has_aom_igm then
+    if has_aom_settings then
         -- test for if it actually has the setting enabled
         local auto_pickup = aom_settings.get_setting(player, "item_auto_pickup", false)
         if not auto_pickup then return false end

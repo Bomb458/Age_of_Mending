@@ -7,9 +7,9 @@ aom_music.registered_music = {}
 aom_music.player_meta = {}
 local pl = aom_music.player_meta
 
-local has_aom_igm = (minetest.get_modpath("aom_igm") ~= nil)
+local has_aom_settings = (minetest.get_modpath("aom_settings") ~= nil)
 
-if has_aom_igm then
+if has_aom_settings then
     aom_settings.register_setting("music_volume", 0.3, "Volume")
     aom_settings.register_setting("music_notify_track", true, "Show track name")
     aom_settings.register_setting("music_interval_min", 120, "Min time before next track")
@@ -18,7 +18,7 @@ if has_aom_igm then
 end
 
 function aom_music.get_igm_settings(player)
-    if has_aom_igm then
+    if has_aom_settings then
         local pi = pl[player]
         pi.music_volume = aom_settings.get_setting(player, "music_volume")
         pi.music_interval_min = aom_settings.get_setting(player, "music_interval_min")
@@ -39,7 +39,7 @@ function aom_music.check_player(player)
         }
         aom_music.get_igm_settings(player)
         aom_music.get_next_time(player)
-        if has_aom_igm and (math.random() < aom_settings.get_setting(player, "music_on_join_chance")) then
+        if has_aom_settings and (math.random() < aom_settings.get_setting(player, "music_on_join_chance")) then
             pl[player].time_to_next = 1
         end
     end
