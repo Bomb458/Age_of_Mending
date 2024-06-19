@@ -169,11 +169,31 @@ function pmb_entity_api.min_cost(pos1, pos2)
     return vector.distance(pos1, pos2)
 end
 
+
+minetest.register_on_dieplayer(function(player, reason)
+    player:get_meta():set_string("mob_visible", "false")
+end)
+minetest.register_on_respawnplayer(function(player)
+    player:get_meta():set_string("mob_visible", "")
+end)
+
+function pmb_entity_api.check_has_valid_target(self)
+    if self._pmb_ignore_player_death then return end
+    if not self._pmb_target then return end
+    if minetest.is_player(self._pmb_target) then
+        if self._pmb_target:get_meta():get_string("mob_visible") == "false" then
+            self._pmb_target = nil
+        end
+    end
+end
+
 function pmb_entity_api.is_valid_target(self, object, targets, get_all)
     if not targets then targets = self._pmb_hostile or {} end
     local ent = object:get_luaentity()
     if object ~= self.object and (object:is_player() and targets["player"]) or (
     ((ent and ent.name ~= "__builtin:item") and get_all) or (targets[ent.name] or targets[ent.name])) then
+        -- don't pick players that are dead
+        if object:is_player() and object:get_meta():get_string("mob_visible") == "false" then return false end
         return true
     end
     return false
@@ -350,6 +370,7 @@ function pmb_entity_api.on_step(self, dtime, moveresult)
     elseif self._pmb_jump_cooldown > 0 then
         self._pmb_jump_cooldown = self._pmb_jump_cooldown - 1
     end
+    pmb_entity_api.check_has_valid_target(self)
 end
 
 function pmb_entity_api.set_state(self, state)
