@@ -150,7 +150,7 @@ aom_itemframe.entity = {
         physical = false,
         visual = "wielditem",
         textures = {"aom_itemframe:frame"},
-        visual_size = {x=0.3, y=0.3},
+        visual_size = {x=0.3, y=0.3, z=0.3},
         collisionbox = {-0.2, -0.2, -0.2, 0.2, 0.2, 0.2,},
         use_texture_alpha = true,
         pointable = true,
