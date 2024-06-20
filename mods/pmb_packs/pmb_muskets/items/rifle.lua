@@ -121,7 +121,7 @@ minetest.register_tool("pmb_muskets:rifle_loaded", {
     _tt_uses = "Infinite",
     inventory_image = "pmb_muskets_rifle.png",
     wield_image = "pmb_muskets_rifle_wield.png",
-    wield_scale = {x=8.0*2.5,y=5.0*2.5,z=6.0},
+    wield_scale = {x=5,y=4,z=3.0},
     tool_capabilities = {
         damage_groups = {
             blunt=2,
@@ -131,11 +131,11 @@ minetest.register_tool("pmb_muskets:rifle_loaded", {
     -- on_use = use_musket,
     on_secondary_use = on_fire,
     on_place = on_fire,
-    _wield3d_offset =   {x=-0.7, y=2.0, z=-2.3},
-    _wield3d_scale = {x=0.12, y=0.12, z=0.12},
-    _wield3d_rotation = {x=-90, y=45-12, z=-90},
+    _wield3d_offset =   {x=-0.7, y=6.0, z=-2.0},
+    _wield3d_scale = {x=0.2, y=0.2, z=0.2},
+    _wield3d_rotation = {x=-90, y=45-7, z=-90},
     _override_item_entity = {
-        visual_size = {x=0.12, y=0.12, z=0.12},
+        visual_size = {x=0.24, y=0.24, z=0.24},
     },
 })
 if pmb_vars.technology_level >= 4 then

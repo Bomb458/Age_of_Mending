@@ -114,8 +114,8 @@ minetest.register_tool("pmb_muskets:pistol_loaded", {
     _tt_how_to_use = S("Fire: [place node]").."\n"..S("Reload: 2-4s"),
     _tt_uses = "Infinite",
     inventory_image = "pmb_muskets_pistol.png",
-    wield_image = "pmb_muskets_pistol_wield.png",
-    wield_scale = {x=8.0,y=5.0,z=4.0},
+    wield_image = "[combine:24x24:0,0=pmb_muskets_pistol.png",
+    wield_scale = {x=3.0,y=2,z=3.0},
     tool_capabilities = {
         damage_groups = {
             blunt=2,
@@ -125,11 +125,11 @@ minetest.register_tool("pmb_muskets:pistol_loaded", {
     -- on_use = use_musket,
     on_secondary_use = on_fire,
     on_place = on_fire,
-    _wield3d_offset =   {x=-0.7, y=2.5, z=-1.5},
+    _wield3d_offset =   {x=-0.7, y=4.5, z=-1.0},
     _wield3d_rotation =   {x=-90, y=30, z=-90},
-    _wield3d_scale = {x=0.12, y=0.12, z=0.12},
+    _wield3d_scale = {x=0.2, y=0.2, z=0.2},
     _override_item_entity = {
-        visual_size = {x=0.12, y=0.12, z=0.12},
+        visual_size = {x=0.2, y=0.2, z=0.2},
     },
 })
 
