@@ -10,7 +10,7 @@ minetest.register_craftitem("aom_itemframe:frame", {
     inventory_image = "aom_itemframe_inventory.png",
     wield_image = "aom_itemframe_inventory.png",
     -- wield_scale = {x=1, y=1, z=1},
-    groups = { furniture = 1 },
+    groups = { furniture = 1, disallow_itemframe = 1, },
     on_place = function(itemstack, player, pointed_thing)
         local ret = pmb_util.try_rightclick(itemstack, player, pointed_thing, false)
         if ret then

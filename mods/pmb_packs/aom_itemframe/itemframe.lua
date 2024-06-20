@@ -51,7 +51,8 @@ function aom_itemframe.update_visuals(self)
     local changes = false
     if (self._itemstring == nil) then
         changes = true
-        props.textures = {ItemStack(self._itemstring_frame):get_name() or "aom_itemframe:frame"}
+        local iname = (self._itemstring_frame and ItemStack(self._itemstring_frame):get_name()) or "aom_itemframe:frame"
+        props.textures = {iname}
         props.glow = 0
     elseif self._itemstring and (old_props.textures[1] ~= self._itemstring) then
         changes = true
@@ -188,7 +189,7 @@ aom_itemframe.entity = {
         for k, v in ipairs(self._pmb_staticdata_load_list) do
             data[v] = self[v]
         end
-        return data
+        return minetest.serialize(data)
     end,
 }
 
