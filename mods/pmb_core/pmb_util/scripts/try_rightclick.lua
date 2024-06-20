@@ -4,30 +4,39 @@ function pmb_util.get_eyepos(player)
     return eyepos
 end
 
+-- checks if can rightclick node/entity etc, returns itemstack if it did find something, else nil
 function pmb_util.try_rightclick(itemstack, user, pointed_thing, dry)
-    if not minetest.is_player(user) then return false end
-    local pos = user:get_pos()
-    pos = pmb_util.get_eyepos(user)
+    if not minetest.is_player(user) then return nil end
+    local pos = pmb_util.get_eyepos(user)
 
     local ctrl = user:get_player_control()
-    if ctrl and ctrl.sneak then return false end
+    if ctrl and ctrl.sneak then return nil end
 
-    if (not pointed_thing) or pointed_thing.type ~= "node" then
-        local range = pmb_util.get_tool_range(itemstack)
-        local ray = minetest.raycast(pos, vector.add(pos, vector.multiply(user:get_look_dir(), range)), false, false)
-        pointed_thing = ray:next()
+    local range = pmb_util.get_tool_range(itemstack)
+    local ray = minetest.raycast(pos, vector.add(pos, vector.multiply(user:get_look_dir(), range)), true, false)
+    for pt in ray do
+        if pt.ref then
+            local ent = pt.ref:get_luaentity()
+            if ent and ent.on_rightclick then
+                if not dry then
+                    local new_stack = ent.on_rightclick(ent, user)
+                    if new_stack == nil then
+                        new_stack = user:get_wielded_item()
+                    end
+                    itemstack = new_stack
+                end
+                return itemstack
+            end
+        elseif pt.type == "node" then
+            local def = minetest.registered_nodes[minetest.get_node(pt.under).name]
+            if def.on_rightclick then
+                if not dry then
+                    local node = minetest.get_node(pt.under)
+                    itemstack = def.on_rightclick(pt.under, node, user, itemstack, pt) or itemstack
+                end
+                return itemstack
+            end
+        end
     end
-    if (not pointed_thing) or pointed_thing.type ~= "node" then return false end
-    local def = minetest.registered_nodes[minetest.get_node(pointed_thing.under).name]
-    local on_rightclick = def and def.on_rightclick
-    if on_rightclick == nil then
-        return false
-    end
-    local node = minetest.get_node(pointed_thing.under)
-
-    if not dry then
-        itemstack = on_rightclick(pointed_thing.under, node, user, itemstack, pointed_thing) or itemstack
-    end
-
-    return itemstack
+    return nil
 end

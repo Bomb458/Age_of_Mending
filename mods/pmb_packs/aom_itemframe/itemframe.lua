@@ -173,6 +173,7 @@ aom_itemframe.entity = {
         local retstack = aom_itemframe.set_item(self, stack, clicker)
         if retstack and retstack:equals(stack) then return end
         player:set_wielded_item(retstack)
+        return retstack -- just better code practice
     end,
     on_activate = function(self, staticdata, dtime_s)
         local data = minetest.deserialize(staticdata)

@@ -13,10 +13,11 @@ local function on_load(itemstack, user)
 end
 
 local function use_musket(itemstack, user, pointed_thing)
-    if not pmb_muskets.on_fire(itemstack, user, pointed_thing) then
-        return itemstack
-    end
     if not user:is_player() then return itemstack end
+    local ret = pmb_util.try_rightclick(itemstack, user, pointed_thing, false)
+    if ret then
+        return ret
+    end
 
     pmb_muskets.start_reload(user)
 

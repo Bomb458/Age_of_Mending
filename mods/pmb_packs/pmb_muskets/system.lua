@@ -4,27 +4,6 @@ function pmb_muskets.get_eyepos(player)
     return eyepos
 end
 
-function pmb_muskets.on_fire(itemstack, user, pointed_thing)
-    local ct = player_info and player_info.get(user)
-    if not ct then return end
-    local pos = user:get_pos()
-    pos = pmb_muskets.get_eyepos(user)
-
-    if (not pointed_thing) or pointed_thing.type ~= "node" then
-        local ray = minetest.raycast(pos, vector.add(pos, vector.multiply(user:get_look_dir(), 4)), false, false)
-        pointed_thing = ray:next()
-    end
-    if (not pointed_thing) or pointed_thing.type ~= "node" then return true end
-    local def = minetest.registered_nodes[minetest.get_node(pointed_thing.under).name]
-    local on_rightclick = def and def.on_rightclick
-    if not on_rightclick then
-        return true
-    end
-    local node = minetest.get_node(pointed_thing.under)
-    on_rightclick(pointed_thing.under, node, user, itemstack, pointed_thing)
-    return false
-end
-
 function pmb_muskets.do_particles(pos, n)
     local va = 0.2
     local vv = 3
