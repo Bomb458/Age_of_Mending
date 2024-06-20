@@ -16,7 +16,6 @@ function aom_itemframe.try_give_item(self, stack, user)
         stack = user:get_inventory():add_item("main", stack)
     end
     if stack:get_count() > 0 then
-        minetest.log("stack is ".. stack:to_string())
         local pos = self.object:get_pos()
         pos = pos + (vector.new(0, 0, 1):rotate(self.object:get_rotation()) * -0.3)
         minetest.add_item(pos, stack)
@@ -39,7 +38,6 @@ end
 -- drop item, or if no item then drop the frame
 function aom_itemframe.drop_item(self, user)
     -- if there's no item, dig the itemframe instead
-    minetest.log(dump(self._itemstring))
     if not self._itemstring then aom_itemframe.dig_itemframe(self) end
     local stack = ItemStack(self._itemstring)
     aom_itemframe.try_give_item(self, stack, user)
