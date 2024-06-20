@@ -12,6 +12,10 @@ minetest.register_craftitem("aom_itemframe:frame", {
     -- wield_scale = {x=1, y=1, z=1},
     groups = { furniture = 1 },
     on_place = function(itemstack, player, pointed_thing)
+        local ret = pmb_util.try_rightclick(itemstack, player, pointed_thing, false)
+        if ret then
+            return ret
+        end
         return aom_itemframe.new_itemframe(itemstack, player, pointed_thing)
     end,
 })
