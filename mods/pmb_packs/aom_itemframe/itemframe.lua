@@ -69,6 +69,12 @@ function aom_itemframe.set_item(self, itemstack, user)
     if self._itemstring then return itemstack end
     itemstack = ItemStack(itemstack)
     local frame_stack = ItemStack(itemstack)
+
+    local iname = frame_stack:get_name()
+    if minetest.get_item_group(iname, "not_in_creative_inventory") > 0 then return itemstack end
+    if minetest.get_item_group(iname, "disallow_itemframe") > 0 then return itemstack end
+    if iname == "" then return itemstack end
+
     if minetest.is_creative_enabled(user:get_player_name()) then
         frame_stack = itemstack:peek_item(1)
     else
