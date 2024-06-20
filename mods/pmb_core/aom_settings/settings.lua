@@ -92,7 +92,7 @@ local function sanitise_value(value, val_type)
 end
 
 local function try_set_server_setting(player, settingname, value)
-    if not minetest.check_player_privs(player, "server") then return end
+    if player and not minetest.check_player_privs(player, "server") then return end
     local setting = aom_settings.registered_settings[settingname]
     if value ~= nil then
         value = sanitise_value(value, setting.type)

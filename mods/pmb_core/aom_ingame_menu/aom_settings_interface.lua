@@ -175,7 +175,7 @@ function aom_igm.handle_settings_page_action(player, pagename, fields)
         local setting = aom_settings.registered_settings[action[2]]
         if (setting ~= nil) and (value ~= "") then
             if action[1] == "reset" then
-                aom_settings.set_setting(player, action[2], nil)
+                aom_settings.set_setting(player or "nil", action[2], nil)
                 aom_igm.show_page(player, pagename)
                 minetest.sound_play("aom_igm_click", {
                     gain = 1 * aom_settings.get_setting(player, "sound_menu_volume"),
@@ -185,7 +185,7 @@ function aom_igm.handle_settings_page_action(player, pagename, fields)
             elseif key == fields.key_enter_field then
                 aom_igm.do_sound_click(player, "aom_igm_click")
                 pi.last_setting_set = key
-                aom_settings.set_setting(player, action[2], value)
+                aom_settings.set_setting(player or "nil", action[2], value)
             end
         end
     until true end
