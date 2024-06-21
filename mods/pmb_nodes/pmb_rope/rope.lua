@@ -165,7 +165,7 @@ minetest.register_node("pmb_rope:rope_anchor", {
     end,
     _on_node_update = function(pos, cause, user, count, payload)
         if pmb_util.has_to_side(pos, "solid") == 0
-        or minetest.get_node(vector.offset(pos, 0, -1, 0)).name ~= "pmb_rope:rope" then
+        or (minetest.get_item_group(minetest.get_node(vector.offset(pos, 0, -1, 0)).name, "rope") <= 0) then
             minetest.set_node(pos, {name="air"})
             return true
         else
