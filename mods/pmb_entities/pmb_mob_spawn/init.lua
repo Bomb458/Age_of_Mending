@@ -19,6 +19,7 @@ pmb_mob_spawn.enabled = minetest.settings:get_bool("pmb_mob_spawning", true)
 local has_aom_settings = (minetest.get_modpath("aom_settings") ~= nil)
 if has_aom_settings then
     aom_settings.register_setting("gameplay_mob_spawning", true, "Mob spawning", "server")
+    pmb_mob_spawn.enabled = aom_settings.get_setting(nil, "gameplay_mob_spawning", true)
     aom_settings.register_on_change_setting("gameplay_mob_spawning", function(player, settingname, new_value, old_value)
         pmb_mob_spawn.enabled = new_value
     end)
