@@ -9,5 +9,6 @@ dofile(mod_path .. "/torch.lua")
 dofile(mod_path .. "/lantern.lua")
 
 if minetest.get_modpath("aom_settings") then
-    aom_settings.register_setting("performance_torch_particles", 2, "Torch particle count", "server")
+    aom_settings.register_setting("performance_torch_particles", 10, "Torch particle count", "server")
+    aom_settings.register_setting("performance_torch_particles_max", 10, "Torch max particle spawners", "server")
 end

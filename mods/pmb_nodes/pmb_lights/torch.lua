@@ -8,20 +8,36 @@ local tiles = {{name = "pmb_lights_torch.png",
     animation = {type="vertical_frames", aspect_w = 14, aspect_h = 10, length = 2.0}
 }}
 
-local timer_max = 2
+local timer_max = 8
+
+local spawners_this_iteration = 0
+local t = 0
+minetest.register_globalstep(function(dtime)
+    if t > 0 then t = t - dtime; return
+    else t = t + 2 end
+    spawners_this_iteration = 0
+end)
 
 local has_aom_settings = minetest.get_modpath("aom_settings") ~= nil
 
 local function particles(pos)
     local particles_amount = 10
+    local max_spawners_allowed = 20
     if has_aom_settings then
         particles_amount = aom_settings.get_setting(nil, "performance_torch_particles", 10)
+        max_spawners_allowed = aom_settings.get_setting(nil, "performance_torch_particles_max", 20)
     end
     if particles_amount <= 0 then return end
+
+    if spawners_this_iteration > max_spawners_allowed then return end
+    spawners_this_iteration = spawners_this_iteration + 1
+
     local node = minetest.get_node(pos)
     local dir = minetest.facedir_to_dir(node.param2)
     pos = pos + (dir * 0.1)
-    minetest.add_particlespawner({
+
+    local meta = minetest.get_meta(pos)
+    local id = minetest.add_particlespawner({
         amount = particles_amount,
         time = timer_max,
         collisiondetection = true,
@@ -54,7 +70,8 @@ local function particles(pos)
         minsize = 1,
         maxsize = 5,
     })
-    minetest.add_particlespawner({
+    meta:set_string("particleid", id)
+    id = minetest.add_particlespawner({
         amount = particles_amount,
         time = timer_max,
         collisiondetection = true,
@@ -82,6 +99,15 @@ local function particles(pos)
         minsize = 0.2,
         maxsize = 0.7,
     })
+    meta:set_string("particleid2", id)
+end
+
+local function try_delete_particles(pos)
+    local meta = minetest.get_meta(pos)
+    local id = tonumber(meta:get_string("particleid"))
+    if id then minetest.delete_particlespawner(id) end
+    id = tonumber(meta:get_string("particleid2"))
+    if id then minetest.delete_particlespawner(id) end
 end
 
 minetest.register_node("pmb_lights:torch", {
@@ -113,10 +139,12 @@ minetest.register_node("pmb_lights:torch", {
         local nt = minetest.get_node_timer(pos)
         nt:start(timer_max)
     end,
+    on_destruct = try_delete_particles,
     on_timer = function(pos, elapsed)
         particles(pos)
         local nt = minetest.get_node_timer(pos)
         nt:start(timer_max)
+        nt:set(timer_max + 1, math.random())
     end,
     _on_node_update = pmb_lights.on_node_update,
     _wall = "pmb_lights:torch_wall",
