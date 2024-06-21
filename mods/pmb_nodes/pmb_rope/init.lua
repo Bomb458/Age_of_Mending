@@ -6,3 +6,4 @@ pmb_rope = {}
 
 dofile(mod_path .. DIR_DELIM .. "rope.lua")
 dofile(mod_path .. DIR_DELIM .. "rope_coil.lua")
+dofile(mod_path .. DIR_DELIM .. "chain.lua")

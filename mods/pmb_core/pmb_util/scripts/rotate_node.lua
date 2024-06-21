@@ -25,6 +25,12 @@ function pmb_util.get_face_dir_vector(v)
     return v
 end
 
+local function get_node_info(pos)
+    local node = minetest.get_node_or_nil(pos)
+    if not node then return end
+    return node, minetest.registered_nodes[node.name]
+end
+
 -- places the node so that the base of the node is attached to the face of the node you're pointing at
 function pmb_util.rotate_and_place(itemstack, placer, pointed_thing)
     local stack = minetest.rotate_and_place(ItemStack(itemstack), placer, pointed_thing, nil, {})
@@ -34,38 +40,33 @@ function pmb_util.rotate_and_place(itemstack, placer, pointed_thing)
     return stack
 end
 
-function pmb_util.rotate_and_place_against(position, placer, itemstack, pointed_thing, flags)
+function pmb_util.rotate_and_place_against(itemstack, placer, pointed_thing, flags)
     if not placer then return itemstack end
     local ret = pmb_util.try_rightclick(itemstack, placer, nil, true)
     if ret then
-        return ret
+        return ret, nil
     end
     -- make sure you don't index nil
     if flags == nil then flags = {} end
-    flags.offset = flags.offset or 0
-    flags.force_offset = flags.force_offset or 0
 
-    -- get the name of the ndoe
-    local node = minetest.get_node(position)
-    local wield_name = node.name
+    -- get the name of the node
+    local wield_name = itemstack:get_name()
 
     local facedir = 0
 
     -- copy the node you're placing it to if the flag is set
-    local place_node = minetest.get_node_or_nil(pointed_thing.under)
+    local place_node = minetest.get_node(pointed_thing.under)
     if flags.copy_same_node and place_node and place_node.name == wield_name then
         facedir = place_node.param2
     else
         local dir = vector.subtract(pointed_thing.under, pointed_thing.above)
         facedir = minetest.dir_to_facedir(dir, true)
-
-        -- minetest.item_place_node(itemstack, placer, pointed_thing, facedir)
-        node.param2 = facedir
-        minetest.set_node(position, node)
     end
 
+    local retpos
+    itemstack, retpos = minetest.item_place_node(itemstack, placer, pointed_thing, facedir)
 
-    return itemstack
+    return itemstack, retpos
 end
 
 local function get_eyepos(player)

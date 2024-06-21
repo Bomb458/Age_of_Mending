@@ -61,10 +61,13 @@ function pmb_util.only_place_above_buildable_to(itemstack, placer, pointed_thing
     return itemstack
 end
 
-function pmb_util.has_pointable_node_at(pos)
+function pmb_util.has_pointable_node_at(pos, group)
     local ray = minetest.raycast(pos, pos, false, false)
     for pointed_thing in ray do
         if pointed_thing.type == "node" then
+            if group then
+                return minetest.get_item_group(minetest.get_node(pos).name, group) > 0
+            end
             return true
         end
     end

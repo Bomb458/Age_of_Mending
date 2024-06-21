@@ -6,6 +6,7 @@ local S = minetest.get_translator(mod_name)
 -- make sure the rope isn"t floating
 function pmb_rope.rope_update(pos, cause, user, count, payload)
     local node = minetest.get_node(pos)
+    local ndef = minetest.registered_nodes[node.name]
     local above_pos = vector.offset(pos, 0, 1, 0)
     local above = minetest.get_node(above_pos)
     local below_node = minetest.get_node(vector.offset(pos, 0, -1, 0))
@@ -24,7 +25,7 @@ function pmb_rope.rope_update(pos, cause, user, count, payload)
         elseif pmb_util.has_to_side(pos, "solid") ~= 0
         and minetest.get_item_group(below_node.name, "rope") ~= 0 then
             minetest.dig_node(pos)
-            minetest.set_node(pos, {name="pmb_rope:rope_anchor"})
+            minetest.set_node(pos, {name=(ndef._rope_anchor or "pmb_rope:rope_anchor")})
         else
             minetest.dig_node(pos)
         end
@@ -51,6 +52,10 @@ end
 
 
 function pmb_rope.rope_place(itemstack, placer, pointed_thing)
+    local ret = pmb_util.try_rightclick(itemstack, placer, nil, false)
+    if ret then
+        return ret, nil
+    end
     local node = minetest.get_node(pointed_thing.under)
 
     -- try to place more rope on the existing rope
@@ -70,8 +75,9 @@ function pmb_rope.rope_place(itemstack, placer, pointed_thing)
         elseif pmb_util.has_to_side(pointed_thing.above, "solid") > 0
         and (minetest.registered_nodes[below_node.name] or {}).buildable_to
         and (minetest.registered_nodes[place_node.name] or {}).buildable_to then
-            minetest.set_node(pointed_thing.above, {name="pmb_rope:rope_anchor"})
-            minetest.set_node(below_pos, {name="pmb_rope:rope"})
+            local ndef = minetest.registered_nodes[itemstack:get_name()]
+            minetest.set_node(pointed_thing.above, {name=(ndef._rope_anchor or "pmb_rope:rope_anchor")})
+            minetest.set_node(below_pos, {name=itemstack:get_name()})
             itemstack:take_item()
             return itemstack
         elseif above and (pmb_util.has_to_side(above_pos, "solid") == 0 and minetest.get_item_group(above.name, "rope") == 0

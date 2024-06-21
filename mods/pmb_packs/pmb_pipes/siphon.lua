@@ -121,9 +121,7 @@ minetest.register_node('pmb_pipes:siphon', {
     connects_to = { "group:pipe", "group:storage", "group:chest", "group:cooker" },
     collision_box = pipe_box1,
     selection_box = pipe_box1,
-    after_place_node = function(pos, placer, itemstack, pointed_thing)
-        pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing)
-    end,
+    on_place = pmb_util.rotate_and_place_against,
     on_timer = function(pos, elapsed)
         local metavec = pmb_pipes.get_dir_of_node(pos)
         local to_pos = vector.add(pos, metavec)

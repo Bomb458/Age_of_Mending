@@ -65,9 +65,7 @@ minetest.register_node('pmb_pipes:distributor', {
     sunlight_propagates = true,
     paramtype2 = "facedir",
     connects_to = { "group:pipe", "group:storage", "group:chest", "group:cooker" },
-    after_place_node = function(pos, placer, itemstack, pointed_thing)
-        pmb_util.rotate_and_place_against(pos, placer, itemstack, pointed_thing)
-    end,
+    on_place = pmb_util.rotate_and_place_against,
     on_timer = function(pos, elapsed)
         local from_pos = pmb_pipes.get_dir_of_node(pos)
         from_pos = vector.subtract(pos, from_pos)
