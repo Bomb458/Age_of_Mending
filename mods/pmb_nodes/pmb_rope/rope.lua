@@ -52,7 +52,7 @@ end
 
 
 function pmb_rope.rope_place(itemstack, placer, pointed_thing)
-    local ret = pmb_util.try_rightclick(itemstack, placer, nil, false)
+    local ret = pmb_util.try_rightclick(itemstack, placer, pointed_thing, false)
     if ret then
         return ret, nil
     end

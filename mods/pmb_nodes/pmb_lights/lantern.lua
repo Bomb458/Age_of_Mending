@@ -41,13 +41,13 @@ for i, def in ipairs({
         groups = { dig_immediate = 3, deco_block = 1, furniture = 1, lantern = 1, },
         sounds = pmb_sounds.default_wood(),
         on_place = function(itemstack, placer, pointed_thing)
+            local ret = pmb_util.try_rightclick(itemstack, placer, pointed_thing, false)
+            if ret then
+                return ret, nil
+            end
             if pointed_thing and (not pmb_lights.has_floor(pointed_thing.above)) and (not pmb_lights.has_ceiling(pointed_thing.above)) then
                 return itemstack
             else
-                local ret = pmb_util.try_rightclick(itemstack, placer, nil, false)
-                if ret then
-                    return ret, nil
-                end
                 return minetest.item_place_node(itemstack, placer, pointed_thing)
             end
         end,
