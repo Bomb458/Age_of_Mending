@@ -42,6 +42,29 @@ end
 pmb_util.register_all_shapes("pmb_stone:stone_brick_fine")
 
 
+minetest.register_node('pmb_stone:stone_brick_ruin', {
+    description = S("Ruined Stone Brick"),
+    groups = { full_solid = 1, item_stone_brick_ruin = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    tiles = {
+        {
+            name="pmb_stone_brick_ruin.png", align_style="world", scale=4
+        }
+    },
+    sounds = pmb_sounds.default_stone(),
+})
+if true then
+    local g = "pmb_stone:stone_brick"
+    minetest.register_craft({
+        output = "pmb_stone:stone_brick_ruin 4",
+        recipe = {
+        {g, g},
+        {g, g},
+        },
+    })
+end
+pmb_util.register_all_shapes("pmb_stone:stone_brick_ruin")
+
+
 minetest.register_node('pmb_stone:stone_brick_pillar', {
     description = S("Stone Brick Pillar"),
     groups = { full_solid = 1, item_stone_brick_pillar = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
