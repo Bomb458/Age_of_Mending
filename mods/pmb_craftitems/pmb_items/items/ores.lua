@@ -67,10 +67,11 @@ minetest.register_craftitem("pmb_items:coal", {
 
 
 
-minetest.register_craftitem("pmb_items:gold", {
+minetest.register_craftitem("pmb_items:gold_nugget", {
 	description = S("Some gold"),
 	inventory_image = "pmb_gold_nugget.png",
 	groups = { item_gold_nugget = 1, craftitem = 1, gold = 1 },
 })
+minetest.register_alias("pmb_items:gold", "pmb_items:gold_nugget")
 
 

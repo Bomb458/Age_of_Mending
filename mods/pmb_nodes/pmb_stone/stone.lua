@@ -270,7 +270,7 @@ pmb_stone.register_ore_type("gold", {
         max_items = 1,
         items = {
             {
-                items = {"pmb_items:gold"},
+                items = {"pmb_items:gold_nugget"},
             },
         },
     },
