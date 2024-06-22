@@ -438,8 +438,6 @@ function pmb_entity_api.set_my_animation(self, animation_name, overrides, from_b
 
     if not overrides then overrides = {} end
 
-    if not self._animation then self._animation = "idle" end
-
     -- don't allow or only allow some animations
     if from_blacklist and from_blacklist[self._animation] then return false end
     -- stop if the animation isn't defined
