@@ -19,6 +19,11 @@ local function switch_lantern(pos)
     local ret = lantern_nodes[node.name]
     if ret then node.name = ret end
     minetest.swap_node(pos, node)
+    minetest.sound_play("aom_explosives_lighter", {
+        gain = 0.5,
+        pos = pos,
+        max_hear_distance = 7,
+    })
 end
 
 for i, def in ipairs({
