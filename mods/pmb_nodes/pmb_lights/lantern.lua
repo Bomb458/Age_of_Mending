@@ -27,7 +27,7 @@ local function switch_lantern(pos)
 end
 
 for i, def in ipairs({
-    {name="lantern", light=12},
+    {name="lantern", light=14},
     {name="lantern_off", light=6}}) do
 
     local name = def.name
