@@ -2,11 +2,16 @@ local mod_name = minetest.get_current_modname()
 local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
-minetest.register_tool("pmb_combat:test_sword", {
+pmb_combat.defaults = {}
+
+local function debug(text)
+    -- minetest.log(text)
+end
+
+pmb_combat.defaults.sword = {
     description = S("Test Sword"),
     _tt_color = "#fea",
     inventory_image = "pmb_combat_test_sword.png",
-    range = 0,
 
     _pmb_combat_get_attack = function(itemstack)
         return {
@@ -19,8 +24,7 @@ minetest.register_tool("pmb_combat:test_sword", {
         }
     end,
     _on_attack_sent = function(stack, player, atk)
-        atk.multiplier.cut = (atk.multiplier.cut or 1) * 1.2
-        minetest.log("sword used, sent attack and added mults")
+        debug("sword used, sent attack and added mults")
         minetest.sound_play(("pmb_combat_metal_hit"), {
             gain = 0.3,
             object = player,
@@ -28,16 +32,20 @@ minetest.register_tool("pmb_combat:test_sword", {
         })
         return atk
     end,
+    _can_block_attack = function(stack, player, atk)
+        return nil -- prevent blocking multiple
+    end,
     _on_block_attack = function(stack, player, atk)
+        debug("blocked an attack")
         minetest.sound_play(("pmb_combat_metal_hit"), {
-            gain = 0.3,
+            gain = 0.7,
             object = player,
             max_hear_distance = 30,
         })
     end,
     _on_sent_attack_blocked = function(stack, player, atk)
         minetest.sound_play(("pmb_combat_metal_hit"), {
-            gain = 0.3,
+            gain = 0.7,
             object = player,
             max_hear_distance = 30,
         })
@@ -47,14 +55,15 @@ minetest.register_tool("pmb_combat:test_sword", {
 
         local mode = pmb_combat.cooldown.get_mode(itemstack)
         if mode == "" then
-            pmb_combat.attack.declare_blocking(user, 10, function() minetest.log("BLOCKED") return true end)
-            minetest.log("blocking start")
+            local duration = itemstack:get_definition()._pmb_combat_block_duration or 1
+            pmb_combat.attack.declare_blocking(user, duration, function() return nil end)
+            debug("blocking start")
             minetest.sound_play(("pmb_combat_block_start"), {
                 gain = 0.3,
                 object = user,
                 max_hear_distance = 10,
             })
-            return pmb_combat.cooldown.custom_start(itemstack, user, 1, "block")
+            return pmb_combat.cooldown.custom_start(itemstack, user, duration, "block")
         end
     end,
     on_step = function(itemstack, player, dtime)
@@ -63,8 +72,9 @@ minetest.register_tool("pmb_combat:test_sword", {
 
         if (ctrl and not ctrl.dig) then
             if mode == "complete" then
-                minetest.log("on sword swing")
-                itemstack = pmb_combat.attack.blindly_attack_with_raycast(itemstack, player, 5, nil, nil) or itemstack
+                debug("on sword swing")
+                local range = itemstack:get_definition()._pmb_combat_attack_range or 4
+                itemstack = pmb_combat.attack.blindly_attack_with_raycast(itemstack, player, range, nil, nil) or itemstack
                 minetest.sound_play(("pmb_whap"), {
                     gain = 0.9,
                     object = player,
@@ -103,32 +113,25 @@ minetest.register_tool("pmb_combat:test_sword", {
     end,
 
     _on_custom_cooldown_complete = function(itemstack, player)
-        minetest.log("custom cooldown complete.")
+        debug("custom cooldown complete.")
     end,
 
     _windup = 0.2,
-    _cooldown = 0.0,
+    -- _cooldown = 0.0,
 
     tool_capabilities = {
         full_punch_interval = 1,
     },
     groups = { combat = 1, sword = 1 },
-})
+}
 
+minetest.register_tool("pmb_combat:test_sword", pmb_combat.defaults.sword)
 
-minetest.register_tool("pmb_combat:test_pants", {
-    description = S("Pants"),
-    inventory_image = "pmb_combat_test_pants.png",
-    _tt_color = 4,
-
-    _on_attack_received = function(stack, victim, atk)
-        atk.multiplier.cut = (atk.multiplier.cut or 1) * 0.5
-        minetest.log("armor used, received attack")
-    end,
-    on_step = function(itemstack, player, dtime)
-    end,
-    groups = { combat = 1, armor_legs = 1 },
-})
-
-
-
+function pmb_combat.register_swordlike(name, def)
+    for k, v in pairs(pmb_combat.defaults.sword) do
+        if def[k] == nil then
+            def[k] = v
+        end
+    end
+    minetest.register_tool(name, def)
+end

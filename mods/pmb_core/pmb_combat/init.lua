@@ -10,5 +10,7 @@ dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "cooldown.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "telegraph.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "explosions.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "attack.lua")
+dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "item_register.lua")
 
-dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "test_items.lua")
+-- items
+dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "melee_weapons.lua")

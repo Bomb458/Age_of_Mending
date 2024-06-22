@@ -50,7 +50,15 @@ end
 function pmb_combat.attack.declare_blocking(player, time, callback)
     local pi = pl[player]
     pi.blocking = time
-    pi.block_callback = callback
+    if callback then
+        pi.block_callback = callback
+    else
+        local stack = player:get_wielded_item()
+        local idef = stack and stack:get_definition()
+        if idef and idef._can_block_attack then
+            pi.block_callback = idef._can_block_attack
+        end
+    end
 end
 
 
@@ -212,11 +220,17 @@ function pmb_combat.attack.send_attack(itemstack, attacker, victim, flags)
 
     local is_blocked = pmb_combat.attack.is_blocking(victim, atk)
     if is_blocked then
-        local idef = itemstack and itemstack:get_definition()
+        local idef = itemstack and minetest.registered_items[itemstack:get_name()]
         if idef and idef._on_block_attack then
             itemstack = idef._on_block_attack(ItemStack(itemstack), victim, atk) or itemstack
         elseif v_ent and v_ent._on_block_attack then
             itemstack = v_ent._on_block_attack(ItemStack(itemstack), victim, atk) or itemstack
+        elseif minetest.is_player(victim) then
+            local wstack = victim:get_wielded_item()
+            local wdef = wstack and wstack:get_definition()
+            if wdef and wdef._on_block_attack then
+                itemstack = wdef._on_block_attack(wstack, victim, atk) or itemstack
+            end
         end
 
         if a_ent and a_ent._on_attack_blocked then
