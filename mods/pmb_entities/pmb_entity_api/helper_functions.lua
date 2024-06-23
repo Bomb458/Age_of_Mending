@@ -507,6 +507,12 @@ function pmb_entity_api.test_fall_damage(self, dtime, return_only)
     end
 end
 
+local has_aom_fluidapi = (minetest.get_modpath("aom_fluidapi") ~= nil)
+function pmb_entity_api.push_by_liquid(self, dtime, amount)
+    if not has_aom_fluidapi then return end
+    aom_fluidapi.push_by_liquid(self.object, dtime, amount)
+end
+
 function pmb_entity_api.get_current_animation_length(self)
     return ((self._animations[self._animation] or {}).speed or 24)
 end

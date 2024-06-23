@@ -363,6 +363,9 @@ function pmb_entity_api.on_step(self, dtime, moveresult)
     elseif self._pmb_jump_cooldown > 0 then
         self._pmb_jump_cooldown = self._pmb_jump_cooldown - 1
     end
+    if not self._pmb_no_liquid_flow then
+        pmb_entity_api.push_by_liquid(self, dtime, 2)
+    end
     pmb_entity_api.check_has_valid_target(self)
 end
 
