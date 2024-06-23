@@ -152,6 +152,6 @@ minetest.register_on_mods_loaded(function()
     if minetest.get_modpath("aom_settings") then
         local disabled = (minetest.settings:get_bool("pmb_node_drops") ~= nil) and " \\[unavailable\\]"
         aom_settings.register_setting("gameplay_node_drop", true, "Nodes drop items in world"..(disabled or ""))
-        aom_settings.register_setting("gameplay_force_node_drop", true, "Force nodes to drop items in world", "server")
+        aom_settings.register_setting("gameplay_force_node_drop", false, "Force nodes to drop items in world", "server")
     end
 end)
