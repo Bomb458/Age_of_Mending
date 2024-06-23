@@ -196,6 +196,19 @@ function pmb_entity_api.find_roam_target(self, distance)
     pmb_entity_api.get_path(self)
 end
 
+function pmb_entity_api.find_encircle(self, target, angle, dist)
+    if not target then return nil end
+    local p = self.object:get_pos()
+    local tp = target:get_pos()
+    local yaw = minetest.dir_to_yaw(vector.direction(tp, p))
+    yaw = yaw + angle
+    local dir = minetest.yaw_to_dir(yaw)
+    local targetpos = pmb_entity_api.find_ground_at(tp + dir * dist)
+    if not targetpos then return nil end
+    self._pmb_to_pos = targetpos
+    pmb_entity_api.get_path(self)
+end
+
 function pmb_entity_api.safe_get_pos(self)
     if not self then return end
     if minetest.is_player(self) then return self:get_pos() end
@@ -374,6 +387,7 @@ function pmb_entity_api.get_and_follow_target(self, velocity_factor, flags)
         end
     end
 
+    if flags.no_do_path then return end
     pmb_entity_api.follow_target(self)
 end
 

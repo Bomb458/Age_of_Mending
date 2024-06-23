@@ -360,7 +360,6 @@ if minetest.get_modpath("pmb_gamemodes") then
         if totags.persistent_statuseffects then
             new = minetest.deserialize(meta:get_string("pmbsfx_gm_"..to))
         elseif totags.replace_statuseffects then
-            minetest.log("nil")
             new = {}
         end
 
