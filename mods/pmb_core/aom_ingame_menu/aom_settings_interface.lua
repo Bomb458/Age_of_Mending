@@ -105,6 +105,9 @@ function aom_settings.get_settings_page(fs, player, pagename, settingsmenuname)
             local settingname = def.name
             local desc = (technical_names and settingname) or def.desc or settingname
             local currentval = aom_settings.get_setting(player, settingname)
+            if type(currentval) == "string" then
+                currentval = minetest.formspec_escape(currentval)
+            end
             -- table.insert(fs, "")
             -- color based on type
             local col = type_colors[def.type] or "#ddd"
