@@ -410,6 +410,27 @@ function pmb_entity_api.punch_in_radius(self, interval, radius, flag)
     end
 end
 
+-- similates collisions
+function pmb_entity_api.push_objects_in_radius(self, dtime, radius)
+    local pos = self.object:get_pos()
+    for i, object in pairs(minetest.get_objects_inside_radius(pos, radius)) do repeat
+        local tp = object:get_pos()
+        if not tp then break end
+        local dir = vector.direction(pos, tp)
+        local is_live_player = minetest.is_player(object)
+        if is_live_player and (object:get_meta():get_string("dead") == "true") then
+            break
+        end
+
+        if is_live_player then
+            object:add_velocity(dir * (dtime * 20))
+        else
+            object:add_velocity(dir * (dtime))
+        end
+        self.object:add_velocity(dir * (-dtime))
+    until true end
+end
+
 -- tells if has line of sight to some object, incl assumed eye height
 function pmb_entity_api.has_los_to_object(self, object, force)
 
