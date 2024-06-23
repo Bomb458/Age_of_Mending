@@ -262,10 +262,16 @@ function pmb_combat.attack.send_attack(itemstack, attacker, victim, flags)
             }, dir)
         end
     else
-        victim:set_hp(math.max(hp - maxdmg, 1), "combat")
+        if v_ent._on_damage_received then
+            maxdmg = v_ent._on_damage_received(v_ent, a_ent, maxdmg) or maxdmg
+        end
+        if maxdmg > 0 then
+            victim:set_hp(math.max(hp - maxdmg, 1), "combat")
+        end
     end
 
-    dir.y = 0.6
+    dir.y = 0.2
+    dir = vector.normalize(dir)
     victim:add_velocity(vector.multiply(dir, atk.knockback_mult))
 end
 
