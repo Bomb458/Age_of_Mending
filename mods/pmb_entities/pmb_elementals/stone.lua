@@ -7,6 +7,19 @@ function pmb_elemental.stone.do_sound(self, name, gain)
     })
 end
 
+function pmb_elemental.send_attack(self, target, base_damage)
+    if minetest.get_modpath("pmb_combat") then
+        pmb_combat.attack.send_attack(nil, self.object, target, {attack={
+            base_damage = base_damage
+        }})
+    else
+        target:punch(self.object, 1.0, {
+            full_punch_interval = 1.0,
+            damage_groups = base_damage
+        }, nil)
+    end
+end
+
 minetest.register_entity("pmb_elementals:stone", {
     initial_properties = {
         visual = "mesh",
@@ -116,12 +129,9 @@ minetest.register_entity("pmb_elementals:stone", {
                     self._pmb_substate = nil
                     local dist = pmb_entity_api.get_target_dist(self)
                     if dist and dist < 4 then
-                        self._pmb_target:punch(self.object, 1.0, {
-                            full_punch_interval = 1.0,
-                            damage_groups = {
-                                blunt=4,
-                            }
-                        }, nil)
+                        pmb_elemental.send_attack(self, self._pmb_target, {
+                            blunt=4,
+                        })
                         self._pmb_since_attack = 0
                         pmb_elemental.stone.do_sound(self, "hurt_1")
                     end
@@ -254,12 +264,9 @@ minetest.register_entity("pmb_elementals:stone", {
                 and self._pmb_target and self._pmb_substate == "charge" then
                     local dist = pmb_entity_api.get_target_dist(self)
                     if dist and dist < 2.5 then
-                        self._pmb_target:punch(self.object, 1.0, {
-                            full_punch_interval = 1.0,
-                            damage_groups = {
-                                blunt=4,
-                            }
-                        }, nil)
+                        pmb_elemental.send_attack(self, self._pmb_target, {
+                            blunt=4,
+                        })
                         self._pmb_since_attack = 0
                     end
                 end
@@ -303,19 +310,16 @@ minetest.register_entity("pmb_elementals:stone", {
                 pmb_entity_api.decelerate(self, 0.96)
 
                 if self._pmb_substate == "windup"
-                and self._pmb_smash_time > (1 / pmb_entity_api.get_current_animation_length(self)) * 17 then
+                and self._pmb_smash_time > 18 * (1 / pmb_entity_api.get_current_animation_length(self)) then
                     pmb_elemental.stone.do_sound(self, "smash")
                     pmb_elemental.stone.do_sound(self, "windup")
                     local hitpos = vector.add(self.object:get_pos(), vector.multiply(minetest.yaw_to_dir(self.object:get_yaw()), 3))
                     pmb_elemental.smash_smoke_puff(hitpos, 30, 1)
                     local dist = pmb_entity_api.get_target_dist(self)
                     if dist and dist < 5 then
-                        self._pmb_target:punch(self.object, 1.0, {
-                            full_punch_interval = 1.0,
-                            damage_groups = {
-                                blunt=2,
-                            }
-                        }, nil)
+                        pmb_elemental.send_attack(self, self._pmb_target, {
+                            blunt=3,
+                        })
                     end
                     self._pmb_substate = nil
                 end
@@ -351,11 +355,7 @@ minetest.register_entity("pmb_elementals:stone", {
     },
     on_punch = function(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
         if damage and damage > 0 then
-            if math.random() < 0.5
-            and self._states.defend.fromstates[self._state] == 1 then
-                pmb_entity_api.set_state(self, "defend")
-                return true
-            elseif puncher and (puncher ~= self.object) and (not self._pmb_target) then
+            if puncher and (puncher ~= self.object) and (not self._pmb_target) then
                 self._pmb_target = puncher
                 pmb_entity_api.set_state(self, "follow")
             end
@@ -371,7 +371,7 @@ minetest.register_entity("pmb_elementals:stone", {
     end,
 
     _is_blocking = function(self, atk)
-        if math.random() < 0.8
+        if math.random() < 0.6
         and self._states.defend.fromstates[self._state] == 1 then
             pmb_entity_api.set_state(self, "defend")
             return true
