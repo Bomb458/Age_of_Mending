@@ -41,6 +41,7 @@ local kelar = {
         physical = true,
         collisionbox = {-0.3, -0.5, -0.3, 0.3, 1, 0.3},
         selectionbox = {-0.3, -0.5, -0.3, 0.3, 1, 0.3},
+        collide_with_objects = false,
         pointable = true,
         damage_texture_modifier = "^[colorize:#ff9999:50",
     },
@@ -70,14 +71,6 @@ local kelar = {
         }
     },
 
-    _is_blocking = function(self, atk)
-        if atk and atk.base_damage.projectile then return false end
-        if math.random() < 0.2 then
-            pmb_entity_api.set_state(self, "block")
-            return true
-        end
-    end,
-
     _states = {
         on_step = function(self, dtime, moveresult)
             pmb_entity_api.test_fall_damage(self, dtime, false)
@@ -103,6 +96,7 @@ local kelar = {
             end
 
             if self._state ~= "death" then
+                pmb_entity_api.push_objects_in_radius(self, dtime, 1.0, 2)
                 local in_or_above_water = pmb_entity_api.float_in_liquids(self, dtime * 20, {offset=vector.new(0, 1.2, 0)})
                 if not in_or_above_water then
                     pmb_entity_api.apply_gravity(self, dtime)
