@@ -381,7 +381,6 @@ minetest.register_entity("pmb_elementals:stone", {
     _on_attack_received = function(itemstack, self, atk)
         atk.knockback_mult = (atk.knockback_mult or 1) * 0.1
         atk.multiplier.cut = (atk.multiplier.cut or 1) * 0.1
-        minetest.log(dump(atk))
     end,
 
     _pmb_speed = 4,
