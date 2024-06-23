@@ -270,16 +270,13 @@ function pmb_combat.attack.send_attack(itemstack, attacker, victim, flags)
         end
     end
 
-    dir.y = 0.2
+    dir.y = 0.4
     dir = vector.normalize(dir)
-    victim:add_velocity(vector.multiply(dir, atk.knockback_mult))
+    dir = vector.multiply(dir, atk.knockback_mult)
+    victim:add_velocity(dir)
 end
 
-
-
--- attacker is player or luaentity
-function pmb_combat.attack.blindly_attack_with_raycast(itemstack, attacker, dist, dir, filter, flags)
-    if not attacker then return end
+function pmb_combat.attack.get_victim_with_raycast(itemstack, attacker, dist, dir, filter, flags)
     itemstack = ItemStack(itemstack)
     local pos1
     local attacker_obj
@@ -295,16 +292,18 @@ function pmb_combat.attack.blindly_attack_with_raycast(itemstack, attacker, dist
     local pos2 = pos1 + (dir * dist)
     local ray = minetest.raycast(pos1, pos2, true, false)
 
-    local victim
     for pointed_thing in ray do
         if pointed_thing.ref and (pointed_thing.ref ~= attacker_obj) and ((not filter) or filter(pointed_thing)) then
-            victim = pointed_thing.ref
-            break
+            return pointed_thing.ref
         end
     end
+end
 
+-- attacker is player or luaentity
+function pmb_combat.attack.blindly_attack_with_raycast(itemstack, attacker, dist, dir, filter, flags)
+    if not attacker then return end
+    local victim = pmb_combat.attack.get_victim_with_raycast(itemstack, attacker, dist, dir, filter, flags)
     if not victim then return end
-
     return pmb_combat.attack.send_attack(itemstack, attacker, victim, flags)
 end
 

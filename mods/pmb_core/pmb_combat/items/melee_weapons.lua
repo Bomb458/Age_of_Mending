@@ -77,7 +77,7 @@ pmb_combat.register_swordlike("pmb_combat:iron_spear", {
                 blunt = 3,
             },
             max_base_damage = 8,
-            knockback_mult = 10,
+            knockback_mult = 7,
         }
     end,
     wield_scale = {x=2.5,y=2.5,z=1.5},
@@ -88,7 +88,6 @@ pmb_combat.register_swordlike("pmb_combat:iron_spear", {
         visual_size = {x=0.2, y=0.2, z=0.2},
     },
     _windup = 0.3,
-    -- _cooldown = 0.0,
     groups = { combat = 1, spear = 1 },
 })
 
