@@ -44,7 +44,7 @@ for i, def in ipairs({
         walkable = false,
         drop = "pmb_lights:lantern",
         groups = { dig_immediate = 3, deco_block = 1, furniture = 1, lantern = 1, },
-        sounds = pmb_sounds.default_wood(),
+        sounds = pmb_sounds.default_metal(),
         on_place = function(itemstack, placer, pointed_thing)
             local ret = pmb_util.try_rightclick(itemstack, placer, pointed_thing, false)
             if ret then
@@ -83,7 +83,7 @@ for i, def in ipairs({
         drop = "pmb_lights:lantern",
         walkable = false,
         groups = { dig_immediate = 3, deco_block = 1, furniture = 1, lantern = 1, },
-        sounds = pmb_sounds.default_wood(),
+        sounds = pmb_sounds.default_metal(),
         selection_box = {
             type = "fixed",
             fixed = {-3/16, -8/16, -3/16, 3/16, 0/16, 3/16},

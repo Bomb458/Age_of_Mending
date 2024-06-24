@@ -21,7 +21,7 @@ minetest.register_node("pmb_rope:chain", {
              3/16,  8/16,  3/16,
         }
     },
-    sounds = pmb_sounds.default_stone(),
+    sounds = pmb_sounds.default_metal(),
     climbable = true,
     _on_node_update = function(pos, cause, user, count, payload)
         minetest.after(0.01, pmb_rope.rope_update, pos, cause, user, count, payload)

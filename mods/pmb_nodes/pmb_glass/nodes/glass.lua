@@ -16,7 +16,7 @@ minetest.register_node('pmb_glass:glass', {
     tiles = { {name = "pmb_glass_frame.png",}},
     backface_culling = false,
     use_texture_alpha = "clip",
-    sounds = pmb_sounds.default_stone(),
+    sounds = pmb_sounds.default_glass(),
 })
 if minetest.get_modpath("pmb_cooking") then
     pmb_cooking.register_cooking({

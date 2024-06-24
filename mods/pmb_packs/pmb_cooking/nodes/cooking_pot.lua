@@ -17,7 +17,7 @@ minetest.register_node('pmb_cooking:pot', {
     paramtype2 = "facedir",
     tiles = {"pmb_cooking_pot.png"},
     mesh = "pmb_cooking_pot.b3d",
-    sounds = (pmb_sounds and pmb_sounds.default_stone()) or {},
+    sounds = (pmb_sounds and pmb_sounds.default_metal()) or {},
     collision_box = pot_size,
     selection_box = pot_size,
     _on_node_update = function(pos, cause, user, count)

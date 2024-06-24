@@ -119,7 +119,7 @@ function pmb_wood.register_log(name, tiles)
       full_solid = 1, nature = 1, oddly_breakable_by_hand = 2, choppy = 1, solid = 1,
       suffocates = 2, wood = 1, ["item_"..name.."_log"] = 1, wood_log = 1, flammable = 1, fuel = log_fuel },
     tiles = tiles,
-    sounds = pmb_sounds.default_wood(),
+    sounds = pmb_sounds.default_wood_log(),
     paramtype2 = "facedir",
     on_place = pmb_util.rotate_and_place,
     _on_node_update = test_for_break_me,

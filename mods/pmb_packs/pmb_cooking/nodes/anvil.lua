@@ -17,7 +17,7 @@ minetest.register_node('pmb_cooking:anvil', {
     paramtype2 = "facedir",
     tiles = {"pmb_anvil.png"},
     mesh = "pmb_anvil.b3d",
-    sounds = (pmb_sounds and pmb_sounds.default_stone()) or {},
+    sounds = (pmb_sounds and pmb_sounds.default_metal()) or {},
     collision_box = anvil_size,
     selection_box = anvil_size,
     _on_node_update = function(pos, cause, user, count)

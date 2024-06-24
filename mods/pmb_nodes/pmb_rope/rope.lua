@@ -122,7 +122,7 @@ minetest.register_node("pmb_rope:rope", {
             1/16,  8/16,  1/16,
         }
     },
-    sounds = pmb_sounds.default_snow(),
+    sounds = pmb_sounds.default_fabric(),
     climbable = true,
     _on_node_update = function(pos, cause, user, count, payload)
         minetest.after(0.01, pmb_rope.rope_update, pos, cause, user, count, payload)
@@ -158,7 +158,7 @@ minetest.register_node("pmb_rope:rope_anchor", {
     sunlight_propagates = true,
     paramtype = "light",
     use_texture_alpha = "clip",
-    sounds = pmb_sounds.default_stone(),
+    sounds = pmb_sounds.default_metal(),
     -- climbable = true,
     on_construct = function (pos)
         pmb_util.rotate_to_any_walkable(pos)
