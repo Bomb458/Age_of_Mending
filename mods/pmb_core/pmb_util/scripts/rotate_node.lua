@@ -33,6 +33,11 @@ end
 
 -- places the node so that the base of the node is attached to the face of the node you're pointing at
 function pmb_util.rotate_and_place(itemstack, placer, pointed_thing)
+    if not placer then return itemstack end
+    local ret = pmb_util.try_rightclick(itemstack, placer, nil, false)
+    if ret then
+        return ret, nil
+    end
     local stack = minetest.rotate_and_place(ItemStack(itemstack), placer, pointed_thing, nil, {})
     if placer and placer:is_player() and minetest.is_creative_enabled(placer:get_player_name()) then
         return itemstack
