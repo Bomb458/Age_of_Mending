@@ -101,14 +101,12 @@ function aom_settings.get_settings_page(fs, player, pagename, settingsmenuname)
         table.insert(fs, "style_type[label;font_size=*0.8;textcolor=#ddd;font=normal]")
         rowindex = rowindex * -1
         y = y + 1.3
+        local cat_y = y
         for i, def in ipairs(settinglist) do
             local settingname = def.name
             local desc = (technical_names and settingname) or def.desc or settingname
             local currentval = aom_settings.get_setting(player, settingname)
-            if type(currentval) == "string" then
-                currentval = minetest.formspec_escape(currentval)
-            end
-            -- table.insert(fs, "")
+            currentval = minetest.formspec_escape(tostring(currentval))
             -- color based on type
             local col = type_colors[def.type] or "#ddd"
             if col ~= last_col then
@@ -116,13 +114,32 @@ function aom_settings.get_settings_page(fs, player, pagename, settingsmenuname)
             end
             local is_default = aom_settings.is_setting_default(player, settingname)
             table.insert(fs, "label[0.75,"..(y+0.3)..";"..def.type.."]")
-            table.insert(fs, "field[1.75,"..(y)..";5,0.8;set:"..settingname..";"..desc..";"..tostring(currentval).."]")
-            table.insert(fs, "field_close_on_enter[set:"..settingname..";false]")
+
+            if pi.last_setting_focus == settingname then
+                table.insert(fs, "set_focus[".."set:"..settingname..";true]")
+                table.insert(fs, "field[1.75,"..(y)..";5,0.8;set:"..settingname..";"..desc..";"..currentval.."]")
+                table.insert(fs, "field_close_on_enter[set:"..settingname..";false]")
+            else
+                table.insert(fs, "button[1.75,"..(y)..";5,0.8;focus:"..settingname..";"..currentval.."]")
+                table.insert(fs, "field_close_on_enter[focus:"..settingname..";false]")
+            end
             if pi.last_setting_set == "set:"..def.name then
                 table.insert(fs, "image[6.2,"..(y+0.15)..";0.5,0.5;aom_igm_tick.png]")
             end
             if not is_default then
                 table.insert(fs, "image_button[6.8,"..(y+0.15)..";0.5,0.5;".."aom_igm_reset.png;".."reset:"..settingname.."; ]")
+            end
+            y = y + 1.2
+        end
+        y = cat_y -- reset to start of this category again
+        -- labels showing the description of the setting
+        table.insert(fs, "style_type[label;font_size=*1.0;textcolor=#fff;font=normal]")
+        for i, def in ipairs(settinglist) do
+            local settingname = def.name
+            local desc = (technical_names and settingname) or def.desc or settingname
+            if pi.last_setting_focus == settingname then
+            else
+                table.insert(fs, "label[1.75,"..(y-0.2)..";"..desc.."]")
             end
             y = y + 1.2
         end
@@ -172,11 +189,16 @@ function aom_igm.handle_settings_page_action(player, pagename, fields)
         pi.last_scroll = ((scroll.type == "CHG") and scroll.value) or pi.last_scroll
     end
 
+    local refresh = false
+
     for key, value in pairs(fields) do repeat
         local action = string.split(key, ":")
         if (not action) or #action < 2 then break end
         local setting = aom_settings.registered_settings[action[2]]
-        if (setting ~= nil) and (value ~= "") then
+        if action[1] == "focus" then
+            pi.last_setting_focus = action[2]
+            refresh = true
+        elseif (setting ~= nil) and (value ~= "") then
             if action[1] == "reset" then
                 aom_settings.set_setting(player or "nil", action[2], nil)
                 aom_igm.show_page(player, pagename)
@@ -193,7 +215,7 @@ function aom_igm.handle_settings_page_action(player, pagename, fields)
         end
     until true end
 
-    if fields.key_enter then
+    if fields.key_enter or refresh then
         aom_igm.show_page(player, pagename)
     end
 end
