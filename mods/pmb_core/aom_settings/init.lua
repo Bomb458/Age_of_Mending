@@ -9,3 +9,5 @@ aom_settings.mod_storage = minetest.get_mod_storage()
 
 --  API
 dofile(mod_path .. "/settings.lua")
+
+aom_settings.register_setting("debug_enabled", false, "Debug enabled", "server")
