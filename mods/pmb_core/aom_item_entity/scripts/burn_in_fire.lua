@@ -9,6 +9,10 @@ end)
 aom_item_entity.LISTEN("should_burn", function(self, node)
     local stack = ItemStack(self.itemstring)
     if minetest.get_item_group(stack:get_name(), "fireproof") > 0 then return false end
+    if aom_item_entity.get(nil, "item_burn_only_flammable", true)
+    and minetest.get_item_group(stack:get_name(), "flammable") == 0 then
+        return false
+    end
 end)
 
 aom_item_entity.LISTEN("on_burned", function(self)

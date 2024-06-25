@@ -18,7 +18,7 @@ minetest.register_node("pmb_lights:torch", {
     use_texture_alpha = "clip",
     tiles = tiles,
     walkable = false,
-    groups = { dig_immediate = 3, deco_block = 1, furniture = 1, torch = 1, },
+    groups = { dig_immediate = 3, deco_block = 1, furniture = 1, fire=1, torch = 1, },
     sounds = pmb_sounds.default_wood(),
     -- paramtype2 = "facedir",
 	selection_box = {
