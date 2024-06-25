@@ -19,6 +19,7 @@ if has_aom_settings then
 
     aom_settings.register_setting("item_scale", 0.3, "Item scale", "server")
     aom_settings.register_setting("item_float_in_water", false, "Items float in water", "server")
+    aom_settings.register_setting("item_burn_in_fire", true, "Items can burn in fire", "server")
     aom_settings.register_setting("item_water_push_vel", 4, "Items push vel in water", "server")
     aom_settings.register_setting("item_sound", 0.2, "Item move sounds", "server")
     aom_settings.register_setting("item_merge_dist", 0.3, "Item merge distance", "server")

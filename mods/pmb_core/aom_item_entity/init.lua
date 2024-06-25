@@ -14,4 +14,5 @@ dofile(mod_path .. "/scripts/lay_flat.lua")
 dofile(mod_path .. "/scripts/push_out_of_nodes.lua")
 dofile(mod_path .. "/scripts/sounds.lua")
 dofile(mod_path .. "/scripts/flow_in_water.lua")
+dofile(mod_path .. "/scripts/burn_in_fire.lua")
 
