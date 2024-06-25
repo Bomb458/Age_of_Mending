@@ -1,20 +1,6 @@
 
 local gravity = tonumber(minetest.settings:get("movement_gravity")) or 9.81
 
-function aom_item_entity.should_sleep(self, dtime, moveresult)
-    local had_true = false
-    for i, callback in ipairs(aom_item_entity.eventbus_register["should_sleep"] or {}) do
-        local ret = callback(self, dtime, moveresult)
-        if ret == true then
-            had_true = true
-        elseif ret == false then
-            return ret
-        elseif ret == "_cancel" then return had_true
-        end
-    end
-    return had_true
-end
-
 function aom_item_entity.raycast(pos, d)
     local ray = minetest.raycast(pos, vector.offset(pos, 0, d, 0), false, false)
     for pointed_thing in ray do
@@ -71,7 +57,7 @@ aom_item_entity.LISTEN("on_step", function(self, dtime, moveresult, ...)
         self.object:set_yaw(yaw)
     end
     -- if it should sleep
-    local should_sleep = aom_item_entity.should_sleep(self, dtime, moveresult)
+    local should_sleep = aom_item_entity.CONDITIONAL("should_sleep", self, dtime, moveresult)
     if should_sleep and (not self._sleep_state) then
         self._sleep_state = true
         aom_item_entity.SIGNAL("on_sleep", self)
