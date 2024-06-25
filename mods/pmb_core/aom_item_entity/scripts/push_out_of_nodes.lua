@@ -18,7 +18,12 @@ end
 function aom_item_entity.is_inside_node(self)
     local pos = self.object:get_pos()
     pos.y = pos.y + 0.1
-    self._node = minetest.get_node_or_nil(pos)
+    local pointed_thing = aom_item_entity.raycast(pos, -0.05)
+    if pointed_thing and pointed_thing.type == "node" then
+        self._node = minetest.get_node_or_nil(pointed_thing.under)
+    else
+        self._node = nil
+    end
     if not self._node then return false end
     return minetest.registered_nodes[self._node.name].walkable ~= false
 end
@@ -48,6 +53,7 @@ function aom_item_entity.push_out_node(self, dtime)
         aom_item_entity.debug("Push out finished")
     else
         local vel = self._push_out_dir * 2
+        vel.y = vel.y + 0.1
         self.object:set_velocity(vel)
     end
 end
