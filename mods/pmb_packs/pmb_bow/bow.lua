@@ -6,7 +6,7 @@ minetest.register_tool("pmb_bow:bow", {
     description = S("Bow"),
     wield_image = "pmb_bow_0.png",
     inventory_image = "pmb_bow_0.png",
-    groups = { weapon = 1 },
+    groups = { weapon = 1, item_burns = 1, },
     range = 0,
     on_secondary_use = function(itemstack, user, pointed_thing)
         return pmb_combat.cooldown.attempt_to_use(itemstack, user, pointed_thing)

@@ -74,7 +74,7 @@ minetest.register_node("pmb_flora:potato_seeds", {
         fixed = {-0.1, -0.1, -0.1, 0.1, 0.1, 0.1},},
     is_ground_content = true,
     sunlight_propagates = true,
-        groups = { item_copper_nugget = 1, craftitem = 1, copper = 1, nugget = 1, copper_nugget = 1, },
+        groups = { item_potato_seeds = 1, seed = 1, craftitem = 1, item_burns = 1, },
     after_place_node = function(pos, placer, itemstack, pointed_thing)
         minetest.set_node(pos, {name=potato_variants[1], param2 = 8})
         local timer = minetest.get_node_timer(pos)

@@ -83,7 +83,7 @@ minetest.register_tool("pmb_wings:canvas", {
     _wings_on_land = function(itemstack, player)
     end,
 
-    groups = { wings = 1, armor_chest = 1, tool = 1, },
+    groups = { wings = 1, armor_chest = 1, tool = 1, item_burns = 1, },
 })
 
 if minetest.get_modpath("pmb_tcraft") then

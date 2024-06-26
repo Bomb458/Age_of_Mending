@@ -25,13 +25,13 @@ minetest.register_craftitem("pmb_flora:warpberry_purple", {
     description = S("Warpberry"),
     _tt_long_desc = S("Teleports you to where you last ate a Gold Warpberry"),
     inventory_image = "pmb_warpberry_purple.png",
-    groups = { item_warpberry = 1, craftitem = 1, warpberry = 1, produce = 1, },
+    groups = { item_warpberry = 1, craftitem = 1, item_burns = 1, warpberry = 1, produce = 1, },
 })
 minetest.register_craftitem("pmb_flora:warpberry_gold", {
     description = S("Warpberry"),
     _tt_long_desc = S("Teleports you to where you last ate a Purple Warpberry"),
     inventory_image = "pmb_warpberry_gold.png",
-    groups = { item_warpberry = 1, craftitem = 1, warpberry = 1, produce = 1, },
+    groups = { item_warpberry = 1, craftitem = 1, item_burns = 1, warpberry = 1, produce = 1, },
 })
 
 minetest.register_craft({
@@ -135,7 +135,7 @@ minetest.register_node("pmb_flora:warpberry_seeds", {
     end,
     is_ground_content = true,
     sunlight_propagates = true,
-    groups = { item_warpberry_seeds = 1, },
+    groups = { item_warpberry_seeds = 1, item_burns = 1, },
 })
 
 local function place_from_stem(pos)
@@ -173,7 +173,8 @@ minetest.register_node("pmb_flora:warpberry_stem", {
     is_ground_content = true,
     sunlight_propagates = true,
     selection_box = warpberry_box,
-    groups = { nature = 1, attached_node = 1, item_warpberry_plant = 1, oddly_breakable_by_hand = 1, snappy = 1, flora = 1, },
+    groups = { nature = 1, attached_node = 1, item_warpberry_plant = 1,
+    oddly_breakable_by_hand = 1, snappy = 1, flora = 1, item_burns = 1, },
     drop = {
         max_items = 1,
         items = {

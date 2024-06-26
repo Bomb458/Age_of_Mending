@@ -66,7 +66,7 @@ minetest.register_craftitem("pmb_flora:flax_bundle", {
     description = S("Flax Bundle"),
     _tt_long_desc = S("Can be made into fibre"),
     inventory_image = "pmb_flax_bundle.png",
-    groups = { item_flax_bundle = 1, craftitem = 1, flax = 1, produce = 1, },
+    groups = { item_flax_bundle = 1, item_burns = 1, craftitem = 1, flax = 1, produce = 1, },
 })
 
 minetest.register_craft({
@@ -89,7 +89,7 @@ minetest.register_node("pmb_flora:flax_seeds", {
     fixed = {-0.1, -0.1, -0.1, 0.1, 0.1, 0.1},},
     is_ground_content = true,
     sunlight_propagates = true,
-    groups = { item_flax_seeds = 1, },
+    groups = { item_flax_seeds = 1, item_burns = 1, },
     after_place_node = function(pos, placer, itemstack, pointed_thing)
             minetest.set_node(pos, {name=flax_variants[1], param2 = 8})
             local timer = minetest.get_node_timer(pos)
@@ -118,7 +118,7 @@ for i=0, 4 do
         is_ground_content = true,
         sunlight_propagates = true,
         selection_box = flax_box,
-        groups = { nature = 1, attached_node = 1, item_flax_plant = 1,
+        groups = { nature = 1, attached_node = 1, item_burns = 1, item_flax_plant = 1,
             dig_immediate = 3, flora = 1, growth_stage = i, flax_growing = growing },
         _growth_stage = i,
         drop = drop,

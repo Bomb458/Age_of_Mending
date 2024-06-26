@@ -5,12 +5,23 @@ aom_item_entity.LISTEN("should_burn", function(self, node)
     if minetest.get_item_group(node.name, "fire") > 0 then return true end
 end)
 
+aom_item_entity.LISTEN("is_item_flammable", function(self, stack)
+    local iname = stack:get_name()
+    if (minetest.get_item_group(iname, "flammable") > 0)
+    or (minetest.get_item_group(iname, "wood") > 0)
+    or (minetest.get_item_group(iname, "food") > 0)
+    or (minetest.get_item_group(iname, "item_burns") > 0) then
+        return true
+    end
+end)
+
 -- prevent burning fireproof items
 aom_item_entity.LISTEN("should_burn", function(self, node)
     local stack = ItemStack(self.itemstring)
     if minetest.get_item_group(stack:get_name(), "fireproof") > 0 then return false end
-    if aom_item_entity.get(nil, "item_burn_only_flammable", true)
-    and minetest.get_item_group(stack:get_name(), "flammable") == 0 then
+    local all_items = not aom_item_entity.get(nil, "item_burn_only_flammable", true)
+    local item_flammable = aom_item_entity.CONDITIONAL("is_item_flammable", self, stack)
+    if (not all_items) and not item_flammable then
         return false
     end
 end)

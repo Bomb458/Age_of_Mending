@@ -24,7 +24,7 @@ function pmb_flora.register_flower(name, color, node_name)
         is_ground_content = true,
         sunlight_propagates = true,
         selection_box = flower_box,
-        groups = { nature = 1, attached_node = 1, ["item_flower_"..node_name] = 1, flower = 1, dig_immediate = 3, flora = 1, },
+        groups = { nature = 1, attached_node = 1, ["item_flower_"..node_name] = 1, item_burns = 1, flower = 1, dig_immediate = 3, flora = 1, },
         tiles = {"pmb_flower_"..node_name..".png"},
         sounds = pmb_sounds.default_plant(),
         on_place = function(itemstack, placer, pointed_thing)
