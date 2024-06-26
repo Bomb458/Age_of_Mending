@@ -12,7 +12,7 @@ end
 function pmb_sounds.default_stone()
 return {
     footstep =  {name = "pmb_stone_step", gain = pmb_sounds.tag("footstep", 0.9), pitch = 1.0},
-    dig =       {name = "pmb_stone_dig", gain = 1},
+    dig =       {name = "pmb_stone_dig", gain = 0.2, pitch = 0.9, max_hear_distance = 20,},
     dug =       {name = "pmb_stone_dug", gain = 1},
     place =     {name = "pmb_stone_place", gain = 1},}
 end
@@ -33,7 +33,7 @@ end
 function pmb_sounds.default_glass()
 return {
     footstep =  {name = "pmb_stone_step", gain = pmb_sounds.tag("footstep", 0.0), pitch = 1.5},
-    dig =       {name = "pmb_stone_dig", gain = 1, pitch = 1.5},
+    dig =       {name = "pmb_stone_dig", gain = 0.2, pitch = 1.5},
     dug =       {name = "pmb_stone_dug", gain = 1, pitch = 1.5},
     place =     {name = "pmb_stone_place", gain = 1, pitch = 1.5},}
 end
@@ -75,7 +75,7 @@ end
 function pmb_sounds.default_rocky()
 return {
     footstep =  {name = "pmb_stone_step", gain = pmb_sounds.tag("footstep", 0.9), pitch = 1.4},
-    dig =       {name = "pmb_stone_dig", gain = 1, pitch = 1.5},
+    dig =       {name = "pmb_stone_dig", gain = 0.2, pitch = 1.0},
     dug =       {name = "pmb_stone_dug", gain = 1, pitch = 1.1},
     place =     {name = "pmb_stone_place", gain = 1, pitch = 1.3},}
 end
