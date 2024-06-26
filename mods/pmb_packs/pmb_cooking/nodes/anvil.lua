@@ -10,7 +10,8 @@ minetest.register_node('pmb_cooking:anvil', {
     description = S("Iron Anvil"),
     _tt_color = 2,
     _tt_long_desc = S("Can flatten bars into sheets."),
-    groups = { item_anvil = 1, solid = 1, furniture = 1, oddly_breakable_by_hand = 2, iron = 1, cooker = 1, cooker_anvil = 1, cracky = 1, },
+    groups = { item_anvil = 1, solid = 1, furniture = 1, oddly_breakable_by_hand = 2,
+        iron = 1, cooker = 1, cooker_anvil = 1, cracky = 1, },
     drawtype = "mesh",
     use_texture_alpha = "opaque",
     paramtype = "light",
@@ -61,6 +62,9 @@ minetest.register_node('pmb_cooking:anvil', {
     end,
     _on_input_item = function(pos, itemstack)
         return pmb_cooking.cooker_offer_item(pos, itemstack)
+    end,
+    _on_take_item = function(pos, itemstack, to_pos)
+        pmb_cooking.update_infotext(pos)
     end,
 })
 

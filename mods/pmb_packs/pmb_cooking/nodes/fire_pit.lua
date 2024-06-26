@@ -57,7 +57,8 @@ minetest.register_node('pmb_cooking:fire_pit', {
 
 minetest.register_node('pmb_cooking:fire_pit_active', {
     description = 'A pit for fires. Wait how are you carrying around a burning fireplace in your pocket?',
-    groups = { item_fire_pit = 1, solid = 1, oddly_breakable_by_hand = 2, cooker = 1, cooker_roast = 1, fire = 1, cooker_sound = 1, cracky = 1, },
+    groups = { item_fire_pit = 1, solid = 1, oddly_breakable_by_hand = 2,
+    cooker = 1, cooker_roast = 1, fire = 1, cooker_sound = 1, cracky = 1, not_in_creative_inventory = 1, },
     drawtype = "mesh",
     use_texture_alpha = "clip",
     tiles = {

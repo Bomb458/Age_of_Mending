@@ -73,7 +73,8 @@ end
 minetest.register_node("pmb_cooking:spit_meat", {
     description = S("Cooking spit"),
     _tt_long_desc = S("Cooks food when placed above a lit fire."),
-    groups = { item_cooking_spit = 1, solid = 1, oddly_breakable_by_hand = 2, cracky = 1, iron = 1, cooker = 1, cooker_boil = 1 },
+    groups = { item_cooking_spit = 1, solid = 1, oddly_breakable_by_hand = 2, cracky = 1,
+        cooker = 1, cooker_boil = 1, not_in_creative_inventory = 1, },
     drawtype = "mesh",
     use_texture_alpha = "opaque",
     paramtype = "light",
@@ -103,6 +104,11 @@ minetest.register_node("pmb_cooking:spit_meat", {
         local node = minetest.get_node(pos)
         display_food_node(pos, node)
         return ret
+    end,
+    _on_take_item = function(pos, itemstack, to_pos)
+        local node = minetest.get_node(pos)
+        display_food_node(pos, node)
+        pmb_cooking.update_infotext(pos)
     end,
 })
 minetest.register_node("pmb_cooking:spit", {
@@ -139,6 +145,11 @@ minetest.register_node("pmb_cooking:spit", {
         local node = minetest.get_node(pos)
         display_food_node(pos, node)
         return ret
+    end,
+    _on_take_item = function(pos, itemstack, to_pos)
+        local node = minetest.get_node(pos)
+        display_food_node(pos, node)
+        pmb_cooking.update_infotext(pos)
     end,
 })
 

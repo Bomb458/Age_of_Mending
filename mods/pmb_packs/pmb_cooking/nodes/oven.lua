@@ -94,6 +94,10 @@ minetest.register_node('pmb_cooking:oven', {
     paramtype2 = "facedir",
     -- on_timer = do_effects,
     on_place = function(itemstack, placer, pointed_thing)
+        local ret = pmb_util.try_rightclick(itemstack, placer, nil, false)
+        if ret then
+            return ret, nil
+        end
         local place_pos = valid_location_to_place_two_high(pointed_thing.under)
         if not place_pos then place_pos = valid_location_to_place_two_high(pointed_thing.above) end
         if not place_pos then return itemstack end
@@ -127,7 +131,8 @@ minetest.register_node('pmb_cooking:oven', {
 
 minetest.register_node('pmb_cooking:oven_active', {
     description = 'A pit for fires. Wait how are you carrying around a burning fireplace in your pocket?',
-    groups = { item_oven = 1, solid = 1, suffocates = 1, oddly_breakable_by_hand = 2, cooker_roast = 1, cooker_sound = 1, cooker_oven = 1, cracky = 2, },
+    groups = { item_oven = 1, solid = 1, suffocates = 1, oddly_breakable_by_hand = 2,
+        cooker_roast = 1, cooker_sound = 1, cooker_oven = 1, cracky = 2, not_in_creative_inventory = 1, },
     use_texture_alpha = "opaque",
     tiles = {
         -- top
@@ -223,7 +228,8 @@ local pot_size = {
 
 minetest.register_node('pmb_cooking:oven_top', {
     description = S("Cooking Pot"),
-    groups = { item_cooking_pot = 1, solid = 1, oddly_breakable_by_hand = 2, cracky = 1, iron = 1, cooker = 1, cooker_boil = 1 },
+    groups = { item_cooking_pot = 1, solid = 1, oddly_breakable_by_hand = 2, cracky = 1,
+        cooker = 1, cooker_boil = 1, not_in_creative_inventory = 1, },
     drawtype = "mesh",
     use_texture_alpha = "opaque",
     paramtype = "light",
@@ -297,6 +303,9 @@ minetest.register_node('pmb_cooking:oven_top', {
     end,
     _on_input_item = function(pos, itemstack)
         return pmb_cooking.cooker_offer_item(pos, itemstack)
+    end,
+    _on_take_item = function(pos, itemstack, to_pos)
+        pmb_cooking.update_infotext(pos)
     end,
 })
 

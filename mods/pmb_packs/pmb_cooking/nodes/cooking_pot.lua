@@ -10,7 +10,8 @@ minetest.register_node('pmb_cooking:pot', {
     description = S("Cooking Pot"),
     _tt_long_desc = S("Cooks food when placed above a lit fire.")..
         S("Cooks ores when placed above a lit furnace."),
-    groups = { item_cooking_pot = 1, solid = 1, furniture = 1, oddly_breakable_by_hand = 2, cracky = 1, iron = 1, cooker = 1, cooker_boil = 1 },
+    groups = { item_cooking_pot = 1, solid = 1, furniture = 1, oddly_breakable_by_hand = 2,
+        cracky = 1, iron = 1, cooker = 1, cooker_boil = 1 },
     drawtype = "mesh",
     use_texture_alpha = "opaque",
     paramtype = "light",
@@ -78,6 +79,9 @@ minetest.register_node('pmb_cooking:pot', {
     end,
     _on_input_item = function(pos, itemstack)
         return pmb_cooking.cooker_offer_item(pos, itemstack)
+    end,
+    _on_take_item = function(pos, itemstack, to_pos)
+        pmb_cooking.update_infotext(pos)
     end,
 })
 

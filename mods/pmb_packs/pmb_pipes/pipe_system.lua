@@ -108,6 +108,7 @@ function pmb_pipes.move_item_to(from_pos, to_pos, amount, options)
 
     options = options or {}
     -- node coming from
+    local from_node = minetest.get_node(from_pos)
     local from_meta = minetest.get_meta(from_pos)
     local from_inv = from_meta:get_inventory()
     local invname = "main"
@@ -134,6 +135,7 @@ function pmb_pipes.move_item_to(from_pos, to_pos, amount, options)
         return true
     end
     local to_node_def = minetest.registered_nodes[to_node.name] or {}
+    local from_node_def = minetest.registered_nodes[from_node.name] or {}
 
     local newstack = ItemStack(itemstack)
     local oldstack = ItemStack(itemstack)
@@ -144,12 +146,18 @@ function pmb_pipes.move_item_to(from_pos, to_pos, amount, options)
     if to_node_def._on_input_item then
         local before = newstack:get_count()
         newstack = to_node_def._on_input_item(to_pos, newstack)
+        if from_node_def._on_take_item then
+            from_node_def._on_take_item(from_pos, ItemStack(itemstack), to_pos)
+        end
         local taken = before - newstack:get_count()
         oldstack = ItemStack(itemstack)
         oldstack:take_item(taken)
         from_inv:set_stack(invname, index, oldstack)
     elseif to_inv:room_for_item("main", newstack) then
         from_inv:set_stack(invname, index, oldstack)
+        if from_node_def._on_take_item then
+            from_node_def._on_take_item(from_pos, ItemStack(itemstack), to_pos)
+        end
         minetest.after(0.001, function ()
             if (not to_inv) then return end
             newstack = to_inv:add_item("main", newstack)
