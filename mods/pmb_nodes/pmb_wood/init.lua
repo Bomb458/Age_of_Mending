@@ -194,7 +194,7 @@ function pmb_wood.register_leaves(name, tiles, tiles_opaque)
     paramtype = "light",
     paramtype2 = "degrotate",
     groups = {
-      oddly_breakable_by_hand = 1, nature = 1, snappy = 1, solid = 1, suffocates = 0,
+      oddly_breakable_by_hand = 1, nature = 1, snappy = 1, suffocates = 0,
       leaves = 1, mesh_leaves = 1, leaf_decay = 1, ["item_"..name.."_leaves"] = 1, flammable = 1 },
     is_ground_content = false,
     drop = drop,
