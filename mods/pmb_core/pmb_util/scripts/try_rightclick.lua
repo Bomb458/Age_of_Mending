@@ -27,6 +27,9 @@ function pmb_util.try_rightclick(itemstack, user, pointed_thing, dry)
                 end
                 return itemstack
             end
+            if (user ~= pt.ref) then
+                return
+            end
         elseif pt.type == "node" then
             local def = minetest.registered_nodes[minetest.get_node(pt.under).name]
             if def.on_rightclick then
@@ -36,9 +39,7 @@ function pmb_util.try_rightclick(itemstack, user, pointed_thing, dry)
                 end
                 return itemstack
             end
-            if def.walkable ~= false then
-                return
-            end
+            return
         end
     end
     return nil
