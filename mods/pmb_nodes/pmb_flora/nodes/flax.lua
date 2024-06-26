@@ -13,7 +13,7 @@ local flax_box = {
 local flax_variants = {}
 
 local function random_grow_time()
-    return (math.random() * 100 + 300)
+    return (math.random() * 100 + 400)
 end
 
 local crop_fail_chance = 0.1
