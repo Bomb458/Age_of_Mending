@@ -13,17 +13,14 @@ dofile(mod_path .. "/menu.lua")
 -- main menu formspec
 dofile(mod_path .. "/main.lua")
 
--- add the inbuilt menu for settings
+-- hook into aom_settings
 if minetest.get_modpath("aom_settings") then
-    -- add settings
-    aom_settings.register_setting("sound_menu_volume", 1, "Menu volume")
-    aom_settings.register_setting("menu_technical_names", false, "Use technical names of settings")
-    -- interface / UI for settings
     dofile(mod_path .. "/aom_settings_interface.lua")
 end
+
 -- add support to hook into the inventory screen
 if minetest.get_modpath("pmb_inventory") then
     dofile(mod_path .. "/pmb_inventory_interface.lua")
     -- if running AoM, use the aom title image
-    aom_igm.menu_header_image = "aom_igm_title.png"
+    aom_igm.menu_header_image = "aom_title.png"
 end

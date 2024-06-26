@@ -8,7 +8,7 @@ aom_igm.registered_page_actions = {}
 
 -- if returns false, cancels as if not allowed to show this
 -- callback(player, pagename, fs_table) --> false or nil
-function aom_igm.register_page_process(pagename, callback)
+function aom_igm.register_page_process(pagename, callback, data)
     if not aom_igm.registered_pages[pagename] then aom_igm.registered_pages[pagename] = {} end
     table.insert(aom_igm.registered_pages[pagename], callback)
 end
@@ -18,8 +18,9 @@ function aom_igm.get_formspec(player, pagename)
     local calls = aom_igm.registered_pages[pagename]
     if not calls then return false end
     local fs = {}
+    local data = {}
     for i, callback in ipairs(calls) do
-        local ret = callback(fs, player, pagename)
+        local ret = callback(fs, player, pagename, data)
         if ret == false then return false end
     end
     return table.concat(fs, "")
@@ -38,7 +39,7 @@ minetest.register_on_player_receive_fields(function(player, formname, fields)
 end)
 
 -- set up internal stuff
-aom_igm.register_page_process("main", function(fs, player, pagename)
+aom_igm.register_page_process("main", function(fs, player, pagename, data)
     table.insert(fs, "")
 end)
 

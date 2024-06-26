@@ -33,29 +33,17 @@ end
 
 
 -- MAIN MENU
-aom_igm.register_page_process("main", function(fs, player, pagename)
+aom_igm.register_page_process("main", function(fs, player, pagename, data)
     aom_igm.add_formspec_defaults(fs)
     local headerimage = aom_igm.menu_header_image or "blank.png"
     -- main menu title
     table.insert(fs, "box[10,0;4,12;#111111e0]")
     table.insert(fs, "label[11.2,2.4;Player Menu]")
     table.insert(fs, aom_igm.menu_header_image_fs..headerimage.."]")
-    -- table.insert(fs, "container_end[]")
+
+    table.insert(fs, "container[12,3]")
+    local buttons = aom_igm.get_formspec(player, "main_buttons")
+    table.insert(fs, buttons or "")
+    table.insert(fs, "container_end[]")
 end)
 
-minetest.register_on_mods_loaded(function()
-    aom_igm.register_page_process("main", function(fs, player, pagename)
-        table.insert(fs, "container_end[]")
-    end)
-end)
-
-aom_igm.register_page_action("main", function(player, pagename, fields)
-    if fields.settings then
-        aom_igm.do_sound_click(player, "aom_igm_click")
-        aom_igm.show_page(player, "settings")
-    end
-    if fields.server then
-        aom_igm.do_sound_click(player, "aom_igm_click")
-        aom_igm.show_page(player, "server")
-    end
-end)
