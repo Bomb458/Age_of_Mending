@@ -2,4 +2,4 @@
 Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
 License: CC-BY-4.0. https://creativecommons.org/licenses/by/4.0/
 aom_igm_tick.png
-aom_igm_title.png
+aom_igm_reset.png

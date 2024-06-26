@@ -33,10 +33,11 @@ end
 -- MAIN MENU
 aom_igm.register_page_process("main", function(fs, player, pagename)
     aom_igm.add_formspec_defaults(fs)
+    local headerimage = aom_igm.menu_header_image or "blank.png"
     -- main menu title
     table.insert(fs, "box[10,0;4,12;#111111e0]")
     table.insert(fs, "label[11.2,2.4;Player Menu]")
-    table.insert(fs, "image[9.6,0.2;4.8,2.0;aom_igm_title.png]")
+    table.insert(fs, "image[9.6,0.2;4.8,2.0;"..headerimage.."]")
     -- table.insert(fs, "container_end[]")
 end)
 
