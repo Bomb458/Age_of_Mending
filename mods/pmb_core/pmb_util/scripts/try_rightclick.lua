@@ -36,6 +36,9 @@ function pmb_util.try_rightclick(itemstack, user, pointed_thing, dry)
                 end
                 return itemstack
             end
+            if def.walkable ~= false then
+                return
+            end
         end
     end
     return nil
