@@ -37,3 +37,12 @@ local debug = aom_settings.get_setting(nil, "debug_enabled", false)
 
 **VERY IMPORTANT**: if making own setting GUI, it is important that some non-falsy value like `player or "nothing"` is given or else it is theoretically possible for a bad actor to set server settings by sending form fields. Similarly, sending a sha1 or some random value in the GUI formspec and checking for this as a second factor when submitting changes to settings is advisable for the same reason. See `aom_ingame_menu` for an example of this.
 
+
+## Callbacks
+These will be called when the setting changes value.
+
+This can help if you need to change a local value or update something when a setting is changed; for example if music is playing, it might be helpful to fade the volume of the music to match the new value. Note that `old_value` can be nil if the setting was not set yet at the time, and so can `player` in the case of server settings. If a setting has been set to `nil`, `new_value` will be the default value rather than `nil`.
+```lua
+aom_settings.register_on_change_setting(settingname, function(player, settingname, new_value, old_value) end)
+aom_settings.register_on_change_any_setting(function(player, settingname, new_value, old_value) end)
+```
