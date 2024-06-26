@@ -66,8 +66,8 @@ for i, def in ipairs({
         end,
         _lantern_alt = "",
         _on_node_update = pmb_lights.on_node_update,
-        _ceiling = "pmb_lights:lantern_ceiling",
-        _floor = "pmb_lights:lantern",
+        _ceiling = "pmb_lights:"..name.."_ceiling",
+        _floor = "pmb_lights:"..name.."",
         _no_wall = true,
     })
 
@@ -93,8 +93,8 @@ for i, def in ipairs({
             return itemstack
         end,
         _on_node_update = pmb_lights.on_node_update,
-        _ceiling = "pmb_lights:lantern_ceiling",
-        _floor = "pmb_lights:lantern",
+        _ceiling = "pmb_lights:"..name.."_ceiling",
+        _floor = "pmb_lights:"..name.."",
         _no_wall = true,
     })
 end
