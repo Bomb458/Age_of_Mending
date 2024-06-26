@@ -13,7 +13,7 @@ local warpberry_box = {
 local warpberry_variants = {}
 
 local function random_grow_time(mult)
-    return (math.random() * 60 + 120) * (mult or 1)
+    return (math.random() * 120 + 300) * (mult or 1)
 end
 
 local function grow_warpberry(pos, node, active_object_count, active_object_count_wider)
@@ -195,7 +195,7 @@ minetest.register_node("pmb_flora:warpberry_stem", {
     _on_node_update = function(pos, cause, user, count, payload)
         local nt = minetest.get_node_timer(pos)
         if nt:is_started() then return false end
-        nt:start(random_grow_time(3))
+        nt:start(random_grow_time())
     end,
     on_place = function(itemstack, placer, pointed_thing)
         return pmb_util.only_place_above(itemstack, placer, pointed_thing, {"soil"})

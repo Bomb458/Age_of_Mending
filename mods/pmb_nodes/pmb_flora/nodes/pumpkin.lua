@@ -14,7 +14,7 @@ local chance_to_grow_pumpkin = 0.3
 local chance_to_expand = 1
 local chance_for_bonus_expand = 0.5
 local grow_time = {x=12, y=20}
-local pumpkin_time = 400
+local pumpkin_time = 120
 local die_time = 1200
 local die_time_rand = 20
 local chance_to_die = 0.2
@@ -203,14 +203,14 @@ minetest.register_node("pmb_flora:pumpkin_1", {
     sounds = pmb_sounds.default_wood(),
     on_timer = function(pos, elapsed)
         minetest.set_node(pos, {name="pmb_flora:pumpkin_2"})
-        minetest.get_node_timer(pos):start(math.random() * (grow_time.y - grow_time.x) + grow_time.x)
+        minetest.get_node_timer(pos):start(math.random(grow_time.y, grow_time.x) + pumpkin_time)
     end,
     _on_node_update = function(pos, cause, user, count, payload)
         local timer = minetest.get_node_timer(pos)
         if timer:is_started() then
             return false
         else
-            timer:start(math.random() * (grow_time.y - grow_time.x) + grow_time.x)
+            timer:start(math.random() * (grow_time.y - grow_time.x) + pumpkin_time)
             return false
         end
     end,
@@ -234,14 +234,14 @@ minetest.register_node("pmb_flora:pumpkin_2", {
     sounds = pmb_sounds.default_wood(),
     on_timer = function(pos, elapsed)
         minetest.set_node(pos, {name="pmb_flora:pumpkin"})
-        minetest.get_node_timer(pos):start(math.random() * (grow_time.y - grow_time.x) + grow_time.x)
+        minetest.get_node_timer(pos):start(math.random() * (grow_time.y - grow_time.x) + pumpkin_time)
     end,
     _on_node_update = function(pos, cause, user, count, payload)
         local timer = minetest.get_node_timer(pos)
         if timer:is_started() then
             return false
         else
-            timer:start(math.random() * (grow_time.y - grow_time.x) + pumpkin_time)
+            timer:start(math.random(grow_time.y, grow_time.x) + pumpkin_time)
             return false
         end
     end,
@@ -270,14 +270,14 @@ minetest.register_node("pmb_flora:pumpkin_seeds", {
     sounds = pmb_sounds.default_wood(),
     on_timer = function(pos, elapsed)
         minetest.set_node(pos, {name="pmb_flora:pumpkin_plant"})
-        minetest.get_node_timer(pos):start(math.random() * (grow_time.y - grow_time.x) + grow_time.x)
+        minetest.get_node_timer(pos):start(math.random(grow_time.y, grow_time.x) + grow_time.x)
     end,
     _on_node_update = function(pos, cause, user, count, payload)
         local timer = minetest.get_node_timer(pos)
         if timer:is_started() then
             return false
         else
-            timer:start(math.random() * (grow_time.y - grow_time.x) + pumpkin_time)
+            timer:start(math.random(grow_time.y, grow_time.x) + grow_time.x)
             return false
         end
     end,
