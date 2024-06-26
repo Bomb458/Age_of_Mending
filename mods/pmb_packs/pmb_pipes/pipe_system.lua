@@ -59,17 +59,17 @@ function pmb_pipes.suck_up_items(from_pos, to_pos, amount, options)
         return false
     end
     local to_node_def = minetest.registered_nodes[to_node.name]
-
+    local check_pos = from_pos + (vector.direction(from_pos, to_pos) * 0.2)
     for i, obj in ipairs(minetest.get_objects_in_area(
         vector.new(
-            from_pos.x - 0.5,
-            from_pos.y - 0.5,
-            from_pos.z - 0.5
+            check_pos.x - 0.5,
+            check_pos.y - 0.5,
+            check_pos.z - 0.5
         ),
         vector.new(
-            from_pos.x + 0.5,
-            from_pos.y + 0.5,
-            from_pos.z + 0.5
+            check_pos.x + 0.5,
+            check_pos.y + 0.5,
+            check_pos.z + 0.5
         )
     )) do repeat
         local ent = obj:get_luaentity()
