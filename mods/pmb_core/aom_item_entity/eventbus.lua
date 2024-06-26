@@ -2,11 +2,6 @@
 local l = {}
 aom_item_entity.eventbus_register = l
 
-local function remove(array, index)
-    array[index] = array[#array]
-    table.remove(array, #array)
-end
-
 -- listen to an event, return `"_cancel"` to cancel the rest of the callbacks
 function aom_item_entity.LISTEN(tag, callback)
     if l[tag] == nil then l[tag] = {} end
