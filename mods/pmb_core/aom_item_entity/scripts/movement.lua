@@ -70,11 +70,16 @@ aom_item_entity.LISTEN("on_step", function(self, dtime, moveresult, ...)
     self._friction = 0
     if not moveresult then return end
     local was_on_floor = self._is_on_floor
+    local max_vel_change = 0
     self._is_on_floor = false
     for i, collision in ipairs(moveresult.collisions or {}) do
         if (collision.type == "node") and (collision.axis == "y")
         and (collision.node_pos ~= nil) then
             local node = minetest.get_node(collision.node_pos)
+            local old_vel_len = vector.length(collision.old_velocity) - vector.length(collision.new_velocity)
+            if old_vel_len > max_vel_change then
+                max_vel_change = old_vel_len
+            end
             self._is_on_floor = true
             -- get slipperyness of this node
             local slip = math.max(
@@ -86,7 +91,7 @@ aom_item_entity.LISTEN("on_step", function(self, dtime, moveresult, ...)
         end
     end
 
-    if (not was_on_floor) and self._is_on_floor then
+    if (not was_on_floor) and self._is_on_floor and (max_vel_change > 1) then
         aom_item_entity.SIGNAL("on_landed", self, dtime, moveresult, ...)
     elseif was_on_floor and (not self._is_on_floor) then
         aom_item_entity.SIGNAL("on_fall", self, dtime, moveresult, ...)
