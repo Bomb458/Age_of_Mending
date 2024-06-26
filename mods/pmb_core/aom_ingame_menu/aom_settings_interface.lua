@@ -34,7 +34,7 @@ aom_igm.register_page_process("main", function(fs, player, pagename)
 end)
 
 -- -- -- MAIN HANDLER FUNCTIONS
-function aom_settings.get_settings_page_header(fs, title, desc, flags)
+function aom_igm.get_settings_page_header(fs, title, desc, flags)
     if not flags then flags = {} end
     table.insert(fs, "box[5,0;13,12;#111111e0]")
     -- delete all button
@@ -65,7 +65,7 @@ settingpages.server = {
     flags = {no_reset=true}
 }
 
-function aom_settings.get_settings_page(fs, player, pagename, settingsmenuname)
+function aom_igm.get_settings_page(fs, player, pagename, settingsmenuname)
     aom_settings.check_player(player)
     local pi = aom_settings.player_meta[player]
 
@@ -75,7 +75,7 @@ function aom_settings.get_settings_page(fs, player, pagename, settingsmenuname)
 
     aom_igm.add_formspec_defaults(fs)
 
-    aom_settings.get_settings_page_header(fs, settingpage.title, settingpage.desc, settingpage.flags)
+    aom_igm.get_settings_page_header(fs, settingpage.title, settingpage.desc, settingpage.flags)
 
     -- send the auth hash too, so that it can authenticate this player when they set stuff
     table.insert(fs, "field[100.75,0;5,0.8;_auth_hash;AUTH HASH;"..generate_hash(player).."]")
@@ -226,7 +226,7 @@ end
 -- -- -- CALLBACKS
 -- SETTINGS MENU
 aom_igm.register_page_process("settings", function(fs, player, pagename)
-    aom_settings.get_settings_page(fs, player, pagename, "player")
+    aom_igm.get_settings_page(fs, player, pagename, "player")
 end)
 
 aom_igm.register_page_action("settings", function(player, pagename, fields)
@@ -235,7 +235,7 @@ end)
 
 -- SETTINGS MENU
 aom_igm.register_page_process("server", function(fs, player, pagename)
-    aom_settings.get_settings_page(fs, player, pagename, "server")
+    aom_igm.get_settings_page(fs, player, pagename, "server")
 end)
 
 aom_igm.register_page_action("server", function(player, pagename, fields)
