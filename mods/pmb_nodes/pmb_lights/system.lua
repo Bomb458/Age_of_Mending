@@ -44,6 +44,7 @@ function pmb_lights.fix_wall_floor_placement(pos)
     local has_wall = pmb_lights.has_wall(pos)
     local has_state = false
     if (has_wall) and ndef._wall then
+        has_state = true
         if (node.name ~= ndef._wall) then
             has_state = true
             node.name = ndef._wall
