@@ -25,13 +25,13 @@ minetest.register_craftitem("pmb_flora:warpberry_purple", {
     description = S("Warpberry"),
     _tt_long_desc = S("Teleports you to where you last ate a Gold Warpberry"),
     inventory_image = "pmb_warpberry_purple.png",
-    groups = { item_warpberry = 1, craftitem = 1, item_burns = 1, warpberry = 1, produce = 1, },
+    groups = { item_warpberry = 1, craftitem = 1, item_burns = 1, food = 1, warpberry = 1, produce = 1, },
 })
 minetest.register_craftitem("pmb_flora:warpberry_gold", {
     description = S("Warpberry"),
     _tt_long_desc = S("Teleports you to where you last ate a Purple Warpberry"),
     inventory_image = "pmb_warpberry_gold.png",
-    groups = { item_warpberry = 1, craftitem = 1, item_burns = 1, warpberry = 1, produce = 1, },
+    groups = { item_warpberry = 1, craftitem = 1, item_burns = 1, food = 1, warpberry = 1, produce = 1, },
 })
 
 minetest.register_craft({
