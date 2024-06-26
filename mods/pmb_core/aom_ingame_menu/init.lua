@@ -18,7 +18,6 @@ if minetest.get_modpath("aom_settings") then
     -- add settings
     aom_settings.register_setting("sound_menu_volume", 1, "Menu volume")
     aom_settings.register_setting("menu_technical_names", false, "Use technical names of settings")
-    aom_settings.register_setting("menu_header_image", "blank.png", "Header Image", "server")
     -- interface / UI for settings
     dofile(mod_path .. "/aom_settings_interface.lua")
 end
