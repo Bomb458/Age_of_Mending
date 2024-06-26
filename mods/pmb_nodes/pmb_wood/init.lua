@@ -154,7 +154,7 @@ function pmb_wood.leaves_on_update(pos, cause, user, count, payload)
   return test_for_break_me(pos, cause, user, count, payload)
 end
 
-function pmb_wood.register_leaves(name, tiles, tiles_simple)
+function pmb_wood.register_leaves(name, tiles, tiles_opaque)
   local node_name = string.lower(name)
   local drop = {
     max_items = 1,
@@ -173,9 +173,7 @@ function pmb_wood.register_leaves(name, tiles, tiles_simple)
     description = S(name.." Leaves"),
     -- drawtype = "allfaces_optional",
     waving = 1,
-    tiles = tiles_simple,
-    -- special_tiles = tiles_simple,
-    -- paramtype = "light",
+    tiles = tiles_opaque,
     groups = {
       oddly_breakable_by_hand = 1, nature = 1, snappy = 1, solid = 1, suffocates = 0,
       leaves = 1, leaf_decay = 1, ["item_"..name.."_leaves"] = 1, flammable = 1 },
@@ -193,7 +191,6 @@ function pmb_wood.register_leaves(name, tiles, tiles_simple)
     walkable = false,
     waving = 1,
     tiles = tiles,
-    special_tiles = tiles_simple,
     paramtype = "light",
     paramtype2 = "degrotate",
     groups = {
@@ -260,8 +257,8 @@ minetest.register_abm({
 })
 
 pmb_wood.register_log(   "Oak", {'pmb_wood_oak_log_top.png', 'pmb_wood_oak_log_top.png', 'pmb_wood_oak_log_side.png'})
-pmb_wood.register_leaves_old("Oak", {'pmb_wood_oak_leaves.png'}, {'pmb_wood_oak_leaves_opaque.png'}) -- deprecated, for compat only
-pmb_wood.register_leaves("Oak", {'pmb_wood_oak_leaves.png'}, {'pmb_wood_oak_leaves_opaque.png'})
+pmb_wood.register_leaves_old("Oak", {'pmb_wood_oak_leaves.png'}, {'pmb_wood_oak_leaves.png'}) -- deprecated, for compat only
+pmb_wood.register_leaves("Oak", {'pmb_wood_oak_leaves.png'}, {'pmb_wood_oak_leaves.png^[noalpha'})
 pmb_wood.register_planks("Oak", {'pmb_wood_oak_planks.png'})
 pmb_wood.register_plank( "Oak", {'pmb_wood_oak_plank.png'})
 minetest.register_alias("pmb_wood:oak_beam", "pmb_wood:oak_planks_beam")
@@ -270,8 +267,8 @@ pmb_util.register_all_shapes("pmb_wood:oak_planks", {}, {remove_groups={"planks"
 
 
 pmb_wood.register_log(   "Ash", {'pmb_wood_ash_log_top.png', 'pmb_wood_ash_log_top.png', 'pmb_wood_ash_log_side.png'})
-pmb_wood.register_leaves_old("Ash", {'pmb_wood_ash_leaves.png'}, {'pmb_wood_ash_leaves_opaque.png'}) -- deprecated, for compat only
-pmb_wood.register_leaves("Ash", {'pmb_wood_ash_leaves.png'}, {'pmb_wood_ash_leaves_opaque.png'})
+pmb_wood.register_leaves_old("Ash", {'pmb_wood_ash_leaves.png'}, {'pmb_wood_ash_leaves.png'}) -- deprecated, for compat only
+pmb_wood.register_leaves("Ash", {'pmb_wood_ash_leaves.png'}, {'pmb_wood_ash_leaves.png^[noalpha'})
 pmb_wood.register_planks("Ash", {'pmb_wood_ash_planks.png'})
 pmb_wood.register_plank( "Ash", {'pmb_wood_ash_plank.png'})
 minetest.register_alias("pmb_wood:ash_beam", "pmb_wood:ash_planks_beam")
@@ -280,8 +277,8 @@ pmb_util.register_all_shapes("pmb_wood:ash_planks", {}, {remove_groups={"planks"
 
 
 pmb_wood.register_log(   "Spruce", {'pmb_wood_spruce_log_top.png', 'pmb_wood_spruce_log_top.png', 'pmb_wood_spruce_log_side.png'})
-pmb_wood.register_leaves_old("Spruce", {'pmb_wood_spruce_leaves.png'}, {'pmb_wood_spruce_leaves_opaque.png'}) -- deprecated, for compat only
-pmb_wood.register_leaves("Spruce", {'pmb_wood_spruce_leaves.png'}, {'pmb_wood_spruce_leaves_opaque.png'})
+pmb_wood.register_leaves_old("Spruce", {'pmb_wood_spruce_leaves.png'}, {'pmb_wood_spruce_leaves.png'}) -- deprecated, for compat only
+pmb_wood.register_leaves("Spruce", {'pmb_wood_spruce_leaves.png'}, {'pmb_wood_spruce_leaves.png^[noalpha'})
 pmb_wood.register_planks("Spruce", {'pmb_wood_spruce_planks.png'})
 pmb_wood.register_plank( "Spruce", {'pmb_wood_spruce_plank.png'})
 minetest.register_alias("pmb_wood:spruce_beam", "pmb_wood:spruce_planks_beam")
