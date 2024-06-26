@@ -2,6 +2,8 @@ local mod_name = minetest.get_current_modname()
 local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
+aom_igm.menu_header_image_fs = "image[9.6,0.2;4.8,2.0;"
+
 -- adds the usual default vals to the formspec
 function aom_igm.add_formspec_defaults(fs)
     table.insert(fs, "formspec_version[6]")
@@ -37,7 +39,7 @@ aom_igm.register_page_process("main", function(fs, player, pagename)
     -- main menu title
     table.insert(fs, "box[10,0;4,12;#111111e0]")
     table.insert(fs, "label[11.2,2.4;Player Menu]")
-    table.insert(fs, "image[9.6,0.2;4.8,2.0;"..headerimage.."]")
+    table.insert(fs, aom_igm.menu_header_image_fs..headerimage.."]")
     -- table.insert(fs, "container_end[]")
 end)
 

@@ -61,7 +61,7 @@ settingpages.player = {
 }
 settingpages.server = {
     title = "SERVER SETTINGS",
-    desc = "SERVER settings, thes change the server settings and require permissions.",
+    desc = "SERVER settings, these change the server settings and require permissions.",
     flags = {no_reset=true}
 }
 
