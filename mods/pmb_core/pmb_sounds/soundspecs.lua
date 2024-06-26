@@ -18,17 +18,17 @@ return {
 end
 function pmb_sounds.default_wood_log()
 return {
-    footstep =  {name = "pmb_wood_step", gain = pmb_sounds.tag("footstep", 0.7)},
-    dig =       {name = "pmb_wood_dig", gain = 0.7, pitch = 0.8},
-    dug =       {name = "pmb_wood_dig", gain = 1.3, pitch = 0.7},
-    place =     {name = "pmb_wood_dig", gain = 1.5, pitch = 0.9},}
+    footstep =  {name = "pmb_wood_step", gain = pmb_sounds.tag("footstep", 0.05), pitch = 1},
+    dig =       {name = "pmb_wood_dig", gain = 0.4, pitch = 0.8},
+    dug =       {name = "pmb_wood_dig", gain = 1.5, pitch = 0.7},
+    place =     {name = "pmb_wood_dig", gain = 1.1, pitch = 0.7},}
 end
 function pmb_sounds.default_wood()
 return {
-    footstep =  {name = "pmb_wood_step", gain = pmb_sounds.tag("footstep", 0.7)},
-    dig =       {name = "pmb_wood_dig", gain = 0.7, pitch = 0.7},
-    dug =       {name = "pmb_wood_dig", gain = 1.3, pitch = 0.6},
-    place =     {name = "pmb_wood_dig", gain = 1.5, pitch = 0.8},}
+    footstep =  {name = "pmb_wood_step", gain = pmb_sounds.tag("footstep", 0.05), pitch = 1},
+    dig =       {name = "pmb_wood_dig", gain = 0.2, pitch = 0.7},
+    dug =       {name = "pmb_wood_dig", gain = 1.5, pitch = 0.7},
+    place =     {name = "pmb_wood_dig", gain = 1.1, pitch = 0.7},}
 end
 function pmb_sounds.default_glass()
 return {
