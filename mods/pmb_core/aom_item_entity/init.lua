@@ -3,6 +3,7 @@ local mod_path = minetest.get_modpath(mod_name)
 
 aom_item_entity = {}
 
+dofile(mod_path .. "/settings.lua")
 dofile(mod_path .. "/eventbus.lua")
 dofile(mod_path .. "/helpers.lua")
 dofile(mod_path .. "/item_entity.lua")

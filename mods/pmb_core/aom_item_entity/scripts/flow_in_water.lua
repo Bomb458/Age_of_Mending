@@ -36,10 +36,19 @@ function aom_item_entity.is_on_water_surface(pos)
 end
 
 aom_item_entity.LISTEN("on_enter_water", function(self)
-    aom_item_entity.SIGNAL("enable_gravity", self, 0.1)
+    aom_item_entity.SIGNAL("enable_gravity", self, 0.5)
 end)
 aom_item_entity.LISTEN("on_leave_water", function(self)
     aom_item_entity.SIGNAL("enable_gravity", self)
+end)
+
+aom_item_entity.LISTEN("should_float", function(self)
+    local iname = ItemStack(self.itemstring):get_name()
+    local all_items = not aom_item_entity.get(nil, "item_float_only_if_set", true)
+    if all_items or (minetest.get_item_group(iname, "floats") > 0)
+    or (minetest.get_item_group(iname, "wood") > 0) then
+        return true
+    end
 end)
 
 aom_item_entity.LISTEN("on_step", function(self, dtime, moveresult, ...)
@@ -66,6 +75,9 @@ aom_item_entity.LISTEN("on_step", function(self, dtime, moveresult, ...)
     self._is_in_water = (liquidtype == "source") or (liquidtype == "flowing")
     self._floating = (liquidtype == "source")
     self._floating = self._floating and not self._on_surface_water
+    if not aom_item_entity.CONDITIONAL("should_float", self) then
+        self._floating = false
+    end
 
     if self._is_in_water then
         vel = vel * aom_item_entity.get(nil, "item_water_deceleration", 0.98)
@@ -79,7 +91,7 @@ aom_item_entity.LISTEN("on_step", function(self, dtime, moveresult, ...)
 
     if self._floating then
         local factor = 1 - math.min(1, math.max(0, vel.y / 5))
-        local add = 3 * dtime * factor
+        local add = 8 * dtime * factor
         self.object:add_velocity(vector.new(0, add, 0))
     end
 end)

@@ -1,15 +1,29 @@
 
 # Purpose
 1. provide an item entity that is extensible so you don't need to override stuff and make jank workarounds
-2. make a builtin behavior equivalent but in a permissive license
+2. make a `builtin` alternative but in a permissive license
 
 It is not "to be compatible with existing item entity mods". Item entity mods that override the item entity will likely completely eradicate or severely break this mod.
+
+# Implemented behaviors
+- physics, gravity
+- sliding on slippery (and slight sliding on everything else)
+- items getting pushed out of solids
+- merging with nearby items
+- items laying flat (optional)
+- floating in water (optional)
+- items pushed by liquids (optional)
+- items burning in `fire` or `burns_items` group nodes (optional)
+- picking up nearby items (optional)
+- makes sounds when hitting the ground (optional)
+
+Default behaviour is similar to builtin, but with extra features like floating in water and burning in fire.
 
 # NOTE
 All listeners MUST return `"_cancel"` if using `self.object:remove()`. This is what tells the system that it should not run more code for this signal call. 
 
 # How it works
-All interactions and hooks are using signals, so that you can stick new bits on without having to override the item entity. You can create your own signal and listener at any time. Signals that have no listeners just terminate with no effect, and do not throw an error. You don't need to use these listeners all the time like this mods does, you could just use procedural just fine, but these are how you hook into the item entity's callbacks.
+All interactions and hooks are using signals, so that you can stick new bits on without having to override the item entity. You can create your own signal and listener at any time. Signals that have no listeners just terminate with no effect, and do not throw an error. You don't need to use these listeners all the time like this mod tries to however, you could use procedural code just fine, but these are how you hook into the item entity's callbacks without having to override anything.
 
 `aom_item_entity.LISTEN("mytag", ...)` is the same as `aom_item_entity.register_on_mytag(...)` would be in most Minetest dev.
 
@@ -79,7 +93,7 @@ end)
 -- NOTE: is called after `set_item`
 aom_item_entity.LISTEN("on_merged_with", function(self, object)
 end)
--- when items lay flat
+-- when items lay flat / hit floor if enabled
 aom_item_entity.LISTEN("item_stick", function(self)
 end)
 -- when item stops laying flat

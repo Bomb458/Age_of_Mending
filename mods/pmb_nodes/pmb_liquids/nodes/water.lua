@@ -7,7 +7,7 @@ minetest.register_node("pmb_liquids:water_source", {
     description = S("Water Source"),
     groups = {
         nature = 1, water_source = 1, liquid = 3,
-        water = 3, flowing = 0, dynamic_source=1, slippery = 1,
+        water = 3, flowing = 0, dynamic_source=1,
     },
     drawtype = "liquid",
     waving = 3,
@@ -58,7 +58,7 @@ local flowing_selectionbox = { -0.01, -0.01, -0.01, 0.01, 0.01, 0.01 }
 minetest.register_alias("pmb_nodes_surface:water_flowing", "pmb_liquids:water_flowing")
 minetest.register_node("pmb_liquids:water_flowing", {
     description = S("Flowing Water"),
-    groups = { nature = 1, water_flowing = 1, liquid = 3, water = 3, flowing = 1, dynamic_flow=1, slippery = 1, },
+    groups = { nature = 1, water_flowing = 1, liquid = 3, water = 3, flowing = 1, dynamic_flow=1, },
 
     special_tiles = {
         {
@@ -106,7 +106,7 @@ minetest.register_node("pmb_liquids:water_flowing", {
 minetest.register_alias("pmb_nodes_surface:river_water_source", "pmb_liquids:river_water_source")
 minetest.register_node("pmb_liquids:river_water_source", {
     description = S("River Water Source"),
-    groups = { nature = 1, water_source = 1, liquid = 3, water = 3, flowing = 0, slippery = 1, },
+    groups = { nature = 1, water_source = 1, liquid = 3, water = 3, flowing = 0, },
 
     tiles = {
         {
@@ -144,7 +144,7 @@ minetest.register_node("pmb_liquids:river_water_source", {
 minetest.register_alias("pmb_nodes_surface:river_water_flowing", "pmb_liquids:river_water_flowing")
 minetest.register_node("pmb_liquids:river_water_flowing", {
     description = S("River Water Flowing"),
-    groups = { nature = 1, water_flowing = 1, liquid = 3, water = 3, flowing = 1, slippery = 1, },
+    groups = { nature = 1, water_flowing = 1, liquid = 3, water = 3, flowing = 1, },
 
     special_tiles = {
         {

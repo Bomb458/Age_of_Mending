@@ -5,30 +5,12 @@ aom_item_entity.settings.grace_period = 0.05
 
 aom_item_entity.settings.item_pickup_key = "sneak"
 aom_item_entity.settings.item_auto_pickup = true
-aom_item_entity.settings.item_auto_pickup_delay = "sneak"
+aom_item_entity.settings.item_auto_pickup_delay = 3
 aom_item_entity.settings.item_auto_pickup_max_dist = 3
 aom_item_entity.settings.item_auto_pickup_max_dist = 2.5
 aom_item_entity.settings.graphics_item_lay_flat = true
 
 local has_aom_settings = minetest.get_modpath("aom_settings") ~= nil
-if has_aom_settings then
-    aom_settings.register_setting("item_auto_pickup", true, "Enable auto pickup")
-    aom_settings.register_setting("item_pickup_key", "sneak", "Pickup items key")
-    aom_settings.register_setting("item_auto_pickup_delay", 3, "Pickup delay")
-    aom_settings.register_setting("item_auto_pickup_max_dist", 2.5, "Pickup max distance")
-
-    aom_settings.register_setting("item_scale", 0.3, "Item scale", "server")
-    aom_settings.register_setting("item_float_in_water", false, "Items float in water", "server")
-    aom_settings.register_setting("item_water_push_vel", 4, "Items push vel in water", "server")
-    aom_settings.register_setting("item_sound", 0.2, "Item move sounds", "server")
-    aom_settings.register_setting("item_merge_dist", 0.4, "Item merge distance", "server")
-    aom_settings.register_setting("item_lay_flat", false, "Items lay flat", "server")
-    aom_settings.register_setting("item_float_height", 0.3, "Item float height on ground", "server")
-    aom_settings.register_setting("item_burn_in_fire", true, "Items can burn in fire", "server")
-    aom_settings.register_setting("item_burn_only_flammable", true, "Items only burn if marked flammable", "server")
-    aom_settings.register_setting("item_rotation", 2, "Items rotate radians per second", "server")
-    aom_settings.register_setting("item_initial_rotation", true, "Items have random initial rotation", "server")
-end
 
 -- interface with aom_settings
 function aom_item_entity.get(player, key, default)
