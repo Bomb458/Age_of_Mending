@@ -1,14 +1,16 @@
 
+# aom_settings
+Mirror of `aom_settings` from Age of Mending (AoM). This allows for world-level settings, and can be hooked into via `aom_ingame_menu` to give a GUI for changing your player or server settings. This does not give a GUI for modifying settings, it only allows you to actually have settings in the first place.
 
+## Getting setting values
+When getting a setting, use `aom_settings.get_setting(player, settingname, default)`. You can optionally specify a default, in which case if the setting doesn't exist and isn't set, this will be returned instead.
 
-
-# Usage
-In normal use for players, they just type /menu to open the menu. For compatibility, you can do the following after adding optional or full dependency.
+This allows you to have player based settings, which can be configurable ingame via formspecs (see: `aom_ingame_menu`).
 ```lua
 local function play_music(player, track)
     local volume = 1
     if minetest.get_modpath("aom_settings") then
-        volume = aom_settings.get_setting(player, "music_volume") or 1
+        volume = aom_settings.get_setting(player, "music_volume", 1)
     end
     if volume <= 0 then return end
     minetest.sound_play(track, {
@@ -18,6 +20,20 @@ local function play_music(player, track)
 end
 ```
 
-This allows you to have player based settings, which can be configurable ingame via formspecs.
+## Register new settings
+To register a setting, use `aom_settings.register_setting(settingname, default, non_technical_name)`. Settings are grouped by the first word, separated by `_` so; `item_pickup_distance` will be in the category `item` and `gameplay_node_drop_item` will be in the category `gameplay`.
+```lua
+aom_settings.register_setting("item_pickup_distance", false, "Item pickup distance")
+```
+Setting a setting that **doesn't exist** will **do nothing and have no effect**; settings must be registered first, and **can only be registered once** *(further register attempts will be ignored)*.
 
+
+## Server level settings
+You can also set server level settings, and they are accessed in exactly the same way, except `nil` is passed for the player since it isn't needed. Passing `nil` as the player will force the setting to be set, otherwise if a player or a string is given, it will check auth with `minetest.check_player_privs(player, "server")`.
+```lua
+aom_settings.register_setting("debug_enabled", false, "Debug enabled", "server")
+local debug = aom_settings.get_setting(nil, "debug_enabled", false)
+```
+
+**VERY IMPORTANT**: if making own setting GUI, it is important that some non-falsy value like `player or "nothing"` is given or else it is theoretically possible for a bad actor to set server settings by sending form fields. Similarly, sending a sha1 or some random value in the GUI formspec and checking for this as a second factor when submitting changes to settings is advisable for the same reason. See `aom_ingame_menu` for an example of this.
 
