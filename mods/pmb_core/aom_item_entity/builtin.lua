@@ -24,7 +24,7 @@ aom_item_entity.LISTEN("get_properties", function(self, props)
     props.is_visible = true
     props.glow = glow
     props.wield_item = self.itemstring
-    props.infotext = stack:get_description()
+    props.infotext = stack:get_description() .. "\nCount: " .. tostring(stack:get_count())
 end)
 
 aom_item_entity.LISTEN("set_item", function(self, item, ...)
