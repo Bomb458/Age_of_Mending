@@ -129,15 +129,17 @@ end
 -- register a player setting, using type(default) as a type
 function aom_settings.register_setting(name, default, desc, menuname)
     if not menuname then menuname = "player" end
-    if aom_settings.registered_settings[name] then return end -- don't allow re-registering
+    local already_registered = aom_settings.registered_settings[name]
+    local def = {}
+    if already_registered then def = already_registered end
     local t = type(default)
-    aom_settings.registered_settings[name] = {
-        name = name, -- technical name of setting
-        type = t, -- datatype
-        default = default, -- default value
-        desc = desc, -- non-technical name
-        menuname = menuname, -- which menu the setting is in
-    }
+    def.name = name -- technical name of setting
+    def.type = t -- datatype
+    def.default = default -- default value
+    def.desc = desc -- non-technical name
+    def.menuname = menuname -- which menu the setting is in
+    if already_registered then return end
+    aom_settings.registered_settings[name] = def
     table.insert(aom_settings.registered_settings_array, aom_settings.registered_settings[name])
 end
 

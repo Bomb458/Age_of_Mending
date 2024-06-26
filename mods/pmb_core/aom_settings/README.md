@@ -25,7 +25,7 @@ To register a setting, use `aom_settings.register_setting(settingname, default, 
 ```lua
 aom_settings.register_setting("item_pickup_distance", false, "Item pickup distance")
 ```
-Setting a setting that **doesn't exist** will **do nothing and have no effect**; settings must be registered first, and **can only be registered once** *(further register attempts will be ignored)*.
+Setting a setting that **doesn't exist** will **do nothing and have no effect**; settings must be registered first. You may overwrite existing settings by registering them again.
 
 
 ## Server level settings
