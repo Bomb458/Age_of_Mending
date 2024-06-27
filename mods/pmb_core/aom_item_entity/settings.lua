@@ -8,6 +8,7 @@ if minetest.get_modpath("age_of_mending") ~= nil then
     aom_settings.register_setting("item_auto_pickup_delay", 3, "Pickup delay")
     aom_settings.register_setting("item_auto_pickup_max_dist", 2.5, "Pickup max distance")
     -- server
+    aom_settings.register_setting("item_punchable", true, "Items can be punched to pickup", "server")
     aom_settings.register_setting("item_scale", 0.3, "Item scale", "server")
     aom_settings.register_setting("item_float_in_water", true, "Items float in water", "server")
     aom_settings.register_setting("item_float_only_if_set", true, "Items float only if group set", "server")
@@ -27,6 +28,7 @@ else -- if it's not Age of Mending, and is being used as a general api
     aom_settings.register_setting("item_auto_pickup_delay", 3, "Pickup delay")
     aom_settings.register_setting("item_auto_pickup_max_dist", 2.0, "Pickup max distance")
     -- server
+    aom_settings.register_setting("item_punchable", true, "Items can be punched to pickup", "server")
     aom_settings.register_setting("item_scale", 0.3, "Item scale", "server")
     aom_settings.register_setting("item_float_in_water", true, "Items float in water", "server")
     aom_settings.register_setting("item_float_only_if_set", false, "Items float only if group set", "server")

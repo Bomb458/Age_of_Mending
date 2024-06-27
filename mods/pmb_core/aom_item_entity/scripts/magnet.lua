@@ -20,7 +20,7 @@ aom_item_entity.LISTEN("on_magnet", function(self, dtime)
                     to_player = player:get_player_name(),
                     pitch = 0.8 + math.random() * 0.2
                 })
-                return aom_item_entity.SIGNAL("on_punch", self, player)
+                return aom_item_entity.SIGNAL("pickup_item", self, player, false)
             else
                 self._picking_up_by = nil
                 self:enable_physics()

@@ -88,12 +88,15 @@ function aom_item_entity.new_drop(itemstack, dropper, pos)
 	local item = itemstack:take_item(cnt)
 	local obj = minetest.add_item(p, item)
 	if obj then
-		if is_player then
+        local ent = obj:get_luaentity()
+		if ent and is_player then
             -- imitate builtin
 			local dir = vector.multiply(dropper:get_look_dir(), 2.9)
             dir.y = dir.y + 2
 			obj:set_velocity(dir)
-			obj:get_luaentity().dropped_by = dropper:get_player_name()
+			ent.dropped_by = dropper:get_player_name()
+
+            aom_item_entity.SIGNAL("on_item_drop", ent, item, dropper)
 		end
 		return itemstack
 	end

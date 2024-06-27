@@ -16,6 +16,7 @@ dofile(mod_path .. "/scripts/push_out_of_nodes.lua")
 dofile(mod_path .. "/scripts/sounds.lua")
 dofile(mod_path .. "/scripts/flow_in_water.lua")
 dofile(mod_path .. "/scripts/burn_in_fire.lua")
+dofile(mod_path .. "/scripts/item_def_callbacks.lua")
 
 -- check if conflicting mods
 dofile(mod_path .. "/check_compatibility.lua")

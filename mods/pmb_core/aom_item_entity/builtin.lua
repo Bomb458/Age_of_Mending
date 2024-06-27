@@ -69,38 +69,49 @@ aom_item_entity.LISTEN("on_step", function(self, dtime, moveresult, ...)
     end
 end)
 
+
+aom_item_entity.LISTEN("pickup_item", function(self, picker, is_punch)
+    local oldstack = ItemStack(self.itemstring)
+    local leftoverstack
+
+    local changes = false
+    local pickupable = (not is_punch) or aom_item_entity.get(picker, "item_punchable", true)
+    if pickupable and minetest.is_player(picker) then
+        local inv = picker:get_inventory()
+        leftoverstack = inv:add_item("main", ItemStack(self.itemstring))
+        local difference = oldstack:get_count() - leftoverstack:get_count()
+        if difference ~= 0 then
+            changes = true
+        end
+        local added_stack = ItemStack(oldstack)
+        added_stack:set_count(difference)
+        -- signal that this has been picked up
+        local ret = aom_item_entity.SIGNAL("on_item_picked_up", self, added_stack, picker)
+        if ret == "_cancel" then return ret end
+    end
+    -- if nothing left, delete
+    if leftoverstack and leftoverstack:is_empty() then
+        self.itemstring = ""
+        self.object:remove()
+        return "_cancel"
+    elseif changes then
+        -- otherwise set this to the new stack
+        self:set_item(leftoverstack)
+    end
+end)
+
 aom_item_entity.LISTEN("on_punch", function(self, puncher, time_from_last_punch, tool_capabilities, dir, damage, ...)
     -- just delete empty ones
     if self.itemstring == "" then
         self.object:remove()
         return "_cancel"
     end
-
+    -- don't pickup by projectiles
     if tool_capabilities and tool_capabilities.damage_groups.projectile then
         return
     end
-
-    local itemstack = ItemStack(self.itemstring)
-    local itemname = itemstack:get_name()
-
-    -- if the item has an on_pickup function, use it
-    local def = minetest.registered_items[itemname]
-    if def and def.on_pickup then
-        local ret = def.on_pickup(itemstack, puncher, {type = "object", ref = self.object}, ...)
-        if ret then
-            itemstack = ItemStack(ret)
-        end
-    end
-
-    -- if nothing left, delete
-    if itemstack:is_empty() then
-        self.itemstring = ""
-        self.object:remove()
-        return "_cancel"
-    else
-        -- otherwise set this to the new stack
-        self:set_item(itemstack)
-    end
+    -- use pickup signal
+    return aom_item_entity.SIGNAL("pickup_item", self, puncher, true)
 end)
 
 aom_item_entity.LISTEN("get_staticdata", function(self, data)

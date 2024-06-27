@@ -103,3 +103,21 @@ end)
 aom_item_entity.LISTEN("do_idle_rotation", function(self, dtime)
 end)
 ```
+
+# Item definitions
+There are some callbacks when an item hits certain events.
+```lua
+local itemdef = {
+    -- these are all `no return` or `"_cancel"` to stop further callbacks running
+    -- called every frame for every item entity of this item
+    _on_item_step = function (self, dtime, moveresult, ...)
+    end,
+    -- called once when the item is first spawned in
+    _on_item_drop = function(self, itemstack, dropper)
+    end,
+    -- called once AFTER the item enters the inventory, and BEFORE it calls `object:remove()`
+    -- `itemstack` is the itemstack that was added to the inventory, but changes to this itemstack don't have effect
+    _on_item_pickup = function(self, itemstack, picker)
+    end,
+}
+```
