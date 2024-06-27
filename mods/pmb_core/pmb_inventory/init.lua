@@ -6,6 +6,7 @@ local S = minetest.get_translator(mod_name)
 pmb_inventory = {}
 
 
+dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "fix_formspec_receive_fields.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "formspecs.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "drop_contents.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "player.lua")

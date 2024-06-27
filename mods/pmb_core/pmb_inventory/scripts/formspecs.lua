@@ -51,20 +51,3 @@ end
 minetest.register_on_player_receive_fields(function(player, formname, fields)
     return pmb_inventory.on_player_receive_fields(player, formname, fields)
 end)
-
-local function tmpfix(pos, formname, fields, player)
-    if not minetest.is_player(player) then return end
-    for _, func in ipairs(minetest.registered_on_player_receive_fields) do
-        func(player, formname, fields)
-    end
-end
-
-minetest.register_on_mods_loaded(function()
-    for nodename, def in pairs(minetest.registered_nodes) do
-        if def._has_formspec then
-            minetest.override_item(nodename, {
-                on_receive_fields = tmpfix
-            })
-        end
-    end
-end)
