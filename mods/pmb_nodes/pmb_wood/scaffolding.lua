@@ -39,6 +39,10 @@ minetest.register_node("pmb_wood:scaffolding", {
     use_texture_alpha = "opaque",
     sounds = pmb_sounds.default_wood(),
     on_place = function(itemstack, placer, pointed_thing)
+        local ret = pmb_util.try_rightclick(itemstack, placer, pointed_thing, false)
+        if ret then
+            return ret
+        end
         local below_pos = placer:get_pos()
         below_pos.y = below_pos.y - 1
         local is_player = minetest.is_player(placer)
@@ -97,6 +101,9 @@ if minetest.get_modpath("pmb_tcraft") then
         items = {
             ["pmb_items:stick"] = 8,
         },
+        tags = {
+            "tools"
+        }
     })
 end
 
@@ -115,7 +122,7 @@ local flat_box = {
 minetest.register_node('pmb_wood:crude_ladder', {
     description = S("Crude Ladder"),
     _tt_long_desc = S("Can be climbed"),
-    groups = { item_crude_ladder = 1, dig_immediate = 3, ladder = 1 },
+    groups = { item_crude_ladder = 1, dig_immediate = 3, furniture = 1, ladder = 1 },
     drawtype = "signlike",
     -- node_box = flat_box,
     selection_box = flat_box,

@@ -2,6 +2,7 @@ local mod_name = minetest.get_current_modname()
 local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
+local has_pmb_tcraft = (minetest.get_modpath("pmb_tcraft") ~= nil)
 
 local function ends_in(input, ending)
   if string.sub(input, string.len(input) - (string.len(ending)-1), string.len(input)) == ending then
@@ -208,6 +209,36 @@ function pmb_wood.register_leaves(name, tiles, tiles_opaque)
         })
     end,
   })
+  if has_pmb_tcraft then
+    pmb_tcraft.register_craft({
+      output = "pmb_wood:" .. node_name .. "_solid_leaves 40",
+      extra_items = {
+        "pmb_items:wooden_cup",
+      },
+      items = {
+        ["pmb_items:wooden_cup_water"] = 1,
+        ["pmb_trees:" .. node_name .. "_sapling"] = 1,
+        ["pmb_items:plant_fibre"] = 4,
+      },
+        tags = {
+          "decor"
+        }
+    })
+    pmb_tcraft.register_craft({
+      output = "pmb_wood:" .. node_name .. "_mesh_leaves 20",
+      extra_items = {
+        "pmb_items:wooden_cup",
+      },
+      items = {
+        ["pmb_items:wooden_cup_water"] = 1,
+        ["pmb_trees:" .. node_name .. "_sapling"] = 1,
+        ["pmb_items:plant_fibre"] = 4,
+      },
+        tags = {
+          "decor"
+        }
+    })
+  end
 end
 
 

@@ -19,7 +19,9 @@ pmb_inventory.tcraft.tabs_index = {
     {"furniture", "pmb_inv_tfurniture.png"},
     {"food", "pmb_inv_tfood.png"},
     {"tools", "pmb_inv_ttools.png"},
+    {"mechanisms", "pmb_inv_tmech.png"},
     {"goods", "pmb_inv_tgoods.png"},
+    {"decor", "pmb_inv_tdecor.png"},
     {"misc", "pmb_inv_tmisc.png"},
 }
 

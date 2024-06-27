@@ -56,7 +56,7 @@ for i = 0, variant_count do
         is_ground_content = true,
         sunlight_propagates = true,
         selection_box = grass_box,
-        groups = { nature = 1, attached_node = 1, flamamble = 1, item_grass = 1, dig_immediate = 3, flora = 1, },
+        groups = { nature = 1, attached_node = 1, flamamble = 1, item_grass = 1, dig_immediate = 3, flora = 1, decoration = 1, },
         drop = "pmb_flora:rush_grass_0",
         tiles = {"pmb_rush_grass_" .. i .. ".png"},
         buildable_to = true,

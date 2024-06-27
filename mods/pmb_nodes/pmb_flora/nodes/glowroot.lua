@@ -144,7 +144,7 @@ minetest.register_node('pmb_flora:glowroot_plant_4', {
     selection_box = glowroot_box,
     groups = {
         nature = 1, attached_node = 1, item_burns = 1, item_glowroot_plant = 1,
-        dig_immediate = 3, flora = 1, growth_stage = 4, },
+        dig_immediate = 3, flora = 1, growth_stage = 4, decoration = 1, },
     _growth_stage = 4,
     drop = drops.full,
     use_texture_alpha = "clip",

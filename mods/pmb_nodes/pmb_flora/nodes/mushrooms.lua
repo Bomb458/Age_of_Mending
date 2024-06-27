@@ -25,7 +25,7 @@ function pmb_flora.register_mushroom(name, params)
         sunlight_propagates = true,
         selection_box = mushroom_box,
         groups = { nature = 1, attached_node = 1, ["item_mushroom_"..node_name] = 1,
-            snappy = 3, dig_immediate = 3, flora = 1, mushroom = 1, item_burns = 1, },
+            snappy = 3, dig_immediate = 3, flora = 1, mushroom = 1, item_burns = 1, decoration = 1, },
         tiles = {"pmb_mushroom_"..node_name..".png"},
         sounds = pmb_sounds.default_plant(),
         on_place = function(itemstack, placer, pointed_thing)

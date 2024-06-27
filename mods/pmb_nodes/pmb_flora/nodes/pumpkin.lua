@@ -161,7 +161,7 @@ minetest.register_node("pmb_flora:pumpkin_plant_dead", {
 minetest.register_node("pmb_flora:pumpkin", {
     description = S("Pumpkin"),
     _tt_long_desc = S("Pumpkin"),
-    groups = { item_pumpkin = 1, dig_immediate = 3, item_burns = 1, solid = 1, pumpkin = 1 },
+    groups = { item_pumpkin = 1, dig_immediate = 3, item_burns = 1, solid = 1, pumpkin = 1, decoration = 1, },
     tiles = {
         "pmb_pumpkin_top.png",
         "pmb_pumpkin_bottom.png",
@@ -252,7 +252,7 @@ minetest.register_node("pmb_flora:pumpkin_2", {
 minetest.register_node("pmb_flora:pumpkin_seeds", {
     description = S("Pumpkin Seed"),
     _tt_long_desc = S("Pumpkin seeds for planting"),
-    groups = { item_pumpkin = 1, dig_immediate = 3, item_burns = 1, solid = 1, pumpkin = 1 },
+    groups = { item_pumpkin = 1, dig_immediate = 3, item_burns = 1, solid = 1, pumpkin = 1, decoration = 1, },
     drawtype = "signlike",
     node_box = plant_box,
     buildable_to = false,
