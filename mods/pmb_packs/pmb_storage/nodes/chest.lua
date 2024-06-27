@@ -5,7 +5,7 @@ local S = minetest.get_translator(mod_name)
 
 
 local formspec
-do
+minetest.register_on_mods_loaded(function()
     local fs, size = pmb_inventory.player.get_formspec(nil)
     local y = 12-size.y-2.3
 
@@ -15,7 +15,7 @@ do
     "list[context;main;6,"..tostring(y-2.2)..";10,3;]"..
     "listring[context;main]"..
     "listring[current_player;main]"
-end
+end)
 
 
 
@@ -52,7 +52,8 @@ minetest.register_node('pmb_storage:chest', {
     end,
     _on_node_update = function(pos, cause)
         if set_up_inventory(pos) then return true end
-    end
+    end,
+    _has_formspec = true,
 })
 
 

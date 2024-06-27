@@ -49,7 +49,7 @@ if true then
 end
 
 local formspec
-do
+minetest.register_on_mods_loaded(function()
     local fs, size = pmb_inventory.player.get_formspec(nil)
     local y = 12-size.y-2
     formspec = (
@@ -60,7 +60,7 @@ do
         "listring[context;main]"..
         "listring[current_player;main]"
     )
-end
+end)
 
 
 local function fix_formspec(pos)
@@ -146,6 +146,7 @@ minetest.register_node('pmb_pipes:pipe', {
     on_metadata_inventory_take = function(pos, listname, index, stack, player)
         pmb_pipes.start_timer(pos)
     end,
+    _has_formspec = true,
 })
 
 if true then
