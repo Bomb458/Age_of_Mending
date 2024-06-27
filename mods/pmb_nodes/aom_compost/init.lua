@@ -7,7 +7,7 @@ aom_compost = {}
 -- dofile(mod_path .. DIR_DELIM .. "api.lua")
 
 local function get_random_time()
-    return math.random(250,300)
+    return math.random(500,600)
 end
 
 local function on_timer(pos, time)
