@@ -17,7 +17,7 @@ end
 
 minetest.register_abm({
     nodenames = {"group:sapling"},
-    interval = 32.0,
+    interval = 90.0,
     chance = 20,
     action = function(pos, node, active_object_count, active_object_count_wider)
         pmb_util.did_abm("sapling")
