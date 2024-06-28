@@ -39,6 +39,8 @@ dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "formspec_actions.lua"
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "try_rightclick.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "find_biome.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "item_display.lua")
+dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "player_force_set_velocity.lua")
+dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "player_force_move_pos.lua")
 
 -- nodes
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "air_lights.lua")
