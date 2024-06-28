@@ -38,7 +38,7 @@ end
 -- drop item, or if no item then drop the frame
 function aom_itemframe.drop_item(self, user)
     -- if there's no item, dig the itemframe instead
-    if not self._itemstring then aom_itemframe.dig_itemframe(self) end
+    if not self._itemstring then aom_itemframe.dig_itemframe(self, user) end
     local stack = ItemStack(self._itemstring)
     aom_itemframe.try_give_item(self, stack, user)
     self._itemstring = nil

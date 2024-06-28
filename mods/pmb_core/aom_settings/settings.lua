@@ -66,6 +66,7 @@ function aom_settings.get_setting(player, settingname, default)
         if val == nil then val = setting.default end
         if val == nil then return default else return val end
     end
+    if not minetest.is_player(player) then return end
     local pi = aom_settings.check_player(player)
     local plval = pi.settings[settingname]
     if plval == nil then plval = setting.default end
