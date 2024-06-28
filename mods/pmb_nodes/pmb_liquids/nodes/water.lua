@@ -58,7 +58,7 @@ local flowing_selectionbox = { -0.01, -0.01, -0.01, 0.01, 0.01, 0.01 }
 minetest.register_alias("pmb_nodes_surface:water_flowing", "pmb_liquids:water_flowing")
 minetest.register_node("pmb_liquids:water_flowing", {
     description = S("Flowing Water"),
-    groups = { nature = 1, water_flowing = 1, liquid = 3, water = 3, flowing = 1, dynamic_flow=1, },
+    groups = { nature = 1, water_flowing = 1, not_in_creative_inventory = 1, liquid = 3, water = 3, flowing = 1, dynamic_flow=1, },
 
     special_tiles = {
         {
@@ -144,7 +144,7 @@ minetest.register_node("pmb_liquids:river_water_source", {
 minetest.register_alias("pmb_nodes_surface:river_water_flowing", "pmb_liquids:river_water_flowing")
 minetest.register_node("pmb_liquids:river_water_flowing", {
     description = S("River Water Flowing"),
-    groups = { nature = 1, water_flowing = 1, liquid = 3, water = 3, flowing = 1, },
+    groups = { nature = 1, water_flowing = 1, not_in_creative_inventory = 1, liquid = 3, water = 3, flowing = 1, },
 
     special_tiles = {
         {
@@ -228,7 +228,7 @@ minetest.register_node("pmb_liquids:lava_source", {
 minetest.register_alias("pmb_nodes_surface:lava_flowing", "pmb_liquids:lava_flowing")
 minetest.register_node("pmb_liquids:lava_flowing", {
     description = S("Lava Flowing"),
-    groups = { nature = 1, lava_flowing = 1, liquid = 1, lava = 1, flowing = 1 },
+    groups = { nature = 1, lava_flowing = 1, not_in_creative_inventory = 1, liquid = 1, lava = 1, flowing = 1 },
 
     special_tiles = {
         {

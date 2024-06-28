@@ -118,7 +118,7 @@ for i=0, 4 do
         is_ground_content = true,
         sunlight_propagates = true,
         selection_box = flax_box,
-        groups = { nature = 1, attached_node = 1, item_burns = 1, item_flax_plant = 1,
+        groups = { nature = 1, attached_node = 1, not_in_creative_inventory = 1, item_burns = 1, item_flax_plant = 1,
             dig_immediate = 3, flora = 1, growth_stage = i, flax_growing = growing },
         _growth_stage = i,
         drop = drop,

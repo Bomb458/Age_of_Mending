@@ -10,7 +10,7 @@ end
 for i = 1, 14 do
     minetest.register_node("pmb_util:light_node_"..i, {
         description = "Light",
-        groups = { pmb_util_transient_light = i, },
+        groups = { pmb_util_transient_light = i, not_in_creative_inventory = 1, },
         paramtype = 'light',
         drawtype = "airlike",
         floodable = true,

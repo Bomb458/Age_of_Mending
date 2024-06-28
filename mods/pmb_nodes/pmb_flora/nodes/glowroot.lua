@@ -106,7 +106,7 @@ for i=0, 3 do
         selection_box = glowroot_box,
         groups = {
             nature = 1, attached_node = 1, item_burns = 1, item_glowroot_plant = 1,
-            dig_immediate = 3, flora = 1, growth_stage = i, glowroot_growing = growing },
+            dig_immediate = 3, flora = 1, growth_stage = i, glowroot_growing = growing, not_in_creative_inventory = 1 },
         _growth_stage = i,
         drop = drop,
         tiles = tiles,
