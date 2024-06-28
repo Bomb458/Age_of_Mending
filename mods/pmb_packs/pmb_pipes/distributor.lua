@@ -21,24 +21,24 @@ local function get_adjacent_outputs(pos, exclude)
 end
 
 
-local formspec
-minetest.register_on_mods_loaded(function()
+local function get_formspec()
     local fs, size = pmb_inventory.player.get_formspec(nil)
     local y = 12-size.y-2
-    formspec = (
-        fs..
-        pmb_inventory.get_9patch(10, y-1.5, 2, 2, pmb_inventory.get_bg9patch_texture("#8e6e59"), "false", "32")..
-        ((pmb_inventory and pmb_inventory.get_itemslot_array(10.5, y-1, 1, 1)) or "")..
-        "list[context;main;10.5,"..tostring(y-1)..";1,1;]"..
-        "listring[context;main]"..
+    return table.concat({
+        fs,
+        pmb_inventory.get_9patch(10, y-1.5, 2, 2, pmb_inventory.get_bg9patch_texture("#8e6e59"), "false", "32"),
+        ((pmb_inventory and pmb_inventory.get_itemslot_array(10.5, y-1, 1, 1)) or ""),
+        "list[context;main;10.5,"..tostring(y-1)..";1,1;]",
+        "listring[context;main]",
         "listring[current_player;main]"
-    )
-end)
+    })
+end
 
 
 local function fix_formspec(pos)
     -- set up the formspec and stuff
     local meta = minetest.get_meta(pos)
+    local formspec = get_formspec()
     if meta:get_string("formspec") == formspec then return end
     meta:set_string("formspec", formspec)
     meta:set_string("infotext", "Distributor");
@@ -96,9 +96,6 @@ minetest.register_node('pmb_pipes:distributor', {
     end,
     on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
         fix_formspec(pos)
-    end,
-    _on_node_update = function(pos)
-        if fix_formspec(pos) then return true end
     end,
     on_metadata_inventory_move = function(pos, from_list, from_index, to_list, to_index, count, player)
         pmb_pipes.start_timer(pos)

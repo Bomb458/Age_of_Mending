@@ -2,26 +2,24 @@ local mod_name = minetest.get_current_modname()
 local S = minetest.get_translator(mod_name)
 
 
-
-
-local formspec
-minetest.register_on_mods_loaded(function()
+local function get_formspec()
     local fs, size = pmb_inventory.player.get_formspec(nil)
     local y = 12-size.y-2.3
 
-    formspec = fs..
-    pmb_inventory.get_9patch(5.5, y-2.79, 11, 4, pmb_inventory.get_bg9patch_texture("#65958d"), "false", 32)..
-    pmb_inventory.get_itemslot_array(6, y-2.2, 10, 3)..
-    "list[context;main;6,"..tostring(y-2.2)..";10,3;]"..
-    "listring[context;main]"..
-    "listring[current_player;main]"
-end)
-
-
+    return table.concat({
+        fs,
+        pmb_inventory.get_9patch(5.5, y-2.79, 11, 4, pmb_inventory.get_bg9patch_texture("#65958d"), "false", 32),
+        pmb_inventory.get_itemslot_array(6, y-2.2, 10, 3),
+        "list[context;main;6,"..tostring(y-2.2)..";10,3;]",
+        "listring[context;main]",
+        "listring[current_player;main]"
+})
+end
 
 local function set_up_inventory(pos)
     local meta = minetest.get_meta(pos)
     local inv = meta:get_inventory()
+    local formspec = get_formspec()
     if meta:get_string("formspec") == formspec then return end
     inv:set_size("main", 10*3)
     meta:set_string("formspec", formspec)

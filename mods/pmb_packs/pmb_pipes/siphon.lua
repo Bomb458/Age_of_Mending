@@ -68,26 +68,26 @@ local function get_filter(pos)
 end
 
 
-local formspec = ""
-minetest.register_on_mods_loaded(function()
+local function get_formspec()
     local fs, size = pmb_inventory.player.get_formspec(nil)
     local y = 12-size.y-2
-    formspec = (
-        fs..
-        pmb_inventory.get_9patch(8, y-3.5, 6, 4, pmb_inventory.get_bg9patch_texture("#8e6e59"), "false", "32")..
-        "image[10.2,"..tostring(y-2)..";2,1;pmb_pipes_text_filter.png]"..
-        ((pmb_inventory.get_itemslot_array(8.5, y-1, 5, 1)) or "")..
-        "list[context;filter;8.5,"..tostring(y-1)..";5,1;]"..
-        ((pmb_inventory.get_itemslot_array(10.5, y-3, 1, 1)) or "")..
-        "list[context;main;10.5,"..tostring(y-3)..";1,1;]"..
-        "listring[context;main]"..
+    return table.concat({
+        fs,
+        pmb_inventory.get_9patch(8, y-3.5, 6, 4, pmb_inventory.get_bg9patch_texture("#8e6e59"), "false", "32"),
+        "image[10.2,"..tostring(y-2)..";2,1;pmb_pipes_text_filter.png]",
+        ((pmb_inventory.get_itemslot_array(8.5, y-1, 5, 1)) or ""),
+        "list[context;filter;8.5,"..tostring(y-1)..";5,1;]",
+        ((pmb_inventory.get_itemslot_array(10.5, y-3, 1, 1)) or ""),
+        "list[context;main;10.5,"..tostring(y-3)..";1,1;]",
+        "listring[context;main]",
         "listring[current_player;main]"
-    )
-end)
+    })
+end
 
 local function fix_formspec(pos)
     -- set up the formspec and stuff
     local meta = minetest.get_meta(pos)
+    local formspec = get_formspec()
     if meta:get_string("formspec") == formspec then return end
     local inv = meta:get_inventory()
     inv:set_size("filter", 5)
@@ -160,7 +160,6 @@ minetest.register_node('pmb_pipes:siphon', {
         if not nt:is_started() then
             nt:start(1.0)
         end
-        if fix_formspec(pos) then return true end
     end,
     on_metadata_inventory_move = function(pos, from_list, from_index, to_list, to_index, count, player)
         pmb_pipes.start_timer(pos)
