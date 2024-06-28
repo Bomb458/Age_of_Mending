@@ -7,6 +7,9 @@ minetest.register_node('pmb_stone:stone_brick', {
     groups = { full_solid = 1, item_stone_brick = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"pmb_stone_brick.png"},
     sounds = pmb_sounds.default_stone(),
+    _scrap = {
+        ["aom_scrap:stone"] = 8,
+    },
 })
 if true then
     local g = "pmb_stone:cobble"
@@ -26,6 +29,9 @@ minetest.register_node('pmb_stone:stone_brick_fine', {
     groups = { full_solid = 1, item_stone_brick_fine = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"pmb_stone_brick_fine.png"},
     sounds = pmb_sounds.default_stone(),
+    _scrap = {
+        ["aom_scrap:stone"] = 8,
+    },
 })
 if true then
     local s = "pmb_stone:cobble"
@@ -51,6 +57,9 @@ minetest.register_node('pmb_stone:stone_brick_ruin', {
         }
     },
     sounds = pmb_sounds.default_stone(),
+    _scrap = {
+        ["aom_scrap:stone"] = 8,
+    },
 })
 if true then
     local g = "pmb_stone:stone_brick"
@@ -72,6 +81,9 @@ minetest.register_node('pmb_stone:stone_brick_pillar', {
     sounds = pmb_sounds.default_stone(),
     paramtype2 = "facedir",
     on_place = pmb_util.rotate_and_place,
+    _scrap = {
+        ["aom_scrap:stone"] = 8,
+    },
 })
 if true then
     local g = "pmb_stone:stone_brick"
@@ -92,6 +104,9 @@ minetest.register_node('pmb_stone:stone_brick_ornate', {
     groups = { full_solid = 1, item_stone_brick_ornate = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"pmb_stone_brick_ornate.png"},
     sounds = pmb_sounds.default_stone(),
+    _scrap = {
+        ["aom_scrap:stone"] = 8,
+    },
 })
 if true then
     local g = "pmb_stone:stone_brick"
@@ -113,6 +128,9 @@ minetest.register_node('pmb_stone:stone_brick_lamp', {
     sounds = pmb_sounds.default_stone(),
     light_source = 14,
     paramtype = "light",
+    _scrap = {
+        ["aom_scrap:stone"] = 8,
+    },
 })
 if true then
     local g = "pmb_stone:stone_brick_ornate"
@@ -164,6 +182,9 @@ minetest.register_node('pmb_stone:stone_brick_left', {
     paramtype2 = "facedir",
     _alternate = "pmb_stone:stone_brick_right",
     on_place = place_long_brick,
+    _scrap = {
+        ["aom_scrap:stone"] = 8,
+    },
 })
 if true then
     local g = "pmb_stone:stone_brick"
@@ -198,6 +219,9 @@ minetest.register_node('pmb_stone:stone_brick_right', {
     _alternate = "pmb_stone:stone_brick_left",
     drop = "pmb_stone:stone_brick_left",
     on_place = place_long_brick,
+    _scrap = {
+        ["aom_scrap:stone"] = 8,
+    },
 })
 minetest.register_craft({
     output = "pmb_stone:stone_brick_right",

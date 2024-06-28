@@ -15,6 +15,9 @@ minetest.register_node("pmb_stone:stone", {
     tiles = { "pmb_stone_stone.png" },
     drop = "pmb_stone:cobble",
     sounds = pmb_sounds.default_stone(),
+    _scrap = {
+        ["aom_scrap:stone"] = 8,
+    },
     -- light_source = 10,
 }) pmb_util.register_all_shapes("pmb_stone:stone")
 
@@ -66,6 +69,9 @@ minetest.register_node("pmb_stone:cobble", {
         solid = 1, suffocates = 2, cracky = 1, stone = 1, natural_stone = 1},
     tiles = { "pmb_stone_cobble.png" },
     sounds = pmb_sounds.default_stone(),
+    _scrap = {
+        ["aom_scrap:stone"] = 8,
+    },
 }) pmb_util.register_all_shapes("pmb_stone:cobble", {}, {remove_groups={"cobble"}})
 
 pmb_tcraft.register_craft({
@@ -83,6 +89,9 @@ minetest.register_node("pmb_stone:cobble_moss_1", {
     tiles = { "pmb_stone_cobble.png^pmb_stone_cobble_moss_1.png" },
     drop = "pmb_stone:cobble_moss_1",
     sounds = pmb_sounds.default_stone(),
+    _scrap = {
+        ["aom_scrap:stone"] = 8,
+    },
 }) pmb_util.register_all_shapes("pmb_stone:cobble_moss_1")
 
 pmb_tcraft.register_craft({
@@ -104,6 +113,9 @@ minetest.register_node("pmb_stone:cobble_moss_2", {
     tiles = { "pmb_stone_cobble.png^pmb_stone_cobble_moss_2.png" },
     drop = "pmb_stone:cobble_moss_2",
     sounds = pmb_sounds.default_stone(),
+    _scrap = {
+        ["aom_scrap:stone"] = 8,
+    },
 }) pmb_util.register_all_shapes("pmb_stone:cobble_moss_2")
 
 pmb_tcraft.register_craft({

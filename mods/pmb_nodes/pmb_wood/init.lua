@@ -65,6 +65,9 @@ function pmb_wood.register_planks(name, tiles)
       wood = 1, ["item_"..name.."_planks"] = 1, planks = 1, flammable = 1, fuel = log_fuel/2 },
     tiles = tiles,
     sounds = pmb_sounds.default_wood(),
+    _scrap = {
+      ["aom_scrap:"..node_name] = 8,
+    },
   })
   minetest.register_craft({
     output = 'pmb_wood:' .. node_name .. '_planks ' .. planks_per_log,
@@ -102,6 +105,9 @@ function pmb_wood.register_plank(name, tiles)
     tiles = tiles,
     sounds = pmb_sounds.default_wood(),
     on_place = pmb_util.rotate_and_place,
+    _scrap = {
+      ["aom_scrap:"..node_name] = 1,
+    },
   })
   minetest.register_craft({
     output = 'pmb_wood:' .. node_name .. '_plank ' .. plank_per_planks,
@@ -127,6 +133,9 @@ function pmb_wood.register_log(name, tiles)
     after_dig_node = function(pos, oldnode, oldmetadata, digger)
       test_for_break_me(pos, "treefeller_start", digger, 1)
     end,
+    _scrap = {
+      ["aom_scrap:"..node_name] = 8*4,
+    },
   })
   pmb_util.register_slab( 'pmb_wood:' .. node_name .. '_log')
   pmb_util.register_post( 'pmb_wood:' .. node_name .. '_log')

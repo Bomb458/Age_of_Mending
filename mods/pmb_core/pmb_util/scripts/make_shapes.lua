@@ -16,6 +16,17 @@ local function texture_align_world(tiles)
 end
 
 
+local function apply_scrap_values(def, mult)
+    if not def._scrap then return end
+    def._scrap = table.copy(def._scrap)
+    for iname, val in pairs(def._scrap) do
+        def._scrap[iname] = math.floor(val * mult)
+        if def._scrap[iname] == 0 then
+            def._scrap[iname] = nil
+        end
+    end
+end
+
 local slab_box = {
     -8/16,  -8/16, -8/16,
      8/16,   0,     8/16
@@ -23,6 +34,7 @@ local slab_box = {
 function pmb_util.register_slab(node_name, flags)
     if not flags then flags = {} end
     local def = table.copy(minetest.registered_nodes[node_name])
+    def.name = node_name .. '_slab'
     def.groups = table.copy(def.groups)
     if not def then error(node_name.." is not a real node! Cannot make a slab!") end
     local name = string.split(node_name, ":")[1]
@@ -37,6 +49,7 @@ function pmb_util.register_slab(node_name, flags)
     end
     def.description = (def.description .. ' slab')
     if def.groups.fuel then def.groups.fuel = math.floor(def.groups.fuel * 0.5) end
+    apply_scrap_values(def, 4/8)
     def.drawtype = "nodebox"
     def.paramtype = "light"
     def.paramtype2 = "facedir"
@@ -63,7 +76,7 @@ function pmb_util.register_slab(node_name, flags)
     end
     def._full_block = node_name
 
-    minetest.register_node(node_name .. '_slab', def)
+    minetest.register_node(def.name, def)
 
     if minetest.get_modpath("pmb_tcraft") then
         pmb_tcraft.register_craft({
@@ -102,6 +115,7 @@ local stair_box = {
 function pmb_util.register_stair(node_name, flags)
     if not flags then flags = {} end
     local def = table.copy(minetest.registered_nodes[node_name])
+    def.name = node_name .. '_stair'
     def.groups = table.copy(def.groups)
     if not def then error(node_name.." is not a real node! Cannot make a stair!") end
     local name = string.split(node_name, ":")[1]
@@ -116,6 +130,7 @@ function pmb_util.register_stair(node_name, flags)
     end
     def.description = (def.description .. ' stair')
     if def.groups.fuel then def.groups.fuel = math.floor(def.groups.fuel * 0.75) end
+    apply_scrap_values(def, 6/8)
     def.drawtype = "nodebox"
     def.paramtype = "light"
     def.paramtype2 = "facedir"
@@ -142,7 +157,7 @@ function pmb_util.register_stair(node_name, flags)
     end
     def._full_block = node_name
 
-    minetest.register_node(node_name .. '_stair', def)
+    minetest.register_node(def.name, def)
 
     if minetest.get_modpath("pmb_tcraft") then
         pmb_tcraft.register_craft({
@@ -168,6 +183,7 @@ local beam_box = {
 function pmb_util.register_beam(node_name, flags)
     if not flags then flags = {} end
     local def = table.copy(minetest.registered_nodes[node_name])
+    def.name = node_name .. '_beam'
     def.groups = table.copy(def.groups)
     if not def then error(node_name.." is not a real node! Cannot make a beam!") end
     local name = string.split(node_name, ":")[1]
@@ -182,6 +198,7 @@ function pmb_util.register_beam(node_name, flags)
     end
     def.description = (def.description .. ' beam')
     if def.groups.fuel then def.groups.fuel = math.floor(def.groups.fuel * 0.25) end
+    apply_scrap_values(def, 1/8)
     def.drawtype = "nodebox"
     def.paramtype = "light"
     def.paramtype2 = "facedir"
@@ -208,7 +225,7 @@ function pmb_util.register_beam(node_name, flags)
     end
     def._full_block = node_name
 
-    minetest.register_node(node_name .. '_beam', def)
+    minetest.register_node(def.name, def)
 
     if minetest.get_modpath("pmb_tcraft") then
         pmb_tcraft.register_craft({
@@ -229,6 +246,7 @@ local post_count = 3
 function pmb_util.register_post(node_name, flags)
     if not flags then flags = {} end
     local def = table.copy(minetest.registered_nodes[node_name])
+    def.name = node_name .. '_post'
     def.groups = table.copy(def.groups)
     if not def then error(node_name.." is not a real node! Cannot make a post!") end
     local name = string.split(node_name, ":")[1]
@@ -242,6 +260,7 @@ function pmb_util.register_post(node_name, flags)
         end
     end
     if def.groups.fuel then def.groups.fuel = math.floor(def.groups.fuel * 0.25) end
+    apply_scrap_values(def, 1/8)
     def.description = (def.description .. ' post')
     def.drawtype = "nodebox"
     def.paramtype = "light"
@@ -283,6 +302,7 @@ local quarter_box = {
 function pmb_util.register_quarter(node_name, flags)
     if not flags then flags = {} end
     local def = table.copy(minetest.registered_nodes[node_name])
+    def.name = node_name .. '_quarter'
     def.groups = table.copy(def.groups)
     if not def then error(node_name.." is not a real node! Cannot make a quarter!") end
     local name = string.split(node_name, ":")[1]
@@ -296,6 +316,7 @@ function pmb_util.register_quarter(node_name, flags)
         end
     end
     if def.groups.fuel then def.groups.fuel = math.floor(def.groups.fuel * 0.25) end
+    apply_scrap_values(def, 1/8)
     def.description = (def.description .. " quarter")
     def.drawtype = "nodebox"
     def.paramtype = "light"
