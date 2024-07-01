@@ -9,7 +9,13 @@ local function compare(a,b)
 end
 
 local nodecount = 0
+local fullnodecount = 0
 local itemcount = 0
+
+local function is_full_node(def)
+    if (def.groups.shape or 0) > 0 then return false end
+    return true
+end
 
 function pmb_util.output_item_list()
     local mod = {}
@@ -27,6 +33,7 @@ function pmb_util.output_item_list()
             local m = mod[tmpmod]
             m[#m+1] = name
             itemcount = itemcount + 1
+            if minetest.registered_nodes[name] and is_full_node(def) then fullnodecount = fullnodecount + 1 end
             if minetest.registered_nodes[name] then nodecount = nodecount + 1 end
         end
     end
@@ -39,7 +46,7 @@ function pmb_util.output_item_list()
             file:write(item_name.."\n")
         end
     end
-    file:write("\n\nTotal nodes: "..(nodecount).."\nTotal items: "..(itemcount-nodecount))
+    file:write("\n\nTotal nodes: "..(nodecount).."\nTotal unique nodes: "..(fullnodecount).."\nTotal items: "..(itemcount-nodecount))
     file:close()
     minetest.chat_send_all("\n\nFinished compiling a list of all items. Output to "..save_path..DIR_DELIM.."item_list.txt")
 end
