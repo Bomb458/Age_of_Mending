@@ -1,6 +1,6 @@
 
 # aom_settings
-Mirror of `aom_settings` from Age of Mending (AoM). This allows for world-level settings, and can be hooked into via `aom_ingame_menu` to give a GUI for changing your player or server settings. This does not give a GUI for modifying settings, it only allows you to actually have settings in the first place.
+Mirror of `aom_settings` from Age of Mending (AoM). This allows for world-level settings, and can be hooked into via `aom_ingame_menu` to give a GUI for changing your player or server settings. **This does provide a GUI for modifying settings**, but it is not accessible except by commands by default. These commands also are not accessible except to `server` privileges by default, but can be set so anyone can use the player settings menu. Use `/settings server` to access the server settings to change this. The normal way to integrate this into your game or mod is to provide a compatibiliy hook into this api from whatever formspec you desire. That can be done by using the functions listed below.
 
 ## Getting setting values
 When getting a setting, use `aom_settings.get_setting(player, settingname, default)`. You can optionally specify a default, in which case if the setting doesn't exist and isn't set, this will be returned instead.
@@ -45,4 +45,23 @@ This can help if you need to change a local value or update something when a set
 ```lua
 aom_settings.register_on_change_setting(settingname, function(player, settingname, new_value, old_value) end)
 aom_settings.register_on_change_any_setting(function(player, settingname, new_value, old_value) end)
+```
+
+## Formspec
+
+To show a settings page to a player, use the following. You need to provide a player object, *not* a name.
+```lua
+aom_settings.form.show_page(player, pagename)
+-- pagename can be "player" or "server"
+```
+
+More pages can be registered as well. Like "server", these are seperate pages for settings. If you register settings in a completely different page, this is how you access those. This is not meant to be like tabs though you could use it that way. This requires providing a page header table, with `title` and `desc` fields.
+```lua
+local page_header = {
+    title = "MY SETTINGS PAGE",
+    desc = "These settings are special.",
+}
+aom_settings.form.register_page_process("my_page_name", function(fs, player, pagename, data)
+    aom_settings.form.get_settings_page(fs, player, pagename, page_header)
+end)
 ```

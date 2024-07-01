@@ -9,7 +9,7 @@ if not has_aom_settings then return end
 aom_igm.register_page_process("main_buttons", function(fs, player, pagename, data)
     data.y = (data.y or -1) + 1
     -- main buttons
-    table.insert(fs, "button[-2.2,"..data.y..";4.4,1;settings;"..S("settings").."]")
+    table.insert(fs, "button[-2.2,"..data.y..";4.4,1;player_settings;"..S("settings").."]")
     data.y = data.y + 1
     if minetest.check_player_privs(player, "server") then
         table.insert(fs, "button[-2.2,"..data.y..";4.4,1;server;"..S("server settings").."]")
@@ -18,9 +18,9 @@ aom_igm.register_page_process("main_buttons", function(fs, player, pagename, dat
 end)
 
 aom_igm.register_page_action("main", function(player, pagename, fields)
-    if fields.settings then
+    if fields.player_settings then
         aom_igm.do_sound_click(player, "aom_igm_click")
-        aom_settings.form.show_page(player, "settings")
+        aom_settings.form.show_page(player, "player")
     end
     if fields.server then
         aom_igm.do_sound_click(player, "aom_igm_click")

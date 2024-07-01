@@ -51,7 +51,7 @@ end
 minetest.register_on_player_receive_fields(function(player, formname, fields)
     if formname:sub(1,12) ~= "aom_settings" then return end
     local pagename = formname:split(":")[2] or ""
-    return aom_settings.handle_settings_page_action(player, pagename, fields)
+    return aom_settings.form.handle_settings_page_action(player, pagename, fields)
 end)
 
 -- show a page formspec
@@ -87,7 +87,7 @@ if not minetest.settings:get_bool("aom_settings_disable_command", false) then
                     return false, S("Not allowed to view that page, or page doesn't exist.")
                 end
             else
-                if not aom_settings.form.show_page(player, "settings") then
+                if not aom_settings.form.show_page(player, "player") then
                     return false, S("Not allowed to view that page, or page doesn't exist.")
                 end
             end

@@ -26,7 +26,7 @@ local function check_hash(player, fields)
 end
 
 -- -- -- MAIN HANDLER FUNCTIONS
-function aom_settings.get_settings_page_header(fs, title, desc, flags)
+function aom_settings.form.get_settings_page_header(fs, title, desc, flags)
     if not flags then flags = {} end
     table.insert(fs, "box[5,0;13,12;#111111e0]")
     -- delete all button
@@ -57,34 +57,18 @@ settingpages.server = {
     flags = {no_reset=true}
 }
 
-function aom_settings.get_settings_page(fs, player, pagename, settingsmenuname)
-    aom_settings.check_player(player)
-    local pi = aom_settings.player_meta[player]
-
-    -- get heading page
-    local settingpage = settingpages[settingsmenuname]
-    if not settingpage then return end
-
-    aom_settings.form.add_formspec_defaults(fs)
-
-    aom_settings.get_settings_page_header(fs, settingpage.title, settingpage.desc, settingpage.flags)
-
-    -- send the auth hash too, so that it can authenticate this player when they set stuff
-    table.insert(fs, "field[100.75,0;5,0.8;_auth_hash;AUTH HASH;"..generate_hash(player).."]")
-
-    -- main container start
-    table.insert(fs, "box[8.5,1.5;8,10;#333333c0]")
-    table.insert(fs, "scroll_container[8.5,1.5;8,10;scroll;vertical;0.1]")
+function aom_settings.form.get_settings_list(fs, player, pagename)
+    if not fs then fs = {} end
+    local pi = aom_settings.check_player(player)
     -- reset some styles
     table.insert(fs, "style_type[label;font_size=*0.8;textcolor=#ddd;font=normal]")
     table.insert(fs, "style_type[image_button;border=false]")
 
     local last_col = "#ddd" -- avoid styling elements when you don't need to
-
     local y = 0.5
     local rowindex = 1
     local technical_names = aom_settings.get_setting(player, "menu_technical_names", false)
-    for catname, settinglist in pairs(aom_settings.registered_settings_by_category[settingsmenuname] or {}) do
+    for catname, settinglist in pairs(aom_settings.registered_settings_by_category[pagename] or {}) do
         local color = "#111"
         local ysize = #settinglist * 1.2 + 1.1
         table.insert(fs, "box[0.5,"..(y+0.2)..";7,"..ysize..";"..color.."]")
@@ -136,6 +120,28 @@ function aom_settings.get_settings_page(fs, player, pagename, settingsmenuname)
             y = y + 1.2
         end
     end
+    return fs, y
+end
+
+function aom_settings.form.get_settings_page(fs, player, pagename, page_header)
+    local pi = aom_settings.check_player(player)
+
+    -- get heading page
+    if not page_header then return end
+
+    aom_settings.form.add_formspec_defaults(fs)
+
+    aom_settings.form.get_settings_page_header(fs, page_header.title, page_header.desc, page_header.flags)
+
+    -- send the auth hash too, so that it can authenticate this player when they set stuff
+    table.insert(fs, "field[100.75,0;5,0.8;_auth_hash;AUTH HASH;"..generate_hash(player).."]")
+
+    -- main container start
+    table.insert(fs, "box[8.5,1.5;8,10;#333333c0]")
+    table.insert(fs, "scroll_container[8.5,1.5;8,10;scroll;vertical;0.1]")
+
+    local y = 0
+    fs, y = aom_settings.form.get_settings_list(fs, player, pagename)
 
     table.insert(fs, "scroll_container_end[]")
     -- scroll container
@@ -145,7 +151,7 @@ function aom_settings.get_settings_page(fs, player, pagename, settingsmenuname)
     table.insert(fs, "scrollbar[8,1.5;0.5,10;vertical;scroll;"..tostring(pi.last_scroll or 0).."]")
 end
 
-function aom_settings.handle_settings_page_action(player, pagename, fields)
+function aom_settings.form.handle_settings_page_action(player, pagename, fields)
     local pi = aom_settings.check_player(player)
 
     if fields.quit then return end
@@ -217,12 +223,12 @@ end
 
 -- -- -- CALLBACKS
 -- SETTINGS MENU
-aom_settings.form.register_page_process("settings", function(fs, player, pagename, data)
-    aom_settings.get_settings_page(fs, player, pagename, "player")
+aom_settings.form.register_page_process("player", function(fs, player, pagename, data)
+    aom_settings.form.get_settings_page(fs, player, "player", settingpages.player)
 end)
 
 -- SETTINGS MENU
 aom_settings.form.register_page_process("server", function(fs, player, pagename, data)
-    aom_settings.get_settings_page(fs, player, pagename, "server")
+    aom_settings.form.get_settings_page(fs, player, "server", settingpages.server)
 end)
 
