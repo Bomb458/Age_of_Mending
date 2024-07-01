@@ -76,6 +76,9 @@ if not minetest.settings:get_bool("aom_settings_disable_command", false) then
         func = function(name, param)
             local player = minetest.get_player_by_name(name)
             local privs = minetest.check_player_privs(player, "server")
+            if (not privs) and not aom_settings.get_setting(nil, "menu_commands", false) then
+                return false, S("Not allowed to view that page, or page doesn't exist.")
+            end
             if (param == "server") then
                 if not privs then
                     return false, S("Missing privilege: \"server\"")

@@ -12,6 +12,7 @@ aom_settings.mod_storage = minetest.get_mod_storage()
 dofile(mod_path .. "/settings.lua")
 
 aom_settings.register_setting("debug_enabled", false, "Debug enabled", "server")
+aom_settings.register_setting("menu_commands", false, "Allow player menu command", "server")
 
 dofile(mod_path .. "/formspec_system.lua")
 dofile(mod_path .. "/formspec.lua")
