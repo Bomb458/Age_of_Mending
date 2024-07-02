@@ -342,6 +342,10 @@ minetest.register_decoration({
 
 
 
+pmb_biomes.add_grass(0, 6546, {this_biome})
+pmb_biomes.add_grass(1, 6546, {this_biome})
+pmb_biomes.add_grass(2, 6546, {this_biome})
+pmb_biomes.add_grass(3, 6546, {this_biome})
 
 
 
