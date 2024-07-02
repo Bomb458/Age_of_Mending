@@ -4,7 +4,8 @@ local alt_max = pmb_vars.overworld.alt_max
 local alt_min = pmb_vars.overworld.alt_min
 
 function pmb_map_base.register_ores_for_node(in_node, flags)
-    flags = flags or {skip={}}
+    flags = flags or {}
+    flags.skip = flags.skip or {}
     local ore_mult = flags.ore_mult or pmb_vars.overworld.ore_multiplier
 
     -- coal

@@ -29,3 +29,12 @@ dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "biome.lua")
 -- decor
 dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "cleaner.lua")
 
+if minetest.get_modpath("pmb_map_base") and minetest.get_modpath("pmb_stone") then
+    pmb_stone.register_ores_for_node("pmb_mirecaves:stone")
+    pmb_map_base.register_ores_for_node("pmb_mirecaves:stone", {
+        skip = {
+            coal = true,
+            iron = true,
+        }
+    })
+end
