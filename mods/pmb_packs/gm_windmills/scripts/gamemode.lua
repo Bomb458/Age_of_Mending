@@ -19,6 +19,7 @@ local formspec_get = {
     ["confirm_start"] = function(player)
         return
         "size[24.00,12.0]"..
+        "no_prepend[]"..
         "listcolors[#66504f00;#554a6440]"..
         "bgcolor[#00000000]"..
         -- "background[1,1;12,10;pmb_inv_bg.png^[opacity:200]"..
@@ -33,6 +34,7 @@ local formspec_get = {
     ["confirm_leave"] = function(player)
         return
         "size[8.00,5.0]"..
+        "no_prepend[]"..
         "listcolors[#66504f00;#554a6440]"..
         "bgcolor[#00000000]"..
         "style_type[image_button;bgimg=blank.png;bgimg_hovered=blank.png]"..
@@ -43,6 +45,7 @@ local formspec_get = {
     ["game_over"] = function(player)
         return
         "size[8.00,5.0]"..
+        "no_prepend[]"..
         "listcolors[#66504f00;#554a6440]"..
         "bgcolor[#00000000]"..
         "style_type[image_button;bgimg=blank.png;bgimg_hovered=blank.png]"..
@@ -54,6 +57,7 @@ local formspec_get = {
     ["game_win"] = function(player)
         return
         "size[8.00,5.0]"..
+        "no_prepend[]"..
         "listcolors[#66504f00;#554a6440]"..
         "bgcolor[#00000000]"..
         "style_type[image_button;bgimg=blank.png;bgimg_hovered=blank.png]"..

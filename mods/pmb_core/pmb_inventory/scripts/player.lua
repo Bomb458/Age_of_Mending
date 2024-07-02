@@ -52,21 +52,22 @@ pmb_inventory.register_formspec_process("inventory", "pmb_inventory:main", funct
     local offset, size = flags.offset, flags.size
     if offset==nil then offset = {x=6, y=11.5} end
     if size==nil then size = {x=me.width, y=me.height} end
-    return (
-        "formspec_version[6]"..
-        "size[24.00,12.0]"..
-        "style_type[list;spacing=0.1;size=0.9]"..
-        "bgcolor[#00000000]"..
-        pmb_inventory.get_itemslot_array(offset.x, offset.y - me.height, me.width, me.height, 0.3)..
-        "list[current_player;main;"..tostring(offset.x)..","..tostring(offset.y - me.height)..     ";"..(me.width)..","..(me.height-1)..";10]"..
-        "list[current_player;main;"..tostring(offset.x)..","..tostring(0.3+offset.y-1)..";"..(me.width)..","..(1)..";]"..
-        "listcolors[#66504f00;#554a6440]"..
-        pmb_inventory.player.get_armor({x=offset.x+10.3,y=offset.y-me.height})..
-        pmb_inventory.player.get_accessories({x=offset.x+11.3,y=offset.y-me.height})..
-        "background9["..
-        (offset.x-0.5)..","..(offset.y-0.6 - me.height)..";"..
-        (size.x+3.5)..","..(size.y+1.5)..";pmb_inv_bg.png^[multiply:#877f7f^pmb_inv_bg_outline.png;false;32]"
-    )
+    return table.concat({
+        "formspec_version[6]",
+        "size[24.00,12.0]",
+        "no_prepend[]",
+        "style_type[list;spacing=0.1;size=0.9]",
+        "bgcolor[#00000000]",
+        pmb_inventory.get_itemslot_array(offset.x, offset.y - me.height, me.width, me.height, 0.3),
+        "list[current_player;main;",tostring(offset.x), ",", tostring(offset.y - me.height), ";", (me.width), ",", (me.height-1), ";10]",
+        "list[current_player;main;",tostring(offset.x), ",", tostring(0.3+offset.y-1), ";", (me.width), ",", (1), ";]",
+        "listcolors[#66504f00;#554a6440]",
+        pmb_inventory.player.get_armor({x=offset.x+10.3,y=offset.y-me.height}),
+        pmb_inventory.player.get_accessories({x=offset.x+11.3,y=offset.y-me.height}),
+        "background9[",
+        (offset.x-0.5), ",", (offset.y-0.6 - me.height), ";",
+        (size.x+3.5),",", (size.y+1.5), ";pmb_inv_bg.png^[multiply:#877f7f^pmb_inv_bg_outline.png;false;32]"
+    })
 end)
 
 local function get_formspec(offset, size)
@@ -99,13 +100,14 @@ function pmb_inventory.player.get_accessories(o)
 end
 
 local function get_craft_menu(player, method)
-    return (
-        "formspec_version[6]"..
-        "size[24.00,12.0]"..
-        "style_type[list;spacing=0.1;size=0.9]"..
-        pmb_inventory.get_formspec_of_type("crafting", {player=player, method=method}) ..
+    return table.concat({
+        "formspec_version[6]",
+        "size[24.00,12.0]",
+        "no_prepend[]",
+        "style_type[list;spacing=0.1;size=0.9]",
+        pmb_inventory.get_formspec_of_type("crafting", {player=player, method=method}),
         pmb_inventory.get_formspec_of_type("inventory", {size={x=me.width, y=me.height}})
-    )
+    })
 end
 pmb_inventory.player.get_craft_menu = get_craft_menu
 
@@ -147,8 +149,15 @@ minetest.register_globalstep(on_globalstep)
 
 minetest.register_on_joinplayer(function(player, last_login)
     -- fix tooltip backgrounds
-    player:set_formspec_prepend(
-        "listcolors[#00000000;#00000000;#00000000;#111;#eee]")
+    player:set_formspec_prepend(table.concat({
+        "listcolors[#00000000;#00000000;#00000000;#111;#eee]",
+        "bgcolor[#00000000;neither]",
+        pmb_inventory.get_9patch(0, 0, 0, 0, pmb_inventory.get_bg9patch_texture("#772244"), "true", "32"),
+        "style_type[button;bgimg=pmb_inv_btn.png\\^\\[multiply:#6b7c8c;bgimg_middle=8;",
+        "bgimg_hovered=pmb_inv_btn.png\\^\\[multiply:#6b7c8c;bgimg_pressed=pmb_inv_btn_press.png\\^\\[multiply:#6b7c8c;",
+        "bgcolor_hovered=#eee;bgcolor_pressed=#fff]",
+        "style_type[button;border=false]",
+    }))
     player:set_inventory_formspec(pmb_inventory.player.get_craft_menu(player, "normal"))
 end)
 

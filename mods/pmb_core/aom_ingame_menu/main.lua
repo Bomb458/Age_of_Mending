@@ -8,6 +8,7 @@ aom_igm.menu_header_image_fs = "image[9.6,0.2;4.8,2.0;"
 function aom_igm.add_formspec_defaults(fs)
     table.insert(fs, "formspec_version[6]")
     table.insert(fs, "size[24.00,12.0]")
+    table.insert(fs, "no_prepend[]")
     table.insert(fs, "listcolors[#00000000;#00000000;#00000000;#111;#eee]")
     table.insert(fs, "bgcolor[#00000000]")
     -- table.insert(fs, "bgcolor[#000000a0]")
