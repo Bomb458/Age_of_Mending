@@ -119,7 +119,7 @@ function pmb_hammer.paint_node(itemstack, player, pointed_thing)
         if group then itemstack = wear_tool(itemstack, group) end
         node.name = pl[player].node
         node.param2 = pl[player].param2
-        minetest.set_node(pointed_thing.under, node)
+        minetest.set_node(pointed_thing.under, node, true)
         do_node_sound(pointed_thing.under, node)
     end
     return itemstack
