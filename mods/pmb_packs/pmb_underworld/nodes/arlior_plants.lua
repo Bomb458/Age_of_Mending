@@ -27,7 +27,8 @@ function pmb_underworld.arlior.register_arlior(name, color, node_name)
         is_ground_content = true,
         sunlight_propagates = true,
         selection_box = arlior_box,
-        groups = { nature = 1, attached_node = 1, ["item_arlior_"..node_name] = 1, arlior = 1, dig_immediate = 3, flora = 1, },
+        groups = { nature = 1, attached_node = 1, ["item_arlior_"..node_name] = 1,
+            player_place_only = 1, arlior = 1, dig_immediate = 3, flora = 1, },
         tiles = {"pmb_underworld_arlior_"..node_name..".png"},
         sounds = pmb_sounds.default_plant(),
         -- on_place = function(itemstack, placer, pointed_thing)
@@ -59,7 +60,8 @@ minetest.register_node('pmb_underworld:arlior_fola', {
     is_ground_content = true,
     sunlight_propagates = true,
     selection_box = arlior_box,
-    groups = { nature = 1, attached_node = 1, item_arlior_fola = 1, arlior = 1, dig_immediate = 3, flora = 1, },
+    groups = { nature = 1, attached_node = 1, item_arlior_fola = 1,
+        arlior = 1, dig_immediate = 3, flora = 1, player_place_only = 1, },
     tiles = {"pmb_underworld_arlior_fola.png"},
     sounds = pmb_sounds.default_plant(),
     -- on_place = function(itemstack, placer, pointed_thing)

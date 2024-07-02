@@ -135,7 +135,7 @@ minetest.register_node("pmb_flora:warpberry_seeds", {
     end,
     is_ground_content = true,
     sunlight_propagates = true,
-    groups = { item_warpberry_seeds = 1, item_burns = 1, },
+    groups = { item_warpberry_seeds = 1, item_burns = 1, player_place_only = 1, },
 })
 
 local function place_from_stem(pos)

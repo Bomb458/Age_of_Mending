@@ -3,7 +3,7 @@ local S = minetest.get_translator(mod_name)
 
 minetest.register_node("pmb_underworld:fog", {
     description = S("Fog"),
-    groups = { nature = 1, item_underworld_fog = 1, underworld = 1, solid = 0, suffocates = 0 },
+    groups = { nature = 1, item_underworld_fog = 1, underworld = 1, player_place_only = 1, solid = 0, suffocates = 0 },
     tiles = {
         {
             name = "pmb_underworld_fog.png^[colorize:#7024d040:255",
@@ -27,7 +27,7 @@ minetest.register_node("pmb_underworld:fog", {
 
 minetest.register_node("pmb_underworld:fog_10", {
     description = S("Fog"),
-    groups = { nature = 1, item_underworld_fog = 1, underworld = 1, solid = 0, suffocates = 0 },
+    groups = { nature = 1, item_underworld_fog = 1, underworld = 1, player_place_only = 1, solid = 0, suffocates = 0 },
     tiles = {
         {
             name = "pmb_underworld_fog.png^[colorize:#7024d040:255",

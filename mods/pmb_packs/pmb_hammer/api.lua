@@ -6,6 +6,7 @@ local pl = pmb_hammer.player
 function pmb_hammer.get_player_defaults()
     return {
         node = nil,
+        cooldown = 0,
     }
 end
 
@@ -77,21 +78,32 @@ function pmb_hammer.paint_node_on_step(itemstack, player)
     end
 end
 
+minetest.register_globalstep(function(dtime)
+    for player, pi in pairs(pl) do
+        if pi.cooldown > 0 then
+            pi.cooldown = pi.cooldown - dtime
+        end
+    end
+end)
+
 function pmb_hammer.paint_node(itemstack, player, pointed_thing)
+    local pi = pl[player]
+    if pi.cooldown > 0 then return end
     if (not pointed_thing) or (pointed_thing.type ~= "node") then
         pointed_thing = pmb_hammer.get_pointed_thing(player, false)
     end
     if not pointed_thing then return end
-    if not pl[player].node then return end
+    if not pi.node then return end
+    if minetest.get_item_group(pi.node, "player_place_only") > 0 then return end
     -- make sure you have a stack
     local inv = player:get_inventory()
-    local stack_index = find_item_index_in_inv(inv, pl[player].node)
+    local stack_index = find_item_index_in_inv(inv, pi.node)
     if not stack_index then return end
 
     -- figure out if the node you're pointing at can actually be painted
     local tool_caps = itemstack:get_tool_capabilities().groupcaps
     local node = minetest.get_node(pointed_thing.under)
-    if (node.name == pl[player].node) and (node.param2 == pl[player].param2) then return end
+    if (node.name == pi.node) and (node.param2 == pi.param2) then return end
     local def = minetest.registered_nodes[node.name]
     if not def then return itemstack end
     local node_caps = def.groups
@@ -117,10 +129,11 @@ function pmb_hammer.paint_node(itemstack, player, pointed_thing)
             end
         end
         if group then itemstack = wear_tool(itemstack, group) end
-        node.name = pl[player].node
-        node.param2 = pl[player].param2
+        node.name = pi.node
+        node.param2 = pi.param2
         minetest.set_node(pointed_thing.under, node, true)
         do_node_sound(pointed_thing.under, node)
+        pi.cooldown = 0.1
     end
     return itemstack
 end

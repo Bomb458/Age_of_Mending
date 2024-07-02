@@ -89,7 +89,7 @@ minetest.register_node("pmb_flora:flax_seeds", {
     fixed = {-0.1, -0.1, -0.1, 0.1, 0.1, 0.1},},
     is_ground_content = true,
     sunlight_propagates = true,
-    groups = { item_flax_seeds = 1, item_burns = 1, decoration = 1, },
+    groups = { item_flax_seeds = 1, item_burns = 1, player_place_only = 1, decoration = 1, },
     after_place_node = function(pos, placer, itemstack, pointed_thing)
             minetest.set_node(pos, {name=flax_variants[1], param2 = 8})
             local timer = minetest.get_node_timer(pos)

@@ -76,7 +76,7 @@ local wood_door_sound_close = {
 }
 minetest.register_node('pmb_doors:blocking_node', {
     description = S("Door Blocking Node"),
-    groups = { not_in_creative_inventory = 1 },
+    groups = { not_in_creative_inventory = 1, no_paint = 1, },
     drawtype = "airlike",
     paramtype = "light",
     sunlight_propagates = true,
@@ -99,7 +99,7 @@ function pmb_doors.register_standard_door(name, options)
     minetest.register_node('pmb_doors:' .. node_name .. '_door', {
         description = S(name.." Door"),
         groups = options.groups or { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, furniture = 1,
-            wood = 1, ["item_"..name.."_plank"] = 1, flammable = 1, wire = 1, door = 1},
+            wood = 1, ["item_"..name.."_plank"] = 1, flammable = 1, no_paint = 1, wire = 1, door = 1},
         drawtype = "mesh",
         paramtype = "light",
         sunlight_propagates = true,
@@ -131,7 +131,7 @@ function pmb_doors.register_standard_door(name, options)
     minetest.register_node('pmb_doors:' .. node_name .. '_door_open', {
         description = S(name.." Door"),
         groups = options.groups or { oddly_breakable_by_hand = 1, choppy = 1, solid = 1,
-        wood = 1, ["item_"..name.."_plank"] = 1, flammable = 1, wire = 1, not_in_creative_inventory = 1, door = 1},
+        wood = 1, ["item_"..name.."_plank"] = 1, flammable = 1, wire = 1, player_place_only = 1, not_in_creative_inventory = 1, door = 1},
         drawtype = "mesh",
         paramtype = "light",
         sunlight_propagates = true,

@@ -73,7 +73,7 @@ minetest.register_node("pmb_flora:glowroot_seeds", {
     },
     is_ground_content = true,
     sunlight_propagates = true,
-    groups = { item_glowroot_seeds = 1, item_burns = 1, seeds = 1, },
+    groups = { item_glowroot_seeds = 1, item_burns = 1, player_place_only = 1, seeds = 1, },
     after_place_node = function(pos, placer, itemstack, pointed_thing)
         minetest.set_node(pos, {name=glowroot_variants[1], param2 = 8})
         local timer = minetest.get_node_timer(pos)

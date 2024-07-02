@@ -28,7 +28,8 @@ function pmb_flora.register_shrub(name, tiles)
         is_ground_content = true,
         sunlight_propagates = true,
         selection_box = grass_box,
-        groups = { nature = 1, attached_node = 1, ['item_'..name] = 1, flammable = 1, dig_immediate = 3, flora = 1, decoration = 1, },
+        groups = {nature = 1, attached_node = 1, ['item_'..name] = 1, flammable = 1,
+        dig_immediate = 3, flora = 1, decoration = 1, player_place_only = 1, },
         tiles = tiles,
         drop = {
           max_items = 20,
