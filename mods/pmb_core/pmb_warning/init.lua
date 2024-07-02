@@ -51,7 +51,7 @@ end
 
 minetest.register_on_joinplayer(function(player, last_login)
     local disabled = minetest.get_modpath("aom_settings") and aom_settings.get_setting(nil, "menu_show_alpha_warning", true)
-    if (last_login) and (not disabled) then
+    if (not last_login) and (not disabled) then
         local name = player:get_player_name()
         show_warning(name)
         minetest.chat_send_player(name, "Welcome to Age of Mending! See licenses at " ..
