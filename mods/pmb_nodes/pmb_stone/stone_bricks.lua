@@ -5,7 +5,12 @@ local S = minetest.get_translator(mod_name)
 minetest.register_node('pmb_stone:stone_brick', {
     description = S("Stone Brick"),
     groups = { full_solid = 1, item_stone_brick = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
-    tiles = {"pmb_stone_brick.png"},
+    -- tiles = {"pmb_stone_brick.png"},
+    tiles = {
+        {
+            name="pmb_stone_brick.png", align_style="world", scale=4
+        }
+    },
     sounds = pmb_sounds.default_stone(),
     _scrap = {
         ["aom_scrap:stone"] = 8,
