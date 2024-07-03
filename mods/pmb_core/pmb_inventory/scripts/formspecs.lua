@@ -8,7 +8,10 @@ end
 
 function pmb_inventory.get_formspec_of_type(formspecid, flags)
     flags = flags or {}
-    local out = {}
+    local out = {
+        "listcolors[#00000000;#00000000;#00000000;#111;#eee]",
+        "bgcolor[#00000000;neither]"
+    }
     for i, callbackdef in ipairs(fs_addons[formspecid] or {}) do
         out[#out+1] = callbackdef.func(flags)
     end
