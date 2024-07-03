@@ -141,27 +141,63 @@ function pmb_wood.register_log(name, tiles)
   pmb_util.register_post( 'pmb_wood:' .. node_name .. '_log')
 end
 
-local function leaf_decay(pos)
-  if minetest.get_node_timer(pos):is_started() then return
-  else minetest.get_node_timer(pos):stop() end
+local function leaf_decay(pos, require_adjacent)
+  local node = minetest.get_node(pos)
+  if minetest.get_item_group(node.name, "leaf_decay") == 0 then return end
+
+  local nt = minetest.get_node_timer(pos)
+  if nt:is_started() then return
+  else nt:stop() end
 
   pmb_util.did_abm("leaf decay")
 
-  local n = minetest.find_node_near(pos, 3, {"group:wood_log"})
-  if n then return false end
-  n = minetest.find_node_near(pos, 3, {"group:leaf_decay"})
-  if n and not minetest.get_node_timer(n):is_started() then
-    minetest.get_node_timer(n):start(math.random(1,4))
+  if require_adjacent ~= nil then
+    local near = minetest.find_node_near(pos, 1, require_adjacent, false)
+    if not near then
+      minetest.dig_node(pos)
+      return
+    end
   end
+
+  local n = minetest.find_node_near(pos, 3, {"group:wood_log"})
+  if n then
+    return false
+  end
+
+  n = minetest.find_node_near(pos, 3, {"group:leaf_decay"})
+  nt = n and minetest.get_node_timer(n)
+  if n and nt and not nt:is_started() then
+    minetest.after(math.random() + 0.1, leaf_decay, n, require_adjacent)
+  end
+
   minetest.dig_node(pos)
-  return false
+  return
+end
+
+function pmb_wood.leaf_decay_on_timer(pos, elapsed)
+  return leaf_decay(pos, {"group:solid"})
+end
+
+function pmb_wood.mesh_leaves_on_update(pos, cause, user, count, payload)
+  local nt = minetest.get_node_timer(pos)
+  if nt:is_started() then return false end
+  nt:start(math.random(1,2))
+  if cause == "treefeller" then
+    return leaf_decay(pos, {"group:solid_leaves"})
+  else
+    return leaf_decay(pos)
+  end
 end
 
 function pmb_wood.leaves_on_update(pos, cause, user, count, payload)
   local nt = minetest.get_node_timer(pos)
   if nt:is_started() then return false end
   nt:start(math.random(1,2))
-  return test_for_break_me(pos, cause, user, count, payload)
+  if cause == "treefeller" then
+    return test_for_break_me(pos, cause, user, count, payload)
+  else
+    return leaf_decay(pos, {"group:solid"})
+  end
 end
 
 function pmb_wood.register_leaves(name, tiles, tiles_opaque)
@@ -186,12 +222,12 @@ function pmb_wood.register_leaves(name, tiles, tiles_opaque)
     tiles = tiles_opaque,
     groups = {
       oddly_breakable_by_hand = 1, nature = 1, snappy = 1, solid = 1, suffocates = 0,
-      leaves = 1, leaf_decay = 1, ["item_"..name.."_leaves"] = 1, flammable = 1 },
+      leaves = 1, solid_leaves = 1, leaf_decay = 1, [name.."_leaves"] = 1, flammable = 1 },
     is_ground_content = false,
     drop = drop,
     sounds = pmb_sounds.default_plant(), -- #TODO add leaf sounds
     _on_node_update = pmb_wood.leaves_on_update,
-    on_timer = leaf_decay,
+    on_timer = pmb_wood.leaf_decay_on_timer,
   })
   minetest.register_node('pmb_wood:' .. node_name .. '_mesh_leaves', {
     description = S(name.." Mesh Leaves"),
@@ -205,12 +241,12 @@ function pmb_wood.register_leaves(name, tiles, tiles_opaque)
     paramtype2 = "degrotate",
     groups = {
       oddly_breakable_by_hand = 1, nature = 1, snappy = 1, suffocates = 0,
-      leaves = 1, mesh_leaves = 1, leaf_decay = 1, ["item_"..name.."_leaves"] = 1, flammable = 1 },
+      leaves = 1, mesh_leaves = 1, leaf_decay = 1, [name.."_leaves"] = 1, flammable = 1 },
     is_ground_content = false,
     drop = drop,
     sounds = pmb_sounds.default_plant(), -- #TODO add leaf sounds
-    _on_node_update = pmb_wood.leaves_on_update,
-    on_timer = leaf_decay,
+    _on_node_update = pmb_wood.mesh_leaves_on_update,
+    on_timer = pmb_wood.leaf_decay_on_timer,
     on_construct =function(pos)
         minetest.swap_node(pos, {
             name = 'pmb_wood:' .. node_name .. '_mesh_leaves',
@@ -282,7 +318,7 @@ function pmb_wood.register_leaves_old(name, tiles, tiles_simple)
     },
     sounds = pmb_sounds.default_plant(), -- #TODO add leaf sounds
     _on_node_update = pmb_wood.leaves_on_update,
-    on_timer = leaf_decay,
+    on_timer = pmb_wood.leaf_decay_on_timer,
 })
 end
 
