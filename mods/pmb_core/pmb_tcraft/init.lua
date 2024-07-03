@@ -245,7 +245,20 @@ pmb_tcraft.register_craft_process(function (def, item_name)
     end
 end)
 
+-- iterates when recipes are registered, so that it can be looked up and iterated fast later
 local cur_uid = 1
+---@param _def table
+--[[
+Example
+
+    pmb_tcraft.register_craft({
+        output = "pmb_stone:cobble_moss_2 10",
+        extra_items = {"pmb_items:wooden_cup"},
+        items = {
+            ["pmb_stone:cobble_moss_1"] = 10,
+        },
+    })
+]]
 function pmb_tcraft.register_craft(_def)
     cur_uid = cur_uid + 1
     local def = table.copy(_def)
