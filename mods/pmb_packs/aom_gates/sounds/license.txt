@@ -1,0 +1,11 @@
+
+---
+Copyright 2017 ldezem <https://freesound.org/people/ldezem/>
+	aom_gates_chain_pulley.ogg
+	aom_gates_chain_pulley_heavy.ogg
+https://freesound.org/people/ldezem/sounds/386170/
+License:	CC0 (https://creativecommons.org/publicdomain/zero/1.0/)
+Modifications:
+	- cropped, fade in and out applied
+	- pitch filter
+---
