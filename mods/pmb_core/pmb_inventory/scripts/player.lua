@@ -56,6 +56,8 @@ pmb_inventory.register_formspec_process("inventory", "pmb_inventory:main", funct
         "formspec_version[6]",
         "size[24.00,12.0]",
         "no_prepend[]",
+        "listcolors[#00000000;#00000000;#00000000;#111;#eee]",
+        "bgcolor[#00000000;neither]",
         "style_type[list;spacing=0.1;size=0.9]",
         "bgcolor[#00000000]",
         pmb_inventory.get_itemslot_array(offset.x, offset.y - me.height, me.width, me.height, 0.3),
