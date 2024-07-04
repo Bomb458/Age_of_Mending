@@ -5,7 +5,11 @@ local S = minetest.get_translator(mod_name)
 local pl = pmb_wrench.pl
 
 local function add_entity(pos, ent_type, player)
-    local object = minetest.add_entity(pos, "pmb_wrench:wrench_ENTITY_"..ent_type)
+    local object = minetest.add_entity(pos, "pmb_wrench:wrench_ENTITY")
+    local tex = pmb_wrench.get_entity_texture(ent_type)
+    object:set_properties({
+        textures = tex
+    })
     local self = object:get_luaentity()
     if not self then object:remove() return end
     self._parent = player
@@ -14,6 +18,7 @@ local function add_entity(pos, ent_type, player)
     end
     pl[player].ent[ent_type] = self
 end
+pmb_wrench.add_entity = add_entity
 
 
 local function hide_entity(player, n)
@@ -27,6 +32,7 @@ local function hide_entity(player, n)
         })
     end
 end
+pmb_wrench.hide_entity = hide_entity
 
 
 local function show_entity(player, n)
@@ -36,14 +42,28 @@ local function show_entity(player, n)
         })
     end
 end
+pmb_wrench.show_entity = show_entity
 
+-- it's like a magic
+local function escape_texture(texture)
+	return texture:gsub(".", {["\\"] = "\\\\", ["^"] = "\\^", [":"] = "\\:"})
+end
 
 local function update_hud(player)
     if not pl[player] then return end
-    local imagename = "pmb_wrench_wrench_ENTITY.png\\^\\[opacity\\:100"
+    local imagename = "blank.png"
     while pl[player].node do
         local def = minetest.registered_nodes[pl[player].node.name]
         if not def then break end
+
+        if def.inventory_image ~= "" and def.name ~= "air" then
+            imagename = def.inventory_image
+            break
+        end
+        if def.wield_image ~= "" and def.name ~= "air" then
+            imagename = def.wield_image
+            break
+        end
 
         local tiles = def.tiles
         if type(tiles) == "string" then imagename = tiles break end
@@ -55,13 +75,9 @@ local function update_hud(player)
         break
     end
 
-    -- minetest.log("`"..imagename.."`")
-    -- if pl[player].node_hud then
-    --     player:hud_remove(pl[player].node_hud)
-    --     pl[player].node_hud = nil
-    -- end
-
-    imagename = "[combine:16x16:0,0="..imagename..":0,0=".."pmb_wrench_wrench_ENTITY.png\\^\\[colorize\\:#ffffff40\\:250"
+    imagename = escape_texture(imagename)
+    -- cram it into a 16x16, so it doesn't overflow or look bad
+    imagename = "[combine:16x16:0,0=\\("..imagename.."\\)"
     if pl[player].node_hud then
         player:hud_change(pl[player].node_hud, "text", imagename)
     else
@@ -77,7 +93,25 @@ local function update_hud(player)
             offset = {x = 0, y = 0},
         })
     end
+    -- this is the layer on top / frame
+    local imagename2 = "pmb_wrench_hud_bg.png^[opacity:170"
+    if pl[player].node_hud2 then
+        player:hud_change(pl[player].node_hud2, "text", imagename2)
+    else
+        pl[player].node_hud2 = player:hud_add({
+            hud_elem_type = "image",
+            type = "image",
+            alignment = {x=0.5, y=0.5},
+            position = {x=0.5, y=0.8},
+            name = "pmb_wrench_node2",
+            text = imagename2,
+            z_index = 801,
+            scale = {x = 2, y = 2},
+            offset = {x = -4, y = -4},
+        })
+    end
 end
+pmb_wrench.update_hud = update_hud
 
 
 local function do_building(player, dtime, itemstack)
@@ -182,10 +216,12 @@ local function do_building(player, dtime, itemstack)
         end
     end
 end
+pmb_wrench.do_building = do_building
 
 local function squaredist(p1, p2)
     return (((p1.x - p2.x) ^ 2) + ((p1.y - p2.y) ^ 2) + ((p1.z - p2.z) ^ 2))
 end
+pmb_wrench.squaredist = squaredist
 
 
 local max_dist = 16
@@ -208,6 +244,7 @@ local function get_pointed_position(player)
 
     return ret, true
 end
+pmb_wrench.get_pointed_position = get_pointed_position
 
 
 local function set_position(player, n)
@@ -219,21 +256,10 @@ local function set_position(player, n)
         add_entity(pl[player]["pos"..n], n, player)
     end
 end
+pmb_wrench.set_position = set_position
 
 
-minetest.register_tool("pmb_wrench:wrench", {
-    description = S("Wrench"),
-    _tt_color = 5,
-    _tt_long_desc = S("Fill tool for faster and more convenient building"),
-    _tt_how_to_use = S("Right click to select a node, left click drag to wrench between points"),
-    inventory_image = "pmb_wrench.png",
-    wield_image = "pmb_wrench.png",
-    wield_scale = {x=1, y=1, z=1},
-    groups = { admin_tools = 1 },
-    range = 6,
-    -- liquids_pointable = true,
-
-    -- START SELECTION
+pmb_wrench.prototype = {
     on_use = function (itemstack, player, pointed_thing)
         if not pl[player] then pl[player] = pmb_wrench.get_shell(player) end
         minetest.sound_play(("pmb_wrench_plip"), {
@@ -252,7 +278,6 @@ minetest.register_tool("pmb_wrench:wrench", {
             add_entity(pl[player].pos1, 2, player)
         end
     end,
-
     -- SELECT A NODE
     on_place = function(itemstack, player, pointed_thing)
         if not minetest.is_player(player) then return itemstack end
@@ -290,7 +315,6 @@ minetest.register_tool("pmb_wrench:wrench", {
         "[wrench-info] Wrench set to "..minetest.colorize("#e6f", "air"))
         return itemstack
     end,
-
     -- MAIN
     on_step = function(itemstack, player, dtime)
         if not pl[player] then pl[player] = pmb_wrench.get_shell(player) return end
@@ -371,9 +395,33 @@ minetest.register_tool("pmb_wrench:wrench", {
         end
         if pl[player].node_hud then
             player:hud_remove(pl[player].node_hud)
+            player:hud_remove(pl[player].node_hud2)
             pl[player].node_hud = nil
+            pl[player].node_hud2 = nil
         end
     end,
+}
+
+minetest.register_tool("pmb_wrench:wrench", {
+    description = S("Wrench"),
+    _tt_color = 5,
+    _tt_long_desc = S("Fill tool for faster and more convenient building"),
+    _tt_how_to_use =(
+        S("[place] to select a node").."\n"..
+        S("[dig] and drag to wrench between points").."\n"..
+        S("Hold [aux1] to select the \"under\" position").."\n"..
+        S("Hold [sneak] to show where you're pointing in air")),
+    inventory_image = "pmb_wrench.png",
+    wield_image = "pmb_wrench.png",
+    wield_scale = {x=1, y=1, z=1},
+    groups = { admin_tools = 1 },
+    range = 6,
+    on_use = pmb_wrench.prototype.on_use,
+    on_place = pmb_wrench.prototype.on_place,
+    on_secondary_use = pmb_wrench.prototype.on_secondary_use,
+    on_step = pmb_wrench.prototype.on_step,
+    on_select = pmb_wrench.prototype.on_select,
+    on_deselect = pmb_wrench.prototype.on_deselect,
 })
 
 if minetest.get_modpath("pmb_tcraft") then

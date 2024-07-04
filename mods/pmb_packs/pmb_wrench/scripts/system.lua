@@ -74,16 +74,29 @@ local function tex(name)
     return {name,name,name,name,name,name}
 end
 
+local textures = {
+    tex("pmb_wrench_wrench_ENTITY.png^[multiply:#8df"),
+    tex("pmb_wrench_wrench_ENTITY.png^[multiply:#ed8"),
+    -- tex("pmb_wrench_wrench_ENTITY.png^[multiply:#57a"),
+    -- tex("pmb_wrench_wrench_ENTITY.png^[multiply:#885"),
+}
+
+function pmb_wrench.get_entity_texture(num)
+    return textures[num]
+end
+
+
 local entity = {
     initial_properties = {
         physical = false,
-        textures = tex("pmb_wrench_wrench_ENTITY.png^[colorize:#04f:100"),
+        textures = textures[1],
         visual = "cube",
-        visual_size = {x=1.1, y=1.1},
+        visual_size = {x=1.01, y=1.01},
         collisionbox = {-0.2, -0.2, -0.2, 0.2, 0.2, 0.2,},
         use_texture_alpha = true,
         pointable = false,
         glow = 14,
+        static_save = false,
     },
     _parent = false,
     _timer = 1,
@@ -98,8 +111,4 @@ local entity = {
         end
     end,
 }
-minetest.register_entity("pmb_wrench:wrench_ENTITY_1", entity)
-entity = table.copy(entity)
-entity.initial_properties = table.copy(entity.initial_properties)
-entity.initial_properties.textures = tex("pmb_wrench_wrench_ENTITY.png^[colorize:#ff0:100")
-minetest.register_entity("pmb_wrench:wrench_ENTITY_2", entity)
+minetest.register_entity("pmb_wrench:wrench_ENTITY", entity)
