@@ -16,11 +16,12 @@ aom_gates.register_gate("aom_gates:iron", {
 aom_gates.register_gate_controller("aom_gates:controller", {
     description = S("Gate Controller"),
     _tt_color = 4,
-    _tt_long_desc = S(""),
+    _tt_long_desc = S("Cannot be used directly and must be wired up."),
     groups = { cracky = 2, oddly_breakable_by_hand = 3, solid = 1,
         mechanisms = 1, aom_gates_controller = 1, },
     tiles = {"aom_gates_controller.png"},
     sounds = pmb_sounds.default_metal(),
+    _gate_no_rightclick = true,
     _gate_open_sound = {name="aom_gates_chain_pulley", gain=0.5},
 })
 

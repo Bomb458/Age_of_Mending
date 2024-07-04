@@ -62,6 +62,7 @@ function aom_gates.get_controller_above(pos)
     end
 end
 
+-- gets how many axis are equal between two vectors, `v` and `b`
 function aom_gates.get_vector_axis_overlap(v, b)
     local hits = 0
     for i, axis in ipairs({"x", "y", "z"}) do
@@ -70,14 +71,17 @@ function aom_gates.get_vector_axis_overlap(v, b)
     return hits
 end
 
-function aom_gates.gate_controller.on_rightclick(pos, node, clicker, itemstack, pointed_thing)
+---As if a player used it
+function aom_gates.gate_controller.activate(pos, node, clicker)
     local nt = minetest.get_node_timer(pos)
     if nt:is_started() then
-        minetest.sound_play("pmb_not_allowed", {
-            gain = 0.2,
-            pos = pos,
-            to_player = minetest.is_player(clicker) and clicker:get_player_name(),
-        })
+        if minetest.is_player(clicker) then
+            minetest.sound_play("pmb_not_allowed", {
+                gain = 0.2,
+                pos = pos,
+                to_player = clicker:get_player_name(),
+            })
+        end
         return
     end
     nt:start(2)
@@ -105,6 +109,17 @@ function aom_gates.gate_controller.on_rightclick(pos, node, clicker, itemstack, 
     pmb_node_update.update_node(pos, "use_gate_controller", clicker, 40, 0.0, {start=pos}, pos)
 end
 
+
+function aom_gates.gate_controller._on_wire_input(pos, user, source)
+    local node = minetest.get_node_or_nil(pos)
+    if not node then return end
+    aom_gates.gate_controller.activate(pos, node, user)
+end
+
+function aom_gates.gate_controller.on_rightclick(pos, node, clicker, itemstack, pointed_thing)
+    aom_gates.gate_controller.activate(pos, node, clicker)
+end
+
 function aom_gates.gate_controller._on_node_update(pos, cause, user, count, payload)
     if cause ~= "use_gate_controller" then return end
     if not payload then return end
@@ -127,11 +142,14 @@ function aom_gates.register_gate_controller(name, def)
     def = table.copy(def)
     def._original_name = name
     def.name = name
-    def.on_rightclick = aom_gates.gate_controller.on_rightclick
+    if def._gate_no_rightclick == nil then
+        def.on_rightclick = aom_gates.gate_controller.on_rightclick
+    end
     def._on_node_update = aom_gates.gate_controller._on_node_update
     def.groups = table.copy(def.groups)
     -- def.groups.aom_gates = 1
     def.groups.aom_gates_controller = 1
+    def._on_wire_input = aom_gates.gate_controller._on_wire_input
 
     minetest.register_node(def.name, def)
 end
