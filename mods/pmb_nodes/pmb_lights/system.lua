@@ -8,14 +8,22 @@ local adjacent = {
     vector.new(-1, 0, 0),
 }
 
-local function get_next_adjacent(pos)
+local function get_next_adjacent(pos, min_i)
     for i, p in ipairs(adjacent) do
-        local pp = pos + p
-        local node = minetest.get_node(pp)
-        if minetest.get_item_group(node.name, "full_solid") > 0 then
-            return pp
+        if i >= (min_i or 0) then
+            local pp = pos + p
+            local node = minetest.get_node(pp)
+            if minetest.get_item_group(node.name, "full_solid") > 0 then
+                return pp, p
+            end
         end
     end
+end
+
+local function get_adjacent_facedir(pos, node)
+    local adj, dir = get_next_adjacent(pos, 3)
+    if not dir then return end
+    return minetest.dir_to_facedir(dir, false)
 end
 
 function pmb_lights.has_wall(pos)
@@ -24,56 +32,72 @@ function pmb_lights.has_wall(pos)
     if dir.y ~= 0 then return false end
     local solid_wall = pmb_util.has_pointable_node_at(pos + (dir * 0.51), "solid")
     if solid_wall then return true end
+    return false
 end
 
 function pmb_lights.has_floor(pos)
     local solid_below = pmb_util.has_pointable_node_at(vector.offset(pos, 0, -0.51, 0), "solid")
     if solid_below then return true end
+    return false
 end
 
 function pmb_lights.has_ceiling(pos)
     local solid_above = pmb_util.has_pointable_node_at(vector.offset(pos, 0, 0.51, 0), "solid")
     if solid_above then return true end
+    return false
 end
 
-function pmb_lights.fix_wall_floor_placement(pos)
-    local node = minetest.get_node(pos)
+function pmb_lights.fix_wall_floor_placement(pos, node)
+    node = node or minetest.get_node(pos)
     local ndef = minetest.registered_nodes[node.name]
     local has_floor = pmb_lights.has_floor(pos)
     local has_ceiling = pmb_lights.has_ceiling(pos)
     local has_wall = pmb_lights.has_wall(pos)
     local has_state = false
-    if (has_wall) and ndef._wall then
-        has_state = true
-        if (node.name ~= ndef._wall) then
-            has_state = true
-            node.name = ndef._wall
+
+    has_state = not (
+        (node.name == ndef._wall and not has_wall) or
+        (node.name == ndef._floor and not has_floor) or
+        (node.name == ndef._ceiling and not has_ceiling)
+    )
+    if has_state then return end
+
+    -- case of rotate to new wall
+    if (not has_state) and (node.name == ndef._wall) then
+        local adj, dir = get_next_adjacent(pos, 3)
+        if dir then
+            node.param2 = minetest.dir_to_facedir(dir, false)
             minetest.swap_node(pos, node)
-        end
-    elseif (has_floor) and ndef._floor then
-        has_state = true
-        if (node.name ~= ndef._floor) then
-            node.name = ndef._floor
-            node.param2 = 0
-            minetest.swap_node(pos, node)
-        end
-    elseif (has_ceiling) and ndef._ceiling then
-        has_state = true
-        if (node.name ~= ndef._ceiling) then
-            node.name = ndef._ceiling
-            minetest.swap_node(pos, node)
+            return
         end
     end
-    local dir = minetest.facedir_to_dir(node.param2)
+
+    if ndef._wall and (node.name ~= ndef._wall) then
+        local adj, dir = get_next_adjacent(pos, 3)
+        if dir then
+            node.name = ndef._wall
+            node.param2 = minetest.dir_to_facedir(dir, false)
+            minetest.swap_node(pos, node)
+            return
+        end
+    elseif (has_floor) and ndef._floor and (node.name ~= ndef._floor) then
+        has_state = true
+        node.name = ndef._floor
+        node.param2 = 0
+        minetest.swap_node(pos, node)
+    elseif (has_ceiling) and ndef._ceiling and (node.name ~= ndef._ceiling)then
+        has_state = true
+        node.name = ndef._ceiling
+        minetest.swap_node(pos, node)
+    end
+
     if not has_state then
         minetest.dig_node(pos)
         return
     end
-    if ndef._no_wall and (not has_ceiling) and (not has_floor) then
-        minetest.dig_node(pos)
-    end
 end
 
 function pmb_lights.on_node_update(pos, cause, user, count, payload)
+    if (cause ~= "dig") then return end
     pmb_lights.fix_wall_floor_placement(pos)
 end

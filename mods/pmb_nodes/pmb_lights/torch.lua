@@ -30,11 +30,24 @@ minetest.register_node("pmb_lights:torch", {
         if ret then
             return ret, nil
         end
+        local ndef = itemstack:get_definition()
+        local stack = ItemStack(itemstack)
         local dir = vector.subtract(pointed_thing.under, pointed_thing.above)
-        if dir.y == 1 then return itemstack end
-        local retpos = nil
-        itemstack, retpos = pmb_util.rotate_and_place_against(itemstack, placer, pointed_thing)
-        return itemstack
+        -- if it's placed on a wall, place the wall node instead
+        if dir.y == 0 then
+            stack:set_name(ndef._wall)
+        end
+        local newstack, retpos = pmb_util.rotate_and_place_against(
+            stack, placer, pointed_thing,
+            {can_place = pmb_lights.fix_wall_floor_placement})
+        -- then set the stack back to the original node
+        if retpos and newstack then
+            newstack:set_name(itemstack:get_name())
+        end
+        return newstack, retpos
+    end,
+    on_construct = function(pos)
+        pmb_lights.fix_wall_floor_placement(pos)
     end,
     _on_node_update = pmb_lights.on_node_update,
     _wall = "pmb_lights:torch_wall",
@@ -52,7 +65,7 @@ minetest.register_node("pmb_lights:torch_wall", {
     tiles = tiles,
     drop = "pmb_lights:torch",
     walkable = false,
-    groups = { dig_immediate = 3, deco_block = 1, furniture = 1, torch = 1, },
+    groups = { dig_immediate = 3, deco_block = 1, furniture = 1, torch = 1, not_in_creative_inventory = 1, },
     sounds = pmb_sounds.default_wood(),
     paramtype2 = "facedir",
 	selection_box = {

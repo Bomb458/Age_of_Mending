@@ -32,6 +32,7 @@ for i, def in ipairs({
 
     local name = def.name
     local light = def.light
+    local in_menu = i == 1
     minetest.register_node("pmb_lights:"..name, {
         description = S("Lantern"),
         light_source = light,
@@ -43,7 +44,8 @@ for i, def in ipairs({
         tiles = tiles,
         walkable = false,
         drop = "pmb_lights:lantern",
-        groups = { dig_immediate = 3, deco_block = 1, player_place_only = 1, furniture = 1, lantern = 1, },
+        groups = { dig_immediate = 3, deco_block = 1, player_place_only = 1,
+            furniture = 1, lantern = 1, not_in_creative_inventory = (in_menu and 0) or 1, },
         sounds = pmb_sounds.default_metal(),
         on_place = function(itemstack, placer, pointed_thing)
             local ret = pmb_util.try_rightclick(itemstack, placer, pointed_thing, false)
@@ -55,6 +57,9 @@ for i, def in ipairs({
             else
                 return minetest.item_place_node(itemstack, placer, pointed_thing)
             end
+        end,
+        on_construct = function(pos)
+            pmb_lights.fix_wall_floor_placement(pos)
         end,
         selection_box = {
             type = "fixed",
@@ -82,7 +87,8 @@ for i, def in ipairs({
         tiles = tiles,
         drop = "pmb_lights:lantern",
         walkable = false,
-        groups = { dig_immediate = 3, deco_block = 1, furniture = 1, lantern = 1, },
+        groups = { dig_immediate = 3, deco_block = 1, furniture = 1, lantern = 1,
+            not_in_creative_inventory = 1, },
         sounds = pmb_sounds.default_metal(),
         selection_box = {
             type = "fixed",
