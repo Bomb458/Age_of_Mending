@@ -41,6 +41,7 @@ dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "find_biome.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "item_display.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "player_force_set_velocity.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "player_force_move_pos.lua")
+dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "collision_box_to_vertex.lua")
 
 -- nodes
 dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "air_lights.lua")
