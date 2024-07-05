@@ -5,8 +5,6 @@ local function alias(name)
 end
 
 mod = "aom_gates"
-alias("iron")
-alias("iron_open")
 alias("drawbridge")
 alias("drawbridge_open")
 alias("controller")
@@ -19,5 +17,5 @@ alias("gear_lever_pushed")
 alias("button")
 alias("button_pushed")
 
-minetest.register_alias("aom_machines:iron", "aom_machines:iron_gate")
-minetest.register_alias("aom_machines:iron_open", "aom_machines:iron_gate_open")
+minetest.register_alias("aom_gates:iron", "aom_machines:iron_gate")
+minetest.register_alias("aom_gates:iron_open", "aom_machines:iron_gate_open")
