@@ -13,6 +13,7 @@ minetest.register_tool("pmb_hammer:iron_hammer", {
     _tt_long_desc = S("Replaces nodes quickly without having to dig and fill nodes back in."),
     _tt_how_to_use = S("Paint: [place node]").."\n"..S("Pick: [dig]"),
     -- _tt_uses = uses,
+    wield_scale = { x = 1, y = 1, z = 1.7 },
     tool_capabilities = {
         full_punch_interval = 2,
         groupcaps = {
