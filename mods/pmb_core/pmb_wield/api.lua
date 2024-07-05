@@ -59,12 +59,9 @@ local function check_player(player)
     return false
 end
 
-local equipment_lists = {
-    "armor", "accessories"
-}
 local function do_player_equipment_tick(player, dtime)
     local inv = player:get_inventory()
-    for i, listname in ipairs(equipment_lists) do
+    for i, listname in ipairs(pmb_wield.on_move.equipment_lists) do
         local list = inv:get_list(listname)
         for k, stack in ipairs(list or {}) do repeat
             local def = stack:get_definition()
