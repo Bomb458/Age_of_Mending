@@ -43,11 +43,10 @@ minetest.register_node("pmb_lights:torch", {
         -- then set the stack back to the original node
         if retpos and newstack then
             newstack:set_name(itemstack:get_name())
+            return newstack, retpos
+        else
+            return itemstack
         end
-        return newstack, retpos
-    end,
-    on_construct = function(pos)
-        pmb_lights.fix_wall_floor_placement(pos)
     end,
     _on_node_update = pmb_lights.on_node_update,
     _wall = "pmb_lights:torch_wall",

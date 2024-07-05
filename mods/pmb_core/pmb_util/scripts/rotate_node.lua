@@ -70,9 +70,9 @@ function pmb_util.rotate_and_place_against(itemstack, placer, pointed_thing, fla
 
     -- predict if under or above, then pipe this to the can_place callback if given
     if flags.can_place then
-        local udef = get_node_info(pointed_thing.under) or {}
-        local adef = get_node_info(pointed_thing.above) or {}
-        local predict_pos = (udef.buildable_to and pointed_thing.under) or (adef.buildable_to and pointed_thing.above)
+        local unode, udef = get_node_info(pointed_thing.under)
+        local anode, adef = get_node_info(pointed_thing.above)
+        local predict_pos = (udef and udef.buildable_to and pointed_thing.under) or (adef and adef.buildable_to and pointed_thing.above)
         if predict_pos then
             local node = {name=wield_name, param2=0, param1=0}
             if not flags.can_place(predict_pos, node) then
