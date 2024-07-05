@@ -37,18 +37,16 @@ local function on_step(stack, player, dtime)
     return stack
 end
 
-
-
 -- function(stack, player) ==> nil | itemstack
-function pmb_wield.on_select(func)
+function pmb_wield.register_on_select(func)
     registers[1][#registers[1]+1] = func
 end
 -- functionct(stack, player) ==> nil | itemstack
-function pmb_wield.on_deselect(func)
+function pmb_wield.register_on_deselect(func)
     registers[2][#registers[1]+1] = func
 end
 -- function(stack, player, dtime) ==> nil | itemstack
-function pmb_wield.on_step(func)
+function pmb_wield.register_on_step(func)
     registers[3][#registers[1]+1] = func
 end
 
@@ -170,10 +168,6 @@ minetest.register_globalstep(function(dtime)
 end)
 
 
-
-local function deselect_stack(player, stack)
-end
-
 local function deselect_wielded(player, fromstack, set_stack)
     local last_list = player:get_wield_list()
     local last_index = player:get_wield_index()
@@ -195,6 +189,8 @@ local function deselect_wielded(player, fromstack, set_stack)
     return f.stack
 end
 
+-- must do this after all other modifications to this function
+minetest.register_on_mods_loaded(function()
 -- if dropped, 
 local core_drop = minetest.item_drop
 minetest.item_drop = function(itemstack, dropper, pos)
@@ -220,5 +216,6 @@ minetest.register_on_leaveplayer(function(player, timed_out)
     deselect_wielded(player, nil, true)
 end)
 
+end)
 
 
