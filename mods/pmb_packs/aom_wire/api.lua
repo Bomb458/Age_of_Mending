@@ -27,7 +27,7 @@ function aom_wire.dist2(p1, p2)
     return (p1.x-p2.x)^2 + (p1.y-p2.y)^2 + (p1.z-p2.z)^2
 end
 
-function aom_wire.add_output(pos, target)
+function aom_wire.add_output(pos, target, max_targets)
     -- target = {x=target.x, y=target.y, z=target.z}
     local meta = minetest.get_meta(pos)
     if not meta then
@@ -37,7 +37,7 @@ function aom_wire.add_output(pos, target)
     -- by definition, can only link from output nodes
     local datastring = meta:get_string("aom_wire_target")
     local data = ((datastring ~= "") and minetest.deserialize(datastring, true)) or {}
-    if #data >= aom_wire.wirecutters.max_targets then
+    if #data >= max_targets then
         aom_wire.debug("info", "too many outputs already")
         return false
     end

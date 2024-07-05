@@ -114,7 +114,7 @@ function aom_wire.wirecutters.on_place(itemstack, player, pointed_thing)
         local success
         -- don't let player link nodes that are too far apart
         if aom_wire.dist2(pi.source.pos, pointed_thing.under) < 16 * 16 then
-            success = aom_wire.add_output(pi.source.pos, pointed_thing.under)
+            success = aom_wire.add_output(pi.source.pos, pointed_thing.under, aom_wire.wirecutters.max_targets)
         end
         if success then
             aom_wire.wirecutters.show_connections_particles_for_pos(pi.source.pos, pointed_thing.under, player)
