@@ -7,6 +7,7 @@ aom_wire = {}
 dofile(mod_path .. "/api.lua")
 dofile(mod_path .. "/wirecutter.lua")
 dofile(mod_path .. "/nodes/button.lua")
+dofile(mod_path .. "/nodes/gear_lever.lua")
 
 
 
