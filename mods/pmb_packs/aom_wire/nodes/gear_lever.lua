@@ -107,6 +107,7 @@ minetest.register_node("aom_wire:gear_lever_pushed", {
     drawtype = "mesh",
     paramtype = "light",
     paramtype2 = "facedir",
+    drop = "aom_wire:gear_lever",
     sunlight_propagates = true,
     groups = { oddly_breakable_by_hand = 3, cracky = 1, },
     sounds = minetest.get_modpath("pmb_sounds") and pmb_sounds.default_stone() or nil,
