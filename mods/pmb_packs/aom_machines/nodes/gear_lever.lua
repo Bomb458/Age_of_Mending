@@ -89,7 +89,18 @@ minetest.register_node("aom_machines:gear_lever", {
         },
     },
     -- hook into api
-    on_rightclick = aom_wire.button.on_rightclick,
+    on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
+        local dir = pointed_thing.under - pointed_thing.above
+        if not vector.equals(minetest.facedir_to_dir(node.param2), dir) and minetest.is_player(clicker) then
+            minetest.sound_play("pmb_not_allowed", {
+                gain = 0.2,
+                pitch = 1,
+                to_player = clicker:get_player_name()
+            })
+            return
+        end
+        return aom_wire.button.on_rightclick(pos, node, clicker, itemstack, pointed_thing)
+    end,
     _on_wire_activated = function(pos, player)
         add_entity(pos)
     end,
