@@ -16,7 +16,7 @@ aom_gates.register_gate("aom_gates:iron", {
 aom_gates.register_gate_controller("aom_gates:controller", {
     description = S("Gate Controller"),
     _tt_color = 4,
-    _tt_long_desc = S("Cannot be used directly and must be wired up."),
+    _tt_long_desc = S("Cannot be used directly and must be wired up using wirecutters."),
     groups = { cracky = 2, oddly_breakable_by_hand = 3, solid = 1,
         mechanisms = 1, aom_gates_controller = 1, },
     tiles = {"aom_gates_controller.png"},
@@ -28,7 +28,7 @@ aom_gates.register_gate_controller("aom_gates:controller", {
 aom_gates.register_gate_controller("aom_gates:controller_stone", {
     description = S("Gate Controller"),
     _tt_color = 4,
-    _tt_long_desc = S(""),
+    _tt_long_desc = S("Controls gate nodes, making them physical or non-physical in one direction.") .. "\n" .. S("[place] to activate"),
     groups = { cracky = 2, oddly_breakable_by_hand = 3, solid = 1,
         mechanisms = 1, aom_gates_controller = 1, },
     tiles = {
