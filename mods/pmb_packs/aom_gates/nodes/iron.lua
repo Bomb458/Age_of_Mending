@@ -22,7 +22,7 @@ aom_gates.register_gate_controller("aom_gates:controller", {
     tiles = {"aom_gates_controller.png"},
     sounds = pmb_sounds.default_metal(),
     _gate_no_rightclick = true,
-    _gate_open_sound = {name="aom_gates_chain_pulley", gain=0.5},
+    _gate_open_sound = {name="aom_gates_chain_pulley_heavy", gain=0.5},
 })
 
 aom_gates.register_gate_controller("aom_gates:controller_stone", {
