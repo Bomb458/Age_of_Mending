@@ -27,55 +27,71 @@ end
 
 local empty_func = function(...) end
 
-function aom_gates.get_defaults_gate(def)
-    if not def then def = {} end
-    -- def.on_rightclick = aom_gates.on_rightclick
-    def._gate_width = def._gate_width or (2/16)
+function aom_gates.get_defaults_gate(host)
+    local def = {}
+    def._gate_width = host._gate_width or (2/16)
     local nodebox = aom_gates.get_collisionbox(def._gate_width, 8/16)
-    def.drawtype = "nodebox"
-    def.node_box = def.node_box or nodebox
-    def.collision_box = def.collision_box or nodebox
-    def.selection_box = def.selection_box or nodebox
+    def.drawtype = host.drawtype or "nodebox"
+    if def.drawtype == "nodebox" then
+        def.node_box = nodebox
+        def.collision_box = nodebox
+        def.selection_box = nodebox
+    end
 
-    def.sounds = pmb_sounds.default_metal()
+    host.groups = table.copy(host.groups)
+    host.groups.aom_gates = 1
+
     def.paramtype = "light"
     def.sunlight_propagates = true
-    def.drop = def._original_name
-    def.connects_to = def.connects_to or { "group:full_solid", "group:aom_gates", "group:aom_gates_controller" }
-    def._gate_alt = def._original_name.."_open"
-    return def
+    def.drop = host._original_name
+    def.connects_to = { "group:full_solid", "group:aom_gates", "group:aom_gates_controller" }
+    def._gate_alt = host._original_name.."_open"
+
+    for k, v in pairs(def) do
+        if host[k] == nil then
+            host[k] = v
+        end
+    end
+    return host
 end
 
-function aom_gates.get_defaults_open(def)
-    if not def then def = {} end
-    -- def.on_rightclick = aom_gates.on_rightclick
-    def._gate_width = def._gate_width or (2/16)
+function aom_gates.get_defaults_open(host)
+    local def = {}
+    def._gate_width = host._gate_width or (2/16)
     local nullbox = {
         type = "fixed",
         fixed = { { 0,0,0,0,0,0 } },
     }
     local nodebox = aom_gates.get_collisionbox(def._gate_width, 8/16)
-    def.drawtype = "nodebox"
-    def.node_box = def.node_box or nullbox
+    host.drawtype = "nodebox"
+    host.node_box = nullbox
     def.selection_box = def.selection_box or nodebox
 
-    def.sounds = pmb_sounds.default_metal()
     def.walkable = false
     def.paramtype = "light"
     def.sunlight_propagates = true
-    def.pointable = true
+    def.pointable = not (host._gate_open_pointable == false)
 
     def.buildable_to = true
     def.drop = ""
-    def._drop = def._original_name
+    def._drop = host._original_name
     def.on_destruct = aom_gates.on_destruct_buildable_to_drop_fix
     def.on_rightclick = empty_func
 
-    def.groups = table.copy(def.groups)
-    def.groups.aom_gates_open = 1
-    def.connects_to = def.connects_to or { "group:full_solid", "group:aom_gates" }
-    def._gate_alt = def._original_name
-    return def
+    host.groups = table.copy(host.groups)
+    host.groups.aom_gates_open = 1
+    host.groups.aom_gates = 1
+    host.groups.not_in_creative_inventory = 1
+
+    def.connects_to = { "group:full_solid", "group:aom_gates" }
+    def._gate_alt = host._original_name
+
+    for k, v in pairs(def) do
+        if host[k] == nil then
+            host[k] = v
+        end
+    end
+    return host
 end
 
 function aom_gates.register_gate(name, _def)
