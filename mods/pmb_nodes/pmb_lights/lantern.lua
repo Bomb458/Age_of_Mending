@@ -27,8 +27,8 @@ local function switch_lantern(pos)
 end
 
 for i, def in ipairs({
-    {name="lantern", light=14},
-    {name="lantern_off", light=6}}) do
+    {name="lantern", light=14, state="on"},
+    {name="lantern_off", light=6, state="off"}}) do
 
     local name = def.name
     local light = def.light
@@ -44,8 +44,8 @@ for i, def in ipairs({
         tiles = tiles,
         walkable = false,
         drop = "pmb_lights:lantern",
-        groups = { dig_immediate = 3, deco_block = 1, player_place_only = 1,
-            furniture = 1, lantern = 1, not_in_creative_inventory = (in_menu and 0) or 1, },
+        groups = { dig_immediate = 3, deco_block = 1, player_place_only = 1, furniture = 1,
+            lantern = 1, not_in_creative_inventory = (in_menu and 0) or 1, ["wire_"..def.state] = 1, },
         sounds = pmb_sounds.default_metal(),
         on_place = function(itemstack, placer, pointed_thing)
             local ret = pmb_util.try_rightclick(itemstack, placer, pointed_thing, false)
@@ -69,11 +69,11 @@ for i, def in ipairs({
             switch_lantern(pos)
             return itemstack
         end,
-        _lantern_alt = "",
         _on_node_update = pmb_lights.on_node_update,
         _ceiling = "pmb_lights:"..name.."_ceiling",
         _floor = "pmb_lights:"..name.."",
         _no_wall = true,
+        _on_wire_input = switch_lantern,
     })
 
     minetest.register_node("pmb_lights:"..name.."_ceiling", {
@@ -88,7 +88,7 @@ for i, def in ipairs({
         drop = "pmb_lights:lantern",
         walkable = false,
         groups = { dig_immediate = 3, deco_block = 1, furniture = 1, lantern = 1,
-            not_in_creative_inventory = 1, },
+            not_in_creative_inventory = 1, ["wire_"..def.state] = 1, },
         sounds = pmb_sounds.default_metal(),
         selection_box = {
             type = "fixed",
@@ -102,6 +102,7 @@ for i, def in ipairs({
         _ceiling = "pmb_lights:"..name.."_ceiling",
         _floor = "pmb_lights:"..name.."",
         _no_wall = true,
+        _on_wire_input = switch_lantern,
     })
 end
 

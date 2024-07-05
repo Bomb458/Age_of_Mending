@@ -15,6 +15,11 @@ function pmb_doors.open_door(pos, node, clicker, itemstack, pointed_thing)
         minetest.sound_play(sounddef.name, sounddef)
     end
 end
+function pmb_doors._on_wire_input(pos, user, source)
+    local node = minetest.get_node_or_nil(pos)
+    if not node then return end
+    pmb_doors.open_door(pos, node)
+end
 function pmb_doors.on_update(pos, cause, user)
     if cause ~= "dig" then return end
     local node = minetest.get_node(pos)
@@ -124,6 +129,7 @@ function pmb_doors.register_standard_door(name, options)
         sounds = options.sounds or pmb_sounds and pmb_sounds.default_wood(),
         on_place = options.on_place or pmb_doors.on_place,
         on_rightclick = options.on_rightclick or pmb_doors.open_door,
+        _on_wire_input = pmb_doors._on_wire_input,
         _pmb_doors_alt_state = 'pmb_doors:' .. node_name .. '_door_open',
         _pmb_door_sounds = options._pmb_door_sounds and options._pmb_door_sounds.close or wood_door_sound_close,
         _on_node_update = options._on_node_update or pmb_doors.on_update,
@@ -156,6 +162,7 @@ function pmb_doors.register_standard_door(name, options)
         sounds = options.sounds or pmb_sounds and pmb_sounds.default_wood(),
         on_place = options.on_place or pmb_doors.on_place,
         on_rightclick = options.on_rightclick or pmb_doors.open_door,
+        _on_wire_input = pmb_doors._on_wire_input,
         _pmb_doors_alt_state = 'pmb_doors:' .. node_name .. '_door',
         _pmb_door_sounds = options._pmb_door_sounds and options._pmb_door_sounds.open or wood_door_sound_open,
         _on_node_update = options._on_node_update or pmb_doors.on_update,

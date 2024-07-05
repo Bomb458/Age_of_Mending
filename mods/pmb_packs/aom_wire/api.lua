@@ -68,13 +68,3 @@ function aom_wire.get_outputs(pos)
     local data = ((datastring ~= "") and minetest.deserialize(datastring, true)) or nil
     return data
 end
-
-
-
-function aom_wire.on_wire_input_activated(pos)
-    SIGNAL("aom_wire_input_activated")
-end
-
-function aom_wire.on_wire_output_activated(pos)
-    SIGNAL("aom_wire_output_activated")
-end
