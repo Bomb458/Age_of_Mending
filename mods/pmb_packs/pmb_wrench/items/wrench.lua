@@ -413,7 +413,7 @@ minetest.register_tool("pmb_wrench:wrench", {
         S("Hold [sneak] to show where you're pointing in air")),
     inventory_image = "pmb_wrench.png",
     wield_image = "pmb_wrench.png",
-    wield_scale = {x=1, y=1, z=1},
+    wield_scale = {x=1.2, y=1.2, z=1.5},
     groups = { admin_tools = 1 },
     range = 6,
     on_use = pmb_wrench.prototype.on_use,
