@@ -29,7 +29,7 @@ aom_gates.register_gate_controller("aom_machines:controller_stone", {
 
 
 -- CRAFTING
-if aom_gates.has_pmb_tcraft then
+if aom_machines.has_pmb_tcraft then
     pmb_tcraft.register_craft({
         output = "aom_machines:controller_stone",
         items = {

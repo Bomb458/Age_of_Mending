@@ -1,10 +1,23 @@
 
-minetest.register_alias("aom_gates:iron", "aom_machines:iron")
-minetest.register_alias("aom_gates:iron_open", "aom_machines:iron_open")
-minetest.register_alias("aom_gates:drawbridge", "aom_machines:drawbridge")
-minetest.register_alias("aom_gates:drawbridge_open", "aom_machines:drawbridge_open")
-minetest.register_alias("aom_gates:controller", "aom_machines:controller")
-minetest.register_alias("aom_gates:controller_stone", "aom_machines:controller_stone")
+local mod = "aom_gates"
+local function alias(name)
+    minetest.register_alias(mod..":"..name, "aom_machines:"..name)
+end
 
-minetest.register_alias("aom_wire:wirecutters", "aom_machines:wirecutters")
+mod = "aom_gates"
+alias("iron")
+alias("iron_open")
+alias("drawbridge")
+alias("drawbridge_open")
+alias("controller")
+alias("controller_stone")
 
+mod = "aom_wire"
+alias("wirecutters")
+alias("gear_lever")
+alias("gear_lever_pushed")
+alias("button")
+alias("button_pushed")
+
+minetest.register_alias("aom_machines:iron", "aom_machines:iron_gate")
+minetest.register_alias("aom_machines:iron_open", "aom_machines:iron_gate_open")

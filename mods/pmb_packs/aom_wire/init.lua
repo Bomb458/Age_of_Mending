@@ -5,4 +5,5 @@ local S = minetest.get_translator(mod_name)
 aom_wire = {}
 
 dofile(mod_path .. "/api.lua")
+dofile(mod_path .. "/button.lua")
 dofile(mod_path .. "/wirecutter.lua")

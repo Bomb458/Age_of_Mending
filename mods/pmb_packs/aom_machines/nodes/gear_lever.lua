@@ -3,7 +3,7 @@ local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
 
-minetest.register_entity("aom_wire:gear_lever_ENTITY", {
+minetest.register_entity("aom_machines:gear_lever_ENTITY", {
     initial_properties = {
         visual = "mesh",
         mesh = "aom_wire_gear_lever.b3d",
@@ -36,7 +36,7 @@ minetest.register_entity("aom_wire:gear_lever_ENTITY", {
             end
         else
             local node = minetest.get_node(pos)
-            if node.name ~= "aom_wire:gear_lever_pushed" then
+            if node.name ~= "aom_machines:gear_lever_pushed" then
                 self._ftimer = 0
                 return
             end
@@ -60,14 +60,14 @@ local function add_entity(pos)
     local node = minetest.get_node(pos)
     local dir = minetest.facedir_to_dir(node.param2)
     local yaw = minetest.dir_to_yaw(dir)
-    local object = minetest.add_entity(pos, "aom_wire:gear_lever_ENTITY")
+    local object = minetest.add_entity(pos, "aom_machines:gear_lever_ENTITY")
     if not object then return false end
     object:set_yaw(yaw-math.pi)
 end
 
 -- lever
-minetest.register_node("aom_wire:gear_lever", {
-    _original_name = "aom_wire:gear_lever",
+minetest.register_node("aom_machines:gear_lever", {
+    _original_name = "aom_machines:gear_lever",
     description = S("Lever"),
     _tt_long_desc = S("[place] to activate") .. "\n" .. S("Can be connected to inputs using wirecutters."),
     tiles = {
@@ -96,8 +96,8 @@ minetest.register_node("aom_wire:gear_lever", {
     _aom_wire_unpress_time = 2.4,
 })
 -- lever
-minetest.register_node("aom_wire:gear_lever_pushed", {
-    _original_name = "aom_wire:gear_lever",
+minetest.register_node("aom_machines:gear_lever_pushed", {
+    _original_name = "aom_machines:gear_lever",
     description = S("Lever"),
     _tt_long_desc = S(""),
     tiles = {
@@ -107,7 +107,7 @@ minetest.register_node("aom_wire:gear_lever_pushed", {
     drawtype = "mesh",
     paramtype = "light",
     paramtype2 = "facedir",
-    drop = "aom_wire:gear_lever",
+    drop = "aom_machines:gear_lever",
     sunlight_propagates = true,
     groups = { oddly_breakable_by_hand = 3, cracky = 1, },
     sounds = minetest.get_modpath("pmb_sounds") and pmb_sounds.default_stone() or nil,
@@ -119,9 +119,9 @@ minetest.register_node("aom_wire:gear_lever_pushed", {
     _aom_wire_activation_sound = {},
 })
 
-if minetest.get_modpath("pmb_tcraft") ~= nil then
+if aom_machines.has_pmb_tcraft then
     pmb_tcraft.register_craft({
-        output = "aom_wire:gear_lever",
+        output = "aom_machines:gear_lever",
         items = {
             ["pmb_items:stick"] = 1,
             ["pmb_items:iron_bar"] = 1,

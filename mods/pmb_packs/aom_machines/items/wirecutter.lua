@@ -20,7 +20,7 @@ minetest.register_tool("aom_machines:wirecutters", {
     on_deselect = aom_wire.wirecutters.on_deselect,
 })
 
-if minetest.get_modpath("pmb_tcraft") then
+if aom_machines.has_pmb_tcraft then
     pmb_tcraft.register_craft({
         output = "aom_machines:wirecutters",
         items = {
