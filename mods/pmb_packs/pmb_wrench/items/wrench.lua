@@ -4,6 +4,10 @@ local S = minetest.get_translator(mod_name)
 
 local pl = pmb_wrench.pl
 
+function pmb_wrench.chat_send_player(player, text)
+    minetest.chat_send_player(player:get_player_name(), minetest.colorize("#fea", "[wrench] ") .. text)
+end
+
 local function add_entity(pos, ent_type, player)
     local object = minetest.add_entity(pos, "pmb_wrench:wrench_ENTITY")
     local tex = pmb_wrench.get_entity_texture(ent_type)
@@ -114,9 +118,19 @@ end
 pmb_wrench.update_hud = update_hud
 
 
+function pmb_wrench.do_building_creative(player, dtime, itemstack)
+    if pl[player].build_list then
+        minetest.bulk_set_node(pl[player].build_list, pl[player].node)
+        pmb_wrench.chat_send_player(player, minetest.colorize("#aaa", "Finished building!"))
+        pl[player].build_list = nil
+    end
+end
+
+
 local function do_building(player, dtime, itemstack)
     while pl[player].build_list do
         local creative = pl[player].creative
+        if creative then return pmb_wrench.do_building_creative(player, dtime, itemstack) end
 
         -- only at start of build, after releasing click
         if not pl[player].build_index then
@@ -141,7 +155,7 @@ local function do_building(player, dtime, itemstack)
         if not build_pos then
             pl[player].build_list = nil
             pl[player].build_index = nil
-            minetest.chat_send_player(player:get_player_name(), "[wrench-info] Finished building!")
+            pmb_wrench.chat_send_player(player, minetest.colorize("#aaa", "Finished building!"))
             minetest.sound_play(("pmb_wrench_plip"), {
                 gain = 0.2,
                 pitch = 0.4,
@@ -154,7 +168,7 @@ local function do_building(player, dtime, itemstack)
         -- check they actually have the items
         local inv = player:get_inventory()
         if (not creative) and not (inv:contains_item("main", ItemStack(pl[player].node.name))) then
-            minetest.sound_play(("pmb_not_allowed"), {
+            minetest.sound_play(("pmb_wrench_not_allowed"), {
                 gain = 0.4,
                 pitch = 0.95,
                 object = player,
@@ -188,7 +202,7 @@ local function do_building(player, dtime, itemstack)
         end
 
         if found_item then
-            -- don't place air unless in creative
+            -- don't dig buildable_to node unless in creative
             if (not creative) and (node.name ~= "air") then
                 minetest.dig_node(build_pos)
             end
@@ -287,12 +301,14 @@ pmb_wrench.prototype = {
             object = player,
         })
         if not pl[player] then pl[player] = pmb_wrench.get_shell(player) end
-        pl[player].node = table.copy(minetest.get_node(pointed_thing.under))
+        pl[player].node = minetest.get_node(pointed_thing.under)
         update_hud(player)
         pl[player].build_list = nil
         pl[player].build_index = nil
-        minetest.chat_send_player(player:get_player_name(),
-            "[wrench-info] Wrench set to " .. minetest.colorize("#4ff", minetest.get_node(pointed_thing.under).name or "air"))
+        pmb_wrench.chat_send_player(player,
+            minetest.colorize("#aaa", "Wrench set to ") ..
+            minetest.colorize("#9df", pl[player].node.name or "air")
+        )
     end,
     -- SELECT AIR
     on_secondary_use = function(itemstack, player)
@@ -304,15 +320,19 @@ pmb_wrench.prototype = {
         if not pl[player] then pl[player] = pmb_wrench.get_shell(player) end
         local pt = pmb_wrench.get_pointed_thing(player, nil, true)
         if pt then
-            pl[player].node = table.copy(minetest.get_node(pt.under))
-            minetest.chat_send_player(player:get_player_name(),
-            "[wrench-info] Wrench set to " .. minetest.colorize("#4ff", pl[player].node.name or "air"))
+            pl[player].node = minetest.get_node(pt.under)
+            pmb_wrench.chat_send_player(player,
+                minetest.colorize("#aaa", "Wrench set to ") ..
+                minetest.colorize("#9df", pl[player].node.name or "air")
+            )
             return itemstack
         end
         pl[player].node = {name="air"}
         update_hud(player)
-        minetest.chat_send_player(player:get_player_name(),
-        "[wrench-info] Wrench set to "..minetest.colorize("#e6f", "air"))
+        pmb_wrench.chat_send_player(player,
+            minetest.colorize("#aaa", "Wrench set to ") ..
+            minetest.colorize("#9df", pl[player].node.name or "air")
+        )
         return itemstack
     end,
     -- MAIN
@@ -362,7 +382,7 @@ pmb_wrench.prototype = {
             -- if they already have no items for this, just don't bother
             local inv = player:get_inventory()
             if (not creative) and not (inv:contains_item("main", ItemStack(pl[player].node.name))) then
-                minetest.sound_play(("pmb_not_allowed"), {
+                minetest.sound_play(("pmb_wrench_not_allowed"), {
                     gain = 0.4,
                     pitch = 0.95,
                     object = player,
@@ -385,7 +405,7 @@ pmb_wrench.prototype = {
         pl[player].pos2 = nil
         pl[player].pos1 = nil
         if pl[player].build_list then
-            minetest.sound_play(("pmb_not_allowed"), {
+            minetest.sound_play(("pmb_wrench_not_allowed"), {
                 gain = 0.4,
                 pitch = 0.95,
                 object = player,

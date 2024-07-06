@@ -54,13 +54,15 @@ function pmb_wrench.remove_all_ents(player)
     end
 end
 
---- end of self contained functions
-
---- start of dependent functions
+function pmb_wrench.get_tool_range(player)
+    local hand = minetest.registered_items[""]
+    local wield = player:get_wielded_item():get_definition()
+    return math.max(wield.range or 4, hand.range or 4)
+end
 
 function pmb_wrench.get_pointed_thing(player, eyepos, liquids)
     if not eyepos then eyepos = pmb_wrench.get_eyepos(player) end
-    local range = pmb_util.get_tool_range(player:get_wielded_item())
+    local range = pmb_wrench.get_tool_range(player)
     local ray = minetest.raycast(eyepos, vector.add(eyepos, vector.multiply(player:get_look_dir(), range)), false, (liquids == true))
     for pointed_thing in ray do
         if pointed_thing.type == "node" then
@@ -77,8 +79,6 @@ end
 local textures = {
     tex("pmb_wrench_wrench_ENTITY.png^[multiply:#8df"),
     tex("pmb_wrench_wrench_ENTITY.png^[multiply:#ed8"),
-    -- tex("pmb_wrench_wrench_ENTITY.png^[multiply:#57a"),
-    -- tex("pmb_wrench_wrench_ENTITY.png^[multiply:#885"),
 }
 
 function pmb_wrench.get_entity_texture(num)

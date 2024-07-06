@@ -94,7 +94,7 @@ end
 minetest.override_item("", {
     wield_image = "hand.png",
     wield_scale = { x = 3, y = 3, z = 5 },
-    range = 6,
+    range = (minetest.is_creative_enabled("") and 6) or 6,
     tool_capabilities = pmb_util.register_tool_cap("__hand", {
         full_punch_interval = 0.5,
         groupcaps = hand_groupcap,
