@@ -60,7 +60,7 @@ function pmb_lights.fix_wall_floor_placement(pos, node)
         (node.name == ndef._floor and not has_floor) or
         (node.name == ndef._ceiling and not has_ceiling)
     )
-    if has_state then return end
+    if has_state then return true end
 
     -- case of rotate to new wall
     if (not has_state) and (node.name == ndef._wall) then
