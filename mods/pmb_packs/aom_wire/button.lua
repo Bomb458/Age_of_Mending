@@ -36,6 +36,8 @@ end
 function aom_wire.button.apply_defaults(def)
     if def._aom_wire_button_no_defaults then return end
     def.paramtype = def.paramtype or "light"
+    def.groups = table.copy(def.groups)
+    def.groups.wire_output = 1
     def.sunlight_propagates = ((def.sunlight_propagates ~= nil) and def.sunlight_propagates) or true
     def.paramtype2 = def.paramtype2 or "wallmounted"
     def.drawtype = def.drawtype or "nodebox"
@@ -46,6 +48,9 @@ end
 function aom_wire.button.apply_defaults_pushed(def)
     if def._aom_wire_button_no_defaults then return end
     def.paramtype = def.paramtype or "light"
+    def.drop = def._original_name
+    def.groups = table.copy(def.groups)
+    def.groups.not_in_creative_inventory = 1
     def.sunlight_propagates = ((def.sunlight_propagates ~= nil) and def.sunlight_propagates) or true
     def.paramtype2 = def.paramtype2 or "wallmounted"
     def.drawtype = def.drawtype or "nodebox"
