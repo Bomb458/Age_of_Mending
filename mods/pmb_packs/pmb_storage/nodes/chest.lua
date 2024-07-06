@@ -8,8 +8,8 @@ local function get_formspec()
 
     return table.concat({
         fs,
-        pmb_inventory.get_9patch(5.5, y-2.79, 11, 4, pmb_inventory.get_bg9patch_texture("#65958d"), "false", 32),
-        pmb_inventory.get_itemslot_array(6, y-2.2, 10, 3),
+        pmb_inventory.get_9patch(5.5, y-2.79, 11, 4, pmb_inventory.get_bg9patch_texture("#458"), "false", 32),
+        pmb_inventory.get_itemslot_array(6, y-2.2, 10, 3, nil, "#223"),
         "list[context;main;6,"..tostring(y-2.2)..";10,3;]",
         "listring[context;main]",
         "listring[current_player;main]"

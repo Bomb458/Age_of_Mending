@@ -141,7 +141,7 @@ function pmb_inventory.tcraft_get_formspec(player, method, flags)
 
     -- background
     table.insert(t, "background9["..p(scrollcontx-0.1, 0.0)..";"..tostring(scrollcontwidth)..","..tostring(12)..
-        ";pmb_tcraft_panel.png^[multiply:"..(flags.color or "#637aa6").."^pmb_tcraft_panel_overlay.png;false;32]")
+        ";pmb_tcraft_panel.png^[multiply:"..(flags.color or "#458").."^pmb_tcraft_panel_overlay.png;false;32]")
 
     -- global styles
     table.insert(t, "style_type[item_image_button;bgcolor=#fff;bgcolor_hovered=#fff;bgcolor_pressed=#fff]")
@@ -153,8 +153,8 @@ function pmb_inventory.tcraft_get_formspec(player, method, flags)
     table.insert(t, "scrollbar["..p(scrollcontx - 0.5, 0.5)..";0.5,10.5;vertical;tcraft_scroll;"..tostring(scroll).."]")
     table.insert(t, "scroll_container["..p(scrollcontx, 0.5)..";"..tostring(scrollcontwidth+recipe_spacing_x)..",11;tcraft_scroll;vertical;0.1]")
 
-    -- styles
-    table.insert(t, "style_type[item_image_button;bgimg=pmb_inv_itemslot_bg.png^[opacity:100;bgimg_hovered=pmb_inv_itemslot_bg.png^[opacity:180]")
+    -- styles pmb_inv_itemslot_bg
+    table.insert(t, "style_type[item_image_button;bgimg=pmb_inv_itemslot_bg.png^[multiply:#223^[opacity:170;bgimg_hovered=pmb_inv_itemslot_bg.png^[multiply:#987]")
 
     -- visual for item output
     for k, recipe in ipairs(craftable) do

@@ -30,23 +30,23 @@ pmb_inventory.register_formspec_process("inventory", "aom_scrap:main", function(
 
     if aom_scrap.scrap_enabled() then
         table.insert(fs, pmb_inventory.get_9patch(x-0.5, y-0.5, 2, 4, pmb_inventory.get_bg9patch_texture("#993344"), "false", "32"))
-        table.insert(fs, pmb_inventory.get_itemslot_array(x, y, 1, 1, false))
-        table.insert(fs, "list[current_player;aom_scrap;"..(x)..","..(y)..";1,1;]")
+        table.insert(fs, pmb_inventory.get_itemslot_array(x+0.05, y, 1, 1, false))
+        table.insert(fs, "list[current_player;aom_scrap;"..(x+0.05)..","..(y)..";1,1;]")
         table.insert(fs, "style_type[button;border=false]")
         table.insert(fs, "button["..(x)..","..(y+1)..";1,1;".."aom_scrap"..";trash]")
 
-        table.insert(fs, pmb_inventory.get_itemslot_array(x, y+2.1, 1, 1, false))
-        table.insert(fs, "image["..x..","..(y+2.1)..";1,1;pmb_inv_trash.png^[colorize:#33000070:255]") -- cc445590
-        table.insert(fs, "list[current_player;aom_scrap_trash;"..(x)..","..(y+2.1)..";1,1;]")
+        table.insert(fs, pmb_inventory.get_itemslot_array(x+0.05, y+2.1, 1, 1, false, "#301"))
+        table.insert(fs, "image["..x..","..(y+2.1)..";1,1;pmb_inv_trash.png^[colorize:#00000070:255]") -- cc445590
+        table.insert(fs, "list[current_player;aom_scrap_trash;"..(x+0.05)..","..(y+2.1)..";1,1;]")
         return table.concat(fs)
     elseif aom_scrap.trash_enabled() then
         table.insert(fs, pmb_inventory.get_9patch(x-0.5, y-0.5, 2, 3, pmb_inventory.get_bg9patch_texture("#993344"), "false", "32"))
 
         table.insert(fs, "style_type[button;border=false]")
         table.insert(fs, "button["..(x-0.1)..","..(y)..";1.2,1;".."aom_scrap"..";destroy]")
-        table.insert(fs, pmb_inventory.get_itemslot_array(x, y+1.1, 1, 1, false))
-        table.insert(fs, "image["..x..","..(y+1.1)..";1,1;pmb_inv_trash.png^[colorize:#33000070:255]") -- cc445590
-        table.insert(fs, "list[current_player;aom_scrap_trash;"..(x)..","..(y+1.1)..";1,1;]")
+        table.insert(fs, pmb_inventory.get_itemslot_array(x+0.05, y+1.1, 1, 1, false, "#301"))
+        table.insert(fs, "image["..(x+0.05)..","..(y+1.1)..";1,1;pmb_inv_trash.png^[colorize:#00000070:255]") -- cc445590
+        table.insert(fs, "list[current_player;aom_scrap_trash;"..(x+0.05)..","..(y+1.1)..";1,1;]")
     else
         return ""
     end

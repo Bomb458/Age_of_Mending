@@ -7,17 +7,32 @@ pmb_inventory.player = {}
 
 local me = pmb_inventory.player
 
-function pmb_inventory.get_itemslot_array(x, y, width, height, hotbar)
-    local ret = ""
+function pmb_inventory.get_itemslot_array(x, y, width, height, hotbar, color, opacity)
+    local ret = {}
+    color = color or "#2c2c37"
+    if opacity == nil then opacity = "170" end
     local o = -0.05
     local p = -0.05
     for k = 0, height - 1, 1 do
         if hotbar and k == height - 1 then y = y + hotbar end
         for i = 0, width - 1, 1 do
-            ret = ret .."image["..(x+i-0.02)..","..(y+k-0.02)..";"..(1+o)..","..(1+p)..";pmb_inv_itemslot_bg.png^[opacity:70]"
+            table.insert(ret, "image[")
+            table.insert(ret, (x+i-0.02)) -- pos
+            table.insert(ret, ",")
+            table.insert(ret, (y+k-0.02))
+            table.insert(ret, ";")
+            table.insert(ret, (1+o)) -- size
+            table.insert(ret, ",")
+            table.insert(ret, (1+p))
+            table.insert(ret, ";pmb_inv_itemslot_bg.png^[multiply:") -- tex
+            table.insert(ret, color)
+            if opacity then
+                table.insert(ret, "^[opacity:" .. opacity)
+            end
+            table.insert(ret, "]")
         end
     end
-    return ret
+    return table.concat(ret)
 end
 
 me.p = {}
@@ -59,16 +74,15 @@ pmb_inventory.register_formspec_process("inventory", "pmb_inventory:main", funct
         "listcolors[#00000000;#00000000;#00000000;#111;#eee]",
         "bgcolor[#00000000;neither]",
         "style_type[list;spacing=0.1;size=0.9]",
-        "bgcolor[#00000000]",
         pmb_inventory.get_itemslot_array(offset.x, offset.y - me.height, me.width, me.height, 0.3),
         "list[current_player;main;",tostring(offset.x), ",", tostring(offset.y - me.height), ";", (me.width), ",", (me.height-1), ";10]",
         "list[current_player;main;",tostring(offset.x), ",", tostring(0.3+offset.y-1), ";", (me.width), ",", (1), ";]",
-        "listcolors[#66504f00;#554a6440]",
+        "listcolors[#66504f00;#ffffff20]",
         pmb_inventory.player.get_armor({x=offset.x+10.3,y=offset.y-me.height}),
         pmb_inventory.player.get_accessories({x=offset.x+11.3,y=offset.y-me.height}),
         "background9[",
         (offset.x-0.5), ",", (offset.y-0.6 - me.height), ";",
-        (size.x+3.5),",", (size.y+1.5), ";pmb_inv_bg.png^[multiply:#877f7f^pmb_inv_bg_outline.png;false;32]"
+        (size.x+3.5),",", (size.y+1.5), ";pmb_inv_bg.png^[multiply:#5a5a6a^pmb_inv_bg_outline.png;false;32]"
     })
 end)
 
@@ -81,10 +95,10 @@ pmb_inventory.player.get_formspec = get_formspec
 function pmb_inventory.player.get_armor(o)
     return (
         pmb_inventory.get_itemslot_array(o.x, o.y, 1, 4)..
-        "image["..(o.x)..","..(o.y+0)..";0.9,0.9;pmb_inv_head.png^[colorize:#33333344:255]"..
-        "image["..(o.x)..","..(o.y+1)..";0.9,0.9;pmb_inv_torso.png^[colorize:#33333344:255]"..
-        "image["..(o.x)..","..(o.y+2)..";0.9,0.9;pmb_inv_legs.png^[colorize:#33333344:255]"..
-        "image["..(o.x)..","..(o.y+3)..";0.9,0.9;pmb_inv_boots.png^[colorize:#33333344:255]"..
+        "image["..(o.x)..","..(o.y+0)..";0.9,0.9;pmb_inv_head.png^[colorize:#00000040:255]"..
+        "image["..(o.x)..","..(o.y+1)..";0.9,0.9;pmb_inv_torso.png^[colorize:#00000040:255]"..
+        "image["..(o.x)..","..(o.y+2)..";0.9,0.9;pmb_inv_legs.png^[colorize:#00000040:255]"..
+        "image["..(o.x)..","..(o.y+3)..";0.9,0.9;pmb_inv_boots.png^[colorize:#00000040:255]"..
         "list[current_player;armor;"..(o.x)..","..(o.y)..";1,4;]"
     )
 end
@@ -92,11 +106,11 @@ end
 function pmb_inventory.player.get_accessories(o)
     return (
         pmb_inventory.get_itemslot_array(o.x, o.y, 1, 1)..
-        "image["..(o.x)..","..(o.y)..";0.9,0.9;pmb_inv_backpack.png^[colorize:#33333344:255]"..
+        "image["..(o.x)..","..(o.y)..";0.9,0.9;pmb_inv_backpack.png^[colorize:#00000040:255]"..
         -- left out for now since there probably won't even be items for this
-        -- "image["..(o.x)..","..(o.y+3)..";1,1;pmb_inv_necklace.png^[colorize:#33333344:255]"..
-        -- "image["..(o.x)..","..(o.y+1)..";1,1;pmb_inv_ring.png^[colorize:#33333344:255]"..
-        -- "image["..(o.x)..","..(o.y+2)..";1,1;pmb_inv_ring.png^[colorize:#33333344:255]"
+        -- "image["..(o.x)..","..(o.y+3)..";1,1;pmb_inv_necklace.png^[colorize:#00000040:255]"..
+        -- "image["..(o.x)..","..(o.y+1)..";1,1;pmb_inv_ring.png^[colorize:#00000040:255]"..
+        -- "image["..(o.x)..","..(o.y+2)..";1,1;pmb_inv_ring.png^[colorize:#00000040:255]"
         "list[current_player;accessories;"..(o.x)..","..(o.y)..";1,1;]"
     )
 end
@@ -107,8 +121,8 @@ local function get_craft_menu(player, method)
         "size[24.00,12.0]",
         "no_prepend[]",
         "style_type[list;spacing=0.1;size=0.9]",
+        pmb_inventory.get_formspec_of_type("inventory", {size={x=me.width, y=me.height}}),
         pmb_inventory.get_formspec_of_type("crafting", {player=player, method=method}),
-        pmb_inventory.get_formspec_of_type("inventory", {size={x=me.width, y=me.height}})
     })
 end
 pmb_inventory.player.get_craft_menu = get_craft_menu
@@ -154,9 +168,9 @@ minetest.register_on_joinplayer(function(player, last_login)
     player:set_formspec_prepend(table.concat({
         "listcolors[#00000000;#00000000;#00000000;#111;#eee]",
         "bgcolor[#00000000;neither]",
-        pmb_inventory.get_9patch(0, 0, 0, 0, pmb_inventory.get_bg9patch_texture("#772244"), "true", "32"),
-        "style_type[button;bgimg=pmb_inv_btn.png\\^\\[multiply:#6b7c8c;bgimg_middle=8;",
-        "bgimg_hovered=pmb_inv_btn.png\\^\\[multiply:#6b7c8c;bgimg_pressed=pmb_inv_btn_press.png\\^\\[multiply:#6b7c8c;",
+        pmb_inventory.get_9patch(0, 0, 0, 0, pmb_inventory.get_bg9patch_texture("#112"), "true", "32"),
+        "style_type[button;bgimg=pmb_inv_btn.png\\^\\[multiply:#777166;bgimg_middle=8;",
+        "bgimg_hovered=pmb_inv_btn.png\\^\\[multiply:#777166;bgimg_pressed=pmb_inv_btn_press.png\\^\\[multiply:#6b7c8c;",
         "bgcolor_hovered=#eee;bgcolor_pressed=#fff]",
         "style_type[button;border=false]",
     }))
