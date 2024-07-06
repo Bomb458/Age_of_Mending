@@ -77,7 +77,7 @@ minetest.register_node("aom_machines:gear_lever", {
     drawtype = "mesh",
     paramtype = "light",
     paramtype2 = "facedir",
-    groups = { wire = 1, oddly_breakable_by_hand = 3, cracky = 1, mechanisms = 1, wire_output = 1, },
+    groups = { oddly_breakable_by_hand = 3, cracky = 1, mechanisms = 1, wire_output = 1, },
     on_place = function(itemstack, placer, pointed_thing)
         return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true})
     end,
@@ -120,13 +120,14 @@ minetest.register_node("aom_machines:gear_lever_pushed", {
     paramtype2 = "facedir",
     drop = "aom_machines:gear_lever",
     sunlight_propagates = true,
-    groups = { oddly_breakable_by_hand = 3, cracky = 1, },
+    groups = { oddly_breakable_by_hand = 3, cracky = 1, not_in_creative_inventory = 1, },
     sounds = minetest.get_modpath("pmb_sounds") and pmb_sounds.default_stone() or nil,
     -- hook into api
     on_timer = aom_wire.button.on_timer_unpush,
     on_construct = function(pos)
         add_entity(pos)
     end,
+    on_rightclick = function(...) end,
     _aom_wire_activation_sound = {},
 })
 
