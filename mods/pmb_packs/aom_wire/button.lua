@@ -81,7 +81,7 @@ function aom_wire.button.on_rightclick(pos, node, clicker, itemstack, pointed_th
         end
     until true end
     -- set to pushed node
-    node.name = (itemstack:get_definition()._original_name or node.name).."_pushed"
+    node.name = (mydef._original_name or node.name).."_pushed"
     minetest.swap_node(pos, node)
     minetest.get_node_timer(pos):start(mydef._aom_wire_unpress_time or 1)
 end
