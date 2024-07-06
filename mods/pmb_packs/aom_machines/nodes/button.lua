@@ -6,7 +6,7 @@ local S = minetest.get_translator(mod_name)
 aom_wire.register_button("aom_machines:button", {
     description = S("Button"),
     _tt_long_desc = S(""),
-    groups = { wire = 1, oddly_breakable_by_hand = 3, cracky = 1, attached_node = 1, mechanisms = 1, wire_output = 1, },
+    groups = { oddly_breakable_by_hand = 3, cracky = 1, attached_node = 1, mechanisms = 1, },
     tiles = {
         "pmb_stone_granite_brick_long_end_right.png",
     },
