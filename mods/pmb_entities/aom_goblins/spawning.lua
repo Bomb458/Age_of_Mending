@@ -7,6 +7,10 @@ if minetest.get_modpath("pmb_mob_spawn") then
         ["pmb_stone:cobble_moss_1"] = true,
         ["pmb_stone:cobble_moss_2"] = true,
         ["pmb_mirecaves:stone_moss"] = true,
+        ["pmb_soil:forest_dirt"] = true,
+        ["pmb_soil:forest_grass_1"] = true,
+        ["pmb_soil:forest_grass_2"] = true,
+        ["pmb_soil:gravel"] = true,
     }
     local biomes = {
         ["boulder_valley"] = true,
@@ -42,7 +46,6 @@ if minetest.get_modpath("pmb_mob_spawn") then
             -- not near artificial light, not in sunlight
             local node = minetest.get_node(vector.offset(pos, 0, -1, 0))
             local is_dark = pmb_mob_spawn.has_light(pos, 0, 2, nil)
-            local few_enough_near
 
             if nodes[node.name] then
                 if is_dark then

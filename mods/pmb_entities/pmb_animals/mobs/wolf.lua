@@ -477,6 +477,11 @@ local wolf = {
         -- self.object:set_hp(self._pmb_max_health)
         pmb_entity_api.on_activate(self, staticdata, dtime_s)
         self._pmb_wolf_pack_recalc_timer = 0
+
+        local pos = self.object:get_pos()
+        if self._age ~= nil and (not self._no_despawn) and pos and not pmb_entity_api.has_mobs_in_radius(pos, 60, {self.name}, 0, 5) then
+            return self.object:remove()
+        end
     end,
     get_staticdata = function(self)
         return pmb_entity_api.get_staticdata(self)
