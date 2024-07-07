@@ -18,6 +18,7 @@ minetest.register_node("pmb_lights:torch", {
     use_texture_alpha = "clip",
     tiles = tiles,
     walkable = false,
+    -- node_placement_prediction = "", -- turns off client predict node placement
     groups = { dig_immediate = 3, deco_block = 1, furniture = 1, player_place_only = 1, item_burns = 1, torch = 1, },
     sounds = pmb_sounds.default_wood(),
     -- paramtype2 = "facedir",

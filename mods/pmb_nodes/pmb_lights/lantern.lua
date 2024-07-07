@@ -44,6 +44,7 @@ for i, def in ipairs({
         tiles = tiles,
         walkable = false,
         drop = "pmb_lights:lantern",
+        -- node_placement_prediction = "", -- turns off client predict node placement
         groups = { dig_immediate = 3, deco_block = 1, player_place_only = 1, furniture = 1,
             lantern = 1, not_in_creative_inventory = (in_menu and 0) or 1, ["wire_"..def.state] = 1, },
         sounds = pmb_sounds.default_metal(),
