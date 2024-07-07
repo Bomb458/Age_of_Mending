@@ -450,7 +450,7 @@ function pmb_wings.get_glide_velocity(w, player, dtime)
 
 
     pi.last_speed = add_speed * (1 - (w.deceleration or 0) * dtimeavg)
-    pi.last_speed = math.max(pi.last_speed, -10)
+    pi.last_speed = math.max(pi.last_speed, -1)
 
     if w.pitch_clamp and look_dir.y > w.pitch_clamp then
         look_dir.y = w.pitch_clamp + (look_dir.y - w.pitch_clamp) * 0.1

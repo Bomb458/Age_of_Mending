@@ -32,7 +32,7 @@ minetest.register_tool("pmb_wings:canvas", {
         max_speed = 25,
         gravity = 0.6,
         max_acceleration = 300,
-        deceleration = 0.01,
+        deceleration = 0.03,
         auto_pitch_up = 0.6,
         auto_pitch_up_scale_factor = -0.1 / 20, -- per speed
 
@@ -91,6 +91,7 @@ if minetest.get_modpath("pmb_tcraft") then
         output = "pmb_wings:canvas",
         items = {
             ["pmb_items:plant_fibre"] = 20,
+            ["pmb_items:iron_bar"] = 4,
         }
     })
 end
