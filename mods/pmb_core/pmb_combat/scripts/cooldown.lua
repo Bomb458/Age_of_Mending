@@ -61,11 +61,13 @@ end
 
 -- call this when you switch from this to something else
 function pmb_combat.cooldown.on_wield_change_from(itemstack, player)
+    local meta = itemstack:get_meta()
+    local mode = meta:get_string("_mode")
+    meta:set_string("_mode", "")
     if pmb_combat.cooldown.can_use(itemstack) then
         return itemstack
     end
 
-    local mode = itemstack:get_meta():get_string("_mode")
     if mode == "windup" then
         return pmb_combat.cooldown.windup_cancel(itemstack, player)
     end
