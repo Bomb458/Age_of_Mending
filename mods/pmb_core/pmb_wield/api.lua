@@ -113,7 +113,7 @@ local function player_tick(player, dtime)
         f.def = f.stack:get_definition() or {}
         -- on deselect
         ret = on_deselect(ItemStack(f.stack), player)
-        ret = (f.def.on_deselect and f.def.on_deselect(ItemStack(ret or f.stack), player))
+        ret = (f.def.on_deselect and f.def.on_deselect(ItemStack(ret or f.stack), player)) or ret
         if (ret ~= nil) and not ret:equals(f.stack) then
             f.stack_changed = true -- later, only set if there's a change
             f.stack = ItemStack(ret)
@@ -124,7 +124,7 @@ local function player_tick(player, dtime)
     if w.changed then
         local ret
         ret = on_select(ItemStack(w.stack), player)
-        ret = (w.def.on_select and w.def.on_select(ItemStack(ret or w.stack), player))
+        ret = (w.def.on_select and w.def.on_select(ItemStack(ret or w.stack), player)) or ret
         if (ret ~= nil) and not ret:equals(w.stack) then
             w.stack_changed = true -- later, only set if there's a change
             w.stack = ItemStack(ret)
@@ -134,7 +134,7 @@ local function player_tick(player, dtime)
 
     if w.def.on_step then
         local ret = on_step(ItemStack(w.stack), player, dtime)
-        ret = w.def.on_step(ItemStack(ret or w.stack), player, dtime)
+        ret = w.def.on_step(ItemStack(ret or w.stack), player, dtime) or ret
         if (ret ~= nil) and not w.stack:equals(ret) then
             w.stack_changed = true -- later, only set if there's a change
             w.stack = ItemStack(ret)
@@ -175,7 +175,7 @@ local function deselect_wielded(player, fromstack, set_stack)
     f.def = f.stack:get_definition()
     -- on deselect
     ret = on_deselect(ItemStack(f.stack), player)
-    ret = (f.def.on_deselect and f.def.on_deselect(ItemStack(ret or f.stack), player))
+    ret = (f.def.on_deselect and f.def.on_deselect(ItemStack(ret or f.stack), player)) or ret
     if (ret ~= nil) and not ret:equals(f.stack) then
         f.stack_changed = true -- later, only set if there's a change
         f.stack = ItemStack(ret)
