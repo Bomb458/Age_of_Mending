@@ -88,7 +88,11 @@ function pmb_statusfx.apply_status(object, status_name, duration, params)
 
         -- the stack contains all effects and their timeouts {time=3}. Could contain more info in future like source
         local stack = pl[player][status_name].stack
-        stack[#stack+1] = husk
+        if params.no_stack then
+            stack[math.max(1,#stack)] = husk
+        else
+            stack[#stack+1] = husk
+        end
 
         local no_apply
         -- contains persistent information about the effect, such as the total time / longest duration
@@ -124,7 +128,11 @@ function pmb_statusfx.apply_status(object, status_name, duration, params)
 
         -- the stack contains all effects and their timeouts {time=3}. Could contain more info in future like source
         local stack = ent._pmb_status_effects[status_name].stack
-        stack[#stack+1] = husk
+        if params.no_stack then
+            stack[math.max(1,#stack)] = husk
+        else
+            stack[#stack+1] = husk
+        end
 
         local no_apply
         -- contains persistent information about the effect, such as the total time / longest duration
@@ -150,7 +158,7 @@ end
 function pmb_statusfx.player_has_status(player, status_name)
     local pi = pl[player]
     if pi and pi[status_name] and #pi[status_name].stack > 0 then
-        return true
+        return pi[status_name].meta or {}
     else
         return false
     end
