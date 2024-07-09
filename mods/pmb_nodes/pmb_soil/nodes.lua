@@ -34,8 +34,8 @@ function pmb_soil.can_be_grass_suffocated(pos)
 end
 
 local function get_name_if_i_were_dirt(node_name, to_dirt_type)
-    local grtype = (minetest.registered_nodes[node_name] or {})._grass_type or to_dirt_type
-    local if_dirt = string.gsub(node_name, grtype, to_dirt_type, 1)
+    local grass_type = (minetest.registered_nodes[node_name] or {})._grass_type or to_dirt_type
+    local if_dirt = string.gsub(node_name, grass_type, to_dirt_type, 1)
     if minetest.registered_nodes[if_dirt] ~= nil then
         return if_dirt
     else
@@ -44,10 +44,9 @@ local function get_name_if_i_were_dirt(node_name, to_dirt_type)
 end
 
 local function get_name_if_i_were_grass(dirt_node_name, grass_node_name)
-    local grtype = (minetest.registered_nodes[grass_node_name] or {})._grass_type or ""
-    local dirttype = (minetest.registered_nodes[dirt_node_name] or {})._grass_type or "dirt"
-    local if_grass = string.gsub(dirt_node_name, dirttype, grtype, 1)
-    -- minetest.log("ifgrass: "..if_grass.."   grtype: ".. grtype .. "   grname" .. grass_node_name .. "   fromdirt: ".. grass_node_name)
+    local grass_type = (minetest.registered_nodes[grass_node_name] or {})._grass_type or ""
+    local dirt_type = (minetest.registered_nodes[dirt_node_name] or {})._grass_type or "dirt"
+    local if_grass = string.gsub(dirt_node_name, dirt_type, grass_type, 1)
     if minetest.registered_nodes[if_grass] ~= nil then
         return if_grass
     else
