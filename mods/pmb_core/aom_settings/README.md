@@ -23,7 +23,7 @@ end
 ## Register new settings
 To register a setting, use `aom_settings.register_setting(settingname, default, non_technical_name)`. Settings are grouped by the first word, separated by `_` so; `item_pickup_distance` will be in the category `item` and `gameplay_node_drop_item` will be in the category `gameplay`.
 ```lua
-aom_settings.register_setting("item_pickup_distance", false, "Item pickup distance")
+aom_settings.register_setting("item_pickup_distance", 3, "Item pickup distance")
 ```
 Setting a setting that **doesn't exist** will **do nothing and have no effect**; settings must be registered first. You may overwrite existing settings by registering them again.
 
