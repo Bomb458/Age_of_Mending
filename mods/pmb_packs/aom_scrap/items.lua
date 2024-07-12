@@ -49,7 +49,7 @@ if aom_scrap.has_pmb_tcraft then
         }
     })
     for i, nodename in pairs({
-        ["oak"] = "pmb_wood:oak_planks", ["ash"] = "pmb_wood:spruce_planks", ["spruce"] = "pmb_wood:ash_planks",
+        ["oak"] = "pmb_wood:oak_planks", ["spruce"] = "pmb_wood:spruce_planks", ["ash"] = "pmb_wood:ash_planks",
     }) do
         pmb_tcraft.register_craft({
             output = nodename,
