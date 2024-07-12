@@ -33,7 +33,7 @@ pmb_inventory.register_formspec_process("inventory", "aom_scrap:main", function(
         table.insert(fs, pmb_inventory.get_itemslot_array(x+0.05, y, 1, 1, false))
         table.insert(fs, "list[current_player;aom_scrap;"..(x+0.05)..","..(y)..";1,1;]")
         table.insert(fs, "style_type[button;border=false]")
-        table.insert(fs, "button["..(x)..","..(y+1)..";1,1;".."aom_scrap"..";trash]")
+        table.insert(fs, "button["..(x)..","..(y+1)..";1,1;".."aom_scrap"..";scrap]")
 
         table.insert(fs, pmb_inventory.get_itemslot_array(x+0.05, y+2.1, 1, 1, false, "#301"))
         table.insert(fs, "image["..x..","..(y+2.1)..";1,1;pmb_inv_trash.png^[colorize:#00000070:255]") -- cc445590
