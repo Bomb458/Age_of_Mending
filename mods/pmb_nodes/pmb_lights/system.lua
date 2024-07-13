@@ -26,8 +26,8 @@ local function get_adjacent_facedir(pos, node)
     return minetest.dir_to_facedir(dir, false)
 end
 
-function pmb_lights.has_wall(pos)
-    local node = minetest.get_node(pos)
+function pmb_lights.has_wall(pos, node)
+    node = node or minetest.get_node(pos)
     local dir = minetest.facedir_to_dir(node.param2) or vector.new(0,0,1)
     if dir.y ~= 0 then return false end
     local solid_wall = pmb_util.has_pointable_node_at(pos + (dir * 0.51), "solid")
@@ -47,12 +47,13 @@ function pmb_lights.has_ceiling(pos)
     return false
 end
 
+-- Be careful not to assume this only gets called when a torch like node is present; it could be used to predict placement
 function pmb_lights.fix_wall_floor_placement(pos, node)
     node = node or minetest.get_node(pos)
     local ndef = minetest.registered_nodes[node.name]
     local has_floor = pmb_lights.has_floor(pos)
     local has_ceiling = pmb_lights.has_ceiling(pos)
-    local has_wall = pmb_lights.has_wall(pos)
+    local has_wall = pmb_lights.has_wall(pos, node)
     local has_state = false
 
     has_state = not (
