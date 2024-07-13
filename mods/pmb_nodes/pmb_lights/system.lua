@@ -28,7 +28,7 @@ end
 
 function pmb_lights.has_wall(pos)
     local node = minetest.get_node(pos)
-    local dir = minetest.facedir_to_dir(node.param2)
+    local dir = minetest.facedir_to_dir(node.param2) or vector.new(0,0,1)
     if dir.y ~= 0 then return false end
     local solid_wall = pmb_util.has_pointable_node_at(pos + (dir * 0.51), "solid")
     if solid_wall then return true end
