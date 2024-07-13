@@ -11,7 +11,7 @@ minetest.register_tool("pmb_hammer:iron_hammer", {
     description = S("Iron Hammer"),
     inventory_image = "pmb_hammer_iron_hammer.png",
     _tt_long_desc = S("Replaces nodes quickly without having to dig and fill nodes back in."),
-    _tt_how_to_use = S("Paint: [place node]").."\n"..S("Pick: [dig]"),
+    _tt_how_to_use = S("[place] to paint node").."\n"..S("[dig] to pick node").."\n"..S("[aux1] to preserve param2 / rotation"),
     -- _tt_uses = uses,
     wield_scale = { x = 1, y = 1, z = 1.7 },
     tool_capabilities = {
