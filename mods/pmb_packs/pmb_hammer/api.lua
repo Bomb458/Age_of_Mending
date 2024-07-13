@@ -95,6 +95,8 @@ function pmb_hammer.paint_node(itemstack, player, pointed_thing)
     if not pointed_thing then return end
     if not pi.node then return end
     if minetest.get_item_group(pi.node, "player_place_only") > 0 then return end
+    local ctrl = player:get_player_control()
+    local keep_param = ctrl.aux1
     -- make sure you have a stack
     local inv = player:get_inventory()
     local stack_index = find_item_index_in_inv(inv, pi.node)
@@ -103,7 +105,7 @@ function pmb_hammer.paint_node(itemstack, player, pointed_thing)
     -- figure out if the node you're pointing at can actually be painted
     local tool_caps = itemstack:get_tool_capabilities().groupcaps
     local node = minetest.get_node(pointed_thing.under)
-    if (node.name == pi.node) and (node.param2 == pi.param2) then return end
+    if (node.name == pi.node) and (keep_param or node.param2 == pi.param2) then return end
     local def = minetest.registered_nodes[node.name]
     if not def then return itemstack end
     local node_caps = def.groups
@@ -130,7 +132,9 @@ function pmb_hammer.paint_node(itemstack, player, pointed_thing)
         end
         if group then itemstack = wear_tool(itemstack, group) end
         node.name = pi.node
-        node.param2 = pi.param2
+        if not keep_param then
+            node.param2 = pi.param2
+        end
         minetest.set_node(pointed_thing.under, node, true)
         do_node_sound(pointed_thing.under, node)
         pi.cooldown = 0.1
