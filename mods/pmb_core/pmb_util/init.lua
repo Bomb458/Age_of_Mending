@@ -17,6 +17,7 @@ end)
 
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "math.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "time.lua")
+-- dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "on_look.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "tools_and_hand_range.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "rotate_node.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "only_place_on.lua")
