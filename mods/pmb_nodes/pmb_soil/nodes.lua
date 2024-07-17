@@ -361,12 +361,12 @@ for i = 1, 2 do
     pmb_util.register_slab("pmb_soil:forest_grass_"..i, {drop="pmb_soil:dirt_slab", offset_textures=true})
     pmb_util.register_stair("pmb_soil:forest_grass_"..i, {drop="pmb_soil:dirt_stair", offset_textures=true})
     register_grass_craft({
-        output = "pmb_soil:forest_grass_"..i,
+        output = "pmb_soil:forest_grass_"..i.." 10",
         items = {["pmb_soil:forest_dirt"] = 10,},
     })
     register_grass_craft({
         output = "pmb_soil:dirt 1",
-        items = {["pmb_soil:forest_dirt"..i] = 1},
+        items = {["pmb_soil:forest_grass_"..i] = 1},
     })
 end
 ---------------
