@@ -59,15 +59,27 @@ Code contributions outside the core development team are currently not endorsed.
 The rest of this readme is mostly just info specifically for team members / contributors.
 
 
+# Licenses for Contributions
+By contributing code to a submodule and offering this modified version of the project in a pull request, it is taken that you offer those changes under both the project license AND the submodule's license if present. This is reflected in the statement you provide by including the license grant of permissions within the submodule itself. If a submodule has in its contents a LICENSE file or any grant of permissions, it is taken that you understand and agree to offer any changes to that submodule under that same license and grant of permissions as is contained within that submodule.
 
-# LICENSES and copyleft
+For example, if the project license is MIT, and you provide changes to a submodule which contains the 0BSD license, it is taken that you understand and agree to offer those changes under the same 0BSD license. Similarly if there is a submodule that contains an MIT license, but which lists different attribution sources / copyright notices, it is taken that you offer the changes under the submodule's MIT license and copyright notices, not just the project's.
+
+For clarity, when making a pull request which modifies existing code (adding new modules is exempt), the body should contain a statement acknowledging the above, like so. Any such pull request not containing the below statement will be not be merged, and changes will not be viewed in order to prevent any similar future changes from being considered derivative of the PR contents.
+```
+For each change made to a submodule, I offer those changes under the license of the submodule the change affects, and seperately offer those changes under the project's license.
+```
+
+## Why all this trouble?
+Some people believe that you can nullify a grant of permissions by "feeling" like you added changes under a different license. That is, that someone could add changes to a 0BSD licensed submodule while in their mind imagining they are offering the changes under the project's MIT license, and then sue for not attributing them under MIT for those changes to the 0BSD licensed code. This, if true (doubtful but still worth avoiding) would mean submodule licenses are lying almost all the time and are null and void, and the project is always breaking copyright by not observing the conditions of the imagined license when granting permissions under those more permissive licenses. This is to ignore the explicit grant of permissions tied to all licenses (and essentially making "takesies backsies" a legal precedent), and it's almost certainly not how it works, but it is better to document all license details and make completely impossible the idea of being sued or blackmailed, rather than be optimistic and trust in a law that is essentially just a soup made of popular opinion and feelings. If the project somehow explodes in popularity, it should be impossible for anyone, including the authors of the project itself, to exert power over the project by threat of legal action, especially through abuse of copyright law, no matter how absurd and unreasonable that possibility may seem. To this end, the above over-the-top solution is needed.
+
+
+# Copyleft
 If a commit contains copyleft licensed material, or any licensed material that would require use to re-license this entire project under someone else's copyright, that commit will be reverted. If in a PR it will be rejected. Developers of the project should be able to fork at any point without legal problems and use the code for any purpose.
 
 No licenses with restrictions on use; no CC-BY-SA-NC for example. MIT, 0BSD or CC0 is preferred.
 Avoid BY-SA. It is legally difficult, and no-one really knows for sure if it's copyleft or not, so just don't use it.
 
 Free and open source. Free as in freedom, not free as in "free but you do as we tell you".
-
 
 
 # Design Information and Guide
