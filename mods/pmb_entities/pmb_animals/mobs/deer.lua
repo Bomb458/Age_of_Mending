@@ -294,10 +294,12 @@ local deer = {
         blunt=2,
     },
     _animations = {
-        idle = {frames={x=0, y=174}, blend=0.2, speed=40},
-        walk = {frames={x=181, y=219}, blend=0.1, speed=40},
-        run = {frames={x=231, y=259}, blend=0.1, speed=60},
-        death = {frames={x=270, y=276}, blend=0.2, loop=false, speed=40},
+      idle = {frames={x=0, y=43}, blend=0.2, speed=40},
+      walk = {frames={x=60, y=98}, blend=0.1, speed=40},
+      run = {frames={x=109, y=128}, blend=0.1, speed=25},
+      death = {frames={x=149, y=166}, blend=0.2, loop=false, speed=25},
+      eat = {frames={x=194, y=223}, blend=0.4, speed=25}, --unused currently
+      head_turn = {frames={x=264, y=313}, blend=0.2, loop=false, speed=25}, --unused currently
     },
     _pmb_wander = 3,
     _pmb_range = 50,
