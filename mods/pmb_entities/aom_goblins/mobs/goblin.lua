@@ -494,12 +494,12 @@ aom_goblins.goblin_default = {
         end
         return pmb_entity_api.damage.on_punch(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
     end,
-    _on_damage_received = function(self, attacker, maxdmg)
+    _on_damage_received = function(self, attacker_entity, maxdmg)
         if maxdmg < 1 then return end
-        aom_goblins.alert_nearby(self, attacker, 15)
+        aom_goblins.alert_nearby(self, attacker_entity, 15)
         aom_goblins.do_sound(self, "aom_goblins_hurt", 0.5)
-        if attacker and attacker ~= self.object and not self._pmb_target then
-            self._pmb_target = attacker
+        if attacker_entity and attacker_entity ~= self.object and not self._pmb_target then
+            self._pmb_target = attacker_entity.object
             pmb_entity_api.set_state(self, "charge")
             return
         end
