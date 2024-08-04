@@ -382,8 +382,8 @@ pmb_weather.register_weather("clear", {
             type = "regular",
             clouds = true,
             sky_color = {
-                day_sky = pmb_weather.color(150, 200, 255),
-                day_horizon = pmb_weather.color(170, 210, 255),
+                day_sky = pmb_weather.color(90, 150, 245),
+                day_horizon = pmb_weather.color(140, 180, 245),
                 dawn_sky = pmb_weather.color(180, 186, 250),
                 dawn_horizon = pmb_weather.color(186, 193, 255),
                 night_sky = pmb_weather.color(50, 41, 72),
