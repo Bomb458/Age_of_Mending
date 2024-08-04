@@ -8,7 +8,7 @@ local voronoi
 local function to_flat(x,y)
     x = math.round(x)
     y = math.round(y)
-    return (x+1) + (y+1)*100
+    return (x+1) + (y)*100
 end
 local function to_2d(i)
     i = math.round(i)
