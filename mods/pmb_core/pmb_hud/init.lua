@@ -64,21 +64,35 @@ local _builtin = {
 
 function pmb_hud.change_hud(player, tag, def)
     check_player(player)
-    if pl[player].id[tag] then
+    local pi = pl[player].id[tag]
+    if pi and pi.id then
+        if not pi.def then pi.def = {} end
         for stat, value in pairs(def) do
-            player:hud_change(pl[player].id[tag], stat, value)
+            if pi.def[stat] ~= nil and tostring(pi.def[stat]) ~= tostring(value) then
+                player:hud_change(pi.id, stat, value)
+            end
         end
         return
     end
 end
 
-function pmb_hud.add_hud(player, tag, def)
+function pmb_hud.add_hud(player, tag, def, no_replace)
     check_player(player)
-    if pl[player].id[tag] then
-        pmb_hud.remove_hud(player, tag)
+    local pi = pl[player].id[tag]
+    if pi then
+        if pi.id ~= nil then
+            if no_replace then
+                pmb_hud.change_hud(player, tag, def)
+                return
+            else
+                pmb_hud.remove_hud(player, tag)
+            end
+        end
     end
-
-    pl[player].id[tag] = player:hud_add(def)
+    pl[player].id[tag] = {
+        id = player:hud_add(def),
+        def = def,
+    }
 end
 
 function pmb_hud.remove_hud(player, tag)
@@ -90,9 +104,10 @@ function pmb_hud.remove_hud(player, tag)
         return
     end
 
-    if pl[player].id[tag] then
-        player:hud_remove(pl[player].id[tag])
-        pl[player].id[tag] = nil
+    local pi = pl[player].id[tag]
+    if pi and pi.id then
+        player:hud_remove(pi.id)
+        pi.id = nil
         return
     end
 end
@@ -100,7 +115,8 @@ end
 function pmb_hud.reset_hud(player, tag)
     check_player(player)
     if default[tag] then
-        if not pl[player].id[tag] then
+        local pi = pl[player].id[tag]
+        if (not pi) or (not pi.id) then
             pmb_hud.add_hud(player, tag, default[tag])
             return
         end
@@ -113,7 +129,8 @@ function pmb_hud.reset_hud(player, tag)
         return
     end
 
-    if pl[player].id[tag] then
+    local pi = pl[player].id[tag]
+    if pi and pi.id then
         pmb_hud.remove_hud(player, tag)
         return
     end
