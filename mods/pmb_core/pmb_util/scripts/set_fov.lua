@@ -23,7 +23,7 @@ function pmb_util.set_fov(player, def)
     if (sf[def.tag] == nil) or (sf[def.tag].fov ~= def.fov) then
         sf[def.tag] = def
         local fov = pmb_util.get_product(player)
-        player:set_fov(fov, def.is_multiplier, def.transition_time)
+        player:set_fov(fov, true, def.transition_time)
     end
 end
 
@@ -42,7 +42,7 @@ function pmb_util.unset_fov(player, tag)
         local def = table.copy(sf[tag])
         sf[tag] = nil
         local fov = pmb_util.get_product(player)
-        player:set_fov(fov, def.is_multiplier, def.transition_time)
+        player:set_fov(fov, true, def.transition_time)
     end
 end
 
@@ -50,7 +50,6 @@ end
 pmb_util.set_fov(player, {
     tag = "pmb_telescope:zoom",
     fov = 0.2,
-    is_multiplier = true,
     transition_time = 0.1,
 })
 ]]--
