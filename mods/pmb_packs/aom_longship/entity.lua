@@ -338,8 +338,8 @@ aom_longship.ship = {
         aom_vehicleapi.add_sound_player(self, vector.new(0, 0, 3) + offset,
             {creaking_low = aom_longship.sounds.creaking_low, creaking = aom_longship.sounds.creaking})
         self.object:set_animation({x=200,y=280}, 24, 0.1, true)
-        -- self.object:set_bone_position("shields", vector.new(0,9999999999,0)) -- to hide the shields
-        self.object:set_bone_position("shields", nil, nil)
+        self.object:set_bone_position("shields", vector.new(0,9999999999,0)) -- to hide the shields
+        -- self.object:set_bone_position("shields", nil, nil)
     end,
     get_staticdata = function(self)
         return aom_vehicleapi.get_staticdata(self)
