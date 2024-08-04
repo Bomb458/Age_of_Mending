@@ -313,7 +313,13 @@ function player_model.do_move_checks(player, dtime)
     if not ct then return end
     ct.is_sneaking = sneak_allowed(player) and (ct.is_sneaking or not can_stop_sneaking(player))
     -- check movement stuff for basic anims
-    local attached = player:get_attach() ~= nil
+    local attached = player:get_attach()
+    if attached then
+        local ent = attached:get_luaentity()
+        if ent and ent._no_player_animation then
+            attached = nil
+        end
+    end
     if attached then player_model.set_anim(player, {tag="builtinsit", actions={"sneak", "sneak"}})
     else player_model.unset_anim(player, "builtinsit") end
     if (not attached) and ct.is_moving then player_model.set_anim(player, {tag="builtinwalk", actions={"walk", "walk"}})
