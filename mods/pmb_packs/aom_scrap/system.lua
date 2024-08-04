@@ -66,15 +66,15 @@ function aom_scrap.scrappify(stack)
 end
 
 
-minetest.register_chatcommand("scrap", {
-    params = "",
-    description = S(""),
-    privs = {},
-    func = function(name, param)
-        local stack = ItemStack(param)
-        if stack:is_empty() then return false, "ERROR, invalid itemstack" end
-        local idef = stack:get_definition()
-        local scrapped = aom_scrap.scrappify(stack)
-        minetest.log(dump(scrapped))
-    end
-})
+-- minetest.register_chatcommand("scrap", {
+--     params = "",
+--     description = S(""),
+--     privs = {},
+--     func = function(name, param)
+--         local stack = ItemStack(param)
+--         if stack:is_empty() then return false, "ERROR, invalid itemstack" end
+--         local idef = stack:get_definition()
+--         local scrapped = aom_scrap.scrappify(stack)
+--         minetest.log(dump(scrapped))
+--     end
+-- })
