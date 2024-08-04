@@ -7,3 +7,31 @@ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR 
 INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER 
 IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR 
 PERFORMANCE OF THIS SOFTWARE.
+
+===
+Media Licenses
+===
+Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
+License: CC-BY-4.0. <https://creativecommons.org/licenses/by/4.0/>
+Files:
+aom_longship.png
+aom_longship_bronze_nails.png
+aom_longship_gui_sail_0.png
+aom_longship_gui_sail_1.png
+aom_longship_gui_sail_2.png
+aom_longship_gui_sail_3.png
+aom_longship_gui_sail_rev.png
+aom_longship_hull_planks.png
+aom_longship_inv.png
+
+aom_longship_creaking.ogg
+
+aom_longship.b3d
+===
+
+===
+Sailing boat, bow wave (close perspective) by Pfannkuchn <https://freesound.org/s/360631/>
+License: Creative Commons 0 <https://creativecommons.org/public-domain/cc0/>
+Files:
+aom_longship_bow_waves.ogg
+===
