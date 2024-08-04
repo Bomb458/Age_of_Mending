@@ -121,7 +121,7 @@ local function get_craft_menu(player, method)
         "size[24.00,12.0]",
         "no_prepend[]",
         "style_type[list;spacing=0.1;size=0.9]",
-        pmb_inventory.get_formspec_of_type("inventory", {size={x=me.width, y=me.height}}),
+        pmb_inventory.get_formspec_of_type("inventory", {offset={x=7.5, y=11.5}, size={x=me.width, y=me.height}}),
         pmb_inventory.get_formspec_of_type("crafting", {player=player, method=method}),
     })
 end

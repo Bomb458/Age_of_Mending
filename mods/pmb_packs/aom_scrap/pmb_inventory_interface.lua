@@ -22,8 +22,11 @@ function aom_scrap.trash_enabled()
 end
 
 pmb_inventory.register_formspec_process("inventory", "aom_scrap:main", function(flags)
+    local offset, size = flags.offset, flags.size
+    if offset==nil then offset = {x=6, y=11.5} end
+    if size==nil then size = {x=pmb_inventory.player.width, y=pmb_inventory.player.height} end
     local fs = {}
-    local x = 19.5
+    local x = offset.x + size.x + 3.5
     local y = 6.5
 
     aom_scrap.formspec_default(fs, x, y)

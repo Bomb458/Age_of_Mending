@@ -28,8 +28,8 @@ pmb_inventory.tcraft.tabs_index = {
 local scroll_start_y = 3 -- base offset
 local recipes_per_row = 3
 local recipe_scale = 1
-local recipe_spacing_y = 1.3 -- extra dist per row
-local recipe_spacing_x = 1.2 -- extra dist per column
+local recipe_spacing_y = 1.4 -- extra dist per row
+local recipe_spacing_x = 1.7 -- extra dist per column
 local scroll_per_formspec_unit = 10 -- magic number
 local scroll_per_index = (scroll_per_formspec_unit * recipe_spacing_y) / recipes_per_row
 
@@ -83,7 +83,7 @@ end
 
 local function craft_index_to_fsu_y(k)
     return (
-        math.floor((k-1) / recipes_per_row) * (recipe_spacing_y)
+        math.floor((k-1) / recipes_per_row) * (recipe_spacing_y) + 0.3
     )
 end
 local function craft_index_to_fsu_x(k)
@@ -134,7 +134,7 @@ function pmb_inventory.tcraft_get_formspec(player, method, flags)
     scroll = leftpad(tostring(math.floor(scroll)), 16, " ")
     local maxscroll = (#craftable) * (scroll_per_index)
 
-    local scrollcontwidth = (craft_index_to_fsu_x(recipes_per_row)) + 1.4
+    local scrollcontwidth = (craft_index_to_fsu_x(recipes_per_row)) + recipe_spacing_x + 0.3
     local scrollcontx = -0.5
 
     local t = {}
@@ -157,46 +157,63 @@ function pmb_inventory.tcraft_get_formspec(player, method, flags)
     table.insert(t, "style_type[item_image_button;bgimg=pmb_inv_itemslot_bg.png^[multiply:#223^[opacity:170;bgimg_hovered=pmb_inv_itemslot_bg.png^[multiply:#987]")
 
     -- visual for item output
+    table.insert(t, "style_type[label;font_size=*1;textcolor=#fff;font=bold]")
     for k, recipe in ipairs(craftable) do
+        local spl = string.split(recipe.output, " ", true, 2)
         table.insert(t, "item_image_button["..
-        tostring(craft_index_to_fsu_x(k))..","..tostring(craft_index_to_fsu_y(k))..";"..recipe_scale..","..recipe_scale..";"..
-        recipe.output..";".."tcraftid_"..tostring(recipe.uid).."_1".."; ]")
+            tostring(craft_index_to_fsu_x(k))..","..
+            tostring(craft_index_to_fsu_y(k))..";"..recipe_scale..","..recipe_scale..";"..
+        (spl[1])..";".."tcraftid_"..tostring(recipe.uid).."_1".."; ]")
+        if spl[2] and spl[2] ~= "" and spl[2] ~= "1" then
+            table.insert(t, "label["..
+                tostring(0.1 + craft_index_to_fsu_x(k))..","..
+                tostring(1 - 0.2 + craft_index_to_fsu_y(k))..";"..
+                spl[2].."]"
+            )
+            -- table.insert(t, "image["..
+            --     tostring(craft_index_to_fsu_x(k))..","..
+            --     tostring(craft_index_to_fsu_y(k) + 1 - 0.4)..";"..(1)..","..(0.4)..";blank.png^[noalpha^[colorize:#11111150:255]")
+        end
     end
 
     -- visual for recipe ingredients
     table.insert(t, "style_type[item_image_button;"..
-        "bgimg=pmb_tcraft_circle.png^[colorize:#333333a0:255;"..
-        "bgimg_hovered=pmb_tcraft_circle.png^[colorize:#111111a0:255]")
-    table.insert(t, "style_type[label;font_size=*0.75;textcolor=#fff;font=normal]")
+        "bgimg=pmb_tcraft_circle.png^[colorize:#11111100:255;"..
+        "bgimg_hovered=pmb_tcraft_circle.png^[colorize:#ffeeaa60:255]")
+    table.insert(t, "style_type[label;font_size=*0.7;textcolor=#fea;font=normal]")
     local id = 0
     for k, recipe in ipairs(craftable) do repeat
         if recipe.items.unobtanable then break end
-        local l = -0.1
+        local ingredients = {}
+        local oy = 0
         for name, count in pairs(recipe.items) do
             -- item_image_button[<X>,<Y>;<W>,<H>;<item name>;<name>;<label>]
-            table.insert(t, "item_image_button["..
-                tostring(l + craft_index_to_fsu_x(k))..","..
-                tostring(0.9 + craft_index_to_fsu_y(k))..";0.3,0.3;"..
+            table.insert(ingredients, "item_image_button["..
+                tostring(0.0 - 0.05 + 1.0 + craft_index_to_fsu_x(k))..","..
+                tostring(oy + craft_index_to_fsu_y(k))..";0.30,0.30;"..
                 name..";tcinf_"..tostring(id).. "; "..--tostring(count > 1 and count or "")..
                 "]"
             )
 
-            table.insert(t, "label["..
-                tostring(l + 0.15 + craft_index_to_fsu_x(k))..","..
-                tostring(1.2 + craft_index_to_fsu_y(k))..";"..
+            table.insert(ingredients, "label["..
+                tostring(0.3 - 0.05 + 1.0 + craft_index_to_fsu_x(k))..","..
+                tostring(oy + 0.2 + craft_index_to_fsu_y(k))..";"..
                 tostring(tostring(count > 1 and count or "")).."]"
             )
 
-            l = l + 0.3
+            oy = oy + 0.2
             id = id + 1
         end
+        table.insert(t, table.concat(ingredients))
     until true end
 
     -- x10 craft button
     table.insert(t, "style_type[image_button;bgimg=pmb_tcraft_x10.png;bgimg_hovered=pmb_tcraft_x10_hover.png]")
     table.insert(t, "style_type[image_button;border=false]")
     for k, recipe in ipairs(craftable) do
-        table.insert(t, "image_button["..tostring(craft_index_to_fsu_x(k) - 0.15)..","..tostring(0.6 + craft_index_to_fsu_y(k))..
+        table.insert(t, "image_button["..
+        tostring(-0.1 + craft_index_to_fsu_x(k))..","..
+        tostring(-0.1 + craft_index_to_fsu_y(k))..
         ";0.3,0.3;".."blank.png;".."tcraftid_"..tostring(recipe.uid).."_10".."; ]")
     end
 
