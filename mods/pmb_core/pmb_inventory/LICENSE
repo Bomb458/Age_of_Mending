@@ -1,7 +1,59 @@
 Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.
 
+Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
+
 THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL 
 IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, 
 INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER 
 IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR 
 PERFORMANCE OF THIS SOFTWARE.
+
+===
+Media Licenses
+===
+Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
+License: CC-BY-4.0. <https://creativecommons.org/licenses/by/4.0/>
+Files:
+pmb_inv_arrow.png
+pmb_inv_backpack.png
+pmb_inv_bangle.png
+pmb_inv_bg.png
+pmb_inv_bg_outline.png
+pmb_inv_boots.png
+pmb_inv_btn.png
+pmb_inv_btn_press.png
+pmb_inv_head.png
+pmb_inv_hotbar_background.png
+pmb_inv_hotbar_select.png
+pmb_inv_itemslot_bg.png
+pmb_inv_legs.png
+pmb_inv_necklace.png
+pmb_inv_ring.png
+pmb_inv_tagbg.png
+pmb_inv_tagbg_hover.png
+pmb_inv_tagbg_sel.png
+pmb_inv_tblocks.png
+pmb_inv_tdecor.png
+pmb_inv_tfood.png
+pmb_inv_tfurniture.png
+pmb_inv_tgoods.png
+pmb_inv_tmech.png
+pmb_inv_tmisc.png
+pmb_inv_torso.png
+pmb_inv_trash.png
+pmb_inv_tshapes.png
+pmb_inv_ttools.png
+pmb_tcraft_bg.png
+pmb_tcraft_circle.png
+pmb_tcraft_panel.png
+pmb_tcraft_panel_overlay.png
+pmb_tcraft_x10.png
+pmb_tcraft_x10_hover.png
+===
+Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
+License: CC0 <http://creativecommons.org/publicdomain/zero/1.0/>
+Files:
+pmb_not_allowed.ogg
+pmb_page_turn.ogg
+pmb_pickup_item.ogg
+===

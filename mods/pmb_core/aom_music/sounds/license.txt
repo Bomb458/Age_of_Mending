@@ -1,8 +1,0 @@
-
-Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
-License: CC-BY-4.0. https://creativecommons.org/licenses/by/4.0/
-aom_music_fin.ogg
-aom_music_hills.ogg
-aom_music_spark.ogg
-aom_music_tighten.ogg
-aom_music_walden.ogg

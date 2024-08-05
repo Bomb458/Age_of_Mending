@@ -2,10 +2,51 @@ Permission to use, copy, modify, and/or distribute this software for any purpose
 
 Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
 
-Media contained within is under CC-BY-4.0. https://creativecommons.org/licenses/by/4.0/
-
 THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL 
 IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, 
 INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER 
 IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR 
 PERFORMANCE OF THIS SOFTWARE.
+
+===
+Media Licenses
+===
+Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
+License: CC-BY-4.0. <https://creativecommons.org/licenses/by/4.0/>
+Files:
+pmb_anvil.png
+pmb_cooking_oven_front.png
+pmb_cooking_oven_front_on.png
+pmb_cooking_oven_mesh.png
+pmb_cooking_oven_side.png
+pmb_cooking_oven_top.png
+pmb_cooking_particle_finished_cooking.png
+pmb_cooking_particle_sparks.png
+pmb_cooking_pot.png
+pmb_cooking_pot_clay.png
+pmb_cooking_spit.png
+pmb_fire.png
+pmb_fire_pit.png
+pmb_furnace.png
+pmb_furnace_fire_off.png
+pmb_furnace_fire_on.png
+
+pmb_anvil.b3d
+pmb_clay_crucible.b3d
+pmb_cooking_oven_top.b3d
+pmb_cooking_pot.b3d
+pmb_cooking_spit.b3d
+pmb_cooking_spit_meat.b3d
+pmb_fire_pit.b3d
+pmb_fire_pit_active.b3d
+pmb_furnace.b3d
+===
+Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
+License: CC0 <http://creativecommons.org/publicdomain/zero/1.0/>
+Files:
+pmb_anvil_craft.ogg
+pmb_burner_add_fuel.ogg
+pmb_cooking_finished_all.ogg
+pmb_cooking_finished_boil.ogg
+pmb_furnace_fire_cc0.ogg
+===

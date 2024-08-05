@@ -3,7 +3,7 @@ player_swimming = {}
 function player_swimming.on_step(dtime)
   for _, player in pairs(minetest.get_connected_players()) do
     local ct = player_info.get(player)
-    if ct.in_liquid then
+    if ct and ct.in_liquid then
       if minetest.get_item_group(ct.nodes.feet, "lava") == 0 then
         player:add_velocity(vector.new(0, 0, 0))
       end

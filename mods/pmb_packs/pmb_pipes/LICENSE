@@ -1,6 +1,4 @@
 
-Media contained within is under CC-BY-4.0. https://creativecommons.org/licenses/by/4.0/
-
 MIT License
 
 Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
@@ -22,3 +20,18 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+===
+Media Licenses
+===
+Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
+License: CC-BY-4.0. <https://creativecommons.org/licenses/by/4.0/>
+Files:
+pmb_pipes_distributor.png
+pmb_pipes_distributor_back.png
+pmb_pipes_distributor_front.png
+pmb_pipes_pipe.png
+pmb_pipes_siphon.png
+pmb_pipes_siphon_top.png
+pmb_pipes_text_filter.png
+===

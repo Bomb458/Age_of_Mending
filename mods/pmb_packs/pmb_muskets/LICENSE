@@ -21,4 +21,33 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Media contained within is under CC-BY-4.0. https://creativecommons.org/licenses/by/4.0/
+===
+Media Licenses
+===
+Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
+License: CC-BY-4.0. <https://creativecommons.org/licenses/by/4.0/>
+Files:
+pmb_muskets_blunderbuss.png
+pmb_muskets_blunderbuss_loaded.png
+pmb_muskets_blunderbuss_wield.png
+pmb_muskets_mechanism.png
+pmb_muskets_pistol.png
+pmb_muskets_pistol_loaded.png
+pmb_muskets_pistol_wield.png
+pmb_muskets_rifle.png
+pmb_muskets_rifle_loading.png
+pmb_muskets_rifle_wield.png
+pmb_muskets_shot.png
+pmb_muskets_smoke.png
+===
+musket_fire_3.wav by J8054, 2022 <https://freesound.org/people/J8054/sounds/648748/>
+License: CC-BY-4.0. <https://creativecommons.org/licenses/by/4.0/>
+Files:
+pmb_muskets_pistol.ogg
+===
+Whizzby by Daleonfire, 2020 <https://freesound.org/people/Daleonfire/sounds/505238/>
+License: Creative Commons 0 <http://creativecommons.org/publicdomain/zero/1.0/>
+Files:
+pmb_muskets_hit_ricochet.ogg
+===
+

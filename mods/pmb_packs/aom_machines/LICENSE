@@ -7,3 +7,32 @@ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR 
 INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER 
 IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR 
 PERFORMANCE OF THIS SOFTWARE.
+
+===
+Media Licenses
+===
+Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
+License: CC-BY-4.0. <https://creativecommons.org/licenses/by/4.0/>
+Files:
+aom_gates_controller.png
+aom_gates_controller_stone_overlay.png
+aom_gates_drawbridge.png
+aom_gates_drawbridge_top.png
+aom_gates_iron.png
+aom_wire_gear_lever.png
+aom_wire_particle_highlight.png
+aom_wire_wirecutters.png
+
+aom_wire_gear_lever.b3d
+aom_wire_gear_lever_node.obj
+aom_wire_gear_lever_node_empty.obj
+===
+Chain pulley 750kg - Pulled up and down 4 by ldezem, 2017 <https://freesound.org/people/ldezem/sounds/386170/>
+License: CC0 <https://creativecommons.org/publicdomain/zero/1.0/>
+Modifications:
+	- cropped, fade in and out applied
+	- pitch filter
+Files:
+aom_gates_chain_pulley.ogg
+aom_gates_chain_pulley_heavy.ogg
+===

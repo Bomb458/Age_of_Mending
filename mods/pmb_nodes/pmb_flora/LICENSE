@@ -2,10 +2,77 @@ Permission to use, copy, modify, and/or distribute this software for any purpose
 
 Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
 
-Media contained within is under CC-BY-4.0. https://creativecommons.org/licenses/by/4.0/
-
 THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL 
 IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, 
 INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER 
 IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR 
 PERFORMANCE OF THIS SOFTWARE.
+
+===
+Media Licenses
+===
+Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
+License: CC-BY-4.0. <https://creativecommons.org/licenses/by/4.0/>
+Files:
+pmb_fern_0.png
+pmb_fern_1.png
+pmb_flax_0.png
+pmb_flax_1.png
+pmb_flax_2.png
+pmb_flax_3.png
+pmb_flax_4.png
+pmb_flax_bundle.png
+pmb_flax_seeds.png
+pmb_flower_red.png
+pmb_flower_white.png
+pmb_flower_yellow.png
+pmb_glowroot.png
+pmb_glowroot_mature.png
+pmb_glowroot_plant_0.png
+pmb_glowroot_plant_1.png
+pmb_glowroot_plant_2.png
+pmb_glowroot_plant_3.png
+pmb_glowroot_seeds.png
+pmb_grass_0.png
+pmb_grass_1.png
+pmb_grass_2.png
+pmb_grass_3.png
+pmb_mushroom_brown.png
+pmb_mushroom_red.png
+pmb_mushroom_white.png
+pmb_potato_0.png
+pmb_potato_1.png
+pmb_potato_2.png
+pmb_potato_3.png
+pmb_potato_4.png
+pmb_potato_seeds.png
+pmb_pumpkin_1_bottom.png
+pmb_pumpkin_1_side.png
+pmb_pumpkin_1_top.png
+pmb_pumpkin_bottom.png
+pmb_pumpkin_plant.png
+pmb_pumpkin_plant_dead.png
+pmb_pumpkin_seed.png
+pmb_pumpkin_side.png
+pmb_pumpkin_top.png
+pmb_rush_grass_0.png
+pmb_rush_grass_1.png
+pmb_rush_grass_2.png
+pmb_shrub_0.png
+pmb_shrub_1.png
+pmb_warpberry.png
+pmb_warpberry_bush.png
+pmb_warpberry_bush_fruit.png
+pmb_warpberry_gold.png
+pmb_warpberry_purple.png
+pmb_warpberry_seeds.png
+pmb_warpberry_stem.png
+
+pmb_flora_warpberry_teleport_long.ogg
+pmb_flora_warpberry_teleport_pre.ogg
+
+2node_3poly_foliage.b3d
+2node_4poly_foliage.b3d
+pmb_flora_shrub_0.b3d
+pmb_glowroot_mature.b3d
+===
