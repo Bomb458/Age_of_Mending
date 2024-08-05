@@ -333,9 +333,8 @@ aom_longship.ship = {
     end,
     on_activate = function(self, staticdata, dtime_s)
         aom_vehicleapi.on_activate(self, staticdata, dtime_s)
-        local offset = self._aomv_pointcloud_offset or vector.new(0, 0, 0)
-        aom_vehicleapi.add_sound_player(self, vector.new(0, 0, 9) + offset, {bow_waves = aom_longship.sounds.bow_waves})
-        aom_vehicleapi.add_sound_player(self, vector.new(0, 0, 3) + offset,
+        aom_vehicleapi.add_sound_player(self, vector.new(0, 0, 9), {bow_waves = aom_longship.sounds.bow_waves})
+        aom_vehicleapi.add_sound_player(self, vector.new(0, 0, 3),
             {creaking_low = aom_longship.sounds.creaking_low, creaking = aom_longship.sounds.creaking})
         self.object:set_animation({x=200,y=280}, 24, 0.1, true)
         self.object:set_bone_position("shields", vector.new(0,9999999999,0)) -- to hide the shields
@@ -423,39 +422,41 @@ aom_longship.ship._animations = {
 
 aom_longship.ship._aomv_pointcloud_offset = vector.new(-10/16,0,0)
 
-do
-    local offsetx = aom_longship.ship._aomv_pointcloud_offset.x
-    aom_longship.ship._aomv_polygon = {
-        main_deck = {
-            height = {-3, 9},
-            get_platform_y = function(polydef, rpos)
-                return 0.3
-            end,
-            points = {
-                {offsetx+ 0,  11},
-                {offsetx+ 2, 8},
-                {offsetx+ 1.8, 4},
-                {offsetx+ 1.7,-2},
-                -- {offsetx+ 1.7, -3.5},
-                -- {offsetx+-1.7, -3.5},
-                {offsetx+-1.7,-2},
-                {offsetx+-1.8, 4},
-                {offsetx+-2, 8},
-            },
+aom_longship.ship._aomv_polygon = {
+    main_deck = {
+        height = {-3, 2},
+        get_platform_y = function(polydef, rpos)
+            return 0.3
+        end,
+        walkable = true,
+        points = {
+            { 0.0, 11},
+            { 2.0, 7},
+            { 1.8, 4},
+            { 1.7,-2},
+            {-1.7,-2},
+            {-1.8, 4},
+            {-2.0, 7},
         },
-        back = {
-            height = {-3, 9},
-            get_platform_y = function(polydef, rpos)
-                return 1.1
-            end,
-            points = {
-                {offsetx+ 1.7, -2.0},
-                {offsetx+ 0.0, -4.0},
-                {offsetx+-1.7, -2.0},
-            },
+    },
+    back = {
+        height = {-3, 2},
+        get_platform_y = function(polydef, rpos)
+            return 1.1
+        end,
+        walkable = true,
+        points = {
+            { 1.7, -2.0},
+            { 0.0, -4.0},
+            {-1.7, -2.0},
         },
-    }
-end
+    },
+}
+do local ox = aom_longship.ship._aomv_pointcloud_offset.x
+for pname, pdef in pairs(aom_longship.ship._aomv_polygon) do
+for i, point in ipairs(pdef.points) do
+    point[1] = point[1] + ox
+end end end
 
 aom_longship.ship._aomv_pointcloud = {
     {pos = vector.new( 0, 2.4, 12.0), dir = vector.new( 0, 0, 1)},
@@ -490,6 +491,10 @@ aom_longship.ship._aomv_pointcloud = {
     {pos = vector.new( 0, 9, 3.5), dir = vector.new( 0, 0, 1.1)},
     {pos = vector.new( 0, 9, 2.5), dir = vector.new( 0, 0, -1)},
 }
+do local offset = aom_longship.ship._aomv_pointcloud_offset
+for i, pdef in ipairs(aom_longship.ship._aomv_pointcloud) do
+    pdef.pos = pdef.pos + offset
+end end
 
 -----------------------
 --    SHIP SOUNDS    --

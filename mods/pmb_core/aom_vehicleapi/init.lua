@@ -4,10 +4,10 @@ local S = minetest.get_translator(mod_name)
 
 aom_vehicleapi = {}
 
-aom_vehicleapi.enable_debug = false
+aom_vehicleapi.enable_debug = true
 
 function aom_vehicleapi.debug_particle(pos, color, time, vel)
-    do return end -- for debug purposes
+    if not aom_vehicleapi.enable_debug then return end -- for debug purposes
     minetest.add_particle({
         size = 2,
         pos = pos,

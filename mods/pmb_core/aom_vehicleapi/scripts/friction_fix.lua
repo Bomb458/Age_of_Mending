@@ -3,6 +3,14 @@ local _gravity = tonumber(minetest.settings:get("movement_gravity")) or 9.81
 local _movement_speed = tonumber(minetest.settings:get("movement_speed_walk")) or 4.0
 local _movement_jump = tonumber(minetest.settings:get("movement_speed_jump")) or 6.5
 
+local function friction_fix_check_has_obj(self, player, pi)
+    if (pi._ff_obj == nil) or (pi._ff_obj:get_pos() == nil) then
+        pi._ff_obj = nil
+        return false
+    end
+    return true
+end
+
 aom_vehicleapi.friction_fix = {
     initial_properties = {
         visual = "cube",
@@ -102,7 +110,7 @@ function aom_vehicleapi.friction_fix_start(self, player, pi)
     if player:get_attach() ~= nil then
         return
     end
-    aom_vehicleapi.friction_fix_check_has_object(self, player, pi)
+    friction_fix_check_has_obj(self, player, pi)
     if pi._ff_obj then return end
     local pos = player:get_pos()
     local parent_pos = self.object:get_pos()
@@ -124,16 +132,8 @@ function aom_vehicleapi.friction_fix_start(self, player, pi)
     ent._parent = self
 end
 
-function aom_vehicleapi.friction_fix_check_has_object(self, player, pi)
-    if (pi._ff_obj == nil) or (pi._ff_obj:get_pos() == nil) then
-        pi._ff_obj = nil
-        return false
-    end
-    return true
-end
-
 function aom_vehicleapi.friction_fix_step(self, player, pi, dtime)
-    local has_obj = aom_vehicleapi.friction_fix_check_has_object(self, player, pi)
+    local has_obj = friction_fix_check_has_obj(self, player, pi)
 
     local vel = self.object:get_velocity()
     local len = vector.length(vel)
@@ -160,7 +160,7 @@ end
 
 -- remove the fake player controller, and clean up
 function aom_vehicleapi.friction_fix_end(self, player, pi)
-    if not aom_vehicleapi.friction_fix_check_has_object(self, player, pi) then
+    if not friction_fix_check_has_obj(self, player, pi) then
         return
     end
     local ent = pi._ff_obj:get_luaentity()

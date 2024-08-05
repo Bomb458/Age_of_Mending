@@ -48,10 +48,11 @@ function aom_vehicleapi.point_is_in_AABB(aabb, rpos)
 end
 
 --TODO: use AABB first, and use this func to calculate AABB box on first run
-function aom_vehicleapi.is_point_inside_polygon(polydef,rpos)
+function aom_vehicleapi.is_point_inside_polygon(polydef, rpos)
     if not polydef.AABB then
         polydef.AABB = aom_vehicleapi.get_polygon_AABB(polydef)
     end
+    -- check AABB first because it's super cheap
     if not aom_vehicleapi.point_is_in_AABB(polydef.AABB, rpos) then
         return false
     end
@@ -95,7 +96,36 @@ end
 
 function aom_vehicleapi.do_vehicle_to_vehicle_collision(self, dtime)
     if not self._aomv_collides_with_other_vehicles then return end
-    return nil
+    local vehicles = {}
+    local pos = self.object:get_pos()
+    for i, object in ipairs(minetest.get_objects_inside_radius(pos, 100)) do
+        local ent = object:get_luaentity()
+        if ent and ent._aomv_collides_with_other_vehicles and (ent ~= self) then
+            table.insert(vehicles, ent)
+        end
+    end
+    local add_vel = vector.zero()
+    local found = false
+    local veh_pushed = {}
+    local push_force = 10 * dtime
+    for k, pdef in ipairs(self._aomv_pointcloud or {}) do
+        local p = vector.new(pdef.pos)
+        local d = vector.new(pdef.dir)
+        local yaw = aom_vehicleapi.get_actual_yaw(self)
+        p = aom_vehicleapi.rotate_point(p, yaw) + pos
+        d = aom_vehicleapi.rotate_point(d, yaw)
+        aom_vehicleapi.debug_particle(p, "#f0f", 0.2, d)
+        for i = #vehicles, 1, -1 do
+            local ent = vehicles[i]
+            if aom_vehicleapi.is_in_entity_polygon(ent, p) then
+                add_vel = add_vel - d
+                found = true
+                table.insert(veh_pushed, {ent=ent, vel=d*push_force})
+                table.remove(vehicles, i)
+            end
+        end
+    end
+    return (found and (vector.normalize(add_vel) * push_force)) or nil
 end
 
 function aom_vehicleapi.do_collision_push(self, dtime)
@@ -117,7 +147,7 @@ function aom_vehicleapi.do_collision_push(self, dtime)
 
     local push = aom_vehicleapi.get_pointcloud_collision(pos, yaw, self._aomv_pointcloud, nil, self._aomv_pointcloud_offset or vector.new(0,0,0))
     local push_from_vehicles = aom_vehicleapi.do_vehicle_to_vehicle_collision(self, dtime)
-    if push and push_from_vehicles then push = push + push_from_vehicles end
+    if push_from_vehicles then push = push and (push + push_from_vehicles) or push_from_vehicles end
 
     if push then
         self._aomv_is_colliding = true
@@ -131,6 +161,7 @@ function aom_vehicleapi.do_collision_push(self, dtime)
         return push
     elseif self._aomv_is_colliding then
         self._aomv_is_colliding = false
+        self._collision_continue_time = 2
         self.object:set_velocity(self.object:get_velocity() * 0.5)
     end
     return nil
