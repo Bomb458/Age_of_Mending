@@ -440,7 +440,7 @@ aom_longship.ship._aomv_polygon = {
         },
     },
     back = {
-        height = {-3, 2},
+        height = {-3, 3},
         get_platform_y = function(polydef, rpos)
             return 1.1
         end,
