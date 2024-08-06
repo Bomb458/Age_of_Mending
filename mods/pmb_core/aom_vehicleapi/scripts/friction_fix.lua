@@ -29,12 +29,6 @@ aom_vehicleapi.friction_fix = {
         local target_pos = aom_vehicleapi.rotate_point(self._rpos, parent_yaw) + parent_pos
         return target_pos
     end,
-    _get_real_vel = function(self)
-        local parent_yaw = aom_vehicleapi.get_actual_yaw(self._parent)
-        local parent_pos = self._parent.object:get_pos()
-        local target_pos = aom_vehicleapi.rotate_point(self._rpos, parent_yaw) + parent_pos
-        return target_pos
-    end,
     on_step = function(self, dtime)
         if (not self._parent) or (self._parent.object:get_pos() == nil) then self.object:remove(); return end
         local player = minetest.is_player(self._player) and self._player
@@ -70,31 +64,26 @@ aom_vehicleapi.friction_fix = {
         if self._jump_cd and self._jump_cd > 0 then
             self._jump_cd = self._jump_cd - dtime
         end
-        if ctrl.jump and (self._jump_cd or -1) < 0 then
-            self._jump_cd = 0.5
-            local jump = _movement_jump * plphys.jump
-            self._rvel.y = jump
+        if self.is_on_floor and ctrl.jump and (self._jump_cd or -1) < 0 then
+            self._jump_cd = 0.3
+            self._rvel.y = _movement_jump * plphys.jump
+            self.is_on_floor = false
         end
 
         -- handle relative pos and vel
         self._rpos = self._rpos + (self._rvel * dtime)
-        local is_on_floor = (self._rpos.y <= min_y + 0.001)
+        self.is_on_floor = (self._rpos.y <= min_y + 0.001)
         self._rpos.y = math.max(min_y, self._rpos.y)
 
         local parent_pos = self._parent.object:get_pos()
         local target_pos = aom_vehicleapi.rotate_point(self._rpos, parent_yaw) + parent_pos
 
-        if is_on_floor and self._rvel.y < 0 then self._rvel.y = 0 end
-        self._last_vel = aom_vehicleapi.rotate_point(self._rvel, parent_yaw) + self._parent.object:get_velocity()
+        if self.is_on_floor and self._rvel.y < 0 then self._rvel.y = 0 end
+        -- self._last_vel = aom_vehicleapi.rotate_point(self._rvel, parent_yaw) + self._parent.object:get_velocity()
         self.object:move_to(target_pos)
     end,
     on_activate = function(self, staticdata, dtime_s)
         aom_vehicleapi.on_activate(self, staticdata, dtime_s)
-
-        if not self._pmb_last_pos then
-            self._pmb_last_vel = self.object:get_velocity()
-            self._pmb_last_pos = self.object:get_pos()
-        end
     end,
     on_deactivate = function(self, removal)
     end,
@@ -125,7 +114,6 @@ function aom_vehicleapi.friction_fix_start(self, player, pi)
     local parent_yaw = aom_vehicleapi.get_actual_yaw(self)
 
     obj:set_velocity(vel)
-    ent._last_vel = vel
     ent._rvel = aom_vehicleapi.rotate_point(vel, -parent_yaw)
     ent._rpos = aom_vehicleapi.rotate_point(rpos, -parent_yaw)
     ent._player = player
@@ -134,15 +122,8 @@ end
 
 function aom_vehicleapi.friction_fix_step(self, player, pi, dtime)
     local has_obj = friction_fix_check_has_obj(self, player, pi)
-
     local vel = self.object:get_velocity()
     local len = vector.length(vel)
-
-    -- if the ship is very slow, use platforms instead so it's not gross and laggy
-    if len < 0.2 and has_obj and (not self._aomv_platforms) then
-        aom_vehicleapi.friction_fix_end(self, player, pi)
-    end
-
     -- use a larger velocity threshold so it doesn't jitter back and forth
     if len < 0.5 then
         if not self._aomv_platforms then
@@ -152,7 +133,14 @@ function aom_vehicleapi.friction_fix_step(self, player, pi, dtime)
         return -- skip using fake player / friction fix unless going fast
     end
 
-    if (pi.time_last_leave ~= nil) and (pi.time_last_leave < 0.5) then return end
+    if (pi.time_last_leave ~= nil) and (pi.time_last_leave < 0.5) then
+        return
+    end
+    -- if the ship is very slow, use platforms instead so it's not gross and laggy
+    if len < 0.2 and has_obj and (not self._aomv_platforms) then
+        aom_vehicleapi.friction_fix_end(self, player, pi)
+    end
+
     if player:get_attach() == nil then
         aom_vehicleapi.friction_fix_start(self, player, pi)
     end
@@ -164,10 +152,12 @@ function aom_vehicleapi.friction_fix_end(self, player, pi)
         return
     end
     local ent = pi._ff_obj:get_luaentity()
-    local vel = ent._last_vel or vector.new(0,0,0)
+    local vel = aom_vehicleapi.rotate_point(ent._rvel, aom_vehicleapi.get_actual_yaw(self)) + self.object:get_velocity()
     player:set_detach()
+    vel = vel - player:get_velocity()
     player:add_velocity(vel)
     pi._ff_obj:remove()
+    pi._ff_obj = nil
 end
 
 

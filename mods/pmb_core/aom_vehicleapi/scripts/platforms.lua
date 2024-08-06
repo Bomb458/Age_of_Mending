@@ -132,12 +132,13 @@ function aom_vehicleapi.do_standing_on_vehicles(self, dtime)
             SIGNAL("aomv_on_stand_vehicle_poly", self, player, pi, dtime)
         else
             if pi.is_in_poly then
-                pi.time_last_leave = nil
+                pi.time_last_leave = 0
                 pi.is_in_poly = false
                 SIGNAL("aomv_on_leave_vehicle_poly", self, player, pi)
             end
-            pi.time_last_leave = (pi.time_last_leave or 0) + dtime
         end
+
+        pi.time_last_leave = (pi.time_last_leave or 0) + dtime
         -- table.insert(self._aomv_player_list, player:get_player_name())
     until true end
     -- minetest.log(os.clock() - cl)
@@ -209,10 +210,6 @@ aom_vehicleapi.platform = {
     end,
     on_activate = function(self, staticdata, dtime_s)
         aom_vehicleapi.on_activate(self, staticdata, dtime_s)
-        if not self._pmb_last_pos then
-            self._pmb_last_vel = self.object:get_velocity()
-            self._pmb_last_pos = self.object:get_pos()
-        end
     end,
     get_staticdata = function(self)
         return aom_vehicleapi.get_staticdata(self)

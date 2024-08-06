@@ -424,7 +424,7 @@ aom_longship.ship._aomv_pointcloud_offset = vector.new(-10/16,0,0)
 
 aom_longship.ship._aomv_polygon = {
     main_deck = {
-        height = {-3, 2},
+        height = {-3, 3},
         get_platform_y = function(polydef, rpos)
             return 0.3
         end,
@@ -440,7 +440,7 @@ aom_longship.ship._aomv_polygon = {
         },
     },
     back = {
-        height = {-3, 3},
+        height = {-3, 4},
         get_platform_y = function(polydef, rpos)
             return 1.1
         end,
