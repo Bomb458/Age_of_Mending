@@ -43,28 +43,31 @@ minetest.register_node("pmb_wood:scaffolding", {
         if ret then
             return ret
         end
+        if not minetest.is_player(placer) then return end
         local below_pos = placer:get_pos()
         below_pos.y = below_pos.y - 1
         local is_player = minetest.is_player(placer)
+        local look_dir = placer:get_look_dir()
 
-        local facedir = minetest.dir_to_fourdir((minetest.is_player(placer) and placer:get_look_dir()) or vector.new(0,0,1))
+        local facedir = minetest.dir_to_fourdir(look_dir)
 
         local should_place_normally = false
         if not (pointed_thing.above.y >= pointed_thing.under.y + 1) then
             should_place_normally = true
         end
         if not should_place_normally then
-            local ctrl = (is_player and placer:get_player_control()) or {}
+            local ctrl = placer:get_player_control()
             local node_under = minetest.get_node(pointed_thing.under)
             should_place_normally = should_place_normally or (not ctrl.aux1) or node_under.name ~= "pmb_wood:scaffolding"
         end
         if should_place_normally then
-            local ret = minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true})
-            return ret
+            local ret2 = minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true})
+            return ret2
         end
 
-        local dir = is_player and placer:get_look_dir() or vector.new(0,0,1)
+        local dir = look_dir
         dir.y = 0
+        dir = vector.normalize(dir)
 
         local to_pos = vector.copy(pointed_thing.under)
 
@@ -78,7 +81,9 @@ minetest.register_node("pmb_wood:scaffolding", {
                 local n = minetest.get_node(to_pos)
                 n.param2 = facedir
                 minetest.set_node(to_pos, n)
-                itemstack:take_item()
+                if not minetest.is_creative_enabled(placer:get_player_name()) then
+                    itemstack:take_item()
+                end
                 return itemstack
             end
         end
@@ -139,6 +144,10 @@ minetest.register_node('pmb_wood:crude_ladder', {
     sounds = pmb_sounds.default_wood(),
 
     on_place = function(itemstack, placer, pointed_thing)
+        local ret = pmb_util.try_rightclick(itemstack, placer, pointed_thing, false)
+        if ret then
+            return ret
+        end
         local node_under = minetest.get_node(pointed_thing.under)
         if minetest.get_item_group(node_under.name, "full_solid") == 0 then
             return itemstack
