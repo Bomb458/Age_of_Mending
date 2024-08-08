@@ -18,13 +18,6 @@ function pmb_util.try_rightclick(itemstack, user, pointed_thing, dry)
         if pt.ref then
             local ent = pt.ref:get_luaentity()
             if ent and ent.on_rightclick then
-                if not dry then
-                    local new_stack = ent.on_rightclick(ent, user)
-                    if new_stack == nil then
-                        new_stack = user:get_wielded_item()
-                    end
-                    itemstack = new_stack
-                end
                 return itemstack
             end
             if (user ~= pt.ref) then
