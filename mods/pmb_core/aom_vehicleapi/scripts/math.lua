@@ -1,7 +1,8 @@
 
 ---Pretend a `point` is stuck to or relative to some object with `yaw`
+local UP = vector.new(0,1,0)
 function aom_vehicleapi.rotate_point(point, yaw)
-    return vector.rotate_around_axis(point, vector.new(0,1,0), yaw)
+    return vector.rotate_around_axis(point, UP, yaw)
 end
 
 ---Distance without square root
