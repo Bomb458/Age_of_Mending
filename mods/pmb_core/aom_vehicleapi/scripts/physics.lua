@@ -48,7 +48,10 @@ function aom_vehicleapi.point_is_in_AABB(aabb, rpos)
 end
 
 --TODO: use AABB first, and use this func to calculate AABB box on first run
-function aom_vehicleapi.is_point_inside_polygon(polydef, rpos)
+function aom_vehicleapi.is_point_inside_polygon(polydef, rpos, ignore_height)
+    if (not ignore_height) and ((rpos.y < polydef.height[1]) or (rpos.y > polydef.height[2])) then
+        return false
+    end
     if not polydef.AABB then
         polydef.AABB = aom_vehicleapi.get_polygon_AABB(polydef)
     end
@@ -74,6 +77,19 @@ function aom_vehicleapi.is_point_inside_polygon(polydef, rpos)
         j = i
     end
     return oddNodes;
+end
+
+function aom_vehicleapi.is_in_collision_polygon(self, ppos)
+    local rpos = self.object:get_pos()
+    rpos = ppos - rpos
+    rpos = aom_vehicleapi.rotate_point(rpos, -aom_vehicleapi.get_actual_yaw(self))
+    for i, polydef in pairs(self._aomv_polygon) do
+        if polydef.collision
+        and aom_vehicleapi.is_point_inside_polygon(polydef, rpos) then
+            return true
+        end
+    end
+    return false
 end
 
 function aom_vehicleapi.do_anti_drift(self, add_vel, dtime)
@@ -117,7 +133,7 @@ function aom_vehicleapi.do_vehicle_to_vehicle_collision(self, dtime)
         aom_vehicleapi.debug_particle(p, "#f0f", 0.2, d)
         for i = #vehicles, 1, -1 do
             local ent = vehicles[i]
-            if aom_vehicleapi.is_in_entity_polygon(ent, p) then
+            if aom_vehicleapi.is_in_collision_polygon(ent, p) then
                 add_vel = add_vel - d
                 found = true
                 table.insert(veh_pushed, {ent=ent, vel=d*push_force})

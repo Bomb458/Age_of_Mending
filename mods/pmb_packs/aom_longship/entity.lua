@@ -426,29 +426,48 @@ aom_longship.ship._aomv_polygon = {
     main_deck = {
         height = {-3, 3},
         get_platform_y = function(polydef, rpos)
-            return 0.3
+            return 0.45
         end,
         walkable = true,
+        collision = false,
         points = {
-            { 0.0, 11},
-            { 2.0, 7},
-            { 1.8, 4},
-            { 1.7,-2},
-            {-1.7,-2},
-            {-1.8, 4},
-            {-2.0, 7},
+            {-1.4,-1.8},
+            {-2.0, 1.7},
+            {-2.0, 6.1},
+            { 0.0, 11.5},
+            { 2.0, 6.1},
+            { 2.0, 1.7},
+            { 1.4,-1.8},
         },
     },
     back = {
         height = {-3, 4},
         get_platform_y = function(polydef, rpos)
-            return 1.1
+            return 1.3
         end,
         walkable = true,
+        collision = false,
         points = {
-            { 1.7, -2.0},
-            { 0.0, -4.0},
-            {-1.7, -2.0},
+            {-1.0,-3.4},
+            {-1.4,-1.8},
+            { 1.4,-1.8},
+            { 1.0,-3.4},
+        },
+    },
+    main_col = {
+        height = {-1, 2},
+        walkable = false,
+        collision = true,
+        points = {
+            {-1.0,-3.4},
+            {-1.5,-1.8},
+            {-2.0, 1.7},
+            {-2.0, 6.1},
+            { 0.0, 11.5},
+            { 2.0, 6.1},
+            { 2.0, 1.7},
+            { 1.5,-1.8},
+            { 1.0,-3.4},
         },
     },
 }

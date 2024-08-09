@@ -2,12 +2,12 @@ local mod_name = minetest.get_current_modname()
 local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
-function aom_vehicleapi.is_in_entity_polygon(self, ppos)
+function aom_vehicleapi.is_in_walkable_polygon(self, ppos)
     local rpos = self.object:get_pos()
     rpos = ppos - rpos
     rpos = aom_vehicleapi.rotate_point(rpos, -aom_vehicleapi.get_actual_yaw(self))
     for i, polydef in pairs(self._aomv_polygon) do
-        if rpos.y > polydef.height[1] and rpos.y < polydef.height[2]
+        if polydef.walkable
         and aom_vehicleapi.is_point_inside_polygon(polydef, rpos) then
             return true
         end
@@ -15,7 +15,7 @@ function aom_vehicleapi.is_in_entity_polygon(self, ppos)
     return false
 end
 
-function aom_vehicleapi.is_player_in_entity_polygon(self, player)
+function aom_vehicleapi.is_player_on_walkable_polygon(self, player)
     if not minetest.is_player(player) then return false end
     local rpos = self.object:get_pos()
     local ppos = player:get_pos()
@@ -24,10 +24,7 @@ function aom_vehicleapi.is_player_in_entity_polygon(self, player)
     local pi = self._aomv_pl[player:get_player_name()]
     local in_poly = false
     if pi.last_polydef ~= nil then
-        in_poly = (
-            aom_vehicleapi.is_point_inside_polygon(pi.last_polydef, rpos)
-            and (rpos.y > pi.last_polydef.height[1]) and (rpos.y < pi.last_polydef.height[2])
-        )
+        in_poly = aom_vehicleapi.is_point_inside_polygon(pi.last_polydef, rpos)
         if aom_vehicleapi.enable_debug then -- DEBUG display of platforms
             for i, po in pairs(pi.last_polydef.points) do
                 local p = vector.new(po[1], 0, po[2])
@@ -41,7 +38,7 @@ function aom_vehicleapi.is_player_in_entity_polygon(self, player)
         pi.last_polydef = nil
         pi.last_polyindex = nil
         for i, polydef in pairs(self._aomv_polygon) do
-            if (rpos.y > polydef.height[1]) and (rpos.y < polydef.height[2])
+            if polydef.walkable
             and aom_vehicleapi.is_point_inside_polygon(polydef, rpos) then
                 pi.last_polydef = polydef
                 pi.last_polyindex = i
@@ -124,7 +121,7 @@ function aom_vehicleapi.do_standing_on_vehicles(self, dtime)
                 pi.is_in_poly = false
                 SIGNAL("aomv_on_leave_vehicle_poly", self, player, pi)
             end
-        elseif close_enough_to_stand and aom_vehicleapi.is_player_in_entity_polygon(self, player) then
+        elseif close_enough_to_stand and aom_vehicleapi.is_player_on_walkable_polygon(self, player) then
             if not pi.is_in_poly then
                 pi.is_in_poly = true
                 SIGNAL("aomv_on_enter_vehicle_poly", self, player, pi)
