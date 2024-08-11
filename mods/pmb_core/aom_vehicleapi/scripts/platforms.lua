@@ -112,7 +112,7 @@ function aom_vehicleapi.do_standing_on_vehicles(self, dtime)
         local sdist = aom_vehicleapi.squaredist(p, pos)
         local out_of_range = sdist > 110 ^ 2
         local close_enough_to_stand = sdist < (self._aomv_platform_maxdist or 40) ^ 2
-        close_enough_to_stand = close_enough_to_stand and (math.abs(p.y - pos.y) < 4)
+        close_enough_to_stand = close_enough_to_stand
         pi.is_attach = player:get_attach() == self.object
 
         if out_of_range then
