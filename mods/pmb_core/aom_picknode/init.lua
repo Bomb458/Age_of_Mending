@@ -9,6 +9,7 @@ dofile(mod_path .. "/system.lua")
 local has_aom_settings = minetest.get_modpath("aom_settings")
 if has_aom_settings then
     aom_settings.register_setting("gameplay_allow_picking_nodes", true, "Allow picking nodes (aux1 + dig)", "server")
+    aom_settings.register_setting("gameplay_enable_nodepicker", false, "Allow picking nodes (aux1 + dig)")
 end
 function aom_picknode.get_setting(player, settingname, default)
     if not has_aom_settings then return default end
@@ -37,6 +38,7 @@ end
 
 -- actually do all the logic and actions to swap items to select a picked node
 function aom_picknode.try_player_pick_node(player, dtime)
+    if not aom_picknode.get_setting(player, "gameplay_enable_nodepicker", false) then return end
     local pi = aom_picknode.check_player(player)
     -- to prevent digging immediately on pick if using ctrl.dig
     pi.since_picked = (pi.since_picked or 0) + dtime
