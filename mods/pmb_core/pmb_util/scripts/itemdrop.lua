@@ -148,6 +148,27 @@ function minetest.handle_node_drops(pos, drops, digger)
     end
 end
 
+function pmb_util.get_drops_from_drop_table(drop_table)
+    local max_items = drop_table.max_items
+    local total_items = 0 -- counter for items
+    local item_result = {}
+    for _, drop in ipairs(drop_table.items) do
+        if drop.chance == 1 or math.random(1, drop.rarity or 1) == 1 then
+            for i, item in ipairs(drop.items) do
+                local stack = ItemStack(item)
+                local count = stack:get_count()
+                total_items = total_items + count
+                table.insert(item_result, stack)
+                if total_items >= max_items then
+                    stack:set_count(count - (total_items - max_items))
+                    return true -- don't add more stacks if reached max
+                end
+            end
+        end
+    end
+    return item_result
+end
+
 minetest.register_on_mods_loaded(function()
     if minetest.get_modpath("aom_settings") then
         local disabled = (minetest.settings:get_bool("pmb_node_drops") ~= nil) and " \\[unavailable\\]"
