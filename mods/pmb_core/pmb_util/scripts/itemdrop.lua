@@ -176,3 +176,32 @@ minetest.register_on_mods_loaded(function()
         aom_settings.register_setting("gameplay_force_node_drop", false, "Force nodes to drop items in world", "server")
     end
 end)
+
+--[[
+    Get a result from a list of items with proportional chances. Example:
+
+    local itemlist = {
+        {item = "my_mod:my_item", chance = 1},
+        {item = "my_mod:my_other_item", chance = 8},
+        {item = "my_mod:my_other_other_item", chance = 3},
+    }
+    local stack = ItemStack(pmb_util.get_droptable_item(itemlist))
+    minetest.log(dump(pmb_util.get_droptable_item(itemlist)))
+]]
+function pmb_util.get_droptable_item(def, randfunc)
+    randfunc = randfunc or math.random
+    if def.max_chance == nil then
+        def.max_chance = 0
+        for i, entry in ipairs(def) do
+            def.max_chance = def.max_chance + (entry.chance or 1)
+        end
+    end
+
+    local rand_index = randfunc(1, def.max_chance)
+    for i, entry in ipairs(def) do
+        rand_index = rand_index - entry.chance
+        if rand_index <= 0 then -- stop on the item which hits the index we wanted
+            return entry.item
+        end
+    end
+end
