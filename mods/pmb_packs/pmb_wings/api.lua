@@ -399,7 +399,9 @@ function pmb_wings.get_glide_velocity(w, player, dtime)
     if w.fall_bonus and (fall < 0) then
         add_speed = add_speed - fall * w.fall_bonus
     end
-    if w.low_speed_bonus and add_speed < (w.low_speed_threshold or 20) and (fall < 0) then
+    local is_looking_down_enough = look_dir.y < (w.low_speed_pitch_threshold or 1)
+    if is_looking_down_enough and w.low_speed_bonus
+    and add_speed < (w.low_speed_threshold or 20) and (fall < 0) then
         add_speed = add_speed - fall * w.low_speed_bonus
     end
     if w.climb_penalty and (fall > 0) then

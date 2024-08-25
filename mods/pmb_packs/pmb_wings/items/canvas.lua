@@ -37,7 +37,7 @@ minetest.register_tool("pmb_wings:canvas", {
         auto_pitch_up_scale_factor = -0.1 / 20, -- per speed
 
         fall_bonus = 0.5, -- how much accel per pos.y fallen
-        climb_penalty = 0.5, -- how much to slow down per pos.y climbed
+        climb_penalty = 0.55, -- how much to slow down per pos.y climbed
         -- lift_factor = 0.5,
         -- lift_max = 0.1,
         -- lift_min = 0.0,
@@ -46,8 +46,9 @@ minetest.register_tool("pmb_wings:canvas", {
         start_vel_cancel = 0.95, -- cancel out real vel
         start_vel_cancel_max = 10, -- max to cancel Y vel
         start_vel_add = 0.5, -- add more real vel (1 means double cur vel)
-        -- low_speed_threshold = 10,
-        -- low_speed_bonus = 1.5,
+        low_speed_threshold = 10,
+        low_speed_pitch_threshold = 0.3,
+        low_speed_bonus = 6,
 
         collision_factor = 0.4,
         collision_threshold = 0.1, -- above this, vel will be mult by above
