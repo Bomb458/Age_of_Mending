@@ -38,11 +38,11 @@ end
 
 -- actually do all the logic and actions to swap items to select a picked node
 function aom_picknode.try_player_pick_node(player, dtime)
-    if not aom_picknode.get_setting(player, "gameplay_enable_nodepicker", false) then return end
     local pi = aom_picknode.check_player(player)
     -- to prevent digging immediately on pick if using ctrl.dig
     pi.since_picked = (pi.since_picked or 0) + dtime
     if pi.since_picked > 2000 then pi.since_picked = pi.since_picked - 1000 end
+    if not aom_picknode.get_setting(player, "gameplay_enable_nodepicker", false) then return end
     -- controls
     if pi.last_ctrl == nil then pi.last_ctrl = {} end
     local ctrl = player:get_player_control()
@@ -80,7 +80,7 @@ end)
 -- prevent digging if you just picked a node, so that picking the node doesn't cause you to dig it
 local builtin_dig = minetest.node_dig
 minetest.node_dig = function(pos, node, digger)
-    if aom_picknode.get_setting(nil, "gameplay_allow_picking_nodes", false) then
+    if minetest.is_player(digger) and aom_picknode.get_setting(nil, "gameplay_allow_picking_nodes", false) then
         local pi = aom_picknode.check_player(digger)
         if (pi.since_picked or 0) < 0.15 then return end
         local is_immediate = minetest.get_item_group(node.name, "dig_immediate") >= 3
