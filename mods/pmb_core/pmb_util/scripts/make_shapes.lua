@@ -363,6 +363,10 @@ local shapes = {
     quarter = pmb_util.register_quarter,
 }
 function pmb_util.register_all_shapes(node_name, exclude, flags)
+    minetest.override_item(node_name, {
+        _is_shape_node = true,
+        _full_node_name = node_name
+    })
     exclude = exclude or {}
     for shape, func in pairs(shapes) do
         if not exclude[shape] then
