@@ -75,6 +75,7 @@ function pmb_util.register_slab(node_name, flags)
         end
     end
     def._full_block = node_name
+    def._shape_name = "slab"
 
     minetest.register_node(def.name, def)
 
@@ -156,6 +157,7 @@ function pmb_util.register_stair(node_name, flags)
         end
     end
     def._full_block = node_name
+    def._shape_name = "stair"
 
     minetest.register_node(def.name, def)
 
@@ -224,6 +226,7 @@ function pmb_util.register_beam(node_name, flags)
         end
     end
     def._full_block = node_name
+    def._shape_name = "beam"
 
     minetest.register_node(def.name, def)
 
@@ -280,6 +283,7 @@ function pmb_util.register_post(node_name, flags)
         return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_facedir=true})
     end
     def._full_block = node_name
+    def._shape_name = "post"
 
     minetest.register_node(node_name .. '_post', def)
 
@@ -341,6 +345,7 @@ function pmb_util.register_quarter(node_name, flags)
         end
     end
     def._full_block = node_name
+    def._shape_name = "quarter"
 
     minetest.register_node(node_name .. "_quarter", def)
 
