@@ -78,7 +78,9 @@ aom_item_entity.LISTEN("pickup_item", function(self, picker, is_punch)
     local pickupable = (not is_punch) or aom_item_entity.get(picker, "item_punchable", true)
     if pickupable and minetest.is_player(picker) then
         local inv = picker:get_inventory()
-        leftoverstack = inv:add_item("main", ItemStack(self.itemstring))
+        local idef = oldstack:get_definition()
+        local on_pickup = idef and idef.on_pickup or minetest.item_pickup
+        leftoverstack = on_pickup(ItemStack(self.itemstring), picker, nil, nil)
         local difference = oldstack:get_count() - leftoverstack:get_count()
         if difference ~= 0 then
             changes = true
