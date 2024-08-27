@@ -137,8 +137,10 @@ function minetest.handle_node_drops(pos, drops, digger)
         pmb_util.drop_items(pos, drops)
         -- minetest.log("can drop")
     elseif inv then
+        local idef = minetest.registered_nodes[node.name]
+        local on_pickup = idef and idef.on_pickup or minetest.item_pickup
         for _, item in ipairs(drops) do
-            drops[_] = inv:add_item("main", item)
+            drops[_] = on_pickup(ItemStack(item), digger, nil, nil)
         end
         pmb_util.drop_items(pos, drops)
         -- minetest.log("given to player")
