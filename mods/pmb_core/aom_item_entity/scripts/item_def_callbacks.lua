@@ -10,7 +10,10 @@ aom_item_entity.LISTEN("on_item_drop", function(self, item, dropper)
     -- item def callbacks
     local idef = item:get_definition()
     if idef and idef._on_item_drop then
-        idef._on_item_drop(self, item, dropper)
+        local stack = idef._on_item_drop(self, item, dropper)
+        if stack then
+            aom_item_entity.SIGNAL("set_item", self, stack)
+        end
     end
 end)
 
