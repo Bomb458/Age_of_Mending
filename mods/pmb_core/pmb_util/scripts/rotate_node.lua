@@ -135,12 +135,11 @@ function pmb_util.rotate_and_place_stair(itemstack, placer, pointed_thing, flags
 
     local facedir = 0
     local intpos = pointed_thing.intersection_point
+    local y_dir = pointed_thing.under.y - pointed_thing.above.y
     intpos.x = math.abs(intpos.x % 1)
-    intpos.y = math.abs(intpos.y % 1)
+    intpos.y = math.abs((intpos.y-y_dir*0.001) % 1)
     intpos.z = math.abs(intpos.z % 1)
     if (intpos.y < 0.5) then
-        facedir = 20
-    elseif intpos.y == 0.5 and pointed_thing.under.y > pointed_thing.above.y then
         facedir = 20
     end
 
