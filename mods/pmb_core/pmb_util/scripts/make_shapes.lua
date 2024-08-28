@@ -27,11 +27,20 @@ local function apply_scrap_values(def, mult)
     end
 end
 
+local function on_shape_for_node(node_name)
+    if minetest.registered_nodes[node_name]._full_node_name ~= nil then return end
+    minetest.override_item(node_name, {
+        _full_node_name = node_name
+    })
+end
+
+
 local slab_box = {
     -8/16,  -8/16, -8/16,
      8/16,   0,     8/16
 }
 function pmb_util.register_slab(node_name, flags)
+    on_shape_for_node(node_name)
     if not flags then flags = {} end
     local def = table.copy(minetest.registered_nodes[node_name])
     def.name = node_name .. '_slab'
@@ -114,6 +123,7 @@ local stair_box = {
       8/16, 8/16,  8/16},
 }
 function pmb_util.register_stair(node_name, flags)
+    on_shape_for_node(node_name)
     if not flags then flags = {} end
     local def = table.copy(minetest.registered_nodes[node_name])
     def.name = node_name .. '_stair'
@@ -183,6 +193,7 @@ local beam_box = {
      2/16,   0/16,   8/16,
 }
 function pmb_util.register_beam(node_name, flags)
+    on_shape_for_node(node_name)
     if not flags then flags = {} end
     local def = table.copy(minetest.registered_nodes[node_name])
     def.name = node_name .. '_beam'
@@ -247,6 +258,7 @@ local post_box = {
 }
 local post_count = 3
 function pmb_util.register_post(node_name, flags)
+    on_shape_for_node(node_name)
     if not flags then flags = {} end
     local def = table.copy(minetest.registered_nodes[node_name])
     def.name = node_name .. '_post'
@@ -304,6 +316,7 @@ local quarter_box = {
       0/16,  0/16,  8/16},
 }
 function pmb_util.register_quarter(node_name, flags)
+    on_shape_for_node(node_name)
     if not flags then flags = {} end
     local def = table.copy(minetest.registered_nodes[node_name])
     def.name = node_name .. '_quarter'
@@ -368,10 +381,6 @@ local shapes = {
     quarter = pmb_util.register_quarter,
 }
 function pmb_util.register_all_shapes(node_name, exclude, flags)
-    minetest.override_item(node_name, {
-        _is_shape_node = true,
-        _full_node_name = node_name
-    })
     exclude = exclude or {}
     for shape, func in pairs(shapes) do
         if not exclude[shape] then
