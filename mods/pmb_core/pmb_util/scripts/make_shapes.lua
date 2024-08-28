@@ -17,6 +17,7 @@ end
 
 
 local function apply_scrap_values(def, mult)
+    do return end -- disable different value for shapes
     if not def._scrap then return end
     def._scrap = table.copy(def._scrap)
     for iname, val in pairs(def._scrap) do
