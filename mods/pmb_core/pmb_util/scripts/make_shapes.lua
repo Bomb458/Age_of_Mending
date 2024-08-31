@@ -90,9 +90,9 @@ function pmb_util.register_slab(node_name, flags)
 
     if minetest.get_modpath("pmb_tcraft") then
         pmb_tcraft.register_craft({
-            output = node_name..'_slab'.." ".."8",
+            output = node_name..'_slab',
             items = {
-                [node_name] = 4,
+                [node_name] = 1,
             }
         })
     end
@@ -172,9 +172,9 @@ function pmb_util.register_stair(node_name, flags)
 
     if minetest.get_modpath("pmb_tcraft") then
         pmb_tcraft.register_craft({
-            output = node_name..'_stair'.." ".."6",
+            output = node_name..'_stair',
             items = {
-                [node_name] = 4,
+                [node_name] = 1,
             }
         })
     end
@@ -241,9 +241,9 @@ function pmb_util.register_beam(node_name, flags)
 
     if minetest.get_modpath("pmb_tcraft") then
         pmb_tcraft.register_craft({
-            output = node_name..'_beam'.." ".."8",
+            output = node_name..'_beam',
             items = {
-                [node_name] = 2,
+                [node_name] = 1,
             }
         })
     end
@@ -298,9 +298,9 @@ function pmb_util.register_post(node_name, flags)
 
     if minetest.get_modpath("pmb_tcraft") then
         pmb_tcraft.register_craft({
-            output = node_name..'_post'.." ".."8",
+            output = node_name..'_post',
             items = {
-                [node_name] = 2,
+                [node_name] = 1,
             }
         })
     end
@@ -360,9 +360,9 @@ function pmb_util.register_quarter(node_name, flags)
 
     if minetest.get_modpath("pmb_tcraft") then
         pmb_tcraft.register_craft({
-            output = node_name.."_quarter".." 8",
+            output = node_name.."_quarter",
             items = {
-                [node_name] = 2,
+                [node_name] = 1,
             }
         })
     end

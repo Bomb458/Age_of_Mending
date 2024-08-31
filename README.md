@@ -18,7 +18,9 @@ Always using the newest version, assume no backwards compatibility. The game may
 
 
 # What kind of game is it?
-It is a sandbox, mechanics-over-content world building game. The style or setting is early gunpowder era with low fantasy elements (think LoTR level magic at most). The focus is on the player **building**, exploring and defending their own **home and world**. **World building** and creating a place for yourself is what it should be best at. It is not about mining for materials or grinding for better gear, it is about constructing an immersive and meaningful place in a world.
+It is a game which aims to encourage and facilitate world building. That is, the player should feel like they want to make a world for themselves that is meaningful and engaging, such as building towns or machines or environments. It is a sandbox, mechanics-over-content world building game, meaning it would prefer to have a feature that allows the player to gain status effects that interact with eachother, than to have 20 different swords and 10 more mob types that are all just reskins.
+
+The style or setting is early gunpowder era with low fantasy elements (think LoTR level magic at most). The focus is on the player **building**, exploring and defending their own **home and world**. **World building** and creating a place for yourself is what it should be best at. It is not about mining for materials or grinding for better gear, it is about constructing an immersive and meaningful place in a world.
 
 There is a minimal amount of reward or progression. The playing of the game **_is_** the reward. The activities in the game **_are_** *the reason to play it*.
 
