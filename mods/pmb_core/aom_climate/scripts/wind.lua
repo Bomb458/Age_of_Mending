@@ -137,11 +137,15 @@ minetest.register_globalstep(aom_climate.wind.on_step)
 minetest.register_globalstep(function(dtime)
     do return end
     for i, player in ipairs(minetest.get_connected_players()) do
-        local len = vector.length(aom_climate.wind.get_wind_dir(player:get_pos(), false))
+        local dir = aom_climate.wind.get_wind_dir(aom_climate.get_eyepos(player), false)
+        local dir_or_nil = aom_climate.wind.get_wind_or_nil(aom_climate.get_eyepos(player), false)
+        local len = dir and vector.length(dir)
+        len = len or 0
+        local color = dir_or_nil and (len < 0.3 and "#0f0" or len < 0.5 and "#ff0" or "#f00") or "#333"
         pmb_hud.add_hud(player, "aom_climate:wind", {
             hud_elem_type = "image", type = "image",
             scale = vector.new(20, len*100, 1),
-            text = "blank.png^[noalpha^[colorize:"..(len < 0.2 and "#0f0" or len < 0.5 and "#ff0" or "#f00")..":255",
+            text = "blank.png^[noalpha^[colorize:"..color..":255",
             position = {x=0.9, y=0.5}, alignment = {x=1, y=1},
             offset = {x=0, y=0},
             z_index = 199

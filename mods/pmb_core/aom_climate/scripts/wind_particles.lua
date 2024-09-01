@@ -60,7 +60,7 @@ local function add_particles(player, amount)
         randf(-1, 1),
         randf(-1, 1)
     ))
-    if math.random() < 0.3 then offset.y = 0.001 end
+    if math.random() < 0.6 then offset.y = 0.001 end
     local p = (offset * (randf(0.1, 1) * w)) + pos
     local dir = aom_climate.wind.get_wind_or_nil(p)
     if not dir then return end
@@ -82,14 +82,15 @@ local function add_particles(player, amount)
     else tex = part_normal end
 
     local d = 4
+    local r = vector.new(d,d,d)
     minetest.add_particlespawner({
-        amount = math.ceil(10 * strength) + 2 + (amount or 0),
+        amount = math.ceil(7 * strength) + 1 + (amount or 0),
         time = 4,
         vertical = true,
         playername = player:get_player_name(),
         texpool = tex,
-        minpos = p - vector.new(d,d,d),
-        maxpos = p + vector.new(d,d,d),
+        minpos = p - r,
+        maxpos = p + r,
         vel = dir * 15,
         exptime = 4,
         minsize = 12 * (is_static and (8/64) or 1),
