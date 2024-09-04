@@ -1,4 +1,6 @@
 
+if not minetest.get_modpath("playerphysics") then return end
+
 local pl = {}
 local function start_move(player, flags)
     playerphysics.add_physics_factor(player, "speed", "pmb_util:forcemoveplayer", 0)
