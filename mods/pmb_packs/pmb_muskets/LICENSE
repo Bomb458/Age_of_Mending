@@ -39,6 +39,9 @@ pmb_muskets_rifle_loading.png
 pmb_muskets_rifle_wield.png
 pmb_muskets_shot.png
 pmb_muskets_smoke.png
+
+pmb_muskets_pistol_empty.ogg
+pmb_muskets_pistol_cocked.ogg
 ===
 musket_fire_3.wav by J8054, 2022 <https://freesound.org/people/J8054/sounds/648748/>
 License: CC-BY-4.0. <https://creativecommons.org/licenses/by/4.0/>
