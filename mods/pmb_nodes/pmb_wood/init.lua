@@ -12,7 +12,7 @@ local function ends_in(input, ending)
 end
 
 local function test_for_break_me(pos, cause, user, count, payload)
-  -- if not can_tree_fell then return false end
+  -- if not can_tree_fell then return end
   if cause == "treefeller" and payload and payload.start_pos then
     local cpos = vector.new(pos.x, payload.start_pos.y, pos.z)
     if pmb_util.math.dist2(cpos, payload.start_pos) < (6.4)^2 then
@@ -161,7 +161,7 @@ local function leaf_decay(pos, require_adjacent)
 
   local n = minetest.find_node_near(pos, 3, {"group:wood_log"})
   if n then
-    return false
+    return
   end
 
   n = minetest.find_node_near(pos, 3, {"group:leaf_decay"})
@@ -180,7 +180,7 @@ end
 
 function pmb_wood.mesh_leaves_on_update(pos, cause, user, count, payload)
   local nt = minetest.get_node_timer(pos)
-  if nt:is_started() then return false end
+  if nt:is_started() then return end
   nt:start(math.random(1,2))
   if cause == "treefeller" then
     return leaf_decay(pos, {"group:solid_leaves"})
@@ -191,7 +191,7 @@ end
 
 function pmb_wood.leaves_on_update(pos, cause, user, count, payload)
   local nt = minetest.get_node_timer(pos)
-  if nt:is_started() then return false end
+  if nt:is_started() then return end
   nt:start(math.random(1,2))
   if cause == "treefeller" then
     return test_for_break_me(pos, cause, user, count, payload)
@@ -412,7 +412,7 @@ minetest.register_node('pmb_wood:hot_coals', {
   end,
   _on_node_update = function(pos)
     local nt = minetest.get_node_timer(pos)
-    if nt:is_started() then return false end
+    if nt:is_started() then return end
     nt:start(math.random(5, 60))
   end,
 })
