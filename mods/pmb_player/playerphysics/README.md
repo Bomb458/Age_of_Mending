@@ -28,4 +28,4 @@ This mod solves the problem of conflicts. It bans the concept of “setting the 
 See `API.md` for the API documentation.
 
 ## License
-This mod is free software, released under the MIT License.
+This mod is free software, released under the MIT License (see `LICENSE.txt`).
