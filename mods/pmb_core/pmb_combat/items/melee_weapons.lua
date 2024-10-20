@@ -2,6 +2,12 @@ local mod_name = minetest.get_current_modname()
 local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
+if not pmb_combat.has_pmb_tcraft then
+    pmb_tcraft = {
+        register_craft = function(...) end
+    }
+end
+
 pmb_combat.register_swordlike("pmb_combat:iron_sword", {
     description = S("Iron Sword"),
     _tt_color = "#fea",

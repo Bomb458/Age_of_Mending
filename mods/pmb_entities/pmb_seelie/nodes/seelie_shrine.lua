@@ -276,7 +276,9 @@ minetest.register_entity("pmb_seelie:seelie_shrine_ENTITY", {
     },
 })
 
-pmb_spawn_inhibitors.register_inhibitor_entity("pmb_seelie:seelie_shrine_ENTITY", 50)
+if minetest.get_modpath("pmb_spawn_inhibitors") ~= nil then
+    pmb_spawn_inhibitors.register_inhibitor_entity("pmb_seelie:seelie_shrine_ENTITY", 50)
+end
 
 
 -- TODO: add crafting recipe that is easy to obtain items for, but not silly levels of easy like the following:

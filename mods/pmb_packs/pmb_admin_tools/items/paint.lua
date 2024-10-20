@@ -97,4 +97,6 @@ minetest.register_tool("pmb_admin_tools:paint", {
     end,
 })
 
-pmb_kits.add_to_kit("admin", {"pmb_admin_tools:paint"})
+if pmb_admin_tools.has_pmb_kits then
+    pmb_kits.add_to_kit("admin", {"pmb_admin_tools:paint"})
+end

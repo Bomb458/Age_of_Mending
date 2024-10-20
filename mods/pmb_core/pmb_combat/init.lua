@@ -3,6 +3,7 @@ local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
 pmb_combat = {}
+pmb_combat.has_pmb_tcraft = minetest.get_modpath("pmb_tcraft") ~= nil
 
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "projectile.lua")
 dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "throwable.lua")

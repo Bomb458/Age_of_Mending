@@ -4,7 +4,7 @@ end
 
 local regw = pmb_weather.registered_weathers
 
-pmb_weather.night_brightness = world_storage.wget("pmb_weather_night_brightness") or 0.15
+pmb_weather.night_brightness = minetest.get_modpath("world_storage") and world_storage.wget("pmb_weather_night_brightness") or 0.15
 
 local new_meta = function() return {
     age = 0,
