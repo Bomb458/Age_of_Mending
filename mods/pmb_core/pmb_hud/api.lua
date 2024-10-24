@@ -27,7 +27,7 @@ function pmb_hud.add_hud(player, tag, def, no_replace)
         end
     end
     pi.id[tag] = {
-        id = player:hud_add(def),
+        id = COMPAT.hud_add(player, def),
         def = def,
     }
 end

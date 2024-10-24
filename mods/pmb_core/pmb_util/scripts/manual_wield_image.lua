@@ -2,8 +2,15 @@ pmb_util.manual_wield_image = {}
 
 local pl = {}
 
+local has_compatlib = minetest.get_modpath("compatlib") ~= nil
+local function hud_add(player, def)
+    if has_compatlib then
+        return COMPAT.hud_add(player, def)
+    else return player:hud_add(def) end
+end
+
 local function new_hud(player)
-    pl[player].hud_id = player:hud_add({
+    pl[player].hud_id = hud_add(player, {
         hud_elem_type = "image",
         type = "image",
         alignment = {x=0, y=-1},

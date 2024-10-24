@@ -13,8 +13,16 @@ function player_info.register_in_node_effect(param)
     list[#list+1] = param
 end
 
+
+local has_compatlib = minetest.get_modpath("compatlib") ~= nil
+local function hud_add(player, def)
+    if has_compatlib then
+        return COMPAT.hud_add(player, def)
+    else return player:hud_add(def) end
+end
+
 local function do_hud_effect(player, def)
-    local hud_id = player:hud_add(def.hud)
+    local hud_id = hud_add(player, def.hud)
     local p = player_info.p[player:get_player_name()]
     p.hud_effect[def.name] = hud_id
 end

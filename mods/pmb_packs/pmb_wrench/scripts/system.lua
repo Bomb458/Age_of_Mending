@@ -2,6 +2,13 @@
 pmb_wrench.pl = {}
 local pl = pmb_wrench.pl
 
+local has_compatlib = minetest.get_modpath("compatlib") ~= nil
+local function hud_add(player, def)
+    if has_compatlib then
+        return COMPAT.hud_add(player, def)
+    else return player:hud_add(def) end
+end
+
 function pmb_wrench.sort_positions(v, b)
     return vector.new(
         ((v.x <= b.x) and v.x) or b.x,
@@ -195,7 +202,7 @@ function pmb_wrench.update_hud(player)
     if pl[player].node_hud then
         player:hud_change(pl[player].node_hud, "text", imagename)
     else
-        pl[player].node_hud = player:hud_add({
+        pl[player].node_hud = hud_add(player, {
             hud_elem_type = "image",
             type = "image",
             alignment = {x=0.5, y=0.5},
@@ -212,7 +219,7 @@ function pmb_wrench.update_hud(player)
     if pl[player].node_hud2 then
         player:hud_change(pl[player].node_hud2, "text", imagename2)
     else
-        pl[player].node_hud2 = player:hud_add({
+        pl[player].node_hud2 = hud_add(player, {
             hud_elem_type = "image",
             type = "image",
             alignment = {x=0.5, y=0.5},

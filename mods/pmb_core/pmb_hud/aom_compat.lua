@@ -9,5 +9,5 @@ minetest.register_on_joinplayer(function(player)
     player:hud_set_flags({
         minimap_radar = false,
     })
-    pi.id.hotbar_bg = player:hud_add(pmb_hud.default.hotbar_bg)
+    pi.id.hotbar_bg = COMPAT.hud_add(player, pmb_hud.default.hotbar_bg)
 end)

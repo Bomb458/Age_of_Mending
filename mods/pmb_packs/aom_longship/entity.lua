@@ -35,7 +35,7 @@ function aom_longship.hud_add(self)
     sail = math.floor(self._ctrl_sail or 0)
     if sail == -1 then sail = "rev" end
 
-    hud.sail = player:hud_add({
+    hud.sail = COMPAT.hud_add(player, {
         hud_elem_type = "image",
         type = "image",
         alignment = {x=1.0, y=1.0},

@@ -336,7 +336,7 @@ local function update_hud(remove)
         local name = player:get_player_name()
         if gm_windmills.gamestate == "active" then
             if not pl[name].hud then
-                pl[name].hud = player:hud_add({
+                pl[name].hud = COMPAT.hud_add(player, {
                     hud_elem_type = "text",
                     type = "text",
                     alignment = {x=0, y=-1},

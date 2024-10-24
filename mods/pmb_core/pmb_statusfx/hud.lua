@@ -32,7 +32,7 @@ function pmb_statusfx.hud.add_hud(player, status_name)
         local def = table.copy(sfx[status_name].hud)
         def = def.text .. "^[opacity:200"
 
-        local hud_id = player:hud_add(sfx[status_name].hud)
+        local hud_id = COMPAT.hud_add(player, sfx[status_name].hud)
         pl[player].stack[status_name] = hud_id
         pl[player]._changes_made = true
     end
