@@ -32,6 +32,42 @@ function pmb_hud.add_hud(player, tag, def, no_replace)
     }
 end
 
+function pmb_hud.has_hud(player, tag)
+    local pi = pmb_hud.check_player(player)
+    local pitag = pi.id[tag]
+    if pitag then
+        return pitag.id ~= nil
+    end
+end
+
+local _debug_pl = {}
+function pmb_hud.debug(player, text, color)
+    local pi = _debug_pl[player]
+    if not pi then pi = {}; _debug_pl[player] = pi end
+    if color then text = minetest.colorize(color, text) end
+    table.insert(pi, text)
+end
+
+minetest.register_globalstep(function(dtime)
+    for player, list in pairs(_debug_pl) do
+        local text = table.concat(list, "\n")
+        if pmb_hud.has_hud(player, ":debug") then
+            pmb_hud.change_hud(player, ":debug", {
+                text = text
+            })
+        else
+            pmb_hud.add_hud(player, ":debug", {
+                type = "text",
+                text = text,
+                position = {x=0.02, y=0.2},
+                alignment = {x=1, y=1},
+                z_index = 1999
+            })
+        end
+        _debug_pl[player] = nil
+    end
+end)
+
 function pmb_hud.remove_hud(player, tag)
     local pi = pmb_hud.check_player(player)
     local pitag = pi.id[tag]
