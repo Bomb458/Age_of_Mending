@@ -49,7 +49,7 @@ COMPAT.flags.hud_add_uses_type = ver >= 44
 function COMPAT.hud_add(player, def)
     if COMPAT.flags.hud_add_uses_type then
         -- old versions use `hud_elem_type` but new is `type`
-        def.type, def.hud_elem_type = def.hud_elem_type, nil
+        def.type, def.hud_elem_type = def.hud_elem_type or def.type, nil
     else
         -- old version should use new `type` and discard the new version
         def.type, def.hud_elem_type = nil, def.type
