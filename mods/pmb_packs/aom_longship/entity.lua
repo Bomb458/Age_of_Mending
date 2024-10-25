@@ -239,8 +239,8 @@ function aom_longship.do_pilot(self, player, dtime)
 
     local yaw = aom_vehicleapi.get_actual_yaw(self)
     local dir = minetest.yaw_to_dir(yaw)
-    local max_speed = wind_factor * (self._max_speed or 0)
-    max_speed = math.max(max_speed * self._sail, (self._min_speed or 0))
+    local max_speed = wind_factor * (self._max_speed or 0) * aom_longship.get_setting(nil, "longship_max_speed_multiplier", 1)
+    max_speed = math.max(max_speed * self._sail, (self._min_speed or 0) * aom_longship.get_setting(nil, "longship_min_speed_multiplier", 1))
     max_speed = max_speed * math.sign(self._ctrl_sail)
     local new_vel = dir * max_speed * dtime
 
@@ -586,9 +586,9 @@ minetest.register_craftitem("aom_longship:longship", {
     groups = {vehicle = 1, tools = 1},
     on_place = function(itemstack, placer, pointed_thing)
         if not minetest.is_player(placer) then return end
-        local node = minetest.get_node(pointed_thing.under)
-        if minetest.get_item_group(node.name, "water") <= 0 then return end
-        local pos = vector.offset(pointed_thing.under, 0, 0.3, 0)
+        -- local node = minetest.get_node(pointed_thing.under)
+        -- if minetest.get_item_group(node.name, "water") <= 0 then return end
+        local pos = vector.offset(pointed_thing.under, 0, 1.3, 0)
         local yaw = placer:get_look_horizontal()
         local colpc = aom_longship.ship._aomv_pointcloud
         local is_colliding = aom_vehicleapi.get_pointcloud_collision(pos, yaw, colpc, nil, aom_longship.ship._aomv_pointcloud_offset)
