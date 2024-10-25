@@ -105,16 +105,14 @@ function aom_longship.do_helm_rotation(self, dtime)
     local anglerad = ((self._ctrl_steer or 0) / 4) * math.pi
     anglerad = anglerad * 5
     self._helm_angle = aom_vehicleapi.anglelerp(self._helm_angle or anglerad, anglerad, 0.1)
-    self.object:set_bone_position(
-        "helm_override", vector.new(0,0,0),
-        vector.new(0, self._helm_angle / math.pi * 180, 0)
-    )
+    COMPAT.set_bone_override(self.object, "helm_override", {
+        rotation = {vec = vector.new(0, self._helm_angle, 0), interpolation = dtime + 0.05, absolute = true}
+    })
 end
 
 ---Get the wind direction and apply this to the sail
-function aom_longship.do_wind_direction(self, override)
+function aom_longship.do_wind_direction(self, dtime, override)
     -- do return end
-    local force = (self._last_sail_rot == nil)
     local heading = aom_vehicleapi.get_actual_yaw(self)
     local wind_dir = aom_longship.get_wind_direction(self, true)
     local wind_heading = minetest.dir_to_yaw(wind_dir)
@@ -122,13 +120,15 @@ function aom_longship.do_wind_direction(self, override)
 
     local wind_relative = aom_vehicleapi.anglelerp(wind_heading, heading, 0.4)
     wind_relative = (wind_relative - heading) % (math.pi*2)
-    self._last_sail_rot = self._last_sail_rot or 0
-    self._last_sail_rot = aom_vehicleapi.anglelerp(self._last_sail_rot, override or (wind_relative), (force and 1) or 0.02)
-    local angledeg = self._last_sail_rot / math.pi * 180 -- because of course it's a different unit of measurement
-    self.object:set_bone_position(
-        "sail_override", vector.new(0,0,0),
-        vector.new(0, -angledeg, 0)
-    )
+    self._last_sail_rot = override or (wind_relative)
+    -- core.log(self._last_sail_rot)
+    COMPAT.set_bone_override(self.object, "sail_override", {
+        rotation = {
+            vec = vector.new(0, -self._last_sail_rot, 0),
+            interpolation = (not self._force_sail_rotation and (dtime + 0.05)) or nil,
+            absolute = true
+        }
+    })
 end
 
 ---Gravity when above water, else float up
@@ -187,10 +187,12 @@ end
 ---Handle all animation and apply this animation
 function aom_longship.do_animation(self, blend)
     local anim_name = aom_longship.get_animation(self)
+    -- blend = 0
     if self._anim_name ~= anim_name then
         local anim = self._animations[anim_name]
         self.object:set_animation(anim.frames, anim.speed or 24, blend or anim.blend or nil, anim.loop)
         self._anim_name = anim_name
+        self._force_sail_rotation = true
     end
 end
 
@@ -227,7 +229,7 @@ end
 function aom_longship.do_pilot(self, player, dtime)
     local wind_factor = 1
     if aom_longship.enable_sail_wind then
-        aom_longship.do_wind_direction(self)
+        aom_longship.do_wind_direction(self, dtime)
         wind_factor = aom_longship.get_wind_sail_strenth(self)
     end
 
@@ -337,8 +339,9 @@ aom_longship.ship = {
         aom_vehicleapi.add_sound_player(self, vector.new(0, 0, 3),
             {creaking_low = aom_longship.sounds.creaking_low, creaking = aom_longship.sounds.creaking})
         self.object:set_animation({x=200,y=280}, 24, 0.1, true)
-        self.object:set_bone_position("shields", vector.new(0,9999999999,0)) -- to hide the shields
-        -- self.object:set_bone_position("shields", nil, nil)
+        COMPAT.set_bone_override(self.object, "shields", {
+            position = {vec = vector.new(0,9999999999,0)}
+        }) -- to hide the shields
     end,
     get_staticdata = function(self)
         return aom_vehicleapi.get_staticdata(self)
@@ -391,10 +394,10 @@ aom_longship.ship = {
     _pmb_statusfx_enable = false,
     _sail = 0,
     _steer = 0,
-    _max_speed = 2, -- full running sail
-    _min_speed = 0.55, -- paddle
+    _max_speed = 4, -- full running sail
+    _min_speed = 0.8, -- paddle
     _max_steer = 0.3, -- radians per sec
-    _aomv_anti_drift = 0.5,
+    _aomv_anti_drift = 0.1,
     _aomv_wind_pad = 0.4, -- shifts wind factor up by this and squashes it between this and 1
     _aomv_sounds = {
         footstep = minetest.get_modpath("pmb_sounds") and pmb_sounds.default_wood().footstep,
