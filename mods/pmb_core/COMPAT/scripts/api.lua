@@ -24,7 +24,11 @@ function COMPAT.set_bone_override(object, bone, overrides)
         return object:set_bone_override(bone, overrides)
     else
         -- discard all but the allowed params for this old function
-        object:set_bone_position(bone, (overrides.position or {}).vec, (overrides.rotation or {}).vec)
+        local rot = (overrides.rotation or {}).vec
+        if rot then
+            rot.vec = (rot.vec / 180) * math.pi
+        end
+        object:set_bone_position(bone, (overrides.position or {}).vec, rot)
     end
 end
 
