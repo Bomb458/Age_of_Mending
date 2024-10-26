@@ -199,15 +199,33 @@ end
 ---Handle the steering and sail of the ship according to last set, or player controls
 function aom_longship.do_ship_controls(self, player, dtime)
     -- if the player left the ship, stop
-    if (not player) and (self._last_pilot ~= nil) and minetest.is_player(self._last_pilot) then
-        local def = self._aomv_pl and self._aomv_pl[self._last_pilot:get_player_name()]
-        if def and not def.is_in_poly then
+    local pi = self._aomv_pl and self._last_pilot and self._aomv_pl[self._last_pilot:get_player_name()]
+    local in_poly = (pi and pi.is_in_poly)
+    local has_pilot = (player or (minetest.is_player(self._pilot)))
+    if (not in_poly) and (not has_pilot) and (self._ctrl_sail ~= 0 or self._ctrl_steer ~= 0) then
+        if (self._lose_pilot_time == nil) then
+            self._lose_pilot_time = 2
+            core.log("RESET to 2")
+        end
+    else
+        self._lose_pilot_time = nil
+    end
+
+    -- local tmpplayer = player or self._last_pilot or core.get_player_by_name("singleplayer")
+    -- pmb_hud.debug(tmpplayer, "_lose_pilot_time: " .. dump(self._lose_pilot_time), "#fff")
+    -- pmb_hud.debug(tmpplayer, "_last_pilot: " .. tostring(self._last_pilot), "#fff")
+
+    if self._lose_pilot_time then
+        if (self._lose_pilot_time > 0) then
+            self._lose_pilot_time = self._lose_pilot_time - dtime
+        else
             self._last_pilot = nil
             self._ctrl_sail = 0
             self._ctrl_steer = 0
-            -- minetest.log("too far")
+            self._lose_pilot_time = nil
         end
     end
+
     if minetest.is_player(player) then
         -- show sail icon etc
         aom_longship.hud_update(self)
@@ -272,6 +290,20 @@ function aom_longship.do_pilot(self, player, dtime)
     self.object:set_velocity(new_vel)
 end
 
+
+function aom_longship.finish_build(self)
+    self._active = true
+    self.object:set_properties({
+        visual_size = vector.new(1, 1, 1)
+    })
+end
+
+function aom_longship.finish_destroy(self)
+    self._active = false
+    self.object:set_hp(0, "destroyed")
+end
+
+
 -----------------------
 --  SHIP DEFINITION  --
 -----------------------
@@ -285,7 +317,7 @@ aom_longship.ship = {
         use_texture_alpha = true,
         selectionbox = {-2, -0.5, -2, 2, 6/16, 2},
         stepheight = 0,
-        hp_max = 20,
+        hp_max = 60,
         physical = false,
         pointable = true,
         damage_texture_modifier = "^[colorize:#ff9999:50",
@@ -302,12 +334,36 @@ aom_longship.ship = {
     end,
     _ctrl_sail = 0,
     _ctrl_steer = 0,
+    _active = false,
     -- called when refresh happens
     _on_refresh_entity = aom_longship.on_refresh_entity,
     on_step = function(self, dtime, moveresult)
         local pos = self.object:get_pos()
         if not pos then return end
         self._age = (self._age or 0) + dtime
+        if (self._build_time or 0) > 0 then
+            self._active = false
+            local fd = 1 - math.min(1, self._build_time * 2)
+            self.object:set_properties({
+                visual_size = vector.new(fd, fd, fd)
+            })
+            self._build_time = (self._build_time or 0) - dtime
+            if self._build_time < 0 then
+                aom_longship.finish_build(self)
+            end
+            return
+        elseif (self._destroy_time or 0) > 0 then
+            self._active = false
+            local fd = math.min(1, self._destroy_time * 2)
+            self.object:set_properties({
+                visual_size = vector.new(fd, fd, fd)
+            })
+            self._destroy_time = (self._destroy_time or 0) - dtime
+            if self._destroy_time < 0 then
+                aom_longship.finish_destroy(self)
+            end
+            return
+        end
 
         if minetest.is_player(self._pilot) and (self._pilot:get_attach() ~= self.object) then
             self._set_detach(self, self._pilot)
@@ -320,7 +376,9 @@ aom_longship.ship = {
         aom_vehicleapi.do_collision_push(self, dtime)
         aom_longship.do_helm_rotation(self, dtime)
         aom_longship.float_on_water(self, dtime)
-        aom_longship.do_pilot(self, self._pilot, dtime)
+        if self._active then
+            aom_longship.do_pilot(self, self._pilot, dtime)
+        end
         aom_longship.do_animation(self)
     end,
     _on_collision_push_sleep = function(self)
@@ -332,6 +390,9 @@ aom_longship.ship = {
         self._steer = self._steer * 0.95
     end,
     on_death = function(self, killer)
+        if self._removed then return end
+        self._removed = true
+        minetest.add_item(self.object:get_pos(), ItemStack("aom_longship:longship"))
     end,
     on_activate = function(self, staticdata, dtime_s)
         aom_vehicleapi.on_activate(self, staticdata, dtime_s)
@@ -342,8 +403,20 @@ aom_longship.ship = {
         COMPAT.set_bone_override(self.object, "shields", {
             position = {vec = vector.new(0,9999999999,0)}
         }) -- to hide the shields
+        if self._active then self._build_time = -1 end
+        if self._hp then
+            self.object:set_hp(self._hp, "spawn")
+        end
+        self.object:set_armor_groups({
+            pierce=30,
+            slash=10,
+            blunt=10,
+            magic=50,
+            poison=0,
+        })
     end,
     get_staticdata = function(self)
+        self._hp = self.object:get_hp()
         return aom_vehicleapi.get_staticdata(self)
     end,
     on_deactivate = function(self, removal)
@@ -354,10 +427,26 @@ aom_longship.ship = {
         end
     end,
     on_punch = function(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
-        if self._removed then return end
-        minetest.add_item(self.object:get_pos(), ItemStack("aom_longship:longship"))
-        self._removed = true
-        self.object:remove()
+        local val = self._on_damage_received(self, puncher, damage)
+        if val and val <= 0 then return true end
+    end,
+    _on_damage_received = function(self, attacker_entity, maxdmg)
+        if self._destroy_time then return 0 end
+        if maxdmg < 0.2 then return 0 end
+        if maxdmg < 1 and maxdmg > 0.1 then
+            maxdmg = 1
+        end
+        minetest.sound_play("pmb_wood_dig", {
+            position = self.object:get_pos(),
+            gain = 1, pitch = 0.5,
+        })
+        core.log(self.object:get_hp())
+        if self.object:get_hp() <= maxdmg then
+            self._destroy_time = 1
+            self.object:set_armor_groups({})
+            return 0
+        end
+        return maxdmg
     end,
     _set_attach = function(self, player)
         if not minetest.is_player(player) then return end
@@ -378,11 +467,13 @@ aom_longship.ship = {
             aom_longship.hud_remove(self)
             self._last_pilot = player
             self._pilot = nil
+            core.log("detached " .. tostring(self._last_pilot))
             player:set_detach()
             player:set_pos(vector.offset(player:get_pos(), 0, 1, 0))
         end
     end,
     on_rightclick = function(self, clicker)
+        if self._build_time and self._build_time > 0 then return end
         if self._pilot == nil then
             self._set_attach(self, clicker)
         else
@@ -391,6 +482,7 @@ aom_longship.ship = {
             end
         end
     end,
+    _build_time = 1,
     _pmb_statusfx_enable = false,
     _sail = 0,
     _steer = 0,
@@ -404,7 +496,8 @@ aom_longship.ship = {
     },
     _aomv_platform_y = 0.3,
     _aom_static_save = {
-        "_sail", "_steer", "_ctrl_sail", "_ctrl_steer", "_collision_continue_time", "_age"
+        "_sail", "_steer", "_ctrl_sail", "_ctrl_steer", "_collision_continue_time", "_age",
+        "_active", "_hp",
     },
     _aomv_collides_with_other_vehicles = true,
 }
