@@ -205,7 +205,6 @@ function aom_longship.do_ship_controls(self, player, dtime)
     if (not in_poly) and (not has_pilot) and (self._ctrl_sail ~= 0 or self._ctrl_steer ~= 0) then
         if (self._lose_pilot_time == nil) then
             self._lose_pilot_time = 2
-            core.log("RESET to 2")
         end
     else
         self._lose_pilot_time = nil
@@ -440,7 +439,6 @@ aom_longship.ship = {
             position = self.object:get_pos(),
             gain = 1, pitch = 0.5,
         })
-        core.log(self.object:get_hp())
         if self.object:get_hp() <= maxdmg then
             self._destroy_time = 1
             self.object:set_armor_groups({})
@@ -467,7 +465,7 @@ aom_longship.ship = {
             aom_longship.hud_remove(self)
             self._last_pilot = player
             self._pilot = nil
-            core.log("detached " .. tostring(self._last_pilot))
+            -- core.log("detached " .. tostring(self._last_pilot))
             player:set_detach()
             player:set_pos(vector.offset(player:get_pos(), 0, 1, 0))
         end
