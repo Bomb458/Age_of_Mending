@@ -162,6 +162,10 @@ function pmb_stone.register_ore(in_node, oredef, flags)
     def.drop = oredef.drop
     def.groups["item_"..oredef.ore_id .. "_ore"] = 1
     def.groups.ore = 1
+    def.light_source = math.max(def.glow or 0, oredef.glow or 0)
+    if def.light_source > 0 and not def.paramtype then
+        def.paramtype = "light"
+    end
 
     for group, val in pairs(oredef.groups or {}) do
         def.groups[group] = val
@@ -286,6 +290,27 @@ pmb_stone.register_ore_type("gold", {
             },
         },
     },
+})
+pmb_stone.register_ore_type("ignis", {
+    name = "Ignis",
+    tiles_overlay = "pmb_ignis_overlay.png",
+    drop = {
+        max_items = 10,
+        items = {
+            {
+                items = {"pmb_items:ignis"},
+            },
+            {
+                items = {"pmb_items:ignis"},
+                rarity = 2,
+            },
+            {
+                items = {"pmb_items:ignis 2"},
+                rarity = 2,
+            },
+        },
+    },
+    glow = 0,
 })
 
 -- make all the ore nodes for these base nodes

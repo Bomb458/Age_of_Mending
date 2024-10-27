@@ -226,6 +226,40 @@ function pmb_map_base.register_ores_for_node(in_node, flags)
         y_max = alt_max,
     })
     end
+
+    -- IGNIS
+    if not flags.skip.ignis then
+    minetest.register_ore({
+        ore_type       = "scatter",
+        ore            = (flags.node_prefix or in_node).."_ignis_ore",
+        wherein        = {in_node},
+        clust_scarcity = 16050 / ore_mult,
+        clust_num_ores = 17,
+        clust_size     = 4,
+        y_min = alt_min,
+        y_max = sealevel - 50,
+    })
+    minetest.register_ore({
+        ore_type       = "scatter",
+        ore            = (flags.node_prefix or in_node).."_ignis_ore",
+        wherein        = {in_node},
+        clust_scarcity = 8000 / ore_mult,
+        clust_num_ores = 10,
+        clust_size     = 3,
+        y_min = alt_min,
+        y_max = sealevel - 10,
+    })
+    minetest.register_ore({
+        ore_type       = "scatter",
+        ore            = (flags.node_prefix or in_node).."_ignis_ore",
+        wherein        = {in_node},
+        clust_scarcity = 15650 / ore_mult,
+        clust_num_ores = 7,
+        clust_size     = 3,
+        y_min = sealevel + 200,
+        y_max = alt_max,
+    })
+    end
 end
 
 pmb_map_base.register_ores_for_node("pmb_stone:stone")
