@@ -151,7 +151,12 @@ pmb_tcraft.register_craft({
 })
 
 -- copy an existing node and make it an ore
-function pmb_stone.register_ore(in_node, oredef, flags)
+function pmb_stone.register_ore_node(in_node, oredef, flags)
+    local name = in_node .. "_" .. oredef.ore_id .. "_ore"
+    if flags and flags.blacklist and flags.blacklist[in_node] then return end
+    if minetest.registered_nodes[name] then
+        return
+    end
     local def = table.copy(minetest.registered_nodes[in_node])
     def.groups = table.copy(def.groups)
     if not def then error(in_node.." is not a real node! Cannot make an ore from it!") end
@@ -182,18 +187,30 @@ function pmb_stone.register_ore(in_node, oredef, flags)
         end
     end
 
-    minetest.register_node(in_node .. "_" .. oredef.ore_id .. "_ore", def)
+    minetest.register_node(name, def)
 end
 
+pmb_stone.already_registered_ore_nodes = {}
 pmb_stone.registered_ore_types = {}
+-- adds an ore type (e.g. "iron") which will have its ore added to all nodes that want ores placed in them
+-- also registers nodes for "host nodes" that have already been defined, so that you don't get a race condition
 function pmb_stone.register_ore_type(ore_id, oredef)
     oredef.ore_id = ore_id
     pmb_stone.registered_ore_types[ore_id] = oredef
+    for node_name, flags in pairs(pmb_stone.registered_ore_host_nodes) do
+        pmb_stone.register_ores_for_node(node_name, flags, true)
+    end
 end
 
-function pmb_stone.register_ores_for_node(node_name, flags)
+pmb_stone.registered_ore_host_nodes = {}
+-- makes all nodes combinations for every ore currently defined
+function pmb_stone.register_ores_for_node(node_name, flags, skipdef)
+    if not skipdef then
+        pmb_stone.registered_ore_host_nodes[node_name] = flags
+    end
+
     for ore_id, oredef in pairs(pmb_stone.registered_ore_types) do
-        pmb_stone.register_ore(node_name, oredef, flags)
+        pmb_stone.register_ore_node(node_name, oredef, flags)
     end
 end
 
@@ -295,10 +312,10 @@ pmb_stone.register_ore_type("ignis", {
     name = "Ignis",
     tiles_overlay = "pmb_ignis_overlay.png",
     drop = {
-        max_items = 10,
+        max_items = 5,
         items = {
             {
-                items = {"pmb_items:ignis"},
+                items = {"pmb_items:ignis 2"},
             },
             {
                 items = {"pmb_items:ignis"},
@@ -310,7 +327,6 @@ pmb_stone.register_ore_type("ignis", {
             },
         },
     },
-    glow = 0,
 })
 
 -- make all the ore nodes for these base nodes
