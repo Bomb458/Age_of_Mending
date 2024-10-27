@@ -11,7 +11,6 @@ end
 
 local function new_hud(player)
     pl[player].hud_id = hud_add(player, {
-        hud_elem_type = "image",
         type = "image",
         alignment = {x=0, y=-1},
         position = {x=0.5, y=1},

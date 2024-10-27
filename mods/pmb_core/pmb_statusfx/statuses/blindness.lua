@@ -22,7 +22,6 @@ end
 
 local function add_hud(object, meta)
     pmb_hud.add_hud(object, "pmb_status_blindness", {
-        hud_elem_type = "image",
         type = "image",
         scale = {x=-100, y=-100},
         text = "blank.png",

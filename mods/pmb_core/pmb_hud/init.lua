@@ -18,7 +18,6 @@ end
 
 pmb_hud.default = {
     hotbar_bg = {
-        hud_elem_type = "image",
         type = "image",
         alignment = {x=0, y=1},
         position = {x=0.5, y=1},
@@ -33,7 +32,6 @@ pmb_hud.default = {
 pmb_hud._builtin = {
     health = {
         _flagname = "healthbar",
-        hud_elem_type = "statbar",
         type = "statbar",
         position = {x=0.5, y=1},
         name = "health",
@@ -48,7 +46,6 @@ pmb_hud._builtin = {
     },
     breath = {
         _flagname = "breathbar",
-        hud_elem_type = "statbar",
         type = "statbar",
         position = {x=0.5, y=1},
         name = "breath",

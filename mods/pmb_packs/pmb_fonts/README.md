@@ -42,7 +42,6 @@ minetest.register_on_joinplayer(function(player, last_login)
     minetest.chat_send_player(player:get_player_name(), "Text string is "..test)
 
     player:hud_add({
-        hud_elem_type = "image",
         type = "image",
         alignment = {x=0, y=-1},
         position = {x=0.5, y=0.5},

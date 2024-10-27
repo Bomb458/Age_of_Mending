@@ -108,7 +108,6 @@ local function handle_hud(itemstack, player, dtime)
     -- add the hud
     if (wear_factor ~= 1) and not pi.hud_id_bg then
         pi.hud_id_bg = COMPAT.hud_add(player, {
-            hud_elem_type = "image",
             type = "image",
             alignment = {x=0.0, y=1.0},
             position = {x=0.5, y=0.89},
@@ -119,7 +118,6 @@ local function handle_hud(itemstack, player, dtime)
             offset = {x = 0, y = 0},
         })
         pi.hud_id_bar = COMPAT.hud_add(player, {
-            hud_elem_type = "image",
             type = "image",
             alignment = {x=1.0, y=1.0},
             position = {x=0.5, y=0.89},

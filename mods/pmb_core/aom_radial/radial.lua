@@ -156,7 +156,6 @@ function aom_radial.init_huds(player)
 
     pi.hud_list["CROSSHAIR"] = {
         id = COMPAT.hud_add(player, {
-            hud_elem_type = "image",
             type = "image",
             alignment = {x=0, y=0},
             position = {x=0.5, y=0.5},
@@ -178,7 +177,6 @@ function aom_radial.init_huds(player)
         local scale = def.scale or 1
         pi.hud_list[i.."image"] = {
             id = COMPAT.hud_add(player, {
-                hud_elem_type = "image",
                 type = "image",
                 alignment = {x=0, y=0},
                 position = {x=0.5, y=0.5},
@@ -193,7 +191,6 @@ function aom_radial.init_huds(player)
         if def.text ~= nil then
             pi.hud_list[i.."text"] = {
                 id = COMPAT.hud_add(player, {
-                    hud_elem_type = "text",
                     type = "image",
                     alignment = {x=0, y=0},
                     position = {x=0.5, y=0.5},

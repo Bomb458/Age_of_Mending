@@ -143,7 +143,7 @@ minetest.register_globalstep(function(dtime)
         len = len or 0
         local color = dir_or_nil and (len < 0.3 and "#0f0" or len < 0.5 and "#ff0" or "#f00") or "#333"
         pmb_hud.add_hud(player, "aom_climate:wind", {
-            hud_elem_type = "image", type = "image",
+            type = "image",
             scale = vector.new(20, len*100, 1),
             text = "blank.png^[noalpha^[colorize:"..color..":255",
             position = {x=0.9, y=0.5}, alignment = {x=1, y=1},
@@ -151,7 +151,7 @@ minetest.register_globalstep(function(dtime)
             z_index = 199
         })
         pmb_hud.add_hud(player, "aom_climate:windbg", {
-            hud_elem_type = "image", type = "image",
+            type = "image",
             scale = vector.new(20 + 4, 1*100, 1),
             text = "blank.png^[noalpha^[colorize:#000:255",
             position = {x=0.9, y=0.5}, alignment = {x=1, y=1},

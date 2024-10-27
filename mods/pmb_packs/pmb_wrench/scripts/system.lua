@@ -203,7 +203,6 @@ function pmb_wrench.update_hud(player)
         player:hud_change(pl[player].node_hud, "text", imagename)
     else
         pl[player].node_hud = hud_add(player, {
-            hud_elem_type = "image",
             type = "image",
             alignment = {x=0.5, y=0.5},
             position = {x=0.5, y=0.8},
@@ -220,7 +219,6 @@ function pmb_wrench.update_hud(player)
         player:hud_change(pl[player].node_hud2, "text", imagename2)
     else
         pl[player].node_hud2 = hud_add(player, {
-            hud_elem_type = "image",
             type = "image",
             alignment = {x=0.5, y=0.5},
             position = {x=0.5, y=0.8},
