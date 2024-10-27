@@ -228,7 +228,7 @@ function pmb_map_base.register_ores_for_node(in_node, flags)
     end
 
     -- IGNIS
-    if not flags.skip.ignis then
+    if false and not flags.skip.ignis then -- disabled
     minetest.register_ore({
         ore_type       = "scatter",
         ore            = (flags.node_prefix or in_node).."_ignis_ore",
