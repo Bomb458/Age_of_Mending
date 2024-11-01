@@ -7,6 +7,7 @@ function pmb_hud.change_hud(player, tag, def)
         for stat, value in pairs(def) do
             if pitag.def[stat] ~= nil and tostring(pitag.def[stat]) ~= tostring(value) then
                 player:hud_change(pitag.id, stat, value)
+                pitag.def[stat] = value
             end
         end
         return
