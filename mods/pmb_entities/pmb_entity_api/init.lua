@@ -397,9 +397,9 @@ function pmb_entity_api.mob_on_step(self, dtime, moveresult)
 
     if not self._state then
         if self._default_state then
-            self._state = self._default_state
+            pmb_entity_api.set_state(self, self._default_state)
         else
-            self._state, _ = next(self._states, nil)
+            pmb_entity_api.set_state(self, next(self._states))
         end
         if self._pmb_state_time == 0 then
             pmb_entity_api.set_my_animation(self, self._states[self._state].animation)
