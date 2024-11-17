@@ -23,8 +23,8 @@ function aom_settings.form.add_formspec_defaults(fs)
     table.insert(fs, "bgcolor[#00000000]")
     table.insert(fs, "style_type[item_image_button;bgcolor=#fff;bgcolor_hovered=#fff;bgcolor_pressed=#fff]")
     table.insert(fs, "style_type[item_image_button;textcolor=#8c3f5d;border=false]")
-    table.insert(fs, "style_type[button;bgimg=pmb_inv_btn.png\\^\\[multiply:#616161;bgimg_middle=8;"..
-    "bgimg_hovered=pmb_inv_btn.png\\^\\[multiply:#616161;bgimg_pressed=pmb_inv_btn_press.png\\^\\[multiply:#616161;"..
+    table.insert(fs, "style_type[button;bgimg=aom_inv_btn.png\\^\\[multiply:#616161;bgimg_middle=8;"..
+    "bgimg_hovered=aom_inv_btn.png\\^\\[multiply:#616161;bgimg_pressed=aom_inv_btn_press.png\\^\\[multiply:#616161;"..
     "bgcolor_hovered=#eee;bgcolor_pressed=#fff]".."style_type[button;border=false]")
 end
 
