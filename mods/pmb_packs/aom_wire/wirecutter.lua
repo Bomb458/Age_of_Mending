@@ -51,7 +51,7 @@ function aom_wire.wirecutters.show_connections_particles_for_pos(pos, target, pl
     minetest.add_particlespawner({
         playername = playername,
         amount = 40,
-        time = -1,
+        time = 0.000001,
         vertical = false,
         texture = "blank.png^[noalpha^[colorize:#fe8:255",
         glow = 1,

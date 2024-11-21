@@ -435,7 +435,7 @@ aom_goblins.goblin_default = {
                     local pos = self.object:get_pos()
                     local part = {
                         amount = 10,
-                        time = -1,
+                        time = 0.000001,
                         vertical = false,
                         texpool = {
                             "aom_goblins_particle.png^[multiply:#bbb",

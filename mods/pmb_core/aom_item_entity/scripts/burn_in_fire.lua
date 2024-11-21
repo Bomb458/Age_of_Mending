@@ -37,7 +37,7 @@ aom_item_entity.LISTEN("on_burned", function(self)
     local vel = 1
     minetest.add_particlespawner({
         amount = 10,
-        time = -1,
+        time = 0.000001,
         vertical = false,
         texpool = {
             {
