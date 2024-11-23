@@ -2,6 +2,8 @@
 
 SIGNALS = {}
 
+local CANCEL = "_cancel"
+local FREE = "_free"
 ---If there are signals that requested removal, remove them from the callback list.
 ---@param source table
 ---@param removelist table
@@ -38,9 +40,11 @@ function SIGNALS.new(insert_in_table)
         local removals = {}
         for i, callback in ipairs(tag) do
             local val = callback(...)
-            if val == "_cancel" then
-                return "_cancel"
-            elseif val == "_free" then
+            if val == nil then
+                -- do nothing
+            elseif val == CANCEL then
+                return CANCEL
+            elseif val == FREE then
                 table.insert(removals, i)
             end
         end
@@ -57,15 +61,15 @@ function SIGNALS.new(insert_in_table)
         local removals = {}
         for i, callback in ipairs(tag) do
             local val = callback(...)
-            if val == "_cancel" then
-                break
-            elseif val == "_free" then
-                table.insert(removals, i)
-            elseif val == true then
+            if val == true then
                 had_true = true
             elseif val == false then
-                had_true = val
+                had_true = false
                 break
+            elseif val == CANCEL then
+                break
+            elseif val == FREE then
+                table.insert(removals, i)
             end
         end
         SIGNALS.check_remove(tag, removals)
