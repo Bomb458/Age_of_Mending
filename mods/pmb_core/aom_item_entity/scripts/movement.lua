@@ -50,7 +50,7 @@ function aom_item_entity.apply_friction(self, dtime)
 end
 
 aom_item_entity.LISTEN("on_step", function(self, dtime, moveresult, ...)
-    local rot_speed = aom_item_entity.get(nil, "graphics_item_rotation", 2)
+    local rot_speed = aom_item_entity.get(nil, "item_rotation", 2)
     if (rot_speed > 0) and (not aom_item_entity.get(nil, "item_lay_flat", true)) then
         local yaw = self.object:get_yaw()
         yaw = yaw + rot_speed * dtime

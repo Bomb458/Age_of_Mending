@@ -33,7 +33,7 @@ function aom_item_entity.set(player, key, value)
 end
 
 function aom_item_entity.debug(text)
-    if not aom_settings.get_setting(nil, "debug_enabled") then return end
+    if has_aom_settings and not aom_settings.get_setting(nil, "debug_enabled") then return end
     minetest.log(text)
 end
 
@@ -91,7 +91,8 @@ function aom_item_entity.new_drop(itemstack, dropper, pos)
         local ent = obj:get_luaentity()
 		if ent and is_player then
             -- imitate builtin
-			local dir = vector.multiply(dropper:get_look_dir(), 2.9)
+            local vel = aom_item_entity.get(nil, "item_drop_velocity", 2.9)
+			local dir = vector.multiply(dropper:get_look_dir(), vel)
             dir.y = dir.y + 2
 			obj:set_velocity(dir)
 			ent.dropped_by = dropper:get_player_name()

@@ -119,7 +119,7 @@ aom_item_entity.LISTEN("do_idle_rotation", function(self, dtime)
     end
     local spin_speed = 0
     local vel = self.object:get_velocity()
-    local rot_speed = aom_item_entity.get(nil, "graphics_item_rotation", 2)
+    local rot_speed = aom_item_entity.get(nil, "item_rotation", 2)
     if (not self._is_stuck) and (rot_speed > 0) then
         spin_speed = math.min(0.3, dtime * vel:length() * (rot_speed/2))
     else return end
