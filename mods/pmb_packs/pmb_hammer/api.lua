@@ -23,8 +23,8 @@ function pmb_hammer.get_paint_node_from_pointed(itemstack, player, pointed_thing
     pl[player].param2 = node.param2
 end
 
-local function find_item_index_in_inv(inv, stack_name)
-    local found_item = false
+function pmb_hammer.find_item_index_in_inv(player, stack_name)
+    local inv = player:get_inventory()
     for i = 1, inv:get_size("main") do
         local stack = inv:get_stack("main", i)
         if stack_name == stack:get_name() and stack:get_count() > 0 then
@@ -98,8 +98,7 @@ function pmb_hammer.paint_node(itemstack, player, pointed_thing)
     local ctrl = player:get_player_control()
     local keep_param = ctrl.aux1
     -- make sure you have a stack
-    local inv = player:get_inventory()
-    local stack_index = find_item_index_in_inv(inv, pi.node)
+    local stack_index = pmb_hammer.find_item_index_in_inv(player, pi.node)
     if not stack_index then return end
 
     -- figure out if the node you're pointing at can actually be painted
@@ -122,6 +121,7 @@ function pmb_hammer.paint_node(itemstack, player, pointed_thing)
         end
     end
     if not can_paint then return end
+    local inv = player:get_inventory()
     if use_item_index_in_inventory(inv, stack_index) then
         local stacks = minetest.get_node_drops(node, itemstack)
         for i, stack in pairs(stacks) do

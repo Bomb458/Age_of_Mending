@@ -199,6 +199,26 @@ if minetest.get_modpath("pmb_wrench") then
     end
 end
 
+if minetest.get_modpath("pmb_hammer") then
+    local old_func = pmb_hammer.find_item_index_in_inv
+    -- count==nil for dry test
+    ---@diagnostic disable-next-line: duplicate-set-field
+    function pmb_hammer.find_item_index_in_inv(player, itemname)
+        local idef = minetest.registered_items[itemname]
+        if idef and idef._full_node_name then
+            local inv = player:get_inventory()
+            for i, stack in ipairs(inv:get_list("main")) do
+                local sdef = stack:get_definition()
+                if sdef and sdef._full_node_name == idef._full_node_name then
+                    return i
+                end
+            end
+        else
+            return old_func(player, itemname)
+        end
+    end
+end
+
 -- override all the shape related items to use the functions used here
 minetest.register_on_mods_loaded(function()
     for iname, ndef in pairs(minetest.registered_nodes) do
