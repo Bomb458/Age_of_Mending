@@ -111,10 +111,7 @@ pmb_wrench.prototype = {
             pl[player].build_list = (pl[player].node.name ~= "air" or creative) and nodelist
             pl[player].pos1, pl[player].pos2 = nil, nil
             pmb_wrench.remove_all_ents(player)
-
-            -- if they already have no items for this, just don't bother
-            local inv = player:get_inventory()
-            if (not creative) and not (inv:contains_item("main", ItemStack(pl[player].node.name))) then
+            if not pmb_wrench.take_item(player, pl[player].node.name, nil) then
                 minetest.sound_play(("pmb_wrench_not_allowed"), {
                     gain = 0.4,
                     pitch = 0.95,

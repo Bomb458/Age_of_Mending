@@ -176,11 +176,35 @@ local _on_item_drop = function(self, itemstack, dropper)
     end
 end
 
+if minetest.get_modpath("pmb_wrench") then
+    local old_take_item = pmb_wrench.take_item
+    -- count==nil for dry test
+    ---@diagnostic disable-next-line: duplicate-set-field
+    function pmb_wrench.take_item(player, itemname, count)
+        local idef = minetest.registered_items[itemname]
+        if idef and idef._full_node_name then
+            local inv = player:get_inventory()
+            for i, stack in ipairs(inv:get_list("main")) do
+                local sdef = stack:get_definition()
+                if sdef and sdef._full_node_name == idef._full_node_name then
+                    if (count == nil) or pmb_wrench.pl[player].creative then return true end -- don't use items if in creative
+                    stack:take_item(count)
+                    inv:set_stack("main", i, stack)
+                    return true
+                end
+            end
+        else
+            return old_take_item(player, itemname)
+        end
+    end
+end
+
 -- override all the shape related items to use the functions used here
 minetest.register_on_mods_loaded(function()
     for iname, ndef in pairs(minetest.registered_nodes) do
         if ndef._full_node_name ~= nil then
             minetest.override_item(iname, {
+                _old_on_pickup = ndef.on_pickup,
                 on_pickup = on_pickup_shape_convert,
                 _on_item_drop = _on_item_drop,
             })

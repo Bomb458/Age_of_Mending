@@ -241,6 +241,21 @@ function pmb_wrench.do_building_creative(player, dtime, itemstack)
 end
 
 
+function pmb_wrench.take_item(player, itemname, count)
+    local inv = player:get_inventory()
+    for i=0, inv:get_size("main") do
+        local stack = inv:get_stack("main", i)
+        if stack:get_name() == pl[player].node.name and stack:get_count() >= (count or 1) then
+            if (count == nil) or pl[player].creative then return true end -- don't use items if in creative
+            stack:take_item(count)
+            inv:set_stack("main", i, stack)
+            return true
+        end
+    end
+    return false
+end
+
+
 function pmb_wrench.do_building(player, dtime, itemstack)
     while pl[player].build_list do
         local creative = pl[player].creative
@@ -278,20 +293,6 @@ function pmb_wrench.do_building(player, dtime, itemstack)
             break
         end
 
-
-        -- check they actually have the items
-        local inv = player:get_inventory()
-        if (not creative) and not (inv:contains_item("main", ItemStack(pl[player].node.name))) then
-            minetest.sound_play(("pmb_wrench_not_allowed"), {
-                gain = 0.4,
-                pitch = 0.95,
-                object = player,
-            })
-            pl[player].build_list = nil
-            pl[player].build_index = nil
-            break
-        end
-
         -- don't overwrite existing nodes, but you are allowed to dig buildable_to nodes
         local node = minetest.get_node(build_pos)
         local nd = minetest.registered_nodes[node.name]
@@ -300,20 +301,7 @@ function pmb_wrench.do_building(player, dtime, itemstack)
         end
 
         -- go through inventory and subtract an item
-        local found_item = creative
-        if not found_item then
-            for i=0, inv:get_size("main") do
-                local stack = inv:get_stack("main", i)
-                if stack:get_name() == pl[player].node.name then
-                    found_item = true
-
-                    if creative then break end -- don't use items if in creative
-                    stack:take_item(1)
-                    inv:set_stack("main", i, stack)
-                    break
-                end
-            end
-        end
+        local found_item = creative or pmb_wrench.take_item(player, pl[player].node.name, 1)
 
         if found_item then
             -- don't dig buildable_to node unless in creative
@@ -334,6 +322,11 @@ function pmb_wrench.do_building(player, dtime, itemstack)
                 })
             end
         else
+            minetest.sound_play(("pmb_wrench_not_allowed"), {
+                gain = 0.4,
+                pitch = 0.95,
+                object = player,
+            })
             -- reset and give up building this shape
             pl[player].build_list = nil
             pl[player].build_index = nil
