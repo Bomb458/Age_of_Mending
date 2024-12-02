@@ -208,7 +208,7 @@ function pmb_combat.attack.send_attack(itemstack, attacker, victim, flags)
     end
 
     if v_ent._on_attack_received then
-        atk = v_ent._on_attack_received(itemstack, v_ent, atk) or atk
+        atk = v_ent._on_attack_received(v_ent, itemstack, atk) or atk
     end
 
     -- apply mults

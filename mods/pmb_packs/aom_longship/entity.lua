@@ -428,6 +428,9 @@ aom_longship.ship = {
         local val = self._on_damage_received(self, puncher, damage)
         if val and val <= 0 then return true end
     end,
+    _on_attack_received = function(self, itemstack, atk)
+        atk.knockback_mult = (atk.knockback_mult or 0) * 0.1
+    end,
     _on_damage_received = function(self, attacker_entity, maxdmg)
         if self._destroy_time then return 0 end
         if maxdmg < 0.2 then return 0 end
