@@ -192,19 +192,19 @@ function pmb_combat.attack.send_attack(itemstack, attacker, victim, flags)
         local stack = ItemStack(armorstack)
         local def = stack:get_definition()
         if def and def._on_attack_sent then
-            atk = def._on_attack_sent(stack, attacker, atk) or atk
+            atk = def._on_attack_sent(attacker, stack, atk) or atk
         end
     end
     for i, armorstack in ipairs(v_armor) do
         local stack = ItemStack(armorstack)
         local def = stack:get_definition()
         if def and def._on_attack_received then
-            atk = def._on_attack_received(stack, victim, atk) or atk
+            atk = def._on_attack_received(victim, stack, atk) or atk
         end
     end
 
     if a_ent._on_attack_sent then
-        atk = a_ent._on_attack_sent(itemstack, a_ent, atk) or atk
+        atk = a_ent._on_attack_sent(a_ent, itemstack, atk) or atk
     end
 
     if v_ent._on_attack_received then

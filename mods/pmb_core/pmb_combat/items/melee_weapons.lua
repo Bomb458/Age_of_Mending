@@ -111,7 +111,7 @@ minetest.register_tool("pmb_combat:test_pants", {
     inventory_image = "pmb_combat_test_pants.png",
     _tt_color = 4,
 
-    _on_attack_received = function(stack, victim, atk)
+    _on_attack_received = function(victim, stack, atk)
         atk.multiplier.cut = (atk.multiplier.cut or 1) * 0.5
         debug("armor used, received attack")
     end,

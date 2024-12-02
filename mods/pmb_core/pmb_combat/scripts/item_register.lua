@@ -23,7 +23,7 @@ pmb_combat.defaults.sword = {
             knockback_mult = 4,
         }
     end,
-    _on_attack_sent = function(stack, player, atk)
+    _on_attack_sent = function(attacker, stack, atk)
         debug("sword used, sent attack and added mults")
         minetest.sound_play(("pmb_combat_metal_hit"), {
             gain = 0.3,
