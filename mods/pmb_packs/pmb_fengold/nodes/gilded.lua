@@ -7,7 +7,7 @@ minetest.register_node("pmb_fengold:gilded_stone_brick", {
     groups = { nature = 1, item_gilded_stone_brick = 1, full_solid = 1, gilded = 1,
                stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
-        "pmb_stone_brick.png^pmb_fengold_stone_brick_gold.png",
+        "pmb_fengold_stone_brick_gold.png",
     },
     sounds = pmb_sounds.default_stone(),
 })
@@ -28,9 +28,9 @@ minetest.register_node("pmb_fengold:gilded_stone_brick_ornate", {
     groups = { nature = 1, item_gilded_stone_brick = 1, full_solid = 1, gilded = 1,
                stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
-        "pmb_stone_brick.png^pmb_fengold_stone_ornate_gold_top.png",
-        "pmb_stone_brick.png^pmb_fengold_stone_ornate_gold_top.png",
-        "pmb_stone_brick.png^pmb_fengold_stone_ornate_gold.png",
+        "pmb_fengold_stone_ornate_gold_top.png",
+        "pmb_fengold_stone_ornate_gold_top.png",
+        "pmb_fengold_stone_ornate_gold.png",
     },
     sounds = pmb_sounds.default_stone(),
 })
@@ -58,9 +58,9 @@ minetest.register_node("pmb_fengold:gilded_stone_pillar", {
     groups = { nature = 1, item_gilded_stone_pillar = 1, full_solid = 1, gilded = 1,
                stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
-        "pmb_stone_brick.png^pmb_fengold_stone_pillar_gold_top.png",
-        "pmb_stone_brick.png^pmb_fengold_stone_pillar_gold_top.png",
-        "pmb_stone_brick.png^pmb_fengold_stone_pillar_gold.png",
+        "pmb_fengold_stone_pillar_gold_top.png",
+        "pmb_fengold_stone_pillar_gold_top.png",
+        "pmb_fengold_stone_pillar_gold.png",
     },
     sounds = pmb_sounds.default_stone(),
     paramtype2 = "facedir",
