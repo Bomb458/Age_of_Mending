@@ -172,7 +172,7 @@ end
 
 function pmb_wrench.get_node_image(name)
     local def = minetest.registered_nodes[name]
-    if not def then return end
+    if not def then return "blank.png" end
 
     if def.inventory_image ~= "" and def.name ~= "air" then
         return def.inventory_image
@@ -197,10 +197,7 @@ end
 
 function pmb_wrench.update_hud(player)
     if not pl[player] then return end
-    local imagename = "blank.png"
-
-    imagename = pmb_wrench.get_node_image(pl[player].node.name) or imagename
-
+    local imagename = pmb_wrench.get_node_image(pl[player].node.name)
     imagename = pmb_wrench.escape_texture(imagename)
     -- cram it into a 16x16, so it doesn't overflow or look bad
     imagename = "[combine:16x16:0,0=\\("..imagename.."\\)"
