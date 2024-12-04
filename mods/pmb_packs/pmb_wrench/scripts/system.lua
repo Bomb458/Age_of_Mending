@@ -170,31 +170,36 @@ function pmb_wrench.escape_texture(texture)
 end
 
 
+function pmb_wrench.get_node_image(name)
+    local def = minetest.registered_nodes[name]
+    if not def then return end
+
+    if def.inventory_image ~= "" and def.name ~= "air" then
+        return def.inventory_image
+    end
+    if def.wield_image ~= "" and def.name ~= "air" then
+        return def.wield_image
+    end
+
+    local tiles = def.tiles
+    if type(tiles) == "string" then return tiles end
+    for i, tile in pairs(tiles or {}) do
+        if type(tile) == "string" then
+            return tile
+        elseif type(tile) == "table" then
+            return tile.name
+        end
+    end
+
+    return "blank.png"
+end
+
+
 function pmb_wrench.update_hud(player)
     if not pl[player] then return end
     local imagename = "blank.png"
-    while pl[player].node do
-        local def = minetest.registered_nodes[pl[player].node.name]
-        if not def then break end
 
-        if def.inventory_image ~= "" and def.name ~= "air" then
-            imagename = def.inventory_image
-            break
-        end
-        if def.wield_image ~= "" and def.name ~= "air" then
-            imagename = def.wield_image
-            break
-        end
-
-        local tiles = def.tiles
-        if type(tiles) == "string" then imagename = tiles break end
-        for i, tile in pairs(tiles or {}) do
-            if type(tile) == "string" then imagename = tile break end
-            imagename = tile and tile.name break
-        end
-
-        break
-    end
+    imagename = pmb_wrench.get_node_image(pl[player].node.name) or imagename
 
     imagename = pmb_wrench.escape_texture(imagename)
     -- cram it into a 16x16, so it doesn't overflow or look bad
