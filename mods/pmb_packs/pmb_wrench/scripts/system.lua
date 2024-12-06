@@ -247,7 +247,7 @@ function pmb_wrench.take_item(player, itemname, count)
     local inv = player:get_inventory()
     for i=0, inv:get_size("main") do
         local stack = inv:get_stack("main", i)
-        if stack:get_name() == pl[player].node.name and stack:get_count() >= (count or 1) then
+        if stack:get_name() == itemname and stack:get_count() >= (count or 1) then
             if (count == nil) or pl[player].creative then return true end -- don't use items if in creative
             stack:take_item(count)
             inv:set_stack("main", i, stack)

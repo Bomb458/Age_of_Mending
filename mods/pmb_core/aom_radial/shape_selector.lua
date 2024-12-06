@@ -194,7 +194,7 @@ if minetest.get_modpath("pmb_wrench") then
                 end
             end
         else
-            return old_take_item(player, itemname)
+            return old_take_item(player, itemname, count)
         end
     end
 end
