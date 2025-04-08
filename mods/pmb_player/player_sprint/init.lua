@@ -2,14 +2,17 @@
 player_sprint = {}
 
 local pl = {}
+local function check_player(player)
+    local pi = pl[player]
+    if not pi then pi = {}; pl[player] = pi end
+    return pi
+end
 
 function player_sprint.to_walk(player)
-  if not pl[player] then pl[player] = {
-    is_sprinting = false,
-    is_sneaking = false
-  } end
+  local pi = check_player(player)
+  pi.is_sprinting = false
+  pi.is_sneaking = false
   playerphysics.remove_physics_factor(player, "speed", "player_sprint")
-  pl[player].is_sprinting = false
   pmb_util.unset_fov(player, "player_sprint")
 end
 
@@ -22,33 +25,34 @@ end
 
 function player_sprint.on_step(dtime)
   for _, player in pairs(minetest.get_connected_players()) do
+    local pi = check_player(player)
 
     local ct = player_info.get(player)
     if not ct then return end
 
-    if pl[player].is_sprinting and not ct.can_sprint then
+    if pi.is_sprinting and not ct.can_sprint then
       player_sprint.to_walk(player)
     end
 
-    if ct.is_sneaking and sneak_allowed(player) and not pl[player].is_sneaking then
+    if ct.is_sneaking and sneak_allowed(player) and not pi.is_sneaking then
       playerphysics.add_physics_factor(player, "speed", "player_sprint:sneak", 0.6)
-      pl[player].is_sneaking = true
-    elseif (not ct.is_sneaking) and pl[player].is_sneaking then
+      pi.is_sneaking = true
+    elseif (not ct.is_sneaking) and pi.is_sneaking then
       playerphysics.remove_physics_factor(player, "speed", "player_sprint:sneak")
-      pl[player].is_sneaking = false
+      pi.is_sneaking = false
     end
 
     if ct.can_sprint and (ct.just_pressed.aux1 or ct.just_pressed.up
      or ct.just_released.aux1 or ct.just_released.up) then
-      if (not pl[player].is_sprinting) and ct.ctrl.up and ct.ctrl.aux1 and ct.can_sprint then
+      if (not pi.is_sprinting) and ct.ctrl.up and ct.ctrl.aux1 and ct.can_sprint then
         playerphysics.add_physics_factor(player, "speed", "player_sprint", 1.5)
-        pl[player].is_sprinting = true
+        pi.is_sprinting = true
         pmb_util.set_fov(player, {
             tag = "player_sprint",
             fov = 1.07,
             is_multiplier = true,
             transition_time = 0.1 })
-      elseif pl[player].is_sprinting then
+      elseif pi.is_sprinting then
         player_sprint.to_walk(player)
       end
     end
