@@ -91,7 +91,7 @@ function me.teleport(pos, node, clicker, itemstack, pointed_thing, meta)
     p.z = meta:get_float("destz")
     minetest.load_area(p)
     if minetest.get_item_group(minetest.get_node(p).name, "pmb_transit_core") == 0 then
-        meta:set_string("has_link", "")
+        -- meta:set_string("has_link", "")
         -- minetest.log("Teleporting failed")
         minetest.add_particle({
             pos = vector.offset(pointed_thing.under, 0, 0.6, 0),
