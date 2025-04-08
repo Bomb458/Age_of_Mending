@@ -22,11 +22,13 @@ pmb_combat.attack = {}
 local pl = {}
 
 local function check_player(player)
-    if not pl[player] then pl[player] = {
+    local pi = pl[player]
+    if not pi then pi = {
         armor = {},
         blocking = 0.5,
         block_callback = nil,
-    } end
+    }; pl[player] = pi end
+    return pi
 end
 
 minetest.register_on_joinplayer(function(player, last_login)
@@ -318,8 +320,7 @@ minetest.register_globalstep(on_globalstep)
 
 
 function pmb_combat.attack.player_tick(player, dtime)
-    local pi = pl[player]
-
+    local pi = check_player(player)
     if pi.blocking > 0 then
         pi.blocking = pi.blocking - dtime
     else
