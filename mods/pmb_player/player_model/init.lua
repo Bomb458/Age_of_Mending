@@ -2,7 +2,6 @@
 player_model = {}
 player_model.on_changed = {}
 player_model.pl = {}
-local pl = player_model.pl
 
 local anim = {
     idle = {
@@ -92,7 +91,6 @@ local anim = {
     },
 }
 
-
 local function get_player_default()
     return {
         anim = "idle",
@@ -107,6 +105,13 @@ local function get_player_default()
         overrides = {},
         changed_this_step = true,
     }
+end
+
+local pl = {}
+local function check_player(player)
+    local pi = pl[player]
+    if not pi then pi = get_player_default(); pl[player] = pi end
+    return pi
 end
 
 --[[
@@ -159,7 +164,8 @@ local selectionbox = function()
 end
 
 function player_model.to_standing(player)
-    pl[player].was_sneaking = false
+    local pi = check_player(player)
+    pi.was_sneaking = false
     player:set_properties({
         collisionbox = collisionbox(),
         selectionbox = selectionbox(),
@@ -168,7 +174,8 @@ function player_model.to_standing(player)
     player:set_eye_offset(vector.new(0, 0, 0), tpv_camera_offset)
 end
 function player_model.to_sneaking(player)
-    pl[player].was_sneaking = true
+    local pi = check_player(player)
+    pi.was_sneaking = true
     local cbox = collisionbox()
     cbox[5] = cbox[5] - (14/16)
     local sbox = selectionbox()
@@ -182,7 +189,6 @@ function player_model.to_sneaking(player)
 end
 
 minetest.register_on_joinplayer(function(player)
-    player_model.pl[player] = get_player_default()
     player_model.to_standing(player)
     -- player:set_eye_offset(vector.new(0, 0, 0), vector.new(4, 5, 0)) -- enable for slightly more usable 3rd person
     player:set_properties({
@@ -225,40 +231,46 @@ local function table_has_value(tab, val)
 end
 -- DO NOT USE EXCEPT IN EXTREMELY SPECIFIC CIRCUMSTANCES AS IT CAN BREAK THE PLAYER ANIMATIONS UNTIL THEY REJOIN
 function player_model.override_anim(player, animname)
-    local ov = pl[player].overrides
+    local pi = check_player(player)
+    local ov = pi.overrides
     local i = table.indexof(ov, animname)
     if i ~= nil and i > 0 then
        table.remove(ov, i)
     end
     ov[#ov+1] = animname
 end
+
 function player_model.unoverride_anim(player, animname)
-    for i, name in pairs(pl[player].overrides) do
+    local pi = check_player(player)
+    for i, name in pairs(pi.overrides) do
         if name == animname then
-            table.remove(pl[player].overrides, i)
+            table.remove(pi.overrides, i)
             return
         end
     end
 end
 
 function player_model.set_anim(player, an)
-    if pl[player].tags[an.tag] ~= nil then return false end
-    pl[player].changed_this_step = true
-    pl[player].tags[an.tag] = an
+    local pi = check_player(player)
+    if pi.tags[an.tag] ~= nil then return false end
+    pi.changed_this_step = true
+    pi.tags[an.tag] = an
     for _, act in pairs(an.actions) do
-        pl[player].actions[act] = (pl[player].actions[act] or 0) + 1
+        pi.actions[act] = (pi.actions[act] or 0) + 1
     end
 end
+
 function player_model.unset_anim(player, tagname)
-    local an = pl[player].tags[tagname]
+    local pi = check_player(player)
+    local an = pi.tags[tagname]
     if an == nil then return false end
-    pl[player].changed_this_step = true
+    pi.changed_this_step = true
     for _, act in pairs(an.actions) do
-        if pl[player].actions[act] ~= nil then
-            pl[player].actions[act] = pl[player].actions[act] - 1
+        if pi.actions[act] ~= nil then
+            pi.actions[act] = pi.actions[act] - 1
         end
     end
-    pl[player].tags[tagname] = nil
+    pi.tags[tagname] = nil
 end
 
 local non_existent_animations = {}
@@ -283,16 +295,17 @@ local function can_stop_sneaking(player)
 end
 
 local function do_stand_sneak_check(player)
+    local pi = check_player(player)
     local can_stand = can_stop_sneaking(player)
     local pli = player_info.get(player)
     if not pli then return end
     pli.is_sneaking = (not can_stand) or pli.ctrl.sneak
     pli.can_sprint = can_stand
 
-    if (not pl[player].was_sneaking) and (not can_stand) then
+    if (not pi.was_sneaking) and (not can_stand) then
         player_model.to_sneaking(player)
         -- minetest.chat_send_all("sneaking under roof now")
-    elseif pl[player].was_sneaking and can_stand and not pli.ctrl.sneak then
+    elseif pi.was_sneaking and can_stand and not pli.ctrl.sneak then
         player_model.to_standing(player)
         -- minetest.chat_send_all("standing up now")
     else
@@ -331,13 +344,14 @@ function player_model.do_move_checks(player, dtime)
 end
 
 function player_model.do_animations(player, dtime)
+    local pi = check_player(player)
     local ct = player_info.get(player)
     if not ct then return end
-    local a = pl[player].actions
+    local a = pi.actions
     local ani = ""
 
-    if #pl[player].overrides > 0 then
-        ani = pl[player].overrides[#pl[player].overrides]
+    if #pi.overrides > 0 then
+        ani = pi.overrides[#pi.overrides]
     end
 
     local is_sneaking = false
@@ -360,20 +374,20 @@ function player_model.do_animations(player, dtime)
 
     if anim[ani] then
         local p = anim[ani]
-        if ani ~= pl[player].anim then
+        if ani ~= pi.anim then
             changed_animation = true
-            player_model.on_changed_animation(player, pl[player].anim, ani)
-            pl[player].anim = ani
+            player_model.on_changed_animation(player, pi.anim, ani)
+            pi.anim = ani
             player:set_animation(p.frames, p.fps or 24, p.blend or 0)
         end
     elseif not non_existent_animations[ani] then
         non_existent_animations[ani] = true
         minetest.log("warning", "Animation \""..ani.."\" doesn't exist, oops")
         local p = anim.idle
-        if not pl[player].anim == "idle" then
+        if not pi.anim == "idle" then
             changed_animation = true
-            player_model.on_changed_animation(player, pl[player].anim, "idle")
-            pl[player].anim = "idle"
+            player_model.on_changed_animation(player, pi.anim, "idle")
+            pi.anim = "idle"
             player:set_animation(p.frames, p.fps or 24, p.blend or 0)
         end
     end
@@ -384,7 +398,8 @@ function player_model.do_animations(player, dtime)
 end
 
 function player_model.fix_bones(player)
-    if pl[player].actions.aim > 0 then
+    local pi = check_player(player)
+    if pi.actions.aim > 0 then
         local l = player:get_look_dir()
         local bpos, brot = player:get_bone_position("head2")
         l.y = l.y * -60
@@ -413,23 +428,24 @@ end
 
 function player_model.on_step(dtime)
     for _, player in pairs(minetest.get_connected_players()) do
+        local pi = check_player(player)
         player_model.do_move_checks(player, dtime)
-        if pl[player].changed_this_step then
+        if pi.changed_this_step then
             player_model.do_animations(player, dtime)
         end
 
         local ct = player_info.get(player)
         if ct then
-            if (ct.ctrl.sneak or ct.ctrl.aux1) and pl[player].stepheight ~= 0.7 then
-                pl[player].stepheight = 0.7
-                player:set_properties({stepheight = pl[player].stepheight})
-            elseif (not ct.ctrl.sneak) and (not ct.ctrl.aux1) and pl[player].stepheight ~= 1.2 then
-                pl[player].stepheight = 1.2
-                player:set_properties({stepheight = pl[player].stepheight})
+            if (ct.ctrl.sneak or ct.ctrl.aux1) and pi.stepheight ~= 0.7 then
+                pi.stepheight = 0.7
+                player:set_properties({stepheight = pi.stepheight})
+            elseif (not ct.ctrl.sneak) and (not ct.ctrl.aux1) and pi.stepheight ~= 1.2 then
+                pi.stepheight = 1.2
+                player:set_properties({stepheight = pi.stepheight})
             end
         end
 
-        pl[player].changed_this_step = do_stand_sneak_check(player)
+        pi.changed_this_step = do_stand_sneak_check(player)
     end
 end
 
