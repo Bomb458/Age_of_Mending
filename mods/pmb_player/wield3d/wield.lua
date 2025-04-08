@@ -1,9 +1,5 @@
 
-wield3d.player = {}
-wield3d.ent = {}
 wield3d.force_visible = false
-local pl = wield3d.player
-local en = wield3d.ent
 
 local wield_scale = 0.25
 
@@ -29,38 +25,41 @@ function wield3d.get_wield_def(item_name, override)
 end
 
 function wield3d.update(player, override)
+    local pi = wield3d.check_player(player)
     local wield = player:get_wielded_item()
     wield = (wield and wield:get_name()) or "wield3d:empty"
-    if (pl[player].last_wield ~= wield) or (override ~= nil) then
-        pl[player].last_wield = wield
+    if (pi.last_wield ~= wield) or (override ~= nil) then
+        pi.last_wield = wield
         local o = wield3d.get_wield_def(wield, override)
         if wield == "" then wield = "wield3d:empty" end
-        pl[player].ent.object:set_properties({
+        pi.ent.object:set_properties({
             textures = {o.tex or wield},
             visual_size = o.scale,
             visual = o.visual or "wielditem",
             mesh = o.mesh or nil,
         })
-        pl[player].ent.object:set_attach(player, o.bone, o.off, o.rot, o.force_visible or wield3d.force_visible)
+        pi.ent.object:set_attach(player, o.bone, o.off, o.rot, o.force_visible or wield3d.force_visible)
     end
 end
 
 function wield3d.init(player)
-    if pl[player] and pl[player].ent then
-        pl[player].ent.object:remove()
+    local pi = wield3d.check_player(player)
+    if pi and pi.ent then
+        pi.ent.object:remove()
     end
-    pl[player] = { last_wield = "wield3d:empty" }
+    pi.last_wield = "wield3d:empty"
     local o = wield3d.get_wield_def("wield3d:empty")
     local obj = minetest.add_entity(player:get_pos(), "wield3d:wield_ENTITY")
-    pl[player].ent = obj:get_luaentity()
+    pi.ent = obj:get_luaentity()
     en[obj:get_luaentity()] = player
     obj:set_attach(player, o.bone, o.off, o.rot, o.force_visible or wield3d.force_visible)
 end
 
 minetest.register_on_joinplayer(wield3d.init)
 minetest.register_on_leaveplayer(function(player)
-    if pl[player] and pl[player].ent then
-        pl[player].ent.object:remove()
+    local pi = wield3d.check_player(player)
+    if pi and pi.ent then
+        pi.ent.object:remove()
     end
 end)
 
