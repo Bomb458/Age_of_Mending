@@ -51,7 +51,7 @@ function wield3d.init(player)
     local o = wield3d.get_wield_def("wield3d:empty")
     local obj = minetest.add_entity(player:get_pos(), "wield3d:wield_ENTITY")
     pi.ent = obj:get_luaentity()
-    en[obj:get_luaentity()] = player
+    pi.ent._player = player
     obj:set_attach(player, o.bone, o.off, o.rot, o.force_visible or wield3d.force_visible)
 end
 
@@ -79,7 +79,7 @@ minetest.register_entity("wield3d:wield_ENTITY", {
         pointable = false,
     },
     on_step = function(self, dtime)
-        if not en[self] then
+        if not core.is_player(self._player) then
             self.object:remove()
         end
     end,
