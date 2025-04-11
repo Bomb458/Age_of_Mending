@@ -245,7 +245,7 @@ minetest.register_craftitem("pmb_underworld:lava_coral_bulb", {
 
 local allowed_biomes = {underworld_coral = 1}
 
-if pmb_mob_spawn then
+if core.get_modpath("pmb_mob_spawn") then
     pmb_mob_spawn.register_mob({
         name = "pmb_underworld:coral_bug",
         groups = {"passive", "pmb_underworld_coral_bug"},
