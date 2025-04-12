@@ -47,8 +47,12 @@ function pmb_lights.has_ceiling(pos)
     return false
 end
 
+function pmb_lights.can_place(pos, node)
+    return pmb_lights.fix_wall_floor_placement(pos, node, true)
+end
+
 -- Be careful not to assume this only gets called when a torch like node is present; it could be used to predict placement
-function pmb_lights.fix_wall_floor_placement(pos, node)
+function pmb_lights.fix_wall_floor_placement(pos, node, dry)
     node = node or minetest.get_node(pos)
     local ndef = minetest.registered_nodes[node.name]
     local has_floor = pmb_lights.has_floor(pos)
@@ -68,8 +72,8 @@ function pmb_lights.fix_wall_floor_placement(pos, node)
         local adj, dir = get_next_adjacent(pos, 3)
         if dir then
             node.param2 = minetest.dir_to_facedir(dir, false)
-            minetest.swap_node(pos, node)
-            return
+            if not dry then minetest.swap_node(pos, node) end
+            return true
         end
     end
 
@@ -78,23 +82,23 @@ function pmb_lights.fix_wall_floor_placement(pos, node)
         if dir then
             node.name = ndef._wall
             node.param2 = minetest.dir_to_facedir(dir, false)
-            minetest.swap_node(pos, node)
-            return
+            if not dry then minetest.swap_node(pos, node) end
+            return true
         end
     elseif (has_floor) and ndef._floor and (node.name ~= ndef._floor) then
         has_state = true
         node.name = ndef._floor
         node.param2 = 0
-        minetest.swap_node(pos, node)
+        if not dry then minetest.swap_node(pos, node) end
     elseif (has_ceiling) and ndef._ceiling and (node.name ~= ndef._ceiling)then
         has_state = true
         node.name = ndef._ceiling
-        minetest.swap_node(pos, node)
+        if not dry then minetest.swap_node(pos, node) end
     end
 
     if not has_state then
-        minetest.dig_node(pos)
-        return
+        if not dry then minetest.dig_node(pos) end
+        return false
     end
 end
 

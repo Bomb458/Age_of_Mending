@@ -32,23 +32,24 @@ minetest.register_node("pmb_lights:torch", {
             return ret, nil
         end
         local ndef = itemstack:get_definition()
-        local stack = ItemStack(itemstack)
+        local tmpstack = ItemStack(itemstack)
         local dir = vector.subtract(pointed_thing.under, pointed_thing.above)
         -- if it's placed on a wall, place the wall node instead
         if dir.y == 0 then
-            stack:set_name(ndef._wall)
+            tmpstack:set_name(ndef._wall)
         end
         local newstack, retpos = pmb_util.rotate_and_place_against(
-            stack, placer, pointed_thing,
-            {can_place = pmb_lights.fix_wall_floor_placement})
+            tmpstack, placer, pointed_thing,
+            {can_place = pmb_lights.can_place})
         -- then set the stack back to the original node
-        if retpos and newstack then
+        if newstack then
             newstack:set_name(itemstack:get_name())
             return newstack, retpos
         else
             return itemstack
         end
     end,
+    node_placement_prediction = "air",
     _on_node_update = pmb_lights.on_node_update,
     _wall = "pmb_lights:torch_wall",
     _floor = "pmb_lights:torch",
