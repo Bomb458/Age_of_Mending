@@ -1,8 +1,8 @@
 local mod_name = minetest.get_current_modname()
 local S = minetest.get_translator(mod_name)
 
-pmb_transit.transit_core = {}
-local me = pmb_transit.transit_core
+aom_transit.transit_core = {}
+local me = aom_transit.transit_core
 me.pl = {} -- player data
 
 --[[
@@ -26,13 +26,13 @@ local structure_nodes = {
     [8] = {v = vector.new( 0, 0,-1), n = "pmb_stone:obsidian"},
     -- ends and dais
     [9]  = {v = vector.new( 2, 0, 0), n = "pmb_stone:obsidian"},
-    [10] = {v = vector.new( 2, 1, 0), n = "pmb_transit:obsidian_dais"},
+    [10] = {v = vector.new( 2, 1, 0), n = "aom_transit:obsidian_dais"},
     [11] = {v = vector.new( 0, 0, 2), n = "pmb_stone:obsidian"},
-    [12] = {v = vector.new( 0, 1, 2), n = "pmb_transit:obsidian_dais"},
+    [12] = {v = vector.new( 0, 1, 2), n = "aom_transit:obsidian_dais"},
     [13] = {v = vector.new(-2, 0, 0), n = "pmb_stone:obsidian"},
-    [14] = {v = vector.new(-2, 1, 0), n = "pmb_transit:obsidian_dais"},
+    [14] = {v = vector.new(-2, 1, 0), n = "aom_transit:obsidian_dais"},
     [15] = {v = vector.new( 0, 0,-2), n = "pmb_stone:obsidian"},
-    [16] = {v = vector.new( 0, 1,-2), n = "pmb_transit:obsidian_dais"},
+    [16] = {v = vector.new( 0, 1,-2), n = "aom_transit:obsidian_dais"},
 }
 
 local function test_for_structure(pos)
@@ -66,7 +66,7 @@ function me.make_links(pos, node, clicker, itemstack, pointed_thing, meta)
             pos = vector.offset(pointed_thing.under, 0, 0.6, 0),
             velocity = vector.new(0, 1, 0),
             size = 6,
-            texture = "pmb_transit_particle_link.png",
+            texture = "aom_transit_particle_link.png",
         })
         -- minetest.log("Link made to "..tostring(p).." from "..tostring(me.pl[name].dest))
         me.pl[name] = nil
@@ -79,7 +79,7 @@ function me.make_links(pos, node, clicker, itemstack, pointed_thing, meta)
             pos = vector.offset(pointed_thing.under, 0, 0.6, 0),
             velocity = vector.new(0, 1, 0),
             size = 6,
-            texture = "pmb_transit_particle_link_start.png",
+            texture = "aom_transit_particle_link_start.png",
         })
     end
 end
@@ -90,14 +90,14 @@ function me.teleport(pos, node, clicker, itemstack, pointed_thing, meta)
     p.y = meta:get_float("desty")
     p.z = meta:get_float("destz")
     minetest.load_area(p)
-    if minetest.get_item_group(minetest.get_node(p).name, "pmb_transit_core") == 0 then
+    if minetest.get_item_group(minetest.get_node(p).name, "aom_transit_core") == 0 then
         -- meta:set_string("has_link", "")
         -- minetest.log("Teleporting failed")
         minetest.add_particle({
             pos = vector.offset(pointed_thing.under, 0, 0.6, 0),
             velocity = vector.new(0, 1, 0),
             size = 6,
-            texture = "pmb_transit_particle_fail.png",
+            texture = "aom_transit_particle_fail.png",
         })
         return false
     end
@@ -105,7 +105,7 @@ function me.teleport(pos, node, clicker, itemstack, pointed_thing, meta)
         pos = vector.offset(pointed_thing.under, 0, 0.6, 0),
         velocity = vector.new(0, 1, 0),
         size = 6,
-        texture = "pmb_transit_particle_success.png",
+        texture = "aom_transit_particle_success.png",
     })
     p.y = p.y + 1
     if minetest.get_modpath("pmb_weather") then
@@ -124,7 +124,7 @@ function me.on_rightclick(pos, node, clicker, itemstack, pointed_thing)
             pos = vector.offset(pointed_thing.under, 0, 0.6, 0),
             velocity = vector.new(0, 1, 0),
             size = 6,
-            texture = "pmb_transit_particle_fail.png",
+            texture = "aom_transit_particle_fail.png",
         })
         return
     end
@@ -136,27 +136,22 @@ function me.on_rightclick(pos, node, clicker, itemstack, pointed_thing)
     end
 end
 
-minetest.register_node("pmb_transit:transit_core", {
+minetest.register_node("aom_transit:transit_core", {
     description = S("Transit Core"),
     _tt_color = 6,
     groups = { full_solid = 1, item_transit_core = 1, oddly_breakable_by_hand = 3, furniture = 1,
-        cracky = 3, solid = 1, suffocates = 2, pmb_transit_core = 1 },
-    tiles = {"pmb_transit_core.png"},
+        cracky = 3, solid = 1, suffocates = 2, aom_transit_core = 1 },
+    tiles = {"aom_transit_core.png"},
     sounds = pmb_sounds.default_stone(),
     light_source = 6,
     paramtype = "light",
     on_rightclick = me.on_rightclick,
-    on_construct = function(pos)
-    end,
-    on_destruct = function(pos)
-        pmb_inventory.drop_contents(pos)
-    end,
 })
 if true then
     local m = "pmb_underworld:mythril"
     local o = "pmb_stone:obsidian"
     minetest.register_craft({
-        output = "pmb_transit:transit_core",
+        output = "aom_transit:transit_core",
         recipe = {
             { m, o, m },
             { o, o, o },

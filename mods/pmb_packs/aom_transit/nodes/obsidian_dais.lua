@@ -6,7 +6,7 @@ local slab_box = {
      8/16,   0,     8/16
 }
 
-minetest.register_node("pmb_transit:obsidian_dais", {
+minetest.register_node("aom_transit:obsidian_dais", {
     description = S("Obsidian Dais"),
     _tt_color = 3,
     groups = { full_solid = 1, item_obsidian_dais = 1, furniture = 1,
@@ -19,9 +19,9 @@ minetest.register_node("pmb_transit:obsidian_dais", {
     },
     use_texture_alpha = "opaque",
     tiles = {
-        "pmb_transit_obsidian_dais.png",
+        "aom_transit_obsidian_dais.png",
         "pmb_obsidian.png",
-        "pmb_transit_obsidian_dais_side.png",
+        "aom_transit_obsidian_dais_side.png",
     },
     sounds = pmb_sounds.default_stone(),
 })
@@ -30,7 +30,7 @@ if true then
     local m = "pmb_underworld:mythril"
     local o = "pmb_stone:obsidian"
     minetest.register_craft({
-        output = "pmb_transit:obsidian_dais 4",
+        output = "aom_transit:obsidian_dais 4",
         recipe = {
             {"", m,"" },
             { o, o, o },
