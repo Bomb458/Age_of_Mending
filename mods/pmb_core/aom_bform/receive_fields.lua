@@ -10,17 +10,17 @@ end
 ---@param fields table
 ---@return boolean
 local function has_probably_quit_form(form, player, fields)
-    if fields.quit or fields.key_enter then
+    if fields.quit then
         return true
     end
     local field = fields.key_enter_field
     local elem = form:get_element_by_id(field)
-    if elem and elem.close_on_enter then
+    if elem and elem['close_on_enter'] then
         return true
     end
     for fieldname, v in pairs(fields) do
         elem = form:get_element_by_id(fieldname)
-        if elem and elem.close_on_enter then
+        if elem and elem['close_on_enter'] then
             return true
         end
     end
@@ -34,13 +34,13 @@ minetest.register_on_player_receive_fields(function(player, formname, fields)
     if fname == "" then
         form = aom_bform.get_inventory_form_or_nil(player)
         if form then
-            form.is_used_as_fake_inventory = false
+            form['is_used_as_fake_inventory'] = false
         end
         fname = "player_inventory"
     elseif fname == "fakeinv" then
         form = aom_bform.get_inventory_form_or_nil(player)
         if form then
-            form.is_used_as_fake_inventory = true
+            form['is_used_as_fake_inventory'] = true
         end
     end
     if not form then form = aom_bform.shown[fname] end
