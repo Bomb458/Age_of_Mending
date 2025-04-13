@@ -41,6 +41,7 @@ minetest.register_tool("pmb_bow:bow", {
     end,
     on_deselect = function(itemstack, player)
         player_model.unset_anim(player, "pmb_bow_bow_aim")
+        itemstack = pmb_combat.cooldown.windup_cancel(itemstack, player) or itemstack
         local meta = itemstack:get_meta()
         meta:set_string("wield_image", "pmb_bow_0.png")
         meta:set_string("inventory_image", "pmb_bow_0.png")
