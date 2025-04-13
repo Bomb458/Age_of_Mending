@@ -45,8 +45,8 @@ pmb_biomes.register_biome({
   y_min = pmb_underworld.alt_min,
   vertical_blend = 10,
 
-  heat_point = 20,
-  humidity_point = 21,
+  heat_point = 71,
+  humidity_point = 32,
 }, {"underworld", "bridges"})
 
 
@@ -79,8 +79,8 @@ pmb_biomes.register_biome({
   y_min = pmb_underworld.alt_min,
   vertical_blend = 10,
 
-  heat_point = 13,
-  humidity_point = 9,
+  heat_point = 19,
+  humidity_point = 28,
 }, {"underworld", "arlior"})
 
 
