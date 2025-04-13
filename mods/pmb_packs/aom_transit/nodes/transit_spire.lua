@@ -444,6 +444,11 @@ end
 
 core.register_node("aom_transit:transit_spire", {
     description = S("Transit Spire"),
+    _tt_long_desc = (
+        S("Allows teleportation between any other spire a player has used before.").."\n"..
+        S("Takes some time to activate after being initially placed down.")
+    ),
+    _tt_how_to_use = S("Open Transit Menu: [place]"),
     _tt_color = 6,
 	drawtype = "mesh",
 	mesh = "aom_transit_spire.obj",
