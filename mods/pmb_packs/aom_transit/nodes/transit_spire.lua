@@ -90,7 +90,7 @@ aom_transit.transit_core._icon_colors = {
     "#f5e993", -- yellow
     "#e23e3e", -- red
     "#e23ed3", -- pink
-    "#a73ee2", -- purple
+    "#888890", -- gray
 }
 
 
@@ -133,7 +133,7 @@ function aom_transit.transit_core.init_form(player, pi)
                 aom_bform.element.container.new({5, 1}, {0,1}, "rename_section"):set_offset({0.5, 0.5}),
                 aom_bform.element.container.new({5, 6}, {0,1}, "icon_section"):set_offset({0.5, 0.5}),
                 aom_bform.element.background9.new(
-                    nil, "bform_bg.png^[multiply:#445^bform_bg_outline.png^[multiply:#997", nil, false, 28
+                    nil, "bform_bg.png^[multiply:#445^bform_bg_outline.png^[multiply:#aaa", nil, false, 28
                 ):set_fill({0,0}):set_ignore_spacing(true),
             }),
         }),
@@ -213,10 +213,10 @@ function aom_transit.transit_core.on_fields_rename(elem, player, formname, field
     local new_name = fields.locrename
     if not new_name then return end
     local pi = check_player(player)
-    if not pi.locations[hash] then return end
-    if pi.locations[hash].name == new_name then return end
-    pi.locations[hash].name = new_name
-    -- log("renamed")
+    local def = pi.locations[hash]
+    if not def then return end
+    if def.name == new_name then return end
+    def.name = new_name
     aom_transit.transit_core.save_touched_locations(player)
     aom_transit.transit_core.update_form(player, pi)
 end
@@ -269,7 +269,7 @@ function aom_transit.transit_core.update_form(player, pi)
         if (not def.icon) or  def.icon == 0 then
             icon = "blank.png"
         else
-            icon = "aom_transit_icon_" .. (def.icon or 0) .. ".png^[multiply:" .. color
+            icon = "aom_transit_icon_" .. (def.icon or 0) .. ".png^[multiply:" .. (color or "#ffffff")
         end
         if (pi.last_touched_hash ~= hash) then
             child = aom_bform.element.container.new({5, button_height}, {1,0}, "loc:" .. tostring(hash)):add_children({
