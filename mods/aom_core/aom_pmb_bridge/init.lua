@@ -1,6 +1,13 @@
 
 -- regex for converting node list into list
 -- \n(?!pmb).*|^\n
+
+-- if false, it tries to undo the rename back to `pmb_*`
+-- forward==true is the normal use case, forward==false is for
+-- people wanting to use <a40 versions with new worlds (which
+-- will probably break anyway)
+local forward = true
+
 local node_list =
 [[bow:bow
 fenn:spear
@@ -942,7 +949,11 @@ liquids:water_flowing
 liquids:water_source]]
 
 for i, name in ipairs(string.split(node_list, "\n", false)) do
-	core.register_alias("pmb_" .. name, "aom_" .. name)
+	if forward then
+		core.register_alias("pmb_" .. name, "aom_" .. name)
+	else
+		core.register_alias("aom_" .. name, "pmb_" .. name)
+	end
 end
 
 local entity_list =
@@ -967,7 +978,7 @@ admin_tools:fill_ENTITY_2
 animals:wolf]]
 
 for i, name in ipairs(string.split(entity_list, "\n", false)) do
-	minetest.register_entity(":pmb_" .. name, {
+	minetest.register_entity(":"..(forward and "pmb_" or "aom_") .. name, {
 		initial_properties = {
 			visual = "none",
 			stepheight = 0,
@@ -975,7 +986,7 @@ for i, name in ipairs(string.split(entity_list, "\n", false)) do
 			pointable = false,
 		},
 		on_activate = function(self, staticdata, dtime_s)
-			local new_ent_name = "aom_" .. name
+			local new_ent_name = (forward and "aom_" or "pmb_") .. name
 			if not core.registered_entities[new_ent_name] then
 				core.log("warning", "[aom_pmb_bridge] no entity with name: " .. new_ent_name)
 				return
