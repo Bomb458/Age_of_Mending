@@ -13,10 +13,9 @@ local function update_hud(object, meta)
 
     -- tilt it toward a more quadratic kind of slope
     opacity = (1 - opacity) * opacity + opacity
-    local base_opacity = 255
     pmb_hud.change_hud(object, "pmb_status_blindness", {
         text = "(pmb_status_blindness_bg.png^[opacity:250)"..
-        "^(pmb_status_blindness_noise_"..tostring(meta.n % 3 + 1)..".png^[opacity:50)^[opacity:"..tostring(base_opacity * opacity)
+        "^(pmb_status_blindness_noise_"..tostring(meta.n % 3 + 1)..".png^[opacity:50)^[opacity:"..tostring(math.ceil(opacity*20) * 255 / 20)
     })
 end
 
@@ -46,7 +45,8 @@ pmb_statusfx.register_status("blindness", {
         meta.update_time = 0.1
         meta.blend_in = params.blend_in or 2
         meta.blend_out = params.blend_out or 2
-        if count == 1 then add_hud(object, meta) end
+        if count == 1 or params.is_reapply then
+            add_hud(object, meta) end
         return false -- true to prevent apply
     end,
     on_remove_player = function(object, count, meta, not_timeout)

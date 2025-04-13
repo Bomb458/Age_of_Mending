@@ -61,13 +61,35 @@ pmb_statusfx.register_status("awakening", {
     ----
 })
 
+local function check_player(player)
+    local pi = pl[player]
+    if not pi then
+        pi = {}
+        pl[player] = pi
+    end
+    return pi
+end
+
 local function check_player_status_effect(player, status_name)
-    if not pl[player] then pl[player] = {} end
-    if status_name and not pl[player][status_name] then
-        pl[player][status_name] = {
+    local pi = check_player(player)
+    if status_name and not pi[status_name] then
+        pi[status_name] = {
             meta = {time=0},
             stack = {}
         }
+    end
+    return pi[status_name]
+end
+
+function pmb_statusfx.reapply_status_on_join(player)
+    local pi = check_player(player)
+    for status_name, def in pairs(pi) do
+        local meta = def.meta
+        local stack_count = #def.stack
+        local sdef = sfx[status_name]
+        if stack_count == 1 or not sdef.fx_only_apply_once then
+            sdef.on_apply_player(player, stack_count, meta, {is_reapply = true})
+        end
     end
 end
 
@@ -100,7 +122,7 @@ function pmb_statusfx.apply_status(object, status_name, duration, params)
         if #stack == 1 or not sdef.fx_only_apply_once then
             no_apply = sdef.on_apply_player(object, #stack, meta, params or {})
             if no_apply then
-                stack[#stack] = nil
+                table.remove(stack, #stack)
             end
         end
 
@@ -330,6 +352,7 @@ end)
 
 minetest.register_on_joinplayer(function(player, last_login)
     pl[player] = pmb_statusfx.load_player_data(player)
+    pmb_statusfx.reapply_status_on_join(player)
 end)
 
 minetest.register_on_leaveplayer(function(player, timed_out)

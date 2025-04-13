@@ -10,7 +10,6 @@ pmb_statusfx.register_status("featherfalling", {
     fx_use_player_functions_for_objects = true,
     ----
     on_apply_player = function(object, count, meta, params)
-        meta.next_time = math.floor(meta.time-1)
         return false -- true to prevent apply
     end,
     on_remove_player = function(object, count, meta, not_timeout)
