@@ -225,6 +225,7 @@ function aom_radial.show_radial_menu(player, menudef)
     local pi = aom_radial.check_player(player)
     aom_radial.close_radial_menu(player)
     pi.meta = {}
+    pi._init = false
     pi.menudef = menudef
     aom_radial.init_huds(player)
 end
@@ -242,6 +243,7 @@ function aom_radial.step_player(player, dtime)
         pi.look_x = 0
         pi.look_y = 0
         pi._init = true
+        pi.selected_def = nil
         pi.last_selection_index = nil
     end
 
