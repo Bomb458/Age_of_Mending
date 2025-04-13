@@ -22,7 +22,7 @@ end
 local function add_hud(object, meta)
     pmb_hud.add_hud(object, "pmb_status_blindness", {
         type = "image",
-        scale = {x=-100, y=-100},
+        scale = {x=-101, y=-101},
         text = "blank.png",
         position = {x=0.5, y=0.5},
         offset = {x=0, y=0},
