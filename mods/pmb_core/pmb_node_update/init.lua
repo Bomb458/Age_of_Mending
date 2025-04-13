@@ -69,14 +69,14 @@ end
 function pmb_node_update.update_node(pos, cause, user, count, delay, payload, last_pos)
     if count <= 0 then return false end
 
-    local node = minetest.registered_nodes[(minetest.get_node(pos).name)]
+    local ndef = minetest.registered_nodes[(minetest.get_node(pos).name)]
 
-    if node then
+    if ndef then
         local updated = false
-        if node._on_node_update then
-            calls = calls + 1
+        if ndef._on_node_update then
+            calls = calls + (cause == "liquid" and 0.01 or 1)
             -- allow the payload to propogate
-            payload = node._on_node_update(pos, cause, user, count-1, payload, last_pos)
+            payload = ndef._on_node_update(pos, cause, user, count-1, payload, last_pos)
             if payload ~= false and payload ~= nil then
                 updated = true
             end
