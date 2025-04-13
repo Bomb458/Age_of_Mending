@@ -1,0 +1,78 @@
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.
+
+Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL 
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, 
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER 
+IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR 
+PERFORMANCE OF THIS SOFTWARE.
+
+===
+Media Licenses
+===
+Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
+License: CC-BY-4.0. <https://creativecommons.org/licenses/by/4.0/>
+Files:
+aom_fern_0.png
+aom_fern_1.png
+aom_flax_0.png
+aom_flax_1.png
+aom_flax_2.png
+aom_flax_3.png
+aom_flax_4.png
+aom_flax_bundle.png
+aom_flax_seeds.png
+aom_flower_red.png
+aom_flower_white.png
+aom_flower_yellow.png
+aom_glowroot.png
+aom_glowroot_mature.png
+aom_glowroot_plant_0.png
+aom_glowroot_plant_1.png
+aom_glowroot_plant_2.png
+aom_glowroot_plant_3.png
+aom_glowroot_seeds.png
+aom_grass_0.png
+aom_grass_1.png
+aom_grass_2.png
+aom_grass_3.png
+aom_mushroom_brown.png
+aom_mushroom_red.png
+aom_mushroom_white.png
+aom_potato_0.png
+aom_potato_1.png
+aom_potato_2.png
+aom_potato_3.png
+aom_potato_4.png
+aom_potato_seeds.png
+aom_pumpkin_1_bottom.png
+aom_pumpkin_1_side.png
+aom_pumpkin_1_top.png
+aom_pumpkin_bottom.png
+aom_pumpkin_plant.png
+aom_pumpkin_plant_dead.png
+aom_pumpkin_seed.png
+aom_pumpkin_side.png
+aom_pumpkin_top.png
+aom_rush_grass_0.png
+aom_rush_grass_1.png
+aom_rush_grass_2.png
+aom_shrub_0.png
+aom_shrub_1.png
+aom_warpberry.png
+aom_warpberry_bush.png
+aom_warpberry_bush_fruit.png
+aom_warpberry_gold.png
+aom_warpberry_purple.png
+aom_warpberry_seeds.png
+aom_warpberry_stem.png
+
+aom_flora_warpberry_teleport_long.ogg
+aom_flora_warpberry_teleport_pre.ogg
+
+2node_3poly_foliage.b3d
+2node_4poly_foliage.b3d
+aom_flora_shrub_0.b3d
+aom_glowroot_mature.b3d
+===

@@ -41,26 +41,26 @@ Cooking using node timers and callbacks to determine when to change one item int
 
 ### `Burner nodes list`
 These permit or modify how cooker nodes function, providing heat for cooking etc.
-- `Fire Pit` (pmb_cooking:fire_pit)
+- `Fire Pit` (aom_cooking:fire_pit)
     - provides heat to cook food above it
-- `Fire` (pmb_fire:fire)
+- `Fire` (aom_fire:fire)
     - provides heat to cook food above it
-- `Furnace` (pmb_cooking:furnace)
+- `Furnace` (aom_cooking:furnace)
     - provides enough heat to melt ores in crucibles above it
-- `Lava` (pmb_liquids:lava_source)
+- `Lava` (aom_liquids:lava_source)
     - provides enough heat to melt ores in crucibles above it
 
 ### `Cooker nodes list`
 These are the cooker nodes included in the game as is. These convert one item into its cooked / processed version over time.
-- `Anvil` (pmb_cooking:anvil)
+- `Anvil` (aom_cooking:anvil)
     - turns ingots into sheets e.g. `iron ingot` --> `iron sheet`, needs no burner
-- `Clay Crucible` (pmb_cooking:clay_crucible)
+- `Clay Crucible` (aom_cooking:clay_crucible)
     - cooks ores into ingots when above melters / furnaces
-- `Oven` (pmb_cooking:oven)
+- `Oven` (aom_cooking:oven)
     - cooks food, has its own burner to add fuel to
-- `Cooking Pot` (pmb_cooking:pot)
+- `Cooking Pot` (aom_cooking:pot)
     - cooks ores into ingots above melters / furnaces, and boils food when placed above fire
-- `Cooking Spit` (pmb_cooking:spit)
+- `Cooking Spit` (aom_cooking:spit)
     - cooks meat when placed above fire
 
 ## Progression Cheatsheet

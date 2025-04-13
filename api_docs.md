@@ -20,7 +20,7 @@ local node_definition = {
 You can also register your own outputter nodes like buttons. Look at `aom_wire` for api details.
 
 ## Wield Events
-`on_select`, `on_deselect` and `on_step` for item, tool and node definitions are not included in Minetest by default. These are handled by `pmb_wield` and you don't have to depend on that mod directly in order for these to work. However, for mods it is definitely recommended to depend, since otherwise no one will know why wield events are not happening.
+`on_select`, `on_deselect` and `on_step` for item, tool and node definitions are not included in Minetest by default. These are handled by `aom_wield` and you don't have to depend on that mod directly in order for these to work. However, for mods it is definitely recommended to depend, since otherwise no one will know why wield events are not happening.
 
 
 # Node

@@ -1,16 +1,16 @@
 
 #    Technology Setting
 #    1 = stone, 2 = metal, 3 = medieval, 4 = early gunpowder
-pmb_technology_level (Technology Setting) int 4
+aom_technology_level (Technology Setting) int 4
 
 #    If false removes the crafting area from the inventory screen, removing crafting for players
-pmb_player_crafting (Disallow Player Crafting) bool true
+aom_player_crafting (Disallow Player Crafting) bool true
 
 #    Disabling prevents any node from being destroyed
-pmb_digging (Allow Digging) bool true
+aom_digging (Allow Digging) bool true
 
 #    Disabling prevents any node from being destroyed by hand
-pmb_hand_digging (Hand Digging) bool true
+aom_hand_digging (Hand Digging) bool true
 
 #    If true, tools will degrade and break with use
 aom_tool_durability (Tools Have Durability) bool false

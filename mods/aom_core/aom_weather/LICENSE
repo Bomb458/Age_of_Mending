@@ -1,0 +1,49 @@
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.
+
+Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL 
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, 
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER 
+IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR 
+PERFORMANCE OF THIS SOFTWARE.
+
+===
+Media Licenses
+===
+Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
+License: CC0 <http://creativecommons.org/publicdomain/zero/1.0/>
+Files:
+aom_weather_rain.png
+aom_weather_rain_heavy.png
+aom_weather_rain_medium.png
+aom_weather_snow_1.png
+aom_weather_snow_2.png
+aom_weather_snow_sheet_1.png
+aom_weather_snow_sheet_2.png
+aom_weather_snow_sheet_3.png
+
+aom_weather_rain_medium.ogg
+===
+Rain.wav by inchadney <https://freesound.org/people/inchadney/sounds/58835/>
+License: CC-BY 4.0 <https://creativecommons.org/licenses/by/4.0/>
+Modifications: 
+    - audio cropped to a smaller segment
+    - filter curve applied to highlight and reduce certain frequencies
+Files:
+aom_weather_rain_ambient.ogg
+===
+Thunder Clap OWB KY 441x16.wav by Dave Welsh <https://freesound.org/people/Dave%20Welsh/sounds/194364/>
+License: Creative Commons 0 <https://creativecommons.org/publicdomain/zero/1.0/>
+Modifications: 
+    - audio cropped to a smaller segment
+Files:
+aom_weather_thunder.ogg
+===
+sfx_thunder blast.wav by bajko <https://freesound.org/people/bajko/sounds/399656/>
+License: Creative Commons 0 <https://creativecommons.org/publicdomain/zero/1.0/>
+Modifications: 
+    - audio cropped to a smaller segment
+Files:
+aom_weather_thunder.0.ogg
+===
