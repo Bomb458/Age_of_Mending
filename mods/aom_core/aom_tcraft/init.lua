@@ -452,16 +452,36 @@ function aom_tcraft.try_to_craft_uid(player, uid, count)
     if not minetest.is_creative_enabled(player:get_player_name()) then
         for i = 0, inv:get_size("main") do
             local stack = inv:get_stack("main", i)
-            local name = stack:get_name()
+            local old_name = stack:get_name()
+            local name = ItemStack(old_name):get_name()
             if to_take[name] and to_take[name] > 0 then
                 local tmp_count = to_take[name]
                 to_take[name] = to_take[name] - stack:get_count()
                 stack:take_item(tmp_count)
+                -- fix any old stacks
+                if old_name ~= name then
+                    core.log("warning", "Old stack found: " .. old_name .. " --> " .. name)
+                    stack:set_name(name)
+                end
                 inv:set_stack("main", i, stack)
             elseif to_take[name] then
                 to_take[name] = nil
             end
         end
+    end
+
+    -- JUST IN CASE
+    local items_left = 0
+    for name, left_count in pairs(to_take) do
+        items_left = items_left + left_count
+    end
+    if items_left > 0 then
+        core.log(
+            "error", "Something went catastrophically wrong and we avoided (probably) "..
+            "a duplication glitch, but items were potentially deleted. Dump:"
+        )
+        core.log(dump(items_left) .. dump(recipe))
+        return
     end
 
     for i, stack in pairs(give_list) do
@@ -504,4 +524,24 @@ end)
 minetest.register_on_craft(function(itemstack, player, old_craft_grid, craft_inv)
     check_player(player)
     pl[player].changes_made = true
+end)
+
+-- fix all itemstacks in inventory on join
+core.register_on_joinplayer(function(player, last_login)
+    local inv = player:get_inventory()
+    local is_changes = false
+    local lists = inv:get_lists()
+    for lname, list in pairs(lists) do for i, stack in pairs(list) do
+        local old_name = stack:get_name()
+        local name = ItemStack(old_name):get_name()
+        if old_name ~= name then
+            stack:set_name(name)
+            core.log("warning", "Old stack found: " .. old_name .. " --> " .. name)
+            is_changes = true
+        end
+    end end
+
+    if is_changes then
+        inv:set_lists(lists)
+    end
 end)
