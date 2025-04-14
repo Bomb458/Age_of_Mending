@@ -185,13 +185,6 @@ if core.get_modpath("aom_bform") then
         }),
         -- add 9 patch bg
         aom_bform.element.background9.new(nil, "bform_bg.png^[multiply:#113^bform_bg_outline.png", nil, true, 28),
-        -- you can't use `label[]` in prepends, because minetest says no
-        aom_bform.element.custom.new(nil, "version_notice", {
-            "hypertext[0.4,5.2;6,1;test;<style color=#f67>",
-            "Age of Mending Alpha",
-            "</style>",
-            "]",
-        }),
     })
 end
 
