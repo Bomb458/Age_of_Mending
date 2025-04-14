@@ -232,7 +232,7 @@ function aom_wood.register_leaves(name, tiles, tiles_opaque)
   minetest.register_node('aom_wood:' .. node_name .. '_mesh_leaves', {
     description = S(name.." Mesh Leaves"),
     drawtype = "mesh",
-    mesh = "aom_meshleaves_3poly.obj",
+    mesh = "aom_meshleaves_3poly_bend.obj",
     use_texture_alpha = "clip",
     walkable = false,
     waving = 1,
