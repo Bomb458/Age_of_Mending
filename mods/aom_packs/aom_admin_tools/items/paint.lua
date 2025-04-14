@@ -69,22 +69,22 @@ minetest.register_tool("aom_admin_tools:paint", {
     wield_image = "aom_admin_tools_paint.png",
     wield_scale = {x=0.5, y=0.5, z=1},
     groups = { admin_tools = 1, not_in_creative_inventory = 1 },
-    range = 0,
+    range = 100,
     on_secondary_use = function(itemstack, player)
+        if not pl[player] then pl[player] = get_shell() end
+        pl[player].node = {name="air"}
+        send_message(player, "#6af", "selection set to ".. "air")
+        return itemstack
+    end,
+    on_place = function(itemstack, player, pointed_thing)
         minetest.sound_play(("aom_admin_tools_click"), {
             gain = 0.1,
             pitch = 0.8,
             object = player,
         })
         if not pl[player] then pl[player] = get_shell() end
-        local pt = get_pointed_thing(player, nil, true)
-        if pt then
-            pl[player].node = table.copy(minetest.get_node(pt.under))
-            send_message(player, "#f7f", "selection set to "..pl[player].node.name)
-            return itemstack
-        end
-        pl[player].node = {name="air"}
-        send_message(player, "#6af", "selection set to ".. "air")
+        pl[player].node = table.copy(minetest.get_node(pointed_thing.under))
+        send_message(player, "#f7f", "selection set to "..pl[player].node.name)
         return itemstack
     end,
     on_use = function (itemstack, player, pointed_thing)
