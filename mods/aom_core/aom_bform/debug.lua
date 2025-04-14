@@ -77,7 +77,7 @@ aom_bform.get_form("global_prepend"):add_children({
         "style_type[button;border=false]",
     }),
     -- add 9 patch bg
-    aom_bform.element.background9.new(nil, "bform_bg.png^[multiply:#113^bform_bg_outline.png", true, 28),
+    aom_bform.element.background9.new(nil, "bform_bg.png^[multiply:#113^bform_bg_outline.png", nil, true, 28),
     -- you can't use `label[]` in prepends, because minetest says no
     aom_bform.element.custom.new(nil, "version_notice", {
         "hypertext[0.4,5.2;6,1;test;<style color=#f67>",
@@ -129,7 +129,7 @@ aom_bform.get_form("my_form"):add_children({
 
 local cluster1 = (
     aom_bform.element.container.new({2,2}, {0,1}, "clust1"):add_children({
-        aom_bform.element.background9.new({1,1}, "bform_bg.png^[multiply:#445^bform_bg_outline.png^[opacity:100", false, 28):set_fill({0.4, 0.4}),
+        aom_bform.element.background9.new({1,1}, "bform_bg.png^[multiply:#445^bform_bg_outline.png^[opacity:100", nil, false, 28):set_fill({0.4, 0.4}),
         aom_bform.element.container.new({2,2}, {1,0}, "clust1r1"):add_children({
             aom_bform.element.image_button.new({1,1}, "white.png^[multiply:#478", "A"),
             aom_bform.element.image_button.new({1,1}, "white.png^[multiply:#478", "B"),
@@ -149,7 +149,7 @@ local yspace = 0.4
 local rowspace = 0.8
 local cluster2 = (
     aom_bform.element.container.new({2,2}, {1,0}, "clust2"):add_children({
-        aom_bform.element.background9.new({1,1}, "bform_bg.png^[multiply:#776^bform_bg_outline.png^[opacity:100", false, 28):set_fill({0.0, 0.0}),
+        aom_bform.element.background9.new({1,1}, "bform_bg.png^[multiply:#776^bform_bg_outline.png^[opacity:100", nil, false, 28):set_fill({0.0, 0.0}),
         aom_bform.element.container.new({2,2}, {0,1}, "clust2c1"):add_children({
             aom_bform.element.image_button.new({1,1}, "white.png^[multiply:#2e4", "A"),
             aom_bform.element.image_button.new({1,1}, "white.png^[multiply:#622", "B"),

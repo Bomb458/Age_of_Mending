@@ -164,18 +164,36 @@ end
 minetest.register_globalstep(on_globalstep)
 
 minetest.register_on_joinplayer(function(player, last_login)
-    -- fix tooltip backgrounds
-    player:set_formspec_prepend(table.concat({
-        "listcolors[#00000000;#00000000;#00000000;#111;#eee]",
-        "bgcolor[#00000000;neither]",
-        aom_inventory.get_9patch(0, 0, 0, 0, aom_inventory.get_bg9patch_texture("#112"), "true", "32"),
-        "style_type[button;bgimg=aom_inv_btn.png\\^\\[multiply:#777166;bgimg_middle=8;",
-        "bgimg_hovered=aom_inv_btn.png\\^\\[multiply:#777166;bgimg_pressed=aom_inv_btn_press.png\\^\\[multiply:#6b7c8c;",
-        "bgcolor_hovered=#eee;bgcolor_pressed=#fff]",
-        "style_type[button;border=false]",
-    }))
     player:set_inventory_formspec(aom_inventory.player.get_craft_menu(player, "normal"))
 end)
+
+if core.get_modpath("aom_bform") then
+    -- PREPEND
+    local col = "#a69a8e"
+    aom_bform.get_form("global_prepend"):add_children({
+        -- remove the ugly square box menu bg
+        aom_bform.element.custom.new(nil, "bgcolor", {
+            "bgcolor[#00000000;neither]",
+        }),
+        -- style the buttons in the menu
+        aom_bform.element.custom.new(nil, "buttonstyle", {
+            "style_type[button;bgimg=bform_btn.png\\^\\[multiply:"..col..";bgimg_middle=8;",
+            "bgimg_hovered=bform_btn.png\\^\\[multiply:"..col..";bgimg_pressed=bform_btn_press.png\\^\\[multiply:"..col..";",
+            "bgcolor_hovered=#eee;bgcolor_pressed=#fff]",
+            "listcolors[#00000000;#00000000;#00000000;#111;#eee]",
+            "style_type[button;border=false]",
+        }),
+        -- add 9 patch bg
+        aom_bform.element.background9.new(nil, "bform_bg.png^[multiply:#113^bform_bg_outline.png", nil, true, 28),
+        -- you can't use `label[]` in prepends, because minetest says no
+        aom_bform.element.custom.new(nil, "version_notice", {
+            "hypertext[0.4,5.2;6,1;test;<style color=#f67>",
+            "Age of Mending Alpha",
+            "</style>",
+            "]",
+        }),
+    })
+end
 
 
 aom_inventory.player.inventory_slot_groups = {}
