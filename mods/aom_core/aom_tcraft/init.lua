@@ -27,7 +27,7 @@ local function get_inv(player)
     local inv = player:get_inventory():get_list("main") or {}
     pl[player].item_quantity = {}
     for i, itemstack in pairs(inv) do
-        local name = itemstack:get_name()
+        local name = ItemStack(itemstack:get_name()):get_name()
         pl[player].item_quantity[name] = (pl[player].item_quantity[name] or 0) + itemstack:get_count()
     end
     inv = nil
@@ -114,12 +114,12 @@ end
 local function on_step(dtime)
     for _, player in ipairs(minetest.get_connected_players()) do
         check_player(player)
-        pl[player].timer = (pl[player].timer or 1) - dtime
-        if pl[player].timer <= 0 and (pl[player].changes_made or pl[player].timer < -5) then
-            pl[player].timer = pl[player].timer - (math.random() * 0.1 + 1)
+        pl[player].timer = (pl[player].timer or 0.2) - dtime
+        if (pl[player].timer <= 0 and pl[player].changes_made) or (pl[player].timer < -10) then
+            pl[player].timer = (math.random() * 0.1 + 1)
             -- minetest.chat_send_all("Iterating everything")
             get_inv(player)
-            iterate_craftable_list(player, 100)
+            -- iterate_craftable_list(player, 100)
             iterate_all_registered_crafts(player, true)
             pl[player].changes_made = false
         end
@@ -246,7 +246,7 @@ aom_tcraft.register_craft_process(function (def, item_name)
 end)
 
 -- iterates when recipes are registered, so that it can be looked up and iterated fast later
-local cur_uid = 1
+local cur_uid = 0
 ---@param _def table
 --[[
 Example
@@ -260,7 +260,6 @@ Example
     })
 ]]
 function aom_tcraft.register_craft(_def)
-    cur_uid = cur_uid + 1
     local def = table.copy(_def)
     local item_name = string.split(def.output, " ", true)[1] or "nil"
     -- _item_index tells you where in all_craft_recipes
@@ -273,10 +272,14 @@ function aom_tcraft.register_craft(_def)
         all_crafts_size = all_crafts_size + 1
     end
     -- set the uid so you can find it later
+    cur_uid = cur_uid + 1
     def.uid = cur_uid
 
-    if not def.tags then def.tags = {} end
-    do_all_craft_processes(def, item_name)
+    if not def.tags then
+        def.tags = {}
+        do_all_craft_processes(def, item_name)
+    end
+
     if #def.tags == 0 then def.tags = {"misc"} end
 
     if not def.method then
@@ -286,6 +289,7 @@ function aom_tcraft.register_craft(_def)
         def.method = {"normal"}
     end
 
+    -- add to method recipe list
     for i, methodname in ipairs(def.method) do
         if not all_recipes_by_method[methodname] then
             all_recipes_by_method[methodname] = {}
@@ -294,7 +298,7 @@ function aom_tcraft.register_craft(_def)
     end
 
     -- add them to the list of recipes per item index
-    all_craft_recipes[_item_index][#all_craft_recipes[_item_index]+1] = def
+    table.insert(all_craft_recipes[_item_index], def)
     recipe_index[def.uid] = def
 end
 
