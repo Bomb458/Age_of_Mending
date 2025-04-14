@@ -140,14 +140,14 @@ minetest.register_node("aom_transit:transit_core", {
     description = S("Transit Core"),
     _tt_color = 6,
     groups = { full_solid = 1, item_transit_core = 1, oddly_breakable_by_hand = 3, furniture = 1,
-        cracky = 3, solid = 1, suffocates = 2, aom_transit_core = 1 },
+        cracky = 3, solid = 1, suffocates = 2, aom_transit_core = 1, not_in_creative_inventory = 1, },
     tiles = {"aom_transit_core.png"},
     sounds = aom_sounds.default_stone(),
     light_source = 6,
     paramtype = "light",
     on_rightclick = me.on_rightclick,
 })
-if true then
+if false then
     local m = "aom_underworld:mythril"
     local o = "aom_stone:obsidian"
     minetest.register_craft({
