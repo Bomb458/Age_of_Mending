@@ -42,6 +42,5 @@ aom_wood_spruce_planks.png
 Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
 License: CC0 <http://creativecommons.org/publicdomain/zero/1.0/>
 Files:
-aom_meshleaves_2poly.b3d
-aom_meshleaves_3poly.b3d
+aom_meshleaves_3poly.obj
 ===
