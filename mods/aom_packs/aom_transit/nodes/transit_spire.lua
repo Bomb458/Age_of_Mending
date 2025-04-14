@@ -237,12 +237,17 @@ function aom_transit.transit_core.on_fields_button(elem, player, formname, field
         return
     end
 
+    local dist = vector.distance(player:get_pos(), start_pos)
+    if dist > 8 then
+        core.sound_play("aom_transit_warp_disallow", {
+            to_player = player:get_player_name(),
+            gain = 1,
+        })
+        return
+    end
+
     local target_pos = aom_transit.transit_core.is_spire_valid_at_hash(hash)
     if not target_pos then return end
-
-    -- local offset = player:get_pos() - pi.last_form_spire_location
-    -- pi.last_form_spire_location = nil
-    -- player:set_pos(pos + offset)
 
     aom_transit.transit_core.start_teleport_sequence(start_pos, target_pos)
 end
@@ -393,6 +398,7 @@ function aom_transit.transit_core.end_teleport_sequence(start_pos, target_pos)
                     blend_out = 1,
                 })
             end
+            core.close_formspec(object:get_player_name(), "aom_transit:spire_" .. object:get_player_name())
             has_passenger = true
             object:set_pos(target_pos + offset)
         end
