@@ -4,39 +4,44 @@ local S = core.get_translator(mod_name)
 
 aom_warning = {}
 
-local tmpstr = "\
-This game is in development. Breaking changes will happen, and will [n]\
-usually (but not guaranteed) be listed in the changelog which you can [n]\
-check on Minetest CDB or on the repo: [n]\
-[n] [n] [n]\
-If in doubt, assume that updating to the next version will corrupt all [n]\
-worlds irreversably.[n] [n]\
-"..
-core.colorize("#f35", "The entire design and structure of the game may change without notice.").." [n] [n]"
+local tmpstr = {
+    "This game is in development. Breaking changes will happen, and will",
+    "usually (but not guaranteed) be listed in the changelog:",
+    "",
+    "",
+    "",
+    "If in doubt, assume that updating to the next version will corrupt all",
+    "worlds irreversably.",
+    "",
+    core.colorize("#f35", "The entire design and structure of the game may change without notice."),
+}
 
 local labels = ""
 
-for i, substr in ipairs(string.split(tmpstr, "[n]")) do
+for i, substr in ipairs(tmpstr) do
     labels = labels.."label[7.5,"..(i * 0.3 + 4 - 0.3)..";"..substr.."]"
 end
 
 local formspec = table.concat({
     "formspec_version[6]",
-    "size[24.00,12.0]",
+    "size[24.0,12.0]",
     "no_prepend[]",
-    "bgcolor[#000000]",
+    "bgcolor[#00000000]",
+    -- "box[6,0;12,12;#06060aff]",
+    "image[6,0;12,12;bform_bg_opaque.png^[multiply:#000^(bform_bg_outline.png^[multiply:#555);28]",
     "style_type[image_button;bgimg=blank.png;bgimg_hovered=blank.png]",
     "style_type[image_button;border=false]",
     labels,
-    "box[7.5,5.4;8.0,0.6;#111111e0]",
     "style_type[field;border=false;textcolor=#4d8]",
-    "field[7.7,5.4;9,0.6;url;;https://codeberg.org/Age_of_Mending/Age_of_Mending/releases]",
+    "box[7.5,4.5;8.0,0.6;#111111e0]",
+    "field[7.7,4.5;9,0.6;url;;https://codeberg.org/Age_of_Mending/Age_of_Mending/releases]",
     "field_close_on_enter[url;false]",
     "set_focus[start;true]",
-    "style_type[label;font_size=*2]",
-    "label[9.4,3.8;"..core.colorize("#fe5", "ALPHA VERSION").."]",
 
-    "image_button[9.5,8;4,1;gm_windmills_button_start.png;","start","; Ok]",
+    "style_type[label;font_size=*2]",
+    "label[9.4,3.0;"..core.colorize("#fe5", "ALPHA VERSION").."]",
+
+    "image_button[9.5,7;4,1;gm_windmills_button_start.png;","start","; Ok]",
 })
 
 
@@ -49,9 +54,19 @@ local function show_warning(name)
     core.show_formspec(name, "aom_warning", formspec)
 end
 
+-- if this increments higher than the last version a player loaded, they get shown again
+local last_show_version = 0
+
 core.register_on_joinplayer(function(player, last_login)
     local disabled = core.get_modpath("aom_settings") and aom_settings.get_setting(nil, "menu_show_alpha_warning", true)
-    if (not last_login) and (not disabled) then
+    local is_show = (not last_login)
+    local meta = player:get_meta()
+    local last_player_version = tonumber(meta:get_string("aom_warning:version")) or 0
+    if last_player_version < last_show_version then
+        meta:set_string("aom_warning:version", last_show_version)
+        is_show = true
+    end
+    if (is_show) and (not disabled) then
         local name = player:get_player_name()
         show_warning(name)
         core.chat_send_player(name, "Welcome to Age of Mending! See licenses at " ..
