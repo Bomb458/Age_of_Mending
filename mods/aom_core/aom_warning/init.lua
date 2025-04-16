@@ -1,6 +1,6 @@
-local mod_name = minetest.get_current_modname()
-local mod_path = minetest.get_modpath(mod_name)
-local S = minetest.get_translator(mod_name)
+local mod_name = core.get_current_modname()
+local mod_path = core.get_modpath(mod_name)
+local S = core.get_translator(mod_name)
 
 aom_warning = {}
 
@@ -12,7 +12,7 @@ check on Minetest CDB or on the repo: [n]\
 If in doubt, assume that updating to the next version will corrupt all [n]\
 worlds irreversably.[n] [n]\
 "..
-minetest.colorize("#f35", "The entire design and structure of the game may change without notice.").." [n] [n]"
+core.colorize("#f35", "The entire design and structure of the game may change without notice.").." [n] [n]"
 
 local labels = ""
 
@@ -34,39 +34,39 @@ local formspec = table.concat({
     "field_close_on_enter[url;false]",
     "set_focus[start;true]",
     "style_type[label;font_size=*2]",
-    "label[9.4,3.8;"..minetest.colorize("#fe5", "ALPHA VERSION").."]",
+    "label[9.4,3.8;"..core.colorize("#fe5", "ALPHA VERSION").."]",
 
     "image_button[9.5,8;4,1;gm_windmills_button_start.png;","start","; Ok]",
 })
 
 
 
-if minetest.get_modpath("aom_settings") then
+if core.get_modpath("aom_settings") then
     aom_settings.register_setting("menu_show_alpha_warning", true, "Show alpha warning to new players")
 end
 
 local function show_warning(name)
-    minetest.show_formspec(name, "aom_warning", formspec)
+    core.show_formspec(name, "aom_warning", formspec)
 end
 
-minetest.register_on_joinplayer(function(player, last_login)
-    local disabled = minetest.get_modpath("aom_settings") and aom_settings.get_setting(nil, "menu_show_alpha_warning", true)
+core.register_on_joinplayer(function(player, last_login)
+    local disabled = core.get_modpath("aom_settings") and aom_settings.get_setting(nil, "menu_show_alpha_warning", true)
     if (not last_login) and (not disabled) then
         local name = player:get_player_name()
         show_warning(name)
-        minetest.chat_send_player(name, "Welcome to Age of Mending! See licenses at " ..
+        core.chat_send_player(name, "Welcome to Age of Mending! See licenses at " ..
         "https://codeberg.org/Age_of_Mending/Age_of_Mending")
-        minetest.chat_send_player(name, "You may also see this warning again by sending the command "..minetest.colorize("#fea", "/alphawarning"))
+        core.chat_send_player(name, "You may also see this warning again by sending the command "..core.colorize("#fea", "/alphawarning"))
     end
 end)
 
 aom_util.formspec_actions.register_on_form_fields("aom_warning", function(player, formname, fields)
     if fields.start then
-        minetest.close_formspec(player:get_player_name(), formname)
+        core.close_formspec(player:get_player_name(), formname)
     end
 end)
 
-minetest.register_chatcommand("alphawarning", {
+core.register_chatcommand("alphawarning", {
     params = "",
     description = S("Opens the alpha warning you get when you join the first time."),
     privs = {},
