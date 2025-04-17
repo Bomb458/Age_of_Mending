@@ -3,9 +3,7 @@
 
 A game about worldbuilding, homeliness, exploration and more.
 
-![](https://codeberg.org/Age_of_Mending/Age_of_Mending/raw/branch/master/mods/pmb_core/pmb_warning/textures/pmb_warning.png)
-
-# WARNING
+# Warning
 This game is **in development**. Expect **sporadic**, game-breaking, **world corrupting** updates to happen **indiscriminately and at random**. Assume that updating to the next version will **corrupt all worlds irreversably**. The entire design and structure of the game may change without notice.
 You have been warned.
 
@@ -149,12 +147,23 @@ Do not reward the player extrinsically; it should be that the playing of the gam
 
 # Contributors
 ### Sumi / [Sumianvoice](https://codeberg.org/SumianVoice)
-- project direction, gameplay, systems/APIs, world generation, structures, textures, models, design, worldbuilding/story/lore, sound design, sound production
-Made almost every single gameplay feature, system, node, item, tool, biome, sound, and texture. Designed the world, the gameplay and the aesthetic. Made most of the present APIs except for a few licensed externally.
+- project direction
+- game design
+- systems/APIs
+- world generation
+- structures
+- art design and direction
+- textures, models, animation
+- worldbuilding / lore design
+- sound design, sound production, music
+
+Made almost every gameplay feature, system, node, item, tool, biome, sound, and texture. Designed the world, the gameplay and the aesthetic. Made most of the present APIs except for a few licensed externally and a few from other earlier contributors.
 
 ### [opfromthestart](https://codeberg.org/opfromthestart)
-- systems/APIs, early groundwork
-Made the first version of the mob API, coded the first mob, introduced tools, early creative mode, and got the project actually moving when it first started.
+- systems/APIs
+- early groundwork
+
+Made the first version of the mob API, implemented A\* for pathfinding, coded the first mob, introduced tools, early creative mode, and got the project actually moving when it first started.
 
 ### [cora](https://codeberg.org/cora)
 Added the first weather system.
