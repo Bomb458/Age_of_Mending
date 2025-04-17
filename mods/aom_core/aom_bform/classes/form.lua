@@ -33,9 +33,9 @@ end
 
 ---@return string, string
 function class:get_hash_elem(player)
-    if not self.pl[player] then self.pl[player] = {} end
+    local pi = self:check_player(player)
     local hash = string.sub(minetest.sha1(tostring({}) .. tostring(math.random())), 1, 16)
-    self.pl[player].last_hash = hash
+    pi.last_hash = hash
     local fs = {}
     table.insert(fs, "field[99,99;0,0;"..hash..";hash;hash]")
     table.insert(fs, "field_close_on_enter["..hash..";false]")
@@ -63,15 +63,24 @@ function class:get_form(player, forceupdate)
     return formspec
 end
 
+---@return table
+function class:check_player(player)
+    local pi = self.pl[player]
+    if not pi then pi = {}; self.pl[player] = pi end
+    return pi
+end
+
 ---@return bform
 function class:show_form(player, forceupdate)
     minetest.show_formspec(player:get_player_name(), self.formname, self:get_form(player, forceupdate))
-    self.pl[player].is_active = true
+    local pi = self:check_player(player)
+    pi.is_active = true
     return self
 end
 
 function class:on_form_closed(player)
-    self.pl[player].is_active = false
+    local pi = self:check_player(player)
+    pi.is_active = false
 end
 
 function class:on_changed(sources)
@@ -84,10 +93,10 @@ end
 
 ---@return boolean
 function class:is_auth(player, fields)
-    if self.pl[player] == nil then return false end
-    if self.pl[player].last_hash == nil then return false end
-    local hash = self.pl[player].last_hash
-    return (fields[hash] ~= nil)
+    if not core.is_player(player) then return false end
+    local pi = self:check_player(player)
+    if pi.last_hash == nil then return false end
+    return (fields[pi.last_hash] ~= nil)
 end
 
 ---@param self bform
