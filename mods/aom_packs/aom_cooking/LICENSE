@@ -12,7 +12,7 @@ PERFORMANCE OF THIS SOFTWARE.
 Media Licenses
 ===
 Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
-License: CC-BY-4.0. <https://creativecommons.org/licenses/by/4.0/>
+License: CC-BY-4.0. <https://creativecommons.org/licenses/by/4.0/legalcode.txt>
 Files:
 aom_anvil.png
 aom_cooking_oven_front.png
@@ -42,7 +42,7 @@ aom_fire_pit_active.b3d
 aom_furnace.b3d
 ===
 Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
-License: CC0 <http://creativecommons.org/publicdomain/zero/1.0/>
+License: Creative Commons 0 <https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt>
 Files:
 aom_anvil_craft.ogg
 aom_burner_add_fuel.ogg

@@ -31,7 +31,7 @@ Media contained within is under CC-BY-4.0. https://creativecommons.org/licenses/
 Media Licenses
 ===
 Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
-License: CC-BY-4.0. <https://creativecommons.org/licenses/by/4.0/>
+License: CC-BY-4.0. <https://creativecommons.org/licenses/by/4.0/legalcode.txt>
 Files:
 aom_elemental_core_magma.png
 aom_elemental_core_stone.png
@@ -41,7 +41,7 @@ aom_elemental_stone.png
 aom_elemental.b3d
 ===
 Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.minetest.net/packages/Sumianvoice>
-License: CC0 <http://creativecommons.org/publicdomain/zero/1.0/>
+License: Creative Commons 0 <https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt>
 Files:
 aom_elementals_charge.ogg
 aom_elementals_charge_start.ogg
