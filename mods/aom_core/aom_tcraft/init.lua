@@ -449,7 +449,8 @@ function aom_tcraft.try_to_craft_uid(player, uid, count)
 
     -- we can be sure the player can craft this now, so we just need to subtract the items and add the crafted ones
     local inv = player:get_inventory()
-    if not minetest.is_creative_enabled(player:get_player_name()) then
+    local is_creative = minetest.is_creative_enabled(player:get_player_name())
+    if not is_creative then
         for i = 0, inv:get_size("main") do
             local stack = inv:get_stack("main", i)
             local old_name = stack:get_name()
@@ -472,8 +473,10 @@ function aom_tcraft.try_to_craft_uid(player, uid, count)
 
     -- JUST IN CASE
     local items_left = 0
-    for name, left_count in pairs(to_take) do
-        items_left = items_left + left_count
+    if not is_creative then
+        for name, left_count in pairs(to_take) do
+            items_left = items_left + left_count
+        end
     end
     if items_left > 0 then
         core.log(
