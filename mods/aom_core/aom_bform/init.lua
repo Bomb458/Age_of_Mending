@@ -59,6 +59,7 @@ dofile(mod_path .. "/classes/background9.lua")
 dofile(mod_path .. "/classes/spacer.lua")
 -- dofile(mod_path .. "/classes/scroll_container.lua")
 dofile(mod_path .. "/classes/custom.lua")
+dofile(mod_path .. "/classes/textarea.lua")
 dofile(mod_path .. "/classes/prepend.lua")
 
 dofile(mod_path .. "/builtin.lua")
