@@ -69,7 +69,7 @@ local function show_warning(name)
 end
 
 -- if this increments higher than the last version a player loaded, they get shown again
-local last_show_version = 3
+local last_show_version = 0
 
 core.register_on_joinplayer(function(player, last_login)
     local disabled = core.get_modpath("aom_settings") and not aom_settings.get_setting(nil, "menu_show_alpha_warning", true)
@@ -80,7 +80,7 @@ core.register_on_joinplayer(function(player, last_login)
         meta:set_string("aom_warning:version", last_show_version)
         is_show = true
     end
-    if true or (is_show) and (not disabled) then
+    if (is_show) and (not disabled) then
         local name = player:get_player_name()
         show_warning(name)
         core.chat_send_player(name, S("Welcome to Age of Mending! See licenses at https://codeberg.org/Age_of_Mending/Age_of_Mending"))
