@@ -40,13 +40,11 @@ The below may or may not be up to date.
 - `background[<X>,<Y>;<W>,<H>;<texture name>;<auto_clip>]`
 - `background9[<X>,<Y>;<W>,<H>;<texture name>;<auto_clip>;<middle>]`
 - `box[<X>,<Y>;<W>,<H>;<color>]`
-- `label[<X>,<Y>;<label>]`
 - `vertlabel[<X>,<Y>;<label>]`
 
 ## Low priority
 
 - `pwdfield[<X>,<Y>;<W>,<H>;<name>;<label>]`
-- `textarea[<X>,<Y>;<W>,<H>;<name>;<label>;<default>]`
 - `table[<X>,<Y>;<W>,<H>;<name>;<cell 1>,<cell 2>,...,<cell n>;<selected idx>]`
 - `textlist[<X>,<Y>;<W>,<H>;<name>;<listelem 1>,<listelem 2>,...,<listelem n>;<selected idx>;<transparent>]` --> use child nodes, add class for `listelem`
 - `tabheader[<X>,<Y>;<W>,<H>;<name>;<caption 1>,<caption 2>,...,<caption n>;<current_tab>;<transparent>;<draw_border>]`
