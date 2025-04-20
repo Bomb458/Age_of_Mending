@@ -7,14 +7,14 @@ local has_aom_settings = (minetest.get_modpath("aom_settings") ~= nil)
 if not has_aom_settings then return end
 
 aom_igm.register_page_process("main_buttons", function(fs, player, pagename, data)
-    data.y = (data.y or -1) + 1
+    data.y = data.y or 0
     -- main buttons
     table.insert(fs, "button[-2.2,"..data.y..";4.4,1;player_settings;"..S("settings").."]")
     data.y = data.y + 1
     if minetest.check_player_privs(player, "server") then
         table.insert(fs, "button[-2.2,"..data.y..";4.4,1;server;"..S("server settings").."]")
+        data.y = data.y + 1
     end
-    data.y = data.y + 1
 end)
 
 aom_igm.register_page_action("main", function(player, pagename, fields)
