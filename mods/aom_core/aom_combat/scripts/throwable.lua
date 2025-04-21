@@ -50,18 +50,18 @@ end
 function aom_combat.throwable.on_wield_throwable(player, entname, itemstack, flags)
     if not flags then flags = {} end
 
-    local cl = player_info.get(player)
-    if not cl then return itemstack, false end
+    local ctrl = aom_playerapi.controls.get_player_control(player)
+    if not ctrl then return itemstack, false end
     local just_thrown = false
 
     local meta = itemstack:get_meta()
     local mode = meta:get_string("_mode") or ""
 
-    if cl.just_pressed.place and mode == "" then
+    if ctrl.just_pressed.place and mode == "" then
         itemstack = aom_combat.cooldown.windup_start(itemstack, player)
     end
 
-    if cl and cl.just_released.place then
+    if ctrl and ctrl.just_released.place then
         if (mode == "complete") or (flags.allow_partial_throw and mode == "windup") then
 
             local wear = itemstack:get_wear()
@@ -78,7 +78,7 @@ function aom_combat.throwable.on_wield_throwable(player, entname, itemstack, fla
             })
             itemstack = aom_combat.cooldown.cooldown_start(itemstack, player)
         end
-    elseif cl and not cl.ctrl.place then
+    elseif ctrl and not ctrl.pressed.place then
         -- itemstack = aom_combat.cooldown.cooldown_start(itemstack, player)
     end
     return itemstack, just_thrown

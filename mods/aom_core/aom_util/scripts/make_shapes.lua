@@ -77,8 +77,8 @@ function aom_util.register_slab(node_name, flags)
         fixed = slab_box
     }
     def.on_place = function(itemstack, placer, pointed_thing)
-        local pi = player_info.get(placer)
-        if pi and not (pi.ctrl.sneak and pi.ctrl.aux1) then
+        local ctrl = core.is_player(placer) and placer:get_player_control()
+        if ctrl and not (ctrl.sneak and ctrl.aux1) then
             return aom_util.rotate_and_place_stair(itemstack, placer, pointed_thing, {no_yaw=true})
         else
             return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_facedir=true})
@@ -159,8 +159,8 @@ function aom_util.register_stair(node_name, flags)
         fixed = stair_box
     }
     def.on_place = function(itemstack, placer, pointed_thing)
-        local pi = player_info.get(placer)
-        if pi and not (pi.ctrl.sneak and pi.ctrl.aux1) then
+        local ctrl = core.is_player(placer) and placer:get_player_control()
+        if ctrl and not (ctrl.sneak and ctrl.aux1) then
             return aom_util.rotate_and_place_stair(itemstack, placer, pointed_thing, {no_yaw=false})
         else
             return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_facedir=nil,})
@@ -228,8 +228,8 @@ function aom_util.register_beam(node_name, flags)
         fixed = beam_box
     }
     def.on_place = function(itemstack, placer, pointed_thing)
-        local pi = player_info.get(placer)
-        if pi and not (pi.ctrl.sneak and pi.ctrl.aux1) then
+        local ctrl = core.is_player(placer) and placer:get_player_control()
+        if ctrl and not (ctrl.sneak and ctrl.aux1) then
             return aom_util.rotate_and_place_stair(itemstack, placer, pointed_thing, {no_yaw=false})
         else
             return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_facedir=nil,})
@@ -347,8 +347,8 @@ function aom_util.register_quarter(node_name, flags)
     }
     def.use_texture_alpha = "clip"
     def.on_place = function(itemstack, placer, pointed_thing)
-        local pi = player_info.get(placer)
-        if pi and not (pi.ctrl.sneak and pi.ctrl.aux1) then
+        local ctrl = core.is_player(placer) and placer:get_player_control()
+        if ctrl and not (ctrl.sneak and ctrl.aux1) then
             return aom_util.rotate_and_place_quarter(itemstack, placer, pointed_thing, {no_yaw=false})
         else
             return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_facedir=nil,})

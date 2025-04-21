@@ -106,8 +106,8 @@ minetest.register_tool("aom_muskets:rifle", {
     },
 })
 local on_fire = function(itemstack, player)
-    local ct = player_info.get(player)
-    if ct and not ct.ctrl.sneak then
+    local ctrl = player:get_player_control()
+    if ctrl and not ctrl.sneak then
         return use_musket(itemstack, player)
     end
 end

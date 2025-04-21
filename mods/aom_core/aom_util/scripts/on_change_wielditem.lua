@@ -15,6 +15,7 @@ function aom_util.register_on_wield(param)
 end
 
 
+local has_aom_playerapi = core.get_modpath("aom_playerapi") ~= nil
 local wield_use_delay_pl = {}
 function aom_util.register_wield_use_delay(item_name, def)
     aom_util.register_on_wield({
@@ -28,26 +29,26 @@ function aom_util.register_wield_use_delay(item_name, def)
             return wieldstack
         end,
         on_step = function(player, dtime, wieldstack)
-            local ct = player_info and player_info.get(player)
-            if not ct then error("need player_info mod") return nil end
+            local ctrl = has_aom_playerapi and aom_playerapi.controls.get_player_control(player)
+            if not ctrl then core.log("need aom_playerapi mod for aom_util.register_wield_use_delay") return nil end
             local changes_made = false
 
-            if ct.ctrl.place then
+            if ctrl.pressed.place then
                 local ret = aom_util.try_rightclick(wieldstack, player, nil, true)
                 if ret then
                     return ret
                 end
             end
 
-            if ct.just_pressed.place then
+            if ctrl.just_pressed.place then
                 wield_use_delay_pl[player] = {}
                 wield_use_delay_pl[player].last_t = 99
                 wield_use_delay_pl[player].total_time = 0
-            elseif ct.just_released.place then
+            elseif ctrl.just_released.place then
                 wieldstack:get_meta():set_string("a", "")
                 changes_made = true
             end
-            if ct.ctrl.place and wield_use_delay_pl[player] then
+            if ctrl.pressed.place and wield_use_delay_pl[player] then
                 wield_use_delay_pl[player].total_time = (wield_use_delay_pl[player].total_time or 0) + dtime
                 local t = math.ceil(wield_use_delay_pl[player].total_time * 4 * (def.sound_per_sec or 4))
                 local last_t = (wield_use_delay_pl[player] and wield_use_delay_pl[player].last_t) or 0

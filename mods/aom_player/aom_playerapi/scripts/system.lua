@@ -2,9 +2,12 @@
 aom_playerapi.has_aom_settings = (core.get_modpath("aom_settings") ~= nil)
 aom_playerapi.has_aom_statusfx = (core.get_modpath("aom_statusfx") ~= nil)
 
+aom_playerapi._pl = {} -- player data (non-persistent)
+
 function aom_playerapi.check_player(player)
-    if not aom_playerapi.pl[player] then aom_playerapi.pl[player] = {} end
-    return aom_playerapi.pl[player]
+    local pi = aom_playerapi._pl[player]
+    if not pi then pi = {}; aom_playerapi._pl[player] = pi end
+    return pi
 end
 
 local registered_player_steps = {}

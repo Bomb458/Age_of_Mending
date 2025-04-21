@@ -43,10 +43,16 @@ function aom_muskets.reload_musket(itemstack, dtime, player)
     local reloader = aom_muskets.reloader[itemstack:get_name()]
     local wear_take = math.round((65536 / reloader.time) * dtime)
     local wear = itemstack:get_wear()
-    local ct = player_info.get(player)
+    local ctrl = player:get_player_control()
     local boost = 1
-    if ct and ct.ctrl.sneak then boost = reloader.sneak_boost end
-    if ct and ct.is_sprinting then boost = boost * reloader.sprint_boost end
+    local is_sprinting = false
+    if core.get_modpath("player_sprint") then
+        is_sprinting = player_sprint.is_sprinting(player)
+    else
+        is_sprinting = ctrl.aux1
+    end
+    if ctrl and ctrl.sneak then boost = reloader.sneak_boost end
+    if ctrl and (is_sprinting) then boost = boost * reloader.sprint_boost end
     local setting = world_storage.wget("aom_muskets:reload_speed") or 1
     wear = math.max(wear - (wear_take*boost*setting), 0)
     if wear <= 0 then
@@ -85,8 +91,8 @@ function aom_muskets.reload_muskets_in_inventory(player, dtime)
 end
 
 function aom_muskets.on_step_quick_reload(player, dtime, itemstack, params)
-    local ct = player_info.get(player)
-    if ct and ct.just_pressed.place then
+    local ctrl = aom_playerapi.controls.get_player_control(player)
+    if ctrl and ctrl.just_pressed.place then
         local w = itemstack:get_wear()
         if w > 65536 * (1-(params.max / 14)) and w < 65536 * (1-(params.min / 14)) then
             itemstack:set_wear(65536 * 0.1)

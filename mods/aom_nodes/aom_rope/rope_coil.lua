@@ -119,8 +119,8 @@ minetest.register_craftitem("aom_rope:rope_coil", {
         if not user:is_player() then return itemstack end
         local dir = user:get_look_dir()
         local pos = user:get_pos()
-        local ct = player_info and player_info.get(user)
-        if ct and ct.ctrl.sneak then return itemstack end
+        local ctrl = core.is_player(user) and user:get_player_control()
+        if ctrl and ctrl.sneak then return itemstack end
         itemstack:take_item()
         aom_rope.coil.throw(pos, dir)
         return itemstack

@@ -88,8 +88,8 @@ function aom_rope.rope_place(itemstack, placer, pointed_thing)
 end
 
 function aom_rope.on_use(itemstack, user, pointed_thing)
-    local ct = player_info.get(user)
-    if ct and ct.ctrl.aux1 and ct.ctrl.sneak then
+    local ctrl = core.is_player(user) and user:get_player_control()
+    if ctrl and ctrl.aux1 and ctrl.sneak then
         if itemstack:get_count() >= 8 then
             local inv = user:get_inventory()
             itemstack:take_item(8)

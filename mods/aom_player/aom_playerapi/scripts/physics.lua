@@ -105,13 +105,14 @@ function aom_playerapi.physics.on_step(player, dtime)
 end
 
 local playerindex = 1
-function aom_playerapi.physics.iterate_players_on_step(conplayers, num, dtime)
+function aom_playerapi.physics.iterate_players_raycast(conplayers, num, dtime)
     local max = #conplayers
+    if max == 0 then return end
     num = math.min(num, max)
     for i = 1, num do
+        if playerindex > max then playerindex = 1 end
         aom_playerapi.physics.on_step_raycast(conplayers[playerindex], dtime)
         playerindex = playerindex + 1
-        if playerindex > max then playerindex = 1 end
     end
 end
 
@@ -119,7 +120,7 @@ core.register_globalstep(function(dtime)
     -- local clo = os.clock()
     local conplayers = core.get_connected_players()
     local num = aom_playerapi.get_setting(nil, "performance_player_raycast_max", 10)
-    aom_playerapi.physics.iterate_players_on_step(conplayers, num, dtime)
+    aom_playerapi.physics.iterate_players_raycast(conplayers, num, dtime)
     for i, player in ipairs(conplayers) do
         aom_playerapi.physics.on_step(player, dtime)
     end
