@@ -39,16 +39,15 @@ function aom_climate.wind.do_sound_player(player, dtime)
     if setting <= 0 then
         if pi.id_main then
             minetest.sound_fade(pi.id_main, fade_factor, 0) -- delete
+            pi.id_main = nil
         end
         return
     end
 
     local start = math.random() * 2
 
-    -- minetest.log(pi.sound_time * (pi.pitch_main or 1) .. "  :  " .. sound_total_time)
-
     if pi.sound_time * (pi.pitch_main or 1) > sound_total_time then
-        minetest.sound_fade(pi.id_main, fade_factor, 0) -- delete
+        if pi.id_main then core.sound_fade(pi.id_main, fade_factor, 0) end -- delete
         pi.id_main = nil
         start = 0
     end
@@ -58,7 +57,7 @@ function aom_climate.wind.do_sound_player(player, dtime)
         pi.sound_time = start
     end
 
-    if math.abs((pi.pitch_main or pitch) - pitch) > 0.02 then
+    if pi.id_main and math.abs((pi.pitch_main or pitch) - pitch) > 0.02 then
         minetest.sound_fade(pi.id_main, fade_factor, 0) -- delete
         pi.id_main = aom_climate.wind.play_wind_sound(pitch, start)
         pi.sound_time = start
