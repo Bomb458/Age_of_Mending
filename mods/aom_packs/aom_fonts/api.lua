@@ -107,6 +107,14 @@ aom_fonts.register_font("F3x5", {
     zero_padding = 2,
     get_character_filename = nil, -- optional function to calc filename `get_character_filename(char)`
 })
+aom_fonts.register_font("F_VK_4x5", {
+    characterset = "ABCDEFGHIJKLMNOPQRSTUVWXYZ.,?!",
+    case = "uppercase",
+    texture_prefix = "F_VK_4x5_",
+    char_size = vector.new(4,5,0),
+    zero_padding = 2,
+    get_character_filename = nil,
+})
 
 minetest.register_node("aom_fonts:owo_node", {
     description = "Uwo it's winking at you",
