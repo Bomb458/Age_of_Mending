@@ -44,7 +44,9 @@ minetest.register_node("aom_lights:torch", {
         -- then set the stack back to the original node
         if newstack then
             newstack:set_name(itemstack:get_name())
-            aom_lights.fix_wall_floor_placement(retpos, nil, false)
+            if retpos then
+                aom_lights.fix_wall_floor_placement(retpos, nil, false)
+            end
             return newstack, retpos
         else
             return itemstack
