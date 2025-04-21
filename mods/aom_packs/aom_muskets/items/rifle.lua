@@ -181,8 +181,8 @@ aom_util.register_on_wield({
         player_model.unset_anim(player, "aom_muskets_aim")
     end,
     on_step = function(player, dtime, itemstack)
-        local ct = player_info.get(player)
-        if ct and ct.ctrl.sneak and ct.ctrl.place then
+        local ctrl = aom_playerapi.controls.get_player_control(player)
+        if ctrl and ctrl.pressed.sneak and ctrl.pressed.place then
             aom_util.set_fov(player, {
                 tag = "aom_muskets:rifle_zoom",
                 fov = 0.4,
@@ -191,7 +191,7 @@ aom_util.register_on_wield({
         elseif aom_util.has_fov(player, "aom_muskets:rifle_zoom") ~= nil then
             aom_util.unset_fov(player, "aom_muskets:rifle_zoom")
         end
-        if ct and ct.just_released.place and ct.ctrl.sneak then
+        if ctrl and ctrl.just_released.place and ctrl.pressed.sneak then
             player:set_wielded_item(use_musket(player:get_wielded_item(), player))
         end
     end,

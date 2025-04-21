@@ -4,8 +4,9 @@ local mod_path = minetest.get_modpath(mod_name)
 
 aom_muskets = {}
 
-if not world_storage.wget("aom_muskets:reload_speed") then
-    world_storage.wset("aom_muskets:reload_speed", 1) end
+if core.get_modpath("aom_settings") then
+    aom_settings.register_setting("gameplay_musket_reload_speed", 1, "Musket Reload Speed", "server")
+end
 
 dofile(mod_path .. DIR_DELIM .. "reloader.lua")
 dofile(mod_path .. DIR_DELIM .. "system.lua")

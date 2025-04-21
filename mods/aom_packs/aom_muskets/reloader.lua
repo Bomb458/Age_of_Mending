@@ -53,7 +53,7 @@ function aom_muskets.reload_musket(itemstack, dtime, player)
     end
     if ctrl and ctrl.sneak then boost = reloader.sneak_boost end
     if ctrl and (is_sprinting) then boost = boost * reloader.sprint_boost end
-    local setting = world_storage.wget("aom_muskets:reload_speed") or 1
+    local setting = aom_settings.get_setting(player, "gameplay_musket_reload_speed", 1)
     wear = math.max(wear - (wear_take*boost*setting), 0)
     if wear <= 0 then
         if reloader.loaded ~= nil then
