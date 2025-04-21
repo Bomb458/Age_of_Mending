@@ -42,6 +42,7 @@ minetest.register_entity("gm_windmills:windmill_head_ENTITY", {
         collisionbox = {
             -csize, -csize/4, -csize, csize, csize/4, csize,
         },
+        static_save = false,
     },
     _name = "gm_windmills:windmill_head_ENTITY",
     on_step = function(self, dtime)

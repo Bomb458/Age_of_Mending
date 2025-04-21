@@ -202,9 +202,9 @@ local function drill_forward(self)
     end
 end
 
--- /spawnentity gm_windmills:rockethead_ENTITY
+-- /spawnentity gm_windmills:rocket_ENTITY
 local csize = 1.0
-minetest.register_entity("gm_windmills:rockethead_ENTITY", {
+minetest.register_entity("gm_windmills:rocket_ENTITY", {
     initial_properties = {
         visual = "mesh",
         mesh = "gm_windmills_rocket.b3d",
@@ -220,6 +220,7 @@ minetest.register_entity("gm_windmills:rockethead_ENTITY", {
         collisionbox = {
             -csize, -csize, -csize, csize, csize, csize,
         },
+        static_save = false,
     },
     _get_target = function(self)
         local closestobj

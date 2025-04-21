@@ -382,7 +382,7 @@ local on_globalstep = function(dtime)
         -- spawn a wave
         if gm_windmills.gamestate == "active"
         and game_time > next_spawn
-        and aom_entity_api.has_mobs_in_radius(gm_windmills.game_origin, 100, {"gm_windmills:rockethead_ENTITY"}, 0, 2 * num_players) then
+        and aom_entity_api.has_mobs_in_radius(gm_windmills.game_origin, 100, {"gm_windmills:rocket_ENTITY"}, 0, 2 * num_players) then
             next_spawn = game_time + 10
             local dir = vector.normalize(vector.new(
                 math.random() - 0.5,
@@ -408,7 +408,7 @@ local on_globalstep = function(dtime)
                     (math.random()*2-0.5) * 10,
                     (math.random()*2-0.5) * 10
                 )
-                local obj = minetest.add_entity(p, "gm_windmills:rockethead_ENTITY")
+                local obj = minetest.add_entity(p, "gm_windmills:rocket_ENTITY")
             end
         end
 
