@@ -172,6 +172,7 @@ local lantern_ENTITY = {
         pointable = false,
         is_visible = false,
         -- backface_culling = false,
+        static_save = false,
     },
     get_staticdata = aom_lantern.entity.get_staticdata,
     on_activate = aom_lantern.entity.on_activate,

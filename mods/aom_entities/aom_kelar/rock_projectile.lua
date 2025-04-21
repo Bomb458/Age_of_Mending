@@ -21,6 +21,7 @@ minetest.register_entity("aom_kelar:rock_ENTITY", {
         collisionbox = {
             -csize, -csize, -csize, csize, csize, csize,
         },
+        static_save = false,
     },
     on_step = function(self, dtime)
         if self._age > 10 then

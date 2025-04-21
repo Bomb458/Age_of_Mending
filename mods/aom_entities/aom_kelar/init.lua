@@ -44,6 +44,7 @@ local kelar = {
         collide_with_objects = false,
         pointable = true,
         damage_texture_modifier = "^[colorize:#ff9999:50",
+        static_save = false,
     },
     _name = "aom_kelar:kelar",
 

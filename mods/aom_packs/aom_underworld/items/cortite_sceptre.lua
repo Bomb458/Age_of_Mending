@@ -107,6 +107,7 @@ minetest.register_entity("aom_underworld:cortite_orb", {
         use_texture_alpha = false,
         pointable = false,
         glow = 14,
+        static_save = false,
     },
     _last_pos = false,
     _parent = nil,

@@ -35,6 +35,7 @@ minetest.register_entity("aom_elementals:stone", {
         damage_texture_modifier = "^[colorize:#ff9999:50",
         -- automatic_face_movement_dir = 90.0,
         -- automatic_face_movement_max_rotation_per_sec = 360,
+        static_save = false,
     },
     _name = "aom_elementals:stone",
 

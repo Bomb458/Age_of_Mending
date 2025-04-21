@@ -64,6 +64,7 @@ local wolf = {
         selectionbox = {-0.3, -0.5, -0.3, 0.3, 0.5, 0.3},
         pointable = true,
         damage_texture_modifier = "^[colorize:#ff9999:50",
+        static_save = false,
     },
     _name = "aom_animals:wolf",
 

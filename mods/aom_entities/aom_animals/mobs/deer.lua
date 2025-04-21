@@ -31,6 +31,7 @@ local deer = {
         selectionbox = {-0.4, -0.5, -0.4, 1.5, 1, 0.4},
         pointable = true,
         damage_texture_modifier = "^[colorize:#ff9999:50",
+        static_save = false,
     },
     _name = "aom_animals:deer",
 

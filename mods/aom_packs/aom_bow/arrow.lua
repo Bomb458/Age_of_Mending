@@ -19,6 +19,7 @@ minetest.register_entity("aom_bow:arrow_ENTITY", {
         collisionbox = {
             -csize, -csize/4, -csize, csize, csize/4, csize,
         },
+        static_save = false,
     },
     on_step = function(self, dtime)
         self._age = self._age + dtime

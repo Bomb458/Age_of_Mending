@@ -85,6 +85,7 @@ local entity = {
         use_texture_alpha = true,
         pointable = false,
         glow = 14,
+        static_save = false,
     },
     _parent = false,
     _timer = 1,

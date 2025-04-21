@@ -63,6 +63,7 @@ aom_goblins.goblin_default = {
         collide_with_objects = false,
         pointable = true,
         damage_texture_modifier = "^[colorize:#ff9999:50",
+        static_save = false,
     },
     _name = "aom_goblins:goblin",
 

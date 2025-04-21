@@ -49,6 +49,7 @@ minetest.register_entity("aom_muskets:musket_shot_ENTITY", {
         collisionbox = {-0.2, -0.2, -0.2, 0.2, 0.2, 0.2,},
         use_texture_alpha = true,
         pointable = false,
+        static_save = false,
     },
     _timer = 0,
     _last_pos = false,

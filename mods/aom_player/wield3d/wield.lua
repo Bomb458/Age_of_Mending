@@ -77,6 +77,7 @@ minetest.register_entity("wield3d:wield_ENTITY", {
         visual = "wielditem",
         textures = { "wield3d:empty"},
         pointable = false,
+        static_save = false,
     },
     on_step = function(self, dtime)
         if not core.is_player(self._player) then
