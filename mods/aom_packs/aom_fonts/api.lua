@@ -68,6 +68,7 @@ function aom_fonts.get_texture_string(text, font, def)
     end
 
     local offset = 0
+    local tex_list = {r}
     for i = 1, len do
     repeat
         local char = string.sub(text, i, i)
@@ -83,11 +84,11 @@ function aom_fonts.get_texture_string(text, font, def)
             break
         end
         local y = math.floor((i-1+offset) / linewidth)
-        r = r .. (x*fwidth + ox) .. "," .. (y*fheight + oy) .. "=" .. f .. ":"
+        table.insert(tex_list, table.concat({(x*fwidth + ox), ",", (y*fheight + oy), "=", f, (i < len and ":" or "")}))
     until true
     end
 
-    return r
+    return table.concat(tex_list)
 end
 
 aom_fonts.register_font("F5x8", {
