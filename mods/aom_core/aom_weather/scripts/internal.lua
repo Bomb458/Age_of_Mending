@@ -4,7 +4,22 @@ end
 
 local regw = aom_weather.registered_weathers
 
-aom_weather.night_brightness = minetest.get_modpath("world_storage") and world_storage.wget("aom_weather_night_brightness") or 0.15
+aom_weather.has_aom_settings = minetest.get_modpath("aom_settings") ~= nil
+if aom_weather.has_aom_settings then
+    aom_settings.register_setting("gameplay_night_brightness", 0.15, "Night Brightness", "server")
+end
+function aom_weather.get_setting(player, key, default)
+    if aom_weather.has_aom_settings then
+        return aom_settings.get_setting(player, key, default)
+    else
+        return default
+    end
+    return default
+end
+
+aom_weather.mod_storage = core.get_mod_storage()
+
+aom_weather.night_brightness = aom_weather.get_setting(nil, "gameplay_night_brightness", 0.15)
 
 local new_meta = function() return {
     age = 0,
@@ -301,7 +316,7 @@ function aom_weather.set_weather(weather_name)
     local ins = new_weather_instance(weather_name)
     current_weather_instance = ins
     current_def = regw[weather_name]
-    world_storage.set("aom_weather", "current_weather", current_weather_instance)
+    aom_weather.mod_storage:set_string("current_weather", core.serialize(current_weather_instance))
     propagate_biomes()
 end
 
@@ -319,9 +334,12 @@ function aom_weather.get_random_weather()
     aom_weather.set_weather("clear")
 end
 
--- try to get existing weather from world storage
-local function load_weather_from_storage(skip)
-    current_weather_instance = (not skip) and world_storage.get("aom_weather", "current_weather")
+-- try to get existing weather from storage
+local function load_weather_from_storage()
+    local datastring = aom_weather.mod_storage:get_string("current_weather")
+    if datastring ~= nil then
+        current_weather_instance = core.deserialize(datastring, true)
+    end
     if not current_weather_instance then
         aom_weather.set_weather("clear")
     else
@@ -442,7 +460,7 @@ local function update_vars(dtime)
     if _t > 0 then _t = _t - dtime return end
     _t = 1
 
-    aom_weather.night_brightness = world_storage.wget("aom_weather_night_brightness") or 0.10
+    aom_weather.night_brightness = aom_weather.get_setting(nil, "gameplay_night_brightness", 0.15)
 end
 
 local function on_step(dtime)

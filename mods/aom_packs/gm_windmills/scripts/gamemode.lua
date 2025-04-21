@@ -1,7 +1,22 @@
 
-local pl = world_storage.get("gm_windmills", "playerdata") or {}
+aom_gamemodes.mod_storage = core.get_mod_storage()
+
+local pl = {}
 local active_players = {}
 local num_players = 0
+
+function aom_gamemodes._load_pl_data()
+    local ds = aom_gamemodes.mod_storage:get_string("pl")
+    if ds ~= "" then
+        pl = core.deserialize(ds, true)
+    end
+end
+function aom_gamemodes._save_pl_data()
+    local ds = core.serialize(pl)
+    aom_gamemodes.mod_storage:set_string("pl", ds)
+end
+
+aom_gamemodes._load_pl_data()
 
 aom_gamemodes.add_gamemode_tags("gm_windmills", {
     inventory = true,
@@ -143,8 +158,7 @@ function gm_windmills.move_player_to_outside_gamemode(player)
 
     pl[name] = nil
     active_players[player] = nil
-    world_storage.set("gm_windmills", "playerdata", pl)
-    world_storage.save("gm_windmills")
+    aom_gamemodes._save_pl_data()
 end
 
 function gm_windmills.move_player_to_start(name)
@@ -241,8 +255,7 @@ aom_util.formspec_actions.register_on_form_fields("gm_windmills:confirm_start", 
         local name = player:get_player_name()
         pl[name] = {outside_pos=player:get_pos()}
         active_players[player] = pl[name]
-        world_storage.set("gm_windmills", "playerdata", pl)
-        world_storage.save("gm_windmills")
+        aom_gamemodes._save_pl_data()
 
         minetest.chat_send_player(name, "Joining...")
         if gm_windmills.gamestate == "waiting" then
@@ -332,11 +345,11 @@ local function sqdist(p, o)
 end
 
 local function update_hud(remove)
-    for player, info in pairs(active_players) do
+    for player, pi in pairs(active_players) do
         local name = player:get_player_name()
         if gm_windmills.gamestate == "active" then
-            if not pl[name].hud then
-                pl[name].hud = COMPAT.hud_add(player, {
+            if not pi.hud then
+                pi.hud = COMPAT.hud_add(player, {
                     type = "text",
                     alignment = {x=0, y=-1},
                     position = {x=0.5, y=0.1},
@@ -350,11 +363,11 @@ local function update_hud(remove)
                     style = 5,
                 })
             else
-                player:hud_change(pl[name].hud, "text", tostring(gm_windmills.until_next_state))
+                player:hud_change(pi.hud, "text", tostring(gm_windmills.until_next_state))
             end
-        elseif pl[name].hud then
-            player:hud_remove(pl[name].hud)
-            pl[name].hud = nil
+        elseif pi.hud then
+            player:hud_remove(pi.hud)
+            pi.hud = nil
         end
     end
 end
@@ -435,11 +448,9 @@ end)
 
 aom_gamemodes.register_on_end_gamemode("gm_windmills", function(player)
     aom_weather.unoverride_player_weather(player)
-
-    local name = player:get_player_name()
-    if pl[name] and pl[name].hud then
-        player:hud_remove(pl[name].hud)
-        pl[name].hud = nil
+    if active_players[player] and active_players[player].hud then
+        player:hud_remove(active_players[player].hud)
+        active_players[player].hud = nil
     end
 end)
 

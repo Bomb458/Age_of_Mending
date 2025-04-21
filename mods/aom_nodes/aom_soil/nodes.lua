@@ -1,11 +1,12 @@
 local mod_name = minetest.get_current_modname()
 local S = minetest.get_translator(mod_name)
 
--- use world setting
-local craftable_grass = false
-if (minetest.get_modpath("world_storage") ~= nil) then
-    world_storage.wcheck("is_grass_craftable", 1)
-    craftable_grass = (world_storage.wget("is_grass_craftable") == 1)
+local craftable_grass
+if minetest.get_modpath("aom_settings") then
+    if aom_soil.has_aom_settings then
+        aom_settings.register_setting("gameplay_grass_craftable", true, "Craftable Grass", "server")
+    end
+    craftable_grass = aom_settings.get_setting(nil, "gameplay_grass_craftable", true)
 end
 
 local function register_grass_craft(def)

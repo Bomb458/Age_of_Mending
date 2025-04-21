@@ -7,16 +7,16 @@ aom_util.time = {}
 
 aom_util.time.force_time = false
 
+aom_util.time.mod_storage = core.get_mod_storage()
+local mod_storage = aom_util.time.mod_storage
+
 minetest.register_on_mods_loaded(function()
-    if minetest.get_modpath("world_storage") then
-        aom_util.time.force_time = world_storage.get("aom_util:time", "force_time") or false
-    end
+    aom_util.time.force_time = tonumber(mod_storage:get_string("force_time")) or nil
 end)
 
 function aom_util.time.force_set_time(time)
     aom_util.time.force_time = time
-    world_storage.set("aom_util:time", "force_time", time)
-    world_storage.set_timeout("aom_util:time", 0.1)
+    mod_storage:set_string("force_time", tostring(time))
 end
 
 function aom_util.time.set_time(time)
