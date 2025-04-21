@@ -3,12 +3,17 @@ local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
 local sfx = aom_statusfx.registered_status_effects
-local epl = aom_statusfx.player_effects
+local epl = aom_statusfx.pl
 
 aom_statusfx.hud = {}
 aom_statusfx.hud.pl = {}
 local pl = aom_statusfx.hud.pl
 
+local function check_player(player)
+    local pi = pl[player]
+    if not pi then pi = {}; pl[player] = pi end
+    return pi
+end
 
 local scale_multiplier = 0.75
 
@@ -24,35 +29,38 @@ function aom_statusfx.hud.make_effect(image)
 end
 
 function aom_statusfx.hud.add_hud(player, status_name)
-    if not pl[player] then pl[player] = {stack={}} end
+    local pi = check_player(player)
+    if not pi.stack then pi.stack = {} end
 
     if sfx[status_name] and sfx[status_name].hud
-    and not pl[player].stack[status_name] then
+    and not pi.stack[status_name] then
         local def = table.copy(sfx[status_name].hud)
         def = def.text .. "^[opacity:200"
 
         local hud_id = COMPAT.hud_add(player, sfx[status_name].hud)
-        pl[player].stack[status_name] = hud_id
-        pl[player]._changes_made = true
+        pi.stack[status_name] = hud_id
+        pi._changes_made = true
     end
 end
 function aom_statusfx.hud.remove_hud(player, status_name)
-    if not pl[player] then pl[player] = {stack={}} end
-    if not pl[player].stack[status_name] then return end
+    local pi = check_player(player)
+    if not pi.stack then pi.stack = {} end
+    if not pi.stack[status_name] then return end
 
-    player:hud_remove(pl[player].stack[status_name])
-    pl[player].stack[status_name] = nil
-    pl[player]._changes_made = true
+    player:hud_remove(pi.stack[status_name])
+    pi.stack[status_name] = nil
+    pi._changes_made = true
 end
 
 function aom_statusfx.hud.update_hud(player)
-    if not pl[player] then pl[player] = {stack={}} end
-    if pl[player]._changes_made then
-        pl[player]._changes_made = false
+    local pi = check_player(player)
+    if not pi.stack then pi.stack = {} end
+    if pi._changes_made then
+        pi._changes_made = false
         local offsetx = 40
         local offsety = 0
         local spacing = 16 * 4 * scale_multiplier + 4
-        for status_name, hud_id in pairs(pl[player].stack) do
+        for status_name, hud_id in pairs(pi.stack) do
             player:hud_change(hud_id, "offset", {
                 x = offsetx,
                 y = offsety,
@@ -61,7 +69,7 @@ function aom_statusfx.hud.update_hud(player)
         end
     else
         local i = 0
-        for status_name, hud_id in pairs(pl[player].stack) do
+        for status_name, hud_id in pairs(pi.stack) do
             local time_left = epl[player][status_name].meta.time
             local blink = epl[player][status_name].blink
             local was_blinking = epl[player][status_name].was_blinking or false

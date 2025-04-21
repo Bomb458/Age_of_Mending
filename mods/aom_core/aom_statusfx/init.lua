@@ -7,25 +7,17 @@ aom_statusfx = {}
 
 aom_statusfx.registered_status_effects = {}
 
-local version = "4"
-if world_storage.get("aom_statusfx", "playerdata_version") == version then
-    aom_statusfx.player_effects = world_storage.get("aom_statusfx", "playerdata") or {}
-else
-    world_storage.set("aom_statusfx", "playerdata_version", version)
-    aom_statusfx.player_effects = {}
-end
+aom_statusfx.pl = {}
 
-aom_statusfx.object_effects = {}
+dofile(mod_path .. "/hud.lua")
+dofile(mod_path .. "/api.lua")
+dofile(mod_path .. "/commands.lua")
 
-dofile(mod_path .. DIR_DELIM .. "hud.lua")
-dofile(mod_path .. DIR_DELIM .. "api.lua")
-dofile(mod_path .. DIR_DELIM .. "commands.lua")
-
-dofile(mod_path .. DIR_DELIM .. "statuses" .. DIR_DELIM .. "regen.lua")
-dofile(mod_path .. DIR_DELIM .. "statuses" .. DIR_DELIM .. "poison.lua")
-dofile(mod_path .. DIR_DELIM .. "statuses" .. DIR_DELIM .. "woozy.lua")
-dofile(mod_path .. DIR_DELIM .. "statuses" .. DIR_DELIM .. "featherfalling.lua")
-dofile(mod_path .. DIR_DELIM .. "statuses" .. DIR_DELIM .. "glowing.lua")
-dofile(mod_path .. DIR_DELIM .. "statuses" .. DIR_DELIM .. "burning.lua")
-dofile(mod_path .. DIR_DELIM .. "statuses" .. DIR_DELIM .. "speed.lua")
-dofile(mod_path .. DIR_DELIM .. "statuses" .. DIR_DELIM .. "blindness.lua")
+dofile(mod_path .. "/statuses/regen.lua")
+dofile(mod_path .. "/statuses/poison.lua")
+dofile(mod_path .. "/statuses/woozy.lua")
+dofile(mod_path .. "/statuses/featherfalling.lua")
+dofile(mod_path .. "/statuses/glowing.lua")
+dofile(mod_path .. "/statuses/burning.lua")
+dofile(mod_path .. "/statuses/speed.lua")
+dofile(mod_path .. "/statuses/blindness.lua")

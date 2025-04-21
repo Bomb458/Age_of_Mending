@@ -3,7 +3,7 @@ local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
 local sfx = aom_statusfx.registered_status_effects
-local pl = aom_statusfx.player_effects
+local pl = aom_statusfx.pl
 
 
 function aom_statusfx.register_status(name, def)
@@ -63,10 +63,7 @@ aom_statusfx.register_status("awakening", {
 
 local function check_player(player)
     local pi = pl[player]
-    if not pi then
-        pi = {}
-        pl[player] = pi
-    end
+    if not pi then pi = {}; pl[player] = pi end
     return pi
 end
 
@@ -178,7 +175,7 @@ function aom_statusfx.apply_status(object, status_name, duration, params)
 end
 
 function aom_statusfx.player_has_status(player, status_name)
-    local pi = pl[player]
+    local pi = check_player(player)
     if pi and pi[status_name] and #pi[status_name].stack > 0 then
         return pi[status_name].meta or {}
     else
@@ -190,9 +187,10 @@ end
 function aom_statusfx.remove_status(player, status_name, no_notify)
     if not aom_statusfx.player_has_status(player, status_name) then return end
     local sdef = sfx[status_name]
-    local stack = pl[player][status_name].stack
+    local pi = check_player(player)
+    local stack = pi[status_name].stack
 
-    local meta = pl[player][status_name].meta
+    local meta = pi[status_name].meta
     local count = #stack
 
     for i=#stack, 1, -1 do
@@ -207,20 +205,21 @@ function aom_statusfx.remove_status(player, status_name, no_notify)
         if not no_notify then sdef.on_remove_player(player, #stack, meta, true) end
         aom_statusfx.hud.remove_hud(player, status_name)
     end
-    pl[player][status_name] = nil
+    pi[status_name] = nil
 end
 
 
 function aom_statusfx.tick_player(player, dtime)
-    for status_name, status_data in pairs(pl[player]) do
-        local meta = pl[player][status_name].meta
+    local pi = check_player(player)
+    for status_name, status_data in pairs(pi) do
+        local meta = pi[status_name].meta
         meta.time = meta.time - dtime
 
         local stack = status_data.stack
         local count = #stack
         local sdef = sfx[status_name]
         if not sdef then
-            pl[player][status_name] = nil
+            pi[status_name] = nil
             minetest.log("warning", "Removing status effect save data for "..status_name.." because there is no definition for it")
             goto continue2
         end
@@ -249,7 +248,7 @@ function aom_statusfx.tick_player(player, dtime)
         end
 
         if #stack == 0 then
-            pl[player][status_name] = nil
+            pi[status_name] = nil
         end
         ::continue2::
     end
