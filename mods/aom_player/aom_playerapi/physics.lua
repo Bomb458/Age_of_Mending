@@ -5,7 +5,7 @@ aom_playerapi.physics = {}
 ---@param o table | nil vector for offset
 ---@param j number | nil top of colbox overflow
 ---@param z number | nil bottom of colbox underflow (prevent non-floor)
----@return table array of vector positions
+---@return table -- array of vector positions
 function aom_playerapi.physics.collision_box_to_vertex_list(c, o, z, j)
     if o == nil then o = vector.new(0,0,0) end
     local list = {}
@@ -30,8 +30,8 @@ end
 
 
 aom_playerapi._on_player_touch_nodes = {}
-minetest.register_on_mods_loaded(function()
-    for nodename, def in pairs(minetest.registered_nodes) do
+core.register_on_mods_loaded(function()
+    for nodename, def in pairs(core.registered_nodes) do
         if def._on_player_touch or def._on_player_standing_on then
             aom_playerapi._on_player_touch_nodes[nodename] = def
         end
@@ -44,14 +44,14 @@ function aom_playerapi.physics.raycast_collisionbox(player, vert_list)
     local vi = pi.vert * 2
     local start  = vert_list[vi - 1]
     local target = vert_list[vi]
-    local ray = minetest.raycast(start, target, false, true)
+    local ray = core.raycast(start, target, false, true)
     pi.touching_nodes[pi.vert] = {}
     local list = pi.touching_nodes[pi.vert]
     for pt in ray do
-        local node = minetest.get_node_or_nil(pt.under)
+        local node = core.get_node_or_nil(pt.under)
         local ndef = node and aom_playerapi._on_player_touch_nodes[node.name]
         local is_in = false
-        for vi = 1, 4 do for i, record in ipairs(pi.touching_nodes[vi] or {}) do
+        for vk = 1, 4 do for i, record in ipairs(pi.touching_nodes[vk] or {}) do
             if record.pos:equals(pt.under) then is_in = true; break end
         end end
         if ndef and not is_in then
@@ -67,12 +67,10 @@ function aom_playerapi.physics.on_step_raycast(player, dtime)
     pi.touching_nodes = pi.touching_nodes or {}
     local props = player:get_properties()
     local pos = player:get_pos()
-    local vert_list
     if (pi.vert_list == nil) or (pi.vert and pi.vert == 1) then
-        vert_list = aom_playerapi.physics.collision_box_to_vertex_list(props.collisionbox, pos)
-        pi.vert_list = vert_list
-    else vert_list = pi.vert_list end
-    aom_playerapi.physics.raycast_collisionbox(player, vert_list)
+        pi.vert_list = aom_playerapi.physics.collision_box_to_vertex_list(props.collisionbox, pos)
+    end
+    aom_playerapi.physics.raycast_collisionbox(player, pi.vert_list)
 end
 
 function aom_playerapi.physics.do_on_player_touch(player, dtime)
@@ -80,7 +78,7 @@ function aom_playerapi.physics.do_on_player_touch(player, dtime)
     local pos = player:get_pos()
     local iters = 0
     for i = 1, 4 do for k, record in ipairs(pi.touching_nodes[i] or {}) do
-        local node = minetest.get_node_or_nil(record.pos)
+        local node = core.get_node_or_nil(record.pos)
         iters = iters + 1
         if node.name == record.node.name then
             if record.ndef._on_player_standing_on and (record.pos.y + 0.499 < pos.y) then
@@ -96,7 +94,7 @@ end
 function aom_playerapi.physics.do_stair_slow(player, dtime)
     if not aom_playerapi.get_setting(nil, "gameplay_stair_slowness", false) then return end
     local pi = aom_playerapi.check_player(player)
-    local info = minetest.get_player_information(player:get_player_name())
+    local info = core.get_player_information(player:get_player_name())
     local checkpos = player:get_pos()
     local pos = player:get_pos()
     local vel = vector.copy(pi.avg_vel)
@@ -104,11 +102,11 @@ function aom_playerapi.physics.do_stair_slow(player, dtime)
     local predict = (latency + 0.5) * vel
     checkpos = checkpos + predict
     checkpos.y = checkpos.y + 0.5
-    local ray = minetest.raycast(checkpos, vector.offset(checkpos, 0, -2.2 + predict.y, 0), false, false)
+    local ray = core.raycast(checkpos, vector.offset(checkpos, 0, -2.2 + predict.y, 0), false, false)
     local stair = nil
     for pt in ray do
-        local node = minetest.get_node(pt.under)
-        if minetest.get_item_group(node.name, "stair") > 0 then
+        local node = core.get_node(pt.under)
+        if core.get_item_group(node.name, "stair") > 0 then
             stair = pt
             break
         end
@@ -125,7 +123,7 @@ function aom_playerapi.physics.do_stair_slow(player, dtime)
     if aom_statusfx.player_has_status(player, "stair_slowness") then
         col = "#fea"
     end
-    minetest.add_particle({
+    core.add_particle({
         size = 4,
         pos = checkpos,
         texture = "white.png^[colorize:"..col..":255",
@@ -159,16 +157,16 @@ function aom_playerapi.physics.iterate_players_on_step(conplayers, num, dtime)
     end
 end
 
-minetest.register_globalstep(function(dtime)
+core.register_globalstep(function(dtime)
     -- local clo = os.clock()
-    local conplayers = minetest.get_connected_players()
+    local conplayers = core.get_connected_players()
     local num = aom_playerapi.get_setting(nil, "performance_player_raycast_max", 10)
     aom_playerapi.physics.iterate_players_on_step(conplayers, num, dtime)
     for i, player in ipairs(conplayers) do
         aom_playerapi.physics.on_step(player, dtime)
     end
     -- avgtime = (avgtime*29 + ((os.clock() - clo) * 1000)) / 30
-    -- minetest.log(avgtime .. " ms avg")
+    -- core.log(avgtime .. " ms avg")
 end)
 
 

@@ -9,8 +9,8 @@ if aom_playerapi.has_aom_settings then
             transition_time = 0.2
         })
     end)
-    minetest.register_on_joinplayer(function(player, last_login)
-        minetest.after(0.1, function()
+    core.register_on_joinplayer(function(player, last_login)
+        core.after(0.1, function()
             local fov = aom_settings.get_setting(player, "gameplay_fov", 1)
             aom_util.set_fov(player, {
                 tag = "player_fov_setting",
