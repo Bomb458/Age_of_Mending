@@ -27,7 +27,7 @@ aom_combat.defaults.sword = {
         debug("sword used, sent attack and added mults")
         minetest.sound_play(("aom_combat_metal_hit"), {
             gain = 0.3,
-            object = player,
+            object = attacker,
             max_hear_distance = 30,
         })
         return atk
