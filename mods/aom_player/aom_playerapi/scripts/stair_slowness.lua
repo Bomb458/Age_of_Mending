@@ -4,7 +4,6 @@ function aom_playerapi.physics.do_stair_slow(player, dtime)
     local pi = aom_playerapi.check_player(player)
     local info = core.get_player_information(player:get_player_name())
     local checkpos = player:get_pos()
-    local pos = player:get_pos()
     local vel = vector.copy(pi.avg_vel)
     local latency = info.avg_rtt or 0.2
     local predict = (latency + 0.5) * vel
@@ -25,20 +24,6 @@ function aom_playerapi.physics.do_stair_slow(player, dtime)
     else
         aom_statusfx.remove_status(player, "stair_slowness")
     end
-    -- debug
-    if 1 then return end
-    local col = "#613"
-    if aom_statusfx.player_has_status(player, "stair_slowness") then
-        col = "#fea"
-    end
-    core.add_particle({
-        size = 4,
-        pos = checkpos,
-        texture = "white.png^[colorize:"..col..":255",
-        velocity = vector.new(0, 2, 0),
-        expirationtime = dtime*1.5,
-        glow = 14,
-    })
 end
 
 aom_playerapi.register_on_player_step(aom_playerapi.physics.do_stair_slow)
