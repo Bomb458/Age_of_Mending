@@ -8,6 +8,11 @@ local function check_player(player)
     return pi
 end
 
+function player_sprint.is_sprinting(player)
+  local pi = check_player(player)
+  return pi.is_sprinting
+end
+
 function player_sprint.to_walk(player)
   local pi = check_player(player)
   pi.is_sprinting = false
