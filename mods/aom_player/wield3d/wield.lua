@@ -26,6 +26,7 @@ end
 
 function wield3d.update(player, override)
     local pi = wield3d.check_player(player)
+    if (not pi.ent) or (not pi.ent.object) then wield3d.init(player) end
     local wield = player:get_wielded_item()
     wield = (wield and wield:get_name()) or "wield3d:empty"
     if (pi.last_wield ~= wield) or (override ~= nil) then
@@ -50,12 +51,13 @@ function wield3d.init(player)
     pi.last_wield = "wield3d:empty"
     local o = wield3d.get_wield_def("wield3d:empty")
     local obj = minetest.add_entity(player:get_pos(), "wield3d:wield_ENTITY")
-    pi.ent = obj:get_luaentity()
+    pi.ent = obj and obj:get_luaentity()
+    if not pi.ent then return end
     pi.ent._player = player
     obj:set_attach(player, o.bone, o.off, o.rot, o.force_visible or wield3d.force_visible)
 end
 
-minetest.register_on_joinplayer(wield3d.init)
+-- minetest.register_on_joinplayer(wield3d.init)
 minetest.register_on_leaveplayer(function(player)
     local pi = wield3d.check_player(player)
     if pi and pi.ent then
@@ -88,6 +90,7 @@ minetest.register_entity("wield3d:wield_ENTITY", {
 minetest.register_item("wield3d:empty", {
     type = "none",
     wield_image = "blank.png",
+    groups = {not_in_creative_inventory=1}
 })
 
 
