@@ -99,10 +99,8 @@ minetest.register_node("aom_machines:gear_lever", {
             })
             return
         end
-        return aom_wire.button.on_rightclick(pos, node, clicker, itemstack, pointed_thing)
-    end,
-    _on_wire_activated = function(pos, player)
         add_entity(pos)
+        return aom_wire.button.on_rightclick(pos, node, clicker, itemstack, pointed_thing)
     end,
     _aom_wire_unpress_time = 2.4,
 })

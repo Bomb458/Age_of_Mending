@@ -70,22 +70,9 @@ function aom_wire.button.on_rightclick(pos, node, clicker, itemstack, pointed_th
     if minetest.is_player(clicker) then
         aom_wire.button.do_activation_sound(pos, "press")
     end
-    local mydef = minetest.registered_nodes[node.name]
-    if mydef._on_wire_activated then
-        mydef._on_wire_activated(pos, clicker)
-    end
-    -- go through each output
-    local outputs = aom_wire.get_outputs(pos)
-    for i, target in ipairs(outputs or {}) do repeat
-        local n = minetest.get_node_or_nil(target)
-        aom_wire.debug("dump", dump(target))
-        if not n then break end
-        local ndef = minetest.registered_nodes[n.name]
-        if ndef._on_wire_input ~= nil then
-            ndef._on_wire_input(target, clicker, pos)
-        end
-    until true end
+    aom_wire.activate(pos, clicker)
     -- set to pushed node
+    local mydef = core.registered_nodes[node.name]
     node.name = (mydef._original_name or node.name).."_pushed"
     minetest.swap_node(pos, node)
     minetest.get_node_timer(pos):start(mydef._aom_wire_unpress_time or 1)

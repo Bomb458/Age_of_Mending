@@ -27,39 +27,51 @@ function aom_wire.dist2(p1, p2)
     return (p1.x-p2.x)^2 + (p1.y-p2.y)^2 + (p1.z-p2.z)^2
 end
 
+function aom_wire.activate_node_outputs(pos, player)
+    -- go through each output
+    local outputs = aom_wire.get_outputs(pos)
+    for i, target in ipairs(outputs or {}) do repeat
+        local n = core.get_node_or_nil(target)
+        if not n then break end
+        local ndef = core.registered_nodes[n.name]
+        if ndef._on_wire_input ~= nil then
+            ndef._on_wire_input(target, player, pos)
+        end
+    until true end
+end
+
+function aom_wire.activate(pos, player)
+    aom_wire.activate_node_outputs(pos, player)
+end
+
 function aom_wire.add_output(pos, target, max_targets)
-    -- target = {x=target.x, y=target.y, z=target.z}
     local meta = minetest.get_meta(pos)
-    if not meta then
-        aom_wire.debug("info", "no meta")
-        return false
-    end
     -- by definition, can only link from output nodes
-    local datastring = meta:get_string("aom_wire_target")
-    local data = ((datastring ~= "") and minetest.deserialize(datastring, true)) or {}
-    if #data >= max_targets then
-        aom_wire.debug("info", "too many outputs already")
-        return false
-    end
+    local outputs = aom_wire.get_outputs(pos) or {}
     local has_already = false
-    for k, v in ipairs(data) do
+    for k, v in ipairs(outputs) do
         if vector.equals(v, target) then
             aom_wire.debug("info", "already stored")
             has_already = true
-            table.remove(data, k)
+            table.remove(outputs, k)
             break
         end
     end
     if not has_already then
-        table.insert(data, target)
+        if #outputs >= max_targets then
+            aom_wire.debug("info", "too many outputs already")
+            return false
+        else
+            table.insert(outputs, target)
+        end
     end
-    meta:set_string("aom_wire_target", minetest.serialize(data))
+    meta:set_string("aom_wire_target", minetest.serialize(outputs))
     aom_wire.debug("info", "stored")
     return true
 end
 
-function aom_wire.get_outputs(pos)
-    local meta = minetest.get_meta(pos)
+function aom_wire.get_outputs(pos, meta)
+    meta = meta or minetest.get_meta(pos)
     if not meta then
         aom_wire.debug("info", "no meta")
         return nil
