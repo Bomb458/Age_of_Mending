@@ -30,6 +30,7 @@ minetest.register_tool("aom_fenn:spear", {
     end,
     on_deselect = function(itemstack, player)
         player_model.unset_anim(player, "aom_fenn_spear_aim")
+        itemstack = aom_combat.cooldown.windup_cancel(itemstack, player) or itemstack
         return aom_combat.cooldown.on_wield_change_from(itemstack, player)
     end,
     on_step = function(itemstack, player, dtime)

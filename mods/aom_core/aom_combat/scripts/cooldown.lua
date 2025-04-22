@@ -64,7 +64,7 @@ function aom_combat.cooldown.on_wield_change_from(itemstack, player)
     local meta = itemstack:get_meta()
     local mode = meta:get_string("_mode")
     meta:set_string("_mode", "")
-    if aom_combat.cooldown.can_use(itemstack) then
+    if itemstack:get_wear() <= 0 then
         return itemstack
     end
 
