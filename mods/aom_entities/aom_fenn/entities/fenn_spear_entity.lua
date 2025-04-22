@@ -22,6 +22,10 @@ minetest.register_entity("aom_fenn:spear_ENTITY", {
     },
     on_step = function(self, dtime)
         self._age = self._age + dtime
+        if self._age > 20 then
+            self.object:remove()
+        end
+
         if not self._aom_stuck then
             self._rotation = self.object:get_rotation()
             aom_combat.projectile.on_step(self, dtime, {})
