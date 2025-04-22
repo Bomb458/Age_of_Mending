@@ -24,6 +24,7 @@ minetest.register_entity("aom_fenn:spear_ENTITY", {
         self._age = self._age + dtime
         if self._age > 20 then
             self.object:remove()
+            return
         end
 
         if not self._aom_stuck then
