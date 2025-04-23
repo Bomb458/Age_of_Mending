@@ -183,7 +183,7 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
     table.insert(t, "style_type[label;font_size=*0.7;textcolor=#fea;font=normal]")
     local id = 0
     for k, recipe in ipairs(craftable) do repeat
-        if recipe.items.unobtanable then break end
+        if recipe.items.unobtainable then break end
         local ingredients = {}
         local oy = 0
         for name, count in pairs(recipe.items) do

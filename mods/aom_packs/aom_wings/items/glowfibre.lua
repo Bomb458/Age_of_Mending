@@ -130,7 +130,7 @@ if minetest.get_modpath("aom_tcraft") then
     aom_tcraft.register_craft({
         output = "aom_wings:glowfibre",
         items = {
-            ["unobtanable"] = 1,
+            ["unobtainable"] = 1,
         }
     })
 end

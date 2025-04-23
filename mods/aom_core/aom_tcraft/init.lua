@@ -374,7 +374,7 @@ local function add_crafts_for_noncraftable_nodes()
             aom_tcraft.register_craft({
                 output = itemname .. " 10",
                 items = {
-                    ["unobtanable"] = 1
+                    ["unobtainable"] = 1
                 }
             })
         end

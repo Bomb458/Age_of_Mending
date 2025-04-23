@@ -4,7 +4,7 @@ local is_flat_creative = mg_name and ((mg_name == "flat") or (mg_name == "single
 
 minetest.register_node("aom_util:barrier", {
     description = "barrier",
-    groups = { solid = 1, blast_resistance = -1 },
+    groups = { solid = 1, blast_resistance = -1, unobtainable = 1 },
     paramtype = 'light',
     drawtype = "airlike",
     sunlight_propagates = true,
@@ -33,7 +33,7 @@ end
 local cid_air = minetest.get_content_id("air")
 minetest.register_node("aom_util:temp_air", {
     description = "for schematics",
-    groups = { blast_resistance = -1, dig_immediate = 3, no_mapgen = 1, },
+    groups = { blast_resistance = -1, dig_immediate = 3, no_mapgen = 1, unobtainable = 1, },
     paramtype = 'light',
     drawtype = (is_flat_creative and "nodebox") or "airlike",
     use_texture_alpha = "blend",
