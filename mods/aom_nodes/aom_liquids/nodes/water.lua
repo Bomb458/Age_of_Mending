@@ -8,6 +8,7 @@ minetest.register_node("aom_liquids:water_source", {
     groups = {
         nature = 1, water_source = 1, liquid = 3,
         water = 3, flowing = 0, dynamic_source=1,
+        unobtainable = 1,
     },
     drawtype = "liquid",
     waving = 3,
@@ -58,7 +59,10 @@ local flowing_selectionbox = { -0.01, -0.01, -0.01, 0.01, 0.01, 0.01 }
 minetest.register_alias("aom_nodes_surface:water_flowing", "aom_liquids:water_flowing")
 minetest.register_node("aom_liquids:water_flowing", {
     description = S("Flowing Water"),
-    groups = { nature = 1, water_flowing = 1, not_in_creative_inventory = 1, liquid = 3, water = 3, flowing = 1, dynamic_flow=1, },
+    groups = {
+        ature = 1, water_flowing = 1, not_in_creative_inventory = 1,
+        liquid = 3, water = 3, flowing = 1, dynamic_flow=1, unobtainable = 1,
+    },
 
     special_tiles = {
         {
@@ -106,7 +110,10 @@ minetest.register_node("aom_liquids:water_flowing", {
 minetest.register_alias("aom_nodes_surface:river_water_source", "aom_liquids:river_water_source")
 minetest.register_node("aom_liquids:river_water_source", {
     description = S("River Water Source"),
-    groups = { nature = 1, water_source = 1, liquid = 3, water = 3, flowing = 0, },
+    groups = {
+        nature = 1, water_source = 1, liquid = 3, water = 3,
+        flowing = 0, unobtainable = 1,
+    },
 
     tiles = {
         {
@@ -144,7 +151,10 @@ minetest.register_node("aom_liquids:river_water_source", {
 minetest.register_alias("aom_nodes_surface:river_water_flowing", "aom_liquids:river_water_flowing")
 minetest.register_node("aom_liquids:river_water_flowing", {
     description = S("River Water Flowing"),
-    groups = { nature = 1, water_flowing = 1, not_in_creative_inventory = 1, liquid = 3, water = 3, flowing = 1, },
+    groups = {
+        nature = 1, water_flowing = 1, not_in_creative_inventory = 1,
+        liquid = 3, water = 3, flowing = 1, unobtainable = 1,
+    },
 
     special_tiles = {
         {
@@ -192,7 +202,10 @@ minetest.register_node("aom_liquids:river_water_flowing", {
 minetest.register_alias("aom_nodes_surface:lava_source", "aom_liquids:lava_source")
 minetest.register_node("aom_liquids:lava_source", {
     description = S("Lava Source"),
-    groups = { nature = 1, lava_source = 1, liquid = 1, lava = 1, flowing = 0 },
+    groups = {
+        nature = 1, lava_source = 1, liquid = 1, lava = 1,
+        unobtainable = 1,
+    },
 
     tiles = {"aom_liquids_lava.png"},
     use_texture_alpha = "blend",
@@ -228,7 +241,10 @@ minetest.register_node("aom_liquids:lava_source", {
 minetest.register_alias("aom_nodes_surface:lava_flowing", "aom_liquids:lava_flowing")
 minetest.register_node("aom_liquids:lava_flowing", {
     description = S("Lava Flowing"),
-    groups = { nature = 1, lava_flowing = 1, not_in_creative_inventory = 1, liquid = 1, lava = 1, flowing = 1 },
+    groups = {
+        nature = 1, lava_flowing = 1, not_in_creative_inventory = 1,
+        liquid = 1, lava = 1, flowing = 1, unobtainable = 1,
+    },
 
     special_tiles = {
         {

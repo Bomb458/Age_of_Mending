@@ -149,7 +149,10 @@ local cave_water_color = "#9f6fd5".."80"
 
 minetest.register_node('aom_mirecaves:river_cave_water_source', {
     description = 'River Water Source',
-    groups = { nature = 1, water_source = 1, oddly_breakable_by_hand = 3, liquid = 1, water = 1, cave_water = 1, flowing = 0 },
+    groups = {
+        nature = 1, water_source = 1, liquid = 1, water = 1,
+        cave_water = 1, flowing = 0, unobtainable = 1,
+    },
 
     tiles = { {
         name = "aom_mirecaves_nolmer.png^[colorize:"..cave_water_color..":255",
@@ -178,7 +181,10 @@ minetest.register_node('aom_mirecaves:river_cave_water_source', {
 
 minetest.register_node('aom_mirecaves:river_cave_water_flowing', {
     description = 'River Water Flowing',
-    groups = { nature = 1, water_flowing = 1, oddly_breakable_by_hand = 3, liquid = 1, water = 1, cave_water = 1, flowing = 1 },
+    groups = {
+        nature = 1, water_flowing = 1, liquid = 1, water = 1,
+        cave_water = 1, flowing = 1, unobtainable = 1,
+    },
 
     special_tiles = {
       {

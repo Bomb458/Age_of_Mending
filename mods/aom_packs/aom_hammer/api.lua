@@ -94,7 +94,8 @@ function aom_hammer.paint_node(itemstack, player, pointed_thing)
     end
     if not pointed_thing then return end
     if not pi.node then return end
-    if minetest.get_item_group(pi.node, "player_place_only") > 0 then return end
+    if core.get_item_group(pi.node, "player_place_only") > 0 then return end
+    if core.get_item_group(pi.node, "unobtainable") > 0 then return end
     local ctrl = player:get_player_control()
     local keep_param = ctrl.aux1
     -- make sure you have a stack
