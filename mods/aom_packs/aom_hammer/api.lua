@@ -11,7 +11,7 @@ function aom_hammer.get_player_defaults()
 end
 
 function aom_hammer.set_paint_node(player, node_name)
-    if not minetest.is_player(player) then return itemstack end
+    if not minetest.is_player(player) then return end
     pl[player].node = node_name
 end
 

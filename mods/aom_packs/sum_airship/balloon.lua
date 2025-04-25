@@ -166,8 +166,7 @@ end
 function ship.get_staticdata(self)
     return minetest.serialize({
         itemstring = self._itemstring,
-        _driver = ((self._driver and self._driver:is_player())
-            and self._driver:get_player_name()) or nil,
+        _driver = core.is_player(self._driver) and self._driver:get_player_name() or nil,
         _flags = self._flags,
         v = self._vel,
         fuel = self._fuel,
