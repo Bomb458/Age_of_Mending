@@ -73,6 +73,7 @@ local last_show_version = 0
 
 core.register_on_joinplayer(function(player, last_login)
     local disabled = core.get_modpath("aom_settings") and not aom_settings.get_setting(nil, "menu_show_alpha_warning", true)
+    if disabled then return end
     local is_show = (not last_login)
     local meta = player:get_meta()
     local last_player_version = tonumber(meta:get_string("aom_warning:version")) or 0
