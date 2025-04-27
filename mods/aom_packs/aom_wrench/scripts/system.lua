@@ -5,7 +5,7 @@ local pl = aom_wrench.pl
 local has_compatlib = minetest.get_modpath("compatlib") ~= nil
 local function hud_add(player, def)
     if has_compatlib then
-        return COMPAT.hud_add(player, def)
+        return _G.COMPAT.hud_add(player, def)
     else return player:hud_add(def) end
 end
 
@@ -43,7 +43,7 @@ end
 
 function aom_wrench.get_shell(player)
     local creative = (player and minetest.is_creative_enabled(player:get_player_name()) or false)
-    if (not creative) and minetest.get_modpath("aom_gamemodes") then creative = aom_gamemodes.player_has_tag(player, "creative") end
+    if (not creative) and minetest.get_modpath("aom_gamemodes") then creative = _G.aom_gamemodes.player_has_tag(player, "creative") end
     return {
         name = "",
         node = {name="air"},
@@ -314,8 +314,8 @@ function aom_wrench.do_building(player, dtime, itemstack)
             minetest.set_node(build_pos, pl[player].node)
 
             -- don't oom
-            if not creative then
-                aom_node_update.update_node_propagate(build_pos, "place", player, 15)
+            if (not creative) and core.get_modpath("aom_node_update") then
+                _G.aom_node_update.update_node_propagate(build_pos, "place", player, 15)
                 minetest.sound_play(("aom_wrench_plip"), {
                     gain = 0.1,
                     pitch = 0.5,

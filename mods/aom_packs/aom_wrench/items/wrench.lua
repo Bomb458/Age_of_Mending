@@ -174,6 +174,7 @@ minetest.register_tool("aom_wrench:wrench", {
 })
 
 if minetest.get_modpath("aom_tcraft") then
+---@diagnostic disable: undefined-global
     aom_tcraft.register_craft({
         output = "aom_wrench:wrench",
         items = {
