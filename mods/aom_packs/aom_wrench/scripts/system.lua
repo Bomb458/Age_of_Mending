@@ -375,7 +375,8 @@ function aom_wrench.get_pointed_position(player)
     end
     -- if not pointing at a node, just use the eyepos
     if not ret then
-        ret = eyepos + (player:get_look_dir() * 4)
+        local range = (ctrl.aux1 and 4) or aom_wrench.get_tool_range(player)
+        ret = eyepos + (player:get_look_dir() * range)
         return ret, false
     end
 
