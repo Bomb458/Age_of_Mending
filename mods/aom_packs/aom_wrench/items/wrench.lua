@@ -161,6 +161,7 @@ aom_wrench.prototype = {
     end,
     on_deselect = function(itemstack, player)
         local pi = aom_wrench.check_player(player)
+        abandon_build(player)
         pi.select_grace = 0
         if pi.node_hud then
             player:hud_remove(pi.node_hud)
