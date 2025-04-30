@@ -2,6 +2,12 @@
 aom_wrench.pl = {}
 local pl = aom_wrench.pl
 
+function aom_wrench.check_player(player)
+    local pi = pl[player]
+    if not pi then pi = aom_wrench.get_shell(player); pl[player] = pi end
+    return pi
+end
+
 local has_compatlib = minetest.get_modpath("compatlib") ~= nil
 local function hud_add(player, def)
     if has_compatlib then
@@ -43,7 +49,8 @@ end
 
 function aom_wrench.get_shell(player)
     local creative = (player and minetest.is_creative_enabled(player:get_player_name()) or false)
-    if (not creative) and minetest.get_modpath("aom_gamemodes") then creative = _G.aom_gamemodes.player_has_tag(player, "creative") end
+    ---@diagnostic disable-next-line: undefined-global
+    if (not creative) and minetest.get_modpath("aom_gamemodes") then creative = aom_gamemodes.player_has_tag(player, "creative") end
     return {
         name = "",
         node = {name="air"},
@@ -54,10 +61,11 @@ function aom_wrench.get_shell(player)
 end
 
 function aom_wrench.remove_all_ents(player)
+    local pi = aom_wrench.check_player(player)
     for i=1, 2 do
-        if aom_wrench.pl[player].ent[i] then
-            aom_wrench.pl[player].ent[i].object:remove()
-            aom_wrench.pl[player].ent[i] = nil
+        if pi.ent[i] then
+            pi.ent[i].object:remove()
+            pi.ent[i] = nil
         end
     end
 end
@@ -129,27 +137,29 @@ end
 
 function aom_wrench.add_entity(pos, ent_type, player)
     local object = minetest.add_entity(pos, "aom_wrench:wrench_ENTITY")
-    local tex = aom_wrench.get_entity_texture(ent_type)
+    local _tex = aom_wrench.get_entity_texture(ent_type)
     object:set_properties({
-        textures = tex
+        textures = _tex
     })
     local self = object:get_luaentity()
     if not self then object:remove() return end
     self._parent = player
-    if pl[player].ent[ent_type] then
-        pl[player].ent[ent_type].object:remove()
+    local pi = aom_wrench.check_player(player)
+    if pi.ent[ent_type] then
+        pi.ent[ent_type].object:remove()
     end
-    pl[player].ent[ent_type] = self
+    pi.ent[ent_type] = self
 end
 
 
 function aom_wrench.hide_entity(player, n)
     if not pl[player] then return end
-    if not pl[player].ent[n] then return end
-    local props = pl[player].ent[n].object:get_properties()
+    local pi = aom_wrench.check_player(player)
+    if not pi.ent[n] then return end
+    local props = pi.ent[n].object:get_properties()
     if not props then return end
     if props.is_visible then
-        pl[player].ent[n].object:set_properties({
+        pi.ent[n].object:set_properties({
             is_visible = false,
         })
     end
@@ -157,8 +167,9 @@ end
 
 
 function aom_wrench.show_entity(player, n)
-    if pl[player].ent[n] and (not pl[player].ent[n].object:get_properties().is_visible) then
-        pl[player].ent[n].object:set_properties({
+    local pi = aom_wrench.check_player(player)
+    if pi.ent[n] and (not pi.ent[n].object:get_properties().is_visible) then
+        pi.ent[n].object:set_properties({
             is_visible = true,
         })
     end
@@ -196,15 +207,15 @@ end
 
 
 function aom_wrench.update_hud(player)
-    if not pl[player] then return end
-    local imagename = aom_wrench.get_node_image(pl[player].node.name)
+    local pi = aom_wrench.check_player(player)
+    local imagename = aom_wrench.get_node_image(pi.node.name)
     imagename = aom_wrench.escape_texture(imagename)
     -- cram it into a 16x16, so it doesn't overflow or look bad
     imagename = "[combine:16x16:0,0=\\("..imagename.."\\)"
-    if pl[player].node_hud then
-        player:hud_change(pl[player].node_hud, "text", imagename)
+    if pi.node_hud then
+        player:hud_change(pi.node_hud, "text", imagename)
     else
-        pl[player].node_hud = hud_add(player, {
+        pi.node_hud = hud_add(player, {
             type = "image",
             alignment = {x=0.5, y=0.5},
             position = {x=0.5, y=0.8},
@@ -217,10 +228,10 @@ function aom_wrench.update_hud(player)
     end
     -- this is the layer on top / frame
     local imagename2 = "aom_wrench_hud_bg.png^[opacity:170"
-    if pl[player].node_hud2 then
-        player:hud_change(pl[player].node_hud2, "text", imagename2)
+    if pi.node_hud2 then
+        player:hud_change(pi.node_hud2, "text", imagename2)
     else
-        pl[player].node_hud2 = hud_add(player, {
+        pi.node_hud2 = hud_add(player, {
             type = "image",
             alignment = {x=0.5, y=0.5},
             position = {x=0.5, y=0.8},
@@ -235,20 +246,23 @@ end
 
 
 function aom_wrench.do_building_creative(player, dtime, itemstack)
-    if pl[player].build_list then
-        minetest.bulk_set_node(pl[player].build_list, pl[player].node)
+    local pi = aom_wrench.check_player(player)
+    if pi.build_list then
+        minetest.bulk_set_node(pi.build_list, pi.node)
         aom_wrench.chat_send_player(player, minetest.colorize("#aaa", "Finished building!"))
-        pl[player].build_list = nil
+        pi.build_list = nil
     end
 end
 
 
+---@diagnostic disable-next-line: duplicate-set-field
 function aom_wrench.take_item(player, itemname, count)
+    local pi = aom_wrench.check_player(player)
     local inv = player:get_inventory()
     for i=0, inv:get_size("main") do
         local stack = inv:get_stack("main", i)
         if stack:get_name() == itemname and stack:get_count() >= (count or 1) then
-            if (count == nil) or pl[player].creative then return true end -- don't use items if in creative
+            if (count == nil) or pi.creative then return true end -- don't use items if in creative
             stack:take_item(count)
             inv:set_stack("main", i, stack)
             return true
@@ -259,14 +273,15 @@ end
 
 
 function aom_wrench.do_building(player, dtime, itemstack)
-    while pl[player].build_list do
-        local creative = pl[player].creative
+    local pi = aom_wrench.check_player(player)
+    while pi.build_list do
+        local creative = pi.creative
         if creative then return aom_wrench.do_building_creative(player, dtime, itemstack) end
 
         -- only at start of build, after releasing click
-        if not pl[player].build_index then
-            pl[player].build_index = 0
-            pl[player]._timer = 0.6
+        if not pi.build_index then
+            pi.build_index = 0
+            pi._timer = 0.6
             minetest.sound_play(("aom_wrench_clicks"), {
                 gain = 0.8,
                 pitch = 1,
@@ -276,16 +291,16 @@ function aom_wrench.do_building(player, dtime, itemstack)
         end
 
         -- only place nodes every n seconds
-        pl[player]._timer = (pl[player]._timer or 0) - dtime
-        if (not creative) and pl[player]._timer > 0 then break end
-        pl[player]._timer = 0.05
+        pi._timer = (pi._timer or 0) - dtime
+        if (not creative) and pi._timer > 0 then break end
+        pi._timer = 0.05
 
-        pl[player].build_index = (pl[player].build_index or 0) + 1
-        local build_pos = pl[player].build_list[pl[player].build_index]
+        pi.build_index = (pi.build_index or 0) + 1
+        local build_pos = pi.build_list[pi.build_index]
         -- if you reach the end of the stack, quit
         if not build_pos then
-            pl[player].build_list = nil
-            pl[player].build_index = nil
+            pi.build_list = nil
+            pi.build_index = nil
             aom_wrench.chat_send_player(player, minetest.colorize("#aaa", "Finished building!"))
             minetest.sound_play(("aom_wrench_plip"), {
                 gain = 0.2,
@@ -303,7 +318,7 @@ function aom_wrench.do_building(player, dtime, itemstack)
         end
 
         -- go through inventory and subtract an item
-        local found_item = creative or aom_wrench.take_item(player, pl[player].node.name, 1)
+        local found_item = creative or aom_wrench.take_item(player, pi.node.name, 1)
 
         if found_item then
             -- don't dig buildable_to node unless in creative
@@ -311,11 +326,12 @@ function aom_wrench.do_building(player, dtime, itemstack)
                 minetest.dig_node(build_pos)
             end
             -- actually place the node
-            minetest.set_node(build_pos, pl[player].node)
+            minetest.set_node(build_pos, pi.node)
 
             -- don't oom
             if (not creative) and core.get_modpath("aom_node_update") then
-                _G.aom_node_update.update_node_propagate(build_pos, "place", player, 15)
+                ---@diagnostic disable-next-line: undefined-global
+                aom_node_update.update_node_propagate(build_pos, "place", player, 15)
                 minetest.sound_play(("aom_wrench_plip"), {
                     gain = 0.1,
                     pitch = 0.5,
@@ -330,8 +346,8 @@ function aom_wrench.do_building(player, dtime, itemstack)
                 object = player,
             })
             -- reset and give up building this shape
-            pl[player].build_list = nil
-            pl[player].build_index = nil
+            pi.build_list = nil
+            pi.build_index = nil
         end
 
         if not creative then
@@ -367,12 +383,13 @@ function aom_wrench.get_pointed_position(player)
 end
 
 
-function aom_wrench.set_position(player, n)
+function aom_wrench.update_position(player, n)
     -- move the end marker
-    pl[player]["pos"..n] = vector.floor(vector.offset(pl[player]["pos"..n], 0.5, 0.5, 0.5))
-    if pl[player].ent[n] then
-        pl[player].ent[n].object:set_pos(pl[player]["pos"..n])
+    local pi = aom_wrench.check_player(player)
+    pi["pos"..n] = vector.floor(vector.offset(pi["pos"..n], 0.5, 0.5, 0.5))
+    if pi.ent[n] then
+        pi.ent[n].object:set_pos(pi["pos"..n])
     else
-        aom_wrench.add_entity(pl[player]["pos"..n], n, player)
+        aom_wrench.add_entity(pi["pos"..n], n, player)
     end
 end

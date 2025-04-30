@@ -6,41 +6,59 @@ local pl = aom_wrench.pl
 
 aom_wrench.max_dist = 16
 
+local function abandon_build(player)
+    local pi = aom_wrench.check_player(player)
+    aom_wrench.remove_all_ents(player)
+    pi.pos2 = nil
+    pi.pos1 = nil
+    if pi.build_list then
+        minetest.sound_play(("aom_wrench_not_allowed"), {
+            gain = 0.4,
+            pitch = 0.95,
+            object = player,
+        })
+        pi.build_list = nil
+        pi.build_index = nil
+    end
+end
+
 aom_wrench.prototype = {
     on_use = function (itemstack, player, pointed_thing)
-        if not pl[player] then pl[player] = aom_wrench.get_shell(player) end
+        local pi = aom_wrench.check_player(player)
         minetest.sound_play(("aom_wrench_plip"), {
             gain = 0.1,
             pitch = 0.6,
             object = player,
         })
 
-        pl[player].pos1 = aom_wrench.get_pointed_position(player)
+        pi.pos1 = aom_wrench.get_pointed_position(player)
 
-        if pl[player].pos1 then
-            pl[player].build_list = nil
-            pl[player].build_index = nil
-            aom_wrench.add_entity(pl[player].pos1, 1, player)
-            aom_wrench.set_position(player, 1)
-            aom_wrench.add_entity(pl[player].pos1, 2, player)
+        if pi.pos1 then
+            pi.build_list = nil
+            pi.build_index = nil
+            aom_wrench.add_entity(pi.pos1, 1, player)
+            aom_wrench.update_position(player, 1)
+            aom_wrench.add_entity(pi.pos1, 2, player)
         end
     end,
     -- SELECT A NODE
     on_place = function(itemstack, player, pointed_thing)
-        if not minetest.is_player(player) then return itemstack end
+        if not minetest.is_player(player) then return end
+        local pi = aom_wrench.check_player(player)
+        if pi.select_grace and pi.select_grace > 0 then return end
         minetest.sound_play(("aom_wrench_plip"), {
             gain = 0.1,
             pitch = 0.8,
             object = player,
         })
-        if not pl[player] then pl[player] = aom_wrench.get_shell(player) end
-        pl[player].node = minetest.get_node(pointed_thing.under)
+        if not pi then pi = aom_wrench.get_shell(player) end
+        pi.node = minetest.get_node(pointed_thing.under)
         aom_wrench.update_hud(player)
-        pl[player].build_list = nil
-        pl[player].build_index = nil
+        pi.build_list = nil
+        pi.build_index = nil
         aom_wrench.chat_send_player(player,
             minetest.colorize("#aaa", "Wrench set to ") ..
-            minetest.colorize("#9df", pl[player].node.name or "air")
+            minetest.colorize("#9df", pi.node.name or "air")
         )
     end,
     -- SELECT AIR
@@ -50,104 +68,105 @@ aom_wrench.prototype = {
             pitch = 0.8,
             object = player,
         })
-        if not pl[player] then pl[player] = aom_wrench.get_shell(player) end
+        local pi = aom_wrench.check_player(player)
         local pt = aom_wrench.get_pointed_thing(player, nil, true)
         if pt then
-            pl[player].node = minetest.get_node(pt.under)
+            pi.node = minetest.get_node(pt.under)
             aom_wrench.chat_send_player(player,
                 minetest.colorize("#aaa", "Wrench set to ") ..
-                minetest.colorize("#9df", pl[player].node.name or "air")
+                minetest.colorize("#9df", pi.node.name or "air")
             )
             return itemstack
         end
-        pl[player].node = {name="air"}
+        pi.node = {name="air"}
         aom_wrench.update_hud(player)
         aom_wrench.chat_send_player(player,
             minetest.colorize("#aaa", "Wrench set to ") ..
-            minetest.colorize("#9df", pl[player].node.name or "air")
+            minetest.colorize("#9df", pi.node.name or "air")
         )
         return itemstack
     end,
     -- MAIN
     on_step = function(itemstack, player, dtime)
-        if not pl[player] then pl[player] = aom_wrench.get_shell(player) return end
+        local pi = aom_wrench.check_player(player)
         local ctrl = player:get_player_control()
-        local creative = pl[player].creative
+        local creative = pi.creative
+
+        if pi.select_grace and pi.select_grace > 0 then
+            pi.select_grace = pi.select_grace - dtime
+        end
 
         -- show a preview of where you're placing it when you press a key
-        if (not pl[player].pos2) and ctrl and (not ctrl.dig) then
+        if (not pi.pos2) and ctrl and (not ctrl.dig) then
             local pointed, at_node = aom_wrench.get_pointed_position(player)
             if at_node or ctrl.sneak then
-                pl[player].pos1 = pointed
-                aom_wrench.set_position(player, 1)
+                pi.pos1 = pointed
+                aom_wrench.update_position(player, 1)
                 aom_wrench.show_entity(player, 1)
             else
                 aom_wrench.hide_entity(player, 1)
             end
-        elseif (not pl[player].pos2) and ctrl and ctrl.dig then
-            pl[player].pos1 = aom_wrench.get_pointed_position(player)
-            aom_wrench.set_position(player, 1)
+        elseif (not pi.pos2) and ctrl and ctrl.dig then
+            pi.pos1 = aom_wrench.get_pointed_position(player)
+            aom_wrench.update_position(player, 1)
             aom_wrench.show_entity(player, 1)
         end
 
-        if ctrl and ctrl.dig and pl[player].pos1 then
-            pl[player].pos2 = aom_wrench.get_pointed_position(player)
+        if ctrl and ctrl.dig and pi.pos1 then
+            if ctrl.place then
+                if ((not pi.select_grace) or pi.select_grace < 0) then
+                    abandon_build(player)
+                end
+                pi.select_grace = 1
+                return
+            end
+            pi.pos2 = aom_wrench.get_pointed_position(player)
 
             -- make sure you're not able to make giant server-crashing cubes:
-            local dist = aom_wrench.squaredist(pl[player].pos1, pl[player].pos2)
+            local dist = aom_wrench.squaredist(pi.pos1, pi.pos2)
             if (not creative) and (dist > aom_wrench.max_dist^2) or dist > 200^2 then
-                local dir = vector.direction(pl[player].pos1, pl[player].pos2)
-                pl[player].pos2 = vector.add(vector.multiply(dir, aom_wrench.max_dist), pl[player].pos1)
+                local dir = vector.direction(pi.pos1, pi.pos2)
+                pi.pos2 = vector.add(vector.multiply(dir, aom_wrench.max_dist), pi.pos1)
             end
 
-            aom_wrench.set_position(player, 2)
+            aom_wrench.update_position(player, 2)
         end
 
         -- actually place nodes
-        if pl[player].pos2 and ctrl and (not ctrl.dig) then
-            pl[player].pos1, pl[player].pos2 = aom_wrench.sort_positions(pl[player].pos1, pl[player].pos2)
-            local nodelist = aom_wrench.all_nodes_in(pl[player].pos1, pl[player].pos2)
+        if pi.pos2 and ctrl and (not ctrl.dig) then
+            pi.pos1, pi.pos2 = aom_wrench.sort_positions(pi.pos1, pi.pos2)
+            local nodelist = aom_wrench.all_nodes_in(pi.pos1, pi.pos2)
             -- set the list of node positions to place at
-            pl[player].build_list = (pl[player].node.name ~= "air" or creative) and nodelist
-            pl[player].pos1, pl[player].pos2 = nil, nil
+            pi.build_list = (pi.node.name ~= "air" or creative) and nodelist
+            pi.pos1, pi.pos2 = nil, nil
             aom_wrench.remove_all_ents(player)
-            if (not creative) and not aom_wrench.take_item(player, pl[player].node.name, nil) then
+            if (not creative) and not aom_wrench.take_item(player, pi.node.name, nil) then
                 minetest.sound_play(("aom_wrench_not_allowed"), {
                     gain = 0.4,
                     pitch = 0.95,
                     object = player,
                 })
-                pl[player].build_list = nil
-                pl[player].build_index = nil
+                pi.build_list = nil
+                pi.build_index = nil
             end
-            pl[player].pos2 = nil
+            pi.pos2 = nil
         end
 
         -- do the building tick
         aom_wrench.do_building(player, dtime, itemstack)
     end,
     on_select = function(itemstack, player)
-        if not pl[player] then pl[player] = aom_wrench.get_shell(player) end
+        local pi = aom_wrench.check_player(player)
         aom_wrench.update_hud(player)
     end,
     on_deselect = function(itemstack, player)
-        aom_wrench.remove_all_ents(player)
-        pl[player].pos2 = nil
-        pl[player].pos1 = nil
-        if pl[player].build_list then
-            minetest.sound_play(("aom_wrench_not_allowed"), {
-                gain = 0.4,
-                pitch = 0.95,
-                object = player,
-            })
-            pl[player].build_list = nil
-            pl[player].build_index = nil
-        end
-        if pl[player].node_hud then
-            player:hud_remove(pl[player].node_hud)
-            player:hud_remove(pl[player].node_hud2)
-            pl[player].node_hud = nil
-            pl[player].node_hud2 = nil
+        local pi = aom_wrench.check_player(player)
+        pi.select_grace = 0
+        if pi.node_hud then
+            player:hud_remove(pi.node_hud)
+            player:hud_remove(pi.node_hud2)
+            pi.node_hud = nil
+            pi.node_hud2 = nil
         end
     end,
 }
