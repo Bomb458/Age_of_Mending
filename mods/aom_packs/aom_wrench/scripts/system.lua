@@ -121,7 +121,7 @@ local entity = {
         if self._timer < 0 then self._timer = 1
         else self._timer = self._timer - dtime return end
 
-        if (not self._parent) or (not aom_wrench.pl[self._parent]) or (not aom_wrench.pl[self._parent]["pos"..self._type]) then
+        if (not self._parent) or (not aom_wrench.pl[self._parent]) then
             self.object:remove()
             return
         end
@@ -136,6 +136,11 @@ end
 
 
 function aom_wrench.add_entity(pos, ent_type, player)
+    local pi = aom_wrench.check_player(player)
+    local existing_ent = pi.ent[ent_type]
+    if existing_ent and existing_ent.object and existing_ent.object:get_pos() then
+        return
+    end
     local object = minetest.add_entity(pos, "aom_wrench:wrench_ENTITY")
     local _tex = aom_wrench.get_entity_texture(ent_type)
     object:set_properties({
@@ -144,10 +149,6 @@ function aom_wrench.add_entity(pos, ent_type, player)
     local self = object:get_luaentity()
     if not self then object:remove() return end
     self._parent = player
-    local pi = aom_wrench.check_player(player)
-    if pi.ent[ent_type] then
-        pi.ent[ent_type].object:remove()
-    end
     pi.ent[ent_type] = self
 end
 
@@ -168,7 +169,8 @@ end
 
 function aom_wrench.show_entity(player, n)
     local pi = aom_wrench.check_player(player)
-    if pi.ent[n] and (not pi.ent[n].object:get_properties().is_visible) then
+    local props = pi.ent[n] and pi.ent[n].object and pi.ent[n].object:get_properties()
+    if props and (not props.is_visible) then
         pi.ent[n].object:set_properties({
             is_visible = true,
         })
@@ -387,10 +389,10 @@ end
 function aom_wrench.update_position(player, n)
     -- move the end marker
     local pi = aom_wrench.check_player(player)
-    pi["pos"..n] = vector.floor(vector.offset(pi["pos"..n], 0.5, 0.5, 0.5))
+    local pos = vector.floor(vector.offset(pi["pos"..n], 0.5, 0.5, 0.5))
     if pi.ent[n] then
-        pi.ent[n].object:set_pos(pi["pos"..n])
+        pi.ent[n].object:set_pos(pos)
     else
-        aom_wrench.add_entity(pi["pos"..n], n, player)
+        aom_wrench.add_entity(pos, n, player)
     end
 end
