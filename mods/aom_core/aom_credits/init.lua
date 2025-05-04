@@ -53,7 +53,7 @@ aom_credits.form:add_children({
 					S("- game design and project direction"), "\n",
 					S("- art direction and aesthetics"), "\n",
 					S("- systems and gameplay programming"), "\n",
-					S("- textures, models, animations,"), "\n",
+					S("- textures, models, animations"), "\n",
 					S("- music, most sounds"), "\n",
 					S("- lore, worldbuilding and backstory"), "\n",
 					S("- items, nodes and tools"), "\n",
