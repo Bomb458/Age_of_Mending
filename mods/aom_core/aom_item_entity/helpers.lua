@@ -63,7 +63,10 @@ function aom_item_entity.player_can_pickup(self, player)
     local is_dropper = self.dropped_by == player:get_player_name()
     if not ((not is_dropper) or (self.age > pickup_delay)) then return false end
     -- don't pick up items past the player set distance
-    local max_dist = aom_item_entity.get(player, "item_auto_pickup_max_dist", 1)
+    local max_dist = math.min(
+        aom_item_entity.get(player, "item_pickup_max_dist", 2.5),
+        aom_item_entity.get(player, "item_auto_pickup_max_dist", 2.5)
+    )
     local pos = self.object:get_pos()
     local ppos = player:get_pos()
     pos.y = ppos.y

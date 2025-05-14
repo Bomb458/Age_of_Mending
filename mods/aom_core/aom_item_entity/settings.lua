@@ -15,6 +15,7 @@ if minetest.get_modpath("age_of_mending") ~= nil then
     aom_settings.register_setting("item_water_push_vel", 4, "Items push vel in water", "server")
     aom_settings.register_setting("item_sound", 0.2, "Item move sounds", "server")
     aom_settings.register_setting("item_merge_dist", 0.6, "Item merge distance", "server")
+    aom_settings.register_setting("item_pickup_max_dist", 2.5, "Pickup max distance", "server")
     aom_settings.register_setting("item_lay_flat", true, "Items lay flat", "server")
     aom_settings.register_setting("item_float_height", 0.3, "Item float height on ground", "server")
     aom_settings.register_setting("item_burn_in_fire", true, "Items can burn in fire", "server")

@@ -26,7 +26,7 @@ aom_item_entity.LISTEN("on_magnet", function(self, dtime)
                 self:enable_physics()
                 self.object:set_velocity(vector.new(0,0,0))
             end
-        elseif dist < aom_item_entity.settings.magnet_radius then
+        elseif dist < aom_item_entity.get(player, "item_pickup_max_dist", 2.5) then
             local dir = vector.direction(pos, target)
             dir.y = dir.y + (0.05)
             local vel = vector.multiply(dir, aom_item_entity.settings.magnet_speed)
@@ -36,7 +36,7 @@ aom_item_entity.LISTEN("on_magnet", function(self, dtime)
             vel = vector.add(lvel, vel)
 
             self.object:set_velocity(vel)
-        elseif self._picking_up_by and (dist > aom_item_entity.settings.magnet_radius + 0.3) then
+        elseif self._picking_up_by and (dist > aom_item_entity.get(player, "item_pickup_max_dist", 2.5) + 0.3) then
             self:enable_physics()
             self._picking_up_by = nil
         end
@@ -77,7 +77,7 @@ aom_item_entity.on_globalstep = function(dtime)
             if player:get_meta():get_string("dead") == "true" then break end
 
             local pos = aom_item_entity.get_eyepos(player, -1)
-            local objects = minetest.get_objects_inside_radius(pos, aom_item_entity.settings.magnet_radius)
+            local objects = minetest.get_objects_inside_radius(pos, aom_item_entity.get(player, "item_pickup_max_dist", 2.5))
             for k, obj in pairs(objects) do
                 local ent = obj:get_luaentity()
                 if ent and ent.name == "__builtin:item" then
