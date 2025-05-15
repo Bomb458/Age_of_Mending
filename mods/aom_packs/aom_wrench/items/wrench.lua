@@ -29,6 +29,7 @@ aom_wrench.prototype = {
         pi.pos1 = aom_wrench.get_pointed_position(player)
 
         if pi.pos1 then
+            pi.pos1 = vector.round(pi.pos1)
             pi.place_mode = 1
             pi.build_list = nil
             pi.build_index = nil
@@ -95,6 +96,7 @@ aom_wrench.prototype = {
         if not pi.place_mode then pi.place_mode = 0 end
 
         local pointed, at_node = aom_wrench.get_pointed_position(player)
+        pointed = pointed and vector.round(pointed)
 
         if pi.place_mode == 0 then
             if at_node or ctrl.sneak then
@@ -124,6 +126,7 @@ aom_wrench.prototype = {
             aom_wrench.show_entity(player, 2)
 
             pi.pos2 = aom_wrench.get_pointed_position(player)
+            pi.pos2 = pi.pos2 and vector.round(pi.pos2)
             -- make sure you're not able to make giant server-crashing cubes:
             local dist = aom_wrench.squaredist(pi.pos1, pi.pos2)
             if (not creative) and (dist > aom_wrench.max_dist^2) or dist > 200^2 then

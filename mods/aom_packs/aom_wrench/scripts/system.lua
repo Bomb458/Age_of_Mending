@@ -389,7 +389,7 @@ end
 function aom_wrench.update_position(player, n)
     -- move the end marker
     local pi = aom_wrench.check_player(player)
-    local pos = vector.floor(vector.offset(pi["pos"..n], 0.5, 0.5, 0.5))
+    local pos = pi["pos"..n]
     if pi.ent[n] then
         pi.ent[n].object:set_pos(pos)
     else
