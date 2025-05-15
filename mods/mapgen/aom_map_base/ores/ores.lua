@@ -163,7 +163,7 @@ function aom_map_base.register_ores_for_node(in_node, flags)
         ore            = (flags.node_prefix or in_node).."_gold_ore",
         wherein        = {in_node},
         clust_scarcity = 2500 / ore_mult,
-        clust_num_ores = 5,
+        clust_num_ores = 6,
         clust_size     = 4,
         y_min = alt_min,
         y_max = sealevel - 40,
@@ -173,11 +173,22 @@ function aom_map_base.register_ores_for_node(in_node, flags)
         -- ore            = "aom_util:light_node_14",
         ore            = (flags.node_prefix or in_node).."_gold_ore",
         wherein        = {in_node},
+        clust_scarcity = 5000 / ore_mult,
+        clust_num_ores = 16,
+        clust_size     = 4,
+        y_min = alt_min,
+        y_max = sealevel - 200,
+    })
+    minetest.register_ore({
+        ore_type       = "scatter",
+        ore            = "aom_util:light_node_14",
+        -- ore            = (flags.node_prefix or in_node).."_gold_ore",
+        wherein        = {in_node},
         clust_scarcity = 7000 / ore_mult,
         clust_num_ores = 7,
         clust_size     = 3,
-        y_min = sealevel - 4,
-        y_max = sealevel + 3,
+        y_min = sealevel - 6,
+        y_max = sealevel + 6,
     })
     minetest.register_ore({
         ore_type       = "scatter",
