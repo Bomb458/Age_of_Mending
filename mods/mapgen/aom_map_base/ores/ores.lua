@@ -22,7 +22,7 @@ function aom_map_base.register_ores_for_node(in_node, flags)
     })
     minetest.register_ore({
         ore_type       = "scatter",
-        ore            = (flags.node_prefix or in_node).."_coal_ore", --"aom_lights:torch", -- use this for testing
+        ore            = (flags.node_prefix or in_node).."_coal_ore",
         wherein        = {in_node},
         clust_scarcity = 10900 / ore_mult,
         clust_num_ores = 20,
@@ -44,7 +44,7 @@ function aom_map_base.register_ores_for_node(in_node, flags)
     end
 
     -- IRON
-    if not flags.skip.tin then
+    if not flags.skip.iron then
     minetest.register_ore({
         ore_type       = "scatter",
         ore            = (flags.node_prefix or in_node).."_iron_ore",
@@ -65,7 +65,6 @@ function aom_map_base.register_ores_for_node(in_node, flags)
         y_min = sealevel + 50,
         y_max = alt_max,
     })
-    -- lower is more ores?
     minetest.register_ore({
         ore_type       = "scatter",
         ore            = (flags.node_prefix or in_node).."_iron_ore",
