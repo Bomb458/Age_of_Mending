@@ -13,9 +13,12 @@ end
 
 aom_vehicleapi.friction_fix = {
     initial_properties = {
-        visual = "cube",
-        textures = {"blank.png", "blank.png", "blank.png", "blank.png", "blank.png", "blank.png"},
+        -- visual = "cube",
+        -- textures = {"blank.png", "blank.png", "blank.png", "blank.png", "blank.png", "blank.png"},
         -- textures = {"white.png", "white.png", "white.png", "white.png", "white.png", "white.png"},
+        visual = "mesh",
+        mesh = "blank.obj",
+        textures = {"blank.png"},
         use_texture_alpha = true,
         stepheight = 0,
         physical = false,
@@ -109,6 +112,7 @@ function aom_vehicleapi.friction_fix_start(self, player, pi)
     local ent = obj and obj:get_luaentity()
     if not ent then return end
     pi._ff_obj = obj
+
     player:set_attach(obj)
 
     local parent_yaw = aom_vehicleapi.get_actual_yaw(self)

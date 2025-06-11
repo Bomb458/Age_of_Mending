@@ -165,8 +165,8 @@ function aom_vehicleapi.add_platform_under_player(self, player)
     local s = vector.new(1, 0.2, 1)
     pos.y = veh_pos.y + aom_vehicleapi.get_platform_y(self, player, self._aomv_pl[player:get_player_name()])
 
-    local obj = minetest.add_entity(pos, "aom_vehicleapi:platform_ENTITY")
-    local ent = obj:get_luaentity()
+    local obj = core.add_entity(pos, "aom_vehicleapi:platform_ENTITY")
+    local ent = obj and obj:get_luaentity()
     if obj and ent then
         ent._aom_collisionbox = {
             -s.x, -s.y*2, -s.z, s.x, 0, s.z
@@ -177,7 +177,6 @@ function aom_vehicleapi.add_platform_under_player(self, player)
         obj:set_properties({
             visual_size = s * 2,
             collisionbox = ent._aom_collisionbox,
-            visual = "none",
         })
     end
 
@@ -187,8 +186,11 @@ end
 local cbox = {-2, 0, -2, 2, 6/16, 2}
 aom_vehicleapi.platform = {
     initial_properties = {
-        visual = "cube",
-        textures = {"white.png", "white.png", "white.png", "white.png", "white.png", "white.png"},
+        -- visual = "cube",
+        -- textures = {"white.png", "white.png", "white.png", "white.png", "white.png", "white.png"},
+        visual = "mesh",
+        mesh = "blank.obj",
+        textures = {"blank.png"},
         use_texture_alpha = false,
         stepheight = 0,
         hp_max = 20,

@@ -134,9 +134,9 @@ end
 
 aom_vehicleapi.sound_player_entity = {
     initial_properties = {
-        visual = "none",
-        -- textures = {"blank.png", "blank.png", "blank.png", "blank.png", "blank.png", "blank.png"},
-        -- textures = {"white.png", "white.png", "white.png", "white.png", "white.png", "white.png"},
+        visual = "mesh",
+        mesh = "blank.obj",
+        textures = {"blank.png"},
         -- use_texture_alpha = true,
         stepheight = 0,
         physical = false,
