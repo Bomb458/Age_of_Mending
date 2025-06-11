@@ -37,10 +37,10 @@ for i=0, max do
             lacunarity = 1.15,
         },
         biomes = {
-            "underworld_bridges",
-            "ocean",
+            -- "underworld_bridges",
+            -- "ocean",
             "ash_forest",
-            "oak_forest_dense_1",
+            -- "oak_forest_dense_1",
             "ruined_valley",
             "oak_forest",
             "taiga_tall",

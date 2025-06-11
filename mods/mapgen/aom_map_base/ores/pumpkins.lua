@@ -7,7 +7,7 @@ local size = 20
 local biomes = {
     "grasslands",
     "grasslands_valley",
-    "oak_forest_dense_1",
+    -- "oak_forest_dense_1",
     "oak_forest_dense",
     "oak_forest",
     "tundra",

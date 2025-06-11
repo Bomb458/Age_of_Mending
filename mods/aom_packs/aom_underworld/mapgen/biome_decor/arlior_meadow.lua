@@ -3,7 +3,7 @@ local alt_max = aom_underworld.alt_max
 local alt_min = aom_underworld.alt_min
 local sch = aom_underworld.get_schematic_path
 
-local this_biome = "aom_underworld_arlior_meadow"
+local this_biome = "underworld_arlior_meadow"
 
 -------------------------------
 --------- DECORATIONS ---------

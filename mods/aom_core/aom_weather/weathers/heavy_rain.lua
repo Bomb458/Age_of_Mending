@@ -182,7 +182,7 @@ aom_weather.register_weather("heavy_rain", {
         -- "underworld_bridges",
         "ocean",
         "ash_forest",
-        "oak_forest_dense_1",
+        -- "oak_forest_dense_1",
         "ruined_valley",
         "oak_forest",
         "taiga_tall",

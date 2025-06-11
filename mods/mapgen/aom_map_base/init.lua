@@ -11,7 +11,7 @@ aom_biomes.registered = {}
 
 function aom_biomes.register_biome(biome, groups)
     -- aom_biomes[biome.name] = groups
-    aom_biomes.registered[biome.name] = 1
+    table.insert(aom_biomes.registered, biome.name)
     minetest.register_biome(biome)
     for _, group in pairs(groups) do
         if not aom_biomes[group] then

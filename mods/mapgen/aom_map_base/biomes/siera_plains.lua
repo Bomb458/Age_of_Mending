@@ -418,7 +418,7 @@ minetest.register_ore({
     noise_params = np,
     y_max = alt_max,
     y_min = sealevel,
-    biomes = {this_biome},
+    biomes = these_biomes,
 })
 np.seed = 42983
 minetest.register_ore({
@@ -430,5 +430,5 @@ minetest.register_ore({
     noise_params = np,
     y_max = alt_max,
     y_min = sealevel,
-    biomes = {this_biome},
+    biomes = these_biomes,
 })

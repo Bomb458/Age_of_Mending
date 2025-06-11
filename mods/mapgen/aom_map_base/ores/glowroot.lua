@@ -20,8 +20,8 @@ minetest.register_decoration({
     biomes = {
         "oak_forest_dense",
         "oak_forest_dense_ocean",
-        "oak_forest_dense_1",
-        "oak_forest_dense_1_ocean",
+        -- "oak_forest_dense_1",
+        -- "oak_forest_dense_1_ocean",
     },
     y_max = alt_max,
     y_min = sealevel - 10,
