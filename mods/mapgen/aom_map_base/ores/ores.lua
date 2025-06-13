@@ -180,8 +180,8 @@ function aom_map_base.register_ores_for_node(in_node, flags)
     })
     minetest.register_ore({
         ore_type       = "scatter",
-        ore            = "aom_util:light_node_14",
-        -- ore            = (flags.node_prefix or in_node).."_gold_ore",
+        -- ore            = "aom_util:light_node_14",
+        ore            = (flags.node_prefix or in_node).."_gold_ore",
         wherein        = {in_node},
         clust_scarcity = 7000 / ore_mult,
         clust_num_ores = 7,
