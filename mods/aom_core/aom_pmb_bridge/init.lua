@@ -980,7 +980,7 @@ animals:wolf]]
 for i, name in ipairs(string.split(entity_list, "\n", false)) do
 	minetest.register_entity(":"..(forward and "pmb_" or "aom_") .. name, {
 		initial_properties = {
-			visual = "none",
+			is_visible = false,
 			stepheight = 0,
 			physical = false,
 			pointable = false,
