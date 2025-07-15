@@ -94,13 +94,14 @@ function aom_hammer.paint_node(itemstack, player, pointed_thing)
     end
     if not pointed_thing then return end
     if not pi.node then return end
-    if core.get_item_group(pi.node, "player_place_only") > 0 then return end
-    if core.get_item_group(pi.node, "unobtainable") > 0 then return end
+    local is_creative = core.is_creative_enabled(player:get_player_name())
+    if (core.get_item_group(pi.node, "player_place_only") > 0) then return end
+    if (not is_creative) and (core.get_item_group(pi.node, "unobtainable") > 0) then return end
     local ctrl = player:get_player_control()
     local keep_param = ctrl.aux1
     -- make sure you have a stack
     local stack_index = aom_hammer.find_item_index_in_inv(player, pi.node)
-    if not stack_index then return end
+    if (not is_creative) and not stack_index then return end
 
     -- figure out if the node you're pointing at can actually be painted
     local tool_caps = itemstack:get_tool_capabilities().groupcaps
@@ -123,7 +124,7 @@ function aom_hammer.paint_node(itemstack, player, pointed_thing)
     end
     if not can_paint then return end
     local inv = player:get_inventory()
-    if use_item_index_in_inventory(inv, stack_index) then
+    if (is_creative) or use_item_index_in_inventory(inv, stack_index) then
         local stacks = minetest.get_node_drops(node, itemstack)
         for i, stack in pairs(stacks) do
             stack = inv:add_item("main", stack)
