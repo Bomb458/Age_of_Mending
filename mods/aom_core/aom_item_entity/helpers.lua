@@ -102,9 +102,9 @@ function aom_item_entity.new_drop(itemstack, dropper, pos)
 
             aom_item_entity.SIGNAL("on_item_drop", ent, item, dropper)
 		end
-		return itemstack
+		return itemstack, obj
 	end
-    return nil
+    return nil, nil
 end
 -- overwrite
 minetest.item_drop = aom_item_entity.new_drop
