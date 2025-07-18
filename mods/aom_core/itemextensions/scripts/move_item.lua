@@ -40,7 +40,6 @@ end)
 
 function ItemExtensions.on_move._on_moved(player, info)
     if not info.from_stack then
-        core.log("NO STACK")
         return
     end
     local stack = info.from_stack
@@ -113,7 +112,7 @@ end
 core.register_allow_player_inventory_action(function(player, action, inventory, inventory_info)
     local info = fix_bad_inventory_info_fields(player, action, inventory, inventory_info)
 
-    core.log(tostring(info.from_stack) .. "  :  " .. tostring(info.to_stack))
+    -- core.log(tostring(info.from_stack) .. "  :  " .. tostring(info.to_stack))
 
     local idef = info.from_stack and info.from_stack:get_definition()
     if not idef then return end

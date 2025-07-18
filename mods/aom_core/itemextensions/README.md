@@ -1,4 +1,22 @@
 # Item Extensions
+This API aims to provide easy high and medium level features to maximise the control developers have over itemstacks, and make it easier to use them overall. Ideally, this covers all item functionality that is standard to games in general.
+
+## Feature Rundown
+- Items can run any code on step on a wielded item
+- Items know when they are selected and deselected (wielded) and selected items are deselected when dropped
+- Items can run code on any item in the inventory whether wielded or not
+- Items can decide if they should be allowed to be moved from one slot to another
+- Items know when they are moved
+- Items know when dropped and can prevent being dropped
+- Items can modify the dropped item object after it is created
+- Equipment system:
+    - Game can define equipment lists, where items are "active"
+    - Items know when they are equipped and unequipped
+    - Items can run on_step while equipped
+- Control over item movement
+    - Game can decide that some lists will only allow some item groups to be placed in them, e.g. for armor or backpacks
+    - Same as above but for individual inventory slots
+
 API list:
 ```lua
 itemdef = {
