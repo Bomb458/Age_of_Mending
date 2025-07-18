@@ -3,11 +3,13 @@ ItemExtensions.on_move = {}
 
 ItemExtensions.on_move.listeners = {}
 
+-- register a callback to be notified when an item is moved, put or taken from any player inventory
 function ItemExtensions.on_move.register_on_move_item(name, func)
     if not ItemExtensions.on_move.listeners[name] then ItemExtensions.on_move.listeners[name] = {} end
     ItemExtensions.on_move.listeners[name][#ItemExtensions.on_move.listeners[name]+1] = func
 end
 
+-- make a standard inventory_info table instead of having to do this logic within other functions
 local function fix_bad_inventory_info_fields(player, action, inventory, inventory_info)
     local info = {}
     -- deal with the silly way this callback gives its parameters
@@ -18,10 +20,11 @@ local function fix_bad_inventory_info_fields(player, action, inventory, inventor
         info.from_index = inventory_info.from_index
         info.from_stack = inventory:get_stack(inventory_info.from_list, inventory_info.from_index)
         info.to_stack = inventory:get_stack(inventory_info.to_list, inventory_info.to_index)
-        info.stack = info.to_stack
+        info.stack = info.from_stack
     elseif (action == "put") then
         info.to_list = inventory_info.listname
         info.to_index = inventory_info.index
+        info.from_stack = inventory_info.stack
         info.stack = inventory_info.stack
     elseif (action == "take") then
         info.from_list = inventory_info.listname
@@ -32,6 +35,7 @@ local function fix_bad_inventory_info_fields(player, action, inventory, inventor
     return info
 end
 
+-- notify that an item has been moved
 core.register_on_player_inventory_action(function(player, action, inventory, inventory_info)
     local info = fix_bad_inventory_info_fields(player, action, inventory, inventory_info)
     ItemExtensions.on_move._on_moved(player, info)
@@ -90,6 +94,7 @@ end)
 ItemExtensions.on_move._inventory_slot_groups = {}
 ItemExtensions.on_move._inventory_list_groups = {}
 
+-- allow items in this group to be placed in this specific slot
 function ItemExtensions.on_move.bind_group_to_inventory_slot(group, listname, listindex)
     local invslots = ItemExtensions.on_move._inventory_slot_groups
     if not invslots[listname] then invslots[listname] = {} end
@@ -97,18 +102,14 @@ function ItemExtensions.on_move.bind_group_to_inventory_slot(group, listname, li
     table.insert(invslots[listname][listindex], group)
 end
 
+-- allow items in this group to be placed in this list
 function ItemExtensions.on_move.bind_group_to_inventory_list(group, listname)
     local invslots = ItemExtensions.on_move._inventory_list_groups
     if not invslots[listname] then invslots[listname] = {} end
     table.insert(invslots[listname], group)
 end
 
--- ItemExtensions.on_move.bind_group_to_inventory_list("armor_any_slot", "armor")
--- ItemExtensions.on_move.bind_group_to_inventory_slot("armor_head", "armor", 1)
--- ItemExtensions.on_move.bind_group_to_inventory_slot("armor_chest", "armor", 2)
--- ItemExtensions.on_move.bind_group_to_inventory_slot("armor_legs", "armor", 3)
--- ItemExtensions.on_move.bind_group_to_inventory_slot("armor_boots", "armor", 4)
-
+-- return 0 to prevent, else nil for allow, a number for num of items allowed to move
 core.register_allow_player_inventory_action(function(player, action, inventory, inventory_info)
     local info = fix_bad_inventory_info_fields(player, action, inventory, inventory_info)
 
@@ -117,6 +118,7 @@ core.register_allow_player_inventory_action(function(player, action, inventory, 
     local idef = info.from_stack and info.from_stack:get_definition()
     if not idef then return end
 
+    -- run any callbacks in the item
     if idef._on_inventory_move_allow then
         local ret = idef._on_inventory_move_allow(info.from_stack, player, info)
         if ret ~= nil then return ret end
@@ -125,6 +127,7 @@ core.register_allow_player_inventory_action(function(player, action, inventory, 
     -- nothing is defined for this list name so just forget about it
     if not ItemExtensions.on_move._inventory_slot_groups[info.to_list] then return end
 
+    -- go through the groups that are allowed for this list
     local listgroups = ItemExtensions.on_move._inventory_list_groups[info.to_list]
     if listgroups then
         for i, groupname in ipairs(listgroups) do
@@ -132,6 +135,7 @@ core.register_allow_player_inventory_action(function(player, action, inventory, 
         end
     end
 
+    -- go through the groups that are allowed for this slot
     local listslots = ItemExtensions.on_move._inventory_slot_groups[info.to_list]
     local slotgroups = listslots[info.to_index]
 

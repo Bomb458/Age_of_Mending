@@ -134,7 +134,7 @@ local function player_tick(player, dtime)
         end
     end
 
-
+    -- on step
     if w.def._on_step then
         local ret = on_step(ItemStack(w.stack), player, dtime)
         ret = w.def._on_step(ItemStack(ret or w.stack), player, dtime) or ret
@@ -143,7 +143,6 @@ local function player_tick(player, dtime)
             w.stack = ItemStack(ret)
         end
     end
-
 
     -- only set any changes if changes were made
     if w.stack_changed then
@@ -158,7 +157,6 @@ local function player_tick(player, dtime)
     pi.last_stack = w.stack
 
     do_player_inventory_tick(player, dtime)
-    -- cool, desel, windup, decel, cool
 end
 
 core.register_globalstep(function(dtime)

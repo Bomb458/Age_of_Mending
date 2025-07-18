@@ -3,7 +3,7 @@ This API aims to provide easy high and medium level features to maximise the con
 
 ## Feature Rundown
 - Items can run any code on step on a wielded item
-- Items know when they are selected and deselected (wielded) and selected items are deselected when dropped
+- Items know when they are selected and deselected (wielded) and selected items are deselected when dropped or on player logout
 - Items can run code on any item in the inventory whether wielded or not
 - Items can decide if they should be allowed to be moved from one slot to another
 - Items know when they are moved
@@ -17,7 +17,7 @@ This API aims to provide easy high and medium level features to maximise the con
     - Game can decide that some lists will only allow some item groups to be placed in them, e.g. for armor or backpacks
     - Same as above but for individual inventory slots
 
-API list:
+## API list
 ```lua
 itemdef = {
     -- just started wielding

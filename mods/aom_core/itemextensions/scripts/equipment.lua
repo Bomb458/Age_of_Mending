@@ -45,3 +45,4 @@ function ItemExtensions.equipment._test_and_call_equipment(stack, player, info, 
         ItemExtensions.equipment.on_unequipped(stack, player, info, idef)
     end
 end
+--TODO: make equipment unequip on logout
