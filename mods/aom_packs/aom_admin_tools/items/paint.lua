@@ -90,10 +90,10 @@ minetest.register_tool("aom_admin_tools:paint", {
     on_use = function (itemstack, player, pointed_thing)
         return paint(itemstack, player)
     end,
-    on_step = function(itemstack, player, dtime)
+    _on_step = function(itemstack, player, dtime)
         return paint(itemstack, player)
     end,
-    on_deselect = function(itemstack, player)
+    _on_deselect = function(itemstack, player)
     end,
 })
 

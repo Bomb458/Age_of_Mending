@@ -2,13 +2,13 @@
 
 function aom_util.register_on_wield(param)
     minetest.override_item(param.name, {
-        on_select = function(wieldstack, player)
+        _on_select = function(wieldstack, player)
             return param.on_change_to_item and param.on_change_to_item(player, wieldstack) or nil
         end,
-        on_deselect = function(wieldstack, player)
+        _on_deselect = function(wieldstack, player)
             return param.on_change_from_item and param.on_change_from_item(player, wieldstack) or nil
         end,
-        on_step = function(wieldstack, player, dtime)
+        _on_step = function(wieldstack, player, dtime)
             return param.on_step and param.on_step(player, dtime, wieldstack) or nil
         end,
     })

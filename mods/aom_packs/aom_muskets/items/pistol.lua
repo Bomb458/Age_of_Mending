@@ -154,7 +154,6 @@ aom_muskets.register_musket_reloader({
     time = 3,
     loaded = "aom_muskets:pistol_loaded",
     on_load = on_load,
-    on_step = nil,
     require_wield = true,
     sneak_boost = 1,
     sprint_boost = 1,

@@ -15,9 +15,9 @@ minetest.register_tool("aom_machines:wirecutters", {
     on_use = aom_wire.wirecutters.on_use,
     on_place = aom_wire.wirecutters.on_place,
     on_secondary_use = aom_wire.wirecutters.on_secondary_use,
-    on_step = aom_wire.wirecutters.on_step,
-    on_select = aom_wire.wirecutters.on_select,
-    on_deselect = aom_wire.wirecutters.on_deselect,
+    _on_step = aom_wire.wirecutters.on_step,
+    _on_select = aom_wire.wirecutters.on_select,
+    _on_deselect = aom_wire.wirecutters.on_deselect,
 })
 
 if aom_machines.has_aom_tcraft then

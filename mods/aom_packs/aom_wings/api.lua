@@ -493,7 +493,7 @@ end
 
 
 -- items will use this in their on_step
-function aom_wings.on_equipment_step(itemstack, player, dtime)
+function aom_wings.on_equipment_step(itemstack, player, dtime, list_name, list_index)
     if not player then return end
     if not has_perms(player, "wings_flight") then return end
     aom_wings.check_player(player)

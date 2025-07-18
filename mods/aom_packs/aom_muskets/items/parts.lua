@@ -9,7 +9,7 @@ minetest.register_craftitem("aom_muskets:flintlock_mechanism", {
     _tt_color = 3,
     _tt_long_desc = S("Used in crafting flintlock firearms"),
     inventory_image = "aom_muskets_mechanism.png",
-    groups = { item_tin_bar = 1, craftitem = 1, },
+    groups = { item_flintlock_mechanism = 1, craftitem = 1, },
 })
 
 if aom_vars.technology_level >= 4 then

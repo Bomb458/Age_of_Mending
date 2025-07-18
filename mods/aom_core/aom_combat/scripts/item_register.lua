@@ -66,7 +66,7 @@ aom_combat.defaults.sword = {
             return aom_combat.cooldown.custom_start(itemstack, user, duration, "block")
         end
     end,
-    on_step = function(itemstack, player, dtime)
+    _on_step = function(itemstack, player, dtime)
         local ctrl = player:get_player_control()
         local mode = aom_combat.cooldown.get_mode(itemstack)
 
@@ -89,7 +89,7 @@ aom_combat.defaults.sword = {
         end
     end,
 
-    on_deselect = function(itemstack, player)
+    _on_deselect = function(itemstack, player)
         return aom_combat.cooldown.cooldown_complete(itemstack, player)
     end,
 

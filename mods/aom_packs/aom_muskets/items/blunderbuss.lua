@@ -155,9 +155,6 @@ aom_muskets.register_musket_reloader({
     time = 5,
     loaded = "aom_muskets:blunderbuss_loaded",
     on_load = on_load,
-    -- on_step = function(player, dtime, itemstack)
-    --     return aom_muskets.on_step_quick_reload(player, dtime, itemstack, {min=7, max=10})
-    -- end,
     require_wield = true,
     sneak_boost = 1.0,
     sprint_boost = 1.0,

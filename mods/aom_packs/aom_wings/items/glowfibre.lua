@@ -9,8 +9,9 @@ minetest.register_tool("aom_wings:glowfibre", {
     "Jump while falling to activate, or use [sprint] + [up] + [place] to slingshot.",
     inventory_image = "aom_wings_glowfibre.png",
 
-    _on_equipment_step = function(itemstack, player, dtime)
-        local ret = aom_wings.on_equipment_step(itemstack, player, dtime)
+    _on_equipment_step = function(itemstack, player, dtime, list_name, list_index)
+        -- if list_name ~= "armor" and list_index ~= 2 then return end
+        local ret = aom_wings.on_equipment_step(itemstack, player, dtime, list_name, list_index)
 
         local pi = aom_wings.get_player_info(player)
         if pi and pi.flying then
@@ -123,7 +124,7 @@ minetest.register_tool("aom_wings:glowfibre", {
     _wings_on_land = function(itemstack, player)
     end,
 
-    groups = { wings = 1, armor_chest = 1, tool = 1, },
+    groups = { wings = 1, armor_chest = 1, tool = 1, equipment_armor = 1 },
 })
 
 if minetest.get_modpath("aom_tcraft") then

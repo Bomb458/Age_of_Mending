@@ -182,7 +182,7 @@ minetest.register_tool("aom_admin_tools:fill", {
         send_message(player, "#6af", "selection set to ".. "air")
         return itemstack
     end,
-    on_step = function(itemstack, player, dtime)
+    _on_step = function(itemstack, player, dtime)
         if not pl[player] then pl[player] = get_shell() return end
         if not pl[player].pos1 then return end
 
@@ -218,7 +218,7 @@ minetest.register_tool("aom_admin_tools:fill", {
         end
         pl[player].pos2 = nil
     end,
-    on_deselect = function(itemstack, player)
+    _on_deselect = function(itemstack, player)
         remove_all_ents(player)
         pl[player].pos2 = nil
         pl[player].pos1 = nil

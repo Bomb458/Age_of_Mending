@@ -18,11 +18,11 @@ minetest.register_tool("aom_admin_tools:util", {
         -- local pos2 = vector.offset(user:get_pos(),  80,  80,  80)
         -- minetest.fix_light(pos1, pos2)
     end,
-    on_place = function(itemstack, user, pointed_thing)
+    _on_place = function(itemstack, user, pointed_thing)
     end,
-    on_select = function(itemstack, player)
+    _on_select = function(itemstack, player)
     end,
-    on_deselect = function(itemstack, player)
+    _on_deselect = function(itemstack, player)
     end,
 })
 

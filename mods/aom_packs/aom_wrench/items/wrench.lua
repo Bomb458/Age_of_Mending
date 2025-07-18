@@ -84,7 +84,7 @@ aom_wrench.prototype = {
         return itemstack
     end,
     -- MAIN
-    on_step = function(itemstack, player, dtime)
+    _on_step = function(itemstack, player, dtime)
         local pi = aom_wrench.check_player(player)
         local ctrl = player:get_player_control()
         local creative = pi.creative
@@ -170,11 +170,11 @@ aom_wrench.prototype = {
         -- do the building tick
         aom_wrench.do_building(player, dtime, itemstack)
     end,
-    on_select = function(itemstack, player)
+    _on_select = function(itemstack, player)
         local pi = aom_wrench.check_player(player)
         aom_wrench.update_hud(player)
     end,
-    on_deselect = function(itemstack, player)
+    _on_deselect = function(itemstack, player)
         local pi = aom_wrench.check_player(player)
         abandon_build(player)
         aom_wrench.remove_all_ents(player)
@@ -205,9 +205,9 @@ minetest.register_tool("aom_wrench:wrench", {
     on_use = aom_wrench.prototype.on_use,
     on_place = aom_wrench.prototype.on_place,
     on_secondary_use = aom_wrench.prototype.on_secondary_use,
-    on_step = aom_wrench.prototype.on_step,
-    on_select = aom_wrench.prototype.on_select,
-    on_deselect = aom_wrench.prototype.on_deselect,
+    _on_step = aom_wrench.prototype._on_step,
+    _on_select = aom_wrench.prototype._on_select,
+    _on_deselect = aom_wrench.prototype._on_deselect,
 })
 
 if minetest.get_modpath("aom_tcraft") then

@@ -26,14 +26,14 @@ minetest.register_tool("aom_fenn:spear", {
     on_place = function(itemstack, user, pointed_thing)
         return aom_combat.cooldown.attempt_to_use(itemstack, user, pointed_thing)
     end,
-    on_select = function(itemstack, player)
+    _on_select = function(itemstack, player)
     end,
-    on_deselect = function(itemstack, player)
+    _on_deselect = function(itemstack, player)
         player_model.unset_anim(player, "aom_fenn_spear_aim")
         itemstack = aom_combat.cooldown.windup_cancel(itemstack, player) or itemstack
         return aom_combat.cooldown.on_wield_change_from(itemstack, player)
     end,
-    on_step = function(itemstack, player, dtime)
+    _on_step = function(itemstack, player, dtime)
         local just_thrown = false
         itemstack, just_thrown = aom_combat.throwable.on_wield_throwable(player, "aom_fenn:spear_ENTITY", itemstack, {
             allow_partial_throw = true

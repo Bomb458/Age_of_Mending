@@ -115,7 +115,7 @@ minetest.register_tool("aom_combat:test_pants", {
         atk.multiplier.cut = (atk.multiplier.cut or 1) * 0.5
         debug("armor used, received attack")
     end,
-    on_step = function(itemstack, player, dtime)
+    _on_step = function(itemstack, player, dtime)
     end,
     groups = { combat = 1, armor_legs = 1 },
 })

@@ -51,10 +51,10 @@ minetest.register_tool("aom_admin_tools:camera", {
     on_place = function(itemstack, user, pointed_thing)
         zoom_player(user, 1.3)
     end,
-    on_select = function(itemstack, player)
+    _on_select = function(itemstack, player)
         zoom_player(player, 1)
     end,
-    on_deselect = function(itemstack, player)
+    _on_deselect = function(itemstack, player)
         remove_player(player)
     end,
 })

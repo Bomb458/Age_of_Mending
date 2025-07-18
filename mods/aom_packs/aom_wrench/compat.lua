@@ -1,6 +1,6 @@
 
--- in case no aom_wield, imitate it loosely
-if minetest.get_modpath("aom_wield") ~= nil then return end
+-- in case no itemextensions, imitate it loosely
+if core.get_modpath("itemextensions") ~= nil then return end
 
 local pl = {}
 
@@ -9,12 +9,12 @@ local function check_player(player)
     return pl[player]
 end
 
-minetest.register_globalstep(function(dtime)
-    for i, player in ipairs(minetest.get_connected_players()) do repeat
+core.register_globalstep(function(dtime)
+    for i, player in ipairs(core.get_connected_players()) do repeat
         local wstack = player:get_wielded_item()
         local wdef = wstack:get_definition()
         -- don't do anything more if no callbacks, but do one test after
-        local has_callbacks = (wdef.on_step ~= nil) or (wdef.on_select ~= nil) or (wdef.on_deselect ~= nil)
+        local has_callbacks = (wdef._on_step ~= nil) or (wdef._on_select ~= nil) or (wdef._on_deselect ~= nil)
         if not has_callbacks and (pl[player] == nil) then
             break
         end
@@ -25,12 +25,12 @@ minetest.register_globalstep(function(dtime)
             pi.ldef.on_deselect(pi.lstack, player)
         end
 
-        if diff_item and wdef.on_select then
-            wdef.on_select(wstack, player)
+        if diff_item and wdef._on_select then
+            wdef._on_select(wstack, player)
         end
 
-        if wdef.on_step then
-            wdef.on_step(wstack, player, dtime)
+        if wdef._on_step then
+            wdef._on_step(wstack, player, dtime)
         end
 
         -- no need to keep track anymore

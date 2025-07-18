@@ -189,6 +189,9 @@ if core.get_modpath("aom_bform") then
 end
 
 
+
+ do return end
+
 aom_inventory.player.inventory_slot_groups = {}
 
 function aom_inventory.player.bind_group_to_inventory_slot(group, listname, listindex)

@@ -9,9 +9,8 @@ minetest.register_tool("aom_wings:canvas", {
     "Jump while falling to activate, or use [sprint] + [place] then [jump] to slingshot.",
     inventory_image = "aom_wings_canvas.png",
 
-    _on_equipment_step = function(itemstack, player, dtime)
-        -- minetest.log((aom_wings.get_player_info(player) or {}).last_speed or 0)
-        return aom_wings.on_equipment_step(itemstack, player, dtime)
+    _on_equipment_step = function(itemstack, player, dtime, list_name, list_index)
+        return aom_wings.on_equipment_step(itemstack, player, dtime, list_name, list_index)
     end,
     _on_equipped = function(itemstack, player, info)
         if info and not info.is_from_joining then
@@ -84,7 +83,7 @@ minetest.register_tool("aom_wings:canvas", {
     _wings_on_land = function(itemstack, player)
     end,
 
-    groups = { wings = 1, armor_chest = 1, tool = 1, item_burns = 1, },
+    groups = { wings = 1, armor_chest = 1, tool = 1, item_burns = 1 },
 })
 
 if minetest.get_modpath("aom_tcraft") then

@@ -209,10 +209,10 @@ minetest.register_tool("aom_combat:cooldown_debug", {
             return aom_combat.cooldown.windup_start(itemstack, player)
         end
     end,
-    on_deselect = function(itemstack, player)
+    _on_deselect = function(itemstack, player)
         return aom_combat.cooldown.on_wield_change_from(itemstack, player)
     end,
-    on_step = function(itemstack, player, dtime)
+    _on_step = function(itemstack, player, dtime)
     end,
     _cooldown = 4,
     _windup = 1,

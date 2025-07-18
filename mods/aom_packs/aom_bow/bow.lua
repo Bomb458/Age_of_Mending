@@ -37,9 +37,9 @@ minetest.register_tool("aom_bow:bow", {
 
     wield_scale = vector.new(2, 2, 2),
 
-    on_select = function(itemstack, player)
+    _on_select = function(itemstack, player)
     end,
-    on_deselect = function(itemstack, player)
+    _on_deselect = function(itemstack, player)
         player_model.unset_anim(player, "aom_bow_bow_aim")
         itemstack = aom_combat.cooldown.windup_cancel(itemstack, player) or itemstack
         local meta = itemstack:get_meta()
@@ -47,7 +47,7 @@ minetest.register_tool("aom_bow:bow", {
         meta:set_string("inventory_image", "aom_bow_0.png")
         return aom_combat.cooldown.on_wield_change_from(itemstack, player)
     end,
-    on_step = function(itemstack, player, dtime)
+    _on_step = function(itemstack, player, dtime)
         local just_thrown = false
         itemstack, just_thrown = aom_combat.throwable.on_wield_throwable(player, "aom_bow:arrow_ENTITY", itemstack, {
             allow_partial_throw = true,

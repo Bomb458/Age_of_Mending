@@ -27,7 +27,7 @@ minetest.register_tool("aom_admin_tools:teleport_to", {
     on_secondary_use = function(itemstack, player, pointed_thing) teleport_forward(itemstack, player, pointed_thing, 3) end,
     on_place = function(itemstack, player, pointed_thing) teleport_forward(itemstack, player, pointed_thing, 3) end,
 
-    on_step = function(itemstack, player, dtime)
+    _on_step = function(itemstack, player, dtime)
         if not minetest.get_modpath("playerphysics") then return end
         local pi = player:get_player_control()
         if pi and pi.aux1 and playerphysics then
@@ -36,7 +36,7 @@ minetest.register_tool("aom_admin_tools:teleport_to", {
             playerphysics.remove_physics_factor(player, "speed", "aom_admin_tools:teleport_to")
         end
     end,
-    on_deselect = function(itemstack, player)
+    _on_deselect = function(itemstack, player)
         playerphysics.remove_physics_factor(player, "speed", "aom_admin_tools:teleport_to")
     end,
 })
