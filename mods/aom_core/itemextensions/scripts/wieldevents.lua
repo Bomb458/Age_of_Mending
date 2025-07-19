@@ -6,7 +6,7 @@ pi -->
     last_stack,
 ]]
 
-ItemExtensions.wield = {}
+itemextensions.wield = {}
 
 -- [1] _on_select, [2] _on_deselect, [3] _on_step
 local registers = {
@@ -36,51 +36,21 @@ local function on_step(stack, player, dtime)
 end
 
 -- function(stack, player) ==> nil | itemstack
-function ItemExtensions.wield.register_on_select(func)
+function itemextensions.wield.register_on_select(func)
     registers[1][#registers[1]+1] = func
 end
 -- functionct(stack, player) ==> nil | itemstack
-function ItemExtensions.wield.register_on_deselect(func)
+function itemextensions.wield.register_on_deselect(func)
     registers[2][#registers[1]+1] = func
 end
 -- function(stack, player, dtime) ==> nil | itemstack
-function ItemExtensions.wield.register_on_step(func)
+function itemextensions.wield.register_on_step(func)
     registers[3][#registers[1]+1] = func
-end
-
-local function do_player_inventory_tick(player, dtime)
-    local pi = ItemExtensions.pi(player)
-    local inv = player:get_inventory()
-    local wield_list = player:get_wield_list()
-    local wield_index = player:get_wield_index()
-    for listname, list in pairs(inv:get_lists()) do
-        for k, stack in ipairs(list or {}) do repeat
-            local idef = stack:get_definition()
-            if not idef then break end
-            local is_equipped = ItemExtensions.equipment.is_equipped(stack, player, listname, k)
-            local ret
-            if (not is_equipped) and (idef._on_inventory_step ~= nil) then
-                ret = idef._on_inventory_step(ItemStack(stack), player, dtime, listname, k)
-            elseif is_equipped and (idef._on_equipment_step ~= nil) then
-                ret = idef._on_equipment_step(ItemStack(stack), player, dtime, listname, k)
-            end
-            -- change the item in inventory if there was a return
-            if ret and not stack:equals(ret) then
-                stack = ret
-                inv:set_stack(listname, k, ret)
-                if (wield_list == listname) and (wield_index == k) then
-                    pi.last_list = listname
-                    pi.last_index = k
-                    pi.last_stack = ret
-                end
-            end
-        until true end
-    end
 end
 
 -- runs through checks and callbacks and sets stacks if the callbacks return any
 local function player_tick(player, dtime)
-    local pi = ItemExtensions.pi(player)
+    local pi = itemextensions.pi(player)
 	if not pi then return end
     local first_tick_for_player = (not pi.init)
 	pi.init = true
@@ -156,7 +126,7 @@ local function player_tick(player, dtime)
     pi.last_index = w.index
     pi.last_stack = w.stack
 
-    do_player_inventory_tick(player, dtime)
+    itemextensions.equipment._on_player_step(player, dtime)
 end
 
 core.register_globalstep(function(dtime)
@@ -199,7 +169,7 @@ core.register_on_mods_loaded(function()
 
         -- no idea how any of this works anymore have fun
 
-		local pi = ItemExtensions.pi(dropper)
+		local pi = itemextensions.pi(dropper)
 		local do_set = false
 		local idef = itemstack:get_definition()
 

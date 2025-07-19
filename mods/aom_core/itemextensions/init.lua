@@ -1,13 +1,13 @@
 local mod_name = core.get_current_modname()
 local mod_path = core.get_modpath(mod_name)
 
-ItemExtensions = {}
+itemextensions = {}
 
-ItemExtensions._playerdata = {}
-function ItemExtensions.pi(player)
+itemextensions._playerdata = {}
+function itemextensions.pi(player)
 	if not core.is_player(player) then return nil end
-	local pi = ItemExtensions._playerdata[player]
-	if not pi then pi = {}; ItemExtensions._playerdata[player] = pi end
+	local pi = itemextensions._playerdata[player]
+	if not pi then pi = {}; itemextensions._playerdata[player] = pi end
 	return pi
 end
 

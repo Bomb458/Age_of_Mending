@@ -1,12 +1,12 @@
 
-ItemExtensions.on_move = {}
+itemextensions.on_move = {}
 
-ItemExtensions.on_move.listeners = {}
+itemextensions.on_move.listeners = {}
 
 -- register a callback to be notified when an item is moved, put or taken from any player inventory
-function ItemExtensions.on_move.register_on_move_item(name, func)
-    if not ItemExtensions.on_move.listeners[name] then ItemExtensions.on_move.listeners[name] = {} end
-    ItemExtensions.on_move.listeners[name][#ItemExtensions.on_move.listeners[name]+1] = func
+function itemextensions.on_move.register_on_move_item(name, func)
+    if not itemextensions.on_move.listeners[name] then itemextensions.on_move.listeners[name] = {} end
+    itemextensions.on_move.listeners[name][#itemextensions.on_move.listeners[name]+1] = func
 end
 
 -- make a standard inventory_info table instead of having to do this logic within other functions
@@ -38,15 +38,15 @@ end
 -- notify that an item has been moved
 core.register_on_player_inventory_action(function(player, action, inventory, inventory_info)
     local info = fix_bad_inventory_info_fields(player, action, inventory, inventory_info)
-    ItemExtensions.on_move._on_moved(player, info)
+    itemextensions.on_move._on_moved(player, info)
 end)
 
 
-function ItemExtensions.on_move._on_moved(player, info)
-    if not info.from_stack then
+function itemextensions.on_move._on_moved(player, info)
+    if not info.to_stack then
         return
     end
-    local stack = info.from_stack
+    local stack = info.to_stack
     local name = stack:get_name()
     local idef = stack:get_definition()
     if not idef then return end
@@ -55,12 +55,12 @@ function ItemExtensions.on_move._on_moved(player, info)
         idef._on_inventory_moved(stack, player, info)
     end
 
-    for i, func in pairs(ItemExtensions.on_move.listeners[name] or {}) do
+    for i, func in pairs(itemextensions.on_move.listeners[name] or {}) do
         func(stack, player, info)
     end
 
     if not stack then return end
-    ItemExtensions.equipment._test_and_call_equipment(stack, player, info, idef)
+    itemextensions.equipment._test_and_call_equipment(stack, player, info, idef)
 end
 
 -- when joining, pretend all the items got put in the inventory, in case they need to run init
@@ -70,11 +70,10 @@ core.register_on_joinplayer(function(player, last_login)
         local inv = player:get_inventory()
         if not inv then return end
         for listname, list in pairs(inv:get_lists()) do
-            for i = 1, inv:get_size(listname) do
-                local stack = inv:get_stack(listname, i)
+            for i, stack in ipairs(list) do
                 local name = stack:get_name()
-                if name then
-                    ItemExtensions.on_move._on_moved(player, {
+                if (name ~= "") then
+                    itemextensions.on_move._on_moved(player, {
                         to_list = listname,
                         to_index = i,
                         from_stack = stack,
@@ -91,20 +90,20 @@ end)
 -- binding groups to inventory slots and lists, allowing movement
 -----------------------------------------------------------------
 
-ItemExtensions.on_move._inventory_slot_groups = {}
-ItemExtensions.on_move._inventory_list_groups = {}
+itemextensions.on_move._inventory_slot_groups = {}
+itemextensions.on_move._inventory_list_groups = {}
 
 -- allow items in this group to be placed in this specific slot
-function ItemExtensions.on_move.bind_group_to_inventory_slot(group, listname, listindex)
-    local invslots = ItemExtensions.on_move._inventory_slot_groups
+function itemextensions.on_move.bind_group_to_inventory_slot(group, listname, listindex)
+    local invslots = itemextensions.on_move._inventory_slot_groups
     if not invslots[listname] then invslots[listname] = {} end
     if not invslots[listname][listindex] then invslots[listname][listindex] = {} end
     table.insert(invslots[listname][listindex], group)
 end
 
 -- allow items in this group to be placed in this list
-function ItemExtensions.on_move.bind_group_to_inventory_list(group, listname)
-    local invslots = ItemExtensions.on_move._inventory_list_groups
+function itemextensions.on_move.bind_group_to_inventory_list(group, listname)
+    local invslots = itemextensions.on_move._inventory_list_groups
     if not invslots[listname] then invslots[listname] = {} end
     table.insert(invslots[listname], group)
 end
@@ -125,10 +124,10 @@ core.register_allow_player_inventory_action(function(player, action, inventory, 
     end
 
     -- nothing is defined for this list name so just forget about it
-    if not ItemExtensions.on_move._inventory_slot_groups[info.to_list] then return end
+    if not itemextensions.on_move._inventory_slot_groups[info.to_list] then return end
 
     -- go through the groups that are allowed for this list
-    local listgroups = ItemExtensions.on_move._inventory_list_groups[info.to_list]
+    local listgroups = itemextensions.on_move._inventory_list_groups[info.to_list]
     if listgroups then
         for i, groupname in ipairs(listgroups) do
             if (idef.groups[groupname] or 0) > 0 then return end
@@ -136,7 +135,7 @@ core.register_allow_player_inventory_action(function(player, action, inventory, 
     end
 
     -- go through the groups that are allowed for this slot
-    local listslots = ItemExtensions.on_move._inventory_slot_groups[info.to_list]
+    local listslots = itemextensions.on_move._inventory_slot_groups[info.to_list]
     local slotgroups = listslots[info.to_index]
 
     -- nothing is defined for this index so just forget about it
