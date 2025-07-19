@@ -56,76 +56,78 @@ local function player_tick(player, dtime)
 	pi.init = true
     local inv = player:get_inventory()
 
-    local w = {}
-    w.stack = player:get_wielded_item()
-    w.list = player:get_wield_list()
-    w.index = player:get_wield_index()
+    local current = {}
+    current.stack = player:get_wielded_item()
+    current.list = player:get_wield_list()
+    current.index = player:get_wield_index()
 
-    local f
+    local previous
     if not first_tick_for_player and pi.last_index then
-        f = {
+        previous = {
             stack = pi.last_stack
         }
     end
 
     -- only trigger calls if it changed, but forget meta and wear
-    w.changed = (not f) or (w.stack:get_name() ~= f.stack:get_name())
-    w.changed = w.changed or ((pi.last_index ~= w.index) or pi.last_list ~= w.list)
-    w.changed = w.changed or not w.stack:equals(inv:get_stack(pi.last_list, pi.last_index))
+    current.changed = (not previous) or (current.stack:get_name() ~= previous.stack:get_name())
+    current.changed = current.changed or ((pi.last_index ~= current.index) or pi.last_list ~= current.list)
+    current.changed = current.changed or not current.stack:equals(inv:get_stack(pi.last_list, pi.last_index))
 
     -- if wield changed, or is first time ticked
     -- if (not f) or not w.stack:equals(f.stack) then w.changed = true end
 
-    w.def = w.stack:get_definition() or {}
+    current.def = current.stack:get_definition() or {}
 
     -- if the wield item has changed, run through the on deselect and select funcs
 
-    -- on deselect
-    if w.changed and f then
+    -- on deselect previous stack
+    if current.changed and previous then
         local ret
-        f.def = f.stack:get_definition() or {}
+        previous.def = previous.stack:get_definition() or {}
         -- on deselect
-        ret = on_deselect(ItemStack(f.stack), player)
-        ret = (f.def._on_deselect and f.def._on_deselect(ItemStack(ret or f.stack), player)) or ret
-        if (ret ~= nil) and not ret:equals(f.stack) then
-            f.stack_changed = true -- later, only set if there's a change
-            f.stack = ItemStack(ret)
+        ret = on_deselect(ItemStack(previous.stack), player)
+        ret = (previous.def._on_deselect and previous.def._on_deselect(ItemStack(ret or previous.stack), player)) or ret
+        if (ret ~= nil) and not ret:equals(previous.stack) then
+            previous.stack_changed = true -- later, only set if there's a change
+            previous.stack = ItemStack(ret)
         end
     end
 
-    -- on select
-    if w.changed then
+    -- on select for current stack
+    if current.changed then
         local ret
-        ret = on_select(ItemStack(w.stack), player)
-        ret = (w.def._on_select and w.def._on_select(ItemStack(ret or w.stack), player)) or ret
-        if (ret ~= nil) and not ret:equals(w.stack) then
-            w.stack_changed = true -- later, only set if there's a change
-            w.stack = ItemStack(ret)
+        ret = on_select(ItemStack(current.stack), player)
+        ret = (current.def._on_select and current.def._on_select(ItemStack(ret or current.stack), player)) or ret
+        if (ret ~= nil) and not ret:equals(current.stack) then
+            current.stack_changed = true -- later, only set if there's a change
+            current.stack = ItemStack(ret)
         end
     end
 
-    -- on step
-    if w.def._on_step then
-        local ret = on_step(ItemStack(w.stack), player, dtime)
-        ret = w.def._on_step(ItemStack(ret or w.stack), player, dtime) or ret
-        if (ret ~= nil) and not w.stack:equals(ret) then
-            w.stack_changed = true -- later, only set if there's a change
-            w.stack = ItemStack(ret)
+    -- on step for current stack
+    if current.def._on_step then
+        local ret = on_step(ItemStack(current.stack), player, dtime)
+        ret = current.def._on_step(ItemStack(ret or current.stack), player, dtime) or ret
+        if (ret ~= nil) and not current.stack:equals(ret) then
+            current.stack_changed = true -- later, only set if there's a change
+            current.stack = ItemStack(ret)
         end
     end
 
-    -- only set any changes if changes were made
-    if w.stack_changed then
-        inv:set_stack(w.list, w.index, w.stack)
-        -- core.log(w.stack:to_string())
+    -- modify current stack if changed due to callbacks
+    if current.stack_changed then
+        inv:set_stack(current.list, current.index, current.stack)
     end
-    if f and f.stack_changed then
-        inv:set_stack(pi.last_list, pi.last_index, f.stack)
+    -- modify previous stack if it was deselected and changed due to callbacks
+    if previous and previous.stack_changed then
+        inv:set_stack(pi.last_list, pi.last_index, previous.stack)
     end
-    pi.last_list = w.list
-    pi.last_index = w.index
-    pi.last_stack = w.stack
+    -- update "last" data so it can be compared again next step
+    pi.last_list = current.list
+    pi.last_index = current.index
+    pi.last_stack = current.stack
 
+    -- run equipment checks and callbacks
     itemextensions.equipment._on_player_step(player, dtime)
 end
 
@@ -135,26 +137,26 @@ core.register_globalstep(function(dtime)
     end
 end)
 
-
-local function deselect_wielded(player, fromstack, set_stack)
+-- forcibly deselect the item, such as on logout
+local function deselect_wielded(player, fromstack, allow_set_stack)
     local last_list = player:get_wield_list()
     local last_index = player:get_wield_index()
     local inv = player:get_inventory()
 
-    local f = {stack = fromstack or inv:get_stack(last_list, last_index)}
+    local previous = {stack = fromstack or inv:get_stack(last_list, last_index)}
     local ret
-    f.def = f.stack:get_definition()
+    previous.def = previous.stack:get_definition()
     -- on deselect
-    ret = on_deselect(ItemStack(f.stack), player)
-    ret = (f.def._on_deselect and f.def._on_deselect(ItemStack(ret or f.stack), player)) or ret
-    if (ret ~= nil) and not ret:equals(f.stack) then
-        f.stack_changed = true -- later, only set if there's a change
-        f.stack = ItemStack(ret)
+    ret = on_deselect(ItemStack(previous.stack), player)
+    ret = (previous.def._on_deselect and previous.def._on_deselect(ItemStack(ret or previous.stack), player)) or ret
+    if (ret ~= nil) and not ret:equals(previous.stack) then
+        previous.stack_changed = true -- later, only set if there's a change
+        previous.stack = ItemStack(ret)
     end
-    if set_stack and f and f.stack_changed then
-        inv:set_stack(last_list, last_index, f.stack)
+    if allow_set_stack and previous and previous.stack_changed then
+        inv:set_stack(last_list, last_index, previous.stack)
     end
-    return f.stack
+    return previous.stack
 end
 
 -- must do this after all other modifications to this function
@@ -183,8 +185,10 @@ core.register_on_mods_loaded(function()
 			end
 		end
 
+        -- could be incorrect, may require testing for if will be empty
+        -- might also be completely unnecessary
 		if itemstack:equals(dropper:get_wielded_item()) then
-			itemstack = deselect_wielded(dropper, itemstack, false)
+			itemstack = deselect_wielded(dropper, itemstack, false) or itemstack
 			pi.last_list = dropper:get_wield_list()
 			pi.last_index = dropper:get_wield_index()
 			do_set = true
