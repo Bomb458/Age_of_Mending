@@ -7,9 +7,34 @@ local function check_player(player)
     return pi
 end
 
+local wind_check_directions = {
+    vector.new( 1,  1,  1),
+    vector.new( 1,  1, -1),
+    vector.new(-1,  1, -1),
+    vector.new(-1,  1,  1),
+
+    vector.new( 1, -1,  1),
+    vector.new( 1, -1, -1),
+    vector.new(-1, -1, -1),
+    vector.new(-1, -1,  1),
+}
+
+function aom_climate.wind.get_wind_exposure(pos, dist)
+    local total_light = 0
+    local total = 0
+    for i, dir in ipairs(wind_check_directions) do
+        for k = 1, 21, 5 do
+            local p = pos + (dir * (i * k))
+            local light = core.get_natural_light(p, 0.5) or 0
+            total_light = total_light + light / 14
+            total = total + 1
+        end
+    end
+    return total_light / total
+end
+
 function aom_climate.wind.get_wind_pitch_gain(pos)
-    local wind_dir = aom_climate.wind.get_wind_dir(pos, false)
-    local wind_strength = vector.length(wind_dir) - 0.3
+    local wind_strength = 1.3 * aom_climate.wind.get_wind_exposure(pos, 100) - 0.3
     local light = minetest.get_natural_light(pos, 0.5) or 0
     local pitch = math.max(0.5, 0.4 + (light/14) * 0.6)
     local gain = (light/14) * wind_strength * 0.7
