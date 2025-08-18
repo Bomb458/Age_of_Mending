@@ -76,11 +76,11 @@ minetest.register_node("aom_liquids:water_flowing", {
             animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
         }
     },
-    tiles = {
+    tiles = {{
         name = "aom_liquids_water_animated.png",
         backface_culling = false,
         animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
-    },
+    }},
     use_texture_alpha = "blend",
     drawtype = "flowingliquid",
 
@@ -168,11 +168,11 @@ minetest.register_node("aom_liquids:river_water_flowing", {
             animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
         },
     },
-    tiles = {
+    tiles = {{
         name = "aom_liquids_water_animated.png",
         backface_culling = false,
         animation = {type="vertical_frames", aspect_w = 16, aspect_h = 16, length = 2.0}
-    },
+    }},
     use_texture_alpha = "blend",
     drawtype = "flowingliquid",
 
