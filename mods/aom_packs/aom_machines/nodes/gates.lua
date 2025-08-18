@@ -26,7 +26,6 @@ aom_gates.register_gate("aom_machines:drawbridge", {
     on_place = function(itemstack, placer, pointed_thing)
         return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true})
     end,
-    drawtype = "regular",
     _gate_open_pointable = false,
 })
 
