@@ -132,7 +132,10 @@ local function start_weather(player, meta, from_weather)
             fog_sun_tint = aom_weather.color(38, 57, 101),
             fog_moon_tint = aom_weather.color(38, 57, 101),
             fog_tint_type = "custom",
-        }
+        },
+        fog = {
+            fog_start = 0.4,
+        },
     })
     player:set_clouds({
         density = 1.0,

@@ -410,7 +410,10 @@ aom_weather.register_weather("clear", {
                 fog_sun_tint = aom_weather.color(244, 125, 29),
                 fog_moon_tint = aom_weather.color(127, 153, 204),
                 fog_tint_type = "custom",
-            }
+            },
+            fog = {
+                fog_start = 0.5,
+            },
         })
         player:set_clouds({
             density = 0.4,

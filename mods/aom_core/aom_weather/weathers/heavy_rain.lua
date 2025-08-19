@@ -123,8 +123,8 @@ local function start_weather(player, meta, from_weather)
         type = "regular",
         clouds = true,
         sky_color = {
-            day_sky = aom_weather.color(51, 51, 57),
-            day_horizon = aom_weather.color(51, 51, 57),
+            day_sky = aom_weather.color(51, 51, 64),
+            day_horizon = aom_weather.color(51, 51, 64),
             dawn_sky = aom_weather.color(95, 95, 125),
             dawn_horizon = aom_weather.color(80, 70, 112),
             night_sky = aom_weather.color(50, 41, 72),
@@ -133,11 +133,14 @@ local function start_weather(player, meta, from_weather)
             fog_sun_tint = aom_weather.color(38, 57, 101),
             fog_moon_tint = aom_weather.color(38, 57, 141),
             fog_tint_type = "custom",
-        }
+        },
+        fog = {
+            fog_start = 0.2,
+        },
     })
     -- player:set_sky()
     player:set_clouds({
-        density = 0.9,
+        density = 0.0,
         thickness = 20,
         ambient = "#000",
         color = "#555560ff",
