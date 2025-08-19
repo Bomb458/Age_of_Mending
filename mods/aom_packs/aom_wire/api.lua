@@ -27,7 +27,7 @@ function aom_wire.dist2(p1, p2)
     return (p1.x-p2.x)^2 + (p1.y-p2.y)^2 + (p1.z-p2.z)^2
 end
 
-function aom_wire.activate_node_outputs(pos, player)
+function aom_wire.activate_node_outputs(pos, player, payload)
     -- go through each output
     local outputs = aom_wire.get_outputs(pos)
     for i, target in ipairs(outputs or {}) do repeat
@@ -35,13 +35,13 @@ function aom_wire.activate_node_outputs(pos, player)
         if not n then break end
         local ndef = core.registered_nodes[n.name]
         if ndef._on_wire_input ~= nil then
-            ndef._on_wire_input(target, player, pos)
+            ndef._on_wire_input(target, player, pos, payload)
         end
     until true end
 end
 
-function aom_wire.activate(pos, player)
-    aom_wire.activate_node_outputs(pos, player)
+function aom_wire.activate(pos, player, payload)
+    aom_wire.activate_node_outputs(pos, player, payload)
 end
 
 function aom_wire.add_output(pos, target, max_targets)
