@@ -148,12 +148,23 @@ local function on_pickup_shape_convert(itemstack, player, pointed_thing, time_fr
         return minetest.item_pickup(itemstack, player, pointed_thing, time_from_last_punch, ...)
     end
     local to_stack
-    -- look for a stack which is a shape variant of this item
-    for i, stack in ipairs(player:get_inventory():get_list("main")) do
-        local sdef = stack and stack:get_definition()
-        if full_node_name == (sdef and sdef._full_node_name) then
+    local inv = player:get_inventory()
+    local list_main = inv:get_list("main")
+    -- look for the same shape first
+    for i, stack in ipairs(list_main) do
+        if stack:get_name() == itemstack:get_name() then
             to_stack = stack
             break
+        end
+    end
+    -- check for any shape of this material
+    if not to_stack then
+        for i, stack in ipairs(list_main) do
+            local sdef = stack and stack:get_definition()
+            if full_node_name == (sdef and sdef._full_node_name) then
+                to_stack = stack
+                break
+            end
         end
     end
     -- if there's no stack, just pick up the item normally
