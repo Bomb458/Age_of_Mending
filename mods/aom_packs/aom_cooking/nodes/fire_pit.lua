@@ -37,12 +37,13 @@ minetest.register_node('aom_cooking:fire_pit', {
     groups = { item_fire_pit = 1, solid = 1, furniture = 1, oddly_breakable_by_hand = 2, stone = 1, cracky = 1, },
     drawtype = "mesh",
     use_texture_alpha = "opaque",
-    tiles = {"aom_fire_pit.png",},
+    tiles = {{name = "aom_fire_pit.png"}},
     mesh = "aom_fire_pit.b3d",
     sounds = (aom_sounds and aom_sounds.default_stone()) or {},
     collision_box = fire_pit_size,
     selection_box = fire_pit_size,
     on_rightclick = aom_cooking.activate_burner,
+    paramtype = "light",
     _custom_sounds = {
         passive = {
             name = "aom_fire_cc0",
@@ -62,7 +63,9 @@ minetest.register_node('aom_cooking:fire_pit_active', {
     drawtype = "mesh",
     use_texture_alpha = "clip",
     tiles = {
-        "aom_fire_pit.png^[colorize:#222222:40", -- make the base not as glowy
+        {
+            name = "aom_fire_pit.png^[colorize:#222222:40", -- make the base not as glowy
+        },
         {
             name = "aom_fire.png", -- this is the flame texture
             animation = {
@@ -72,7 +75,10 @@ minetest.register_node('aom_cooking:fire_pit_active', {
                 length = 0.5,
             },
         },
-        "aom_fire_pit.png",}, -- this is the wood texture
+        {
+            name = "aom_fire_pit.png" -- this is the wood texture
+        }
+    },
     drop = "aom_cooking:fire_pit",
     mesh = "aom_fire_pit_active.b3d",
     light_source = 12,

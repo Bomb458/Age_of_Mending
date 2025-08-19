@@ -37,7 +37,9 @@ minetest.register_node('aom_cooking:furnace', {
     drawtype = "mesh",
     use_texture_alpha = "opaque",
     tiles = {
-        "aom_furnace.png^[colorize:#222222:40", -- make the base not as glowy
+        {
+            name = "aom_furnace.png^[colorize:#222222:40" -- make the base not as glowy
+        },
         {
             name = "aom_furnace_fire_off.png", -- this is the flame texture
         },
@@ -54,6 +56,7 @@ minetest.register_node('aom_cooking:furnace', {
     collision_box = furnace_size,
     selection_box = furnace_size,
     on_rightclick = aom_cooking.activate_burner,
+    paramtype = "light",
     paramtype2 = "facedir",
     on_place = function(itemstack, placer, pointed_thing)
         return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true})
@@ -70,7 +73,9 @@ minetest.register_node('aom_cooking:furnace_active', {
     drawtype = "mesh",
     use_texture_alpha = "opaque",
     tiles = {
-        "aom_furnace.png^[colorize:#222222:40", -- make the base not as glowy
+        {
+            name = "aom_furnace.png^[colorize:#222222:40" -- make the base not as glowy
+        },
         {
             name = "aom_furnace_fire_on.png", -- this is the flame texture
             animation = {

@@ -34,6 +34,7 @@ minetest.register_node('aom_storage:chest', {
     tiles = {"aom_storage_chest.png"},
     mesh = "aom_storage_chest.b3d",
     drawtype = "mesh",
+    paramtype = "light",
     sounds = aom_sounds.default_wood(),
     paramtype2 = "facedir",
     on_place = function(itemstack, placer, pointed_thing)

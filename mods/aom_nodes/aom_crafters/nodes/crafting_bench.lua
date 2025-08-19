@@ -14,6 +14,7 @@ minetest.register_node("aom_crafters:crafting_bench", {
         solid = 1, choppy = 1 },
     tiles = { "aom_crafters_crafting_bench.png" },
     sounds = aom_sounds.default_wood(),
+    paramtype = "light",
     paramtype2 = "facedir",
     on_place = function(itemstack, placer, pointed_thing)
         return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true})

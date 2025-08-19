@@ -74,6 +74,7 @@ end
 -- node that stops you placing other nodes inside the spire
 core.register_node("aom_transit:barrier", {
 	drawtype = "airlike",
+    paramtype = "light",
     groups = { not_in_creative_inventory = 1, unobtainable = 1 },
 	walkable = false,
 	pointable = false,
@@ -457,6 +458,7 @@ core.register_node("aom_transit:transit_spire", {
     _tt_how_to_use = S("Open Transit Menu: [place]"),
     _tt_color = 6,
 	drawtype = "mesh",
+    paramtype = "light",
 	mesh = "aom_transit_spire.obj",
     tiles = {"aom_transit_spire.png"},
 	collision_box = {type = "fixed", fixed = {
