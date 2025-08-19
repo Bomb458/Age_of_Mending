@@ -77,14 +77,19 @@ function aom_fonts.get_texture_string(text, font, def)
             break
         end
         if char == " " then break end
-        local f = fontdef.file_for_char[char] or "null.png"
+        local texture_name = fontdef.file_for_char[char]
+        if not texture_name then
+            offset = offset - 1
+            break
+        end
         local x = (i-1+offset) % linewidth
+        -- ignore spaces if they happen after newlines
         if x == 0 and char == " " and string.sub(text, i-1, i-1) ~= "\n" then
             offset = offset - 1
             break
         end
         local y = math.floor((i-1+offset) / linewidth)
-        table.insert(tex_list, table.concat({(x*fwidth + ox), ",", (y*fheight + oy), "=", f, (i < len and ":" or "")}))
+        table.insert(tex_list, table.concat({(x*fwidth + ox), ",", (y*fheight + oy), "=", texture_name, (i < len and ":" or "")}))
     until true
     end
 
@@ -107,11 +112,11 @@ aom_fonts.register_font("F3x5", {
     zero_padding = 2,
     get_character_filename = nil, -- optional function to calc filename `get_character_filename(char)`
 })
-aom_fonts.register_font("F_VK_4x5", {
+aom_fonts.register_font("VK3x5", {
     characterset = "ABCDEFGHIJKLMNOPQRSTUVWXYZ.,?!",
     case = "uppercase",
-    texture_prefix = "F_VK_4x5_",
-    char_size = vector.new(4,5,0),
+    texture_prefix = "F_VK_3x5_",
+    char_size = vector.new(3,5,0),
     zero_padding = 2,
     get_character_filename = nil,
 })
