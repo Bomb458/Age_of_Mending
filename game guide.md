@@ -94,15 +94,6 @@ These are the cooker nodes included in the game as is. These convert one item in
 - make `mythril pickaxe`
 - make `cortite sceptre` with `cortite rods` and `glow rock`
 - mine `obsidian` and `mythril`
-- make a `teleporter` and arrange it in this pattern, where K is `obsidian` with an `obsidian dais` on top, O is `obsidian`, and T is the `teleporter core`. Looking down from above:
-```
-     K
-   O O O
- K O T O K
-   O O O
-     K
-```
-- build another one of these, and right click one and then the other. They will now be linked and you can teleport between them freely
-- if you leave the server between right clicking one and the other, you will need to start again
+- use `12 gold bars`, `12 tin bars` and `100 cobble` to make tranit spires; place them and interact with them to allow teleportation
 - yeah that's about it
 
