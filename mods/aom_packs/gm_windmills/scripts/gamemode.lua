@@ -492,7 +492,10 @@ aom_weather.register_weather("windmills", {
                 fog_sun_tint = aom_weather.color(244, 125, 29),
                 fog_moon_tint = aom_weather.color(127, 153, 204),
                 fog_tint_type = "custom",
-            }
+            },
+            fog = {
+                fog_start = 0.7,
+            },
         })
         player:set_clouds({
             height = gm_windmills.game_origin.y - 90,
