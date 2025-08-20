@@ -347,18 +347,18 @@ local wolf = {
                 end
                 aom_entity_api.rotate_to_path(self, dtime*8)
 
-                if aom_entity_api.has_los_to_object(self, self._aom_target) then
+                local has_los
+                if self._aom_target ~= nil then
+                    has_los = aom_entity_api.has_los_to_object(self, self._aom_target)
+                end
+
+                if has_los then
                     aom_entity_api.punch_in_radius(self, 1, 3, {
                         damage_groups = {
                             pierce=2,
                             slash=1,
                         }
                     })
-                end
-
-                local has_los
-                if self._aom_target ~= nil then
-                    has_los = aom_entity_api.has_los_to_object(self, self._aom_target)
                 end
 
                 if (dist and dist > 80 or not has_los) and self._aom_state_time > 9 then
