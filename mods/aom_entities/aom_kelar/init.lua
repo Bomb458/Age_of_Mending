@@ -17,6 +17,7 @@ end
 
 
 local function alert_nearby_kelar(self, target, dist)
+    if (not target) or not target.get_luaentity then return end
     if not dist then dist = 10 end
     local nearby_objects = minetest.get_objects_inside_radius(self.object:get_pos(), dist)
     for _, object in pairs(nearby_objects) do
