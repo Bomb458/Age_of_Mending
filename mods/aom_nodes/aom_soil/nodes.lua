@@ -134,7 +134,7 @@ end
 minetest.register_node('aom_soil:sand', {
     description = S("Sand"),
     groups = {
-        full_solid = 1, nature = 1, item_sand = 1, sand = 1, solid = 1, suffocates = 2,
+        full_solid = 1, nature = 1, material_sand = 1, sand = 1, solid = 1, suffocates = 2,
         oddly_breakable_by_hand = 2, crumbly = 1, falling_node = 1, },
     tiles = { 'aom_sand.png' },
     sounds = aom_sounds.default_soil(),
@@ -148,7 +148,7 @@ aom_util.register_stair("aom_soil:sand", {drop="aom_soil:dirt_stair"})
 minetest.register_node('aom_soil:gravel', {
     description = S("Gravel"),
     groups = {
-        full_solid = 1, nature = 1, item_gravel = 1, solid = 1, suffocates = 2,
+        full_solid = 1, nature = 1, material_gravel = 1, solid = 1, suffocates = 2,
         oddly_breakable_by_hand = 2, crumbly = 1, falling_node = 1, },
     tiles = { 'aom_gravel.png' },
     sounds = aom_sounds.default_soil(),
@@ -164,7 +164,7 @@ minetest.register_node('aom_soil:dirt', {
     _tt_long_desc = S("Dirty."),
     _grass_type = "dirt",
     groups = {
-        full_solid = 1, nature = 1, item_dirt = 1, solid = 1, suffocates = 2, oddly_breakable_by_hand = 2,
+        full_solid = 1, nature = 1, material_dirt = 1, solid = 1, suffocates = 2, oddly_breakable_by_hand = 2,
         crumbly = 1, soil = 1, dirt = 1, grass_can_grow = 1, },
     tiles = { 'aom_dirt.png' },
     sounds = aom_sounds.default_soil(),
@@ -186,7 +186,7 @@ aom_util.register_stair("aom_soil:dirt", {drop="aom_soil:dirt_stair"})
 minetest.register_node('aom_soil:clay', {
     description = S("Clay"),
     groups = {
-        full_solid = 1, nature = 1, item_clay = 1, solid = 1, suffocates = 2, oddly_breakable_by_hand = 2,
+        full_solid = 1, nature = 1, material_clay = 1, solid = 1, suffocates = 2, oddly_breakable_by_hand = 2,
         crumbly = 1, soil = 1, clay = 1, },
     tiles = { 'aom_clay.png' },
     sounds = aom_sounds.default_soil(),
@@ -203,7 +203,7 @@ minetest.register_node("aom_soil:grass", {
     _tt_long_desc = S("Spreads to dirt"),
     _grass_type = "grass",
     groups = {
-        full_solid = 1, nature = 1, item_dirt_with_grass = 1, solid = 1, suffocates = 2, topsoil = 1, grass_block = 1,
+        full_solid = 1, nature = 1, material_dirt_grass = 1, solid = 1, suffocates = 2, topsoil = 1, grass_block = 1,
         oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, grass = 1, silk_touchable = 1, spreads_to_dirt = 1, },
     tiles = {
         'aom_grass.png',
@@ -243,7 +243,7 @@ for i=1, 4 do
         _tt_long_desc = S("Spreads to dirt"),
         _grass_type = 'grass_variant_'..i,
         groups = {
-            full_solid = 1, nature = 1, ["item_grass_"..i] = 1, solid = 1, suffocates = 2, topsoil = 1, grass_block = 1,
+            full_solid = 1, nature = 1, material_dirt_grass = 1, solid = 1, suffocates = 2, topsoil = 1, grass_block = 1,
             oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, grass = 1, silk_touchable = 1, spreads_to_dirt = 1, },
         tiles = {
             'aom_grass_variant_'..i..'.png',
@@ -277,7 +277,7 @@ minetest.register_node('aom_soil:forest_grass', {
     description = S("Forest Grass"),
     _grass_type = 'forest_grass',
     groups = {
-        full_solid = 1, nature = 1, item_forest_grass = 1, solid = 1, suffocates = 2, topsoil = 1, forest = 1,
+        full_solid = 1, nature = 1, material_dirt_grass = 1, solid = 1, suffocates = 2, topsoil = 1, forest = 1,
         oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, silk_touchable = 1, spreads_to_dirt = 1 },
     tiles = {
         'aom_forest_grass.png',
@@ -313,7 +313,7 @@ minetest.register_node('aom_soil:forest_dirt', {
     description = S("Forest Dirt"),
     _grass_type = 'forest_dirt',
     groups = {
-        full_solid = 1, nature = 1, item_forest_dirt = 1, solid = 1, suffocates = 2, topsoil = 1, forest = 1,
+        full_solid = 1, nature = 1, material_dirt_grass = 1, solid = 1, suffocates = 2, topsoil = 1, forest = 1,
         oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, silk_touchable = 1, spreads_to_dirt = 1, },
     tiles = {
         'aom_forest_dirt.png',
@@ -344,7 +344,7 @@ for i = 1, 2 do
         description = S("Forest Grass"),
         _grass_type = 'forest_grass_'..i,
         groups = {
-            full_solid = 1, nature = 1, item_forest_grass = 1, solid = 1, suffocates = 2, topsoil = 1, forest = 1,
+            full_solid = 1, nature = 1, material_dirt_grass = 1, solid = 1, suffocates = 2, topsoil = 1, forest = 1,
             oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, silk_touchable = 1, spreads_to_dirt = 1 },
         tiles = {
             'aom_forest_grass_'..i..'.png',
@@ -377,7 +377,7 @@ minetest.register_node('aom_soil:grass_snow', {
     description = S("Snowy Grass"),
     _grass_type = 'grass_snow',
     groups = {
-        full_solid = 1, nature = 1, item_grass_snow = 1, solid = 1, suffocates = 2, topsoil = 1, snow = 1,
+        full_solid = 1, nature = 1, material_dirt_snow = 1, solid = 1, suffocates = 2, topsoil = 1, snow = 1,
         oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, spreads_to_dirt = 1 },
     tiles = {
         'aom_snow.png',
@@ -401,7 +401,7 @@ aom_util.register_stair("aom_soil:grass_snow", {drop="aom_soil:dirt_stair", offs
 minetest.register_node('aom_soil:snow', {
     description = S("Snow"),
     groups = {
-        full_solid = 1, nature = 1, item_snow = 1, solid = 1,
+        full_solid = 1, nature = 1, material_snow = 1, solid = 1,
         oddly_breakable_by_hand = 1, crumbly = 1, snow = 1, suffocates = 2, cold = 1, silk_touchable = 1, },
     tiles = {
         'aom_snow.png',

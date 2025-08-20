@@ -5,7 +5,7 @@ local S = minetest.get_translator(mod_name)
 minetest.register_node("aom_stone:ironstone", {
     description = S("Ironstone"),
     groups = {
-        full_solid = 1, nature = 1, ironstone = 1, oddly_breakable_by_hand = 3,
+        full_solid = 1, nature = 1, ironstone = 1, material_ironstone = 1, oddly_breakable_by_hand = 3,
         solid = 1, suffocates = 2, cracky = 1, stone = 1, natural_stone = 1 },
     tiles = { "aom_stone_ironstone.png" },
     sounds = aom_sounds.default_stone(),
@@ -20,7 +20,7 @@ aom_tcraft.register_craft({
 minetest.register_node("aom_stone:ironstone_cobble", {
     description = S("Cobbled Ironstone"),
     groups = {
-        full_solid = 1, nature = 1, ironstone_cobble = 1, oddly_breakable_by_hand = 3,
+        full_solid = 1, nature = 1, ironstone = 1, material_ironstone = 1, oddly_breakable_by_hand = 3,
         solid = 1, suffocates = 2, cracky = 1, stone = 1 },
     tiles = { "aom_stone_ironstone_cobble.png" },
     sounds = aom_sounds.default_stone(),
@@ -35,7 +35,7 @@ aom_tcraft.register_craft({
 
 minetest.register_node('aom_stone:ironstone_brick', {
     description = S("Ironstone Brick"),
-    groups = { full_solid = 1, item_ironstone_brick = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, ironstone = 1, material_ironstone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"aom_stone_ironstone_brick.png"},
     sounds = aom_sounds.default_stone(),
 })
@@ -59,7 +59,7 @@ aom_tcraft.register_craft({
 
 minetest.register_node('aom_stone:ironstone_brick_fine', {
     description = S("Fine Ironstone Brick"),
-    groups = { full_solid = 1, item_ironstone_brick_fine = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, ironstone = 1, material_ironstone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"aom_stone_ironstone_brick_fine.png"},
     sounds = aom_sounds.default_stone(),
 })
@@ -80,7 +80,7 @@ aom_util.register_all_shapes("aom_stone:ironstone_brick_fine")
 
 minetest.register_node('aom_stone:ironstone_brick_pillar', {
     description = S("Ironstone Brick Pillar"),
-    groups = { full_solid = 1, item_ironstone_brick_pillar = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, ironstone = 1, material_ironstone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
         "aom_stone_ironstone_brick_pillar_top.png^[transformR90",
         "aom_stone_ironstone_brick_pillar_top.png",
@@ -105,7 +105,7 @@ aom_util.register_all_shapes("aom_stone:ironstone_brick_pillar")
 
 minetest.register_node('aom_stone:ironstone_brick_ornate', {
     description = S("Ironstone Brick Ornate"),
-    groups = { full_solid = 1, item_ironstone_brick_ornate = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, ironstone = 1, material_ironstone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"aom_stone_ironstone_brick_ornate.png"},
     sounds = aom_sounds.default_stone(),
 })
@@ -124,7 +124,7 @@ aom_util.register_all_shapes("aom_stone:ironstone_brick_ornate")
 
 minetest.register_node('aom_stone:ironstone_brick_lamp', {
     description = S("Ironstone Brick Lamp"),
-    groups = { full_solid = 1, item_ironstone_brick_lamp = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, ironstone = 1, material_ironstone_lamp = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = aom_util.node_light_unfck("aom_stone_ironstone_brick_lamp.png"),
     sounds = aom_sounds.default_stone(),
     light_source = 14,
@@ -160,7 +160,7 @@ end
 minetest.register_node('aom_stone:ironstone_brick_left', {
     _tt_long_desc = S("The Left side of a long stone brick."),
     description = S("Double Ironstone Brick (left)"),
-    groups = { full_solid = 1, item_ironstone_brick_long = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, ironstone = 1, material_ironstone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
         -- top
         "aom_stone_ironstone_brick_long_end_left.png",
@@ -193,7 +193,7 @@ end
 minetest.register_node('aom_stone:ironstone_brick_right', {
     description = S("Double Ironstone Brick (right)"),
     _tt_long_desc = S("The right side of a long stone brick."),
-    groups = { full_solid = 1, item_ironstone_brick_long = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1,ironstone = 1,  material_ironstone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
         -- top
         "aom_stone_ironstone_brick_long_end_right.png",

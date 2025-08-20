@@ -4,7 +4,7 @@ local S = minetest.get_translator(mod_name)
 
 minetest.register_node('aom_stone:stone_brick', {
     description = S("Stone Brick"),
-    groups = { full_solid = 1, item_stone_brick = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, stone = 1, material_stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     -- tiles = {"aom_stone_brick.png"},
     tiles = {
         {
@@ -31,7 +31,7 @@ aom_util.register_all_shapes("aom_stone:stone_brick")
 
 minetest.register_node('aom_stone:stone_brick_fine', {
     description = S("Fine Stone Brick"),
-    groups = { full_solid = 1, item_stone_brick_fine = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, stone = 1, material_stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"aom_stone_brick_fine.png"},
     sounds = aom_sounds.default_stone(),
     _scrap = {
@@ -55,7 +55,7 @@ aom_util.register_all_shapes("aom_stone:stone_brick_fine")
 
 minetest.register_node('aom_stone:stone_brick_ruin', {
     description = S("Ruined Stone Brick"),
-    groups = { full_solid = 1, item_stone_brick_ruin = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, stone = 1, material_stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
         {
             name="aom_stone_brick_ruin.png", align_style="world", scale=4
@@ -81,7 +81,7 @@ aom_util.register_all_shapes("aom_stone:stone_brick_ruin")
 
 minetest.register_node('aom_stone:stone_brick_pillar', {
     description = S("Stone Brick Pillar"),
-    groups = { full_solid = 1, item_stone_brick_pillar = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, stone = 1, material_stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"aom_stone_brick_pillar_top.png", "aom_stone_brick_pillar_top.png", "aom_stone_brick_pillar.png"},
     sounds = aom_sounds.default_stone(),
     paramtype2 = "facedir",
@@ -106,7 +106,7 @@ aom_util.register_all_shapes("aom_stone:stone_brick_pillar")
 
 minetest.register_node('aom_stone:stone_brick_ornate', {
     description = S("Stone Brick Ornate"),
-    groups = { full_solid = 1, item_stone_brick_ornate = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, stone = 1, material_stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"aom_stone_brick_ornate.png"},
     sounds = aom_sounds.default_stone(),
     _scrap = {
@@ -128,7 +128,7 @@ aom_util.register_all_shapes("aom_stone:stone_brick_ornate")
 
 minetest.register_node('aom_stone:stone_brick_lamp', {
     description = S("Stone Brick Lamp"),
-    groups = { full_solid = 1, item_stone_brick_lamp = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, stone = 1, material_stone_lamp = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = aom_util.node_light_unfck("aom_stone_stone_brick_lamp.png"),
     sounds = aom_sounds.default_stone(),
     light_source = 14,
@@ -167,7 +167,7 @@ end
 minetest.register_node('aom_stone:stone_brick_left', {
     _tt_long_desc = S("The Left side of a long stone brick."),
     description = S("Double Stone Brick (left)"),
-    groups = { full_solid = 1, item_stone_brick_long = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, stone = 1, material_stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
         -- top
         "aom_stone_brick_long_end_left.png",
@@ -203,7 +203,7 @@ end
 minetest.register_node('aom_stone:stone_brick_right', {
     description = S("Double Stone Brick (right)"),
     _tt_long_desc = S("The right side of a long stone brick."),
-    groups = { full_solid = 1, item_stone_brick_long = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, stone = 1, material_stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
         -- top
         "aom_stone_brick_long_end_right.png",

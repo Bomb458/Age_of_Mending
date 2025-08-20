@@ -3,7 +3,7 @@ local S = minetest.get_translator(mod_name)
 
 minetest.register_node("aom_underworld:arlior", {
     description = S("Arlior"),
-    groups = { full_solid = 1, nature = 1, item_arlior = 1, underworld = 1, arlior = 1,
+    groups = { full_solid = 1, nature = 1, material_arlior = 1, underworld = 1, arlior = 1,
     oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2, },
     tiles = {"aom_underworld_arlior.png"},
     sounds = aom_sounds.default_stone(),
@@ -13,7 +13,7 @@ aom_util.register_all_shapes("aom_underworld:arlior")
 
 minetest.register_node("aom_underworld:arlioran", {
     description = S("Arlioran"),
-    groups = { full_solid = 1, nature = 1, item_arlioran = 1, underworld = 1, arlior = 1,
+    groups = { full_solid = 1, nature = 1, material_arlioran = 1, underworld = 1, arlior = 1,
     oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2, },
     tiles = {
         "aom_underworld_arlioran_top.png",

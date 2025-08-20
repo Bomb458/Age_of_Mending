@@ -4,7 +4,7 @@ local S = minetest.get_translator(mod_name)
 minetest.register_node('aom_underworld:arlior_brick', {
     description = S("Arlior Bricks"),
     _tt_color = 2,
-    groups = { full_solid = 1, item_arlior_brick = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, material_arlior = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
     tiles = {"aom_underworld_arlior_brick.png"},
     sounds = aom_sounds.default_stone(),
 })
@@ -24,7 +24,7 @@ aom_util.register_all_shapes("aom_underworld:arlior_brick")
 minetest.register_node('aom_underworld:arlior_brick_fine', {
     description = S("Fine Arlior Bricks"),
     _tt_color = 2,
-    groups = { full_solid = 1, item_arlior_brick_fine = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, material_arlior = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
     tiles = {"aom_underworld_arlior_brick_fine.png"},
     sounds = aom_sounds.default_stone(),
 })
@@ -46,7 +46,7 @@ aom_util.register_all_shapes("aom_underworld:arlior_brick_fine")
 minetest.register_node('aom_underworld:arlior_brick_ornate', {
     description = S("Ornate Arlior Bricks"),
     _tt_color = 2,
-    groups = { full_solid = 1, item_arlior_brick_ornate = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, material_arlior = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
     tiles = {"aom_underworld_arlior_brick_ornate_top.png", "aom_underworld_arlior_brick_ornate_top.png", "aom_underworld_arlior_brick_ornate.png", },
     sounds = aom_sounds.default_stone(),
     paramtype2 = "facedir",
@@ -69,7 +69,7 @@ aom_util.register_all_shapes("aom_underworld:arlior_brick_ornate")
 minetest.register_node('aom_underworld:arlior_brick_lamp', {
     description = S("Arlior Lamp"),
     _tt_color = 2,
-    groups = { full_solid = 1, item_arlior_brick_ornate = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, material_arlior_lamp = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
     tiles = {"aom_underworld_arlior_brick_lamp.png"},
     sounds = aom_sounds.default_stone(),
     light_source = 10,

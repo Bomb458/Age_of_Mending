@@ -10,7 +10,7 @@ minetest.register_node("aom_stone:stone", {
     description = S("Stone"),
     _tt_long_desc = S("What type of stone? Yes."),
     groups = {
-        full_solid = 1, nature = 1, stone = 1, oddly_breakable_by_hand = 3,
+        full_solid = 1, nature = 1, stone = 1, oddly_breakable_by_hand = 3, material_stone = 1,
         solid = 1, suffocates = 2, cracky = 1, silk_touchable = 1, natural_stone = 1 },
     tiles = { "aom_stone_stone.png" },
     drop = "aom_stone:cobble",
@@ -25,7 +25,7 @@ minetest.register_node("aom_stone:sandstone", {
     description = S("Sandstone"),
     _tt_long_desc = S(""),
     groups = {
-        full_solid = 1, nature = 1, sandstone = 1, oddly_breakable_by_hand = 3,
+        full_solid = 1, nature = 1, sandstone = 1, oddly_breakable_by_hand = 3, material_sandstone = 1,
         solid = 1, suffocates = 2, cracky = 1, stone = 1, natural_stone = 1 },
     tiles = { "aom_stone_sandstone.png" },
     sounds = aom_sounds.default_stone(),
@@ -34,7 +34,7 @@ minetest.register_node("aom_stone:sandstone", {
 minetest.register_node("aom_stone:granite", {
     description = S("Granite"),
     groups = {
-        full_solid = 1, nature = 1, granite = 1, oddly_breakable_by_hand = 3,
+        full_solid = 1, nature = 1, granite = 1, oddly_breakable_by_hand = 3, material_stone = 1,
         solid = 1, suffocates = 2, cracky = 1, stone = 1, natural_stone = 1 },
     tiles = { "aom_stone_granite.png" },
     sounds = aom_sounds.default_stone(),
@@ -43,7 +43,7 @@ minetest.register_node("aom_stone:granite", {
 minetest.register_node("aom_stone:limestone", {
     description = S("Limestone"),
     groups = {
-        full_solid = 1, nature = 1, limestone = 1, oddly_breakable_by_hand = 3,
+        full_solid = 1, nature = 1, limestone = 1, oddly_breakable_by_hand = 3, material_limestone = 1,
         solid = 1, suffocates = 2, cracky = 1, stone = 1, natural_stone = 1 },
     tiles = { "aom_stone_limestone.png" },
     sounds = aom_sounds.default_stone(),
@@ -52,7 +52,7 @@ minetest.register_node("aom_stone:limestone", {
 minetest.register_node("aom_stone:limestone_cobble", {
     description = S("Cobbled Limestone"),
     groups = {
-        full_solid = 1, nature = 1, limestone_cobble = 1, oddly_breakable_by_hand = 3,
+        full_solid = 1, nature = 1, limestone_cobble = 1, oddly_breakable_by_hand = 3, material_limestone = 1,
         solid = 1, suffocates = 2, cracky = 1, stone = 1 },
     tiles = { "aom_stone_limestone_cobble.png" },
     sounds = aom_sounds.default_stone(),
@@ -65,7 +65,7 @@ minetest.register_craft({
 minetest.register_node("aom_stone:cobble", {
     description = S("Cobblestone"),
     groups = {
-        full_solid = 1, nature = 1, cobble = 1, oddly_breakable_by_hand = 3,
+        full_solid = 1, nature = 1, cobble = 1, oddly_breakable_by_hand = 3, material_stone = 1,
         solid = 1, suffocates = 2, cracky = 1, stone = 1, natural_stone = 1},
     tiles = { "aom_stone_cobble.png" },
     sounds = aom_sounds.default_stone(),
@@ -84,7 +84,7 @@ aom_tcraft.register_craft({
 minetest.register_node("aom_stone:cobble_moss_1", {
     description = S("Slightly Mossy Cobble"),
     groups = {
-        full_solid = 1, nature = 1, cobble_moss_1 = 1, oddly_breakable_by_hand = 3,
+        full_solid = 1, nature = 1, oddly_breakable_by_hand = 3, material_stone_moss = 1,
         solid = 1, suffocates = 2, cracky = 1, stone = 1, mossy_stone = 1, },
     tiles = { "aom_stone_cobble.png^aom_stone_cobble_moss_1.png" },
     drop = "aom_stone:cobble_moss_1",
@@ -108,8 +108,8 @@ aom_tcraft.register_craft({
 minetest.register_node("aom_stone:cobble_moss_2", {
     description = S("Very Mossy Cobble"),
     groups = {
-        full_solid = 1, nature = 1, cobble_moss_2 = 1, oddly_breakable_by_hand = 3,
-        solid = 1, suffocates = 2, cracky = 1,    stone = 1, mossy_stone = 1, },
+        full_solid = 1, nature = 1, oddly_breakable_by_hand = 3, material_stone_moss = 1,
+        solid = 1, suffocates = 2, cracky = 1, stone = 1, mossy_stone = 1, },
     tiles = { "aom_stone_cobble.png^aom_stone_cobble_moss_2.png" },
     drop = "aom_stone:cobble_moss_2",
     sounds = aom_sounds.default_stone(),
@@ -133,7 +133,7 @@ minetest.register_node("aom_stone:obsidian", {
     description = S("Obsidian"),
     groups = {
         full_solid = 1, nature = 1, obsidian = 1, oddly_breakable_by_hand = 3,
-        cracky = 4, solid = 1, suffocates = 2, },
+        cracky = 4, solid = 1, suffocates = 2,  material_obsidian = 1, },
     tiles = {"aom_obsidian.png"},
     sounds = aom_sounds.default_stone(),
 }) aom_util.register_all_shapes("aom_stone:obsidian", {}, {remove_groups={"obsidian"}})
@@ -158,14 +158,22 @@ function aom_stone.register_ore_node(in_node, oredef, flags)
         return
     end
     local def = table.copy(minetest.registered_nodes[in_node])
-    def.groups = table.copy(def.groups)
+    local groups = def.groups
+    def.groups = {
+        solid = 1, full_solid = 1, nature = 1, oddly_breakable_by_hand = groups.oddly_breakable_by_hand,
+        cracky = groups.cracky, magicky = groups.magicky, snappy = groups.snappy, suffocates = groups.suffocates,
+    }
+    if flags and flags.groups then
+        for k, v in pairs(groups) do
+            def.groups[k] = v
+        end
+    end
     if not def then error(in_node.." is not a real node! Cannot make an ore from it!") end
 
     flags = flags or {}
     def.groups.natural_stone = nil
     def.description = (oredef.name .. " ore")
     def.drop = oredef.drop
-    def.groups["item_"..oredef.ore_id .. "_ore"] = 1
     def.groups.ore = 1
     def.light_source = math.max(def.glow or 0, oredef.glow or 0)
     if def.light_source > 0 and not def.paramtype then

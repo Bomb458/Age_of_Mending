@@ -62,7 +62,7 @@ function aom_wood.register_planks(name, tiles)
     description = S(name.." Planks"),
     groups = {
       full_solid = 1, oddly_breakable_by_hand = 1, choppy = 1, solid = 1, suffocates = 2,
-      wood = 1, ["item_"..name.."_planks"] = 1, planks = 1, flammable = 1, fuel = log_fuel/2 },
+      wood = 1, material_wood_planks = 1, planks = 1, flammable = 1, fuel = log_fuel/2 },
     tiles = tiles,
     sounds = aom_sounds.default_wood(),
     _scrap = {
@@ -92,8 +92,8 @@ function aom_wood.register_plank(name, tiles)
   minetest.register_node('aom_wood:' .. node_name .. '_plank', {
     description = S("Single "..name.." Plank"),
     groups = {
-      oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, shape = 1,
-      ["item_"..name.."_plank"] = 1, plank = 1, flammable = 1, fuel = log_fuel/4 },
+      oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, shape = 1, material_wood_plank = 1,
+      plank = 1, flammable = 1, fuel = 1 },
     drawtype = "nodebox",
     paramtype = "light",
     sunlight_propagates = false,
@@ -123,7 +123,7 @@ function aom_wood.register_log(name, tiles)
   minetest.register_node('aom_wood:' .. node_name .. '_log', {
     description = S(name.." Log"),
     groups = {
-      full_solid = 1, nature = 1, oddly_breakable_by_hand = 2, choppy = 1, solid = 1,
+      full_solid = 1, nature = 1, oddly_breakable_by_hand = 2, choppy = 1, solid = 1, material_wood_log = 1,
       suffocates = 2, wood = 1, ["item_"..name.."_log"] = 1, wood_log = 1, flammable = 1, fuel = log_fuel },
     tiles = tiles,
     sounds = aom_sounds.default_wood_log(),
@@ -222,7 +222,7 @@ function aom_wood.register_leaves(name, tiles, tiles_opaque)
     tiles = tiles_opaque,
     groups = {
       oddly_breakable_by_hand = 1, nature = 1, snappy = 1, solid = 1, suffocates = 0,
-      leaves = 1, solid_leaves = 1, leaf_decay = 1, [name.."_leaves"] = 1, flammable = 1 },
+      leaves = 1, solid_leaves = 1, leaf_decay = 1, flammable = 1, material_leaves = 1, },
     is_ground_content = false,
     drop = drop,
     sounds = aom_sounds.default_plant(), -- #TODO add leaf sounds
@@ -241,7 +241,7 @@ function aom_wood.register_leaves(name, tiles, tiles_opaque)
     paramtype2 = "degrotate",
     groups = {
       oddly_breakable_by_hand = 1, nature = 1, snappy = 1, suffocates = 0,
-      leaves = 1, mesh_leaves = 1, leaf_decay = 1, [name.."_leaves"] = 1, flammable = 1 },
+      leaves = 1, mesh_leaves = 1, leaf_decay = 1, flammable = 1, material_leaves = 1, },
     is_ground_content = false,
     drop = drop,
     sounds = aom_sounds.default_plant(), -- #TODO add leaf sounds
@@ -300,8 +300,8 @@ function aom_wood.register_leaves_old(name, tiles, tiles_simple)
     special_tiles = tiles_simple,
     paramtype = "light",
     groups = {
-      oddly_breakable_by_hand = 1, nature = 1, snappy = 1, solid = 1, suffocates = 0,
-      leaves = 1, leaf_decay = 1, ["item_"..name.."_leaves"] = 1, flammable = 1, not_in_creative_inventory = 1, },
+      oddly_breakable_by_hand = 1, nature = 1, snappy = 1, solid = 1, suffocates = 0, material_leaves = 1,
+      leaves = 1, leaf_decay = 1, flammable = 1, not_in_creative_inventory = 1, },
     is_ground_content = false,
     drop = {
       max_items = 1,
@@ -367,7 +367,7 @@ aom_util.register_all_shapes("aom_wood:spruce_planks", {}, {remove_groups={"plan
 minetest.register_node('aom_wood:charcoal_block', {
   description = S("Block of Charcoal"),
   groups = {
-    full_solid = 1, nature = 1, item_charcoal_block = 1, oddly_breakable_by_hand = 3,
+    full_solid = 1, nature = 1, oddly_breakable_by_hand = 3,
     cracky = 1, solid = 1, suffocates = 2, flammable = 1, fuel = 60 },
   tiles = {"aom_charcoal_block.png"},
   drop = "aom_items:charcoal",
@@ -377,7 +377,7 @@ minetest.register_node('aom_wood:charcoal_block', {
 minetest.register_node('aom_wood:hot_coals', {
   description = S("Hot Coals"),
   groups = {
-    full_solid = 1, nature = 1, item_hot_coals = 1, oddly_breakable_by_hand = 3,
+    full_solid = 1, nature = 1, oddly_breakable_by_hand = 3,
     cracky = 1, solid = 1, suffocates = 2, flammable = 1, fuel = 60 },
   tiles = {"aom_hot_coals.png"},
   drop = {

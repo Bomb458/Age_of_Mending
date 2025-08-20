@@ -4,7 +4,7 @@ local S = minetest.get_translator(mod_name)
 
 minetest.register_node('aom_stone:sandstone_brick', {
     description = S("Sandstone Brick"),
-    groups = { full_solid = 1, item_sandstone_brick = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, sandstone = 1, material_sandstone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"aom_stone_sandstone_brick.png"},
     sounds = aom_sounds.default_stone(),
 })
@@ -23,7 +23,7 @@ aom_util.register_all_shapes("aom_stone:sandstone_brick")
 
 minetest.register_node('aom_stone:sandstone_cobble', {
     description = S("Sandstone Brick"),
-    groups = { full_solid = 1, item_sandstone_brick = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, sandstone = 1, material_sandstone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"aom_stone_sandstone_cobble.png"},
     sounds = aom_sounds.default_stone(),
 })
@@ -41,7 +41,7 @@ aom_util.register_all_shapes("aom_stone:sandstone_cobble")
 
 minetest.register_node('aom_stone:sandstone_brick_fine', {
     description = S("Fine Sandstone Brick"),
-    groups = { full_solid = 1, item_sandstone_brick_fine = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, sandstone = 1, material_sandstone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"aom_stone_sandstone_brick_fine.png"},
     sounds = aom_sounds.default_stone(),
 })
@@ -62,7 +62,7 @@ aom_util.register_all_shapes("aom_stone:sandstone_brick_fine")
 
 minetest.register_node('aom_stone:sandstone_brick_pillar', {
     description = S("Sandstone Brick Pillar"),
-    groups = { full_solid = 1, item_sandstone_brick_pillar = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, sandstone = 1, material_sandstone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"aom_stone_sandstone_brick_pillar_top.png", "aom_stone_sandstone_brick_pillar_top.png", "aom_stone_sandstone_brick_pillar.png"},
     sounds = aom_sounds.default_stone(),
     paramtype2 = "facedir",
@@ -84,7 +84,7 @@ aom_util.register_all_shapes("aom_stone:sandstone_brick_pillar")
 
 minetest.register_node('aom_stone:sandstone_brick_ornate', {
     description = S("Sandstone Brick Ornate"),
-    groups = { full_solid = 1, item_sandstone_brick_ornate = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, sandstone = 1, material_sandstone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"aom_stone_sandstone_brick_ornate.png"},
     sounds = aom_sounds.default_stone(),
 })
@@ -103,7 +103,7 @@ aom_util.register_all_shapes("aom_stone:sandstone_brick_ornate")
 
 minetest.register_node('aom_stone:sandstone_brick_lamp', {
     description = S("Sandstone Brick Lamp"),
-    groups = { full_solid = 1, item_sandstone_brick_lamp = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, sandstone = 1, material_sandstone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = aom_util.node_light_unfck("aom_stone_sandstone_brick_lamp.png"),
     sounds = aom_sounds.default_stone(),
     light_source = 14,
@@ -139,7 +139,7 @@ end
 minetest.register_node('aom_stone:sandstone_brick_left', {
     _tt_long_desc = S("The Left side of a long Sandstone brick."),
     description = S("Double Sandstone Brick (left)"),
-    groups = { full_solid = 1, item_sandstone_brick_long = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, sandstone = 1, material_sandstone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
         -- top
         "aom_stone_sandstone_brick_long_end_left.png",
@@ -172,7 +172,7 @@ end
 minetest.register_node('aom_stone:sandstone_brick_right', {
     description = S("Double Sandstone Brick (right)"),
     _tt_long_desc = S("The right side of a long Sandstone brick."),
-    groups = { full_solid = 1, item_sandstone_brick_long = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, sandstone = 1, material_sandstone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
         -- top
         "aom_stone_sandstone_brick_long_end_right.png",

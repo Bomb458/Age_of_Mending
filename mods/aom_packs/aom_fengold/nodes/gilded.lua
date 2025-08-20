@@ -4,7 +4,7 @@ local S = minetest.get_translator(mod_name)
 minetest.register_node("aom_fengold:gilded_stone_brick", {
     description = S("Gilded Stone"),
     _tt_color = 2,
-    groups = { nature = 1, item_gilded_stone_brick = 1, full_solid = 1, gilded = 1,
+    groups = { nature = 1, material_gilded_stone = 1, full_solid = 1, gilded = 1,
                stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
         "aom_fengold_stone_brick_gold.png",
@@ -25,7 +25,7 @@ minetest.register_craft({
 minetest.register_node("aom_fengold:gilded_stone_brick_ornate", {
     description = S("Gilded Stone Ornate"),
     _tt_color = 2,
-    groups = { nature = 1, item_gilded_stone_brick = 1, full_solid = 1, gilded = 1,
+    groups = { nature = 1, material_gilded_stone = 1, full_solid = 1, gilded = 1,
                stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
         "aom_fengold_stone_ornate_gold_top.png",
@@ -55,7 +55,7 @@ end
 minetest.register_node("aom_fengold:gilded_stone_pillar", {
     description = S("Gilded Stone Pillar"),
     _tt_color = 2,
-    groups = { nature = 1, item_gilded_stone_pillar = 1, full_solid = 1, gilded = 1,
+    groups = { nature = 1, material_gilded_stone = 1, full_solid = 1, gilded = 1,
                stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
         "aom_fengold_stone_pillar_gold_top.png",
