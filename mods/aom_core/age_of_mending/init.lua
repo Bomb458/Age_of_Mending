@@ -6,13 +6,13 @@ age_of_mending.version = {}
 
 
 -- the current version of the game as a number, `'a42'` -> `42`
-age_of_mending.version.current = 42
+age_of_mending.version.current = 45
 --?update--------------------------
 
 
 -- the last loaded version of the game
 age_of_mending.version.previous = tonumber(age_of_mending._mod_storage:get_string("version")) or 0
--- true if the version is newer than the previous loaded version
+-- true if the version is different than the previous loaded version
 age_of_mending.version.just_updated = age_of_mending.version.current ~= age_of_mending.version.previous
 
 -- update the saved last version; note that it will save downgrades
