@@ -49,26 +49,29 @@ end
 
 -- uses `count` items, based on the `itemstack` if enough of its materal is present, returns true if enough, false if not enough material
 -- priority is same name, shape of same node, same material
-function aom_materials.use_material_by_itemstack(inventory, itemstack, count, only_in_list_name, is_dry_run)
+function aom_materials.use_material_by_itemstack(inventory, itemstack, count, flags)
+	flags = flags or {}
 	local lists = (
-		(only_in_list_name == nil) and inventory:get_lists() or
-		{[only_in_list_name] = inventory:get_list(only_in_list_name) or {}}
+		(flags.list_name == nil) and inventory:get_lists() or
+		{[flags.list_name] = inventory:get_list(flags.list_name) or {}}
 	)
 	local used_count = 0
 	local changed_lists = {}
-	for list_name, list in pairs(lists) do
-		for i, stack in ipairs(list) do
-			if used_count >= count then break end
-			if (stack:get_name() == itemstack:get_name()) then
-				local stack_count = math.min(stack:get_count(), count - used_count)
-				used_count = used_count + stack_count
-				stack:set_count(stack:get_count() - stack_count)
-				changed_lists[list_name] = list
+	if (not flags.no_name_check) then
+		for list_name, list in pairs(lists) do
+			for i, stack in ipairs(list) do
+				if used_count >= count then break end
+				if (stack:get_name() == itemstack:get_name()) then
+					local stack_count = math.min(stack:get_count(), count - used_count)
+					used_count = used_count + stack_count
+					stack:set_count(stack:get_count() - stack_count)
+					changed_lists[list_name] = list
+				end
 			end
 		end
 	end
 	-- go through again for shapes if could not find enough items of same name
-	if used_count < count then
+	if (used_count < count) and (not flags.no_shape_check) then
 		for list_name, list in pairs(lists) do
 			for i, stack in ipairs(list) do
 				if used_count >= count then break end
@@ -82,7 +85,7 @@ function aom_materials.use_material_by_itemstack(inventory, itemstack, count, on
 		end
 	end
 	-- go through again if could not find enough items of same name
-	if used_count < count then
+	if (used_count < count) and (not flags.no_material_check) then
 		for list_name, list in pairs(lists) do
 			for i, stack in ipairs(list) do
 				if used_count >= count then break end
@@ -96,7 +99,7 @@ function aom_materials.use_material_by_itemstack(inventory, itemstack, count, on
 		end
 	end
 	-- don't modify anything if is dry run
-	if is_dry_run then
+	if flags.is_dry_run then
 		return used_count >= count
 	end
 	-- actually use items
@@ -108,25 +111,28 @@ end
 
 -- adds this itemstack to the inventory as a generic material/shape and returns leftover itemstack
 -- priority is same name, shape of same node, same material
-function aom_materials.add_material_by_itemstack(inventory, itemstack, only_in_list_name)
+function aom_materials.add_material_by_itemstack(inventory, itemstack, flags)
+	flags = flags or {}
 	if itemstack:get_count() <= 0 then return itemstack end
 	local old_stack = ItemStack(itemstack)
 	local lists = (
-		(only_in_list_name == nil) and inventory:get_lists() or
-		{[only_in_list_name] = inventory:get_list(only_in_list_name) or {}}
+		(flags.list_name == nil) and inventory:get_lists() or
+		{[flags.list_name] = inventory:get_list(flags.list_name) or {}}
 	)
 	local changed_lists = {}
-	for list_name, list in pairs(lists) do
-		for i, stack in ipairs(list) do
-			if itemstack:get_count() <= 0 then break end
-			if (stack:get_name() == itemstack:get_name()) then
-				itemstack = stack:add_item(itemstack)
-				changed_lists[list_name] = list
+	if (not flags.no_name_check) then
+		for list_name, list in pairs(lists) do
+			for i, stack in ipairs(list) do
+				if itemstack:get_count() <= 0 then break end
+				if (stack:get_name() == itemstack:get_name()) then
+					itemstack = stack:add_item(itemstack)
+					changed_lists[list_name] = list
+				end
 			end
 		end
 	end
 	-- go through again for shapes if could not find enough items of same name
-	if itemstack:get_count() > 0 then
+	if (itemstack:get_count() > 0) and (not flags.no_shape_check) then
 		for list_name, list in pairs(lists) do
 			for i, stack in ipairs(list) do
 				if aom_materials.is_shape_of_node(stack, itemstack) then
@@ -141,7 +147,7 @@ function aom_materials.add_material_by_itemstack(inventory, itemstack, only_in_l
 		end
 	end
 	-- go through again if could not find enough items of same name
-	if itemstack:get_count() > 0 then
+	if (itemstack:get_count() > 0) and (not flags.no_material_check) then
 		for list_name, list in pairs(lists) do
 			for i, stack in ipairs(list) do
 				if aom_materials.is_same_material(stack, itemstack) then
@@ -160,7 +166,7 @@ function aom_materials.add_material_by_itemstack(inventory, itemstack, only_in_l
 		inventory:set_list(list_name, list)
 	end
 	if itemstack:get_count() > 0 then
-		itemstack = inventory:add_item(only_in_list_name or "main", itemstack)
+		itemstack = inventory:add_item(flags.list_name or "main", itemstack)
 	end
 	return itemstack
 end
@@ -179,9 +185,9 @@ core.register_chatcommand("g", {
 		core.log(tostring(count))
 		local inventory = player:get_inventory()
 		if count > 0 then
-			aom_materials.add_material_by_itemstack(inventory, ItemStack("aom_stone:stone " .. count), "main")
+			aom_materials.add_material_by_itemstack(inventory, ItemStack("aom_stone:stone " .. count), {list_name = "main"})
 		else
-			aom_materials.use_material_by_itemstack(inventory, ItemStack("aom_stone:stone"), math.abs(count), "main")
+			aom_materials.use_material_by_itemstack(inventory, ItemStack("aom_stone:stone"), math.abs(count), {list_name = "main"})
 		end
     end
 })
