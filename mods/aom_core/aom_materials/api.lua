@@ -1,5 +1,8 @@
 
+-- key: group name, value: table with key: item name, value: group value
 aom_materials._groups = {}
+-- key: full node name, value: table with key: item name, value: item definition
+aom_materials._shapes = {}
 
 -- collect all materials and keep track for easier lookup
 core.register_on_mods_loaded(function()
@@ -10,11 +13,34 @@ core.register_on_mods_loaded(function()
 				aom_materials._groups[gname][iname] = gval
 			end
 		end
+		if idef._full_node_name then
+			if not aom_materials._shapes[idef._full_node_name] then
+				aom_materials._shapes[idef._full_node_name] = {}
+			end
+			aom_materials._shapes[idef._full_node_name][iname] = idef
+		end
 	end
 end)
 
--- returns a list of node names that have common materials with `stack`
-function aom_materials.get_nodes_of_same_material(stack)
+-- returns a list of item names (usually nodes) that have common materials with `stack`
+function aom_materials.get_items_of_same_material(stack, full_node_shapes_only)
+	local ret = {}
+	local sdef = stack:get_definition()
+	for gname, gval in pairs(sdef.groups or {}) do
+		if string.sub(gname, 1, 9) == "material_" then
+			for iname, val in pairs(aom_materials._groups[gname]) do
+				local idef = core.registered_items[iname]
+				if not (full_node_shapes_only and idef._full_node_name and (idef._full_node_name ~= iname)) then
+					table.insert(ret, iname)
+				end
+			end
+		end
+	end
+	return ret
+end
+
+-- returns a list of node names that are shape variations of eachother
+function aom_materials.get_nodes_of_same_shape(stack)
 	local ret = {}
 	local idef = stack:get_definition()
 	for gname, gval in pairs(idef.groups or {}) do
