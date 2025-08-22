@@ -1,0 +1,143 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Age og Mending\n"
+"POT-Creation-Date: 2025-08-22 03:39+0200\n"
+"PO-Revision-Date: 2025-08-22 03:39+0200\n"
+"Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.4.2\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-KeywordsList: S\n"
+"X-Poedit-SearchPath-0: .\n"
+
+#: items/bars.lua:12
+msgid "Iron bar"
+msgstr "Lingot de fer"
+
+#: items/bars.lua:18
+msgid "Tin bar"
+msgstr "Lingot d'étain"
+
+#: items/bars.lua:24
+msgid "Copper bar"
+msgstr "Lingot de cuivre"
+
+#: items/bars.lua:30
+msgid "Bronze bar"
+msgstr "Lingot de bronze"
+
+#: items/bars.lua:36
+msgid "Gold bar"
+msgstr "Lingot d'or"
+
+#: items/bars.lua:89
+msgid "Iron sheet"
+msgstr "Feuille de fer"
+
+#: items/bars.lua:95
+msgid "Tin sheet"
+msgstr "Feuille d'étain"
+
+#: items/bars.lua:101
+msgid "Copper sheet"
+msgstr "Feuille de cuivre"
+
+#: items/bars.lua:107
+msgid "Bronze sheet"
+msgstr "Feuille de bronze"
+
+#: items/bars.lua:113
+msgid "Gold sheet"
+msgstr "Feuille d'or"
+
+#: items/buckets.lua:96
+msgid "Wooden Bucket"
+msgstr "Seau en bois"
+
+#: items/buckets.lua:113
+msgid "Wooden Bucket of Water"
+msgstr "Seau en bois rempli d'eau"
+
+#: items/buckets.lua:123
+msgid "Wooden Bucket of River Water"
+msgstr "Seau en bois rempli d'eau de rivière"
+
+#: items/buckets.lua:150
+msgid "Wooden cup"
+msgstr "Tasse en bois"
+
+#: items/buckets.lua:168
+msgid "Cup of water"
+msgstr "Tasse remplie d'eau"
+
+#: items/explosives.lua:5
+msgid "Nitrite"
+msgstr "Nitrite"
+
+#: items/explosives.lua:11
+msgid "Sulphur"
+msgstr "Souffre"
+
+#: items/explosives.lua:17
+msgid "Black Powder"
+msgstr "Poudre noire"
+
+#: items/fibre.lua:7
+msgid "Plant fibre"
+msgstr "Fibre végétale"
+
+#: items/ores.lua:4
+msgid "Some iron ore"
+msgstr "Du minerai de fer"
+
+#: items/ores.lua:10
+msgid "Some tin ore"
+msgstr "Du minerai d'étain"
+
+#: items/ores.lua:16
+msgid "Some copper ore"
+msgstr "Du minerai de bronze"
+
+#: items/ores.lua:22
+msgid "Some bronze to be smelted"
+msgstr "Du bronze à faire fondre"
+
+#: items/ores.lua:28
+msgid "Some lapis lazuli"
+msgstr "Du lapis-lazuli"
+
+#: items/ores.lua:34
+msgid "Some diamond ore"
+msgstr "Du diamant"
+
+#: items/ores.lua:40
+msgid "Some coal ore"
+msgstr "Du charbon"
+
+#: items/ores.lua:46
+msgid "Some gold"
+msgstr "De l'or"
+
+#: items/ores.lua:53
+msgid "Some ignis"
+msgstr ""
+
+#: items/soil.lua:7
+msgid "Clay ball"
+msgstr "Boule d'argile"
+
+#: items/wood.lua:7
+msgid "A stick"
+msgstr "Un bâton"
+
+#: items/wood.lua:13
+msgid "A piece of charcoal"
+msgstr "Un morceau de charbon"
+
+#: items/wood.lua:25
+msgid "Wooden Bowl"
+msgstr "Bol en bois"
