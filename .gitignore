@@ -6,3 +6,6 @@ copy.sh
 *~
 .*
 _ignore*
+
+# but include those
+!.luacheckrc
