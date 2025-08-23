@@ -152,6 +152,7 @@ local on_globalstep = function(dtime)
             end
 
             new_spec = aom_inventory.player.get_craft_menu(player)
+            pl[player].force_update = true
             if (pl[player].force_update) or (string.len(new_spec) ~= string.len(pl[player].last_fs or "")) then
                 pl[player].last_fs = new_spec
                 pl[player].force_update = false

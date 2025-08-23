@@ -25,7 +25,6 @@ aom_inventory.tcraft.tabs_index = {
     {"misc", "aom_inv_tmisc.png"},
 }
 
-local scroll_start_y = 3 -- base offset
 local recipes_per_row = 3
 local recipe_scale = 1
 local recipe_spacing_y = 1.4 -- extra dist per row
@@ -57,19 +56,18 @@ local function index_to_recipe_uid(player, method, index)
 end
 
 local function scroll_position_to_index(scroll)
-    return (scroll - scroll_start_y) / scroll_per_index + 5 * recipes_per_row
+    local index = scroll / (recipe_spacing_y * scroll_per_formspec_unit)
+    return math.floor((index + 5) * recipes_per_row)
+end
+
+local function index_to_scroll_position(i)
+    local scroll = math.floor(i / recipes_per_row) - 5 -- center the scroll
+    return scroll * (recipe_spacing_y * scroll_per_formspec_unit)
 end
 
 local function scroll_position_to_uid(player, method, scroll)
     local index = math.floor(scroll_position_to_index(scroll) / recipes_per_row) * recipes_per_row
     return index_to_recipe_uid(player, method, index)
-end
-
--- reverses the above
-local function index_to_scroll_position(i)
-    local ret = i - 5 * recipes_per_row
-    ret = ret * scroll_per_index
-    return ret + scroll_start_y
 end
 
 local function leftpad(str, len, char)
@@ -118,13 +116,16 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
     local pli = aom_tcraft.get_player_craftable(player)
     pi.craftable[method] = {}
     local craftable = pi.craftable[method]
-    for i, def in ipairs(pli.craftable) do repeat
+    local i = 0
+    for _, def in ipairs(pli.craftable) do repeat
         if def.method ~= method and (def.method and method ~= "normal") then break end
         if (table.indexof(def.method, method) > 0) and ((not def.tags) or (table.indexof(def.tags, pi.tab) > 0)) then
             craftable[#craftable+1] = def
+            i = i + 1
             -- this scrolls to the last item you were looking at if it's available
             if pi.last_viewed_uid == def.uid then
                 scroll = index_to_scroll_position(i) + (pi.scroll_offset or 0)
+                -- core.log("scrolling to " .. tostring(def.output) .. " AT " .. tostring(scroll) .. " : " .. tostring(pi.scroll_offset))
             end
         end
     until true end
@@ -132,7 +133,8 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
     -- so that the scroll doesn't affect the formspec refresh
     -- TODO: stop doing hacky stuff like this
     scroll = leftpad(tostring(math.floor(scroll)), 16, " ")
-    local maxscroll = (#craftable) * (scroll_per_index)
+    local maxscroll = (math.ceil((#craftable / recipes_per_row)) - 7.5) * (recipe_spacing_y) * 10
+    maxscroll = math.max(maxscroll, 0)
 
     local scrollcontwidth = (craft_index_to_fsu_x(recipes_per_row)) + recipe_spacing_x + 0.3
     local scrollcontx = -0.5
@@ -149,7 +151,7 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
 
     -- scroll container
     table.insert(t, "scrollbaroptions[arrows=hide;smallstep="..tostring(math.round(scroll_per_index * recipes_per_row))..
-        ";thumbsize=100;max="..tostring(maxscroll).."]")
+        ";thumbsize="..(maxscroll/4 + 5)..";max="..tostring(maxscroll).."]")
     table.insert(t, "scrollbar["..p(scrollcontx - 0.5, 0.5)..";0.5,10.5;vertical;tcraft_scroll;"..tostring(scroll).."]")
     table.insert(t, "scroll_container["..p(scrollcontx, 0.5)..";"..tostring(scrollcontwidth+recipe_spacing_x)..",11;tcraft_scroll;vertical;0.1]")
 
@@ -306,9 +308,10 @@ function aom_inventory.on_fields_tcraft(player, formname, fields)
                 return
             end
             pi.last_viewed_uid = scroll_position_to_uid(player, method, scroll_event.value)
-
-            local sp = scroll_position_to_index(scroll_event.value) % 1
-            pi.scroll_offset = math.floor(sp * scroll_per_index)
+            -- wizardry
+            local si = scroll_position_to_index(scroll_event.value)
+            local sp2 = index_to_scroll_position(si + 1)
+            pi.scroll_offset = scroll_event.value - sp2
             aom_tcraft.delay_recalc(player, 0.1)
         end
     end
