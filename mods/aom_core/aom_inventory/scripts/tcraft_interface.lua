@@ -1,4 +1,15 @@
-
+--[[ Table storing player's cache of the formspec
+    Format is :
+    {[player] =
+        -- default at initialization
+        scroll = 0 : scrollbar value
+        stash = {}
+        craftable = {} : craftable recipes
+        -- nil at initialization
+        tab
+        last_viewed_uid: last viewed recipe id
+    }
+--]]
 local pl = {}
 
 local _offset = {x=1, y=0}
@@ -8,7 +19,9 @@ end
 
 -- hook into existing formspecs
 aom_inventory.register_formspec_process("crafting", "aom_inventory:main", function(flags)
-    local crafting_disabled = (minetest.get_modpath("aom_gamemodes")) and not aom_gamemodes.player_has_tag(flags.player, "crafting")
+    -- crafting_disabled if aom_gamenodes is ON but player_has_tag(flags.player, "crafting") is false
+    local crafting_disabled = (minetest.get_modpath("aom_gamemodes"))
+                            and not aom_gamemodes.player_has_tag(flags.player, "crafting")
     return ((crafting_disabled and "") or aom_inventory.tcraft_get_formspec(flags.player, flags.method))
 end)
 
@@ -46,10 +59,6 @@ local on_globalstep = function(dtime)
     end
 end
 minetest.register_globalstep(on_globalstep)
-
-local function index_to_pos(c)
-    return (c / recipes_per_row) * recipe_spacing_y
-end
 
 local function index_to_recipe_uid(player, method, index)
     return ((pl[player].craftable[method] or {})[index] or {}).uid
@@ -93,6 +102,7 @@ end
 function aom_inventory.tcraft_get_formspec(player, method, flags)
     if not method then method = "normal" end
     if not flags then flags = {} end
+    -- initialize the player's cache if needed
     if not pl[player] then pl[player] = {scroll = 0, stash = {}, craftable = {}} end
     local pi = pl[player]
 
@@ -111,7 +121,7 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
         pi.stash[method].time = 1
     end
 
-    local scroll = pi.scroll
+    local scroll = pi.scroll -- player save of scrollbar position
 
     local pli = aom_tcraft.get_player_craftable(player)
     pi.craftable[method] = {}
@@ -125,7 +135,8 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
             -- this scrolls to the last item you were looking at if it's available
             if pi.last_viewed_uid == def.uid then
                 scroll = index_to_scroll_position(i) + (pi.scroll_offset or 0)
-                -- core.log("scrolling to " .. tostring(def.output) .. " AT " .. tostring(scroll) .. " : " .. tostring(pi.scroll_offset))
+                -- core.log("scrolling to " .. tostring(def.output) ..
+                --                   " AT " .. tostring(scroll) .. " : " .. tostring(pi.scroll_offset))
             end
         end
     until true end
@@ -150,13 +161,27 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
     table.insert(t, "style_type[item_image_button;textcolor=#8c3f5d;border=false]")
 
     -- scroll container
-    table.insert(t, "scrollbaroptions[arrows=hide;smallstep="..tostring(math.round(scroll_per_index * recipes_per_row))..
-        ";thumbsize="..(maxscroll/4 + 5)..";max="..tostring(maxscroll).."]")
-    table.insert(t, "scrollbar["..p(scrollcontx - 0.5, 0.5)..";0.5,10.5;vertical;tcraft_scroll;"..tostring(scroll).."]")
-    table.insert(t, "scroll_container["..p(scrollcontx, 0.5)..";"..tostring(scrollcontwidth+recipe_spacing_x)..",11;tcraft_scroll;vertical;0.1]")
+    table.insert(t, "scrollbaroptions[" ..
+            "arrows=hide;" ..
+            "smallstep="..tostring(math.round(scroll_per_index * recipes_per_row)) .. ";" ..
+            "thumbsize="..(maxscroll/4 + 5)..";" ..
+            "max="..tostring(maxscroll)..
+            "]")
+    table.insert(t, "scrollbar["..
+            p(scrollcontx - 0.5, 0.5)..";" ..
+            "0.5,10.5;vertical;tcraft_scroll;"..
+            tostring(scroll).."]")
+    table.insert(t, "scroll_container["..
+            p(scrollcontx, 0.5)..";"..
+            tostring(scrollcontwidth+recipe_spacing_x)..",11;" ..
+            "tcraft_scroll;vertical;0.1]"
+        )
 
     -- styles aom_inv_itemslot_bg
-    table.insert(t, "style_type[item_image_button;bgimg=aom_inv_itemslot_bg.png^[multiply:#223^[opacity:170;bgimg_hovered=aom_inv_itemslot_bg.png^[multiply:#987]")
+    table.insert(t, "style_type[item_image_button;" ..
+    "bgimg=aom_inv_itemslot_bg.png^[multiply:#223^[opacity:170;" ..
+    "bgimg_hovered=aom_inv_itemslot_bg.png^[multiply:#987]"
+    )
 
     -- visual for item output
     table.insert(t, "style_type[label;font_size=*1;textcolor=#fff;font=bold]")
@@ -174,7 +199,9 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
             )
             -- table.insert(t, "image["..
             --     tostring(craft_index_to_fsu_x(k))..","..
-            --     tostring(craft_index_to_fsu_y(k) + 1 - 0.4)..";"..(1)..","..(0.4)..";blank.png^[noalpha^[colorize:#11111150:255]")
+            --     tostring(craft_index_to_fsu_y(k) + 1 - 0.4)..";" ..
+            --     (1)..","..(0.4)..";" ..
+            --     "blank.png^[noalpha^[colorize:#11111150:255]")
         end
     end
 
@@ -321,4 +348,3 @@ minetest.register_on_player_receive_fields(function(player, formname, fields)
     if formname ~= "" then return end
     aom_inventory.on_fields_tcraft(player, formname, fields)
 end)
-
