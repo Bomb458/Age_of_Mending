@@ -12,6 +12,9 @@
 --]]
 local pl = {}
 
+-- little local function to generate formspect strings from tables
+local tofstring = function(t) return table.concat(t,"") end
+
 local _offset = {x=1, y=0}
 local function p(x,y)
     return tostring(x+_offset.x) .. "," .. tostring(y + _offset.y)
@@ -160,28 +163,45 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
     table.insert(t, "style_type[item_image_button;bgcolor=#fff;bgcolor_hovered=#fff;bgcolor_pressed=#fff]")
     table.insert(t, "style_type[item_image_button;textcolor=#8c3f5d;border=false]")
 
-    -- scroll container
-    table.insert(t, "scrollbaroptions[" ..
-            "arrows=hide;" ..
-            "smallstep="..tostring(math.round(scroll_per_index * recipes_per_row)) .. ";" ..
-            "thumbsize="..(maxscroll/4 + 5)..";" ..
-            "max="..tostring(maxscroll)..
-            "]")
-    table.insert(t, "scrollbar["..
-            p(scrollcontx - 0.5, 0.5)..";" ..
-            "0.5,10.5;vertical;tcraft_scroll;"..
-            tostring(scroll).."]")
-    table.insert(t, "scroll_container["..
-            p(scrollcontx, 0.5)..";"..
-            tostring(scrollcontwidth+recipe_spacing_x)..",11;" ..
-            "tcraft_scroll;vertical;0.1]"
-        )
+    -- scroll container ---
+    -- scrollbar options
+    t[#t + 1] = tofstring({
+                    "scrollbaroptions[",
+                    "arrows=hide;",
+                    -- move with click/mouse scroll
+                    "smallstep="..tostring(math.round(scroll_per_index * recipes_per_row)) .. ";" ..
+                    -- "largestep=;", -- move with page up/down key
+                    "max=" .. tostring(maxscroll) .. ";", -- max
+                    "thumbsize="..(maxscroll/4 + 5).. "]"
+                })
+
+    -- scrollbar [<X>,<Y>;<W>,<H>;<orientation>;<name>;<value>]
+    t[#t + 1] = tofstring({
+                    "scrollbar[",
+                    p(scrollcontx - 0.5, 0.5)..";", -- position
+                    "0.5,10.5;", -- width/height
+                    "vertical;", -- orientation
+                    "tcraft_scroll;", -- name
+                    tostring(scroll) .."]", -- value
+                })
+
+    -- scroll container [<X>,<Y>;<W>,<H>;<scrollbar name>;<orientation>;<scroll factor>;<content padding>]
+    t[#t + 1] = tofstring({
+                "scroll_container[",
+                p(scrollcontx, 0.5)..";", --X,Y position
+                tostring(scrollcontwidth+recipe_spacing_x).. ",11;", -- W,H size
+                "tcraft_scroll;", -- name
+                "vertical;",  -- orientation
+                "0.1]" -- optional scrollfactor (default to 0.1)
+                -- we could add an optional content padding before the ]
+            })
 
     -- styles aom_inv_itemslot_bg
-    table.insert(t, "style_type[item_image_button;" ..
-    "bgimg=aom_inv_itemslot_bg.png^[multiply:#223^[opacity:170;" ..
-    "bgimg_hovered=aom_inv_itemslot_bg.png^[multiply:#987]"
-    )
+    t[#t + 1] = tofstring({
+        "style_type[item_image_button;",
+        "bgimg=aom_inv_itemslot_bg.png^[multiply:#223^[opacity:170;",
+        "bgimg_hovered=aom_inv_itemslot_bg.png^[multiply:#987]"
+    })
 
     -- visual for item output
     table.insert(t, "style_type[label;font_size=*1;textcolor=#fff;font=bold]")
