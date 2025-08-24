@@ -105,7 +105,7 @@ end
 
 minetest.register_node("aom_rope:rope", {
     description = S("Rope"),
-    _tt_long_desc = S("Can be climbed on"),
+    _tt_long_desc = S("Can be climbed on."),
     groups = { item_rope = 1, solid = 0, snappy = 3, flammable = 1, tool = 1, player_place_only = 1, oddly_breakable_by_hand = 1, rope = 1 },
     tiles = { "aom_rope.png" },
     drawtype = "plantlike",
@@ -140,9 +140,8 @@ local anchor_box = {
 }
 
 minetest.register_node("aom_rope:rope_anchor", {
-    description = S("Rope"),
+    description = S("Rope Anchor"),
     _tt_color = 2,
-    _tt_long_desc = S("Can be climbed on"),
     groups = { item_rope_anchor = 1, solid = 0, snappy = 3, oddly_breakable_by_hand = 1, anchor = 1, not_in_creative_inventory = 1, },
     tiles = { "aom_rope_anchor.png" },
     drawtype = "nodebox",

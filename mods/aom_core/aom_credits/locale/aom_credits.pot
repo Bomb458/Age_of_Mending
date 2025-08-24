@@ -1,0 +1,153 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: 2025-08-22 22:16+1000\n"
+"PO-Revision-Date: 2025-08-22 22:12+1000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.6\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-KeywordsList: ;S\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: .*\n"
+
+#: init.lua:36
+msgid "About"
+msgstr ""
+
+#: init.lua:38
+msgid "Thank you for playing Age of Mending!"
+msgstr ""
+
+#: init.lua:40
+msgid "This project is where I built the majority of my skills as a game designer, developer and artist."
+msgstr ""
+
+#: init.lua:41
+msgid "I gave myself the goal of realising a challenging design task: make an intrinsically enjoyable sandbox game, where people feel motivated to build a meaningful world for themselves and others while exploring a new one."
+msgstr ""
+
+#: init.lua:42
+msgid "Age of Mending is a window into my process and efforts to bring that about."
+msgstr ""
+
+#: init.lua:43
+msgid "That goal may take some time to accomplish, and to some extent it is an experiment to see if it even can be accomplished."
+msgstr ""
+
+#: init.lua:45
+msgid "Over the years, after sinking thousands of hours of work into the project and its design and lore, it has grown on me and become something personal and special to me that I want to preserve and share with the world."
+msgstr ""
+
+#: init.lua:47
+msgid "Sumi, creator of Age of Mending"
+msgstr ""
+
+#: init.lua:50
+msgid "Creator"
+msgstr ""
+
+#: init.lua:53
+msgid "- game design and project direction"
+msgstr ""
+
+#: init.lua:54
+msgid "- art direction and aesthetics"
+msgstr ""
+
+#: init.lua:55
+msgid "- systems and gameplay programming"
+msgstr ""
+
+#: init.lua:56
+msgid "- textures, models, animations"
+msgstr ""
+
+#: init.lua:57
+msgid "- music, most sounds"
+msgstr ""
+
+#: init.lua:58
+msgid "- lore, worldbuilding and backstory"
+msgstr ""
+
+#: init.lua:59
+msgid "- items, nodes and tools"
+msgstr ""
+
+#: init.lua:60
+msgid "- structures, biomes, map generation and environmental design"
+msgstr ""
+
+#: init.lua:63
+msgid "Past Contributions"
+msgstr ""
+
+#: init.lua:65
+msgid "=== Possible Minetest Blockgame Team ==="
+msgstr ""
+
+#: init.lua:67
+msgid "- mob API and state system"
+msgstr ""
+
+#: init.lua:68
+msgid "- early groundwork"
+msgstr ""
+
+#: init.lua:69
+msgid "- added first tools"
+msgstr ""
+
+#: init.lua:72
+msgid "- created the first weather API"
+msgstr ""
+
+#: init.lua:75
+msgid "- got mapgen working for the first time in PMB"
+msgstr ""
+
+#: init.lua:77
+msgid "=== General Contributions ==="
+msgstr ""
+
+#: init.lua:79
+msgid "- improved deer animations"
+msgstr ""
+
+#: init.lua:82
+msgid "Other Notable Contributions"
+msgstr ""
+
+#: init.lua:85
+msgid "- maintainer of the Blender .b3d plugin; without this plugin, the game would have no mobs, and the player would be a flat sprite."
+msgstr ""
+
+#: init.lua:86
+msgid "- helped with several bugs related to Blender -> Luanti workflow"
+msgstr ""
+
+#: init.lua:89
+msgid "- had the suggestion of making tree leaves colors more distinct; making ash more yellow and spruce more blueish"
+msgstr ""
+
+#: init.lua:92
+msgid "- creator of the playerphysics API, which is used in this project"
+msgstr ""
+
+#: init.lua:95
+msgid "- source of several CC licensed sounds"
+msgstr ""
+
+#: init.lua:99
+msgid "Media licenses in verbose format:"
+msgstr ""
+
+#: init.lua:193
+msgid "credits"
+msgstr ""

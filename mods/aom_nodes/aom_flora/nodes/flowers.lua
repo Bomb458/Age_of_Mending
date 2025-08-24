@@ -12,7 +12,8 @@ local flower_box = {
 function aom_flora.register_flower(name, color, node_name)
     node_name = node_name or string.lower(name)
     minetest.register_node('aom_flora:flower_'..node_name, {
-        description = S(name.." Flower"),
+        -- TL: @1 is name of flower ("Rose")
+        description = S("@1 Flower", name),
         drawtype = "plantlike",
         waving = 1,
         paramtype = "light",
@@ -39,7 +40,10 @@ function aom_flora.register_flower(name, color, node_name)
     })
 end
 
-aom_flora.register_flower("Daisy", "white", "white")
-aom_flora.register_flower("Rose", "red", "red")
-aom_flora.register_flower("Bear's Ear", "yellow", "yellow")
+-- TL: name of flower plant
+aom_flora.register_flower(S("Daisy"), "white", "white")
+-- TL: name of flower plant
+aom_flora.register_flower(S("Rose"), "red", "red")
+-- TL: name of flower plant
+aom_flora.register_flower(S("Bear's Ear"), "yellow", "yellow")
 

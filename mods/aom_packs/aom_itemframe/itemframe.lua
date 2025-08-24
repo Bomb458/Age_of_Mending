@@ -1,3 +1,4 @@
+local S = core.get_translator(core.get_current_modname())
 
 local has_aom_settings = minetest.get_modpath("aom_settings")
 function aom_itemframe.try_give_item(self, stack, user)
@@ -113,7 +114,7 @@ function aom_itemframe.allow_place(itemstack, player, pointed_thing)
             if ent and ent._itemframe then
                 total = total + 1
                 if total > max - 1 then
-                    minetest.chat_send_player(player:get_player_name(), "[server] Too many itemframes placed, remove some first.")
+                    core.chat_send_player(player:get_player_name(), S("[server] Too many itemframes placed, remove some first."))
                     return false
                 end
             end

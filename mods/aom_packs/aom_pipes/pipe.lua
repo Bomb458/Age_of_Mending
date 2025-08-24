@@ -73,7 +73,7 @@ local function fix_formspec(pos)
 end
 
 minetest.register_node('aom_pipes:pipe', {
-    description = S("Copper Item Pipe"),
+    description = S("Item Pipe"),
     _tt_color = 3,
     _tt_long_desc = S("Moves items to the next pipe or any inventory with a \"main\" list it's facing."),
     groups = { cracky = 1, oddly_breakable_by_hand = 2, solid = 1, mechanisms = 1, suffocates = 0, pipe = 1},

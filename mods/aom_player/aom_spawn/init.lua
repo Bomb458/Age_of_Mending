@@ -45,7 +45,7 @@ minetest.register_privilege("aom_spawn", {
 })
 
 minetest.register_chatcommand("spawn", {
-    params = "",
+    params = S("/spawn [set | setplayer (player name) | clearplayer (player name)]"),
     description = S("Sets the world spawn to the current position of the player"),
     privs = {aom_spawn = true},
     func = function(name, param)
@@ -62,13 +62,15 @@ minetest.register_chatcommand("spawn", {
             if player then
                 local p = player:get_pos()
                 aom_spawn.set_spawn_for(player, p)
-                return true, S("Set "..parse[2].."'s spawn to x"..p.x..", y"..p.y..", z"..p.z..".")
+                -- TL: @1 is player name ("Greg"), @2-4 are numbers (coordinates)
+                return true, S("Set @1's spawn to x@2, y@3, z@4.", parse[2], p.x, p.y, p.z)
             end
         elseif parse[1] == "clearplayer" then
             player = minetest.get_player_by_name(parse[2])
             if player then
                 aom_spawn.set_spawn_for(player, nil)
-                return true, S("Removed "..parse[2].."'s spawn; they will now respawn at worldspawn.")
+                -- TL: @1 is player name ("Greg")
+                return true, S("Removed @1's spawn; they will now respawn at worldspawn.", parse[2])
             end
         elseif param == "" then
             aom_spawn.respawn_player(player)

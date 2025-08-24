@@ -1,19 +1,4 @@
-local mod_name = minetest.get_current_modname()
-local mod_path = minetest.get_modpath(mod_name)
-local S = minetest.get_translator(mod_name)
-
-local function use_spear(itemstack, user, pointed_thing)
-    if aom_combat.cooldown.can_use(itemstack) then
-        itemstack = aom_combat.cooldown.wear_start(itemstack, "windup")
-        minetest.sound_play(("aom_fenn_spear_draw"), {
-            gain = 0.5,
-            object = user,
-            max_hear_distance = 100,
-            pitch = (math.random()*0.1) + 0.90
-        })
-    end
-    return itemstack
-end
+local S = core.get_translator(core.get_current_modname())
 
 minetest.register_tool("aom_fenn:spear", {
     description = S("Fenn Spear"),

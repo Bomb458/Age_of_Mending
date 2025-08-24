@@ -1,3 +1,5 @@
+local S = minetest.get_translator(minetest.get_current_modname())
+
 local clamp = function(a, min, max)
     return math.min(math.max(a, min), max)
 end
@@ -6,7 +8,8 @@ local regw = aom_weather.registered_weathers
 
 aom_weather.has_aom_settings = minetest.get_modpath("aom_settings") ~= nil
 if aom_weather.has_aom_settings then
-    aom_settings.register_setting("gameplay_night_brightness", 0.15, "Night Brightness", "server")
+    -- TL: setting name
+    aom_settings.register_setting("gameplay_night_brightness", 0.15, S("Night Brightness"), "server")
 end
 function aom_weather.get_setting(player, key, default)
     if aom_weather.has_aom_settings then
@@ -489,8 +492,8 @@ end)
 
 
 minetest.register_chatcommand("weather", {
-    params = "",
-    description = "weather [weather name]",
+    params = "/weather [weather name] [time in seconds]",
+    description = "Changes the weather globally. Leave blank parameters to list weathers.",
     privs = { server = 1 },
     func = function(name, param)
 
@@ -504,16 +507,18 @@ minetest.register_chatcommand("weather", {
                 local time = tonumber(splitparam[2])
                 if time and current_weather_instance then
                     current_weather_instance.time = time
-                    return true, "Weather set to "..weather_name.." for "..tostring(time).." seconds"
+                    -- TL: @1 is weather name ("heavy_rain"), @2 is number ("600")
+                    return true, S("Weather set to @1 for @2 seconds", weather_name, tostring(time))
                 end
             end
-            return true, "Weather set to "..weather_name
+            -- TL: @1 is weather name ("heavy_rain")
+            return true, S("Weather set to @1", weather_name)
         end
 
         local list = ""
         for wname, wdef in pairs(regw) do
             list = list..wname.."\n"
         end
-        return false, "Weather list: \n"..list
+        return false, S("Weather list: ").."\n"..list
     end
 })

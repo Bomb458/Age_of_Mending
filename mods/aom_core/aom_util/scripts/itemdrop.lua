@@ -1,3 +1,4 @@
+local S = core.get_translator(core.get_current_modname())
 
 aom_util.itemdrop = {}
 aom_util.itemdrop_nodes = {}
@@ -173,7 +174,7 @@ minetest.register_on_mods_loaded(function()
         aom_settings.register_setting(
             "gameplay_force_node_drop",
             minetest.get_modpath("age_of_mending") ~= nil, -- only use default drop if AoM
-            "Nodes will drop items in world instead of inventory", "server"
+            S("Nodes will drop items in world instead of inventory"), "server"
         )
     end
 end)

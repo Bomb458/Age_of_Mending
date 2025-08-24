@@ -1,4 +1,4 @@
-
+local S = minetest.get_translator(minetest.get_current_modname())
 
 local delme = function(p)
     local node = minetest.get_node(p)
@@ -9,7 +9,7 @@ end
 
 for i = 1, 14 do
     minetest.register_node("aom_util:light_node_"..i, {
-        description = "Light",
+        description = S("Transient Light Node"),
         groups = { aom_util_transient_light = i, not_in_creative_inventory = 1, },
         paramtype = 'light',
         drawtype = "airlike",

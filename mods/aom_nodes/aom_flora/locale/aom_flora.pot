@@ -1,0 +1,167 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: 2025-08-24 14:27+1000\n"
+"PO-Revision-Date: 2025-08-22 22:12+1000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.6\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-KeywordsList: ;S;PS\n"
+"X-Poedit-Flags-xgettext: --add-comments=TL:\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: .*\n"
+
+#: nodes/ferns.lua:15
+msgid "Fern"
+msgstr ""
+
+#: nodes/flax.lua:66
+msgid "Flax Bundle"
+msgstr ""
+
+#: nodes/flax.lua:67
+msgid "Can be made into fibre."
+msgstr ""
+
+#: nodes/flax.lua:80
+msgid "Flax Seed"
+msgstr ""
+
+#: nodes/flax.lua:81
+msgid "Can be planted."
+msgstr ""
+
+#: nodes/flax.lua:109
+msgid "Flax Plant"
+msgstr ""
+
+#: nodes/flax.lua:110
+msgid "Needs sunlight to grow."
+msgstr ""
+
+#. TL: @1 is name of flower ("Rose")
+#: nodes/flowers.lua:16
+msgid "@1 Flower"
+msgstr ""
+
+#. TL: name of flower plant
+#: nodes/flowers.lua:44
+msgid "Daisy"
+msgstr ""
+
+#. TL: name of flower plant
+#: nodes/flowers.lua:46
+msgid "Rose"
+msgstr ""
+
+#. TL: name of flower plant
+#: nodes/flowers.lua:48
+msgid "Bear's Ear"
+msgstr ""
+
+#: nodes/glowroot.lua:63
+msgid "Glowroot Seed"
+msgstr ""
+
+#: nodes/glowroot.lua:64
+msgid "Can be planted on stone."
+msgstr ""
+
+#: nodes/glowroot.lua:95 nodes/glowroot.lua:134
+msgid "Glowroot Plant"
+msgstr ""
+
+#: nodes/glowroot.lua:160
+msgid "Glow Root"
+msgstr ""
+
+#: nodes/glowroot.lua:161
+msgid "Bright glowing root vegetable."
+msgstr ""
+
+#. TL: ground cover grass plant
+#: nodes/grass.lua:16
+msgid "Grass"
+msgstr ""
+
+#. TL: @1 is type of mushroom ("Brown")
+#: nodes/mushrooms.lua:17
+msgid "@1 Mushroom"
+msgstr ""
+
+#: nodes/potato.lua:65
+msgid "Potato"
+msgstr ""
+
+#: nodes/potato.lua:66
+msgid "Can be cooked or placed in soil."
+msgstr ""
+
+#: nodes/potato.lua:98
+msgid "Potato Plant"
+msgstr ""
+
+#: nodes/pumpkin.lua:50 nodes/pumpkin.lua:115 nodes/pumpkin.lua:136
+msgid "Pumpkin Plant"
+msgstr ""
+
+#. TL: whole, still-growing pumpkin
+#: nodes/pumpkin.lua:159 nodes/pumpkin.lua:186 nodes/pumpkin.lua:216
+msgid "Pumpkin"
+msgstr ""
+
+#: nodes/pumpkin.lua:160
+msgid "Can be cooked or have its seeds extracted."
+msgstr ""
+
+#: nodes/pumpkin.lua:249
+msgid "Pumpkin Seed"
+msgstr ""
+
+#: nodes/pumpkin.lua:250
+msgid "Pumpkin seeds for planting in soil."
+msgstr ""
+
+#. TL: tall swamp grass
+#: nodes/rush_grass.lua:49
+msgid "Rush Grass"
+msgstr ""
+
+#. TL: small tree / bush
+#: nodes/shrubs.lua:21
+msgid "Shrub"
+msgstr ""
+
+#: nodes/warpberry.lua:25 nodes/warpberry.lua:31
+msgid "Warpberry"
+msgstr ""
+
+#: nodes/warpberry.lua:26
+msgid "Teleports you to where you last ate a Gold Warpberry."
+msgstr ""
+
+#: nodes/warpberry.lua:32
+msgid "Teleports you to where you last ate a Purple Warpberry."
+msgstr ""
+
+#: nodes/warpberry.lua:121
+msgid "Warpberry Seed"
+msgstr ""
+
+#: nodes/warpberry.lua:122
+msgid "Can be planted in soil. Grows into a bush."
+msgstr ""
+
+#: nodes/warpberry.lua:164
+msgid "Warpberry Plant"
+msgstr ""
+
+#: nodes/warpberry.lua:205 nodes/warpberry.lua:243
+msgid "Warpberry Bush"
+msgstr ""

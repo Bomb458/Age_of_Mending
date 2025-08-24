@@ -1,6 +1,4 @@
-local mod_name = minetest.get_current_modname()
-local mod_path = minetest.get_modpath(mod_name)
-local S = minetest.get_translator(mod_name)
+local S = core.get_translator(core.get_current_modname())
 
 aom_compost = {}
 
@@ -35,8 +33,14 @@ end
 
 local count = 3
 for i = 0, count do
+    local _tt_long_desc
+    if i ~= count then
+        _tt_long_desc = S("Slowly composts over time into nitrites.")
+    end
     minetest.register_node('aom_compost:compost_'..i, {
+        -- TL: compost node
         description = S("Compost"),
+        _tt_long_desc = _tt_long_desc,
         groups = {
             full_solid = 1, nature = 1, item_compost = i+1, oddly_breakable_by_hand = 3,
             snappy = 1, solid = 1, suffocates = 2 },

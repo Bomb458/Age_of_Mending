@@ -5,8 +5,7 @@ local S = minetest.get_translator(mod_name)
 minetest.register_tool("aom_wings:canvas", {
     description = S("Canvas Wings"),
     _tt_color = "#f0f",
-    _tt_long_desc = "[wip] These are not animated, but work.\n"..
-    "Jump while falling to activate, or use [sprint] + [place] then [jump] to slingshot.",
+    _tt_long_desc = S("Jump while falling to activate, or use [sprint] + [place] then [jump] to slingshot."),
     inventory_image = "aom_wings_canvas.png",
 
     _on_equipment_step = function(itemstack, player, dtime, list_name, list_index)

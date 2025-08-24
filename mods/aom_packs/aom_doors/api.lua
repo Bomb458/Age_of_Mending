@@ -98,13 +98,14 @@ minetest.register_node('aom_doors:blocking_node', {
     end,
 })
 
-function aom_doors.register_standard_door(name, options)
+function aom_doors.register_standard_door(sname, name, options)
     if options == nil then options = {} end
     local node_name = options.node_name or string.lower(name)
     minetest.register_node('aom_doors:' .. node_name .. '_door', {
-        description = S(name.." Door"),
+        -- TL: @1 is a variant of wood ("Oak")
+        description = S("@1 Door", sname),
         groups = options.groups or { oddly_breakable_by_hand = 1, choppy = 1, solid = 1, furniture = 1,
-            wood = 1, ["item_"..name.."_plank"] = 1, flammable = 1, no_paint = 1, wire = 1, door = 1},
+            wood = 1, flammable = 1, no_paint = 1, wire = 1, door = 1},
         drawtype = "mesh",
         paramtype = "light",
         sunlight_propagates = true,
@@ -135,7 +136,8 @@ function aom_doors.register_standard_door(name, options)
         _on_node_update = options._on_node_update or aom_doors.on_update,
     })
     minetest.register_node('aom_doors:' .. node_name .. '_door_open', {
-        description = S(name.." Door"),
+        -- TL: @1 is a variant of wood ("Oak")
+        description = S("@1 Door", sname),
         groups = options.groups or { oddly_breakable_by_hand = 1, choppy = 1, solid = 1,
         wood = 1, ["item_"..name.."_plank"] = 1, flammable = 1, wire = 1, player_place_only = 1, not_in_creative_inventory = 1, door = 1},
         drawtype = "mesh",
@@ -179,8 +181,8 @@ function aom_doors.register_standard_door(name, options)
 end
 
 
-aom_doors.register_standard_door("Oak")
-aom_doors.register_standard_door("Ash")
-aom_doors.register_standard_door("Spruce")
+aom_doors.register_standard_door(S("Oak"), "Oak")
+aom_doors.register_standard_door(S("Ash"), "Ash")
+aom_doors.register_standard_door(S("Spruce"), "Spruce")
 
 

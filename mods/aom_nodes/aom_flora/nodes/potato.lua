@@ -63,7 +63,7 @@ local drops = {
 
 minetest.register_node("aom_flora:potato_seeds", {
     description = S("Potato"),
-    _tt_long_desc = S("Can be cooked"),
+    _tt_long_desc = S("Can be cooked or placed in soil."),
     inventory_image = "aom_potato_seeds.png",
     wield_image = "aom_potato_seeds.png",
     drawtype = "airlike",

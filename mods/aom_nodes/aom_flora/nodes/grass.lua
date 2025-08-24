@@ -12,7 +12,8 @@ local grass_box = {
 local function register_grass(node_name, tiles)
     local name = string.lower(node_name)
     minetest.register_node('aom_flora:' .. name, {
-        description = S("Some grass"),
+        -- TL: ground cover grass plant
+        description = S("Grass"),
         drawtype = "plantlike",
         walkable = false,
         waving = 1,

@@ -37,7 +37,6 @@ function itemextensions.equipment._on_equipped(stack, player, info, idef)
         stack = callback(ItemStack(stack)) or stack
     end
     if old_stack:equals(stack) then return end
-    core.log("on_equipped: changing stack")
     local inv = player:get_inventory()
     inv:set_stack(info.to_list, info.to_index, stack)
 end
@@ -51,7 +50,6 @@ function itemextensions.equipment._on_unequipped(stack, player, info, idef)
         stack = callback(ItemStack(stack)) or stack
     end
     if old_stack:equals(stack) then return end
-    core.log("on_equipped: changing stack")
     local inv = player:get_inventory()
     inv:set_stack(info.to_list, info.to_index, stack)
 end

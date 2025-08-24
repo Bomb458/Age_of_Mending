@@ -1,5 +1,4 @@
-
-
+local S = minetest.get_translator(minetest.get_current_modname())
 
 local function texture_align_world(tiles)
     local r = {}
@@ -50,14 +49,14 @@ function aom_util.register_slab(node_name, flags)
     local name = string.split(node_name, ":")[1]
     def.groups.slab = 1
     def.groups.shape = 1
-    def.groups["item_"..name.."_slab"] = 1
     def.groups.full_solid = 0
     for i, group in pairs(flags and flags.remove_groups or {}) do
         if def.groups[group] then
             def.groups[group] = nil
         end
     end
-    def.description = (def.description .. ' slab')
+    -- TL: @1 is the description of a node ("Stone Bricks")
+    def.description = S("@1 Slab", def.description)
     if def.groups.fuel then def.groups.fuel = math.floor(def.groups.fuel * 0.5) end
     apply_scrap_values(def, 4/8)
     def.drawtype = "nodebox"
@@ -132,14 +131,14 @@ function aom_util.register_stair(node_name, flags)
     local name = string.split(node_name, ":")[1]
     def.groups.stair = 1
     def.groups.shape = 1
-    def.groups["item_"..name.."_stair"] = 1
     def.groups.full_solid = 0
     for i, group in pairs(flags and flags.remove_groups or {}) do
         if def.groups[group] then
             def.groups[group] = nil
         end
     end
-    def.description = (def.description .. ' stair')
+    -- TL: @1 is the description of a node ("Stone Bricks")
+    def.description = S("@1 Stair", def.description)
     if def.groups.fuel then def.groups.fuel = math.floor(def.groups.fuel * 0.75) end
     apply_scrap_values(def, 6/8)
     def.drawtype = "nodebox"
@@ -201,14 +200,14 @@ function aom_util.register_beam(node_name, flags)
     local name = string.split(node_name, ":")[1]
     def.groups.beam = 1
     def.groups.shape = 1
-    def.groups["item_"..name.."_beam"] = 1
     def.groups.full_solid = 0
     for i, group in pairs(flags and flags.remove_groups or {}) do
         if def.groups[group] then
             def.groups[group] = nil
         end
     end
-    def.description = (def.description .. ' beam')
+    -- TL: @1 is the description of a node ("Stone Bricks"), long beam type node
+    def.description = S("@1 Beam", def.description)
     if def.groups.fuel then def.groups.fuel = math.floor(def.groups.fuel * 0.25) end
     apply_scrap_values(def, 1/8)
     def.drawtype = "nodebox"
@@ -265,7 +264,6 @@ function aom_util.register_post(node_name, flags)
     local name = string.split(node_name, ":")[1]
     def.groups.post = 1
     def.groups.shape = 1
-    def.groups["item_"..name.."_post"] = 1
     def.groups.full_solid = 0
     for i, group in pairs(flags and flags.remove_groups or {}) do
         if def.groups[group] then
@@ -274,7 +272,8 @@ function aom_util.register_post(node_name, flags)
     end
     if def.groups.fuel then def.groups.fuel = math.floor(def.groups.fuel * 0.25) end
     apply_scrap_values(def, 1/8)
-    def.description = (def.description .. ' post')
+    -- TL: @1 is the description of a node ("Stone Bricks")
+    def.description = S("@1 Post", def.description)
     def.drawtype = "nodebox"
     def.paramtype = "light"
     def.paramtype2 = "facedir"
@@ -322,7 +321,6 @@ function aom_util.register_quarter(node_name, flags)
     local name = string.split(node_name, ":")[1]
     def.groups.post = 1
     def.groups.shape = 1
-    def.groups["item_"..name.."_quarter"] = 1
     def.groups.full_solid = 0
     for i, group in pairs(flags and flags.remove_groups or {}) do
         if def.groups[group] then
@@ -331,7 +329,8 @@ function aom_util.register_quarter(node_name, flags)
     end
     if def.groups.fuel then def.groups.fuel = math.floor(def.groups.fuel * 0.25) end
     apply_scrap_values(def, 1/8)
-    def.description = (def.description .. " quarter")
+    -- TL: @1 is the description of a node ("Stone Bricks"), quarter / post-like node
+    def.description = S("@1 Quarter", def.description)
     def.drawtype = "nodebox"
     def.paramtype = "light"
     def.paramtype2 = "facedir"

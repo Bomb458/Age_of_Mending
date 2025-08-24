@@ -1,0 +1,186 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: 2025-08-24 17:19+1000\n"
+"PO-Revision-Date: 2025-08-22 22:12+1000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.6\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-KeywordsList: ;S;PS\n"
+"X-Poedit-Flags-xgettext: --add-comments=TL:\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: .*\n"
+
+#: items/cortite_sceptre.lua:46
+msgid "Cortite Sceptre"
+msgstr ""
+
+#: items/cortite_sceptre.lua:48
+msgid "Fires a glow light ahead to illuminate the darkness."
+msgstr ""
+
+#: items/cortite_sceptre.lua:49
+msgid "Use: [dig]"
+msgstr ""
+
+#: items/craftitems.lua:6
+msgid "Cortite Rod"
+msgstr ""
+
+#: items/craftitems.lua:24
+msgid "Mythril Strand"
+msgstr ""
+
+#: items/hammer.lua:12
+msgid "Mythril Hammer"
+msgstr ""
+
+#: items/tools.lua:6
+msgid "Mythril Pickaxe"
+msgstr ""
+
+#: mobs/coral_bug.lua:232
+msgid "Lava Coral Bulb"
+msgstr ""
+
+#: mobs/coral_bug.lua:234
+msgid "It's... Moving."
+msgstr ""
+
+#: nodes/arlior.lua:5
+msgid "Arlior"
+msgstr ""
+
+#: nodes/arlior.lua:15
+msgid "Arlioran"
+msgstr ""
+
+#: nodes/arlior_brick.lua:5
+msgid "Arlior Bricks"
+msgstr ""
+
+#: nodes/arlior_brick.lua:25
+msgid "Fine Arlior Bricks"
+msgstr ""
+
+#: nodes/arlior_brick.lua:47
+msgid "Ornate Arlior Bricks"
+msgstr ""
+
+#: nodes/arlior_brick.lua:70
+msgid "Arlior Lamp"
+msgstr ""
+
+#: nodes/arlior_growth.lua:6
+msgid "Green Arlior Growth"
+msgstr ""
+
+#: nodes/arlior_growth.lua:18
+msgid "Purple Arlior Growth"
+msgstr ""
+
+#: nodes/arlior_plants.lua:15
+msgid "Arlior Stem"
+msgstr ""
+
+#: nodes/arlior_plants.lua:44
+msgid "Arlior Fola"
+msgstr ""
+
+#: nodes/arlior_plants.lua:89
+msgid "Blue Arlior Mushroom"
+msgstr ""
+
+#: nodes/fog.lua:5 nodes/fog.lua:32
+msgid "Fog"
+msgstr ""
+
+#: nodes/glow_rock.lua:5
+msgid "Glow Rock"
+msgstr ""
+
+#: nodes/lava_brick.lua:5
+msgid "Lava Bricks"
+msgstr ""
+
+#: nodes/lava_brick.lua:6
+msgid "Holding it burns, and yet it does not leave a mark."
+msgstr ""
+
+#: nodes/lava_brick.lua:27
+msgid "Fine Lava Bricks"
+msgstr ""
+
+#: nodes/lava_brick.lua:50
+msgid "Ornate Lava Bricks"
+msgstr ""
+
+#: nodes/lava_brick.lua:71
+msgid "Lava Brick Lamp"
+msgstr ""
+
+#: nodes/lava_brick.lua:93
+msgid "Lava Brick Pillar"
+msgstr ""
+
+#: nodes/lava_brick.lua:117
+msgid "Coral Covered Lava Bricks"
+msgstr ""
+
+#: nodes/lava_coral.lua:5 nodes/lava_coral.lua:18 nodes/lava_coral.lua:46
+msgid "Coral Covered Lava Rock"
+msgstr ""
+
+#: nodes/lava_coral.lua:72
+msgid "Lava Coral"
+msgstr ""
+
+#: nodes/lava_rock.lua:5
+msgid "Lava Rock"
+msgstr ""
+
+#: nodes/mythrite.lua:5
+msgid "Mythrite"
+msgstr ""
+
+#: nodes/mythrite.lua:6
+msgid "Looking at it makes you feel nostalgic for some reason."
+msgstr ""
+
+#: nodes/mythrite.lua:30
+msgid "Mythrite Bricks"
+msgstr ""
+
+#: nodes/mythrite.lua:52
+msgid "Mythrite Lamp"
+msgstr ""
+
+#: nodes/mythrite.lua:73
+msgid "Fine Mythrite Bricks"
+msgstr ""
+
+#: nodes/mythrite.lua:96
+msgid "Mythrite Brick Pillar"
+msgstr ""
+
+#: nodes/ores.lua:10 nodes/ores.lua:26
+msgid "Mythril Ore"
+msgstr ""
+
+#: nodes/ores.lua:34
+msgid "Cortite Ore"
+msgstr ""
+
+#: nodes/ores.lua:51
+msgid "Cortite"
+msgstr ""
+
+#: nodes/soils.lua:5
+msgid "Lava Ash"
+msgstr ""

@@ -11,40 +11,34 @@ local arlior_box = {
 
 aom_underworld.arlior = {}
 
-function aom_underworld.arlior.register_arlior(name, color, node_name)
-    node_name = node_name or string.lower(name)
-    minetest.register_node('aom_underworld:arlior_'..node_name, {
-        description = S("Arlior "..name),
-        _tt_color = 2,
-        drawtype = "plantlike",
-        waving = 1,
-        paramtype = "light",
-        paramtype2 = "meshoptions",
-        param2 = 8,
-        inventory_image = "aom_underworld_arlior_"..node_name..".png",
-        wield_image = "aom_underworld_arlior_"..node_name..".png",
-        walkable = false,
-        is_ground_content = true,
-        sunlight_propagates = true,
-        selection_box = arlior_box,
-        groups = { nature = 1, attached_node = 1, ["item_arlior_"..node_name] = 1,
-            player_place_only = 1, arlior = 1, dig_immediate = 3, flora = 1, },
-        tiles = {"aom_underworld_arlior_"..node_name..".png"},
-        sounds = aom_sounds.default_plant(),
-        -- on_place = function(itemstack, placer, pointed_thing)
-        --     return aom_util.only_place_above(itemstack, placer, pointed_thing, {"soil"})
-        -- end,
-        on_construct = function(pos)
-            local node = minetest.get_node(pos)
-            node.param2 = 8 -- this makes it randomly offset horizontally
-            minetest.swap_node(pos, node, true)
-        end,
-        -- light_source = 3,
-    })
-end
-
-aom_underworld.arlior.register_arlior("Stem", "blue", "stem")
--- aom_underworld.arlior.register_arlior("Fola", "blue", "fola")
+minetest.register_node("aom_underworld:arlior_stem", {
+    description = S("Arlior Stem"),
+    _tt_color = 2,
+    drawtype = "plantlike",
+    waving = 1,
+    paramtype = "light",
+    paramtype2 = "meshoptions",
+    param2 = 8,
+    inventory_image = "aom_underworld_arlior_stem.png",
+    wield_image = "aom_underworld_arlior_stem.png",
+    walkable = false,
+    is_ground_content = true,
+    sunlight_propagates = true,
+    selection_box = arlior_box,
+    groups = { nature = 1, attached_node = 1,
+        player_place_only = 1, arlior = 1, dig_immediate = 3, flora = 1, },
+    tiles = {"aom_underworld_arlior_stem.png"},
+    sounds = aom_sounds.default_plant(),
+    -- on_place = function(itemstack, placer, pointed_thing)
+    --     return aom_util.only_place_above(itemstack, placer, pointed_thing, {"soil"})
+    -- end,
+    on_construct = function(pos)
+        local node = minetest.get_node(pos)
+        node.param2 = 8 -- this makes it randomly offset horizontally
+        minetest.swap_node(pos, node, true)
+    end,
+    -- light_source = 3,
+})
 
 minetest.register_node('aom_underworld:arlior_fola', {
     description = S("Arlior Fola"),
@@ -60,7 +54,7 @@ minetest.register_node('aom_underworld:arlior_fola', {
     is_ground_content = true,
     sunlight_propagates = true,
     selection_box = arlior_box,
-    groups = { nature = 1, attached_node = 1, item_arlior_fola = 1,
+    groups = { nature = 1, attached_node = 1,
         arlior = 1, dig_immediate = 3, flora = 1, player_place_only = 1, },
     tiles = {"aom_underworld_arlior_fola.png"},
     sounds = aom_sounds.default_plant(),
@@ -92,7 +86,7 @@ minetest.register_abm({
 
 
 minetest.register_node('aom_underworld:arlior_mushroom_blue', {
-    description = S("Arlior Blue Mushroom"),
+    description = S("Blue Arlior Mushroom"),
     _tt_color = 3,
     drawtype = "plantlike",
     waving = 1,
@@ -105,7 +99,7 @@ minetest.register_node('aom_underworld:arlior_mushroom_blue', {
     is_ground_content = true,
     sunlight_propagates = true,
     selection_box = arlior_box,
-    groups = { nature = 1, attached_node = 1, item_arlior_mushroom_blue = 1, dig_immediate = 3, flora = 1, },
+    groups = { nature = 1, attached_node = 1, dig_immediate = 3, flora = 1, },
     tiles = {"aom_underworld_arlior_mushroom_blue.png"},
     sounds = aom_sounds.default_plant(),
     -- on_place = function(itemstack, placer, pointed_thing)

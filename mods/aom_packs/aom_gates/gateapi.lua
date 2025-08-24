@@ -30,9 +30,9 @@ local empty_func = function(...) end
 function aom_gates.get_defaults_gate(host)
     local def = {}
     def._gate_width = host._gate_width or (2/16)
-    local nodebox = aom_gates.get_collisionbox(def._gate_width, 8/16)
     def.drawtype = host.drawtype or "nodebox"
     if def.drawtype == "nodebox" then
+        local nodebox = aom_gates.get_collisionbox(def._gate_width, 8/16)
         def.node_box = nodebox
         def.collision_box = nodebox
         def.selection_box = nodebox

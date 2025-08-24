@@ -21,6 +21,6 @@ if aom_scrap.has_aom_inventory then
 end
 
 if aom_scrap.has_aom_settings then
-    aom_settings.register_setting("gameplay_scrap_enabled", false, "Enable scrapping items", "server")
-    aom_settings.register_setting("gameplay_trash_enabled", true, "Enable trashing items", "server")
+    aom_settings.register_setting("gameplay_scrap_enabled", false, S("Enable scrapping items"), "server")
+    aom_settings.register_setting("gameplay_trash_enabled", true, S("Enable trashing items"), "server")
 end

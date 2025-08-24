@@ -63,8 +63,9 @@ end
 minetest.register_tool("aom_admin_tools:paint", {
     description = S("Paint tool"),
     _tt_color = "#f0f",
-    _tt_how_to_use = S("Right click to select a node, left click drag to paint the node you're looking at.").."\n"..
-        S("Use aux1 to paint \"above\" the pointed position."),
+    _tt_how_to_use = S("[place] to select a node") .. "\n" ..
+        S("[dig] to paint the node you're looking at.").."\n"..
+        S("Hold [aux1] to paint \"above\" the pointed position."),
     inventory_image = "aom_admin_tools_paint.png",
     wield_image = "aom_admin_tools_paint.png",
     wield_scale = {x=0.5, y=0.5, z=1},

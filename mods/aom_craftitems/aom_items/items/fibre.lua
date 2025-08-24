@@ -4,7 +4,7 @@ local S = minetest.get_translator(mod_name)
 
 
 minetest.register_craftitem("aom_items:plant_fibre", {
-    description = S("Plant fibre"),
+    description = S("Plant Fibre"),
     inventory_image = "aom_plant_fibre.png",
     groups = { item_plant_fibre = 1, craftitem = 1, plant_fibre = 1, fibre = 1, },
 })

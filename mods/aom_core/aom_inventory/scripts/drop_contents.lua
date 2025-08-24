@@ -1,4 +1,4 @@
-
+local S = core.get_translator(core.get_current_modname())
 
 function aom_inventory.drop_contents(pos)
     local meta = minetest.get_meta(pos)
@@ -24,7 +24,8 @@ end
 
 local has_settings = minetest.get_modpath("aom_settings") ~= nil
 if has_settings then
-    aom_settings.register_setting("gameplay_drop_items_on_death", false, "Drop items on death", "server")
+    -- TL: setting description
+    aom_settings.register_setting("gameplay_drop_items_on_death", false, S("Drop items on death"), "server")
 end
 minetest.register_on_dieplayer(function(player, reason)
     if not has_settings then return

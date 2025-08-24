@@ -21,9 +21,12 @@ end
 aom_climate.has_aom_settings = minetest.get_modpath("aom_settings") ~= nil
 
 if aom_climate.has_aom_settings then
-    aom_settings.register_setting("climate_wind_particles_server", true, "Show wind particles", "server")
-    aom_settings.register_setting("climate_wind_particles", true, "Show wind particles")
-    aom_settings.register_setting("climate_wind_volume", 1, "Wind sound volume")
+    -- TL: setting description
+    aom_settings.register_setting("climate_wind_particles_server", true, S("Show wind particles"), "server")
+    -- TL: setting description
+    aom_settings.register_setting("climate_wind_particles", true, S("Show wind particles"))
+    -- TL: setting description
+    aom_settings.register_setting("climate_wind_volume", 1, S("Wind sound volume"))
 end
 
 function aom_climate.get_setting(player, key, default)

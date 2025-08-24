@@ -45,7 +45,7 @@ end
 minetest.register_tool("aom_underworld:cortite_sceptre", {
     description = S("Cortite Sceptre"),
     _tt_color = 5,
-    _tt_long_desc = S("Fires a glow light ahead to illuminate the darkness"),
+    _tt_long_desc = S("Fires a glow light ahead to illuminate the darkness."),
     _tt_how_to_use = S("Use: [dig]"),
     _tt_uses = 128,
     _uses = 128,

@@ -75,9 +75,10 @@ local function do_particles(p)
     })
 end
 
-minetest.register_node('aom_explosives:dynamite', {
+minetest.register_node("aom_explosives:dynamite", {
     description = S("Dynamite"),
-    _tt_long_desc = S("That's not how you make dynamite.."),
+    _tt_long_desc = S("That's not how you make dynamite..."),
+    _tt_how_to_use = S("Explodes after 2 seconds and destroys 3x3x3 nodes behind it"),
     tiles = {
         "aom_explosives_dynamite.png",
     },

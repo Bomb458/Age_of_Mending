@@ -1,6 +1,4 @@
-local mod_name = minetest.get_current_modname()
-local mod_path = minetest.get_modpath(mod_name)
-local S = minetest.get_translator(mod_name)
+local S = core.get_translator(core.get_current_modname())
 
 
 aom_stone = {}
@@ -23,7 +21,7 @@ minetest.register_node("aom_stone:stone", {
 
 minetest.register_node("aom_stone:sandstone", {
     description = S("Sandstone"),
-    _tt_long_desc = S(""),
+    -- _tt_long_desc = S(""),
     groups = {
         full_solid = 1, nature = 1, sandstone = 1, oddly_breakable_by_hand = 3, material_sandstone = 1,
         solid = 1, suffocates = 2, cracky = 1, stone = 1, natural_stone = 1 },
@@ -82,6 +80,7 @@ aom_tcraft.register_craft({
 })
 
 minetest.register_node("aom_stone:cobble_moss_1", {
+    -- TL: stone variant
     description = S("Slightly Mossy Cobble"),
     groups = {
         full_solid = 1, nature = 1, oddly_breakable_by_hand = 3, material_stone_moss = 1,
@@ -106,6 +105,7 @@ aom_tcraft.register_craft({
 })
 
 minetest.register_node("aom_stone:cobble_moss_2", {
+    -- TL: stone variant
     description = S("Very Mossy Cobble"),
     groups = {
         full_solid = 1, nature = 1, oddly_breakable_by_hand = 3, material_stone_moss = 1,
@@ -172,7 +172,8 @@ function aom_stone.register_ore_node(in_node, oredef, flags)
 
     flags = flags or {}
     def.groups.natural_stone = nil
-    def.description = (oredef.name .. " ore")
+    -- TL: @1 is type of ore node ("Copper", "Ignis")
+    def.description = S("@1 Ore", oredef.name)
     def.drop = oredef.drop
     def.groups.ore = 1
     def.light_source = math.max(def.glow or 0, oredef.glow or 0)
@@ -225,7 +226,8 @@ end
 
 -- list each ore and its drops so you can batch register them later
 aom_stone.register_ore_type("iron", {
-    name = "Iron",
+    -- TL: ore node type ("@1 Ore")
+    name = S("Iron"),
     tiles_overlay = "aom_iron_overlay.png",
     drop = {
         max_items = 1,
@@ -237,7 +239,8 @@ aom_stone.register_ore_type("iron", {
     },
 })
 aom_stone.register_ore_type("tin", {
-    name = "Tin",
+    -- TL: ore node type ("@1 Ore")
+    name = S("Tin"),
     tiles_overlay = "aom_tin_overlay.png",
     drop = {
         max_items = 1,
@@ -249,7 +252,8 @@ aom_stone.register_ore_type("tin", {
     },
 })
 aom_stone.register_ore_type("copper", {
-    name = "Copper",
+    -- TL: ore node type ("@1 Ore")
+    name = S("Copper"),
     tiles_overlay = "aom_copper_overlay.png",
     drop = {
         max_items = 1,
@@ -261,7 +265,8 @@ aom_stone.register_ore_type("copper", {
     },
 })
 aom_stone.register_ore_type("lapis", {
-    name = "Lapis",
+    -- TL: ore node type ("@1 Ore")
+    name = S("Lapis Lazuli"),
     tiles_overlay = "aom_lapis_overlay.png",
     drop = {
         max_items = 7,
@@ -281,7 +286,8 @@ aom_stone.register_ore_type("lapis", {
     },
 })
 aom_stone.register_ore_type("diamond", {
-    name = "Diamond",
+    -- TL: ore node type ("@1 Ore")
+    name = S("Diamond"),
     tiles_overlay = "aom_diamond_overlay.png",
     drop = {
         max_items = 1,
@@ -293,7 +299,8 @@ aom_stone.register_ore_type("diamond", {
     },
 })
 aom_stone.register_ore_type("coal", {
-    name = "Coal",
+    -- TL: ore node type ("@1 Ore")
+    name = S("Coal"),
     tiles_overlay = "aom_coal_overlay.png",
     drop = {
         max_items = 1,
@@ -305,7 +312,8 @@ aom_stone.register_ore_type("coal", {
     },
 })
 aom_stone.register_ore_type("gold", {
-    name = "Gold",
+    -- TL: ore node type ("@1 Ore")
+    name = S("Gold"),
     tiles_overlay = "aom_gold_overlay.png",
     drop = {
         max_items = 1,
@@ -317,7 +325,8 @@ aom_stone.register_ore_type("gold", {
     },
 })
 aom_stone.register_ore_type("ignis", {
-    name = "Ignis",
+    -- TL: ore node type ("@1 Ore")
+    name = S("Ignis"),
     tiles_overlay = "aom_ignis_overlay.png",
     drop = {
         max_items = 5,

@@ -3,6 +3,7 @@ local S = minetest.get_translator(mod_name)
 
 minetest.register_node('aom_underworld:lava_brick', {
     description = S("Lava Bricks"),
+    _tt_long_desc = S("Holding it burns, and yet it does not leave a mark."),
     groups = { full_solid = 1, material_lava_rock = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
     tiles = {"aom_underworld_lava_brick.png"},
     sounds = aom_sounds.default_stone(),

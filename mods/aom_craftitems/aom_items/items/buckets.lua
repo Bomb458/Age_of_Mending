@@ -1,7 +1,4 @@
-local mod_name = minetest.get_current_modname()
-local mod_path = minetest.get_modpath(mod_name)
-local S = minetest.get_translator(mod_name)
-
+local S = core.get_translator(core.get_current_modname())
 
 aom_items.bucket = {}
 
@@ -147,7 +144,7 @@ aom_tcraft.register_group_craft({
 
 
 minetest.register_craftitem("aom_items:wooden_cup", {
-    description = S("Wooden cup"),
+    description = S("Wooden Cup"),
     inventory_image = "aom_wooden_cup.png",
     groups = { item_wooden_cup = 1, craftitem = 1, wooden_cup = 1, },
     -- liquids_pointable = true,
@@ -165,7 +162,7 @@ minetest.register_craftitem("aom_items:wooden_cup", {
 })
 
 minetest.register_craftitem("aom_items:wooden_cup_water", {
-    description = S("Cup of water"),
+    description = S("Cup of Water"),
     inventory_image = "aom_wooden_cup_water.png",
     groups = { item_wooden_cup = 1, craftitem = 1, wooden_cup = 1, food = 1, provides_water = 1 },
     stack_max = 64,

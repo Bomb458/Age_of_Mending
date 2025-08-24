@@ -4,7 +4,7 @@ local S = minetest.get_translator(mod_name)
 
 minetest.register_node("aom_rope:chain", {
     description = S("Chain"),
-    _tt_long_desc = S("Can be climbed on"),
+    _tt_long_desc = S("Can be climbed on."),
     groups = { item_chain = 1, solid = 1, snappy = 3, tool = 1, player_place_only = 1, oddly_breakable_by_hand = 1, chain = 1, rope = 1, },
     tiles = { "aom_rope_chain.png" },
     drawtype = "plantlike",

@@ -4,13 +4,13 @@ local S = minetest.get_translator(mod_name)
 
 
 minetest.register_craftitem("aom_items:stick", {
-    description = S("A stick"),
+    description = S("Wooden Stick"),
     inventory_image = "aom_stick.png",
     groups = { item_stick = 1, craftitem = 1, wood = 1, fuel = 3, stick = 1 },
 })
 
 minetest.register_craftitem("aom_items:charcoal", {
-    description = S("A piece of charcoal"),
+    description = S("Charcoal"),
     inventory_image = "aom_charcoal.png",
     groups = { item_charcoal = 1, craftitem = 1, fuel = 30, coal = 1 },
 })

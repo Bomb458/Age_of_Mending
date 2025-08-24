@@ -21,6 +21,7 @@ aom_util.register_all_shapes("aom_mirecaves:nolmer")
 
 
 minetest.register_node("aom_mirecaves:nolmer_stem", {
+    -- TL: treetrunk like, mushroom node
     description = S("Nolmer Stem"),
     _tt_color = 2,
     groups = { full_solid = 1, nature = 1, item_nolmer_stem = 1, mirecaves = 1, nolmer = 1, oddly_breakable_by_hand = 1, solid = 1, suffocates = 2 },
@@ -61,6 +62,7 @@ local nolmera_box = {
 local c = 2
 for i=1, c do
     minetest.register_node("aom_mirecaves:nolmera_"..i, {
+        -- TL: mushroom-like plant
         description = S("Nolmera"),
         _tt_color = 2,
         drawtype = "plantlike",
@@ -102,7 +104,8 @@ nolmera_box = {
 c = 1
 for i=1, c do
     minetest.register_node("aom_mirecaves:nolmera_vine_"..i, {
-        description = S("Nolmera"),
+        -- TL: glowing vine
+        description = S("Nolmera Vine"),
         _tt_color = 2,
         drawtype = "plantlike",
         -- waving = 1,
@@ -148,7 +151,7 @@ end
 local cave_water_color = "#9f6fd5".."80"
 
 minetest.register_node('aom_mirecaves:river_cave_water_source', {
-    description = 'River Water Source',
+    description = S('River Water Source'),
     groups = {
         nature = 1, water_source = 1, liquid = 1, water = 1,
         cave_water = 1, flowing = 0, unobtainable = 1,
@@ -180,7 +183,7 @@ minetest.register_node('aom_mirecaves:river_cave_water_source', {
 })
 
 minetest.register_node('aom_mirecaves:river_cave_water_flowing', {
-    description = 'River Water Flowing',
+    description = S('Flowing River Water'),
     groups = {
         nature = 1, water_flowing = 1, liquid = 1, water = 1,
         cave_water = 1, flowing = 1, unobtainable = 1,
@@ -240,6 +243,7 @@ local nolmera_colbox = {
 c = 1
 for i=1, c do
     minetest.register_node("aom_mirecaves:cave_lily_"..i, {
+        -- TL: lilypad-like
         description = S("Cave Lily"),
         _tt_color = 2,
         drawtype = "nodebox",

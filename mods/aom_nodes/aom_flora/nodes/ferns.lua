@@ -12,7 +12,7 @@ local fern_box = {
 local function register_fern(node_name, tiles)
     local name = string.lower(node_name)
     minetest.register_node('aom_flora:' .. name, {
-        description = S("Some fern"),
+        description = S("Fern"),
         drawtype = "plantlike",
         walkable = false,
         waving = 1,

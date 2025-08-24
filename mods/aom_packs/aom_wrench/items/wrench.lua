@@ -17,6 +17,15 @@ local function abandon_build(player)
     pi.build_index = nil
 end
 
+local function send_selection_message(player, pi)
+    pi = pi or aom_wrench.check_player(player)
+    aom_wrench.chat_send_player(player,
+        -- TL: @1 is node name ("aom_stone:cobble")
+        minetest.colorize("#aaa", S("Wrench set to @1"),
+        minetest.colorize("#9df", pi.node.name or "air"))
+    )
+end
+
 aom_wrench.prototype = {
     on_use = function (itemstack, player, pointed_thing)
         local pi = aom_wrench.check_player(player)
@@ -53,10 +62,7 @@ aom_wrench.prototype = {
         aom_wrench.update_hud(player)
         pi.build_list = nil
         pi.build_index = nil
-        aom_wrench.chat_send_player(player,
-            minetest.colorize("#aaa", "Wrench set to ") ..
-            minetest.colorize("#9df", pi.node.name or "air")
-        )
+        send_selection_message(player, pi)
     end,
     -- SELECT AIR
     on_secondary_use = function(itemstack, player)
@@ -69,18 +75,12 @@ aom_wrench.prototype = {
         local pt = aom_wrench.get_pointed_thing(player, nil, true)
         if pt then
             pi.node = minetest.get_node(pt.under)
-            aom_wrench.chat_send_player(player,
-                minetest.colorize("#aaa", "Wrench set to ") ..
-                minetest.colorize("#9df", pi.node.name or "air")
-            )
+            send_selection_message(player, pi)
             return itemstack
         end
         pi.node = {name="air"}
         aom_wrench.update_hud(player)
-        aom_wrench.chat_send_player(player,
-            minetest.colorize("#aaa", "Wrench set to ") ..
-            minetest.colorize("#9df", pi.node.name or "air")
-        )
+        send_selection_message(player, pi)
         return itemstack
     end,
     -- MAIN

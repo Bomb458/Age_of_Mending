@@ -137,8 +137,8 @@ local function place_long_brick(itemstack, placer, pointed_thing)
 end
 
 minetest.register_node('aom_stone:sandstone_brick_left', {
-    _tt_long_desc = S("The Left side of a long Sandstone brick."),
     description = S("Double Sandstone Brick (left)"),
+    _tt_long_desc = S("The Left side of a long brick."),
     groups = { full_solid = 1, sandstone = 1, material_sandstone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
         -- top
@@ -171,7 +171,7 @@ if true then
 end
 minetest.register_node('aom_stone:sandstone_brick_right', {
     description = S("Double Sandstone Brick (right)"),
-    _tt_long_desc = S("The right side of a long Sandstone brick."),
+    _tt_long_desc = S("The right side of a long brick."),
     groups = { full_solid = 1, sandstone = 1, material_sandstone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
         -- top

@@ -6,10 +6,12 @@ local pot_size = {
     fixed = {-4/16, -8/16, -4/16, 4/16, -2/16, 4/16},
 }
 
-minetest.register_node('aom_cooking:pot', {
+minetest.register_node("aom_cooking:pot", {
     description = S("Cooking Pot"),
     _tt_long_desc = S("Cooks food when placed above a lit fire.")..
-        S("Cooks ores when placed above a lit furnace."),
+        S("Cooks ores when placed above a lit furnace or lava."),
+    _tt_how_to_use = S("[place] with a raw food item or ore in hand to cook") .. "\n" ..
+        S("[dig] to take items"),
     groups = { item_cooking_pot = 1, solid = 1, furniture = 1, oddly_breakable_by_hand = 2,
         cracky = 1, iron = 1, cooker = 1, cooker_boil = 1 },
     drawtype = "mesh",

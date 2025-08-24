@@ -3,9 +3,12 @@ local S = core.get_translator(mod_name)
 
 local check_player = aom_transit.transit_spire.check_player
 
-aom_settings.register_setting("gameplay_transit_spire_activation_time", 160, "Transit Spire Activation Time", "server")
-aom_settings.register_setting("gameplay_transit_spire_max_in_100m", 16, "Transit Spire Max Count in 100m Area", "server")
-aom_settings.register_setting("gameplay_transit_spire_disabled", false, "Disable Transit Spires", "server")
+-- TL: setting description
+aom_settings.register_setting("gameplay_transit_spire_activation_time", 160, S("Transit Spire Activation Time"), "server")
+-- TL: setting description
+aom_settings.register_setting("gameplay_transit_spire_max_in_100m", 16, S("Transit Spire Max Count in 100m Area"), "server")
+-- TL: setting description
+aom_settings.register_setting("gameplay_transit_spire_disabled", false, S("Disable Transit Spires"), "server")
 
 local function log(t)
     do return end

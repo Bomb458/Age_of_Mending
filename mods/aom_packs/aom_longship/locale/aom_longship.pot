@@ -1,0 +1,61 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: 2025-08-24 16:18+1000\n"
+"PO-Revision-Date: 2025-08-22 22:12+1000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.6\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-KeywordsList: ;S;PS\n"
+"X-Poedit-Flags-xgettext: --add-comments=TL:\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: .*\n"
+
+#: entity.lua:676
+msgid "Longship"
+msgstr ""
+
+#: entity.lua:677
+msgid "[place] to pilot ship"
+msgstr ""
+
+#: entity.lua:679
+msgid "Exit by using [place] on ship."
+msgstr ""
+
+#: entity.lua:678
+msgid "Sails are toggled. Reset steering with [sneak].\n"
+msgstr ""
+
+#: entity.lua:707
+msgid "Hull Planks"
+msgstr ""
+
+#: entity.lua:708 entity.lua:725
+msgid "Used to make ships."
+msgstr ""
+
+#: entity.lua:724
+msgid "Bronze Nails"
+msgstr ""
+
+#. TL: setting description
+#: init.lua:13
+msgid "Can place ships on land"
+msgstr ""
+
+#. TL: setting description
+#: init.lua:15
+msgid "Speed multiplier at max wind"
+msgstr ""
+
+#. TL: setting description
+#: init.lua:17
+msgid "Speed multiplier at no wind"
+msgstr ""

@@ -48,8 +48,8 @@ local function fix_formspec(pos)
 end
 
 minetest.register_node('aom_pipes:distributor', {
-    description = "Item Distributor",
-    _tt_long_desc = S("Moves items equally to all adjacent inventories except the one it is facing away from coming from (red)."),
+    description = S("Item Distributor"),
+    _tt_long_desc = S("Moves items equally to all adjacent inventories except the one it is facing away from (red)."),
     groups = { full_solid = 1, cracky = 1, oddly_breakable_by_hand = 2, solid = 1, mechanisms = 1, suffocates = 0, pipe = 1, distributor = 1},
     tiles = {
         "aom_pipes_distributor.png^[transformFY",

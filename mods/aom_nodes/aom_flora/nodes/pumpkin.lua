@@ -47,8 +47,7 @@ local function get_adjacent_count(pos, group)
 end
 
 minetest.register_node("aom_flora:pumpkin_plant", {
-    description = S("Pumpkin"),
-    _tt_long_desc = S("Pumpkin leaves"),
+    description = S("Pumpkin Plant"),
     groups = { item_pumpkin = 1, dig_immediate = 3, solid = 1, item_burns = 1, pumpkin_plant = 1 },
     drawtype = "nodebox",
     node_box = plant_box,
@@ -113,8 +112,7 @@ minetest.register_node("aom_flora:pumpkin_plant", {
 })
 
 minetest.register_node("aom_flora:pumpkin_plant_inactive", {
-    description = S("Pumpkin"),
-    _tt_long_desc = S("Pumpkin leaves"),
+    description = S("Pumpkin Plant"),
     groups = { item_pumpkin = 1, dig_immediate = 3, item_burns = 1, solid = 1, pumpkin = 1 },
     drawtype = "nodebox",
     node_box = plant_box,
@@ -135,8 +133,7 @@ minetest.register_node("aom_flora:pumpkin_plant_inactive", {
 })
 
 minetest.register_node("aom_flora:pumpkin_plant_dead", {
-    description = S("Pumpkin"),
-    _tt_long_desc = S("Pumpkin leaves"),
+    description = S("Pumpkin Plant"),
     groups = { item_pumpkin = 1, dig_immediate = 3, not_in_creative_inventory = 1, item_burns = 1, solid = 1, pumpkin = 1 },
     drawtype = "signlike",
     node_box = plant_box,
@@ -160,7 +157,7 @@ minetest.register_node("aom_flora:pumpkin_plant_dead", {
 
 minetest.register_node("aom_flora:pumpkin", {
     description = S("Pumpkin"),
-    _tt_long_desc = S("Pumpkin"),
+    _tt_long_desc = S("Can be cooked or have its seeds extracted."),
     groups = { item_pumpkin = 1, dig_immediate = 3, item_burns = 1, solid = 1, pumpkin = 1, decoration = 1, },
     tiles = {
         "aom_pumpkin_top.png",
@@ -185,8 +182,8 @@ local pumpkin_box_2 = {
 }
 
 minetest.register_node("aom_flora:pumpkin_1", {
+    -- TL: whole, still-growing pumpkin
     description = S("Pumpkin"),
-    _tt_long_desc = S("Pumpkin"),
     groups = { item_pumpkin = 1, dig_immediate = 3, item_burns = 1, not_in_creative_inventory = 1, solid = 1, pumpkin = 1 },
     drawtype = "nodebox",
     node_box = pumpkin_box_1,
@@ -217,7 +214,6 @@ minetest.register_node("aom_flora:pumpkin_1", {
 })
 minetest.register_node("aom_flora:pumpkin_2", {
     description = S("Pumpkin"),
-    _tt_long_desc = S("Pumpkin"),
     groups = { item_pumpkin = 1, dig_immediate = 3, item_burns = 1, not_in_creative_inventory = 1, solid = 1, pumpkin = 1 },
     drawtype = "nodebox",
     node_box = pumpkin_box_2,
@@ -251,7 +247,7 @@ minetest.register_node("aom_flora:pumpkin_2", {
 
 minetest.register_node("aom_flora:pumpkin_seeds", {
     description = S("Pumpkin Seed"),
-    _tt_long_desc = S("Pumpkin seeds for planting"),
+    _tt_long_desc = S("Pumpkin seeds for planting in soil."),
     groups = { item_pumpkin = 1, dig_immediate = 3, item_burns = 1, player_place_only = 1, solid = 1, pumpkin = 1, decoration = 1, },
     drawtype = "signlike",
     node_box = plant_box,

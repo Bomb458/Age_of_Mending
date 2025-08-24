@@ -673,7 +673,10 @@ minetest.register_entity("aom_longship:longship_ENTITY", aom_longship.ship)
 -----------------------
 
 minetest.register_craftitem("aom_longship:longship", {
-    description = "Longship",
+    description = S("Longship"),
+    _tt_how_to_use = S("[place] to pilot ship") .. "\n" ..
+        S("Sails are toggled. Reset steering with [sneak].") .. "\n" ..
+        S("Exit by using [place] on ship."),
     liquids_pointable = true,
     inventory_image = "aom_longship_inv.png",
     groups = {vehicle = 1, tools = 1},

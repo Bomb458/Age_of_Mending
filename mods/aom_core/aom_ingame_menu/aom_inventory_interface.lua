@@ -1,3 +1,5 @@
+local mod_name = minetest.get_current_modname()
+local S = minetest.get_translator(mod_name)
 
 aom_inventory.register_formspec_process("crafting", "aom_inventory:main", function(flags)
     local offset, size = flags.offset, flags.size
@@ -11,7 +13,7 @@ aom_inventory.register_formspec_process("crafting", "aom_inventory:main", functi
         "style_type[button;bgimg=aom_inv_btn.png\\^\\[multiply:#616161;bgimg_middle=8;",
         "bgimg_hovered=aom_inv_btn.png\\^\\[multiply:#616161;bgimg_pressed=aom_inv_btn_press.png\\^\\[multiply:#616161;",
         "bgcolor_hovered=#eee;bgcolor_pressed=#fff]","style_type[button;border=false]",
-        "button[", x, ",", y, ";2,1;","aom_igm_open",";player menu]"
+        "button[", x, ",", y, ";2,1;","aom_igm_open",";", S("player menu"), "]"
 })
 end)
 

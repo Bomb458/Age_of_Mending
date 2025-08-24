@@ -8,8 +8,10 @@ dofile(mod_path .. "/system.lua")
 
 local has_aom_settings = minetest.get_modpath("aom_settings")
 if has_aom_settings then
-    aom_settings.register_setting("gameplay_allow_picking_nodes", true, "Allow picking nodes (aux1 + dig)", "server")
-    aom_settings.register_setting("gameplay_enable_nodepicker", false, "Allow picking nodes (aux1 + dig)")
+    -- TL: setting description
+    aom_settings.register_setting("gameplay_allow_picking_nodes", true, S("Allow picking nodes (aux1 + dig)"), "server")
+    -- TL: setting description
+    aom_settings.register_setting("gameplay_enable_nodepicker", false, S("Allow picking nodes (aux1 + dig)"))
 end
 function aom_picknode.get_setting(player, settingname, default)
     if not has_aom_settings then return default end

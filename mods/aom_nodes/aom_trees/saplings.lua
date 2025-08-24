@@ -1,4 +1,4 @@
-
+local S = core.get_translator(core.get_current_modname())
 
 aom_trees.grow_tree = {}
 
@@ -9,7 +9,7 @@ function aom_trees.register_sapling(name)
     aom_trees.grow_tree[node_name] = aom_trees.grow_tree[node_name] or function() return nil end
 
     minetest.register_node(("aom_trees:" .. node_name .. "_sapling"), {
-        description = name .. " sapling",
+        description = S("@1 Sapling", name),
         drawtype = "plantlike",
         waving = 1,
         visual_scale = 1.0,

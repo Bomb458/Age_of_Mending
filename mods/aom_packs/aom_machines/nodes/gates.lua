@@ -15,7 +15,8 @@ aom_gates.register_gate("aom_machines:iron_gate", {
 })
 
 aom_gates.register_gate("aom_machines:drawbridge", {
-    description = S("Iron drawbridge"),
+    description = S("Drawbridge"),
+    drawtype = "normal",
     _tt_color = 2,
     _tt_long_desc = S("Can be toggled open or closed using a gate controller."),
     groups = { cracky = 2, oddly_breakable_by_hand = 3, solid = 1,
@@ -38,25 +39,12 @@ if aom_machines.has_aom_tcraft then
             ["aom_items:iron_bar"] = 1,
         },
     })
-    aom_tcraft.register_craft({
+    aom_tcraft.register_group_craft({
         output = "aom_machines:drawbridge 8",
         items = {
-            ["aom_items:iron_bar"] = 1,
-            ["aom_wood:oak_log"] = 4,
+            ["aom_items:iron_bar"] = 1
         },
-    })
-    aom_tcraft.register_craft({
-        output = "aom_gates:drawbridge 8",
-        items = {
-            ["aom_items:iron_bar"] = 1,
-            ["aom_wood:spruce_log"] = 4,
-        },
-    })
-    aom_tcraft.register_craft({
-        output = "aom_gates:drawbridge 8",
-        items = {
-            ["aom_items:iron_bar"] = 1,
-            ["aom_wood:ash_log"] = 4,
-        },
+        group = "planks",
+        group_count = 8
     })
 end

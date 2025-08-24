@@ -13,7 +13,8 @@ local mushroom_box = {
 function aom_flora.register_mushroom(name, params)
     local node_name = string.lower(name)
     minetest.register_node('aom_flora:mushroom_'..node_name, {
-        description = S(name.." Mushroom"),
+        -- TL: @1 is type of mushroom ("Brown")
+        description = S("@1 Mushroom", name),
         drawtype = "plantlike",
         walkable = false,
         -- waving = 1,

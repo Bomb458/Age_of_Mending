@@ -23,13 +23,13 @@ end
 
 minetest.register_craftitem("aom_flora:warpberry_purple", {
     description = S("Warpberry"),
-    _tt_long_desc = S("Teleports you to where you last ate a Gold Warpberry"),
+    _tt_long_desc = S("Teleports you to where you last ate a Gold Warpberry."),
     inventory_image = "aom_warpberry_purple.png",
     groups = { item_warpberry = 1, craftitem = 1, item_burns = 1, food = 1, warpberry = 1, produce = 1, },
 })
 minetest.register_craftitem("aom_flora:warpberry_gold", {
     description = S("Warpberry"),
-    _tt_long_desc = S("Teleports you to where you last ate a Purple Warpberry"),
+    _tt_long_desc = S("Teleports you to where you last ate a Purple Warpberry."),
     inventory_image = "aom_warpberry_gold.png",
     groups = { item_warpberry = 1, craftitem = 1, item_burns = 1, food = 1, warpberry = 1, produce = 1, },
 })
@@ -119,7 +119,7 @@ aom_util.register_wield_use_delay("aom_flora:warpberry_purple", {
 
 minetest.register_node("aom_flora:warpberry_seeds", {
     description = S("Warpberry Seed"),
-    _tt_long_desc = S("Can be planted"),
+    _tt_long_desc = S("Can be planted in soil. Grows into a bush."),
     inventory_image = "aom_warpberry_seeds.png",
     wield_image = "aom_warpberry_seeds.png",
     drawtype = "airlike",
@@ -162,7 +162,6 @@ minetest.register_lbm({
 
 minetest.register_node("aom_flora:warpberry_stem", {
     description = S("Warpberry Plant"),
-    _tt_long_desc = S("Needs sunlight to grow"),
     drawtype = "plantlike",
     walkable = false,
     waving = 1,
@@ -173,8 +172,8 @@ minetest.register_node("aom_flora:warpberry_stem", {
     is_ground_content = true,
     sunlight_propagates = true,
     selection_box = warpberry_box,
-    groups = { nature = 1, attached_node = 1, item_warpberry_plant = 1,
-    oddly_breakable_by_hand = 1, snappy = 1, flora = 1, item_burns = 1, },
+    groups = { nature = 1, attached_node = 1, not_in_creative_inventory = 1,
+        oddly_breakable_by_hand = 1, snappy = 1, flora = 1, item_burns = 1,},
     drop = {
         max_items = 1,
         items = {

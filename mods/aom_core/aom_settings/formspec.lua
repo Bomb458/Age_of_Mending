@@ -8,8 +8,8 @@ local type_colors = {
     string = "#2f5",
 }
 
-aom_settings.register_setting("sound_menu_volume", 1, "Menu volume")
-aom_settings.register_setting("menu_technical_names", false, "Use technical names of settings")
+aom_settings.register_setting("sound_menu_volume", 1, S("Menu volume"))
+aom_settings.register_setting("menu_technical_names", false, S("Use technical names of settings"))
 
 -- store the hashes that get sent through the form fields, to authenticate that
 -- the fields actually came from the player we think it did
@@ -40,8 +40,10 @@ function aom_settings.form.get_settings_page_header(fs, title, desc, flags)
     -- SETTINGS label
     table.insert(fs, "label[8,1.2;"..desc.."]")
     table.insert(fs, "style_type[label;font_size=*0.8;textcolor=#aaa]")
-    table.insert(fs, "label[5.2,2.75;Inputting an invalid value]")
-    table.insert(fs, "label[5.2,3;will reset it to its default value.]")
+    --TL: SPLIT STRING PART 1a
+    table.insert(fs, "label[5.2,2.75;" .. S("Inputting an invalid value").."]") --#FIXME
+    --TL: SPLIT STRING PART 1b
+    table.insert(fs, "label[5.2,3;" .. S("will reset it to its default value.").."]")
     table.insert(fs, "style_type[label;font_size=*2;textcolor=#fea;font=bold]")
     table.insert(fs, "label[8,0.7;"..title.."]")
 end
@@ -160,7 +162,8 @@ function aom_settings.form.handle_settings_page_action(player, pagename, fields)
     if (hashes[player] ~= nil) and not check_hash(player, fields) then
         minetest.chat_send_player(
             player:get_player_name(),
-            "WARNING: SOMEONE JUST TRIED TO IMPERSONATE YOU IN ORDER TO CHANGE SETTINGS ON YOUR BEHALF. THIS WAS BLOCKED.")
+            S("WARNING: SOMEONE JUST TRIED TO IMPERSONATE YOU IN ORDER TO CHANGE SETTINGS ON YOUR BEHALF. THIS WAS BLOCKED.")
+        )
         return
     end
     hashes[player] = nil -- don't let it hang around

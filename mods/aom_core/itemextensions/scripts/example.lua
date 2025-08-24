@@ -1,12 +1,8 @@
-local mod_name = core.get_current_modname()
-local mod_path = core.get_modpath(mod_name)
-local S = core.get_translator(mod_name)
-
 
 do ---
 local has_ph = core.get_modpath("playerphysics")
 core.register_tool("itemextensions:test", {
-    description = S("Test item"),
+    description = "itemextensions:test",
     groups = { combat = 2, not_in_creative_inventory = 1 },
 
     _on_select = function(stack, player)

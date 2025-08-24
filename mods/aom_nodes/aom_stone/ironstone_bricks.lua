@@ -158,8 +158,8 @@ local function place_long_brick(itemstack, placer, pointed_thing)
 end
 
 minetest.register_node('aom_stone:ironstone_brick_left', {
-    _tt_long_desc = S("The Left side of a long stone brick."),
     description = S("Double Ironstone Brick (left)"),
+    _tt_long_desc = S("The Left side of a long brick."),
     groups = { full_solid = 1, ironstone = 1, material_ironstone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
         -- top
@@ -192,7 +192,7 @@ if true then
 end
 minetest.register_node('aom_stone:ironstone_brick_right', {
     description = S("Double Ironstone Brick (right)"),
-    _tt_long_desc = S("The right side of a long stone brick."),
+    _tt_long_desc = S("The right side of a long brick."),
     groups = { full_solid = 1,ironstone = 1,  material_ironstone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
         -- top

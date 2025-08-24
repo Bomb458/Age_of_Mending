@@ -1,3 +1,4 @@
+local S = core.get_translator(core.get_current_modname())
 
 aom_gamemodes.mod_storage = core.get_mod_storage()
 
@@ -41,10 +42,10 @@ local formspec_get = {
         "style_type[image_button;bgimg=blank.png;bgimg_hovered=blank.png]"..
         "style_type[image_button;border=false]"..
         "image[0,0;8,8;gm_windmills_icon.png]"..
-        "label[6.5,0.5;WARNING!]"..
-        "label[6.5,1.0;THIS GAMEMODE IS MORE OR LESS UNTESTED.]"..
-        "label[6.5,1.5;YOU MIGHT LOSE YOUR ITEMS OR GET TRAPPED SOMEWHERE!]"..
-        "image_button[1.3,7.5;4,1;gm_windmills_button_start.png;".."start".."; Start]"
+        "label[6.5,0.5;"..S("WARNING").."!]"..
+        "label[6.5,1.0;"..S("THIS GAMEMODE IS MORE OR LESS UNTESTED.").."]"..
+        "label[6.5,1.5;"..S("YOU MIGHT LOSE YOUR ITEMS OR GET TRAPPED SOMEWHERE!").."]"..
+        "image_button[1.3,7.5;4,1;gm_windmills_button_start.png;".."start".."; "..S("Start").."]"
     end,
     ["confirm_leave"] = function(player)
         return
@@ -54,8 +55,8 @@ local formspec_get = {
         "bgcolor[#00000000]"..
         "style_type[image_button;bgimg=blank.png;bgimg_hovered=blank.png]"..
         "style_type[image_button;border=false]"..
-        "label[2.0,1.5;Are you sure you want to leave?]"..
-        "image_button[2,2;4,1;gm_windmills_button_start.png;".."leave".."; Confirm]"
+        "label[2.0,1.5;"..S("Are you sure you want to leave?").."]"..
+        "image_button[2,2;4,1;gm_windmills_button_start.png;".."leave".."; "..S("Confirm").."]"
     end,
     ["game_over"] = function(player)
         return
@@ -65,9 +66,9 @@ local formspec_get = {
         "bgcolor[#00000000]"..
         "style_type[image_button;bgimg=blank.png;bgimg_hovered=blank.png]"..
         "style_type[image_button;border=false]"..
-        "label[2.0,0.5;Game Over!]"..
-        "label[2,1.5;You failed to protect the windmills]"..
-        "image_button[2,2;4,1;gm_windmills_button_start.png;".."leave".."; Leave game]"
+        "label[2.0,0.5;"..S("Game Over!").."]"..
+        "label[2,1.5;"..S("You failed to protect the windmills").."]"..
+        "image_button[2,2;4,1;gm_windmills_button_start.png;".."leave".."; "..S("Leave game").."]"
     end,
     ["game_win"] = function(player)
         return
@@ -77,9 +78,9 @@ local formspec_get = {
         "bgcolor[#00000000]"..
         "style_type[image_button;bgimg=blank.png;bgimg_hovered=blank.png]"..
         "style_type[image_button;border=false]"..
-        "label[2.0,0.5;Victory!]"..
-        "label[2,1.5;You protected "..tostring(gm_windmills.windmill_count).." windmills!]"..
-        "image_button[2,2;4,1;gm_windmills_button_start.png;".."leave".."; Leave game]"
+        "label[2.0,0.5;"..S("Victory!").."]"..
+        "label[2,1.5;"..S("You protected @1 windmills!", tostring(gm_windmills.windmill_count)).."]"..
+        "image_button[2,2;4,1;gm_windmills_button_start.png;".."leave".."; "..S("Leave game").."]"
     end,
 }
 
@@ -147,8 +148,8 @@ function gm_windmills.move_player_to_outside_gamemode(player)
             aom_statusfx.apply_status(player, "featherfalling", 3)
             break
         else
-            minetest.chat_send_player(name, "Uhoh, there's a problem. We don't have your starting position, so when leaving\
-            this gamemode, you're likely to end up somewhere unsafe. Good luck!")
+            minetest.chat_send_player(name, S("Uhoh, there's a problem. We don't have your starting position, so when leaving\
+this gamemode, you're likely to end up somewhere unsafe. Good luck!"))
             player:set_pos(vector.new(0, 40, 0))
             -- aom_gamemodes.set_gamemode(player, "survival")
             aom_statusfx.apply_status(player, "featherfalling", 10)
@@ -257,7 +258,7 @@ aom_util.formspec_actions.register_on_form_fields("gm_windmills:confirm_start", 
         active_players[player] = pl[name]
         aom_gamemodes._save_pl_data()
 
-        minetest.chat_send_player(name, "Joining...")
+        minetest.chat_send_player(name, S("Joining..."))
         if gm_windmills.gamestate == "waiting" then
             gm_windmills.progress_game_state()
         else

@@ -1,0 +1,90 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: 2025-08-24 16:22+1000\n"
+"PO-Revision-Date: 2025-08-22 22:12+1000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.6\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-KeywordsList: ;S;PS\n"
+"X-Poedit-Flags-xgettext: --add-comments=TL:\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: .*\n"
+
+#: items/wirecutter.lua:6
+msgid "Wirecutters"
+msgstr ""
+
+#: items/wirecutter.lua:8
+msgid "Links and unlinks wire between nodes."
+msgstr ""
+
+#: items/wirecutter.lua:9
+msgid "[dig] to cut wires from a node"
+msgstr ""
+
+#: items/wirecutter.lua:10
+msgid "[place] to start or end a link, where the start is the input"
+msgstr ""
+
+#: nodes/button.lua:7
+msgid "Button"
+msgstr ""
+
+#: nodes/button.lua:8
+msgid "Activates other nodes connected by wire."
+msgstr ""
+
+#: nodes/gate_controllers.lua:6 nodes/gate_controllers.lua:19
+msgid "Gate Controller"
+msgstr ""
+
+#: nodes/gate_controllers.lua:8
+msgid "Controls gate nodes."
+msgstr ""
+
+#: nodes/gate_controllers.lua:9
+msgid "Cannot be used directly and must be wired up using wirecutters."
+msgstr ""
+
+#: nodes/gate_controllers.lua:21
+msgid "Controls gate nodes"
+msgstr ""
+
+#: nodes/gate_controllers.lua:21 nodes/gear_lever.lua:72
+msgid "[place] to activate"
+msgstr ""
+
+#: nodes/gates.lua:6
+msgid "Iron Gate"
+msgstr ""
+
+#: nodes/gates.lua:8 nodes/gates.lua:21
+msgid "Can be toggled open or closed using a gate controller."
+msgstr ""
+
+#: nodes/gates.lua:18
+msgid "Drawbridge"
+msgstr ""
+
+#: nodes/gear_lever.lua:71
+msgid "Gear Lever"
+msgstr ""
+
+#: nodes/gear_lever.lua:72
+msgid "Can be connected to inputs using wirecutters."
+msgstr ""
+
+#: nodes/relay.lua:6
+msgid "Wire Relay"
+msgstr ""
+
+#: nodes/relay.lua:8
+msgid "Receives an input and gives it to its outputs."
+msgstr ""

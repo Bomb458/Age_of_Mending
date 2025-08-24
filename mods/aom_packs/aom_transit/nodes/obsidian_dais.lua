@@ -7,7 +7,7 @@ local slab_box = {
 }
 
 minetest.register_node("aom_transit:obsidian_dais", {
-    description = S("Obsidian Dais"),
+    description = ("Obsidian Dais"),
     _tt_color = 3,
     groups = { full_solid = 1, item_obsidian_dais = 1, furniture = 1,
         oddly_breakable_by_hand = 3, cracky = 3, solid = 1, suffocates = 2, not_in_creative_inventory = 1, },

@@ -1,6 +1,4 @@
-local mod_name = minetest.get_current_modname()
-local mod_path = minetest.get_modpath(mod_name)
-local S = minetest.get_translator(mod_name)
+local S = core.get_translator(core.get_current_modname())
 
 minetest.register_craftitem("aom_itemframe:frame", {
     description = S("Item Frame"),

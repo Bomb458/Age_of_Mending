@@ -125,9 +125,12 @@ local function send_message(player, color, message)
 end
 
 minetest.register_tool("aom_admin_tools:fill", {
-    description = S("Fill tool"),
+    description = S("Fill Tool"),
     _tt_color = "#f0f",
-    _tt_how_to_use = S("Right click to select a node, left click drag to fill between points. Use aux1 to select \"under\" the pointed position."),
+    _tt_how_to_use = (
+        S("[place] to select a node type to place") .. "\n" ..
+        S("[dig] and drag and let go to fill between points") .. "\n" ..
+        S("[aux1] to select \"under\" the pointed position")),
     inventory_image = "aom_admin_tools_fill.png",
     wield_image = "aom_admin_tools_fill.png",
     wield_scale = {x=0.5, y=0.5, z=5},
@@ -163,7 +166,8 @@ minetest.register_tool("aom_admin_tools:fill", {
         })
         if not pl[player] then pl[player] = get_shell() end
         pl[player].node = table.copy(minetest.get_node(pointed_thing.under))
-        send_message(player, "#f7f", "selection set to "..pl[player].node.name)
+            -- @1 is the technical node name ("aom_stone:cobble")
+        send_message(player, "#f7f", S("selection set to @1", pl[player].node.name))
     end,
     on_secondary_use = function(itemstack, player)
         minetest.sound_play(("aom_admin_tools_click"), {
@@ -175,11 +179,12 @@ minetest.register_tool("aom_admin_tools:fill", {
         local pt = get_pointed_thing(player, nil, true)
         if pt then
             pl[player].node = table.copy(minetest.get_node(pt.under))
-            send_message(player, "#f7f", "selection set to "..pl[player].node.name)
+            -- @1 is the technical node name ("aom_stone:cobble")
+            send_message(player, "#f7f", S("selection set to @1", pl[player].node.name))
             return itemstack
         end
         pl[player].node = {name="air"}
-        send_message(player, "#6af", "selection set to ".. "air")
+        send_message(player, "#6af", S("selection set to air"))
         return itemstack
     end,
     _on_step = function(itemstack, player, dtime)

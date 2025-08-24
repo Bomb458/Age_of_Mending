@@ -1,0 +1,63 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: 2025-08-24 14:39+1000\n"
+"PO-Revision-Date: 2025-08-22 22:12+1000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.6\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-KeywordsList: ;S;PS\n"
+"X-Poedit-Flags-xgettext: --add-comments=TL:\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: .*\n"
+
+#. TL: setting name to allow or disallow (gameplay_grass_craftable)
+#: nodes.lua:7
+msgid "Craftable Grass"
+msgstr ""
+
+#: nodes.lua:135
+msgid "Sand"
+msgstr ""
+
+#: nodes.lua:149
+msgid "Gravel"
+msgstr ""
+
+#: nodes.lua:163
+msgid "Dirt"
+msgstr ""
+
+#: nodes.lua:186
+msgid "Clay"
+msgstr ""
+
+#: nodes.lua:201 nodes.lua:241
+msgid "Grassy Dirt"
+msgstr ""
+
+#: nodes.lua:202 nodes.lua:242 nodes.lua:277 nodes.lua:314 nodes.lua:346
+msgid "Spreads to nearby dirt."
+msgstr ""
+
+#: nodes.lua:276 nodes.lua:345
+msgid "Forest Grass"
+msgstr ""
+
+#: nodes.lua:313
+msgid "Forest Dirt"
+msgstr ""
+
+#: nodes.lua:379
+msgid "Snowy Grass"
+msgstr ""
+
+#: nodes.lua:404
+msgid "Snow"
+msgstr ""

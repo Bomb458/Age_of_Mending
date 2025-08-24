@@ -35,7 +35,8 @@ end
 minetest.register_tool("aom_admin_tools:camera", {
     description = S("Camera"),
     _tt_color = "#f0f",
-    _tt_long_desc = S("For screenshots"),
+    _tt_long_desc = S("Can change zoom freely."),
+    _tt_how_to_use = S("Zoom in: [place]") .. "\n" .. S("Zoom out: [dig]"),
     inventory_image = "aom_admin_tools_camera.png",
     wield_scale = {
         x=0.5,y=0.5,z=0.5

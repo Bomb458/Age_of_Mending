@@ -4,7 +4,7 @@ local S = minetest.get_translator(mod_name)
 minetest.register_node("aom_underworld:fog", {
     description = S("Fog"),
     groups = {
-        nature = 1, item_underworld_fog = 1, underworld = 1,
+        nature = 1, underworld = 1,
         solid = 0, suffocates = 0, unobtainable = 1,
     },
     tiles = {
@@ -31,7 +31,7 @@ minetest.register_node("aom_underworld:fog", {
 minetest.register_node("aom_underworld:fog_10", {
     description = S("Fog"),
     groups = {
-        nature = 1, item_underworld_fog_10 = 1, underworld = 1,
+        nature = 1, underworld = 1,
         solid = 0, suffocates = 0, unobtainable = 1,
     },
     tiles = {

@@ -85,9 +85,9 @@ local function use_musket(itemstack, user, pointed_thing)
 end
 
 minetest.register_tool("aom_muskets:blunderbuss", {
-    description = S("Blunderbuss"),
+    description = S("Flintlock Blunderbuss"),
     _tt_color = 3,
-    _tt_long_desc = S("Flintlock Blunderbuss. Slow, shoots buckshot."),
+    _tt_long_desc = S("Slow, shoots buckshot."),
     _tt_how_to_use = S("Fire: [place node]").."\n"..S("Reload: 3-7s"),
     _tt_uses = "Infinite",
     inventory_image = "aom_muskets_blunderbuss_loaded.png",
@@ -109,9 +109,9 @@ minetest.register_tool("aom_muskets:blunderbuss", {
     },
 })
 minetest.register_tool("aom_muskets:blunderbuss_loaded", {
-    description = S("Blunderbuss"),
+    description = S("Flintlock Blunderbuss"),
     _tt_color = 3,
-    _tt_long_desc = S("Flintlock Blunderbuss. Slow, shoots buckshot."),
+    _tt_long_desc = S("Slow, shoots buckshot."),
     _tt_how_to_use = S("Fire: [place node]").."\n"..S("Reload: 3-7s"),
     _tt_uses = "Infinite",
     inventory_image = "aom_muskets_blunderbuss.png",

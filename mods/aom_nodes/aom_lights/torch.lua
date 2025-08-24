@@ -9,6 +9,7 @@ local tiles = {{name = "aom_lights_torch.png",
 }}
 
 minetest.register_node("aom_lights:torch", {
+    -- TL: static node light source
     description = S("Torch"),
     light_source = 12,
     drawtype = "mesh",

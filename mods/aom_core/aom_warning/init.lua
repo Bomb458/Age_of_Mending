@@ -1,6 +1,4 @@
-local mod_name = core.get_current_modname()
-local mod_path = core.get_modpath(mod_name)
-local S = core.get_translator(mod_name)
+local S = minetest.get_translator(minetest.get_current_modname())
 
 aom_warning = {}
 
@@ -50,7 +48,8 @@ local formspec = table.concat({
 
         "style_type[textarea;border=false;textcolor=#888]",
         "textarea[-0.5,8.3;9.5,1;; ;",
-            core.formspec_escape(S("This message can be shown again with /alphawarning")),
+            -- TL: @1 is "/alphawarning"
+            core.formspec_escape(S("This message can be shown again with @1", "/alphawarning")),
         "]",
 
         "set_focus[start;true]",
@@ -61,7 +60,7 @@ local formspec = table.concat({
 })
 
 if core.get_modpath("aom_settings") then
-    aom_settings.register_setting("menu_show_alpha_warning", true, "Show alpha warning to new players", "server")
+    aom_settings.register_setting("menu_show_alpha_warning", true, S("Show alpha warning to new players"), "server")
 end
 
 local function show_warning(name)
@@ -84,7 +83,8 @@ core.register_on_joinplayer(function(player, last_login)
     if (is_show) and (not disabled) then
         local name = player:get_player_name()
         show_warning(name)
-        core.chat_send_player(name, S("Welcome to Age of Mending! See licenses at https://codeberg.org/Age_of_Mending/Age_of_Mending"))
+        -- TL: @1 is a URL
+        core.chat_send_player(name, S("Welcome to Age of Mending! See licenses at @1", "https://codeberg.org/Age_of_Mending/Age_of_Mending"))
     end
 end)
 

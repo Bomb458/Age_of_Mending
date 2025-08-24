@@ -5,7 +5,8 @@ local S = minetest.get_translator(mod_name)
 aom_gates.register_gate_controller("aom_machines:controller", {
     description = S("Gate Controller"),
     _tt_color = 4,
-    _tt_long_desc = S("Cannot be used directly and must be wired up using wirecutters."),
+    _tt_long_desc = S("Controls gate nodes.") .. "\n" ..
+        S("Cannot be used directly and must be wired up using wirecutters."),
     groups = { cracky = 2, oddly_breakable_by_hand = 3, solid = 1,
         mechanisms = 1, aom_gates_controller = 1, },
     tiles = {"aom_gates_controller.png"},
@@ -17,7 +18,7 @@ aom_gates.register_gate_controller("aom_machines:controller", {
 aom_gates.register_gate_controller("aom_machines:controller_stone", {
     description = S("Gate Controller"),
     _tt_color = 4,
-    _tt_long_desc = S("Controls gate nodes, making them physical or non-physical in one direction.") .. "\n" .. S("[place] to activate"),
+    _tt_long_desc = S("Controls gate nodes") .. "\n" .. S("[place] to activate"),
     groups = { cracky = 2, oddly_breakable_by_hand = 3, solid = 1,
         mechanisms = 1, aom_gates_controller = 1, },
     tiles = {

@@ -7,7 +7,7 @@ local S = minetest.get_translator(mod_name)
 minetest.register_craftitem("aom_muskets:flintlock_mechanism", {
     description = S("Flintlock Mechanism"),
     _tt_color = 3,
-    _tt_long_desc = S("Used in crafting flintlock firearms"),
+    _tt_long_desc = S("Used in crafting flintlock firearms."),
     inventory_image = "aom_muskets_mechanism.png",
     groups = { item_flintlock_mechanism = 1, craftitem = 1, },
 })

@@ -1,10 +1,10 @@
-local mod_name = minetest.get_current_modname()
-local S = minetest.get_translator(mod_name)
+local S = core.get_translator(core.get_current_modname())
 
 local craftable_grass
 if minetest.get_modpath("aom_settings") then
     if aom_soil.has_aom_settings then
-        aom_settings.register_setting("gameplay_grass_craftable", true, "Craftable Grass", "server")
+        -- TL: setting name to allow or disallow (gameplay_grass_craftable)
+        aom_settings.register_setting("gameplay_grass_craftable", true, S("Craftable Grass"), "server")
     end
     craftable_grass = aom_settings.get_setting(nil, "gameplay_grass_craftable", true)
 end
@@ -161,7 +161,6 @@ aom_util.register_stair("aom_soil:gravel", {drop="aom_soil:dirt_stair"})
 
 minetest.register_node('aom_soil:dirt', {
     description = S("Dirt"),
-    _tt_long_desc = S("Dirty."),
     _grass_type = "dirt",
     groups = {
         full_solid = 1, nature = 1, material_dirt = 1, solid = 1, suffocates = 2, oddly_breakable_by_hand = 2,
@@ -200,7 +199,7 @@ minetest.register_node('aom_soil:clay', {
 ---------------
 minetest.register_node("aom_soil:grass", {
     description = S("Grassy Dirt"),
-    _tt_long_desc = S("Spreads to dirt"),
+    _tt_long_desc = S("Spreads to nearby dirt."),
     _grass_type = "grass",
     groups = {
         full_solid = 1, nature = 1, material_dirt_grass = 1, solid = 1, suffocates = 2, topsoil = 1, grass_block = 1,
@@ -240,7 +239,7 @@ register_grass_craft({
 for i=1, 4 do
     minetest.register_node('aom_soil:grass_variant_'..i, {
         description = S("Grassy Dirt"),
-        _tt_long_desc = S("Spreads to dirt"),
+    _tt_long_desc = S("Spreads to nearby dirt."),
         _grass_type = 'grass_variant_'..i,
         groups = {
             full_solid = 1, nature = 1, material_dirt_grass = 1, solid = 1, suffocates = 2, topsoil = 1, grass_block = 1,
@@ -275,6 +274,7 @@ end
 ---------------
 minetest.register_node('aom_soil:forest_grass', {
     description = S("Forest Grass"),
+    _tt_long_desc = S("Spreads to nearby dirt."),
     _grass_type = 'forest_grass',
     groups = {
         full_solid = 1, nature = 1, material_dirt_grass = 1, solid = 1, suffocates = 2, topsoil = 1, forest = 1,
@@ -311,6 +311,7 @@ register_grass_craft({
 
 minetest.register_node('aom_soil:forest_dirt', {
     description = S("Forest Dirt"),
+    _tt_long_desc = S("Spreads to nearby dirt."),
     _grass_type = 'forest_dirt',
     groups = {
         full_solid = 1, nature = 1, material_dirt_grass = 1, solid = 1, suffocates = 2, topsoil = 1, forest = 1,
@@ -342,6 +343,7 @@ register_grass_craft({
 for i = 1, 2 do
     minetest.register_node('aom_soil:forest_grass_'..i, {
         description = S("Forest Grass"),
+    _tt_long_desc = S("Spreads to nearby dirt."),
         _grass_type = 'forest_grass_'..i,
         groups = {
             full_solid = 1, nature = 1, material_dirt_grass = 1, solid = 1, suffocates = 2, topsoil = 1, forest = 1,

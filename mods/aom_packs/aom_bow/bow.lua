@@ -4,6 +4,8 @@ local S = minetest.get_translator(mod_name)
 
 minetest.register_tool("aom_bow:bow", {
     description = S("Bow"),
+    _tt_how_to_use = S("Hold [place] to draw bow") .. "\n" ..
+        S("Release [place] when drawn to loose arrow"),
     wield_image = "aom_bow_0.png",
     inventory_image = "aom_bow_0.png",
     groups = { weapon = 1, item_burns = 1, },

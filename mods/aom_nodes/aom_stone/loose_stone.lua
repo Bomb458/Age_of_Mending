@@ -82,7 +82,7 @@ end
 
 minetest.register_node("aom_stone:loose_stone", {
     description = S("Loose Stone"),
-    _tt_long_desc = S("Not to be confused with Tight Stone"),
+    _tt_long_desc = S("Geologically unstable."),
     groups = { full_solid = 1, nature = 1, loose_stone = 1, material_stone = 1, oddly_breakable_by_hand = 1, solid = 1,
             suffocates = 2, cracky = 1, stone = 1, silk_touchable = 1, natural_stone = 1 },
     tiles = { "aom_loose_stone.png" },

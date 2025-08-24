@@ -112,7 +112,7 @@ minetest.register_entity("aom_rope:rope_coil_ENTITY", {
 minetest.register_craftitem("aom_rope:rope_coil", {
     description = S("Rope Coil"),
     _tt_long_desc = S("Can be thrown at a wall or ceiling and will uncoil into rope you can climb on."),
-    _tt_how_to_use = S("Use: [place node]").."\n"..S("aim at walls and overhangs"),
+    _tt_how_to_use = S("Use: [place]").."\n"..S("aim at walls and overhangs"),
     inventory_image = "aom_rope_coil.png",
     groups = { item_rope_coil = 1, craftitem = 1, item_burns = 1, tool = 1, rope_coil = 1, },
     on_secondary_use = function(itemstack, user, pointed_thing)

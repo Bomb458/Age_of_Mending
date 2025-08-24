@@ -69,10 +69,12 @@ local function valid_location_to_place_two_high(pos)
     end
 end
 
-minetest.register_node('aom_cooking:oven', {
+minetest.register_node("aom_cooking:oven", {
     description = S("Oven"),
     _tt_long_desc = S("Cooks food, using fuel such as wood or charcoal."),
-    _tt_how_to_use = S("Give fuel to fire box, give raw food to top of oven when already lit."),
+    _tt_how_to_use = S("Give fuel to fire box with [place]") .. "\n" ..
+        S("Use [place] to give raw food to top of oven while lit") .. "\n" ..
+        S("Use [dig] to take items from top of oven"),
     groups = { item_oven = 1, solid = 1, furniture = 1, suffocates = 1, oddly_breakable_by_hand = 2, cracky = 2, },
     use_texture_alpha = "opaque",
     tiles = {
@@ -129,8 +131,8 @@ minetest.register_node('aom_cooking:oven', {
 })
 
 
-minetest.register_node('aom_cooking:oven_active', {
-    description = 'A pit for fires. Wait how are you carrying around a burning fireplace in your pocket?',
+minetest.register_node("aom_cooking:oven_active", {
+    description = "A pit for fires. Wait how are you carrying around a burning fireplace in your pocket?",
     groups = { item_oven = 1, solid = 1, suffocates = 1, oddly_breakable_by_hand = 2,
         cooker_roast = 1, cooker_sound = 1, cooker_oven = 1, cracky = 2, not_in_creative_inventory = 1, },
     use_texture_alpha = "opaque",
@@ -226,7 +228,7 @@ local pot_size = {
     fixed = {-4/16, -8/16, -4/16, 4/16, -2/16, 4/16},
 }
 
-minetest.register_node('aom_cooking:oven_top', {
+minetest.register_node("aom_cooking:oven_top", {
     description = S("Cooking Pot"),
     groups = { item_cooking_pot = 1, solid = 1, oddly_breakable_by_hand = 2, cracky = 1,
         cooker = 1, cooker_boil = 1, not_in_creative_inventory = 1, },

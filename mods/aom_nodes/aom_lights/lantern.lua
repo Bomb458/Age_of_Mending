@@ -1,7 +1,4 @@
-local mod_name = minetest.get_current_modname()
-local mod_path = minetest.get_modpath(mod_name)
-local S = minetest.get_translator(mod_name)
-
+local S = core.get_translator(core.get_current_modname())
 
 local tiles = {{name = "aom_lights_lantern.png^[multiply:#eee",
     backface_culling = false,
@@ -34,6 +31,7 @@ for i, def in ipairs({
     local light = def.light
     local in_menu = i == 1
     minetest.register_node("aom_lights:"..name, {
+        -- TL: static node light source
         description = S("Lantern"),
         light_source = light,
         drawtype = "mesh",

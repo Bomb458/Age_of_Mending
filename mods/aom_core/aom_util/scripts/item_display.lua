@@ -1,6 +1,4 @@
-
-
-
+local S = minetest.get_translator(minetest.get_current_modname())
 
 local fs = table.concat({
 "formspec_version[6]",
@@ -15,7 +13,7 @@ local fs = table.concat({
 -- shows a preview of a node or item, so that you can get reliable images of nodes
 minetest.register_chatcommand("item_display", {
     params = "item_display [itemname]",
-    description = "Shows an item as an inventory item",
+    description = S("Shows an item as an inventory item"),
     privs = {server = true},
     func = function(name, param)
         local spec = string.gsub(fs, "__name__", param)

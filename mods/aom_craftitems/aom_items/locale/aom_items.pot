@@ -1,0 +1,146 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: 2025-08-24 11:56+1000\n"
+"PO-Revision-Date: 2025-08-22 22:12+1000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.6\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-KeywordsList: ;S;PS\n"
+"X-Poedit-Flags-xgettext: --add-comments=TL:\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: .*\n"
+
+#: items/bars.lua:9
+msgid "Iron bar"
+msgstr ""
+
+#: items/bars.lua:15
+msgid "Tin bar"
+msgstr ""
+
+#: items/bars.lua:21
+msgid "Copper bar"
+msgstr ""
+
+#: items/bars.lua:27
+msgid "Bronze bar"
+msgstr ""
+
+#: items/bars.lua:33
+msgid "Gold bar"
+msgstr ""
+
+#: items/bars.lua:86
+msgid "Iron sheet"
+msgstr ""
+
+#: items/bars.lua:92
+msgid "Tin sheet"
+msgstr ""
+
+#: items/bars.lua:98
+msgid "Copper sheet"
+msgstr ""
+
+#: items/bars.lua:104
+msgid "Bronze sheet"
+msgstr ""
+
+#: items/bars.lua:110
+msgid "Gold sheet"
+msgstr ""
+
+#: items/buckets.lua:93
+msgid "Wooden Bucket"
+msgstr ""
+
+#: items/buckets.lua:110
+msgid "Wooden Bucket of Water"
+msgstr ""
+
+#: items/buckets.lua:120
+msgid "Wooden Bucket of River Water"
+msgstr ""
+
+#: items/buckets.lua:147
+msgid "Wooden Cup"
+msgstr ""
+
+#: items/buckets.lua:165
+msgid "Cup of Water"
+msgstr ""
+
+#: items/explosives.lua:5
+msgid "Nitrite"
+msgstr ""
+
+#: items/explosives.lua:11
+msgid "Sulphur"
+msgstr ""
+
+#: items/explosives.lua:17
+msgid "Black Powder"
+msgstr ""
+
+#: items/fibre.lua:7
+msgid "Plant Fibre"
+msgstr ""
+
+#: items/ores.lua:8
+msgid "Iron Ore"
+msgstr ""
+
+#: items/ores.lua:14
+msgid "Tin Ore"
+msgstr ""
+
+#: items/ores.lua:20
+msgid "Copper Ore"
+msgstr ""
+
+#: items/ores.lua:26
+msgid "Bronze Ore"
+msgstr ""
+
+#: items/ores.lua:32
+msgid "Lapis Lazuli"
+msgstr ""
+
+#: items/ores.lua:38
+msgid "Diamond"
+msgstr ""
+
+#: items/ores.lua:44
+msgid "Coal"
+msgstr ""
+
+#: items/ores.lua:50
+msgid "Gold Nugget"
+msgstr ""
+
+#: items/ores.lua:57
+msgid "Ignis Crystal"
+msgstr ""
+
+#: items/soil.lua:7
+msgid "Clay Ball"
+msgstr ""
+
+#: items/wood.lua:7
+msgid "Wooden Stick"
+msgstr ""
+
+#: items/wood.lua:13
+msgid "Charcoal"
+msgstr ""
+
+#: items/wood.lua:25
+msgid "Wooden Bowl"
+msgstr ""

@@ -71,8 +71,10 @@ local cook_group = function(pos)
 end
 
 minetest.register_node("aom_cooking:spit_meat", {
-    description = S("Cooking spit"),
-    _tt_long_desc = S("Cooks food when placed above a lit fire."),
+    description = S("Cooking Spit"),
+    _tt_long_desc = S("Cooks food when placed above a lit fire pit."),
+    _tt_how_to_use = S("[place] with a raw meat item in hand to cook") .. "\n" ..
+        S("[dig] to take items"),
     groups = { item_cooking_spit = 1, solid = 1, oddly_breakable_by_hand = 2, cracky = 1,
         cooker = 1, cooker_boil = 1, not_in_creative_inventory = 1, },
     drawtype = "mesh",

@@ -75,9 +75,9 @@ local function use_musket(itemstack, user, pointed_thing)
 end
 
 minetest.register_tool("aom_muskets:pistol", {
-    description = S("Pistol"),
+    description = S("Flintlock Pistol"),
     _tt_color = 3,
-    _tt_long_desc = S("Flintlock pistol. Somewhat fast to reload and reasonably accurate."),
+    _tt_long_desc = S("Somewhat fast to reload and reasonably accurate."),
     _tt_how_to_use = S("Fire: [place node]").."\n"..S("Reload: 2-4s"),
     _tt_uses = "Infinite",
     inventory_image = "aom_muskets_pistol_loaded.png",
@@ -106,9 +106,9 @@ local on_fire = function(itemstack, player)
     end
 end
 minetest.register_tool("aom_muskets:pistol_loaded", {
-    description = S("Pistol"),
+    description = S("Flintlock Pistol"),
     _tt_color = 3,
-    _tt_long_desc = S("Flintlock pistol. Somewhat fast to reload and reasonably accurate."),
+    _tt_long_desc = S("Somewhat fast to reload and reasonably accurate."),
     _tt_how_to_use = S("Fire: [place node]").."\n"..S("Reload: 2-4s"),
     _tt_uses = "Infinite",
     inventory_image = "aom_muskets_pistol.png",

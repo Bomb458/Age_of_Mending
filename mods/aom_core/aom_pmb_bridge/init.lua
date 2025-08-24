@@ -977,6 +977,9 @@ underworld:cortite_orb
 admin_tools:fill_ENTITY_2
 animals:wolf]]
 
+local mod_name = minetest.get_current_modname()
+local S = minetest.get_translator(mod_name)
+
 for i, name in ipairs(string.split(entity_list, "\n", false)) do
 	minetest.register_entity(":"..(forward and "pmb_" or "aom_") .. name, {
 		initial_properties = {
@@ -988,11 +991,11 @@ for i, name in ipairs(string.split(entity_list, "\n", false)) do
 		on_activate = function(self, staticdata, dtime_s)
 			local new_ent_name = (forward and "aom_" or "pmb_") .. name
 			if not core.registered_entities[new_ent_name] then
-				core.log("warning", "[aom_pmb_bridge] no entity with name: " .. new_ent_name)
+				core.log("warning", "[aom_pmb_bridge] " .. S("no entity with name: @1", new_ent_name))
 				return
 			end
 			core.add_entity(self.object:get_pos(), new_ent_name, staticdata)
-			core.log("warning", "[aom_pmb_bridge] old pmb entity successfully replaced: " .. new_ent_name)
+			core.log("warning", "[aom_pmb_bridge] " .. S("old pmb entity successfully replaced: @1", new_ent_name))
 			self.object:remove()
 		end,
 	})

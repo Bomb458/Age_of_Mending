@@ -6,10 +6,12 @@ local anvil_size = {
     fixed = {-4/16, -8/16, -4/16, 4/16, -2/16, 4/16},
 }
 
-minetest.register_node('aom_cooking:anvil', {
+minetest.register_node("aom_cooking:anvil", {
     description = S("Iron Anvil"),
     _tt_color = 2,
     _tt_long_desc = S("Can flatten bars into sheets."),
+    _tt_how_to_use = S("[place] with an ingot in hand to press into sheets") .. "\n" ..
+        S("[dig] to take items"),
     groups = { item_anvil = 1, solid = 1, furniture = 1, oddly_breakable_by_hand = 2,
         iron = 1, cooker = 1, cooker_anvil = 1, cracky = 1, },
     drawtype = "mesh",

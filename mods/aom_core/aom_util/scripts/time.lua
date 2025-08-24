@@ -1,6 +1,3 @@
-
-local mod_name = minetest.get_current_modname()
-local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(minetest.get_current_modname())
 
 aom_util.time = {}
@@ -62,7 +59,8 @@ minetest.register_chatcommand("time", {
             local num = tonumber(param[2])
             if num then
                 aom_util.time.set_time(num % 1)
-                return true, S("Setting time to  " .. (num % 1))
+                -- TL: @1 number 0-1 ("0.445")
+                return true, S("Setting time to @1", (num % 1))
             else
                 return false, S("Error, you must supply a number.")
             end

@@ -67,7 +67,7 @@ minetest.register_chatcommand("menu", {
         if not aom_igm.show_page(player, "main") then
             return false, S("Not allowed to view that page, or page doesn't exist.")
         end
-        return true, S("")
+        return true
     end
 })
 

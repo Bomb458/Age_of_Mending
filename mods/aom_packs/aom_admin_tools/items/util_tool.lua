@@ -8,7 +8,7 @@ local S = minetest.get_translator(mod_name)
 minetest.register_tool("aom_admin_tools:util", {
     description = S("Util Tool"),
     _tt_color = "#f0f",
-    _tt_long_desc = "Can be coded to do stuff for testing. Don't push changes.",
+    _tt_long_desc = S("Can be coded to do stuff for testing. Don't push changes."),
     inventory_image = "aom_admin_tools_util.png",
     groups = { not_in_creative_inventory = 1 },
     on_use = function(itemstack, user, pointed_thing)

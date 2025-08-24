@@ -4,7 +4,7 @@ local S = minetest.get_translator(mod_name)
 
 
 minetest.register_craftitem("aom_items:clay_ball", {
-    description = S("Clay ball"),
+    description = S("Clay Ball"),
     inventory_image = "aom_clay_ball.png",
     groups = { item_clay_ball = 1, craftitem = 1, clay = 1, clay_ball = 1, },
 })

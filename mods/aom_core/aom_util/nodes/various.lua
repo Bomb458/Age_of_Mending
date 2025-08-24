@@ -1,9 +1,10 @@
+local S = minetest.get_translator(minetest.get_current_modname())
 
 local mg_name = minetest.get_mapgen_setting("mg_name")
 local is_flat_creative = mg_name and ((mg_name == "flat") or (mg_name == "singlenode")) and minetest.is_creative_enabled()
 
 minetest.register_node("aom_util:barrier", {
-    description = "barrier",
+    description = S("Barrier"),
     groups = { solid = 1, blast_resistance = -1, unobtainable = 1 },
     paramtype = 'light',
     drawtype = "airlike",
@@ -32,7 +33,7 @@ end
 
 local cid_air = minetest.get_content_id("air")
 minetest.register_node("aom_util:temp_air", {
-    description = "for schematics",
+    description = S("Air equivalent for schematics"),
     groups = { blast_resistance = -1, dig_immediate = 3, no_mapgen = 1, unobtainable = 1, },
     paramtype = 'light',
     drawtype = (is_flat_creative and "nodebox") or "airlike",

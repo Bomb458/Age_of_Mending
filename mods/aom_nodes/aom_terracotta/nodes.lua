@@ -1,5 +1,4 @@
-local mod_name = minetest.get_current_modname()
-local S = minetest.get_translator(mod_name)
+local S = core.get_translator(core.get_current_modname())
 
 local has_tcraft = minetest.get_modpath("aom_tcraft") ~= nil
 
@@ -32,8 +31,8 @@ for i, def in ipairs(aom_dyes.dye_list) do
     local desatcolor = desaturate(def.color, 0.2)
 
     minetest.register_node(node_name, {
-        description = S(def.color_name.." Terracotta"),
-        _tt_long_desc = S("Fired, dyed clay"),
+        -- TL: @1 is a color ("Light Grey")
+        description = S("@1 Terracotta", def.color_name),
         groups = {
             full_solid = 1, terracotta = 1, oddly_breakable_by_hand = 3,
             solid = 1, suffocates = 2, cracky = 1 },

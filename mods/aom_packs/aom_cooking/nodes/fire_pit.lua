@@ -31,9 +31,10 @@ local function do_effects(pos)
     end
 end
 
-minetest.register_node('aom_cooking:fire_pit', {
+minetest.register_node("aom_cooking:fire_pit", {
     description = S("Fire Pit"),
     _tt_long_desc = S("Can help provide heat to cooking nodes above it."),
+    _tt_how_to_use = S("[place] with a fuel item in hand"),
     groups = { item_fire_pit = 1, solid = 1, furniture = 1, oddly_breakable_by_hand = 2, stone = 1, cracky = 1, },
     drawtype = "mesh",
     use_texture_alpha = "opaque",
@@ -56,8 +57,7 @@ minetest.register_node('aom_cooking:fire_pit', {
     end,
 })
 
-minetest.register_node('aom_cooking:fire_pit_active', {
-    description = 'A pit for fires. Wait how are you carrying around a burning fireplace in your pocket?',
+minetest.register_node("aom_cooking:fire_pit_active", {
     groups = { item_fire_pit = 1, solid = 1, oddly_breakable_by_hand = 2,
     cooker = 1, cooker_roast = 1, fire = 1, cooker_sound = 1, cracky = 1, not_in_creative_inventory = 1, },
     drawtype = "mesh",

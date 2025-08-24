@@ -1,5 +1,4 @@
-local mod_name = minetest.get_current_modname()
-local S = minetest.get_translator(mod_name)
+local S = core.get_translator(core.get_current_modname())
 
 local box = {
     type = "fixed",
@@ -125,8 +124,9 @@ local flat_box = {
 }
 
 minetest.register_node('aom_wood:crude_ladder', {
+    -- TL: wooden ladder node
     description = S("Crude Ladder"),
-    _tt_long_desc = S("Can be climbed"),
+    _tt_long_desc = S("Can be climbed."),
     groups = { item_crude_ladder = 1, dig_immediate = 3, player_place_only = 1, furniture = 1, ladder = 1 },
     drawtype = "signlike",
     -- node_box = flat_box,

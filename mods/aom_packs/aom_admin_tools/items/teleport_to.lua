@@ -4,8 +4,8 @@ local S = minetest.get_translator(mod_name)
 
 local function teleport_forward(itemstack, player, pointed_thing, mult)
     local dist = 20
-    local pi = player:get_player_control()
-    if pi and pi.aux1 then dist = 200 end
+    local ctrl = player:get_player_control()
+    if ctrl and ctrl.aux1 then dist = 200 end
     if not mult then mult = 1 end
     dist = dist * mult
     local dir = player:get_look_dir()
@@ -15,8 +15,10 @@ end
 minetest.register_tool("aom_admin_tools:teleport_to", {
     description = S("Teleport Rod"),
     _tt_color = "#f0f",
-    _tt_long_desc = S("Teleports 20 nodes in some direction, or 200 if sprinting"),
-    _tt_how_to_use = S("somethiung"),
+    _tt_long_desc = S("Teleports you forward and grants greater speed when holding [aux1]."),
+    _tt_how_to_use = S("[dig] teleport 20m forward") .. "\n" ..
+        S("[place] teleport 60m forward") .. "\n" ..
+        S("[aux1] multiply distance by 10x"),
     inventory_image = "aom_admin_tools_teleport_to.png",
     wield_image = "aom_admin_tools_teleport_to.png",
     tool_capabilities = {

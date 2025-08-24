@@ -46,15 +46,15 @@ minetest.register_chatcommand("kit", {
                 if minetest.get_player_by_name(parse[3]) then
                     name = parse[3]
                 else
-                    return false, S("Error: no player with name "..parse[3])
+                    return false, S("Error: no player with name @1", parse[3])
                 end
             end
             if not aom_kits.k[kitname] then
-                return false, S("Error: no kit with name "..kitname)
+                return false, S("Error: no kit with name @1", kitname)
             end
 
             aom_kits.give_kit(minetest.get_player_by_name(name), kitname)
-            return true, S("Kit "..kitname.." given to "..name)
+            return true, S("Kit @1 given to @2", kitname, name)
         end
         return false, S("Error: Invalid")
     end

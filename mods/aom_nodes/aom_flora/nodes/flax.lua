@@ -64,7 +64,7 @@ local drops = {
 
 minetest.register_craftitem("aom_flora:flax_bundle", {
     description = S("Flax Bundle"),
-    _tt_long_desc = S("Can be made into fibre"),
+    _tt_long_desc = S("Can be made into fibre."),
     inventory_image = "aom_flax_bundle.png",
     groups = { item_flax_bundle = 1, item_burns = 1, craftitem = 1, flax = 1, produce = 1, },
 })
@@ -78,7 +78,7 @@ minetest.register_craft({
 
 minetest.register_node("aom_flora:flax_seeds", {
     description = S("Flax Seed"),
-    _tt_long_desc = S("Can be planted"),
+    _tt_long_desc = S("Can be planted."),
     inventory_image = "aom_flax_seeds.png",
     wield_image = "aom_flax_seeds.png",
     drawtype = "airlike",
@@ -107,7 +107,7 @@ for i=0, 4 do
     flax_variants[#flax_variants+1] = 'aom_flora:flax_' .. i
     minetest.register_node('aom_flora:flax_' .. i, {
         description = S("Flax Plant"),
-        _tt_long_desc = S("Needs sunlight to grow"),
+        _tt_long_desc = S("Needs sunlight to grow."),
         drawtype = "plantlike",
         walkable = false,
         waving = 1,

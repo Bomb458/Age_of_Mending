@@ -17,6 +17,7 @@ end
 
 function aom_flora.register_shrub(name, tiles)
     minetest.register_node('aom_flora:' .. name, {
+        -- TL: small tree / bush
         description = S("Shrub"),
         mesh = "aom_flora_shrub_0.b3d",
         use_texture_alpha = "clip",

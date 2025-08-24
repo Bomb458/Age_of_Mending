@@ -2,7 +2,7 @@ local S = minetest.get_translator(minetest.get_current_modname())
 
 local mcl = minetest.get_modpath("mcl_core") ~= nil
 
-local atp = (minetest.get_modpath("attachto_player") ~= nil) and attachto_player
+local atp = (minetest.get_modpath("attachto_player") ~= nil) and rawget(_G, "attachto_player")
 
 aom_lantern = {}
 
@@ -234,7 +234,7 @@ end
 minetest.register_tool("aom_lantern:iron", {
     description = S("Lantern"),
     _tt_color = 3,
-    _tt_long_desc = S("Lights up when worn"),
+    _tt_long_desc = S("Lights up when worn."),
     inventory_image = "aom_lantern_iron.png",
     stack_max = 1,
     groups = { usable = 1, light = 1, accessory = 1, tool = 1, lantern = 1, },

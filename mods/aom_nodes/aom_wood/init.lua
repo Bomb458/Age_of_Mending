@@ -56,10 +56,11 @@ aom_wood = {}
 local log_fuel = 10
 
 local planks_per_log = 4
-function aom_wood.register_planks(name, tiles)
+function aom_wood.register_planks(sname, name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('aom_wood:' .. node_name .. '_planks', {
-    description = S(name.." Planks"),
+    -- TL: @1 is type of wood ("Oak")
+    description = S("@1 Planks", name),
     groups = {
       full_solid = 1, oddly_breakable_by_hand = 1, choppy = 1, solid = 1, suffocates = 2,
       wood = 1, material_wood_planks = 1, planks = 1, flammable = 1, fuel = log_fuel/2 },
@@ -87,10 +88,11 @@ local plank_box = {
 --   0.5,   0.5,  8/16,
 -- }
 local plank_per_planks = 2
-function aom_wood.register_plank(name, tiles)
+function aom_wood.register_plank(sname, name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('aom_wood:' .. node_name .. '_plank', {
-    description = S("Single "..name.." Plank"),
+    -- TL: @1 is type of wood ("Oak")
+    description = S("Single @1 Plank", name),
     groups = {
       oddly_breakable_by_hand = 1, choppy = 1, solid = 1, wood = 1, shape = 1, material_wood_plank = 1,
       plank = 1, flammable = 1, fuel = 1 },
@@ -118,10 +120,11 @@ function aom_wood.register_plank(name, tiles)
 end
 
 
-function aom_wood.register_log(name, tiles)
+function aom_wood.register_log(sname, name, tiles)
   local node_name = string.lower(name)
   minetest.register_node('aom_wood:' .. node_name .. '_log', {
-    description = S(name.." Log"),
+    -- TL: @1 is type of wood ("Oak")
+    description = S("@1 Log", sname),
     groups = {
       full_solid = 1, nature = 1, oddly_breakable_by_hand = 2, choppy = 1, solid = 1, material_wood_log = 1,
       suffocates = 2, wood = 1, ["item_"..name.."_log"] = 1, wood_log = 1, flammable = 1, fuel = log_fuel },
@@ -200,7 +203,7 @@ function aom_wood.leaves_on_update(pos, cause, user, count, payload)
   end
 end
 
-function aom_wood.register_leaves(name, tiles, tiles_opaque)
+function aom_wood.register_leaves(sname, name, tiles, tiles_opaque)
   local node_name = string.lower(name)
   local drop = {
     max_items = 1,
@@ -216,7 +219,8 @@ function aom_wood.register_leaves(name, tiles, tiles_opaque)
     },
   }
   minetest.register_node('aom_wood:' .. node_name .. '_solid_leaves', {
-    description = S(name.." Leaves"),
+    -- TL: @1 is type of wood ("Oak")
+    description = S("@1 Leaves", sname),
     -- drawtype = "allfaces_optional",
     waving = 1,
     tiles = tiles_opaque,
@@ -230,7 +234,8 @@ function aom_wood.register_leaves(name, tiles, tiles_opaque)
     on_timer = aom_wood.leaf_decay_on_timer,
   })
   minetest.register_node('aom_wood:' .. node_name .. '_mesh_leaves', {
-    description = S(name.." Mesh Leaves"),
+    -- TL: @1 is type of wood ("Oak")
+    description = S("Sparse @1 Leaves", sname),
     drawtype = "mesh",
     mesh = "aom_meshleaves_3poly_bend.obj",
     use_texture_alpha = "clip",
@@ -290,10 +295,11 @@ end
 
 
 -- deprecated, for compat only
-function aom_wood.register_leaves_old(name, tiles, tiles_simple)
+function aom_wood.register_leaves_old(sname, name, tiles, tiles_simple)
   local node_name = string.lower(name)
   minetest.register_node('aom_wood:' .. node_name .. '_leaves', {
-    description = S(name.." Leaves"),
+    -- TL: @1 is type of wood ("Oak")
+    description = S("@1 Leaves", sname),
     drawtype = "allfaces_optional",
     waving = 1,
     tiles = tiles,
@@ -332,31 +338,31 @@ minetest.register_abm({
   end
 })
 
-aom_wood.register_log(   "Oak", {'aom_wood_oak_log_top.png', 'aom_wood_oak_log_top.png', 'aom_wood_oak_log_side.png'})
-aom_wood.register_leaves_old("Oak", {'aom_wood_oak_leaves.png'}, {'aom_wood_oak_leaves.png'}) -- deprecated, for compat only
-aom_wood.register_leaves("Oak", {'aom_wood_oak_leaves.png'}, {'aom_wood_oak_leaves.png^[noalpha'})
-aom_wood.register_planks("Oak", {'aom_wood_oak_planks.png'})
-aom_wood.register_plank( "Oak", {'aom_wood_oak_plank.png'})
+aom_wood.register_log(S("Oak"), "Oak", {'aom_wood_oak_log_top.png', 'aom_wood_oak_log_top.png', 'aom_wood_oak_log_side.png'})
+aom_wood.register_leaves_old(S("Oak"), "Oak", {'aom_wood_oak_leaves.png'}, {'aom_wood_oak_leaves.png'}) -- deprecated, for compat only
+aom_wood.register_leaves(S("Oak"), "Oak", {'aom_wood_oak_leaves.png'}, {'aom_wood_oak_leaves.png^[noalpha'})
+aom_wood.register_planks(S("Oak"), "Oak", {'aom_wood_oak_planks.png'})
+aom_wood.register_plank(S("Oak"), "Oak", {'aom_wood_oak_plank.png'})
 minetest.register_alias("aom_wood:oak_beam", "aom_wood:oak_planks_beam")
 
 aom_util.register_all_shapes("aom_wood:oak_planks", {}, {remove_groups={"planks"}})
 
 
-aom_wood.register_log(   "Ash", {'aom_wood_ash_log_top.png', 'aom_wood_ash_log_top.png', 'aom_wood_ash_log_side.png'})
-aom_wood.register_leaves_old("Ash", {'aom_wood_ash_leaves.png'}, {'aom_wood_ash_leaves.png'}) -- deprecated, for compat only
-aom_wood.register_leaves("Ash", {'aom_wood_ash_leaves.png'}, {'aom_wood_ash_leaves.png^[noalpha'})
-aom_wood.register_planks("Ash", {'aom_wood_ash_planks.png'})
-aom_wood.register_plank( "Ash", {'aom_wood_ash_plank.png'})
+aom_wood.register_log(S("Ash"), "Ash", {'aom_wood_ash_log_top.png', 'aom_wood_ash_log_top.png', 'aom_wood_ash_log_side.png'})
+aom_wood.register_leaves_old(S("Ash"), "Ash", {'aom_wood_ash_leaves.png'}, {'aom_wood_ash_leaves.png'}) -- deprecated, for compat only
+aom_wood.register_leaves(S("Ash"), "Ash", {'aom_wood_ash_leaves.png'}, {'aom_wood_ash_leaves.png^[noalpha'})
+aom_wood.register_planks(S("Ash"), "Ash", {'aom_wood_ash_planks.png'})
+aom_wood.register_plank(S("Ash"), "Ash", {'aom_wood_ash_plank.png'})
 minetest.register_alias("aom_wood:ash_beam", "aom_wood:ash_planks_beam")
 
 aom_util.register_all_shapes("aom_wood:ash_planks", {}, {remove_groups={"planks"}})
 
 
-aom_wood.register_log(   "Spruce", {'aom_wood_spruce_log_top.png', 'aom_wood_spruce_log_top.png', 'aom_wood_spruce_log_side.png'})
-aom_wood.register_leaves_old("Spruce", {'aom_wood_spruce_leaves.png'}, {'aom_wood_spruce_leaves.png'}) -- deprecated, for compat only
-aom_wood.register_leaves("Spruce", {'aom_wood_spruce_leaves.png'}, {'aom_wood_spruce_leaves.png^[noalpha'})
-aom_wood.register_planks("Spruce", {'aom_wood_spruce_planks.png'})
-aom_wood.register_plank( "Spruce", {'aom_wood_spruce_plank.png'})
+aom_wood.register_log(S("Spruce"), "Spruce", {'aom_wood_spruce_log_top.png', 'aom_wood_spruce_log_top.png', 'aom_wood_spruce_log_side.png'})
+aom_wood.register_leaves_old(S("Spruce"), "Spruce", {'aom_wood_spruce_leaves.png'}, {'aom_wood_spruce_leaves.png'}) -- deprecated, for compat only
+aom_wood.register_leaves(S("Spruce"), "Spruce", {'aom_wood_spruce_leaves.png'}, {'aom_wood_spruce_leaves.png^[noalpha'})
+aom_wood.register_planks(S("Spruce"), "Spruce", {'aom_wood_spruce_planks.png'})
+aom_wood.register_plank(S("Spruce"), "Spruce", {'aom_wood_spruce_plank.png'})
 minetest.register_alias("aom_wood:spruce_beam", "aom_wood:spruce_planks_beam")
 
 aom_util.register_all_shapes("aom_wood:spruce_planks", {}, {remove_groups={"planks"}})

@@ -1,6 +1,7 @@
+local S = core.get_translator(core.get_current_modname())
 
 if aom_playerapi.has_aom_settings then
-    aom_settings.register_setting("gameplay_fov", 1, "Player FOV multiplier")
+    aom_settings.register_setting("gameplay_fov", 1, S("Player FOV multiplier"))
     aom_settings.register_on_change_setting("gameplay_fov", function(player, settingname, new_value, old_value)
         aom_util.set_fov(player, {
             tag = "player_fov_setting",

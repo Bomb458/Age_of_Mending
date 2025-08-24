@@ -61,7 +61,7 @@ local drops = {
 
 minetest.register_node("aom_flora:glowroot_seeds", {
     description = S("Glowroot Seed"),
-    _tt_long_desc = S("Can be planted"),
+    _tt_long_desc = S("Can be planted on stone."),
     inventory_image = "aom_glowroot_seeds.png",
     wield_image = "aom_glowroot_seeds.png",
     drawtype = "airlike",
@@ -93,7 +93,7 @@ for i=0, 3 do
 
     minetest.register_node('aom_flora:glowroot_plant_' .. i, {
         description = S("Glowroot Plant"),
-        _tt_long_desc = S(""),
+        -- _tt_long_desc = S(""),
         drawtype = "plantlike",
         walkable = false,
         -- waving = 1,
@@ -132,7 +132,7 @@ end
 
 minetest.register_node('aom_flora:glowroot_plant_4', {
     description = S("Glowroot Plant"),
-    _tt_long_desc = S(""),
+    -- _tt_long_desc = S(""),
     drawtype = "mesh",
     mesh = "aom_glowroot_mature.b3d",
     walkable = false,
@@ -158,7 +158,7 @@ minetest.register_node('aom_flora:glowroot_plant_4', {
 
 minetest.register_craftitem("aom_flora:glowroot", {
     description = S("Glow Root"),
-    _tt_long_desc = S("Bright"),
+    _tt_long_desc = S("Bright glowing root vegetable."),
     inventory_image = "aom_glowroot.png",
     groups = { item_glowroot = 1, craftitem = 1, glowroot = 1, produce = 1, },
 })

@@ -6,9 +6,11 @@ local pot_size = {
     fixed = {-4/16, -8/16, -4/16, 4/16, -2/16, 4/16},
 }
 
-minetest.register_node('aom_cooking:clay_crucible', {
+minetest.register_node("aom_cooking:clay_crucible", {
     description = S("Clay Crucible"),
-    _tt_long_desc = S("Cooks ores when placed above a lit furnace."),
+    _tt_long_desc = S("Cooks ores when placed above a lit furnace or lava."),
+    _tt_how_to_use = S("[place] with ore in hand to smelt") .. "\n" ..
+        S("[dig] to take items"),
     groups = { item_cooking_pot = 1, solid = 1, furniture = 1, oddly_breakable_by_hand = 2,
         cooker = 1, cooker_boil = 1, cracky = 1, },
     drawtype = "mesh",

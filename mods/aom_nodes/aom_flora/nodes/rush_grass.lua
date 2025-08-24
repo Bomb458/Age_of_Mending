@@ -45,6 +45,7 @@ end
 
 for i = 0, variant_count do
     minetest.register_node('aom_flora:rush_grass_' .. i, {
+        -- TL: tall swamp grass
         description = S("Rush Grass"),
         mesh = "2node_3poly_foliage.b3d",
         use_texture_alpha = "clip",

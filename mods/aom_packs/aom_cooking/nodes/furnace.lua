@@ -30,9 +30,10 @@ local function do_effects(pos)
     end
 end
 
-minetest.register_node('aom_cooking:furnace', {
+minetest.register_node("aom_cooking:furnace", {
     description = S("Furnace"),
-    _tt_long_desc = S("Can help provide heat to crucibles."),
+    _tt_long_desc = S("Can provide heat to crucibles."),
+    _tt_how_to_use = S("[place] with a fuel item in hand"),
     groups = { item_furnace = 1, solid = 1, furniture = 1, suffocates = 1, oddly_breakable_by_hand = 3, cracky = 2, },
     drawtype = "mesh",
     use_texture_alpha = "opaque",
@@ -66,8 +67,8 @@ minetest.register_node('aom_cooking:furnace', {
     end,
 })
 
-minetest.register_node('aom_cooking:furnace_active', {
-    description = 'A pit for fires. Wait how are you carrying around a burning fireplace in your pocket?',
+minetest.register_node("aom_cooking:furnace_active", {
+    description = S("A pit for fires. Wait how are you carrying around a burning fireplace in your pocket?"),
     groups = { item_furnace = 1, solid = 1, suffocates = 1, oddly_breakable_by_hand = 3,
         not_in_creative_inventory = 1, melter = 1, cooker_sound = 1, cracky = 2, },
     drawtype = "mesh",

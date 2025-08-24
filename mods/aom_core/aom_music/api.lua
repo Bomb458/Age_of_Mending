@@ -1,6 +1,4 @@
-local mod_name = minetest.get_current_modname()
-local mod_path = minetest.get_modpath(mod_name)
-local S = minetest.get_translator(mod_name)
+local S = core.get_translator(core.get_current_modname())
 
 aom_music.total_chance = 0
 aom_music.registered_music = {}
@@ -10,11 +8,13 @@ local pl = aom_music.player_meta
 local has_aom_settings = (minetest.get_modpath("aom_settings") ~= nil)
 
 if has_aom_settings then
-    aom_settings.register_setting("music_volume", 0.3, "Volume")
-    aom_settings.register_setting("music_notify_track", true, "Show track name")
-    aom_settings.register_setting("music_interval_min", 120, "Min time before next track")
-    aom_settings.register_setting("music_interval_max", 900, "Max time before next track")
-    aom_settings.register_setting("music_on_join_chance", 0.05, "Chance to play immediately on join")
+    -- TL: setting description starts
+    aom_settings.register_setting("music_volume", 0.3, S("Volume"))
+    aom_settings.register_setting("music_notify_track", true, S("Show track name"))
+    aom_settings.register_setting("music_interval_min", 120, S("Min time before next track"))
+    aom_settings.register_setting("music_interval_max", 900, S("Max time before next track"))
+    -- TL: setting descriptions end
+    aom_settings.register_setting("music_on_join_chance", 0.05, S("Chance to play immediately on join"))
 end
 
 function aom_music.get_igm_settings(player)
@@ -127,8 +127,10 @@ function aom_music.on_step(dtime)
         if (not aom_igm) or aom_settings.get_setting(player, "music_notify_track") then
             minetest.chat_send_player(
                 player:get_player_name(),
-                minetest.colorize("#9ad", "[aom_music] now playing: ")..
-                ""..minetest.colorize("#49d", tostring(pi.current.name)))
+                minetest.colorize("#9ad", "[aom_music] " ..
+                    S("now playing: @1", core.colorize("#49d", tostring(pi.current.name)))
+                )
+            )
         end
         local spec = pi.current.get_soundspec(player)
         spec.to_player = player:get_player_name()
@@ -160,6 +162,6 @@ minetest.register_chatcommand("music", {
             aom_music.play(player)
             return true
         end
-        return false, S("Must be either /music stop or /music skip")
+        return false, S("Must be either @1 or @2", "/music stop", "/music skip")
     end
 })

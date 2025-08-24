@@ -39,7 +39,7 @@ aom_igm.register_page_process("main", function(fs, player, pagename, data)
     local headerimage = aom_igm.menu_header_image or "blank.png"
     -- main menu title
     table.insert(fs, "box[10,0;4,12;#111111e0]")
-    table.insert(fs, "label[11.2,2.4;Player Menu]")
+    table.insert(fs, "label[11.2,2.4;" .. S("Player Menu") .. "]")
     table.insert(fs, aom_igm.menu_header_image_fs..headerimage.."]")
 
     table.insert(fs, "container[12,3]")

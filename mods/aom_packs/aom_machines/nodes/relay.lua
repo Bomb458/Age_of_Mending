@@ -5,7 +5,7 @@ local S = minetest.get_translator(mod_name)
 core.register_node("aom_machines:relay", {
     description = S("Wire Relay"),
     _tt_color = 4,
-    _tt_long_desc = S("Gets an input and gives it to its outputs."),
+    _tt_long_desc = S("Receives an input and gives it to its outputs."),
     groups = { cracky = 2, oddly_breakable_by_hand = 3, solid = 1, mechanisms = 1, wire_output = 1, },
     tiles = {"aom_machines_relay.png"},
     sounds = aom_sounds.default_metal(),

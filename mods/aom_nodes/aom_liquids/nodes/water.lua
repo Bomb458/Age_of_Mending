@@ -150,7 +150,7 @@ minetest.register_node("aom_liquids:river_water_source", {
 
 minetest.register_alias("aom_nodes_surface:river_water_flowing", "aom_liquids:river_water_flowing")
 minetest.register_node("aom_liquids:river_water_flowing", {
-    description = S("River Water Flowing"),
+    description = S("Flowing River Water"),
     groups = {
         nature = 1, water_flowing = 1, not_in_creative_inventory = 1,
         liquid = 3, water = 3, flowing = 1, unobtainable = 1,
@@ -240,7 +240,7 @@ minetest.register_node("aom_liquids:lava_source", {
 
 minetest.register_alias("aom_nodes_surface:lava_flowing", "aom_liquids:lava_flowing")
 minetest.register_node("aom_liquids:lava_flowing", {
-    description = S("Lava Flowing"),
+    description = S("Flowing Lava"),
     groups = {
         nature = 1, lava_flowing = 1, not_in_creative_inventory = 1,
         liquid = 1, lava = 1, flowing = 1, unobtainable = 1,

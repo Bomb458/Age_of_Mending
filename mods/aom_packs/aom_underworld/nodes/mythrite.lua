@@ -3,6 +3,7 @@ local S = minetest.get_translator(mod_name)
 
 minetest.register_node("aom_underworld:mythrite", {
     description = S("Mythrite"),
+    _tt_long_desc = S("Looking at it makes you feel nostalgic for some reason."),
     _tt_color = 3,
     groups = { full_solid = 1, material_mythrite = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 2, solid = 1, suffocates = 2 },
     tiles = {"aom_underworld_mythrite.png"},

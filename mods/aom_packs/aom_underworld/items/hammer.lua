@@ -7,12 +7,13 @@ local uses
 local enable_durability = minetest.settings:get("aom_tool_durability") == true
 
 uses = 2048*2
+local idef = core.registered_tools["aom_hammer:iron_hammer"] or {}
 minetest.register_tool("aom_underworld:mythril_hammer", {
     description = S("Mythril Hammer"),
     _tt_color = 2,
     inventory_image = "aom_underworld_mythril_hammer.png",
-    _tt_long_desc = S("Replaces nodes quickly without having to dig and fill nodes back in."),
-    _tt_how_to_use = S("Paint: [place node]").."\n"..S("Pick: [dig]"),
+    _tt_long_desc = idef._tt_long_desc,
+    _tt_how_to_use = idef._tt_how_to_use,
     -- _tt_uses = uses,
     tool_capabilities = {
         full_punch_interval = 2,

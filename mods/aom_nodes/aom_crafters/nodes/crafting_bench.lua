@@ -1,12 +1,10 @@
-local mod_name = minetest.get_current_modname()
-local mod_path = minetest.get_modpath(mod_name)
-local S = minetest.get_translator(mod_name)
+local S = core.get_translator(core.get_current_modname())
 
 local pl = {}
 
 minetest.register_node("aom_crafters:crafting_bench", {
-    description = S("Crafting Bench"),
-    _tt_long_desc = S("Can craft more things."),
+    -- description = S("Crafting Bench"),
+    -- _tt_long_desc = S(""),
     drawtype = "mesh",
     mesh = "aom_crafting_bench.b3d",
     groups = {

@@ -11,7 +11,7 @@ aom_util.register_all_shapes("aom_mirecaves:stone")
 
 
 minetest.register_node("aom_mirecaves:stone_moss", {
-    description = S("Stone_moss"),
+    description = S("Mirestone Moss"),
     groups = { nature = 1, item_stone_moss = 1, full_solid = 1, mirecaves = 1, stone = 1, oddly_breakable_by_hand = 3, cracky = 1, solid = 1, suffocates = 2 },
     tiles = {
         "aom_mirecaves_stone_moss_top.png",
@@ -33,7 +33,7 @@ minetest.register_node("aom_mirecaves:stone_moss", {
 })
 
 minetest.register_node("aom_mirecaves:stone_moss_glow", {
-    description = S("Glowing Stone Moss"),
+    description = S("Glowing Mirestone Moss"),
     groups = { nature = 1, item_stone_moss = 1, full_solid = 1, mirecaves = 1, stone = 1, oddly_breakable_by_hand = 3, cracky = 1, solid = 1, suffocates = 2 },
     tiles = {
         "aom_mirecaves_stone_moss_top.png",

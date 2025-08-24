@@ -1,5 +1,4 @@
-local mod_name = minetest.get_current_modname()
-local mod_path = minetest.get_modpath(mod_name)
+local S = core.get_translator(core.get_current_modname())
 
 sum_airship = {
     lift = 4,
@@ -415,7 +414,7 @@ end
 minetest.register_entity("sum_airship:airship_ENTITY", ship)
 
 minetest.register_craftitem("sum_airship:airship", {
-    description = "Airship",
+    description = S("Airship"),
     inventory_image = "sum_airship.png",
     groups = { vehicle = 1, airship = 1, transport = 1},
     on_place = function(itemstack, placer, pointed_thing)
@@ -441,7 +440,7 @@ minetest.register_alias("sum_airship:boat", "sum_airship:airship")
 
 
 if minetest.get_modpath("subtitles") ~= nil then
-    subtitles.register_description("sum_airship_lip_trill", "Engine")
-    subtitles.register_description("sum_airship_lip_trill_end", "Engine sputtering")
-    subtitles.register_description("sum_airship_fire", "Engine roaring")
+    subtitles.register_description("sum_airship_lip_trill", S("Engine"))
+    subtitles.register_description("sum_airship_lip_trill_end", S("Engine sputtering"))
+    subtitles.register_description("sum_airship_fire", S("Engine roaring"))
 end
