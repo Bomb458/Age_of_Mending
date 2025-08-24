@@ -42,6 +42,7 @@ aom_inventory.tcraft.tabs_index = {
 }
 
 local recipes_per_row = 3
+local max_rows = 8 -- can show 8 rows without scrollbar
 local recipe_scale = 1
 local recipe_spacing_y = 1.4 -- extra dist per row
 local recipe_spacing_x = 1.7 -- extra dist per column
@@ -147,54 +148,60 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
     -- so that the scroll doesn't affect the formspec refresh
     -- TODO: stop doing hacky stuff like this
     scroll = leftpad(tostring(math.floor(scroll)), 16, " ")
-    local maxscroll = (math.ceil((#craftable / recipes_per_row)) - 7.5) * (recipe_spacing_y) * 10
-    maxscroll = math.max(maxscroll, 0)
+    local maxscroll = (#craftable - 21) * (scroll_per_index)
 
     local scrollcontwidth = (craft_index_to_fsu_x(recipes_per_row)) + recipe_spacing_x + 0.3
     local scrollcontx = -0.5
 
-    local t = {}
+    local t = {
+        -- background
+        "background9[",
+        p(scrollcontx-0.1, 0.0)..";", --position
+        tostring(scrollcontwidth)..","..tostring(12.4)..";", -- size
+        "aom_tcraft_panel.png^[multiply:"..(flags.color or "#458").."^aom_tcraft_panel_overlay.png;", -- texture
+        "false;32]", -- autoclip; middle
 
-    -- background
-    table.insert(t, "background9["..p(scrollcontx-0.1, 0.0)..";"..tostring(scrollcontwidth)..","..tostring(12)..
-        ";aom_tcraft_panel.png^[multiply:"..(flags.color or "#458").."^aom_tcraft_panel_overlay.png;false;32]")
-
-    -- global styles
-    table.insert(t, "style_type[item_image_button;bgcolor=#fff;bgcolor_hovered=#fff;bgcolor_pressed=#fff]")
-    table.insert(t, "style_type[item_image_button;textcolor=#8c3f5d;border=false]")
+        -- global styles
+        "style_type[item_image_button;bgcolor=#fff;bgcolor_hovered=#fff;bgcolor_pressed=#fff]",
+        "style_type[item_image_button;textcolor=#8c3f5d;border=false]"
+    }
 
     -- scroll container ---
-    -- scrollbar options
-    t[#t + 1] = tofstring({
-                    "scrollbaroptions[",
-                    "arrows=hide;",
-                    -- move with click/mouse scroll
-                    "smallstep="..tostring(math.round(scroll_per_index * recipes_per_row)) .. ";" ..
-                    -- "largestep=;", -- move with page up/down key
-                    "max=" .. tostring(maxscroll) .. ";", -- max
-                    "thumbsize="..(maxscroll/4 + 5).. "]"
-                })
+    -- add scroll bar only if we need it
+    if #craftable > recipes_per_row * max_rows then
+        -- scrollbar options
+        t[#t + 1] = tofstring({
+                        "scrollbaroptions[",
+                        "arrows=hide;",
+                        -- move with click/mouse scroll
+                        "smallstep="..tostring(math.round(scroll_per_index * recipes_per_row)) .. ";",
+                        -- move with page up/down key:
+                        "largestep=" .. tostring(math.round(scroll_per_index * recipes_per_row * max_rows)) .. ";",
+                        "max=" .. tonumber(maxscroll) .. ";", -- max
+                        "thumbsize=" .. tostring(scroll_per_index * 3 ).. "]"
+                    })
 
-    -- scrollbar [<X>,<Y>;<W>,<H>;<orientation>;<name>;<value>]
-    t[#t + 1] = tofstring({
-                    "scrollbar[",
-                    p(scrollcontx - 0.5, 0.5)..";", -- position
-                    "0.5,10.5;", -- width/height
-                    "vertical;", -- orientation
-                    "tcraft_scroll;", -- name
-                    tostring(scroll) .."]", -- value
-                })
+        -- scrollbar [<X>,<Y>;<W>,<H>;<orientation>;<name>;<value>]
+        t[#t + 1] = tofstring({
+                        "scrollbar[",
+                        p(scrollcontx - 0.5, 0.5)..";", -- position
+                        "0.5," .. tonumber(max_rows * 1.4) ..";", -- width/height
+                        "vertical;", -- orientation
+                        "tcraft_scroll;", -- name
+                        tostring(scroll) .."]", -- value
+                    })
+    end
 
     -- scroll container [<X>,<Y>;<W>,<H>;<scrollbar name>;<orientation>;<scroll factor>;<content padding>]
     t[#t + 1] = tofstring({
-                "scroll_container[",
-                p(scrollcontx, 0.5)..";", --X,Y position
-                tostring(scrollcontwidth+recipe_spacing_x).. ",11;", -- W,H size
-                "tcraft_scroll;", -- name
-                "vertical;",  -- orientation
-                "0.1]" -- optional scrollfactor (default to 0.1)
-                -- we could add an optional content padding before the ]
-            })
+                    "scroll_container[",
+                    p(scrollcontx, 0.5)..";", --X,Y position
+                    tostring(scrollcontwidth+recipe_spacing_x).. "," .. tonumber(max_rows * 1.4) ..";", -- W,H size
+                    "tcraft_scroll;", -- name
+                    "vertical;",  -- orientation
+                    "0.1]" -- optional scrollfactor (default to 0.1)
+                    -- we could add an optional content padding before the ]
+                })
 
     -- styles aom_inv_itemslot_bg
     t[#t + 1] = tofstring({
