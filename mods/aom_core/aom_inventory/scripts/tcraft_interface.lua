@@ -207,18 +207,20 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
     table.insert(t, "style_type[label;font_size=*1;textcolor=#fff;font=bold]")
     for k, recipe in ipairs(craftable) do
         local spl = string.split(recipe.output, " ", true, 2)
+        local x = craft_index_to_fsu_x(k)
+        local y = craft_index_to_fsu_y(k)
         table.insert(t, "item_image_button["..
-            tostring(craft_index_to_fsu_x(k))..","..
-            tostring(craft_index_to_fsu_y(k))..";"..recipe_scale..","..recipe_scale..";"..
+            tostring(x)..","..
+            tostring(y)..";"..recipe_scale..","..recipe_scale..";"..
         (spl[1])..";".."tcraftid_"..tostring(recipe.uid).."_1".."; ]")
         if spl[2] and spl[2] ~= "" and spl[2] ~= "1" then
             table.insert(t, "label["..
-                tostring(0.1 + craft_index_to_fsu_x(k))..","..
-                tostring(1 - 0.2 + craft_index_to_fsu_y(k))..";"..
+                tostring(0.1 + x)..","..
+                tostring(1 - 0.2 + y)..";"..
                 spl[2].."]"
             )
             -- table.insert(t, "image["..
-            --     tostring(craft_index_to_fsu_x(k))..","..
+            --     tostring(x)..","..
             --     tostring(craft_index_to_fsu_y(k) + 1 - 0.4)..";" ..
             --     (1)..","..(0.4)..";" ..
             --     "blank.png^[noalpha^[colorize:#11111150:255]")
@@ -235,18 +237,20 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
         if recipe.items.unobtainable then break end
         local ingredients = {}
         local oy = 0
+        local x = craft_index_to_fsu_x(k)
+        local y = craft_index_to_fsu_y(k)
         for name, count in pairs(recipe.items) do
             -- item_image_button[<X>,<Y>;<W>,<H>;<item name>;<name>;<label>]
             table.insert(ingredients, "item_image_button["..
-                tostring(0.0 - 0.05 + 1.0 + craft_index_to_fsu_x(k))..","..
-                tostring(oy + craft_index_to_fsu_y(k))..";0.30,0.30;"..
+                tostring(0.0 - 0.05 + 1.0 + x)..","..
+                tostring(oy + y)..";0.30,0.30;"..
                 name..";tcinf_"..tostring(id).. "; "..--tostring(count > 1 and count or "")..
                 "]"
             )
 
             table.insert(ingredients, "label["..
-                tostring(0.3 - 0.05 + 1.0 + craft_index_to_fsu_x(k))..","..
-                tostring(oy + 0.2 + craft_index_to_fsu_y(k))..";"..
+                tostring(0.3 - 0.05 + 1.0 + x)..","..
+                tostring(oy + 0.2 + y)..";"..
                 tostring(tostring(count > 1 and count or "")).."]"
             )
 
