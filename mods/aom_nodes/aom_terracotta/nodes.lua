@@ -35,7 +35,7 @@ for i, def in ipairs(aom_dyes.dye_list) do
         description = S("@1 Terracotta", def.color_name),
         groups = {
             full_solid = 1, terracotta = 1, oddly_breakable_by_hand = 3,
-            solid = 1, suffocates = 2, cracky = 1 },
+            solid = 1, suffocates = 2, cracky = 1, material_terracotta = 1, },
         tiles = { "aom_terracotta_base.png"..
         "^[multiply:"..desatcolor.."^[colorize:"..desatcolor..":"..(def.colorize_amount or 0)/10 },
         sounds = aom_sounds.default_stone(),
