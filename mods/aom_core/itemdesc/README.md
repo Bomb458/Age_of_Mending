@@ -12,17 +12,17 @@ minetest.register_node("aom_stone:stone", {
     tiles = {"blank.png^[noalpha^[colorize:#aaa:255"},
 })
 -- put this in an interface mod or into the /tooltips.lua file obviously!
-aer_itemdesc.register_tooltip(function(itemname, def)
+aom_itemdesc.register_tooltip(function(itemname, def)
     return def._some_variable, "#fa7"
 end)
 ```
 
 Note you may also "jump the queue" with snippet registrations:
 ```lua
-aer_itemdesc.register_tooltip(function(itemname, def)
+aom_itemdesc.register_tooltip(function(itemname, def)
     return "World", "#fa7"
 end)
-aer_itemdesc.register_tooltip(function(itemname, def)
+aom_itemdesc.register_tooltip(function(itemname, def)
     return "Hello", "#fa7"
 end, 1) -- puts this in index 1 in the callback array, before other elements
 

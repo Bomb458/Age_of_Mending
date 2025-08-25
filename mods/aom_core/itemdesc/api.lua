@@ -1,5 +1,5 @@
 
-aer_itemdesc.colors = {
+aom_itemdesc.colors = {
 	gold = "#ffe478",
 	blue = "#7391ff",
 	red = "#e9203e",
@@ -12,7 +12,7 @@ aer_itemdesc.colors = {
 }
 
 local registered_tooltips = {}
-function aer_itemdesc.register_tooltip(callback, priority)
+function aom_itemdesc.register_tooltip(callback, priority)
 	if priority then -- allow cutting the queue
 		priority = math.max(math.min(priority, #registered_tooltips), 1)
 		table.insert(registered_tooltips, priority, callback)
@@ -28,7 +28,7 @@ local ignored_items = {
 }
 
 local function override_all_items()
-	for itemname, def in pairs(minetest.registered_items) do repeat
+	for itemname, def in pairs(core.registered_items) do repeat
 		if (not itemname) or (itemname == "") or ignored_items[itemname] then break end
 		if def._tt_ignore then break end
 
@@ -40,18 +40,18 @@ local function override_all_items()
 			local snippet, color = callback(itemname, def)
 			if snippet then
 				if color then
-					snippet = minetest.colorize(color, snippet)
+					snippet = core.colorize(color, snippet)
 				end
 				desc = desc .. (no_linebreak and "" or "\n") .. snippet
                 no_linebreak = false
 			end
 		end
 
-		minetest.override_item(itemname, {
+		core.override_item(itemname, {
 			description = desc,
 			_tt_original_description = old_desc
 		})
 	until true end
 end
 
-minetest.register_on_mods_loaded(override_all_items)
+core.register_on_mods_loaded(override_all_items)
