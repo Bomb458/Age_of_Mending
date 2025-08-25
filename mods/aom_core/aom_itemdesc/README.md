@@ -6,10 +6,10 @@ The original tt mod had license issues; it stated MIT license, but didn't actual
 # How to use
 ```lua
 minetest.register_node("aom_stone:stone", {
-    description = "Stone",
-    _some_variable = "What type of stone? Yes.", -- can be any variable
-    groups = {oddly_breakable_by_hand = 3},
-    tiles = {"blank.png^[noalpha^[colorize:#aaa:255"},
+    description = S("Stone"),
+    -- can be any field, do not include `\` or color strings
+    _some_variable = S("What type of stone? Yes."),
+    [...]
 })
 -- put this in an interface mod or into the /tooltips.lua file obviously!
 aom_itemdesc.register_tooltip(function(itemname, def)

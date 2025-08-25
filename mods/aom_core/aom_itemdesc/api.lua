@@ -12,6 +12,7 @@ aom_itemdesc.colors = {
 }
 
 local registered_tooltips = {}
+aom_itemdesc._registered_tooltips = registered_tooltips
 function aom_itemdesc.register_tooltip(callback, priority)
 	if priority then -- allow cutting the queue
 		priority = math.max(math.min(priority, #registered_tooltips), 1)
