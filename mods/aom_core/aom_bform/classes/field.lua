@@ -13,7 +13,7 @@ local class = setmetatable({}, {__index = aom_bform.prototype})
 function class:render(fs, data, ...)
     table.insert(fs, "field["..self.pos[1]..","..self.pos[2]..";")
     table.insert(fs, self.size[1]..","..self.size[2]..";")
-    table.insert(fs, self.id..";"..self.label..";"..self.content.."]")
+    table.insert(fs, self.id..";"..core.formspec_escape(self.label)..";"..core.formspec_escape(self.content).."]")
     if self.close_on_enter ~= true then
         table.insert(fs, "field_close_on_enter["..self.id..";false]")
     end

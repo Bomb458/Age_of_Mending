@@ -14,7 +14,7 @@ function class:render(fs, data, ...)
     local buttontype = (self.close_on_enter and "button_exit[" or "button[")
     table.insert(fs, buttontype..self.pos[1]..","..self.pos[2]..";")
     table.insert(fs, self.size[1]..","..self.size[2]..";")
-    table.insert(fs, self.id..";"..self.label.."]")
+    table.insert(fs, self.id..";"..core.formspec_escape(self.label).."]")
     return fs
 end
 

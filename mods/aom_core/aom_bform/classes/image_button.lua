@@ -15,8 +15,8 @@ class.type = elemname
 function class:render(fs, data, ...)
     table.insert(fs, "image_button["..self.pos[1]..","..self.pos[2]..";")
     table.insert(fs, self.size[1]..","..self.size[2]..";")
-    table.insert(fs, self.texture .. ";")
-    table.insert(fs, self.id..";"..self.label)
+    table.insert(fs, core.formspec_escape(self.texture) .. ";")
+    table.insert(fs, self.id..";"..core.formspec_escape(self.label))
     if self.noclip ~= nil then
         table.insert(fs, ";"..tostring(self.noclip))
     end
@@ -40,7 +40,7 @@ function class.new(size, texture, label, id, on_fields)
         offset = {0, 0},
         size = size or {1,1},
         label = label or "",
-        texture = minetest.formspec_escape(texture or "blank.png"),
+        texture = texture or "blank.png",
         noclip = false,
         drawborder = false,
         texture_pressed = nil,
