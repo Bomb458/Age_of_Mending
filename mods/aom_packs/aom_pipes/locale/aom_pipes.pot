@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2025-08-24 16:33+1000\n"
+"POT-Creation-Date: 2025-08-25 12:14+1000\n"
 "PO-Revision-Date: 2025-08-22 22:12+1000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -21,7 +21,7 @@ msgstr ""
 msgid "Item Distributor"
 msgstr ""
 
-#: distributor.lua:52
+#: distributor.lua:53
 msgid "Moves items equally to all adjacent inventories except the one it is facing away from (red)."
 msgstr ""
 
@@ -38,11 +38,9 @@ msgid "Item Siphon"
 msgstr ""
 
 #: siphon.lua:103
-msgid ""
-"Takes items from any \"main\" inventory behind it if \n"
-"they match the filter, and puts them in the pipe or inventory it's facing."
+msgid "Takes items from any \"main\" inventory behind it if they match the filter, and puts them in the pipe or inventory it's facing."
 msgstr ""
 
-#: siphon.lua:105
+#: siphon.lua:104
 msgid "Picks up loose items from the ground behind it."
 msgstr ""

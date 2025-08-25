@@ -69,7 +69,9 @@ end
 minetest.register_node("aom_machines:gear_lever", {
     _original_name = "aom_machines:gear_lever",
     description = S("Gear Lever"),
-    _tt_long_desc = S("[place] to activate") .. "\n" .. S("Can be connected to inputs using wirecutters."),
+    _tt_long_desc = S("Can be connected to inputs using wirecutters."),
+    _tt_how_to_use = S("[place] to activate"),
+    _tt_color = 2,
     tiles = {
         "aom_wire_gear_lever.png",
     },

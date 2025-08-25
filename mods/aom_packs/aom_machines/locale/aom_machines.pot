@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2025-08-24 16:22+1000\n"
+"POT-Creation-Date: 2025-08-25 12:13+1000\n"
 "PO-Revision-Date: 2025-08-22 22:12+1000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -41,24 +41,20 @@ msgstr ""
 msgid "Activates other nodes connected by wire."
 msgstr ""
 
+#: nodes/button.lua:9 nodes/gate_controllers.lua:22 nodes/gear_lever.lua:73
+msgid "[place] to activate"
+msgstr ""
+
 #: nodes/gate_controllers.lua:6 nodes/gate_controllers.lua:19
 msgid "Gate Controller"
 msgstr ""
 
-#: nodes/gate_controllers.lua:8
+#: nodes/gate_controllers.lua:8 nodes/gate_controllers.lua:21
 msgid "Controls gate nodes."
 msgstr ""
 
 #: nodes/gate_controllers.lua:9
 msgid "Cannot be used directly and must be wired up using wirecutters."
-msgstr ""
-
-#: nodes/gate_controllers.lua:21
-msgid "Controls gate nodes"
-msgstr ""
-
-#: nodes/gate_controllers.lua:21 nodes/gear_lever.lua:72
-msgid "[place] to activate"
 msgstr ""
 
 #: nodes/gates.lua:6
@@ -85,6 +81,6 @@ msgstr ""
 msgid "Wire Relay"
 msgstr ""
 
-#: nodes/relay.lua:8
+#: nodes/relay.lua:7
 msgid "Receives an input and gives it to its outputs."
 msgstr ""

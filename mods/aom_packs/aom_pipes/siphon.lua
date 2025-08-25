@@ -100,8 +100,7 @@ end
 minetest.register_node('aom_pipes:siphon', {
     description = S("Item Siphon"),
     _tt_color = 3,
-    _tt_long_desc = S("Takes items from any \"main\" inventory behind it if \
-they match the filter, and puts them in the pipe or inventory it's facing.")..
+    _tt_long_desc = S("Takes items from any \"main\" inventory behind it if they match the filter, and puts them in the pipe or inventory it's facing.")..
     "\n" .. S("Picks up loose items from the ground behind it."),
     groups = { cracky = 1, oddly_breakable_by_hand = 2, solid = 1, mechanisms = 1, suffocates = 0, pipe = 1, siphon = 1},
     tiles = {
