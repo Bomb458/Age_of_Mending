@@ -24,6 +24,9 @@ end
 
 function aom_soil.can_be_grass_suffocated(pos)
     local anode = minetest.get_node(vector.offset(pos, 0, 1, 0))
+    if minetest.get_item_group(anode.name, "liquid") > 0 then
+        return true
+    end
     if minetest.get_item_group(anode.name, "full_solid") > 0 then
         return true
     end
@@ -70,6 +73,11 @@ local function check_and_do_suffocate_grass(pos, cause)
             nt:start(node_to_dirt_timeout())
         end
     end
+end
+
+local function stop_timer(pos)
+    local nt = core.get_node_timer(pos)
+    if nt:is_started() then nt:stop() end
 end
 
 -- get a list of offsets to check, this being the 3x3x3 around the center being checked
@@ -122,21 +130,21 @@ end
 
 local function finish_grass_spread(pos)
     local grass_node = get_node_near(pos, "spreads_to_dirt")
-    if (not grass_node) or aom_soil.can_be_grass_suffocated(pos) then return end
+    if (not grass_node) or aom_soil.can_be_grass_suffocated(pos) then return false end
     local node = minetest.get_node(pos)
     local if_grass = get_name_if_i_were_grass(node.name, grass_node.name)
     node.name = if_grass
     minetest.swap_node(pos, node)
-
     check_nearby_dirt_to_spread_to(pos)
+    return true
 end
 
-minetest.register_node('aom_soil:sand', {
+minetest.register_node("aom_soil:sand", {
     description = S("Sand"),
     groups = {
         full_solid = 1, nature = 1, material_sand = 1, sand = 1, solid = 1, suffocates = 2,
         oddly_breakable_by_hand = 2, crumbly = 1, falling_node = 1, },
-    tiles = { 'aom_sand.png' },
+    tiles = { "aom_sand.png" },
     sounds = aom_sounds.default_soil(),
     _scrap = {
         ["aom_scrap:dirt"] = 8,
@@ -145,12 +153,12 @@ minetest.register_node('aom_soil:sand', {
 aom_util.register_slab("aom_soil:sand", {drop="aom_soil:dirt_slab"})
 aom_util.register_stair("aom_soil:sand", {drop="aom_soil:dirt_stair"})
 
-minetest.register_node('aom_soil:gravel', {
+minetest.register_node("aom_soil:gravel", {
     description = S("Gravel"),
     groups = {
         full_solid = 1, nature = 1, material_gravel = 1, solid = 1, suffocates = 2,
         oddly_breakable_by_hand = 2, crumbly = 1, falling_node = 1, },
-    tiles = { 'aom_gravel.png' },
+    tiles = { "aom_gravel.png" },
     sounds = aom_sounds.default_soil(),
     _scrap = {
         ["aom_scrap:dirt"] = 8,
@@ -159,15 +167,26 @@ minetest.register_node('aom_soil:gravel', {
 aom_util.register_slab("aom_soil:gravel", {drop="aom_soil:dirt_slab"})
 aom_util.register_stair("aom_soil:gravel", {drop="aom_soil:dirt_stair"})
 
-minetest.register_node('aom_soil:dirt', {
+minetest.register_node("aom_soil:dirt", {
     description = S("Dirt"),
     _grass_type = "dirt",
     groups = {
         full_solid = 1, nature = 1, material_dirt = 1, solid = 1, suffocates = 2, oddly_breakable_by_hand = 2,
         crumbly = 1, soil = 1, dirt = 1, grass_can_grow = 1, },
-    tiles = { 'aom_dirt.png' },
+    tiles = { "aom_dirt.png" },
     sounds = aom_sounds.default_soil(),
     _on_node_update = function(pos, cause, user, count, payload)
+        if cause == "place" or cause == "dig" or cause == "liquid" then
+            local above = core.get_node(vector.offset(pos, 0, 1, 0))
+            if core.get_item_group(above.name, "water_source") > 0 then
+                local node = core.get_node(pos)
+                local sdef = core.registered_nodes[node.name]
+                node.name = "aom_soil:mud" .. (sdef and sdef._shape_name and ("_" .. sdef._shape_name) or "")
+                if not core.registered_nodes[node.name] then return end
+                core.set_node(pos, node)
+                return payload or true
+            end
+        end
         if cause == "place" or cause == "dig" or cause == "aom_grass_spread" then
             dirt_check_and_start_grass_spread(pos)
         end
@@ -175,6 +194,7 @@ minetest.register_node('aom_soil:dirt', {
     on_timer = function(pos, elapsed)
         finish_grass_spread(pos)
     end,
+    on_destruct = stop_timer,
     _scrap = {
         ["aom_scrap:dirt"] = 8,
     },
@@ -182,17 +202,60 @@ minetest.register_node('aom_soil:dirt', {
 aom_util.register_slab("aom_soil:dirt", {drop="aom_soil:dirt_slab"})
 aom_util.register_stair("aom_soil:dirt", {drop="aom_soil:dirt_stair"})
 
-minetest.register_node('aom_soil:clay', {
+local function mud_to_clay_timeout()
+    return math.random(180, 200) -- 3 to 3.3 min
+end
+
+minetest.register_node("aom_soil:mud", {
+    description = S("Mud"),
+    _tt_long_desc = S("Dries into dirt when exposed or clay when covered."),
+    groups = {
+        full_solid = 1, nature = 1, solid = 1, suffocates = 2,
+        oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, mud = 1, },
+    tiles = { "aom_dirt_mud.png" },
+    sounds = aom_sounds.default_soil(),
+    _on_node_update = function(pos, cause, user, count, payload)
+        local nt = core.get_node_timer(pos)
+        if nt:is_started() then return false end
+        if cause == "place" or cause == "dig" or cause == "liquid" then
+            core.get_node_timer(pos):start(mud_to_clay_timeout())
+        end
+    end,
+    on_timer = function(pos, elapsed)
+        -- do return end
+        core.log(tostring(elapsed))
+        local above = core.get_node(vector.offset(pos, 0, 1, 0))
+        if core.get_item_group(above.name, "solid") > 0 then
+            local node = core.get_node(pos)
+            local sdef = core.registered_nodes[node.name]
+            node.name = "aom_soil:clay" .. (sdef and (sdef._shape_name and ("_" .. sdef._shape_name)) or "")
+            if not core.registered_nodes[node.name] then return end
+            core.set_node(pos, node)
+        elseif core.get_item_group(above.name, "water") == 0 then
+            local node = core.get_node(pos)
+            local sdef = core.registered_nodes[node.name]
+            node.name = "aom_soil:dirt" .. (sdef and (sdef._shape_name and ("_" .. sdef._shape_name)) or "")
+            if not core.registered_nodes[node.name] then return end
+            core.set_node(pos, node)
+        end
+    end,
+    on_destruct = function(pos)
+        local nt = core.get_node_timer(pos)
+        if nt:is_started() then nt:stop() end
+    end,
+})
+aom_util.register_slab("aom_soil:mud")
+aom_util.register_stair("aom_soil:mud")
+
+minetest.register_node("aom_soil:clay", {
     description = S("Clay"),
     groups = {
         full_solid = 1, nature = 1, material_clay = 1, solid = 1, suffocates = 2, oddly_breakable_by_hand = 2,
         crumbly = 1, soil = 1, clay = 1, },
-    tiles = { 'aom_clay.png' },
+    tiles = { "aom_clay.png" },
     sounds = aom_sounds.default_soil(),
-    _scrap = {
-        ["aom_scrap:dirt"] = 8,
-    },
 })
+aom_util.register_all_shapes("aom_soil:clay")
 
 ---------------
 -- NORMAL GRASS
@@ -203,16 +266,18 @@ minetest.register_node("aom_soil:grass", {
     _grass_type = "grass",
     groups = {
         full_solid = 1, nature = 1, material_dirt_grass = 1, solid = 1, suffocates = 2, topsoil = 1, grass_block = 1,
-        oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, grass = 1, silk_touchable = 1, spreads_to_dirt = 1, },
+        oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, grass = 1, silk_touchable = 1, spreads_to_dirt = 1,
+        dirt = 1, },
     tiles = {
-        'aom_grass.png',
-        'aom_dirt.png',
-        'aom_grass_side.png',
+        "aom_grass.png",
+        "aom_dirt.png",
+        "aom_grass_side.png",
     },
-    drop = 'aom_soil:dirt',
+    drop = "aom_soil:dirt",
     sounds = aom_sounds.default_soil(),
     on_timer = set_me_to_dirt,
     _on_node_update = check_and_do_suffocate_grass,
+    on_destruct = stop_timer,
     _scrap = {
         ["aom_scrap:dirt"] = 8,
     },
@@ -237,22 +302,24 @@ register_grass_craft({
 -- GRASS VARIANTS
 ---------------
 for i=1, 4 do
-    minetest.register_node('aom_soil:grass_variant_'..i, {
+    minetest.register_node("aom_soil:grass_variant_"..i, {
         description = S("Grassy Dirt"),
-    _tt_long_desc = S("Spreads to nearby dirt."),
-        _grass_type = 'grass_variant_'..i,
+        _tt_long_desc = S("Spreads to nearby dirt."),
+        _grass_type = "grass_variant_"..i,
         groups = {
             full_solid = 1, nature = 1, material_dirt_grass = 1, solid = 1, suffocates = 2, topsoil = 1, grass_block = 1,
-            oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, grass = 1, silk_touchable = 1, spreads_to_dirt = 1, },
+            oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, grass = 1, silk_touchable = 1, spreads_to_dirt = 1, 
+            dirt = 1, },
         tiles = {
-            'aom_grass_variant_'..i..'.png',
-            'aom_dirt.png',
-            'aom_grass_side_variant_'..i..'.png',
+            "aom_grass_variant_"..i..".png",
+            "aom_dirt.png",
+            "aom_grass_side_variant_"..i..".png",
         },
-        drop = 'aom_soil:dirt',
+        drop = "aom_soil:dirt",
         sounds = aom_sounds.default_soil(),
         on_timer = set_me_to_dirt,
         _on_node_update = check_and_do_suffocate_grass,
+        on_destruct = stop_timer,
         _scrap = {
             ["aom_scrap:dirt"] = 8,
         },
@@ -272,22 +339,23 @@ end
 ---------------
 -- FOREST GRASS
 ---------------
-minetest.register_node('aom_soil:forest_grass', {
+minetest.register_node("aom_soil:forest_grass", {
     description = S("Forest Grass"),
     _tt_long_desc = S("Spreads to nearby dirt."),
-    _grass_type = 'forest_grass',
+    _grass_type = "forest_grass",
     groups = {
         full_solid = 1, nature = 1, material_dirt_grass = 1, solid = 1, suffocates = 2, topsoil = 1, forest = 1,
         oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, silk_touchable = 1, spreads_to_dirt = 1 },
     tiles = {
-        'aom_forest_grass.png',
-        'aom_dirt.png',
-        'aom_forest_grass_side.png',
+        "aom_forest_grass.png",
+        "aom_dirt.png",
+        "aom_forest_grass_side.png",
     },
-    drop = 'aom_soil:dirt',
+    drop = "aom_soil:dirt",
     sounds = aom_sounds.default_soil(),
     on_timer = set_me_to_dirt,
     _on_node_update = check_and_do_suffocate_grass,
+    on_destruct = stop_timer,
     _scrap = {
         ["aom_scrap:dirt"] = 8,
     },
@@ -309,22 +377,23 @@ register_grass_craft({
     items = {["aom_soil:forest_grass"] = 1},
 })
 
-minetest.register_node('aom_soil:forest_dirt', {
+minetest.register_node("aom_soil:forest_dirt", {
     description = S("Forest Dirt"),
     _tt_long_desc = S("Spreads to nearby dirt."),
-    _grass_type = 'forest_dirt',
+    _grass_type = "forest_dirt",
     groups = {
         full_solid = 1, nature = 1, material_dirt_grass = 1, solid = 1, suffocates = 2, topsoil = 1, forest = 1,
         oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, silk_touchable = 1, spreads_to_dirt = 1, },
     tiles = {
-        'aom_forest_dirt.png',
-        'aom_dirt.png',
-        'aom_forest_dirt_side.png',
+        "aom_forest_dirt.png",
+        "aom_dirt.png",
+        "aom_forest_dirt_side.png",
     },
-    drop = 'aom_soil:dirt',
+    drop = "aom_soil:dirt",
     sounds = aom_sounds.default_soil(),
     on_timer = set_me_to_dirt,
     _on_node_update = check_and_do_suffocate_grass,
+    on_destruct = stop_timer,
     _scrap = {
         ["aom_scrap:dirt"] = 8,
     },
@@ -341,22 +410,23 @@ register_grass_craft({
 })
 
 for i = 1, 2 do
-    minetest.register_node('aom_soil:forest_grass_'..i, {
+    minetest.register_node("aom_soil:forest_grass_"..i, {
         description = S("Forest Grass"),
-    _tt_long_desc = S("Spreads to nearby dirt."),
-        _grass_type = 'forest_grass_'..i,
+        _tt_long_desc = S("Spreads to nearby dirt."),
+        _grass_type = "forest_grass_"..i,
         groups = {
             full_solid = 1, nature = 1, material_dirt_grass = 1, solid = 1, suffocates = 2, topsoil = 1, forest = 1,
             oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, silk_touchable = 1, spreads_to_dirt = 1 },
         tiles = {
-            'aom_forest_grass_'..i..'.png',
-            'aom_dirt.png',
-            'aom_forest_grass_side_'..i..'.png',
+            "aom_forest_grass_"..i..".png",
+            "aom_dirt.png",
+            "aom_forest_grass_side_"..i..".png",
         },
-        drop = 'aom_soil:dirt',
+        drop = "aom_soil:dirt",
         sounds = aom_sounds.default_soil(),
         on_timer = set_me_to_dirt,
         _on_node_update = check_and_do_suffocate_grass,
+    on_destruct = stop_timer,
         _scrap = {
             ["aom_scrap:dirt"] = 8,
         },
@@ -375,21 +445,22 @@ end
 ---------------
 -- SNOW GRASS
 ---------------
-minetest.register_node('aom_soil:grass_snow', {
+minetest.register_node("aom_soil:grass_snow", {
     description = S("Snowy Grass"),
-    _grass_type = 'grass_snow',
+    _grass_type = "grass_snow",
     groups = {
         full_solid = 1, nature = 1, material_dirt_snow = 1, solid = 1, suffocates = 2, topsoil = 1, snow = 1,
         oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, dirt = 1, spreads_to_dirt = 1 },
     tiles = {
-        'aom_snow.png',
-        'aom_dirt.png',
-        'aom_grass_snow_side.png',
+        "aom_snow.png",
+        "aom_dirt.png",
+        "aom_grass_snow_side.png",
     },
-    drop = 'aom_soil:dirt',
+    drop = "aom_soil:dirt",
     sounds = aom_sounds.default_snow(),
     on_timer = set_me_to_dirt,
     _on_node_update = check_and_do_suffocate_grass,
+    on_destruct = stop_timer,
     _scrap = {
         ["aom_scrap:dirt"] = 8,
     },
@@ -400,15 +471,15 @@ aom_util.register_stair("aom_soil:grass_snow", {drop="aom_soil:dirt_stair", offs
 ---------------
 -- SNOW BLOCK
 ---------------
-minetest.register_node('aom_soil:snow', {
+minetest.register_node("aom_soil:snow", {
     description = S("Snow"),
     groups = {
         full_solid = 1, nature = 1, material_snow = 1, solid = 1,
         oddly_breakable_by_hand = 1, crumbly = 1, snow = 1, suffocates = 2, cold = 1, silk_touchable = 1, },
     tiles = {
-        'aom_snow.png',
+        "aom_snow.png",
     },
-    drop = 'aom_soil:snow',
+    drop = "aom_soil:snow",
     sounds = aom_sounds.default_snow(),
     _scrap = {
         ["aom_scrap:dirt"] = 8,
@@ -416,8 +487,8 @@ minetest.register_node('aom_soil:snow', {
 })
 
 
-minetest.register_alias('aom_nodes_surface:sand', 'aom_soil:sand')
-minetest.register_alias('aom_nodes_surface:dirt', 'aom_soil:dirt')
+minetest.register_alias("aom_nodes_surface:sand", "aom_soil:sand")
+minetest.register_alias("aom_nodes_surface:dirt", "aom_soil:dirt")
 
 if minetest.get_modpath("aom_stone") then
     aom_stone.register_ores_for_node("aom_soil:sand")

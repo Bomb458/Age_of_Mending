@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2025-08-24 14:39+1000\n"
+"POT-Creation-Date: 2025-08-25 15:16+1000\n"
 "PO-Revision-Date: 2025-08-22 22:12+1000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -22,42 +22,50 @@ msgstr ""
 msgid "Craftable Grass"
 msgstr ""
 
-#: nodes.lua:135
+#: nodes.lua:143
 msgid "Sand"
 msgstr ""
 
-#: nodes.lua:149
+#: nodes.lua:157
 msgid "Gravel"
 msgstr ""
 
-#: nodes.lua:163
+#: nodes.lua:171
 msgid "Dirt"
 msgstr ""
 
-#: nodes.lua:186
+#: nodes.lua:210
+msgid "Mud"
+msgstr ""
+
+#: nodes.lua:211
+msgid "Dries into dirt when exposed or clay when covered."
+msgstr ""
+
+#: nodes.lua:251
 msgid "Clay"
 msgstr ""
 
-#: nodes.lua:201 nodes.lua:241
+#: nodes.lua:264 nodes.lua:306
 msgid "Grassy Dirt"
 msgstr ""
 
-#: nodes.lua:202 nodes.lua:242 nodes.lua:277 nodes.lua:314 nodes.lua:346
+#: nodes.lua:265 nodes.lua:307 nodes.lua:344 nodes.lua:382 nodes.lua:415
 msgid "Spreads to nearby dirt."
 msgstr ""
 
-#: nodes.lua:276 nodes.lua:345
+#: nodes.lua:343 nodes.lua:414
 msgid "Forest Grass"
 msgstr ""
 
-#: nodes.lua:313
+#: nodes.lua:381
 msgid "Forest Dirt"
 msgstr ""
 
-#: nodes.lua:379
+#: nodes.lua:449
 msgid "Snowy Grass"
 msgstr ""
 
-#: nodes.lua:404
+#: nodes.lua:475
 msgid "Snow"
 msgstr ""
