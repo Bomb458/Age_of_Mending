@@ -21,7 +21,7 @@ local function send_selection_message(player, pi)
     pi = pi or aom_wrench.check_player(player)
     aom_wrench.chat_send_player(player,
         -- TL: @1 is node name ("aom_stone:cobble")
-        minetest.colorize("#aaa", S("Wrench set to @1"),
+        minetest.colorize("#aaa", S("Wrench set to @1", pi.node.name),
         minetest.colorize("#9df", pi.node.name or "air"))
     )
 end
