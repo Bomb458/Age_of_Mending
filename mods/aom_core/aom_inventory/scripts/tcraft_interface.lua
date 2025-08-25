@@ -8,8 +8,15 @@ end
 
 -- hook into existing formspecs
 aom_inventory.register_formspec_process("crafting", "aom_inventory:main", function(flags)
-    local crafting_disabled = (minetest.get_modpath("aom_gamemodes")) and not aom_gamemodes.player_has_tag(flags.player, "crafting")
-    return ((crafting_disabled and "") or aom_inventory.tcraft_get_formspec(flags.player, flags.method))
+    local crafting_disabled = (
+        (minetest.get_modpath("aom_gamemodes")) and
+        not aom_gamemodes.player_has_tag(flags.player, "crafting")
+    )
+    if crafting_disabled then
+        return ""
+    else
+        return aom_inventory.tcraft_get_formspec(flags.player, flags.method)
+    end
 end)
 
 aom_inventory.tcraft = {}
@@ -156,7 +163,8 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
     table.insert(t, "scroll_container["..p(scrollcontx, 0.5)..";"..tostring(scrollcontwidth+recipe_spacing_x)..",11;tcraft_scroll;vertical;0.1]")
 
     -- styles aom_inv_itemslot_bg
-    table.insert(t, "style_type[item_image_button;bgimg=aom_inv_itemslot_bg.png^[multiply:#223^[opacity:170;bgimg_hovered=aom_inv_itemslot_bg.png^[multiply:#987]")
+    table.insert(t, "style_type[item_image_button;bgimg=aom_inv_itemslot_bg.png^[multiply:#223")
+    table.insert(t, "^[opacity:170;bgimg_hovered=aom_inv_itemslot_bg.png^[multiply:#987]")
 
     -- visual for item output
     table.insert(t, "style_type[label;font_size=*1;textcolor=#fff;font=bold]")
@@ -226,7 +234,7 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
         table.insert(t, "style_type[image_button;bgimg=aom_inv_tagbg.png;bgimg_hovered=aom_inv_tagbg_hover.png]")
         table.insert(t, "style_type[image_button;bgcolor=#fff;bgcolor_hovered=#fff;bgcolor_pressed=#fff]")
         local tab_pos_y = 0.3
-        for i, tex in ipairs(aom_inventory.tcraft.tabs_index) do
+        for k, tex in ipairs(aom_inventory.tcraft.tabs_index) do
             local tabname = tex[1]
             local is_selected = (pi.tab == tabname)
             local size = tostring((is_selected and 1) or 0.9)
