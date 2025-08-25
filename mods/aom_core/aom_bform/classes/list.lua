@@ -4,17 +4,20 @@ local elemname = "bform_list"
 ---@field inventory string
 ---@field listname string
 ---@field invsize table
----@field listspacing number
+---@field slotspacing number
+---@field slotsize number
 ---@field startindex number
 local class = setmetatable({}, {__index = aom_bform.prototype})
 class.type = elemname
 
 -- list[<inventory location>;<list name>;<X>,<Y>;<W>,<H>;<starting item index>]
 
+local F = core.formspec_escape
+
 ---@return table
 function class:render(fs, data, ...)
-    table.insert(fs, "style_type[list;spacing="..(self.listspacing or 0)..";size=0.9]")
-    table.insert(fs, "list["..self.inventory..";"..self.listname..";")
+    table.insert(fs, "style_type[list;spacing="..(self.slotspacing or 0)..";size="..(self.slotsize or 0.9)"]")
+    table.insert(fs, "list["..F(self.inventory)..";"..F(self.listname)..";")
     table.insert(fs, self.pos[1]..","..self.pos[2]..";")
     table.insert(fs, self.invsize[1]..","..self.invsize[2]..";")
     table.insert(fs, (self.startindex or 1) .. "]")
@@ -31,24 +34,25 @@ end
 ---@return bform_list
 ---@param inventory string
 ---@param listname string
----@param offset table
 ---@param invsize table
----@param listspacing number
+---@param slotspacing number
+---@param slotsize number
 ---@param startindex number
 ---@param id string
-function class.new(inventory, listname, offset, invsize, listspacing, startindex, id)
+function class.new(inventory, listname, invsize, slotspacing, slotsize, startindex, id)
     local ret = {
         id = id,
         inventory = inventory,
         listname = listname,
-        offset = offset or {0, 0},
+        offset = {0, 0},
         size = {
-            invsize[1] * (1 + listspacing),
-            invsize[2] * (1 + listspacing),
+            invsize[1] * (1 + slotspacing),
+            invsize[2] * (1 + slotspacing),
         },
         invsize = invsize,
         startindex = startindex,
-        listspacing = listspacing,
+        slotspacing = slotspacing,
+        slotsize = slotsize,
         --
         pos = {0, 0},
         children = {},

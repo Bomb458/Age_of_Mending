@@ -7,10 +7,12 @@ class.type = elemname
 
 -- label[<X>,<Y>;<label>]
 
+local F = core.formspec_escape
+
 ---@return table
 function class:render(fs, data, ...)
     table.insert(fs, table.concat({
-        "label[", self.pos[1], ",", self.pos[2], ";", self.text, "]"
+        "label[", self.pos[1], ",", self.pos[2], ";", F(self.text or ""), "]"
     }))
     return fs
 end
@@ -25,7 +27,7 @@ function class.new(size, text, offset, id)
     local ret = {
         id = id,
         size = size or {0, 0},
-        text = core.formspec_escape(text or ""),
+        text = text or "",
         offset = offset or {0, 0},
         --
         dir = {0,1},

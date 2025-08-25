@@ -13,12 +13,14 @@ class.type = elemname
 
 -- UNDER CONSTRUCTION
 
+local F = core.formspec_escape
+
 ---@return table
 function class:render(fs, data, ...)
 	table.insert(fs, table.concat({
 		"scrollbar[", self.pos[1], ",", self.pos[2], ";",
 		self.size[1], ",", self.size[2], ";",
-		self.orientation, ";", self.name, ";", 0, --TODO: add scroll memory
+		self.orientation, ";", F(self.name), ";", 0, --TODO: add scroll memory
 		"]"
 	}))
 	return fs

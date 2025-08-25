@@ -8,11 +8,13 @@ local class = setmetatable({}, {__index = aom_bform.prototype})
 
 -- `background9[<X>,<Y>;<W>,<H>;<texture name>;<auto_clip>;<middle>]`
 
+local F = core.formspec_escape
+
 ---@return table
 function class:render(fs, data, ...)
     table.insert(fs, "background9["..self.pos[1]..","..self.pos[2]..";")
     table.insert(fs, self.size[1]..","..self.size[2]..";")
-    table.insert(fs, self.texture..";"..tostring(self.auto_clip))
+    table.insert(fs, F(self.texture)..";"..tostring(self.auto_clip))
     if self.middle then
         table.insert(fs, ";"..self.middle)
     end
@@ -35,7 +37,7 @@ function class.new(size, texture, id, auto_clip, middle)
         id = id,
         size = size or {0, 0},
         offset = {0, 0},
-        texture = minetest.formspec_escape(texture or "blank.png"),
+        texture = texture or "blank.png",
         middle = middle and minetest.formspec_escape(middle) or nil,
         auto_clip = auto_clip or false,
         dir = {0,1},

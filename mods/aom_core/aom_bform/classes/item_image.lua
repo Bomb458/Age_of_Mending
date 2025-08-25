@@ -8,13 +8,15 @@ class.type = elemname
 
 -- `item_image[<X>,<Y>;<W>,<H>;<item name>]`
 
+local F = core.formspec_escape
+
 ---@return table
 function class:render(fs, data, ...)
     table.insert(fs, "item_image["..self.pos[1]..","..self.pos[2]..";")
     table.insert(fs, self.size[1]..","..self.size[2]..";")
-    table.insert(fs, self.itemstring)
+    table.insert(fs, F(self.itemstring))
     if self.middle then
-        table.insert(fs, ";"..self.middle)
+        table.insert(fs, ";"..F(self.middle))
     end
     table.insert(fs, "]")
     table.insert(fs, "container["..self.pos[1]..","..self.pos[2].."]")

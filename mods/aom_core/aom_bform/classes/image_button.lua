@@ -11,20 +11,22 @@ class.type = elemname
 
 -- image_button[<X>,<Y>;<W>,<H>;<texture name>;<name>;<label>;<noclip>;<drawborder>;<pressed texture name>]
 
+local F = core.formspec_escape
+
 ---@return table
 function class:render(fs, data, ...)
     table.insert(fs, "image_button["..self.pos[1]..","..self.pos[2]..";")
     table.insert(fs, self.size[1]..","..self.size[2]..";")
-    table.insert(fs, core.formspec_escape(self.texture) .. ";")
-    table.insert(fs, self.id..";"..core.formspec_escape(self.label))
+    table.insert(fs, F(self.texture) .. ";")
+    table.insert(fs, F(self.id)..";"..F(self.label))
     if self.noclip ~= nil then
-        table.insert(fs, ";"..tostring(self.noclip))
+        table.insert(fs, ";"..tostring(self.noclip and true))
     end
     if self.drawborder ~= nil then
-        table.insert(fs, ";"..tostring(self.drawborder))
+        table.insert(fs, ";"..tostring(self.drawborder and true))
     end
     if self.texture_pressed ~= nil then
-        table.insert(fs, ";"..tostring(self.texture_pressed))
+        table.insert(fs, ";"..F(self.texture_pressed))
     end
     table.insert(fs, "]")
     return fs

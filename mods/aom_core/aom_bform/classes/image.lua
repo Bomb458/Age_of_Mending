@@ -8,13 +8,15 @@ class.type = elemname
 
 -- image[<X>,<Y>;<W>,<H>;<texture name>;<middle>]
 
+local F = core.formspec_escape
+
 ---@return table
 function class:render(fs, data, ...)
     table.insert(fs, "image["..self.pos[1]..","..self.pos[2]..";")
     table.insert(fs, self.size[1]..","..self.size[2]..";")
-    table.insert(fs, self.texture)
+    table.insert(fs, F(self.texture))
     if self.middle then
-        table.insert(fs, ";"..self.middle)
+        table.insert(fs, ";"..F(self.middle))
     end
     table.insert(fs, "]")
     table.insert(fs, "container["..self.pos[1]..","..self.pos[2].."]")
@@ -33,8 +35,8 @@ function class.new(size, texture, id, middle)
         id = id,
         size = size or {0, 0},
         offset = {0, 0},
-        texture = minetest.formspec_escape(texture or "blank.png"),
-        middle = middle and minetest.formspec_escape(middle) or nil,
+        texture = texture or "blank.png",
+        middle = middle,
         dir = {0,1},
         --
         pos = {0, 0},

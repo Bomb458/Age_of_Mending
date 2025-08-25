@@ -9,12 +9,14 @@ class.type = elemname
 
 -- item_image_button[<X>,<Y>;<W>,<H>;<item name>;<name>;<label>]
 
+local F = core.formspec_escape
+
 ---@return table
 function class:render(fs, data, ...)
     table.insert(fs, "item_image_button["..self.pos[1]..","..self.pos[2]..";")
     table.insert(fs, self.size[1]..","..self.size[2]..";")
-    table.insert(fs, self.itemstring .. ";")
-    table.insert(fs, self.id..";"..self.label)
+    table.insert(fs, F(self.itemstring) .. ";")
+    table.insert(fs, F(self.id)..";"..F(self.label))
     table.insert(fs, "]")
     return fs
 end

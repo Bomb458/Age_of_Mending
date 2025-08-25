@@ -8,9 +8,11 @@ class.type = elemname
 
 -- listring[<inventory location>;<list name>]
 
+local F = core.formspec_escape
+
 ---@return table
 function class:render(fs, data, ...)
-    table.insert(fs, "listring["..self.inventory..";"..self.invlist.."]")
+    table.insert(fs, "listring["..F(self.inventory)..";"..F(self.invlist).."]")
     return fs
 end
 

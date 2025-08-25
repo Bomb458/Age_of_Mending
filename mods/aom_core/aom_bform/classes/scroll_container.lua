@@ -11,12 +11,14 @@ class.type = elemname
 
 -- UNDER CONSTRUCTION
 
+local F = core.formspec_escape
+
 ---@return table
 function class:render(fs, data, ...)
 	table.insert(fs, table.concat({
         "scroll_container[", self.pos[1], ",", self.pos[2], ";",
         self.size[1], ",", self.size[2], ";",
-        self.id ,  ";", self.orientation, ";",
+        F(self.id) ,  ";", self.orientation, ";",
         self.scroll_factor, ";", self.content_padding, "]",
 	}))
     return fs
