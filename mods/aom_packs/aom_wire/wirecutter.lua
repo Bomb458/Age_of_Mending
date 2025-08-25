@@ -22,6 +22,7 @@ function aom_wire.wirecutters.on_use(itemstack, player, pointed_thing)
     if node and (minetest.get_item_group(node.name, "wire_output") > 0) then
         local meta = minetest.get_meta(pointed_thing.under)
         meta:set_string("aom_wire_target", "")
+        meta:set_string("aom_wire_targetv2", "")
         minetest.sound_play("aom_fire_extinguish", {
             gain = 0.5,
             to_player = player:get_player_name(),
@@ -78,8 +79,8 @@ end
 function aom_wire.wirecutters.show_connections_particles(pos, player)
     if not minetest.is_player(player) then return end
     local outputs = aom_wire.get_outputs(pos)
-    for i, target in ipairs(outputs or {}) do
-        aom_wire.wirecutters.show_connections_particles_for_pos(pos, target, player)
+    for i, offset in ipairs(outputs or {}) do
+        aom_wire.wirecutters.show_connections_particles_for_pos(pos, vector.add(pos, offset), player)
     end
 end
 
