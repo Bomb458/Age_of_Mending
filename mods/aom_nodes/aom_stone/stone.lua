@@ -353,6 +353,23 @@ aom_stone.register_ores_for_node("aom_stone:sandstone")
 aom_stone.register_ores_for_node("aom_stone:granite")
 
 
+core.register_abm({
+    label = "aom_stone:stone_to_ignis",
+    nodenames = {"group:stone"},
+    neighbours = {"group:glow_rock"},
+    interval = 20,
+    chance = 800,
+    action = function(pos, node, active_object_count, active_object_count_wider)
+        local above = core.get_node(vector.offset(pos, 0, 1, 0))
+        if (core.get_item_group(above.name, "lava_source") > 0
+        or core.get_item_group(above.name, "glow_rock") > 0) then
+            local name = node.name .. "_ignis_ore"
+            if not core.registered_nodes[name] then return end
+            node.name = name
+            core.set_node(pos, node)
+        end
+    end
+})
 
 
 minetest.register_node("aom_stone:bedrock", {
