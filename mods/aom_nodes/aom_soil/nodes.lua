@@ -223,7 +223,6 @@ minetest.register_node("aom_soil:mud", {
     end,
     on_timer = function(pos, elapsed)
         -- do return end
-        core.log(tostring(elapsed))
         local above = core.get_node(vector.offset(pos, 0, 1, 0))
         if core.get_item_group(above.name, "solid") > 0 then
             local node = core.get_node(pos)
