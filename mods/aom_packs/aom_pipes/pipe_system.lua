@@ -35,9 +35,11 @@ function aom_pipes.get_meta_vector(pos)
 end
 
 function aom_pipes.start_timer(pos)
+    if core.get_item_group(core.get_node(pos).name, "pipe") <= 0 then return end
     local nt = minetest.get_node_timer(pos)
     if not nt:is_started() then
         nt:start(1.0)
+        return true
     end
 end
 

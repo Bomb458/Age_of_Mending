@@ -104,13 +104,6 @@ minetest.register_node('aom_pipes:pipe', {
         if not to_pos then return true end
         to_pos = vector.add(pos, to_pos)
         local ret = aom_pipes.move_item_to(pos, to_pos, aom_pipes.item_move_count)
-        if ret then
-            local behind_pos = vector.add(pos, metavec)
-            local nt = minetest.get_node_timer(behind_pos)
-            if not nt:is_started() then
-                nt:start(1)
-            end
-        end
         return ret
     end,
     on_construct = function(pos)
