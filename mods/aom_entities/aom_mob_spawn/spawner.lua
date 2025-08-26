@@ -215,7 +215,7 @@ end
 minetest.register_abm({
     label = "aom_mob_spawn:main_spawner",
     nodenames = {"air"},
-    neighbours = {"group:full_solid"},
+    neighbors = {"group:full_solid"},
     interval = 10,
     chance = 8000,
     action = function(pos, node, active_object_count, active_object_count_wider)

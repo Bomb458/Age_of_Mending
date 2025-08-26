@@ -356,7 +356,7 @@ aom_stone.register_ores_for_node("aom_stone:granite")
 core.register_abm({
     label = "aom_stone:stone_to_ignis",
     nodenames = {"group:stone"},
-    neighbours = {"group:glow_rock"},
+    neighbors = {"group:glow_rock"},
     interval = 20,
     chance = 800,
     action = function(pos, node, active_object_count, active_object_count_wider)

@@ -1,7 +1,7 @@
 
 
 -- This is intended to form a node update system, where if a node is updated,
--- it notifies its neighbours in case they need to do something in response.
+-- it notifies its neighbors in case they need to do something in response.
 
 aom_node_update = {}
 

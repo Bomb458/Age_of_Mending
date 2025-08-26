@@ -108,7 +108,7 @@ minetest.register_node('aom_fire:fire', {
 -- spread fire
 minetest.register_abm({
   nodenames = {"group:spreads_fire"},
-  neighbours = {"group:flammable"},
+  neighbors = {"group:flammable"},
   interval = 20.0,
   chance = 20,
   action = aom_fire.spread,
