@@ -7,6 +7,7 @@ aom_settings.registered_settings_array = {}
 aom_settings.registered_settings_by_category = {}
 aom_settings.player_meta = {}
 aom_settings.server_settings = {}
+aom_settings._is_sorted = false
 
 do -- get settings persistently
 local past_settings = aom_settings.mod_storage:get_string("server_settings")
@@ -142,6 +143,9 @@ function aom_settings.register_setting(name, default, desc, menuname)
     if already_registered then return end
     aom_settings.registered_settings[name] = def
     table.insert(aom_settings.registered_settings_array, aom_settings.registered_settings[name])
+    if aom_settings._is_sorted then
+        aom_settings.sort_by_category(def)
+    end
 end
 
 aom_settings.registered_on_change_setting = {}
@@ -166,16 +170,22 @@ function aom_settings.on_change_setting(player, settingname, new_value, old_valu
     end
 end
 
-function aom_settings.sort_by_category()
+function aom_settings.sort_by_category(def)
+    local cat = aom_settings.registered_settings_by_category
+    local catname = string.split(def.name, "_")[1] --(ΦωΦ)
+    local menuname = def.menuname
+    if not cat[menuname] then cat[menuname] = {} end
+    if not cat[menuname][catname] then cat[menuname][catname] = {} end
+    table.insert(cat[menuname][catname], def)
+end
+
+function aom_settings.sort_all_by_category()
     local cat = aom_settings.registered_settings_by_category
     for i, def in ipairs(aom_settings.registered_settings_array) do
-        local catname = string.split(def.name, "_")[1] --(ΦωΦ)
-        local menuname = def.menuname
-        if not cat[menuname] then cat[menuname] = {} end
-        if not cat[menuname][catname] then cat[menuname][catname] = {} end
-        table.insert(cat[menuname][catname], def)
+        aom_settings.sort_by_category(def)
     end
+    aom_settings._is_sorted = true
 end
-minetest.register_on_mods_loaded(aom_settings.sort_by_category)
+minetest.register_on_mods_loaded(aom_settings.sort_all_by_category)
 
 
