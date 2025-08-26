@@ -9,7 +9,8 @@ local S = minetest.get_translator(mod_name)
 minetest.register_node('aom_underworld:lava_rock_mythril', {
     description = S("Mythril Ore"),
     _tt_color = 3,
-    groups = { full_solid = 1, nature = 1, item_lava_rock_mythril = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 4, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, nature = 1, underworld = 1,
+        oddly_breakable_by_hand = 4, magicky = 4, solid = 1, suffocates = 2 },
     tiles = {"aom_obsidian.png^aom_underworld_mythril_ore.png"},
     sounds = aom_sounds.default_stone(),
     -- light_source = aom_underworld.lava_rock_light,
@@ -33,7 +34,8 @@ minetest.register_craftitem("aom_underworld:mythril", {
 minetest.register_node('aom_underworld:lava_rock_cortite', {
     description = S("Cortite Ore"),
     _tt_color = 3,
-    groups = { full_solid = 1, nature = 1, item_lava_rock_cortite = 1, underworld = 1, oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
+    groups = { full_solid = 1, nature = 1, underworld = 1,
+        oddly_breakable_by_hand = 3, magicky = 1, solid = 1, suffocates = 2 },
     tiles = {"aom_underworld_lava_rock.png^aom_underworld_cortite_ore.png"},
     sounds = aom_sounds.default_stone(),
     light_source = aom_underworld.lava_rock_light,

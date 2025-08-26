@@ -37,6 +37,10 @@ minetest.register_tool("aom_tools:stone_pickaxe", {
                 times = { 0.225 },
                 uses = ((not enable_durability) and 0) or 128,
             },
+            magicky = {
+                max_drop_level = 1,
+                times = { 10 },
+            },
         },
         damage_groups = {
             pierce=2,
@@ -101,6 +105,11 @@ minetest.register_tool("aom_tools:iron_pickaxe", {
             crumbly = {
                 max_drop_level = 3,
                 times = { 0.2 },
+                uses = ((not enable_durability) and 0) or 600,
+            },
+            magicky = {
+                max_drop_level = 1,
+                times = { 10 },
                 uses = ((not enable_durability) and 0) or 600,
             },
         },
@@ -168,6 +177,11 @@ minetest.register_tool("aom_tools:bronze_pickaxe", {
             crumbly = {
                 max_drop_level = 3,
                 times = { 0.2 },
+                uses = ((not enable_durability) and 0) or 400,
+            },
+            magicky = {
+                max_drop_level = 1,
+                times = { 10 },
                 uses = ((not enable_durability) and 0) or 400,
             },
         },
