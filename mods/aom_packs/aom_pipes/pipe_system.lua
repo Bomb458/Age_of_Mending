@@ -169,8 +169,8 @@ function aom_pipes.move_item_to(from_pos, to_pos, amount, options)
             aom_pipes.start_timer(to_pos)
         end)
     else
-        -- can't put anything here so give up
-        return false
+        -- can't put anything here
+        return true
     end
 
     return true
