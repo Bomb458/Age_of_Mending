@@ -264,7 +264,7 @@ function aom_statusfx.remove_all_statuseffects(player)
             status_data.stack[i].time = 0
         end
     end
-    aom_statusfx.tick_player(player, 0.1)
+    -- aom_statusfx.tick_player(player, 0.1)
 end
 
 

@@ -20,6 +20,10 @@ local function reg_regen(interval, hud_image)
             meta.until_next_effect = meta.until_next_effect - dtime
             if meta.until_next_effect <= 0 then
                 meta.until_next_effect = meta.until_next_effect + interval
+                if core.is_player(object) -- don't heal if dead
+                and (object:get_meta():get_string("dead") == "true") then
+                    return false
+                end
                 object:set_hp(object:get_hp() + 1, "regeneration")
             end
             return false -- true to remove

@@ -1,13 +1,22 @@
-local mod_name = minetest.get_current_modname()
-local mod_path = minetest.get_modpath(mod_name)
+local mod_name = core.get_current_modname()
+local mod_path = core.get_modpath(mod_name)
 
 player_init = {}
 
 dofile(mod_path .. DIR_DELIM .. "inventory.lua")
 
-minetest.register_on_dieplayer(function(player, reason)
+core.register_on_dieplayer(function(player, reason)
     player:get_meta():set_string("dead", "true")
 end)
-minetest.register_on_respawnplayer(function(player)
+core.register_on_respawnplayer(function(player)
     player:get_meta():set_string("dead", "")
+end)
+
+core.register_globalstep(function(dtime)
+    for i, player in ipairs(core.get_connected_players()) do
+        local meta = player:get_meta()
+        if player:get_hp() > 0 then
+            meta:set_string("dead", "")
+        end
+    end
 end)
