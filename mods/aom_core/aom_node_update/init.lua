@@ -1,6 +1,7 @@
 
 
--- this is intended to form a node update system, where if a node is updated by being dug, it notifies its neighbours in case they need to do something in response.
+-- This is intended to form a node update system, where if a node is updated,
+-- it notifies its neighbours in case they need to do something in response.
 
 aom_node_update = {}
 
@@ -13,15 +14,15 @@ local call_limit = 500 -- per step
 
 local function reset_calls(dtime)
     -- if calls ~= 0 then
-    --   minetest.log(calls)
+    --   core.log(calls)
     -- end
     if calls > call_limit then
-        minetest.log("WARNING! TOO MANY NODE UPDATES ARE HAPPENING.")
+        core.log("WARNING! TOO MANY NODE UPDATES ARE HAPPENING.")
     end
     calls = 0
 end
 
-minetest.register_globalstep(reset_calls)
+core.register_globalstep(reset_calls)
 
 function aom_node_update.register_on_node_update(func)
     aom_node_update.update_functions[#aom_node_update.update_functions+1] = func
@@ -57,27 +58,29 @@ function aom_node_update.update_node_propagate(pos, cause, user, count, delay, p
     if count <= 0 then return end
 
     if not last_pos then
-        aom_node_update.update_node(pos, cause, user, count-1, delay, payload, pos)
+        local ret = aom_node_update.update_node(pos, cause, user, count-1, delay, payload, pos)
+        if not payload then payload = ret end
     end
     if delay == 0 then
         propagate(pos, cause, user, count, delay, payload, last_pos)
     else
-        minetest.after(delay, propagate, pos, cause, user, count, delay, payload, last_pos)
+        core.after(delay, propagate, pos, cause, user, count, delay, payload, last_pos)
     end
 end
 
 function aom_node_update.update_node(pos, cause, user, count, delay, payload, last_pos)
     if count <= 0 then return false end
 
-    local ndef = minetest.registered_nodes[(minetest.get_node(pos).name)]
+    local ndef = core.registered_nodes[(core.get_node(pos).name)]
 
     if ndef then
         local updated = false
         if ndef._on_node_update then
             calls = calls + (cause == "liquid" and 0.01 or 1)
             -- allow the payload to propogate
-            payload = ndef._on_node_update(pos, cause, user, count-1, payload, last_pos)
-            if payload ~= false and payload ~= nil then
+            local ret = ndef._on_node_update(pos, cause, user, count-1, payload, last_pos)
+            if ret ~= false and ret ~= nil then
+                if type(ret) == "table" then payload = ret end
                 updated = true
             end
         end
@@ -90,48 +93,57 @@ function aom_node_update.update_node(pos, cause, user, count, delay, payload, la
 
         if updated then
             aom_node_update.update_node_propagate(pos, cause, user, count, delay, payload, last_pos)
-            return true
+            return payload or true
         end
     end
 end
 
+function aom_node_update.trigger_dig(pos, digger)
+    aom_node_update.update_node_propagate(pos, "dig", digger, 15)
+end
+function aom_node_update.trigger_place(pos, placer)
+    aom_node_update.update_node_propagate(pos, "place", placer, 15)
+end
+function aom_node_update.trigger_punch(pos, puncher)
+    aom_node_update.update_node(pos, "punch", puncher, 15)
+end
 
 
-minetest.register_on_dignode(
+core.register_on_dignode(
     function(pos, oldnode, digger)
-        aom_node_update.update_node_propagate(pos, "dig", digger, 15)
+        aom_node_update.trigger_dig(pos, digger)
     end
 )
-minetest.register_on_placenode(
-    function(pos, oldnode, digger)
-        aom_node_update.update_node_propagate(pos, "place", digger, 15)
+core.register_on_placenode(
+    function(pos, oldnode, placer)
+        aom_node_update.trigger_place(pos, placer)
     end
 )
-minetest.register_on_punchnode(
+core.register_on_punchnode(
     function(pos, node, puncher, pointed_thing)
-        aom_node_update.update_node(pos, "punch", puncher, 15)
+        aom_node_update.trigger_punch(pos, puncher)
     end
 )
 
-minetest.register_on_liquid_transformed(function(pos_list, node_list)
+core.register_on_liquid_transformed(function(pos_list, node_list)
     -- local time = os.clock()
     for i, pos in ipairs(pos_list) do repeat
-        local prev_ndef = minetest.registered_nodes[node_list[i].name]
+        local prev_ndef = core.registered_nodes[node_list[i].name]
         if prev_ndef and prev_ndef._liquid_type then
             break end
-        local node = minetest.get_node(pos)
-        local def = minetest.registered_nodes[node.name]
+        local node = core.get_node(pos)
+        local def = core.registered_nodes[node.name]
         if not def then break end
 
         if def._liquid_type ~= nil then
             aom_node_update.update_node_propagate(pos, "liquid", nil, 2, 0, nil, nil)
         end
     until true end
-    -- minetest.log(dump((os.clock() - time) * 100))
+    -- core.log(dump((os.clock() - time) * 100))
 end)
 
-local core_set_node = minetest.set_node
-minetest.set_node = function(pos, node, update)
+local core_set_node = core.set_node
+core.set_node = function(pos, node, update)
     core_set_node(pos, node)
     if not update then return end
     aom_node_update.update_node_propagate(pos, "place", nil, 15)
