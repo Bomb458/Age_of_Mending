@@ -93,7 +93,7 @@ local function test_tcaps(icaps, node)
         -- if icaps and icaps[group] then def = icaps[group] end
         local gval = core.get_item_group(node.name, group)
         if gval > 0 then
-            if not get_setting(player, "gameplay_use_max_drop_level", false) then
+            if not get_setting(nil, "gameplay_use_max_drop_level", false) then
                 return #(def.times or {}) >= gval
             end
             can_drop = false
