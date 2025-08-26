@@ -260,11 +260,8 @@ end
 function aom_statusfx.remove_all_statuseffects(player)
     check_player_status_effect(player)
     for status_name, status_data in pairs(pl[player]) do
-        for i, v in ipairs(status_data.stack) do
-            status_data.stack[i].time = 0
-        end
+        aom_statusfx.remove_status(player, status_name, true)
     end
-    -- aom_statusfx.tick_player(player, 0.1)
 end
 
 
