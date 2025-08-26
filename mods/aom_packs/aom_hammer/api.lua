@@ -23,6 +23,7 @@ function aom_hammer.get_paint_node_from_pointed(itemstack, player, pointed_thing
     pl[player].param2 = node.param2
 end
 
+---@diagnostic disable-next-line: duplicate-set-field
 function aom_hammer.find_item_index_in_inv(player, stack_name)
     local inv = player:get_inventory()
     for i = 1, inv:get_size("main") do
@@ -125,7 +126,7 @@ function aom_hammer.paint_node(itemstack, player, pointed_thing)
     if not can_paint then return end
     local inv = player:get_inventory()
     if (is_creative) or use_item_index_in_inventory(inv, stack_index) then
-        local stacks = minetest.get_node_drops(node, itemstack)
+        local stacks = minetest.get_node_drops(node, itemstack:get_name())
         for i, stack in pairs(stacks) do
             stack = inv:add_item("main", stack)
             if stack:get_count() > 0 then
