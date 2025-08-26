@@ -3,6 +3,39 @@ local S = core.get_translator(core.get_current_modname())
 aom_util.itemdrop = {}
 aom_util.itemdrop_nodes = {}
 
+local has_aom_settings
+
+-- avoid optional_depends:
+core.register_on_mods_loaded(function()
+    has_aom_settings = (core.get_modpath("aom_settings") ~= nil)
+    if has_aom_settings then
+        local is_aom = (core.get_modpath("age_of_mending") ~= nil)
+        aom_settings.register_setting(
+            "gameplay_force_node_drop", is_aom and true, -- only use default drop if AoM
+            -- TL: setting description
+            S("Force nodes to drop items in world"), "server"
+        )
+        aom_settings.register_setting(
+            "gameplay_use_max_drop_level", is_aom and true,
+            -- TL: setting description
+            S("No drops when using wrong tool"), "server"
+        )
+        aom_settings.register_setting(
+            "gameplay_node_drop", false,
+            -- TL: setting description
+            S("Prefer nodes drop items in world")
+        )
+    end
+end)
+
+local function get_setting(player, settingname, default)
+    if has_aom_settings then
+        return aom_settings.get_setting(player, settingname, default)
+    else
+        return default
+    end
+end
+
 function aom_util.register_tool_cap(name, param)
     aom_util.itemdrop[name] = table.copy(param)
     return param
@@ -26,7 +59,7 @@ end
 
 function aom_util.drop_items(pos, items)
     for _, item in ipairs(items) do
-        local obj = minetest.add_item(pos, item)
+        local obj = core.add_item(pos, item)
         if obj then
             obj:set_velocity(vector.new(
                 (math.random()*2-1),
@@ -37,7 +70,7 @@ function aom_util.drop_items(pos, items)
     end
 end
 
-minetest.register_tool("aom_util:dig_anything", {
+core.register_tool("aom_util:dig_anything", {
     description = "",
     inventory_image = "white.png",
     tool_capabilities = aom_util.register_tool_cap("aom_util:dig_anything", {
@@ -55,11 +88,14 @@ minetest.register_tool("aom_util:dig_anything", {
 })
 
 local function test_tcaps(icaps, node)
-    local can_drop = true
+    local can_drop = false
     for group, def in pairs(icaps.groupcaps) do
-        if icaps and icaps[group] then def = icaps[group] end
-        local gval = minetest.get_item_group(node.name, group)
+        -- if icaps and icaps[group] then def = icaps[group] end
+        local gval = core.get_item_group(node.name, group)
         if gval > 0 then
+            if not get_setting(player, "gameplay_use_max_drop_level", false) then
+                return #(def.times or {}) >= gval
+            end
             can_drop = false
             if ((not def.max_drop_level)
             or (def.max_drop_level and def.max_drop_level >= gval)) then
@@ -71,17 +107,11 @@ local function test_tcaps(icaps, node)
     return can_drop
 end
 
-function minetest.handle_node_drops(pos, drops, digger)
-    local node = minetest.get_node(pos)
-    -- local node_def = minetest.registered_nodes[node.name]
-
-    if digger and digger.get_player_name and digger:get_player_name() == "" then
-        digger = nil
-    end
-
+function core.handle_node_drops(pos, drops, digger)
+    local node = core.get_node(pos)
     local tool
     local tname
-    if digger then
+    if digger and core.is_player(digger) then
         tool = digger:get_wielded_item()
         tname = tool:get_name()
     else
@@ -89,62 +119,62 @@ function minetest.handle_node_drops(pos, drops, digger)
         tool = ItemStack(tname)
     end
 
-    local icaps = aom_util.get_tool_caps(tname)
-    if not icaps then
-        tname = "__hand"
-        -- minetest.log("no tool caps for "..tname)
-    end
+    local tool_caps = aom_util.get_tool_caps(tname)
 
-    local can_drop = true
+    local can_drop = false
     local hand_caps = aom_util.get_tool_caps("__hand")
 
-    local icap_drop = nil
+    local cap_drops = nil
 
-    if icaps then
-        can_drop = test_tcaps(icaps, node)
-        -- minetest.log("got icaps")
+    if tool_caps then
+        can_drop = test_tcaps(tool_caps, node)
     end
     if not can_drop and hand_caps then
         can_drop = test_tcaps(hand_caps, node)
-        icap_drop = (icaps and icaps._on_get_drops and icaps._on_get_drops(tool, node, drops)) or nil
-        -- minetest.log("can't drop")
+        cap_drops = (tool_caps and tool_caps._on_get_drops and tool_caps._on_get_drops(tool, node, drops, digger)) or nil
     end
 
-    if (not can_drop) and (icap_drop == nil) then
+    if (not can_drop) and (not cap_drops) then
         drops = {}
-    elseif icap_drop ~= nil then
-        drops = icap_drop
+        -- core.log("NO DROPS")
+    elseif can_drop and cap_drops ~= nil then
+        drops = cap_drops
+        -- core.log("ICAP DROPS")
+    else
+        -- core.log("DEFAULT DROPS")
     end
 
     local inv = digger and digger:get_inventory()
     if not inv then
         aom_util.drop_items(pos, drops)
-        -- minetest.log("no inventory, dropping on ground")
+        -- core.log("no inventory, dropping on ground")
         return
     end
 
     -- drop if set by server or by player
     local drop_enabled
-    if minetest.get_modpath("aom_settings") then
-        drop_enabled = aom_settings.get_setting(digger, "gameplay_force_node_drop", true)
+    if has_aom_settings then
+        drop_enabled = (
+            aom_settings.get_setting(digger, "gameplay_force_node_drop", true) or
+            aom_settings.get_setting(digger, "gameplay_node_drop", true))
     else
-        drop_enabled = minetest.settings:get_bool("aom_node_drops", false)
+        drop_enabled = core.settings:get_bool("aom_node_drops", false)
     end
 
     if drop_enabled then
         aom_util.drop_items(pos, drops)
-        -- minetest.log("can drop")
+        -- core.log("can drop")
     elseif inv then
-        local idef = minetest.registered_nodes[node.name]
-        local on_pickup = idef and idef.on_pickup or minetest.item_pickup
+        local idef = core.registered_nodes[node.name]
+        local on_pickup = idef and idef.on_pickup or core.item_pickup
         for _, item in ipairs(drops) do
             drops[_] = on_pickup(ItemStack(item), digger, nil, nil)
         end
         aom_util.drop_items(pos, drops)
-        -- minetest.log("given to player")
+        -- core.log("given to player")
     else
         aom_util.drop_items(pos, drops)
-        -- minetest.log("gave up and dropped")
+        -- core.log("gave up and dropped")
     end
 end
 
@@ -169,16 +199,6 @@ function aom_util.get_drops_from_drop_table(drop_table)
     return item_result
 end
 
-minetest.register_on_mods_loaded(function()
-    if minetest.get_modpath("aom_settings") then
-        aom_settings.register_setting(
-            "gameplay_force_node_drop",
-            minetest.get_modpath("age_of_mending") ~= nil, -- only use default drop if AoM
-            S("Nodes will drop items in world instead of inventory"), "server"
-        )
-    end
-end)
-
 --[[
     Get a result from a list of items with proportional chances. Example:
 
@@ -188,7 +208,7 @@ end)
         {item = "my_mod:my_other_other_item", chance = 3},
     }
     local stack = ItemStack(aom_util.get_droptable_item(itemlist))
-    minetest.log(dump(aom_util.get_droptable_item(itemlist)))
+    core.log(dump(aom_util.get_droptable_item(itemlist)))
 ]]
 function aom_util.get_droptable_item(def, randfunc)
     randfunc = randfunc or math.random

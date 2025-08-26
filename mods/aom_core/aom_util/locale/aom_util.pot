@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2025-08-24 17:32+1000\n"
+"POT-Creation-Date: 2025-08-26 19:15+1000\n"
 "PO-Revision-Date: 2025-08-22 22:12+1000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -50,8 +50,19 @@ msgstr ""
 msgid "Shows an item as an inventory item"
 msgstr ""
 
-#: scripts/itemdrop.lua:177
-msgid "Nodes will drop items in world instead of inventory"
+#. TL: setting description
+#: scripts/itemdrop.lua:16
+msgid "Force nodes to drop items in world"
+msgstr ""
+
+#. TL: setting description
+#: scripts/itemdrop.lua:21
+msgid "No drops when using wrong tool"
+msgstr ""
+
+#. TL: setting description
+#: scripts/itemdrop.lua:26
+msgid "Prefer nodes drop items in world"
 msgstr ""
 
 #. TL: @1 is the description of a node ("Stone Bricks")
