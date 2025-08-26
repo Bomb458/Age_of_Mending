@@ -292,7 +292,7 @@ function aom_bform.prototype.apply_offsets(self)
     end
 
     if last_spacer_child then
-        minetest.log(last_spacer_child.label or "none")
+        -- minetest.log(last_spacer_child.label or "none")
     end
     local space = {
         ((flowsize[1] - last_space[1]) / math.max(1, count-1)) * dir[1],
