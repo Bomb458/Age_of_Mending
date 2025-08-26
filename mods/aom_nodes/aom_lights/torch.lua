@@ -41,7 +41,7 @@ minetest.register_node("aom_lights:torch", {
         end
         local newstack, retpos = aom_util.rotate_and_place_against(
             tmpstack, placer, pointed_thing,
-            {can_place = aom_lights.can_place})
+            {can_place = aom_lights.can_place, no_rightclick = true})
         -- then set the stack back to the original node
         if newstack then
             newstack:set_name(itemstack:get_name())

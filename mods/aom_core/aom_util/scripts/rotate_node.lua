@@ -47,9 +47,11 @@ end
 
 function aom_util.rotate_and_place_against(itemstack, placer, pointed_thing, flags)
     if not placer then return itemstack end
-    local ret = aom_util.try_rightclick(itemstack, placer, nil, true)
-    if ret then
-        return ret, nil
+    if not (flags and flags.no_rightclick) then
+        local ret = aom_util.try_rightclick(itemstack, placer, pointed_thing, false)
+        if ret then
+            return ret, nil
+        end
     end
     -- make sure you don't index nil
     if flags == nil then flags = {} end
