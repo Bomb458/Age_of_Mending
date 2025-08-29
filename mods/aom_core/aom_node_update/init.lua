@@ -1,31 +1,43 @@
 
+-- Example use:
+--[[
 
+    core.register_node("my_mod:node_name", {
+        _on_node_update = function(pos, cause, user, counts, payload, last_pos)
+            return true or {} or false or nil
+        end,
+    })
+]]
 -- This is intended to form a node update system, where if a node is updated,
 -- it notifies its neighbors in case they need to do something in response.
-
 aom_node_update = {}
 
-
-aom_node_update.update_functions = {}
-
+aom_node_update.registered_on_node_updates = {}
 
 local calls = 0
 local call_limit = 500 -- per step
 
 local function reset_calls(dtime)
-    -- if calls ~= 0 then
-    --   core.log(calls)
-    -- end
     if calls > call_limit then
-        core.log("WARNING! TOO MANY NODE UPDATES ARE HAPPENING.")
+        core.log("warning", "[node_update] too many node updates are ocurring!")
     end
     calls = 0
 end
 
 core.register_globalstep(reset_calls)
 
+--[[
+    Same signature of nodedef._on_node_update
+
+    aom_node_update.register_on_node_update(
+        function(pos, cause, user, counts, payload, last_pos)
+            return true or {} or false or nil
+        end
+    )
+]]
+---@param func function
 function aom_node_update.register_on_node_update(func)
-    aom_node_update.update_functions[#aom_node_update.update_functions+1] = func
+    table.insert(aom_node_update.registered_on_node_updates, func)
 end
 
 local adjacent = {
@@ -48,82 +60,93 @@ local function propagate(pos, cause, user, count, delay, payload, last_pos)
     end
 end
 
+-- updates this node and also propagate it to adjacent ones
+-- if `last_pos` included, it will not update the last_pos node
+---@param pos table
+---@param cause string
+---@param user table | nil (or userdata)
+---@param count number
+---@param delay number | nil
+---@param payload table | nil
+---@param last_pos table | nil
+---@return nil
 function aom_node_update.update_node_propagate(pos, cause, user, count, delay, payload, last_pos)
     if not delay then delay = 0.1 end
     -- only allow a certain limit on total updates per server step
     if calls > call_limit then
         return false end
-
-    -- only allow 15 recursions per update
+    -- only allow some number of recursions per update
     if count <= 0 then return end
-
-    if not last_pos then
+    -- update this node only if it's not already processed
+    if (not last_pos) or not pos:equals(last_pos) then
         local ret = aom_node_update.update_node(pos, cause, user, count-1, delay, payload, pos)
-        if not payload then payload = ret end
+        if (not payload) and type(ret) == "table" then payload = ret end
     end
     if delay == 0 then
+        -- #RECURSION
         propagate(pos, cause, user, count, delay, payload, last_pos)
     else
         core.after(delay, propagate, pos, cause, user, count, delay, payload, last_pos)
     end
 end
 
+-- Updates a single node, and depending on its return value, propagates it to adjacent nodes.
+-- If included, does not update `last_pos`.
+---@param pos table
+---@param cause string
+---@param user table | nil (or userdata)
+---@param count number
+---@param delay number | nil
+---@param payload table | nil
+---@param last_pos table | nil
+---@return table | boolean
 function aom_node_update.update_node(pos, cause, user, count, delay, payload, last_pos)
     if count <= 0 then return false end
-
-    local ndef = core.registered_nodes[(core.get_node(pos).name)]
-
+    local node = core.get_node(pos)
+    -- don't trigger on `ignore` or un-generated nodes
+    if not node then return false end
+    local ndef = core.registered_nodes[node.name]
+    -- don't trigger on unknown nodes either
     if ndef then
         local updated = false
         if ndef._on_node_update then
             calls = calls + (cause == "liquid" and 0.01 or 1)
             -- allow the payload to propogate
             local ret = ndef._on_node_update(pos, cause, user, count-1, payload, last_pos)
-            if ret ~= false and ret ~= nil then
+            if ret then
                 if type(ret) == "table" then payload = ret end
                 updated = true
             end
         end
         -- go through the registered update funcs and if any of them return true, propogate the update
-        for _, node_func in ipairs(aom_node_update.update_functions) do
+        for _, node_func in ipairs(aom_node_update.registered_on_node_updates) do
             if node_func(pos, cause, user, count, delay, payload, last_pos) then
                 updated = true
             end
         end
-
+        -- if the node updated and signalled so, it will continue propagating the update
         if updated then
             aom_node_update.update_node_propagate(pos, cause, user, count, delay, payload, last_pos)
-            return payload or true
+            return payload or false
         end
     end
+    return false
 end
 
-function aom_node_update.trigger_dig(pos, digger)
-    aom_node_update.update_node_propagate(pos, "dig", digger, 15)
-end
-function aom_node_update.trigger_place(pos, placer)
-    aom_node_update.update_node_propagate(pos, "place", placer, 15)
-end
-function aom_node_update.trigger_punch(pos, puncher)
-    aom_node_update.update_node(pos, "punch", puncher, 15)
+-- triggers a node update, such as "place" or "dig"
+---@param pos table
+---@param user table
+---@param cause string
+function aom_node_update.trigger_update(pos, user, cause)
+    aom_node_update.update_node_propagate(pos, cause, user, 15)
 end
 
-
-core.register_on_dignode(
-    function(pos, oldnode, digger)
-        aom_node_update.trigger_dig(pos, digger)
-    end
-)
-core.register_on_placenode(
-    function(pos, oldnode, placer)
-        aom_node_update.trigger_place(pos, placer)
-    end
-)
-core.register_on_punchnode(
-    function(pos, node, puncher, pointed_thing)
-        aom_node_update.trigger_punch(pos, puncher)
-    end
-)
+core.register_on_dignode(function(pos, oldnode, digger)
+    aom_node_update.trigger_update(pos, digger, "dig") end)
+core.register_on_placenode(function(pos, oldnode, placer)
+    aom_node_update.trigger_update(pos, placer, "place") end)
+core.register_on_punchnode(function(pos, node, puncher, pointed_thing)
+    aom_node_update.trigger_update(pos, puncher, "place") end)
 
 core.register_on_liquid_transformed(function(pos_list, node_list)
     -- local time = os.clock()
@@ -143,6 +166,9 @@ core.register_on_liquid_transformed(function(pos_list, node_list)
 end)
 
 local core_set_node = core.set_node
+---@param pos table
+---@param node table
+---@param update boolean | nil
 core.set_node = function(pos, node, update)
     core_set_node(pos, node)
     if not update then return end
