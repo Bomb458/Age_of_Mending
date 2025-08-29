@@ -97,7 +97,7 @@ function aom_gates.gate_controller.activate(pos, node, clicker)
     if minetest.get_item_group(above.name, "aom_gates_open") > 0 then
         local controller_pos_above = aom_gates.get_controller_above(pos)
         if controller_pos_above then
-            aom_node_update.update_node(
+            node_updates.update_node(
                 controller_pos_above, "use_gate_controller",
                 clicker, 20, 0.0, {start=controller_pos_above}, controller_pos_above
             )
@@ -106,7 +106,7 @@ function aom_gates.gate_controller.activate(pos, node, clicker)
             -- minetest.log("nothing found above")
         end
     end
-    aom_node_update.update_node(pos, "use_gate_controller", clicker, 40, 0.0, {start=pos}, pos)
+    node_updates.update_node(pos, "use_gate_controller", clicker, 40, 0.0, {start=pos}, pos)
 end
 
 
@@ -125,7 +125,7 @@ function aom_gates.gate_controller._on_node_update(pos, cause, user, count, payl
     if not payload then return end
     -- prevent loops / overloads
     if aom_gates.get_vector_axis_overlap(payload.start, pos) < 2 then return end
-    -- aom_node_update.update_node_propagate(pos, "use_gate", user, 30, 0.0, {}, pos)
+    -- node_updates.update_node_propagate(pos, "use_gate", user, 30, 0.0, {}, pos)
 
     local dir = aom_gates.get_dir_of_gates(pos)
     if dir then

@@ -90,8 +90,8 @@ minetest.register_node("aom_wood:scaffolding", {
     -- on_punch = function (pos, node, puncher, pointed_thing)
     --     local ctrl = (minetest.is_player(puncher) and puncher:get_player_control()) or {}
     --     if ctrl.sneak then
-    --         if aom_node_update then
-    --             aom_node_update.update_node_propagate(pos, "scaffold_collapse", puncher, 30)
+    --         if node_updates then
+    --             node_updates.update_node_propagate(pos, "scaffold_collapse", puncher, 30)
     --         end
     --     end
     -- end,

@@ -40,7 +40,7 @@ local function test_for_break_me(pos, cause, user, count, payload)
     local wieldstack = user:get_wielded_item()
     local wieldname = wieldstack:get_name()
     if minetest.get_item_group(wieldname, "treefeller") > 0 then
-      aom_node_update.update_node_propagate(pos, "treefeller", user, 30, 0.2, {
+      node_updates.update_node_propagate(pos, "treefeller", user, 30, 0.2, {
         start_pos = pos,
         tool_name = wieldname
       })

@@ -22,7 +22,7 @@ function aom_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thin
             minetest.set_node(pos, node)
             aom_cooking.stop_node_sound(pos)
             aom_cooking.do_node_sound(pos)
-            aom_node_update.update_node_propagate(pos, "interaction", clicker, 2)
+            node_updates.update_node_propagate(pos, "interaction", clicker, 2)
         end
 
         local meta = minetest.get_meta(pos)

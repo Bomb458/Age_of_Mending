@@ -63,7 +63,7 @@ local function on_update(pos, cause, user, count, payload)
 
         local spread = math.random(3, 12)
         if supported and math.random() < 0.1 then
-            aom_node_update.update_node_propagate(pos, "cavein", nil, spread, 0.1, {pos=pos, time=time}, pos)
+            node_updates.update_node_propagate(pos, "cavein", nil, spread, 0.1, {pos=pos, time=time}, pos)
             return payload
         end
 
@@ -72,7 +72,7 @@ local function on_update(pos, cause, user, count, payload)
         local adjcountbelow = get_adjacent_count(vector.offset(pos, 0, -1, 0), "full_solid")
         local adjcount = get_adjacent_count(vector.offset(pos, 0, 0, 0), "full_solid")
         if (adjcountbelow == 0) or (adjcount <= 1) then
-            aom_node_update.update_node_propagate(pos, "cavein", nil, spread + 1, 0.1, {pos=pos, time=time / 2})
+            node_updates.update_node_propagate(pos, "cavein", nil, spread + 1, 0.1, {pos=pos, time=time / 2})
             return false
         end
 

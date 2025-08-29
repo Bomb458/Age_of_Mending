@@ -331,9 +331,9 @@ function aom_wrench.do_building(player, dtime, itemstack)
             minetest.set_node(build_pos, pi.node)
 
             -- don't oom
-            if (not creative) and core.get_modpath("aom_node_update") then
+            if (not creative) and core.get_modpath("node_updates") then
                 ---@diagnostic disable-next-line: undefined-global
-                aom_node_update.update_node_propagate(build_pos, "place", player, 15)
+                node_updates.update_node_propagate(build_pos, "place", player, 15)
                 minetest.sound_play(("aom_wrench_plip"), {
                     gain = 0.1,
                     pitch = 0.5,

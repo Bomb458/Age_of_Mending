@@ -45,9 +45,9 @@ You can also cause updates to happen. You can do so manually or using a shortcut
 ```lua
 -- updates this node and also propagate it to adjacent ones
 -- if `last_pos` included, it will not update the last_pos node
-aom_node_update.update_node_propagate(pos, cause, user, count, delay, payload, last_pos)
+node_updates.update_node_propagate(pos, cause, user, count, delay, payload, last_pos)
 
 -- updates a single node, and depending on its return value, propagates it to adjacent nodes
 -- if included, does not update `last_pos`
-aom_node_update.update_node(pos, cause, user, count, delay, payload, last_pos)
+node_updates.update_node(pos, cause, user, count, delay, payload, last_pos)
 ```
