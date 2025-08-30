@@ -195,7 +195,14 @@ function aom_settings.form.handle_settings_page_action(player, pagename, fields)
         if (not action) or #action < 2 then break end
         local setting = aom_settings.registered_settings[action[2]]
         if action[1] == "focus" then
-            pi.last_setting_focus = action[2]
+            if setting.type == "boolean" then
+                aom_settings.set_setting(
+                    player, action[2],
+                    not aom_settings.get_setting(player, action[2])
+                )
+            else
+                pi.last_setting_focus = action[2]
+            end
             refresh = true
         elseif (setting ~= nil) and (value ~= "") then
             if action[1] == "reset" then
