@@ -1,6 +1,6 @@
-local mod_name = minetest.get_current_modname()
-local mod_path = minetest.get_modpath(mod_name)
-local S = minetest.get_translator(mod_name)
+local mod_name = core.get_current_modname()
+local mod_path = core.get_modpath(mod_name)
+local S = core.get_translator(mod_name)
 
 local type_colors = {
     boolean = "#f58",
@@ -16,7 +16,7 @@ aom_settings.register_setting("menu_technical_names", false, S("Use technical na
 local hashes = {}
 
 local function generate_hash(player)
-    hashes[player] = string.sub(minetest.sha1(math.random()), 1, 16)
+    hashes[player] = string.sub(core.sha1(math.random()), 1, 16)
     return hashes[player]
 end
 
@@ -84,7 +84,7 @@ function aom_settings.form.get_settings_list(fs, player, pagename)
             local settingname = def.name
             local desc = (technical_names and settingname) or def.desc or settingname
             local currentval = aom_settings.get_setting(player, settingname)
-            currentval = minetest.formspec_escape(tostring(currentval))
+            currentval = core.formspec_escape(tostring(currentval))
             -- color based on type
             local col = type_colors[def.type] or "#ddd"
             if col ~= last_col then
@@ -160,7 +160,7 @@ function aom_settings.form.handle_settings_page_action(player, pagename, fields)
 
     -- security check to prevent impersonation
     if (hashes[player] ~= nil) and not check_hash(player, fields) then
-        minetest.chat_send_player(
+        core.chat_send_player(
             player:get_player_name(),
             S("WARNING: SOMEONE JUST TRIED TO IMPERSONATE YOU IN ORDER TO CHANGE SETTINGS ON YOUR BEHALF. THIS WAS BLOCKED.")
         )
@@ -177,7 +177,7 @@ function aom_settings.form.handle_settings_page_action(player, pagename, fields)
         pi.settings = {}
         pi.last_setting_set = nil
         aom_settings.save_player(player)
-        minetest.sound_play("aom_settings_click", {
+        core.sound_play("aom_settings_click", {
             gain = 1 * aom_settings.get_setting(player, "sound_menu_volume"),
             pitch = 0.8,
             to_player = player:get_player_name(),
@@ -186,7 +186,7 @@ function aom_settings.form.handle_settings_page_action(player, pagename, fields)
     end
 
     if fields.scroll then
-        local scroll = minetest.explode_scrollbar_event(fields.scroll)
+        local scroll = core.explode_scrollbar_event(fields.scroll)
         pi.last_scroll = ((scroll.type == "CHG") and scroll.value) or pi.last_scroll
     end
 
@@ -203,7 +203,7 @@ function aom_settings.form.handle_settings_page_action(player, pagename, fields)
             if action[1] == "reset" then
                 aom_settings.set_setting(player or "nil", action[2], nil)
                 aom_settings.form.show_page(player, pagename)
-                minetest.sound_play("aom_settings_click", {
+                core.sound_play("aom_settings_click", {
                     gain = 1 * aom_settings.get_setting(player, "sound_menu_volume"),
                     pitch = 0.8,
                     to_player = player:get_player_name(),

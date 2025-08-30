@@ -9,11 +9,11 @@ This allows you to have player based settings, which can be configurable ingame 
 ```lua
 local function play_music(player, track)
     local volume = 1
-    if minetest.get_modpath("aom_settings") then
+    if core.get_modpath("aom_settings") then
         volume = aom_settings.get_setting(player, "music_volume", 1)
     end
     if volume <= 0 then return end
-    minetest.sound_play(track, {
+    core.sound_play(track, {
         gain = volume,
         to_player = player:get_player_name(),
     })
@@ -29,7 +29,7 @@ Setting a setting that **doesn't exist** will **do nothing and have no effect**;
 
 
 ## Server level settings
-You can also set server level settings, and they are accessed in exactly the same way, except `nil` is passed for the player since it isn't needed. Passing `nil` as the player when changing server settings will force the setting to be set, otherwise if a player is given, it will check auth with `minetest.check_player_privs(player, "server")`.
+You can also set server level settings, and they are accessed in exactly the same way, except `nil` is passed for the player since it isn't needed. Passing `nil` as the player when changing server settings will force the setting to be set, otherwise if a player is given, it will check auth with `core.check_player_privs(player, "server")`.
 ```lua
 aom_settings.register_setting("debug_enabled", false, "Debug enabled", "server")
 local debug = aom_settings.get_setting(nil, "debug_enabled", false)

@@ -1,6 +1,6 @@
-local mod_name = minetest.get_current_modname()
-local mod_path = minetest.get_modpath(mod_name)
-local S = minetest.get_translator(mod_name)
+local mod_name = core.get_current_modname()
+local mod_path = core.get_modpath(mod_name)
+local S = core.get_translator(mod_name)
 
 aom_settings.registered_settings = {}
 aom_settings.registered_settings_array = {}
@@ -12,7 +12,7 @@ aom_settings._is_sorted = false
 do -- get settings persistently
 local past_settings = aom_settings.mod_storage:get_string("server_settings")
 if past_settings ~= "" then
-    past_settings = minetest.deserialize(past_settings, true)
+    past_settings = core.deserialize(past_settings, true)
     if past_settings and type(past_settings) == "table" then
         aom_settings.server_settings = past_settings
     end
@@ -24,11 +24,11 @@ local pl = aom_settings.player_meta
 -- set player meta so that settings are persistent
 function aom_settings.save_player(player)
     local meta = player:get_meta()
-    meta:set_string("aom_settings:settings", minetest.serialize(pl[player].settings))
+    meta:set_string("aom_settings:settings", core.serialize(pl[player].settings))
 end
 -- set meta so that settings are persistent
 function aom_settings.save_server()
-    aom_settings.mod_storage:set_string("server_settings", minetest.serialize(aom_settings.server_settings))
+    aom_settings.mod_storage:set_string("server_settings", core.serialize(aom_settings.server_settings))
 end
 
 -- make sure the player is tracked
@@ -41,7 +41,7 @@ function aom_settings.check_player(player)
             meta:set_string("aom_settings:settings", old_data)
             meta:set_string("aom_igm:settings", "")
         end
-        local deser = minetest.deserialize(meta:get_string("aom_settings:settings"), true)
+        local deser = core.deserialize(meta:get_string("aom_settings:settings"), true)
         pl[player] = {
             settings = deser or {},
         }
@@ -67,7 +67,7 @@ function aom_settings.get_setting(player, settingname, default)
         if val == nil then val = setting.default end
         if val == nil then return default else return val end
     end
-    if not minetest.is_player(player) then return end
+    if not core.is_player(player) then return end
     local pi = aom_settings.check_player(player)
     local plval = pi.settings[settingname]
     if plval == nil then plval = setting.default end
@@ -94,7 +94,7 @@ local function sanitise_value(value, val_type)
 end
 
 local function try_set_server_setting(player, settingname, value)
-    if player and not minetest.check_player_privs(player, "server") then return end
+    if player and not core.check_player_privs(player, "server") then return end
     local setting = aom_settings.registered_settings[settingname]
     if value ~= nil then
         value = sanitise_value(value, setting.type)
@@ -186,6 +186,6 @@ function aom_settings.sort_all_by_category()
     end
     aom_settings._is_sorted = true
 end
-minetest.register_on_mods_loaded(aom_settings.sort_all_by_category)
+core.register_on_mods_loaded(aom_settings.sort_all_by_category)
 
 

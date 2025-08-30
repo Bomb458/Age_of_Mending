@@ -1,6 +1,6 @@
-local mod_name = minetest.get_current_modname()
-local mod_path = minetest.get_modpath(mod_name)
-local S = minetest.get_translator(mod_name)
+local mod_name = core.get_current_modname()
+local mod_path = core.get_modpath(mod_name)
+local S = core.get_translator(mod_name)
 
 -- almost a copy of the aom_igm functionality in order to make our own formspecs
 -- no, we can't depend, since that would be a dependency loop
@@ -8,7 +8,7 @@ local S = minetest.get_translator(mod_name)
 aom_settings.form.registered_pages = {}
 
 function aom_settings.form.do_sound_click(player, sound)
-    minetest.sound_play((sound), {
+    core.sound_play((sound), {
         gain = 1 * aom_settings.get_setting(player, "sound_menu_volume", 1),
         to_player = player:get_player_name(),
     })
@@ -49,7 +49,7 @@ function aom_settings.form.get_formspec(player, pagename)
 end
 
 -- interactions
-minetest.register_on_player_receive_fields(function(player, formname, fields)
+core.register_on_player_receive_fields(function(player, formname, fields)
     if formname:sub(1,12) ~= "aom_settings" then return end
     local pagename = formname:split(":")[2] or ""
     return aom_settings.form.handle_settings_page_action(player, pagename, fields)
@@ -58,25 +58,25 @@ end)
 -- show a page formspec
 function aom_settings.form.show_page(player, pagename)
     if (not aom_settings.form.registered_pages[pagename])
-    and (minetest.get_modpath("aom_igm") ~= nil) then
+    and (core.get_modpath("aom_igm") ~= nil) then
         -- if we don't have the page, try aom_igm instead
         return aom_igm.show_page(player, pagename)
     end
     local fs = aom_settings.form.get_formspec(player, pagename)
     if not fs then return false end
-    minetest.show_formspec(player:get_player_name(), "aom_settings:" .. pagename, fs)
+    core.show_formspec(player:get_player_name(), "aom_settings:" .. pagename, fs)
     return true
 end
 
 -- command allowing you to open menu
-if not minetest.settings:get_bool("aom_settings_disable_command", false) then
-    minetest.register_chatcommand("settings", {
+if not core.settings:get_bool("aom_settings_disable_command", false) then
+    core.register_chatcommand("settings", {
         params = "",
         description = S("Opens the in game menu for aom_settings"),
         privs = {},
         func = function(name, param)
-            local player = minetest.get_player_by_name(name)
-            local privs = minetest.check_player_privs(player, "server")
+            local player = core.get_player_by_name(name)
+            local privs = core.check_player_privs(player, "server")
             if (not privs) and not aom_settings.get_setting(nil, "menu_commands", false) then
                 return false, S("Not allowed to view that page, or page doesn't exist.")
             end
