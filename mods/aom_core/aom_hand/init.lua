@@ -1,5 +1,10 @@
 
 local hand_groupcap = {
+    dig_immediate = {
+        max_drop_level = 3,
+        times = {0,0,0},
+        uses = 0,
+    },
     oddly_breakable_by_hand = {
         max_drop_level = 3,
         times = { 0.7, 1.4, 3, 7, 30, 120, 360 },
