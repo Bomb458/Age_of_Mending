@@ -29,7 +29,7 @@ Setting a setting that **doesn't exist** will **do nothing and have no effect**;
 
 
 ## Server level settings
-You can also set server level settings, and they are accessed in exactly the same way, except `nil` is passed for the player since it isn't needed. Passing `nil` as the player will force the setting to be set, otherwise if a player or a string is given, it will check auth with `minetest.check_player_privs(player, "server")`.
+You can also set server level settings, and they are accessed in exactly the same way, except `nil` is passed for the player since it isn't needed. Passing `nil` as the player when changing server settings will force the setting to be set, otherwise if a player is given, it will check auth with `minetest.check_player_privs(player, "server")`.
 ```lua
 aom_settings.register_setting("debug_enabled", false, "Debug enabled", "server")
 local debug = aom_settings.get_setting(nil, "debug_enabled", false)
