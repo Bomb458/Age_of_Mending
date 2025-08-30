@@ -174,9 +174,7 @@ function aom_settings.form.handle_settings_page_action(player, pagename, fields)
         return aom_settings.form.show_page(player, "main")
     end
     if fields.reset_all then
-        pi.settings = {}
-        pi.last_setting_set = nil
-        aom_settings.save_player(player)
+        aom_settings.reset_all_settings(player)
         core.sound_play("aom_settings_click", {
             gain = 1 * aom_settings.get_setting(player, "sound_menu_volume"),
             pitch = 0.8,

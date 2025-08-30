@@ -119,13 +119,27 @@ function aom_settings.set_setting(player, settingname, value)
     if value ~= nil then
         value = sanitise_value(value, setting.type)
     end
-    local old_value = pl[player].settings[settingname]
+    local old_value = pi.settings[settingname]
     pi.settings[settingname] = value
     aom_settings.save_player(player)
 
-    local plval = pl[player].settings[settingname]
-    if plval == nil then plval = setting.default end
-    aom_settings.on_change_setting(player, settingname, plval, old_value)
+    if value == nil then value = setting.default end
+    aom_settings.on_change_setting(player, settingname, value, old_value)
+end
+
+-- resets all settings for this player
+function aom_settings.reset_all_settings(player)
+    local pi = aom_settings.check_player(player)
+    for settingname, value in pairs(pi.settings) do
+        aom_settings.set_setting(player, settingname, nil)
+    end
+end
+
+-- reset server settings; supply player to check privs or nil to override
+function aom_settings.reset_all_server_settings(player)
+    for settingname, value in pairs(aom_settings.server_settings) do
+        try_set_server_setting(player, settingname, nil)
+    end
 end
 
 -- register a player setting, using type(default) as a type
