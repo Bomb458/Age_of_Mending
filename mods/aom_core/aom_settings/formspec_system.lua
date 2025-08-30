@@ -17,7 +17,7 @@ end
 -- adds the usual default vals to the formspec
 function aom_settings.form.add_formspec_defaults(fs)
     table.insert(fs, "formspec_version[6]")
-    table.insert(fs, "size[24.00,12.0]")
+    table.insert(fs, "size[16.00,12.0]")
     table.insert(fs, "no_prepend[]")
     table.insert(fs, "listcolors[#00000000;#00000000;#00000000;#111;#eee]")
     table.insert(fs, "bgcolor[#00000000]")

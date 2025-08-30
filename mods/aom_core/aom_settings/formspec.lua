@@ -28,24 +28,24 @@ end
 -- -- -- MAIN HANDLER FUNCTIONS
 function aom_settings.form.get_settings_page_header(fs, title, desc, flags)
     if not flags then flags = {} end
-    table.insert(fs, "box[5,0;13,12;#111111e0]")
+    table.insert(fs, "box[0,0;16,12;#111111e0]")
     -- delete all button
     if not flags.no_reset then
-        table.insert(fs,    "box[5.5,9.1;2,1.2;#ff556680]")
-        table.insert(fs, "button[5.6,9.2;1.8,1;reset_all;"..S("reset all").."]")
+        table.insert(fs,    "box[0.5,9.1;2,1.2;#ff556680]")
+        table.insert(fs, "button[0.6,9.2;1.8,1;reset_all;"..S("reset all").."]")
     end
     -- back buttons
     table.insert(fs, "set_focus[back;false]")
-    table.insert(fs, "button[5.1,0.1;1.8,1;back;"..S("back").."]")
+    table.insert(fs, "button[0.1,0.1;1.8,1;back;"..S("back").."]")
     -- SETTINGS label
-    table.insert(fs, "label[8,1.2;"..desc.."]")
+    table.insert(fs, "label[4,1.2;"..desc.."]")
     table.insert(fs, "style_type[label;font_size=*0.8;textcolor=#aaa]")
     --TL: SPLIT STRING PART 1a
-    table.insert(fs, "label[5.2,2.75;" .. S("Inputting an invalid value").."]") --#FIXME
+    table.insert(fs, "label[0.2,2.75;" .. S("Inputting an invalid value").."]") --#FIXME
     --TL: SPLIT STRING PART 1b
-    table.insert(fs, "label[5.2,3;" .. S("will reset it to its default value.").."]")
+    table.insert(fs, "label[0.2,3;" .. S("will reset it to its default value.").."]")
     table.insert(fs, "style_type[label;font_size=*2;textcolor=#fea;font=bold]")
-    table.insert(fs, "label[8,0.7;"..title.."]")
+    table.insert(fs, "label[4,0.7;"..title.."]")
 end
 
 local settingpages = {}
@@ -73,7 +73,7 @@ function aom_settings.form.get_settings_list(fs, player, pagename)
     for catname, settinglist in pairs(aom_settings.registered_settings_by_category[pagename] or {}) do
         local color = "#111"
         local ysize = #settinglist * 1.2 + 1.1
-        table.insert(fs, "box[0.5,"..(y+0.2)..";7,"..ysize..";"..color.."]")
+        table.insert(fs, "box[0.5,"..(y+0.2)..";10,"..ysize..";"..color.."]")
         table.insert(fs, "style_type[label;font_size=*1.5;textcolor=#fff;font=bold]")
         table.insert(fs, "label[1,"..tostring(y+0.6)..";"..catname.."]")
         table.insert(fs, "style_type[label;font_size=*0.8;textcolor=#ddd;font=normal]")
@@ -95,17 +95,17 @@ function aom_settings.form.get_settings_list(fs, player, pagename)
 
             if pi.last_setting_focus == settingname then
                 table.insert(fs, "set_focus[".."set:"..settingname..";true]")
-                table.insert(fs, "field[1.75,"..(y)..";5,0.8;set:"..settingname..";"..desc..";"..currentval.."]")
+                table.insert(fs, "field[1.75,"..(y)..";8,0.8;set:"..settingname..";"..desc..";"..currentval.."]")
                 table.insert(fs, "field_close_on_enter[set:"..settingname..";false]")
             else
-                table.insert(fs, "button[1.75,"..(y)..";5,0.8;focus:"..settingname..";"..currentval.."]")
+                table.insert(fs, "button[1.75,"..(y)..";8,0.8;focus:"..settingname..";"..currentval.."]")
                 table.insert(fs, "field_close_on_enter[focus:"..settingname..";false]")
             end
             if pi.last_setting_set == "set:"..def.name then
-                table.insert(fs, "image[6.2,"..(y+0.15)..";0.5,0.5;aom_settings_tick.png]")
+                table.insert(fs, "image[9.2,"..(y+0.15)..";0.5,0.5;aom_settings_tick.png]")
             end
             if not is_default then
-                table.insert(fs, "image_button[6.8,"..(y+0.15)..";0.5,0.5;".."aom_settings_reset.png;".."reset:"..settingname.."; ]")
+                table.insert(fs, "image_button[9.8,"..(y+0.15)..";0.5,0.5;".."aom_settings_reset.png;".."reset:"..settingname.."; ]")
             end
             y = y + 1.2
         end
@@ -139,8 +139,8 @@ function aom_settings.form.get_settings_page(fs, player, pagename, page_header)
     table.insert(fs, "field[100.75,0;5,0.8;_auth_hash;AUTH HASH;"..generate_hash(player).."]")
 
     -- main container start
-    table.insert(fs, "box[8.5,1.5;8,10;#333333c0]")
-    table.insert(fs, "scroll_container[8.5,1.5;8,10;scroll;vertical;0.1]")
+    table.insert(fs, "box[3.5,1.5;12,10;#333333c0]")
+    table.insert(fs, "scroll_container[3.5,1.5;12,10;scroll;vertical;0.1]")
 
     local y = 0
     fs, y = aom_settings.form.get_settings_list(fs, player, pagename)
@@ -149,8 +149,8 @@ function aom_settings.form.get_settings_page(fs, player, pagename, page_header)
     -- scroll container
     local maxscroll = y * 10 - 70
     table.insert(fs, "scrollbaroptions[arrows=hide;smallstep=10"..
-        ";thumbsize=10;max="..tostring(maxscroll).."]")
-    table.insert(fs, "scrollbar[8,1.5;0.5,10;vertical;scroll;"..tostring(pi.last_scroll or 0).."]")
+        ";thumbsize=80;max="..tostring(maxscroll).."]")
+    table.insert(fs, "scrollbar[14.75,1.5;0.75,10;vertical;scroll;"..tostring(pi.last_scroll or 0).."]")
 end
 
 function aom_settings.form.handle_settings_page_action(player, pagename, fields)
