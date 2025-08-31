@@ -1,8 +1,8 @@
 
 local hand_groupcap = {
     dig_immediate = {
-        max_drop_level = 3,
-        times = {0,0,0},
+        max_drop_level = 30,
+        times = {0, 0, 0, 0, 0, 0},
         uses = 0,
     },
     oddly_breakable_by_hand = {
@@ -43,7 +43,13 @@ local hand_damage_groups = {
 
 if minetest.is_creative_enabled("") then
     hand_groupcap = {
+        dig_immediate = {
+            max_drop_level = 30,
+            times = {0, 0, 0, 0, 0, 0},
+            uses = 0,
+        },
         oddly_breakable_by_hand = {
+            max_drop_level = 30,
             times = { 0.1, 0.1, 0.1, 0.1 },
             uses = 0,
         },
