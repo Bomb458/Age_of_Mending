@@ -1,27 +1,27 @@
-# Age of Mending [CDB](https://content.minetest.net/packages/Sumianvoice/pmb_core/)
-*formerly Parity of the Minor Bearing*
-
+# Age of Mending
 A game about worldbuilding, homeliness, exploration and more.
 
-# Warning
-This game is **in development**. Expect **sporadic**, game-breaking, **world corrupting** updates to happen **indiscriminately and at random**. Assume that updating to the next version will **corrupt all worlds irreversably**. The entire design and structure of the game may change without notice.
-You have been warned.
-
-Until it reaches a releasable state, you can readily assume any individual part of the game is a **placeholder** and many things will be unpolished and jank.
+[![ContentDB](https://content.luanti.org/packages/Sumianvoice/pmb_core/shields/title/)](https://content.luanti.org/packages/Sumianvoice/pmb_core/)
 
 
-### Compatible with mte 5.8+. Other versions unknown. Definitely doesn't work on 4.x
-Always using the newest version, assume no backwards compatibility. The game may be adapted when leaving alpha to work with other versions, but for now it is too much overhead to test multiple versions every time a change is made.
+# Notice
+This game is partly experimental. Expect **sporadic**, game-breaking, potentially world corrupting updates to happen **indiscriminately**. Make backups. The entire design and structure of the game may change without notice depending on the direction I choose to take it.
 
+You have been warned!
+
+Until it reaches a final release state, you can readily assume any individual part of the game is a **placeholder** and many things will be unpolished and jank.
 
 
 # What kind of game is it?
-It is a game which aims to encourage and facilitate world building. That is, the player should feel like they want to make a world for themselves that is meaningful and engaging, such as building towns or machines or environments. It is a sandbox, mechanics-over-content world building game, meaning it would prefer to have a feature that allows the player to gain status effects that interact with eachother, than to have 20 different swords and 10 more mob types that are all just reskins.
+It is a game which aims to encourage and facilitate **world building**. That is, the player should feel like they want to make a world for themselves that is meaningful and engaging, such as **building towns or machines or environments**. It is a sandbox, mechanics-over-content world building game, meaning it would prefer to have a feature that allows the player to gain status effects that interact with eachother, than to have 20 different swords and 10 more mob types that are all just reskins.
 
 The style or setting is early gunpowder era with low fantasy elements (think LoTR level magic at most). The focus is on the player **building**, exploring and defending their own **home and world**. **World building** and creating a place for yourself is what it should be best at. It is not about mining for materials or grinding for better gear, it is about constructing an immersive and meaningful place in a world.
 
 There is a minimal amount of reward or progression. The playing of the game **_is_** the reward. The activities in the game **_are_** *the reason to play it*.
 
+
+### Compatible with mte 5.8+. Other versions unknown.
+Definitely doesn't work on 4.x. Always using the newest version, assume no backwards compatibility. The game may be adapted when leaving alpha to work with other versions, but for now it is too much overhead to test multiple versions every time a change is made.
 
 
 # Contributing
@@ -42,19 +42,19 @@ VERSION_OR_GIT_TAG_OR_COMMIT_HERE
 \```
 
 ## Expected behavior
--
--
+- 
 
 ## Current behavior and steps to reproduce it
--
--
+- 
 
 [your description and extra details here if you want]
 ```
 
 
 ## Contributing Code
-Code contributions outside the core development team are currently not endorsed. If you want a feature, please make an issue instead of making a PR. This is a game designed and built mostly by a single person, **and with a very specific goal and direction in mind**. If you want to be a part of the team, please contact Sumi directly. It is very much a creative endeavour with an existing artistic direction. It *is* open source but it isn't open *development*.
+Code contributions outside the core development team are currently **not endorsed**.
+
+If you want a feature, please make an issue instead of making a PR. This is a game designed and built mostly by a single person, **and with a very specific goal and direction in mind**. If you want to be a part of the team, please contact Sumi directly. It is very much a creative endeavour with an existing artistic direction. It *is* open source but it isn't open *development*.
 
 The rest of this readme is mostly just info specifically for team members / contributors.
 
