@@ -98,7 +98,7 @@ minetest.register_tool("aom_muskets:blunderbuss", {
             blunt=2,
         },
     },
-    groups = { musket = 1 },
+    groups = { musket = 1, not_in_creative_inventory = 1, },
     on_secondary_use = use_musket,
     on_place = use_musket,
     _wield3d_textures = "aom_muskets:blunderbuss_loaded",
@@ -140,13 +140,6 @@ if aom_vars.technology_level >= 4 then
         },
         group = "planks",
         group_count = 4
-    })
-    local s = "aom_muskets:blunderbuss"
-    minetest.register_craft({
-        output = "aom_muskets:blunderbuss_loaded",
-        recipe = {
-        {s},
-        },
     })
 end
 

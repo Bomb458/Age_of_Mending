@@ -88,7 +88,7 @@ minetest.register_tool("aom_muskets:pistol", {
             blunt=2,
         },
     },
-    groups = { musket = 1 },
+    groups = { musket = 1, not_in_creative_inventory = 1, },
     on_secondary_use = use_musket,
     on_place = use_musket,
     _wield3d_textures = "aom_muskets:pistol_loaded",
@@ -140,12 +140,6 @@ if aom_vars.technology_level >= 4 then
         },
         group = "planks",
         group_count = 1
-    })
-    minetest.register_craft({
-        output = "aom_muskets:pistol_loaded",
-        recipe = {
-        {"aom_muskets:pistol_loaded"},
-        },
     })
 end
 
