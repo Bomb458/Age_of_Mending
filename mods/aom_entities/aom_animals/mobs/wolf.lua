@@ -51,6 +51,19 @@ local function should_attack_target(self, obj)
     return false
 end
 
+local function send_attack(self, target, base_damage)
+    if core.get_modpath("aom_combat") then
+        aom_combat.attack.send_attack(nil, self.object, target, {attack={
+            base_damage = base_damage
+        }})
+    else
+        target:punch(self.object, 1.0, {
+            full_punch_interval = 1.0,
+            damage_groups = base_damage
+        }, nil)
+    end
+end
+
 local wolf = {
     initial_properties = {
         visual = "mesh",
@@ -60,6 +73,7 @@ local wolf = {
         stepheight = 0.5,
         hp_max = 20,
         physical = true,
+        visual_size = vector.new(1.2, 1.2, 1.2),
         collisionbox = {-0.4, -0.5, -0.4, 0.4, 0.5, 0.4},
         selectionbox = {-0.3, -0.5, -0.3, 0.3, 0.5, 0.3},
         pointable = true,
@@ -352,18 +366,12 @@ local wolf = {
                     has_los = aom_entity_api.has_los_to_object(self, self._aom_target)
                 end
 
-                if has_los then
-                    aom_entity_api.punch_in_radius(self, 1, 3, {
-                        damage_groups = {
-                            pierce=2,
-                            slash=1,
-                        }
-                    })
-                end
-
                 if (dist and dist > 80 or not has_los) and self._aom_state_time > 9 then
                     self._aom_target = nil
                     aom_entity_api.get_target(self)
+                elseif dist and dist < 2 and self._aom_attack_cooldown < 3 then
+                    self._aom_attack_cooldown = nil
+                    return "bite"
                 end
 
                 if self._aom_to_pos and self._aom_attack_cooldown <= 0 and dist and dist < 6 then
@@ -403,46 +411,76 @@ local wolf = {
         lunge = {
             animation = "lunge",
             on_state_start = function(self)
-                aom_animals.do_sound(self, "lunge_"..(math.random(0,3)), 1)
+                aom_animals.do_sound(self, "dog_growl_bite", 1)
                 self._aom_path = nil
                 self._aom_to_pos = nil
-            end,
-            step = function(self, dtime, moveresult)
-                if not self._aom_attack_time then self._aom_attack_time = 1
-                else self._aom_attack_time = self._aom_attack_time - dtime end
-
+                local pos = self.object:get_pos()
                 local target_pos = self._aom_target and self._aom_target:get_pos()
-                if not target_pos then self._aom_target = nil end
-
-                if self._aom_attack_time == 1 then
-                    if not self._aom_target then
-                        return "idle"
-                    end
-                    local pos = self.object:get_pos()
+                if not target_pos then
+                    self._aom_target = nil
+                    return "idle"
+                else
                     local dir = vector.direction(pos, target_pos)
                     local yaw = minetest.dir_to_yaw(dir)
                     self.object:set_yaw(yaw)
                     dir = vector.multiply(dir, self._aom_speed * 0.8)
-                    dir.y = 3
+                    dir.y = 5
                     self.object:set_velocity(dir)
                 end
+            end,
+            step = function(self, dtime, moveresult)
+                local target_pos = self._aom_target and self._aom_target:get_pos()
+                if not target_pos then self._aom_target = nil end
 
-                if self._aom_attack_time <= 0 then
-                    self._aom_attack_time = nil
-                    return "charge"
-                end
-
-                local dist = aom_entity_api.get_target_dist(self)
-                if self._aom_since_attack >= 1 and dist and dist < 2
-                and aom_entity_api.has_los_to_object(self, self._aom_target) then
-                    self._aom_target:punch(self.object, 1.0, {
-                        full_punch_interval = 1.0,
-                        damage_groups = {
+                if self._aom_state_time > 1 then
+                    local dist = aom_entity_api.get_target_dist(self)
+                    if dist and dist < 3
+                    and aom_entity_api.has_los_to_object(self, self._aom_target) then
+                        send_attack(self, self._aom_target, {
                             pierce=2,
                             slash=1,
-                        }
-                    }, nil)
-                    self._aom_since_attack = 0
+                        })
+                        self._aom_since_attack = 0
+                    end
+                    return "charge"
+                end
+            end,
+        },
+        bite = {
+            animation = "lunge",
+            on_state_start = function(self)
+                aom_animals.do_sound(self, "dog_growl_bite", 1)
+                self._aom_path = nil
+                self._aom_to_pos = nil
+                local pos = self.object:get_pos()
+                local target_pos = self._aom_target and self._aom_target:get_pos()
+                if not target_pos then
+                    self._aom_target = nil
+                    return "idle"
+                else
+                    local dir = vector.direction(pos, target_pos)
+                    local yaw = minetest.dir_to_yaw(dir)
+                    dir = vector.multiply(dir, self._aom_speed * 0.5)
+                    self.object:set_velocity(dir)
+                end
+            end,
+            step = function(self, dtime, moveresult)
+                local target_pos = self._aom_target and self._aom_target:get_pos()
+                if not target_pos then self._aom_target = nil end
+
+                aom_entity_api.rotate_to_target(self, 0.1, false)
+
+                if self._aom_state_time > 0.6 then
+                    local dist = aom_entity_api.get_target_dist(self)
+                    if dist and dist < 3
+                    and aom_entity_api.has_los_to_object(self, self._aom_target) then
+                        send_attack(self, self._aom_target, {
+                            pierce=2,
+                            slash=1,
+                        })
+                        self._aom_since_attack = 0
+                    end
+                    return "charge"
                 end
             end,
         },

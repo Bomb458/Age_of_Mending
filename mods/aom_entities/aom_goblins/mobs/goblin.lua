@@ -401,7 +401,6 @@ aom_goblins.goblin_default = {
                 if self._aom_substate ~= "winddown"
                 and self._aom_state_time >= 22 * (1 / aom_entity_api.get_current_animation_length(self)) then
                     self._aom_substate = "winddown"
-                    local dist = aom_entity_api.get_target_dist(self, 1.5)
                     if dist and dist < 3
                     and aom_entity_api.has_los_to_object(self, self._aom_target) then
                         aom_goblins.send_attack(self, self._aom_target, {
