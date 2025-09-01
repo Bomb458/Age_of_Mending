@@ -58,6 +58,7 @@ minetest.register_entity("aom_machines:gear_lever_ENTITY", {
 
 local function add_entity(pos)
     local node = minetest.get_node(pos)
+    if node.name ~= "aom_machines:gear_lever_pushed" then return false end
     local dir = minetest.facedir_to_dir(node.param2)
     local yaw = minetest.dir_to_yaw(dir)
     local object = minetest.add_entity(pos, "aom_machines:gear_lever_ENTITY")
@@ -101,8 +102,8 @@ minetest.register_node("aom_machines:gear_lever", {
             })
             return
         end
+        aom_wire.button.on_rightclick(pos, node, clicker, itemstack, pointed_thing)
         add_entity(pos)
-        return aom_wire.button.on_rightclick(pos, node, clicker, itemstack, pointed_thing)
     end,
     _aom_wire_unpress_time = 2.4,
 })

@@ -9,8 +9,19 @@ core.register_node("aom_machines:relay", {
     groups = { cracky = 2, oddly_breakable_by_hand = 3, solid = 1, mechanisms = 1, wire_output = 1, },
     tiles = {"aom_machines_relay.png"},
     sounds = aom_sounds.default_metal(),
+    on_timer = function(pos, elapsed)
+        aom_wire.activate_node_outputs(pos, nil)
+    end,
+    on_destruct = function(pos)
+        local nt = core.get_node_timer(pos)
+        if nt:is_started() then nt:stop() end
+    end,
 	_on_wire_input = function(pos, player, from_pos)
-		aom_wire.activate_node_outputs(pos, player)
+        local nt = core.get_node_timer(pos)
+        if not nt:is_started() then
+            nt:start(1)
+            nt:set(1, 0.9)
+        end
 	end,
 })
 

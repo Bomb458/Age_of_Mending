@@ -70,8 +70,10 @@ function aom_wire.button.on_rightclick(pos, node, clicker, itemstack, pointed_th
     if minetest.is_player(clicker) then
         aom_wire.button.do_activation_sound(pos, "press")
     end
-    aom_wire.activate(pos, clicker)
-    -- set to pushed node
+    local ok = aom_wire.activate(pos, clicker)
+    if not ok then
+        return
+    end
     local mydef = core.registered_nodes[node.name]
     node.name = (mydef._original_name or node.name).."_pushed"
     minetest.swap_node(pos, node)

@@ -375,7 +375,7 @@ core.register_abm({
 minetest.register_node("aom_stone:bedrock", {
     description = S("Bedrock"),
     groups = {
-        full_solid = 1, nature = 1, solid = 1, suffocates = 2, unobtainable = 1 },
+        full_solid = 1, nature = 1, solid = 1, suffocates = 2, unobtainable = 1, immovable = 1, },
     tiles = { "aom_bedrock.png" },
     drop = "",
     sounds = aom_sounds.default_stone(),

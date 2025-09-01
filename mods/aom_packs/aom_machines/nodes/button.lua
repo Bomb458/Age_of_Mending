@@ -18,7 +18,8 @@ aom_wire.register_button("aom_machines:button", {
             name = "aom_wrench_plip",
             gain = 0.1, pitch = 1.2
         },
-    }
+    },
+    walkable = false,
 })
 
 if aom_machines.has_aom_tcraft then

@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2025-08-25 12:13+1000\n"
+"POT-Creation-Date: 2025-09-01 12:08+1000\n"
 "PO-Revision-Date: 2025-08-22 22:12+1000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -16,6 +16,22 @@ msgstr ""
 "X-Poedit-Flags-xgettext: --add-comments=TL:\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: .*\n"
+
+#: items/welder.lua:6
+msgid "Block Welder"
+msgstr ""
+
+#: items/welder.lua:8
+msgid "Glues two nodes together, so that when one moves, so does its neighbor."
+msgstr ""
+
+#: items/welder.lua:9
+msgid "[dig] to remove connections"
+msgstr ""
+
+#: items/welder.lua:10
+msgid "[place] to make a node hold onto the next node selected"
+msgstr ""
 
 #: items/wirecutter.lua:6
 msgid "Wirecutters"
@@ -41,7 +57,7 @@ msgstr ""
 msgid "Activates other nodes connected by wire."
 msgstr ""
 
-#: nodes/button.lua:9 nodes/gate_controllers.lua:22 nodes/gear_lever.lua:73
+#: nodes/button.lua:9 nodes/gate_controllers.lua:22 nodes/gear_lever.lua:74
 msgid "[place] to activate"
 msgstr ""
 
@@ -69,12 +85,82 @@ msgstr ""
 msgid "Drawbridge"
 msgstr ""
 
-#: nodes/gear_lever.lua:71
+#: nodes/gear_lever.lua:72
 msgid "Gear Lever"
 msgstr ""
 
-#: nodes/gear_lever.lua:72
+#: nodes/gear_lever.lua:73
 msgid "Can be connected to inputs using wirecutters."
+msgstr ""
+
+#. TL: active ("on" or "off")
+#. TL: active / inactive ("Always Active: @1"),
+#: nodes/node_detector.lua:57 nodes/node_digger.lua:45 nodes/node_placer.lua:43
+msgid "on"
+msgstr ""
+
+#: nodes/node_detector.lua:57 nodes/node_digger.lua:45 nodes/node_placer.lua:43
+msgid "off"
+msgstr ""
+
+#. TL: active ("on" or "off")
+#: nodes/node_detector.lua:55 nodes/node_digger.lua:43 nodes/node_placer.lua:41
+msgid "Always Active: @1"
+msgstr ""
+
+#: nodes/node_detector.lua:113
+msgid "Node Detector"
+msgstr ""
+
+#: nodes/node_detector.lua:115
+msgid "Can be connected to inputs using wirecutters.\n"
+msgstr ""
+
+#. TL: 1a
+#: nodes/node_detector.lua:117
+msgid "Detects nodes in front and sends a signal if:"
+msgstr ""
+
+#. TL: list of conditions for 1a
+#: nodes/node_detector.lua:119
+msgid "- no filter is set"
+msgstr ""
+
+#. TL: list of conditions for 1a
+#: nodes/node_detector.lua:121
+msgid "- the node matches the filter"
+msgstr ""
+
+#: nodes/node_detector.lua:122
+msgid "Will keep sending signals every second if 'always active' is true."
+msgstr ""
+
+#: nodes/node_digger.lua:161
+msgid "Node Digger"
+msgstr ""
+
+#: nodes/node_digger.lua:163
+msgid "On wire signal, tries to dig the node in front. The tool in its inventory is used."
+msgstr ""
+
+#: nodes/node_placer.lua:99
+msgid "Node Placer"
+msgstr ""
+
+#: nodes/node_placer.lua:101
+msgid "On wire signal, places nodes from inventory."
+msgstr ""
+
+#: nodes/piston.lua:74
+msgid "Piston"
+msgstr ""
+
+#: nodes/piston.lua:76
+msgid "On wire signal, pushes nodes in front of it. If there is air in front, tries to pull instead."
+msgstr ""
+
+#: nodes/piston.lua:77
+msgid "Adjacent nodes may be pushed if they are welded to the node in front."
 msgstr ""
 
 #: nodes/relay.lua:6

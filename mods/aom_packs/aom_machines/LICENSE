@@ -1,12 +1,28 @@
-Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.
+MIT License
 
-Copyright (c) 2023 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.luanti.org/users/Sumianvoice/>
+Copyright (c) 2025 Sumi, SumianVoice <info[at]sumianvoice.com> <https://content.luanti.org/users/Sumianvoice/>
 
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL 
-IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, 
-INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER 
-IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR 
-PERFORMANCE OF THIS SOFTWARE.
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted to the person(s) and/or legal entities listed
+in the above copyright notice.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ===
 Media Licenses
@@ -19,8 +35,24 @@ aom_gates_controller_stone_overlay.png
 aom_gates_drawbridge.png
 aom_gates_drawbridge_top.png
 aom_gates_iron.png
+aom_machines_detector.png
+aom_machines_detector_back.png
+aom_machines_detector_front.png
+aom_machines_digger.png
+aom_machines_digger_back.png
+aom_machines_digger_front.png
+aom_machines_piston_back.png
+aom_machines_piston_front.png
+aom_machines_piston_side.png
+aom_machines_placer.png
+aom_machines_placer_back.png
+aom_machines_placer_front.png
+aom_machines_relay.png
 aom_wire_gear_lever.png
+aom_wire_gui_repeat.png
+aom_wire_gui_save.png
 aom_wire_particle_highlight.png
+aom_wire_welder.png
 aom_wire_wirecutters.png
 
 aom_wire_gear_lever.b3d
@@ -32,4 +64,9 @@ License: Creative Commons 0 <https://creativecommons.org/publicdomain/zero/1.0/l
 Files:
 aom_gates_chain_pulley.ogg (modifications: cropped, fade in and out, pitch filter)
 aom_gates_chain_pulley_heavy.ogg (modifications: cropped, fade in and out, pitch filter)
+===
+machine hydraulic metal cutter close crunch2.flac by kyles, 2018 <https://freesound.org/people/kyles/sounds/453304/>
+License: Creative Commons 0 <https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt>
+Files:
+aom_machines_piston.ogg (modifications: cropped, stitched, fade in/out, filter curves)
 ===

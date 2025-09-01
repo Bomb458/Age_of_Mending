@@ -13,7 +13,12 @@ dofile(mod_path .. "/nodes/gate_controllers.lua")
 dofile(mod_path .. "/nodes/button.lua")
 dofile(mod_path .. "/nodes/gear_lever.lua")
 dofile(mod_path .. "/nodes/relay.lua")
+dofile(mod_path .. "/nodes/node_placer.lua")
+dofile(mod_path .. "/nodes/node_digger.lua")
+dofile(mod_path .. "/nodes/node_detector.lua")
+dofile(mod_path .. "/nodes/piston.lua")
 
 dofile(mod_path .. "/items/wirecutter.lua")
+dofile(mod_path .. "/items/welder.lua")
 
 dofile(mod_path .. "/compat/aliases.lua")

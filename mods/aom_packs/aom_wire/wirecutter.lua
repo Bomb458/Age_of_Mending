@@ -16,11 +16,12 @@ end
 
 function aom_wire.wirecutters.on_use(itemstack, player, pointed_thing)
     if (not pointed_thing) or (not pointed_thing.under) then return itemstack end
-    local pi = aom_wire.wirecutters.check_player(player)
     local node = minetest.get_node_or_nil(pointed_thing.under)
-    -- by definition, can only link from output nodes
     if node and (minetest.get_item_group(node.name, "wire_output") > 0) then
         local meta = minetest.get_meta(pointed_thing.under)
+		if (meta:get_string("aom_wire_target") == "")
+        and (meta:get_string("aom_wire_targetv2") == "") then
+            return end
         meta:set_string("aom_wire_target", "")
         meta:set_string("aom_wire_targetv2", "")
         minetest.sound_play("aom_fire_extinguish", {

@@ -27,22 +27,47 @@ function aom_wire.dist2(p1, p2)
     return (p1.x-p2.x)^2 + (p1.y-p2.y)^2 + (p1.z-p2.z)^2
 end
 
+function aom_wire.update_meta_uid(pos)
+    local meta = core.get_meta(pos)
+    local uid = meta:get_string("uid")
+    if uid == "" then
+        uid = string.format("%X", math.random(16^4-1))
+        meta:set_string("uid", uid)
+    end
+    return uid
+end
+
+function aom_wire.get_meta_uid(pos)
+    return core.get_meta(pos):get_string("uid")
+end
+
+
 function aom_wire.activate_node_outputs(pos, player, payload)
     -- go through each output
+    -- aom_climate.debug_particle(pos, "#ff0", 1, vector.new(0, 6, 0), 5)
     local outputs = aom_wire.get_outputs(pos)
+    local uid = aom_wire.update_meta_uid(pos)
     for i, offset in ipairs(outputs or {}) do repeat
+        -- if node has moved, abort
+        if uid ~= aom_wire.get_meta_uid(pos) then return false end
         local p = pos + offset
         local n = core.get_node_or_nil(p)
         if not n then break end
         local ndef = core.registered_nodes[n.name]
+
+        -- aom_climate.debug_particle(p, "#0f0", 1, vector.new(0, 2, 0), 5)
         if ndef._on_wire_input ~= nil then
-            ndef._on_wire_input(p, player, pos, payload)
+            if ndef._on_wire_input(p, player, pos, payload) == false then
+                return false
+            end
         end
     until true end
+    if uid ~= aom_wire.get_meta_uid(pos) then return false end
+    return true
 end
 
 function aom_wire.activate(pos, player, payload)
-    aom_wire.activate_node_outputs(pos, player, payload)
+    return aom_wire.activate_node_outputs(pos, player, payload)
 end
 
 function aom_wire.add_output(pos, target, max_targets)
