@@ -285,17 +285,13 @@ local wolf = {
                 end
 
                 local dist = aom_entity_api.get_target_dist(self)
-                if dist and dist > 60 then return "roam" end
+                if dist and dist > 50 then return "roam" end
 
                 -- aom_entity_api.get_target(self, nil, {no_to_pos=true})
                 if not self._aom_target and self._aom_state_time > 5 then
                     return "roam"
                 elseif self._aom_target then
-                    self._aom_run_from_pos = self._aom_target:get_pos()
-                end
-
-                if self._aom_run_from_pos then
-                    aom_entity_api.run_from(self, self._aom_run_from_pos, {})
+                    aom_entity_api.run_from(self, self._aom_target:get_pos(), {})
                 end
 
                 if (not self._aom_to_pos) and not self._aom_time_before_idle then

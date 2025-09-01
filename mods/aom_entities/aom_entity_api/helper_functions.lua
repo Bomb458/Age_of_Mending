@@ -322,7 +322,7 @@ function aom_entity_api.run_from(self, from_pos, flag)
     if flag == nil then flag = {} end
     if not self._aom_to_pos then
         local pos = self.object:get_pos()
-        local dir = vector.normalize(vector.subtract(from_pos, pos))
+        local dir = vector.direction(pos, from_pos)
         local yaw = minetest.dir_to_yaw(dir)
         if flag.angle_deviation then
             yaw = yaw + (math.random()*2-1) * flag.angle_deviation
@@ -330,22 +330,20 @@ function aom_entity_api.run_from(self, from_pos, flag)
         if flag.angle then
             yaw = yaw + flag.angle
         end
+        dir = core.yaw_to_dir(yaw)
         pos = vector.add(pos, vector.multiply(dir, -(flag.distance or 20)))
-
         local ground = aom_entity_api.find_ground_at(pos, 10) or pos
-
         local node = minetest.get_node(ground)
         if (not flag.allow_liquids) and (minetest.get_item_group(node.name, "liquid") ~= 0) then
             pos = vector.add(pos, vector.multiply(dir, (flag.distance or 20)))
             ground = aom_entity_api.find_ground_at(pos, 10) or pos
         end
-
         self._aom_to_pos = ground or pos
+        aom_entity_api.get_path(self, aom_entity_api.min_cost)
     end
 
     if self._aom_to_pos then
         -- minetest.log(self._aom_to_pos and "flee" or "no pos")
-        aom_entity_api.get_path(self, aom_entity_api.min_cost)
         aom_entity_api.do_path(self)
     end
 end
