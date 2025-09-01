@@ -17,11 +17,11 @@ end
 
 function aom_util.output_item_list(player_name)
     local mod = {}
-    local file = io.open(save_path..DIR_DELIM.."item_list.txt", "w")
+    local file = io.open(save_path.."/item_list.txt", "w")
     if not file then return end
     file:write("") -- flush the file
     file:close()
-    file = io.open(save_path..DIR_DELIM.."item_list.txt", "a")
+    file = io.open(save_path.."/item_list.txt", "a")
     if not file then return end
     local c = 0
     for iname, idef in pairs(minetest.registered_items) do
@@ -47,7 +47,7 @@ function aom_util.output_item_list(player_name)
     file:write("\n\nTotal nodes: "..(nodecount).."\nTotal unique nodes: "..(fullnodecount).."\nTotal items: "..(itemcount-nodecount))
     file:close()
     -- TL: @1 is a filepath ("minetest/worlds/worldname/item_list.txt")
-    core.chat_send_player(player_name, S("Finished compiling a list of all items. Output to @1", save_path..DIR_DELIM.."item_list.txt"))
+    core.chat_send_player(player_name, S("Finished compiling a list of all items. Output to @1", save_path.."/item_list.txt"))
 end
 
 minetest.register_chatcommand("get_item_list", {

@@ -423,4 +423,4 @@ minetest.register_node('aom_wood:hot_coals', {
   end,
 })
 
-dofile(mod_path .. DIR_DELIM .. "scaffolding.lua")
+dofile(mod_path .. "/scaffolding.lua")

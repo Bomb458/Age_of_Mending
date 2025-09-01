@@ -3,4 +3,4 @@ local mod_path = minetest.get_modpath(mod_name)
 
 aom_spawn_inhibitors = {}
 
-dofile(mod_path .. DIR_DELIM .. "api.lua")
+dofile(mod_path .. "/api.lua")

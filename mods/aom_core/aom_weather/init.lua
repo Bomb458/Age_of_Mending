@@ -7,11 +7,11 @@ aom_weather = {}
 aom_weather.registered_weathers = {}
 
 
-dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "aom_igm_interface.lua")
-dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "internal.lua")
--- dofile(mod_path .. DIR_DELIM .. "api.lua")
+dofile(mod_path .. "/scripts" .. "/aom_igm_interface.lua")
+dofile(mod_path .. "/scripts" .. "/internal.lua")
+-- dofile(mod_path .. "/api.lua")
 
-dofile(mod_path .. DIR_DELIM .. "weathers" .. DIR_DELIM .. "light_rain.lua")
-dofile(mod_path .. DIR_DELIM .. "weathers" .. DIR_DELIM .. "heavy_rain.lua")
-dofile(mod_path .. DIR_DELIM .. "weathers" .. DIR_DELIM .. "heavy_snow.lua")
-dofile(mod_path .. DIR_DELIM .. "weathers" .. DIR_DELIM .. "snow.lua")
+dofile(mod_path .. "/weathers" .. "/light_rain.lua")
+dofile(mod_path .. "/weathers" .. "/heavy_rain.lua")
+dofile(mod_path .. "/weathers" .. "/heavy_snow.lua")
+dofile(mod_path .. "/weathers" .. "/snow.lua")

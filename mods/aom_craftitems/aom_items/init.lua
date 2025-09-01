@@ -3,10 +3,10 @@ local mod_path = minetest.get_modpath(mod_name)
 
 aom_items = {}
 
-dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "wood.lua")
-dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "ores.lua")
-dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "bars.lua")
-dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "fibre.lua")
-dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "soil.lua")
-dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "buckets.lua")
-dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "explosives.lua")
+dofile(mod_path .. "/items" .. "/wood.lua")
+dofile(mod_path .. "/items" .. "/ores.lua")
+dofile(mod_path .. "/items" .. "/bars.lua")
+dofile(mod_path .. "/items" .. "/fibre.lua")
+dofile(mod_path .. "/items" .. "/soil.lua")
+dofile(mod_path .. "/items" .. "/buckets.lua")
+dofile(mod_path .. "/items" .. "/explosives.lua")

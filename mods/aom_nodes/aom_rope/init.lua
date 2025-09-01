@@ -4,6 +4,6 @@ local S = minetest.get_translator(mod_name)
 
 aom_rope = {}
 
-dofile(mod_path .. DIR_DELIM .. "rope.lua")
-dofile(mod_path .. DIR_DELIM .. "rope_coil.lua")
-dofile(mod_path .. DIR_DELIM .. "chain.lua")
+dofile(mod_path .. "/rope.lua")
+dofile(mod_path .. "/rope_coil.lua")
+dofile(mod_path .. "/chain.lua")

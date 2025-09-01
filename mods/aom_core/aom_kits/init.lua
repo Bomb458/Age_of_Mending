@@ -7,5 +7,5 @@ aom_kits = {
     k={},
 }
 
-dofile(mod_path .. DIR_DELIM .. "api.lua")
-dofile(mod_path .. DIR_DELIM .. "kits.lua")
+dofile(mod_path .. "/api.lua")
+dofile(mod_path .. "/kits.lua")

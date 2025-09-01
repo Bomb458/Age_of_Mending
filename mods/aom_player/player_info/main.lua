@@ -69,11 +69,11 @@ local function get_shell()
 end
 
 
-dofile(mod_path .. DIR_DELIM .. "controls.lua")
-dofile(mod_path .. DIR_DELIM .. "head_in_node.lua")
-dofile(mod_path .. DIR_DELIM .. "positions.lua")
-dofile(mod_path .. DIR_DELIM .. "debug.lua")
-dofile(mod_path .. DIR_DELIM .. "damage.lua")
+dofile(mod_path .. "/controls.lua")
+dofile(mod_path .. "/head_in_node.lua")
+dofile(mod_path .. "/positions.lua")
+dofile(mod_path .. "/debug.lua")
+dofile(mod_path .. "/damage.lua")
 
 function player_info.get(object)
     if minetest.is_player(object) then

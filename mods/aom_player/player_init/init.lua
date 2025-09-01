@@ -3,7 +3,7 @@ local mod_path = core.get_modpath(mod_name)
 
 player_init = {}
 
-dofile(mod_path .. DIR_DELIM .. "inventory.lua")
+dofile(mod_path .. "/inventory.lua")
 
 core.register_on_dieplayer(function(player, reason)
     player:get_meta():set_string("dead", "true")

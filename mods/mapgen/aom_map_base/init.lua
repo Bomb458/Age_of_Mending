@@ -33,14 +33,14 @@ function aom_biomes.register_biome(biome, groups)
 end
 
 
-dofile(mod_path .. DIR_DELIM .. "structure_spawning" .. DIR_DELIM .. "cabins.lua")
-dofile(mod_path .. DIR_DELIM .. "structure_spawning" .. DIR_DELIM .. "ruins.lua")
-dofile(mod_path .. DIR_DELIM .. "structure_spawning" .. DIR_DELIM .. "boulders.lua")
+dofile(mod_path .. "/structure_spawning" .. "/cabins.lua")
+dofile(mod_path .. "/structure_spawning" .. "/ruins.lua")
+dofile(mod_path .. "/structure_spawning" .. "/boulders.lua")
 
-dofile(mod_path .. DIR_DELIM .. "aliases.lua")
-dofile(mod_path .. DIR_DELIM .. "biomes.lua")
-dofile(mod_path .. DIR_DELIM .. "ores" .. DIR_DELIM .. "soil_types.lua")
-dofile(mod_path .. DIR_DELIM .. "ores.lua")
+dofile(mod_path .. "/aliases.lua")
+dofile(mod_path .. "/biomes.lua")
+dofile(mod_path .. "/ores" .. "/soil_types.lua")
+dofile(mod_path .. "/ores.lua")
 
 
 minetest.register_chatcommand("biome", {

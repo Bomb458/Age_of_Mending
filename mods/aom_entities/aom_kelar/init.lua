@@ -2,8 +2,8 @@ local mod_name = minetest.get_current_modname()
 local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
-dofile(mod_path .. DIR_DELIM .. "spawning.lua")
-dofile(mod_path .. DIR_DELIM .. "rock_projectile.lua")
+dofile(mod_path .. "/spawning.lua")
+dofile(mod_path .. "/rock_projectile.lua")
 
 aom_kelar = {}
 function aom_kelar.do_sound(self, name, gain)

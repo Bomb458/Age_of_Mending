@@ -4,4 +4,4 @@ local S = minetest.get_translator(mod_name)
 
 aom_crafters = {}
 
-dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "crafting_bench.lua")
+dofile(mod_path .. "/nodes" .. "/crafting_bench.lua")

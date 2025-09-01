@@ -31,44 +31,44 @@ aom_dimensions.register_dimension({
 })
 
 -- utilities
-dofile(mod_path .. DIR_DELIM .. "utilities.lua")
+dofile(mod_path .. "/utilities.lua")
 
 
 -- nodes
-dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "glow_rock.lua")
-dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "lava_coral.lua")
-dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "lava_rock.lua")
-dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "lava_brick.lua")
-dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "soils.lua")
-dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "ores.lua")
-dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "mythrite.lua")
-dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "fog.lua")
-dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "arlior.lua")
-dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "arlior_plants.lua")
-dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "arlior_brick.lua")
-dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "arlior_growth.lua")
-dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "worknodes.lua")
+dofile(mod_path .. "/nodes" .. "/glow_rock.lua")
+dofile(mod_path .. "/nodes" .. "/lava_coral.lua")
+dofile(mod_path .. "/nodes" .. "/lava_rock.lua")
+dofile(mod_path .. "/nodes" .. "/lava_brick.lua")
+dofile(mod_path .. "/nodes" .. "/soils.lua")
+dofile(mod_path .. "/nodes" .. "/ores.lua")
+dofile(mod_path .. "/nodes" .. "/mythrite.lua")
+dofile(mod_path .. "/nodes" .. "/fog.lua")
+dofile(mod_path .. "/nodes" .. "/arlior.lua")
+dofile(mod_path .. "/nodes" .. "/arlior_plants.lua")
+dofile(mod_path .. "/nodes" .. "/arlior_brick.lua")
+dofile(mod_path .. "/nodes" .. "/arlior_growth.lua")
+dofile(mod_path .. "/nodes" .. "/worknodes.lua")
 
 -- items
-dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "craftitems.lua")
-dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "tools.lua")
-dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "cortite_sceptre.lua")
-if aom_hammer ~= nil then dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "hammer.lua") end
+dofile(mod_path .. "/items" .. "/craftitems.lua")
+dofile(mod_path .. "/items" .. "/tools.lua")
+dofile(mod_path .. "/items" .. "/cortite_sceptre.lua")
+if aom_hammer ~= nil then dofile(mod_path .. "/items" .. "/hammer.lua") end
 
 -- mobs
-dofile(mod_path .. DIR_DELIM .. "mobs" .. DIR_DELIM .. "coral_bug.lua")
+dofile(mod_path .. "/mobs" .. "/coral_bug.lua")
 
 -- mapgen
-dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "biomes.lua")
-dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "caverns.lua")
-dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "columns.lua")
-dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "overworld_blend.lua")
-dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "base_terrain.lua")
-dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "soils.lua")
+dofile(mod_path .. "/mapgen" .. "/biomes.lua")
+dofile(mod_path .. "/mapgen" .. "/scripts" .. "/caverns.lua")
+dofile(mod_path .. "/mapgen" .. "/scripts" .. "/columns.lua")
+dofile(mod_path .. "/mapgen" .. "/scripts" .. "/overworld_blend.lua")
+dofile(mod_path .. "/mapgen" .. "/scripts" .. "/base_terrain.lua")
+dofile(mod_path .. "/mapgen" .. "/soils.lua")
 
 -- do this after everything else in mapgen so you know which nodes are topsoil and which are ceiling
-dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "cleaner.lua")
+dofile(mod_path .. "/mapgen" .. "/scripts" .. "/cleaner.lua")
 
 -- do decorations and ores last
-dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "decorations.lua")
-dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "ore.lua")
+dofile(mod_path .. "/mapgen" .. "/decorations.lua")
+dofile(mod_path .. "/mapgen" .. "/ore.lua")

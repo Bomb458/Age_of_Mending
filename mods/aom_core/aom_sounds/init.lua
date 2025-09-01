@@ -4,5 +4,5 @@ local S = minetest.get_translator(mod_name)
 
 aom_sounds = {}
 
-dofile(mod_path .. DIR_DELIM .. "system.lua")
-dofile(mod_path .. DIR_DELIM .. "soundspecs.lua")
+dofile(mod_path .. "/system.lua")
+dofile(mod_path .. "/soundspecs.lua")

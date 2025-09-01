@@ -18,8 +18,8 @@ gm_windmills.extra_minp = vector.subtract(gm_windmills.minp, _size)
 gm_windmills.gamestate = "waiting"
 gm_windmills.windmill_count = 0
 
-dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "mapgen.lua")
-dofile(mod_path .. DIR_DELIM .. "scripts" .. DIR_DELIM .. "gamemode.lua")
+dofile(mod_path .. "/scripts" .. "/mapgen.lua")
+dofile(mod_path .. "/scripts" .. "/gamemode.lua")
 
-dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "windmill.lua")
-dofile(mod_path .. DIR_DELIM .. "entities" .. DIR_DELIM .. "rocket.lua")
+dofile(mod_path .. "/nodes" .. "/windmill.lua")
+dofile(mod_path .. "/entities" .. "/rocket.lua")

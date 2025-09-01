@@ -484,6 +484,6 @@ end
 
 local mod_path = minetest.get_modpath(minetest.get_current_modname())
 
-dofile(mod_path .. DIR_DELIM .. "helper_functions.lua")
-dofile(mod_path .. DIR_DELIM .. "mob_drops.lua")
-dofile(mod_path .. DIR_DELIM .. "damage" .. DIR_DELIM .. "damage.lua")
+dofile(mod_path .. "/helper_functions.lua")
+dofile(mod_path .. "/mob_drops.lua")
+dofile(mod_path .. "/damage" .. "/damage.lua")

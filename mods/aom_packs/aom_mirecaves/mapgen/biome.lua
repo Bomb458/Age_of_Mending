@@ -70,7 +70,7 @@ local npt = {
 }
 
 if (aom_mirecaves.mg_name ~= "flat") and (aom_mirecaves.mg_name ~= "singlenode") then
-    dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "biome_terrain.lua")
+    dofile(mod_path .. "/mapgen" .. "/biome_terrain.lua")
 end
 
 --|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
@@ -243,7 +243,7 @@ minetest.register_ore({
 
 
 
-dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "lights.lua")
+dofile(mod_path .. "/mapgen" .. "/lights.lua")
 
 
 

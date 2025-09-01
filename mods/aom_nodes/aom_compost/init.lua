@@ -2,7 +2,7 @@ local S = core.get_translator(core.get_current_modname())
 
 aom_compost = {}
 
--- dofile(mod_path .. DIR_DELIM .. "api.lua")
+-- dofile(mod_path .. "/api.lua")
 
 local function get_random_time()
     return math.random(500,600)

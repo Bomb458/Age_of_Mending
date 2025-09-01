@@ -291,4 +291,4 @@ minetest.register_tool("aom_tools:diamond_axe", {
     groups = { axe = 4, treefeller = 1 },
 })
 
-dofile(mod_path .. DIR_DELIM .. "crafting.lua")
+dofile(mod_path .. "/crafting.lua")

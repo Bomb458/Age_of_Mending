@@ -32,9 +32,9 @@ aom_mob_spawn.cap = {
     passive = {max = 20, cur = 0},
 }
 
-dofile(mod_path .. DIR_DELIM .. "spawn_rule_register.lua")
-dofile(mod_path .. DIR_DELIM .. "spawn_rule_helpers.lua")
-dofile(mod_path .. DIR_DELIM .. "spawner.lua")
+dofile(mod_path .. "/spawn_rule_register.lua")
+dofile(mod_path .. "/spawn_rule_helpers.lua")
+dofile(mod_path .. "/spawner.lua")
 
 minetest.register_chatcommand("mob_spawning", {
     params = "",

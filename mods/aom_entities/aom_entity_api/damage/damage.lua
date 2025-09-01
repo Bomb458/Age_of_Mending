@@ -3,7 +3,7 @@
 aom_entity_api.damage = {}
 
 local mod_path = minetest.get_modpath(minetest.get_current_modname())
-dofile(mod_path .. DIR_DELIM .. "damage" .. DIR_DELIM .. "weapons.lua")
+dofile(mod_path .. "/damage" .. "/weapons.lua")
 
 local me = aom_entity_api.damage
 

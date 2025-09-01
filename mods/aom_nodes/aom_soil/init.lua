@@ -4,4 +4,4 @@ local mod_path = minetest.get_modpath(mod_name)
 
 aom_soil = {}
 
-dofile(mod_path .. DIR_DELIM .. "nodes.lua")
+dofile(mod_path .. "/nodes.lua")

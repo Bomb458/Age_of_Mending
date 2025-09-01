@@ -3,4 +3,4 @@ local mod_path = minetest.get_modpath(mod_name)
 
 aom_seelie = {}
 
-dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "seelie_shrine.lua")
+dofile(mod_path .. "/nodes" .. "/seelie_shrine.lua")

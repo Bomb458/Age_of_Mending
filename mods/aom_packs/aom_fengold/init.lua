@@ -4,8 +4,8 @@ local mod_path = minetest.get_modpath(mod_name)
 aom_fengold = {}
 
 -- items
-dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "gilding.lua")
+dofile(mod_path .. "/items" .. "/gilding.lua")
 
 -- nodes
-dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "gilded.lua")
+dofile(mod_path .. "/nodes" .. "/gilded.lua")
 

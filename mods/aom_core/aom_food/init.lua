@@ -53,6 +53,6 @@ function aom_food.eat(effects, leftover_itemstring, soundspec)
 end
 
 
-dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "just_cooked.lua")
-dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "soups.lua")
+dofile(mod_path .. "/items" .. "/just_cooked.lua")
+dofile(mod_path .. "/items" .. "/soups.lua")
 

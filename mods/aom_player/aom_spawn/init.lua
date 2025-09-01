@@ -15,13 +15,13 @@ local world_data = {
 
 local function save_spawn_data()
     local data = minetest.serialize(world_data)
-    local file = io.open(save_path..DIR_DELIM.."aom_spawn.txt", "w")
+    local file = io.open(save_path.."/aom_spawn.txt", "w")
     if not file then return end
     file:write(data)
     file:close()
 end
 local function load_spawn_data()
-    local file = io.open(save_path..DIR_DELIM.."aom_spawn.txt", "r")
+    local file = io.open(save_path.."/aom_spawn.txt", "r")
     if not file then return end
     local data = minetest.deserialize(file:read("a"), true)
     file:close()

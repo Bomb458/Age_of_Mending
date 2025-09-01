@@ -74,6 +74,6 @@ minetest.register_ore({
 
 
 -- biome soil lists
-dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "biome_soils" .. DIR_DELIM .. "underworld_coral.lua")
-dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "biome_soils" .. DIR_DELIM .. "arlior_meadow.lua")
-dofile(mod_path .. DIR_DELIM .. "mapgen" .. DIR_DELIM .. "biome_soils" .. DIR_DELIM .. "arlior_growth.lua")
+dofile(mod_path .. "/mapgen" .. "/biome_soils" .. "/underworld_coral.lua")
+dofile(mod_path .. "/mapgen" .. "/biome_soils" .. "/arlior_meadow.lua")
+dofile(mod_path .. "/mapgen" .. "/biome_soils" .. "/arlior_growth.lua")

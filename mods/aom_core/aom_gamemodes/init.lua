@@ -7,7 +7,7 @@ aom_gamemodes = {}
 local pl = {}
 
 if true then
-    local folder_path = save_path..DIR_DELIM.."aom_gamemodes"
+    local folder_path = save_path .. "/aom_gamemodes"
     minetest.mkdir(folder_path)
 end
 

@@ -4,7 +4,7 @@ local mod_path = minetest.get_modpath(mod_name)
 local callback_on_complete
 
 function gm_windmills.sch(name)
-    return (mod_path .. DIR_DELIM .. "schematics" .. DIR_DELIM .. name .. ".mts")
+    return (mod_path .. "/schematics/" .. name .. ".mts")
 end
 
 local function test_callback(calls_remaining)

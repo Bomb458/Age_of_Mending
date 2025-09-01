@@ -4,7 +4,7 @@ local S = minetest.get_translator(mod_name)
 
 aom_ambiance = {}
 
-dofile(mod_path .. DIR_DELIM .. "api.lua")
+dofile(mod_path .. "/api.lua")
 
 
 

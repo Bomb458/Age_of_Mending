@@ -6,4 +6,4 @@ local S = minetest.get_translator(mod_name)
 aom_doors = {}
 
 
-dofile(mod_path .. DIR_DELIM .. "api.lua")
+dofile(mod_path .. "/api.lua")

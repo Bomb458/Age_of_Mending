@@ -3,7 +3,7 @@ local mod_path = minetest.get_modpath(mod_name)
 
 aom_fire = {}
 
-dofile(mod_path .. DIR_DELIM .. "nodes.lua")
+dofile(mod_path .. "/nodes.lua")
 
 -- items
-dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "flint_and_steel.lua")
+dofile(mod_path .. "/items" .. "/flint_and_steel.lua")

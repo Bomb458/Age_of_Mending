@@ -5,4 +5,4 @@ aom_storage = {}
 
 
 -- nodes
-dofile(mod_path .. DIR_DELIM .. "nodes" .. DIR_DELIM .. "chest.lua")
+dofile(mod_path .. "/nodes" .. "/chest.lua")

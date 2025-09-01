@@ -4,6 +4,6 @@ local S = minetest.get_translator(mod_name)
 
 aom_vars = {}
 
-dofile(mod_path .. DIR_DELIM .. "vars" .. DIR_DELIM .. "settings.lua")
-dofile(mod_path .. DIR_DELIM .. "vars" .. DIR_DELIM .. "world.lua")
+dofile(mod_path .. "/vars" .. "/settings.lua")
+dofile(mod_path .. "/vars" .. "/world.lua")
 

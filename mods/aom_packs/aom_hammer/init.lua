@@ -4,6 +4,6 @@ local mod_path = minetest.get_modpath(mod_name)
 
 aom_hammer = {}
 
-dofile(mod_path .. DIR_DELIM .. "api.lua")
+dofile(mod_path .. "/api.lua")
 
-dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "hammer.lua")
+dofile(mod_path .. "/items" .. "/hammer.lua")

@@ -6,6 +6,6 @@ local S = minetest.get_translator(mod_name)
 aom_bow = {}
 
 
-dofile(mod_path .. DIR_DELIM .. "entities" .. DIR_DELIM .. "fenn_spear_entity.lua")
-dofile(mod_path .. DIR_DELIM .. "items" .. DIR_DELIM .. "fenn_spear.lua")
+dofile(mod_path .. "/entities" .. "/fenn_spear_entity.lua")
+dofile(mod_path .. "/items" .. "/fenn_spear.lua")
 

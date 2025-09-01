@@ -5,4 +5,4 @@ aom_dyes = {}
 
 aom_dyes.dye_list = {}
 
-dofile(mod_path .. DIR_DELIM .. "dyes.lua")
+dofile(mod_path .. "/dyes.lua")

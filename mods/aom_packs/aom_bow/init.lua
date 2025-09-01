@@ -6,6 +6,6 @@ local S = minetest.get_translator(mod_name)
 aom_bow = {}
 
 
-dofile(mod_path .. DIR_DELIM .. "arrow.lua")
-dofile(mod_path .. DIR_DELIM .. "bow.lua")
+dofile(mod_path .. "/arrow.lua")
+dofile(mod_path .. "/bow.lua")
 

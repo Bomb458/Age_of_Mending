@@ -6,10 +6,10 @@ local S = minetest.get_translator(mod_name)
 aom_elemental = {}
 
 
-dofile(mod_path .. DIR_DELIM .. "items.lua")
-dofile(mod_path .. DIR_DELIM .. "effects.lua")
+dofile(mod_path .. "/items.lua")
+dofile(mod_path .. "/effects.lua")
 
-dofile(mod_path .. DIR_DELIM .. "stone.lua")
-dofile(mod_path .. DIR_DELIM .. "magma.lua")
+dofile(mod_path .. "/stone.lua")
+dofile(mod_path .. "/magma.lua")
 
-dofile(mod_path .. DIR_DELIM .. "spawning.lua")
+dofile(mod_path .. "/spawning.lua")
