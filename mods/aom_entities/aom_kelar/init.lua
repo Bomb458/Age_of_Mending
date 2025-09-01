@@ -30,6 +30,19 @@ local function alert_nearby_kelar(self, target, dist)
     end
 end
 
+local function send_attack(self, target, base_damage)
+    if minetest.get_modpath("aom_combat") then
+        aom_combat.attack.send_attack(nil, self.object, target, {attack={
+            base_damage = base_damage
+        }})
+    else
+        target:punch(self.object, 1.0, {
+            full_punch_interval = 1.0,
+            damage_groups = base_damage
+        }, nil)
+    end
+end
+
 
 local kelar = {
     initial_properties = {
@@ -245,13 +258,8 @@ local kelar = {
                 aom_entity_api.rotate_to_path(self, dtime*3)
 
                 local has_los = aom_entity_api.has_los_to_object(self, self._aom_target)
-                if has_los then
-                    aom_entity_api.punch_in_radius(self, 1, 2.5, {
-                        damage_groups = {
-                            pierce=2,
-                            slash=1,
-                        }
-                    })
+                if has_los and dist and dist < 3 and math.random() < 0.02 then
+                    return "punch"
                 end
 
                 if self._aom_target then
@@ -353,6 +361,33 @@ local kelar = {
                 end
             end,
         },
+        punch = {
+            animation = "punch",
+            on_state_start = function(self)
+                local vel = self.object:get_velocity()
+                vel.x = 0
+                vel.z = 0
+                self.object:set_velocity(vel)
+            end,
+            step = function(self, dtime, moveresult)
+                if not self._aom_target then
+                    aom_entity_api.get_target(self)
+                    if not self._aom_target then return "charge" end
+                end
+                local dist = aom_entity_api.get_target_dist(self)
+                aom_entity_api.rotate_to_target(self, dtime*3)
+
+                if self._aom_since_attack > 1 and self._aom_state_time > 0.6 and dist and dist < 3 then
+                    self._aom_since_attack = 0
+                    send_attack(self, self._aom_target, {
+                        blunt = 3,
+                    })
+                end
+                if self._aom_state_time > 25 * (1 / aom_entity_api.get_current_animation_length(self)) then
+                    return "charge"
+                end
+            end,
+        },
         pre_lunge = {
             animation = "pre_lunge",
             on_state_start = function(self)
@@ -418,12 +453,9 @@ local kelar = {
                 local dist = aom_entity_api.get_target_dist(self, 1.5)
                 if self._aom_since_attack >= 1 and dist and dist < 2
                 and aom_entity_api.has_los_to_object(self, self._aom_target) then
-                    self._aom_target:punch(self.object, 1.0, {
-                        full_punch_interval = 1.0,
-                        damage_groups = {
-                            blunt=4,
-                        }
-                    }, nil)
+                    send_attack(self, self._aom_target, {
+                        blunt = 3,
+                    })
                     self._aom_since_attack = 0
                 end
             end,
@@ -537,6 +569,7 @@ local kelar = {
         pre_lunge = {frames={x=110, y=114}, blend=0.2, speed = 24, loop = false},
         lunge = {frames={x=115, y=149}, blend=0.2, speed = 32, loop = false},
         throw = {frames={x=60, y=106}, blend=0.2, speed = 24, loop = false},
+        punch = {frames={x=80, y=106}, blend=0.2, speed = 24, loop = false},
         death = {frames={x=150, y=169}, blend=0.2, speed = 24, loop = false},
     },
     _aom_wander = 3,
