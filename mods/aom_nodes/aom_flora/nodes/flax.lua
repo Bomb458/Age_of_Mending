@@ -78,7 +78,7 @@ minetest.register_craft({
 
 minetest.register_node("aom_flora:flax_seeds", {
     description = S("Flax Seed"),
-    _tt_long_desc = S("Can be planted."),
+    _tt_long_desc = S("Can be planted.") .. "\n" .. S("Needs sunlight to grow."),
     inventory_image = "aom_flax_seeds.png",
     wield_image = "aom_flax_seeds.png",
     drawtype = "airlike",
@@ -107,7 +107,6 @@ for i=0, 4 do
     flax_variants[#flax_variants+1] = 'aom_flora:flax_' .. i
     minetest.register_node('aom_flora:flax_' .. i, {
         description = S("Flax Plant"),
-        _tt_long_desc = S("Needs sunlight to grow."),
         drawtype = "plantlike",
         walkable = false,
         waving = 1,
