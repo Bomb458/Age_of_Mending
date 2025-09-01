@@ -31,6 +31,23 @@ local function get_node_info(pos)
     return node, minetest.registered_nodes[node.name]
 end
 
+local function get_ndef(pos)
+    return core.registered_nodes[core.get_node(pos).name]
+end
+
+-- uses buildable_to to guess where a node will be placed, or nil if can't place
+function aom_util.get_place_position_from_pointed_thing(pointed_thing)
+    local ndef_under = get_ndef(pointed_thing.under)
+    local ndef_above = get_ndef(pointed_thing.above)
+    if ndef_under.buildable_to then
+        return pointed_thing.under
+    elseif ndef_above.buildable_to then
+        return pointed_thing.above
+    else
+        return nil -- can't place
+    end
+end
+
 -- places the node so that the base of the node is attached to the face of the node you're pointing at
 function aom_util.rotate_and_place(itemstack, placer, pointed_thing)
     if not placer then return itemstack end
