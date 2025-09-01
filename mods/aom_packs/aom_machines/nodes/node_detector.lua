@@ -112,7 +112,7 @@ local update_causes = {place=true, dig=true, move=false, liquid=true}
 core.register_node("aom_machines:node_detector", {
     description = S("Node Detector"),
     _tt_color = 3,
-    _tt_long_desc = S("Can be connected to inputs using wirecutters.\n") .. "\n" ..
+    _tt_long_desc = S("Can be connected to inputs using wirecutters.") .. "\n" ..
         -- TL: 1a
         S("Detects nodes in front and sends a signal if:") .. "\n" ..
         -- TL: list of conditions for 1a
