@@ -407,10 +407,10 @@ minetest.register_entity("aom_elementals:stone", {
     _knockback = 0.1,
     on_activate = function(self, staticdata, dtime_s)
         self.object:set_armor_groups({
-            pierce=70,
-            slash=0,
-            blunt=150,
-            magic=200,
+            pierce=50,
+            slash=5,
+            blunt=80,
+            magic=100,
             poison=0,
         })
         aom_entity_api.on_activate(self, staticdata, dtime_s)
