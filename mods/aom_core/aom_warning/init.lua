@@ -4,17 +4,17 @@ aom_warning = {}
 
 local formspec = table.concat({
     "formspec_version[6]",
-    "size[24.0,12.0]",
+    "size[12.0,12.0]",
     "no_prepend[]",
     "bgcolor[#00000000]",
-    "image[6,0;12,12;bform_bg_opaque.png^[multiply:#19181f^(bform_bg_outline.png^[multiply:#000);28]",
+    "image[0,0;12,12;bform_bg_opaque.png^[multiply:#19181f^(bform_bg_outline.png^[multiply:#000);28]",
     "style_type[image_button;bgimg=blank.png;bgimg_hovered=blank.png]",
     "style_type[image_button;border=false]",
 
-    "image[10.1,0.6;4,2;aom_title_2x1.png^[colorize:#00000040:250]",
-    "image[10,0.4;4,2;aom_title_2x1.png]",
+    "image[4.1,0.6;4,2;aom_title_2x1.png^[colorize:#00000040:250]",
+    "image[4,0.4;4,2;aom_title_2x1.png]",
 
-    "container[7,3]",
+    "container[1,3]",
         "textarea[0,0.5;10,1.5;; ;",
             core.formspec_escape(S("This game is in alpha. Breaking changes will happen, and will usually (but not guaranteed) be listed in the official changelog:")),
         "]",
