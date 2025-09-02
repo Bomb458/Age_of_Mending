@@ -132,7 +132,7 @@ if minetest.get_modpath("aom_tcraft") then
         items = {
             ["unobtainable"] = 1,
         },
-        unobtainable = true,
+        hide_if_not_craftable = true,
     })
 end
 

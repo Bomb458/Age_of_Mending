@@ -5,7 +5,7 @@ local is_flat_creative = mg_name and ((mg_name == "flat") or (mg_name == "single
 
 minetest.register_node("aom_util:barrier", {
     description = S("Barrier"),
-    groups = { solid = 1, blast_resistance = -1, unobtainable = 1 },
+    groups = { solid = 1, blast_resistance = -1, unobtainable = 1, not_in_creative_inventory = 1, },
     paramtype = 'light',
     drawtype = "airlike",
     sunlight_propagates = true,

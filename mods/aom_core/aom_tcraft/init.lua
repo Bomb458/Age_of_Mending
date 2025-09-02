@@ -383,7 +383,7 @@ local function add_crafts_for_noncraftable_nodes()
                 items = {
                     ["unobtainable"] = 1
                 },
-                unobtainable = true,
+                hide_if_not_craftable = true,
             })
         end
     end

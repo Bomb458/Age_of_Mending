@@ -161,7 +161,8 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
     and pi.tab ~= "shapes" then
         for _, recipes in ipairs(all_crafts) do
             for __, recipe in ipairs(recipes) do repeat
-                if recipe.unobtainable then break end
+                if recipe.hide_if_not_craftable then break end
+                if recipe.items.unobtainable then break end
                 if recipe.method ~= method and (recipe.method and method ~= "normal") then break end
                 if recipe_log[recipe] then break end
                 if (table.indexof(recipe.method, method) > 0)
