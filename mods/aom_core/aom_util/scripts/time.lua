@@ -33,7 +33,7 @@ minetest.register_globalstep(on_globalstep)
 
 minetest.unregister_chatcommand("time")
 minetest.register_chatcommand("time", {
-    params = "",
+    params = "/time lock 0.5 ... /time day ... /time night ... /time set 0.3",
     description = S("Forcibly sets the time and keeps it there. Uses sine scale, 0 midnight, 0.5 noon, 1 midnight."),
     privs = {},
     func = function(name, params)
@@ -51,7 +51,7 @@ minetest.register_chatcommand("time", {
                 aom_util.time.force_set_time(num % 1)
                 return true, S("Forcing time to stay at " .. tostring(num % 1))
             else
-                aom_util.time.force_set_time(false)
+                aom_util.time.force_set_time()
                 return true, S("Releasing forced time.")
             end
         end

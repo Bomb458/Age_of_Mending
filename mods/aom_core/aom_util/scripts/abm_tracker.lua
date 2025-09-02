@@ -24,9 +24,9 @@ minetest.register_globalstep(function(dtime)
     local total = 0
     for trace, callcount in pairs(abm_calls) do
         total = total + callcount
-        if output_next then minetest.chat_send_all(trace.." : "..callcount) end
+        if output_next then minetest.chat_send_all(trace.." calls: "..callcount.." avg: "..avg) end
         abm_calls[trace] = 0
     end
     if output_next then output_next = false end
-    avg = ((avg * 39) + total)/40
+    avg = ((avg * 9) + total)/10
 end)
