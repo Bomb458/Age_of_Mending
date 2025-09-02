@@ -139,7 +139,7 @@ local _t = 0.1
 local on_globalstep = function(dtime)
     _t = _t - dtime
     if _t > 0 then return end
-    _t = 0.2
+    _t = 0.5
 
     for i, player in ipairs(minetest.get_connected_players()) do
         local new_spec = ""

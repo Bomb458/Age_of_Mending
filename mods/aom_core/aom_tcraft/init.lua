@@ -9,18 +9,25 @@ local pl = {}
 aom_tcraft.checks_per_step = 100
 
 local all_crafts_size = 0
+-- {[itemindex] = {recipe, recipe, ...}}
 local all_craft_recipes = {}
 local recipe_index = {}
-local index_of_item = {} -- index_of_item[name] --> index to put into all_craft_recipes[index] to get recipes for that item
+-- {[name] = 1, [name] = 2, ...}
+-- index to put into all_craft_recipes[index] to get recipes for that item
+local index_of_item = {}
 local all_recipes_by_method = {}
 
 function aom_tcraft.get_all_recipes_for_item(name)
     if not index_of_item[name] then return nil end
     return (all_craft_recipes[index_of_item[name]])
 end
-
+-- table with {[itemname] = {recipe, recipe, ...}}
 function aom_tcraft.get_all_craft_recipes()
     return all_craft_recipes
+end
+-- table with [method] = {recipe, recipe, ...}
+function aom_tcraft.get_all_recipes_by_method()
+    return all_recipes_by_method
 end
 
 local function get_inv(player)
@@ -261,7 +268,7 @@ Example
 ]]
 function aom_tcraft.register_craft(_def)
     local def = table.copy(_def)
-    local item_name = string.split(def.output, " ", true)[1] or "nil"
+    local item_name = ItemStack(def.output):get_name()
     -- _item_index tells you where in all_craft_recipes
     local _item_index = index_of_item[item_name]
     -- if there is no list for this item, make one
@@ -369,13 +376,14 @@ minetest.register_node("aom_tcraft:unobtainium", {
 
 local function add_crafts_for_noncraftable_nodes()
     for itemname, itemdef in pairs(minetest.registered_items) do
-        if (minetest.get_item_group(itemname, "not_in_creative_inventory") == 0)
+        if (core.get_item_group(itemname, "not_in_creative_inventory") == 0)
         and (not is_item_craftable(itemname)) then
             aom_tcraft.register_craft({
                 output = itemname .. " 10",
                 items = {
                     ["unobtainable"] = 1
-                }
+                },
+                unobtainable = true,
             })
         end
     end

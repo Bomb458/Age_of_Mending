@@ -131,7 +131,8 @@ if minetest.get_modpath("aom_tcraft") then
         output = "aom_wings:glowfibre",
         items = {
             ["unobtainable"] = 1,
-        }
+        },
+        unobtainable = true,
     })
 end
 
