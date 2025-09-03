@@ -40,13 +40,15 @@ if aom_scrap.has_aom_tcraft then
         output = "aom_stone:cobble",
         items = {
             ["aom_scrap:stone"] = 8,
-        }
+        },
+        hide_if_not_craftable = true,
     })
     aom_tcraft.register_craft({
         output = "aom_soil:dirt",
         items = {
             ["aom_scrap:dirt"] = 8,
-        }
+        },
+        hide_if_not_craftable = true,
     })
     for i, nodename in pairs({
         ["oak"] = "aom_wood:oak_planks", ["spruce"] = "aom_wood:spruce_planks", ["ash"] = "aom_wood:ash_planks",
@@ -54,8 +56,9 @@ if aom_scrap.has_aom_tcraft then
         aom_tcraft.register_craft({
             output = nodename,
             items = {
-                ["aom_scrap:"..i] = 8,
-            }
+            ["aom_scrap:"..i] = 8,
+            },
+            hide_if_not_craftable = true,
         })
     end
 end
