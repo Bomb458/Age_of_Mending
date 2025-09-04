@@ -181,7 +181,6 @@ end
 
 local core_spawn_falling_node = core.spawn_falling_node
 function core.spawn_falling_node(pos, ...)
-	core.log("hi")
 	local a, b, c = core_spawn_falling_node(pos, ...)
 	if a then
 		node_updates.update_node_propagate(pos, "dig", nil, 15, nil, nil, pos)
