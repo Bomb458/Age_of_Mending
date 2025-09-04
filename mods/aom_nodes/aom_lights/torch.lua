@@ -21,7 +21,7 @@ minetest.register_node("aom_lights:torch", {
     walkable = false,
     -- node_placement_prediction = "", -- turns off client predict node placement
     groups = { dig_immediate = 3, deco_block = 1, furniture = 1,
-        player_place_only = 1, item_burns = 1, torch = 1, attached_node = 3, },
+        player_place_only = 1, item_burns = 1, torch = 1, attached_node = 0, },
     sounds = aom_sounds.default_wood(),
     -- paramtype2 = "facedir",
 	selection_box = {
@@ -72,7 +72,7 @@ minetest.register_node("aom_lights:torch_wall", {
     drop = "aom_lights:torch",
     walkable = false,
     groups = { dig_immediate = 3, deco_block = 1, furniture = 1, torch = 1,
-        not_in_creative_inventory = 1, attached_node = 2, },
+        not_in_creative_inventory = 1, attached_node = 0, },
     sounds = aom_sounds.default_wood(),
     paramtype2 = "facedir",
 	selection_box = {

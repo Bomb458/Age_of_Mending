@@ -44,7 +44,7 @@ for i, def in ipairs({
         drop = "aom_lights:lantern",
         -- node_placement_prediction = "", -- turns off client predict node placement
         groups = { dig_immediate = 3, deco_block = 1, player_place_only = 1, furniture = 1,
-            lantern = 1, not_in_creative_inventory = (in_menu and 0) or 1, attached_node = name=="lantern" and 3 or 4, },
+            lantern = 1, not_in_creative_inventory = (in_menu and 0) or 1, ["wire_"..def.state] = 1, },
         sounds = aom_sounds.default_metal(),
         on_place = function(itemstack, placer, pointed_thing)
             local ret = aom_util.try_rightclick(itemstack, placer, pointed_thing, false)
