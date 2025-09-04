@@ -157,17 +157,12 @@ function aom_pipes.move_item_to(from_pos, to_pos, amount, options)
         from_inv:set_stack(invname, index, oldstack)
     elseif to_inv:room_for_item("main", newstack) then
         from_inv:set_stack(invname, index, oldstack)
+        newstack = to_inv:add_item("main", newstack)
         if from_node_def._on_take_item then
             from_node_def._on_take_item(from_pos, ItemStack(itemstack), to_pos)
         end
-        minetest.after(0.001, function ()
-            if (not to_inv) then return end
-            newstack = to_inv:add_item("main", newstack)
-            if newstack:get_count() ~= 0 then
-                minetest.add_item(to_pos, newstack)
-            end
-            aom_pipes.start_timer(to_pos)
-        end)
+        -- #BUG? removed old core.after call and used direct instead, might cause issues
+        aom_pipes.start_timer(to_pos)
     else
         -- can't put anything here
         return true

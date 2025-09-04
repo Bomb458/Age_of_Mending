@@ -117,6 +117,14 @@ local function do_fail_sound(pos, ndef)
     })
 end
 
+local has_aom_pipes = core.get_modpath("aom_pipes") ~= nil
+local function move_items(pos)
+    if not has_aom_pipes then return end
+    local behind_pos = vector.subtract(pos, core.facedir_to_dir(core.get_node(pos).param2))
+    local ret = aom_pipes.move_item_to(pos, behind_pos, aom_pipes.item_move_count, {})
+    return true
+end
+
 local function try_dig(pos, digger)
     local to_pos = vector.add(pos, core.facedir_to_dir(core.get_node(pos).param2))
     local node = core.get_node_or_nil(to_pos)
@@ -189,6 +197,7 @@ core.register_node("aom_machines:node_digger", {
         fix_formspec(pos)
     end,
     on_timer = function(pos, elapsed)
+        move_items(pos)
         try_dig(pos)
         local meta = core.get_meta(pos)
         local nt = core.get_node_timer(pos)
