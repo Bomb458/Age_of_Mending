@@ -20,7 +20,7 @@ core.register_node("aom_machines:relay", {
         local nt = core.get_node_timer(pos)
         if not nt:is_started() then
             nt:start(1)
-            nt:set(1, 0.9)
+            nt:set(1, 0.8)
         end
 	end,
 })
