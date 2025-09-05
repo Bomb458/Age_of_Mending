@@ -127,6 +127,9 @@ minetest.register_node("aom_rope:rope", {
     _on_node_update = function(pos, cause, user, count, payload)
         minetest.after(0.01, aom_rope.rope_update, pos, cause, user, count, payload)
     end,
+    on_construct = function(pos)
+        aom_rope.rope_update(pos, "place", nil, 15, nil)
+    end,
     on_place = aom_rope.rope_place,
     on_secondary_use = aom_rope.on_use,
 })
