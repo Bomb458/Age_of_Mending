@@ -29,6 +29,11 @@ end
 function class:on_fields(player, formname, fields)
 end
 
+---@param itemstring string
+---@param size table
+---@param label string | nil
+---@param id string | nil
+---@param on_fields function | nil
 ---@return bform_item_image_button
 function class.new(itemstring, size, label, id, on_fields)
     local ret = {

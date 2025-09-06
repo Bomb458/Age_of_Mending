@@ -35,6 +35,11 @@ end
 function class:on_fields(player, formname, fields)
 end
 
+---@param size table | nil
+---@param texture string | nil
+---@param label string | nil
+---@param id string | nil
+---@param on_fields function | nil
 ---@return bform_image_button
 function class.new(size, texture, label, id, on_fields)
     local ret = {

@@ -29,6 +29,9 @@ function class:render_after(fs, data, ...)
     return fs
 end
 
+---@param itemstring string
+---@param size table
+---@param id string | nil
 ---@return bform_item_image
 function class.new(itemstring, size, id)
     local ret = {

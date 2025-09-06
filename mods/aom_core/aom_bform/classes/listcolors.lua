@@ -39,9 +39,16 @@ function class:render(fs, data, ...)
     return fs
 end
 ---Params are all color strings, nil to not change since last set
+---@param slot_bg_normal string | nil
+---@param slot_bg_hover string | nil
+---@param slot_border string | nil
+---@param tooltip_bgcolor string | nil
+---@param tooltip_fontcolor string | nil
+---@param id string | nil
 ---@return bform_listcolors
-function class.new(slot_bg_normal, slot_bg_hover, slot_border, tooltip_bgcolor, tooltip_fontcolor)
+function class.new(slot_bg_normal, slot_bg_hover, slot_border, tooltip_bgcolor, tooltip_fontcolor, id)
     local ret = {
+        id = id,
         listcolors = {
             {"slot_bg_normal", slot_bg_normal},
             {"slot_bg_hover", slot_bg_hover},

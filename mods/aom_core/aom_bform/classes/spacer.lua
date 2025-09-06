@@ -11,6 +11,9 @@ function class:render(fs, data, ...)
     return fs
 end
 
+---@param size table | nil
+---@param spacing table | nil
+---@param id string | nil
 ---@return bform_spacer
 function class.new(size, spacing, id)
     local ret = {

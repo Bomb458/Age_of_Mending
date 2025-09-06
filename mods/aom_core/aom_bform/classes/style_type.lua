@@ -20,11 +20,13 @@ function class:render(fs, data, ...)
     return fs
 end
 
+---@param elemtype string
+---@param arglist table
 ---@return bform_style_type
 function class.new(elemtype, arglist)
     local ret = {
         elemtype = elemtype,
-        arglist = arglist or {},
+        arglist = arglist,
         --
         pos = {0, 0},
         children = {},

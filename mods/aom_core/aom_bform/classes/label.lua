@@ -22,6 +22,10 @@ function class:render_after(fs, data, ...)
     return fs
 end
 
+---@param size table | nil
+---@param text string | nil
+---@param offset table | nil
+---@param id string | nil
 ---@return bform_label
 function class.new(size, text, offset, id)
     local ret = {

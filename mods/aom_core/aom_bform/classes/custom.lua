@@ -19,6 +19,12 @@ function class:render_after(fs, data, ...)
     return fs
 end
 
+---@param size table | nil
+---@param id string | nil
+---@param static_elements_list table | nil
+---@param callback_before function | nil
+---@param callback_after function | nil
+---@return bform_prototype
 function class.new(size, id, static_elements_list, callback_before, callback_after)
     local ret = {
         id = id,

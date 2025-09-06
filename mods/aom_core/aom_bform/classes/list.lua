@@ -16,7 +16,7 @@ local F = core.formspec_escape
 
 ---@return table
 function class:render(fs, data, ...)
-    table.insert(fs, "style_type[list;spacing="..(self.slotspacing or 0)..";size="..(self.slotsize or 0.9)"]")
+    table.insert(fs, "style_type[list;spacing="..(self.slotspacing or 0)..";size="..(self.slotsize or 0.9).."]")
     table.insert(fs, "list["..F(self.inventory)..";"..F(self.listname)..";")
     table.insert(fs, self.pos[1]..","..self.pos[2]..";")
     table.insert(fs, self.invsize[1]..","..self.invsize[2]..";")
@@ -35,10 +35,10 @@ end
 ---@param inventory string
 ---@param listname string
 ---@param invsize table
----@param slotspacing number
----@param slotsize number
----@param startindex number
----@param id string
+---@param slotspacing number | nil
+---@param slotsize number | nil
+---@param startindex number | nil
+---@param id string | nil
 function class.new(inventory, listname, invsize, slotspacing, slotsize, startindex, id)
     local ret = {
         id = id,

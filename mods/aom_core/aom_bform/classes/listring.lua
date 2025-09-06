@@ -16,9 +16,13 @@ function class:render(fs, data, ...)
     return fs
 end
 
+---@param inventory string
+---@param invlist string | nil
+---@param id string | nil
 ---@return bform_listring
-function class.new(inventory, invlist)
+function class.new(inventory, invlist, id)
     local ret = {
+        id = id,
         inventory = inventory or "",
         invlist = invlist or "main",
         --

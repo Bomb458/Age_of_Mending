@@ -18,6 +18,9 @@ function class:render_after(fs, data, ...)
     return fs
 end
 
+---@param size table | nil
+---@param dir table | nil
+---@param id string | nil
 ---@return bform_container
 function class.new(size, dir, id)
     local ret = {

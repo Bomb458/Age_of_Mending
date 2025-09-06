@@ -29,6 +29,10 @@ function class:render_after(fs, data, ...)
     return fs
 end
 
+---@param size table | nil
+---@param texture string | nil
+---@param id string | nil
+---@param middle string | number | nil
 ---@return bform_image
 function class.new(size, texture, id, middle)
     local ret = {
