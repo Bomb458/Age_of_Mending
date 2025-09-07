@@ -67,6 +67,7 @@ local function do_place_sound(pos, ndef)
     end
     sound = table.copy(sound)
     sound.pos = pos
+    sound.max_hear_distance = 8
     core.sound_play(sound.name, sound)
 end
 

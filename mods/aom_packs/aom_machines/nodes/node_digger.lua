@@ -134,7 +134,7 @@ local function try_dig(pos, digger)
     local inv = meta:get_inventory()
     local tool_stack = inv:get_stack("tool", 1)
     if tool_stack:get_count() <= 0 then
-        tool_stack = ItemStack("aom_tools:iron_pickaxe")
+        tool_stack = ItemStack("aom_tools:stone_pickaxe")
         -- return false
     end
     local ndef = core.registered_nodes[node.name]
