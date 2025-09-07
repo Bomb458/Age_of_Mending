@@ -37,13 +37,11 @@ if aom_mob_spawn then
         on_spawn = function(self, pos) end,
         can_spawn = function(pos, spawn_info)
             local below_node = minetest.get_node(vector.offset(pos, 0, -1, 0))
-            if aom_mob_spawn.has_head_room(pos, 3)
-            and (below_node.name == "aom_underworld:lava_rock") then
-                if aom_entity_api.has_mobs_in_radius(pos, 50, {"aom_elementals:magma"}, 0, 2) then
-                    return true
-                end
-            end
-            return false
+            if (below_node.name ~= "aom_underworld:lava_rock")
+            and (below_node.name ~= "aom_underworld:lava_rock_coral") then return false end
+            if not aom_mob_spawn.has_head_room(pos, 3) then return false end
+            if not aom_entity_api.has_mobs_in_radius(pos, 50, {"aom_elementals:magma"}, 0, 2) then return false end
+            return true
         end,
         can_despawn = function(self)
             if true then return true end

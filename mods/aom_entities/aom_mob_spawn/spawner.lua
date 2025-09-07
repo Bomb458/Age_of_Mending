@@ -170,7 +170,7 @@ function me.find_ground_at(pos, max_search)
             local def = minetest.registered_nodes[node.name]
             if def and def.walkable then
                 if minetest.get_item_group(node.name, "full_solid") > 0 then
-                    return vector.offset(pos, 0, -i + 1, 0)
+                    return vector.offset(p, 0, 1, 0)
                 end
             end
         end
