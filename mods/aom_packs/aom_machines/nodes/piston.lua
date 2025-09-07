@@ -93,9 +93,11 @@ core.register_node("aom_machines:piston", {
     on_timer = function(pos, elapsed)
     end,
     _on_wire_input = function(pos, user, source)
-        local node = core.get_node_or_nil(pos)
-        if not node then return end
-        try_push(pos)
+        local uid = aom_wire.update_meta_uid(pos)
+        core.after(0.0000001, function()
+            if uid ~= aom_wire.get_meta_uid(pos) then return false end
+            try_push(pos)
+        end)
     end,
     _has_formspec = true,
 })

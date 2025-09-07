@@ -201,10 +201,10 @@ core.register_node("aom_machines:node_detector", {
     },
     _on_node_update = function(pos, cause, user, count, payload, last_pos)
         if not update_causes[cause] then return end
-        if cause == "move" then return end
         if cause == "place" and (pos and last_pos and pos:equals(last_pos)) then return end
         local nt = core.get_node_timer(pos)
         nt:start(1)
+        -- if cause == "move" then return end
         observe_node(pos)
     end,
     _has_formspec = true,

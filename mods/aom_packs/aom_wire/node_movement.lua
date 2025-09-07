@@ -154,6 +154,10 @@ local weld_entity = {
             self.object:remove()
             return
         end
+    	local pi = aom_wire.welder.check_player(self._player)
+		if pi.gui_ent ~= self then
+			self._SM:set_state(self, "remove")
+		end
     end,
 	_update_overrides = function(self, dirs)
 		for i = 1, #adjacent do
@@ -495,7 +499,7 @@ function aom_wire.node_movement.place_movable(pos, movable, flags)
 		nt:start(1)
 		nt:set(
 			math.ceil(movable.timer_timeout),
-			math.min(movable.timer_elapsed or 0, movable.timer_timeout - 0.5)
+			math.min(movable.timer_elapsed or 0, movable.timer_timeout)
 		)
 		-- core.log(":"..core.get_meta(pos):get_string("uid")..":".."   ".."starting timer")
 		-- core.log((movable.timer_timeout or 0) - (movable.timer_elapsed or 0))
