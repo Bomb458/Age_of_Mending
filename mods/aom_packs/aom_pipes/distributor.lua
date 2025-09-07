@@ -71,10 +71,13 @@ minetest.register_node('aom_pipes:distributor', {
         local from_pos = aom_pipes.get_dir_of_node(pos)
         from_pos = vector.subtract(pos, from_pos)
         local outputs = get_adjacent_outputs(pos, from_pos)
+        local meta = core.get_meta(pos)
+        local o = tonumber(meta:get_string("pipe_distr_offset")) or 1
         local ret = false
         for i=1, aom_pipes.item_move_count*5 do
-            ret = aom_pipes.move_item_to(pos, outputs[i % (#outputs)+1], 1) or ret
+            ret = aom_pipes.move_item_to(pos, outputs[(i+o) % (#outputs)+1], 1) or ret
         end
+        meta:set_string("pipe_distr_offset", tostring((o+1) % #outputs))
         if ret then
             local nt = minetest.get_node_timer(from_pos)
             if not nt:is_started() then
