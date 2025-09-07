@@ -6,7 +6,7 @@ age_of_mending.version = {}
 
 
 -- the current version of the game as a number, `'a42'` -> `42`
-age_of_mending.version.current = 46
+age_of_mending.version.current = 47
 --#update--------------------------
 
 
