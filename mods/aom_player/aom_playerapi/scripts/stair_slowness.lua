@@ -18,7 +18,22 @@ function aom_playerapi.physics.do_stair_slow(player, dtime)
             break
         end
     end
-    if stair ~= nil then
+    if stair then
+        local node = core.get_node_or_nil(stair.under)
+		-- no slow if it's upside down / on its side
+        if node.param2 > 4 then
+            stair = nil
+        else -- no slow if only one stair present
+            local dir = core.facedir_to_dir(node.param2)
+            dir.y = 0
+            local p = stair.under + vector.normalize(dir)
+			if (core.get_item_group(core.get_node(vector.offset(p, 0, 1, 0)).name, "stair") > 0)
+			or (core.get_item_group(core.get_node(vector.offset(p, 0,-1, 0)).name, "stair") > 0) then else
+				stair = nil
+			end
+        end
+    end
+    if stair then
         if math.abs(pi.avg_vel.y) < 0.8 * dtime then return end
         aom_statusfx.apply_status(player, "stair_slowness", 0.2, {speed = 0.6, no_stack = true})
     else
