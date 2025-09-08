@@ -6,8 +6,8 @@ minetest.register_tool("aom_machines:wirecutters", {
     description = S("Wirecutters"),
     _tt_color = 5,
     _tt_long_desc = S("Links and unlinks wire between nodes."),
-    _tt_how_to_use = S("[dig] to cut wires from a node") .. "\n" ..
-        S("[place] to start or end a link, where the start is the input"),
+    _tt_how_to_use = S("[place] to cut wires from a node") .. "\n" ..
+        S("[dig] to start or end a link, where the start is the input"),
     inventory_image = "aom_wire_wirecutters.png",
     groups = { wirecutters = 1, wire = 1, },
     range = 6,

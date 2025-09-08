@@ -14,7 +14,9 @@ function aom_wire.wirecutters.check_player(player)
 end
 
 
-function aom_wire.wirecutters.on_use(itemstack, player, pointed_thing)
+function aom_wire.wirecutters.on_place(itemstack, player, pointed_thing)
+    local ret = aom_util.try_rightclick(itemstack, player, pointed_thing, false)
+    if ret then return ret end
     if (not pointed_thing) or (not pointed_thing.under) then return itemstack end
     local node = minetest.get_node_or_nil(pointed_thing.under)
     if node and (minetest.get_item_group(node.name, "wire_output") > 0) then
@@ -85,7 +87,7 @@ function aom_wire.wirecutters.show_connections_particles(pos, player)
     end
 end
 
-function aom_wire.wirecutters.on_place(itemstack, player, pointed_thing)
+function aom_wire.wirecutters.on_use(itemstack, player, pointed_thing)
     local pi = aom_wire.wirecutters.check_player(player)
     local node = minetest.get_node_or_nil(pointed_thing.under)
     if not node then return end

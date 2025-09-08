@@ -6,8 +6,8 @@ core.register_tool("aom_machines:welder", {
     description = S("Block Welder"),
     _tt_color = 5,
     _tt_long_desc = S("Glues two nodes together, so that when one moves, so does its neighbor."),
-    _tt_how_to_use = S("[dig] to remove connections") .. "\n" ..
-        S("[place] to make a node hold onto the next node selected"),
+    _tt_how_to_use = S("[place] to remove connections") .. "\n" ..
+        S("[dig] to make a node hold onto the next node selected"),
     inventory_image = "aom_wire_welder.png",
     groups = { welder = 1, wire = 1, },
     range = 6,

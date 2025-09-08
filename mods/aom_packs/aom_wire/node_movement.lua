@@ -215,7 +215,9 @@ local weld_entity = {
 }
 core.register_entity("aom_wire:weld_ENTITY", weld_entity)
 
-function aom_wire.welder.on_use(itemstack, player, pointed_thing)
+function aom_wire.welder.on_place(itemstack, player, pointed_thing)
+    local ret = aom_util.try_rightclick(itemstack, player, pointed_thing, false)
+    if ret then return ret end
     if (not pointed_thing) or (not pointed_thing.under) then return itemstack end
     local node = core.get_node_or_nil(pointed_thing.under)
     if node then
@@ -303,7 +305,7 @@ function aom_wire.welder.update_gui(player)
 	end
 end
 
-function aom_wire.welder.on_place(itemstack, player, pointed_thing)
+function aom_wire.welder.on_use(itemstack, player, pointed_thing)
 	if not core.is_player(player) then return end
     local pi = aom_wire.welder.check_player(player)
     local node = core.get_node_or_nil(pointed_thing.under)
