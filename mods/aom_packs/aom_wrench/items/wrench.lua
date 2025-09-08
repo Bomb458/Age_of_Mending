@@ -131,7 +131,7 @@ aom_wrench.prototype = {
             local dist = aom_wrench.squaredist(pi.pos1, pi.pos2)
             if (not creative) and (dist > aom_wrench.max_dist^2) or dist > 200^2 then
                 local dir = vector.direction(pi.pos1, pi.pos2)
-                pi.pos2 = vector.add(vector.multiply(dir, aom_wrench.max_dist), pi.pos1)
+                pi.pos2 = vector.round(vector.add(vector.multiply(dir, aom_wrench.max_dist), pi.pos1))
             end
             aom_wrench.update_position(player, 2)
 
