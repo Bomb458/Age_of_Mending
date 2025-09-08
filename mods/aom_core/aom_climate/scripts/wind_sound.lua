@@ -22,9 +22,10 @@ local wind_check_directions = {
 function aom_climate.wind.get_wind_exposure(pos, dist)
     local total_light = 0
     local total = 0
+    local d = 6
     for i, dir in ipairs(wind_check_directions) do
-        for k = 1, 21, 5 do
-            local p = pos + (dir * (i * k))
+        for k = 1, 4 do
+            local p = pos + (dir * (k * d))
             local light = core.get_natural_light(p, 0.5) or 0
             total_light = total_light + light / 14
             total = total + 1
@@ -34,10 +35,11 @@ function aom_climate.wind.get_wind_exposure(pos, dist)
 end
 
 function aom_climate.wind.get_wind_pitch_gain(pos)
-    local wind_strength = 1.3 * aom_climate.wind.get_wind_exposure(pos, 100) - 0.3
-    local light = minetest.get_natural_light(pos, 0.5) or 0
-    local pitch = math.max(0.5, 0.4 + (light/14) * 0.6)
-    local gain = (light/14) * wind_strength * 0.7
+    local exposure = aom_climate.wind.get_wind_exposure(pos, 100)
+    local wind_strength = math.min(1.0, vector.length(aom_climate.wind.get_wind_dir(pos, false)))
+    local light = (minetest.get_natural_light(pos, 0.5) or 0) / core.LIGHT_MAX
+    local gain = light * (exposure * 1.2 - 0.2) * wind_strength * 1.3 - 0.3
+    local pitch = (light * exposure * wind_strength) * 0.5 + 0.7
     if gain < 0.0000001 then gain = 0.0000001 end
     return pitch, gain
 end

@@ -4,6 +4,8 @@ local S = minetest.get_translator(mod_name)
 
 aom_climate.wind = {}
 
+aom_climate.wind.speed_multiplier = 0.5
+
 aom_climate.wind._np = {
     wind_x = {
         offset = 0,
@@ -13,7 +15,7 @@ aom_climate.wind._np = {
         octaves = 4,
         persist = 0.99,
         lucanarity = 1.7,
-        vel = vector.new(1, 1.34, 1)*0.5,
+        vel = vector.new(1, 1.34, 1) * aom_climate.wind.speed_multiplier,
     },
     wind_x2 = {
         offset = 0,
@@ -23,7 +25,7 @@ aom_climate.wind._np = {
         octaves = 1,
         persist = 0.9,
         lucanarity = 2.1,
-        vel = vector.new(1.27, 1.1, 0.91)*0.5,
+        vel = vector.new(1.27, 1.1, 0.91) * aom_climate.wind.speed_multiplier,
     },
     wind_z = {
         offset = 0,
@@ -33,7 +35,7 @@ aom_climate.wind._np = {
         octaves = 4,
         persist = 0.99,
         lucanarity = 1.7,
-        vel = vector.new(1.23, -1.2, -0.86)*0.5,
+        vel = vector.new(1.23, -1.2, -0.86) * aom_climate.wind.speed_multiplier,
     },
     wind_z2 = {
         offset = 0,
@@ -43,7 +45,7 @@ aom_climate.wind._np = {
         octaves = 1,
         persist = 0.9,
         lucanarity = 2.17,
-        vel = vector.new(1.31, -1.6, -0.94)*0.4,
+        vel = vector.new(1.31, -1.6, -0.94) * aom_climate.wind.speed_multiplier,
     },
     wind_gust = {
         offset = 0.7,
@@ -126,7 +128,7 @@ function aom_climate.wind.on_step(dtime)
     end
 
     if _update_timer > 0 then _update_timer = _update_timer - dtime; return
-    else _update_timer = _update_timer + 5 end
+    else _update_timer = _update_timer + 2 end
 
     aom_climate.mod_storage:set_string("wind_positions", minetest.serialize(aom_climate.wind.positions))
 end
