@@ -280,9 +280,11 @@ function aom_wire.welder.weld_ent_add(player, pos)
 	local ent = obj and obj:get_luaentity()
 	if not ent then return end
 	ent._player = player
-	obj:set_observers({
-		[player:get_player_name()] = true,
-	})
+	if obj.set_observers then
+		obj:set_observers({
+			[player:get_player_name()] = true,
+		})
+	end
 	ent._SM:set_state(ent, "none")
 	return ent
 end

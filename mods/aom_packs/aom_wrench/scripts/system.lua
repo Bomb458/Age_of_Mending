@@ -146,6 +146,11 @@ function aom_wrench.add_entity(pos, ent_type, player)
     object:set_properties({
         textures = _tex
     })
+	if object.set_observers then
+		object:set_observers({
+			[player:get_player_name()] = true,
+		})
+	end
     local self = object:get_luaentity()
     if not self then object:remove() return end
     self._parent = player
