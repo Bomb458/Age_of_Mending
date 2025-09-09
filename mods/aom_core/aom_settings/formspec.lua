@@ -70,15 +70,16 @@ function aom_settings.form.get_settings_list(fs, player, pagename)
     local y = 0.5
     local rowindex = 1
     local technical_names = aom_settings.get_setting(player, "menu_technical_names", false)
+    local item_height = 0.8
     for catname, settinglist in pairs(aom_settings.registered_settings_by_category[pagename] or {}) do
         local color = "#111"
-        local ysize = #settinglist * 1.2 + 1.1
+        local ysize = #settinglist * item_height + 0.9
         table.insert(fs, "box[0.5,"..(y+0.2)..";10,"..ysize..";"..color.."]")
         table.insert(fs, "style_type[label;font_size=*1.5;textcolor=#fff;font=bold]")
         table.insert(fs, "label[1,"..tostring(y+0.6)..";"..catname.."]")
         table.insert(fs, "style_type[label;font_size=*0.8;textcolor=#ddd;font=normal]")
         rowindex = rowindex * -1
-        y = y + 1.3
+        y = y + item_height
         local cat_y = y
         for i, def in ipairs(settinglist) do
             local settingname = def.name
@@ -91,36 +92,27 @@ function aom_settings.form.get_settings_list(fs, player, pagename)
                 table.insert(fs, "style_type[label;textcolor="..col.."]")
             end
             local is_default = aom_settings.is_setting_default(player, settingname)
-            table.insert(fs, "label[0.75,"..(y+0.3)..";"..def.type.."]")
+            table.insert(fs, "label[0.75,"..(y+0.35)..";"..def.type.."]")
 
             if pi.last_setting_focus == settingname then
                 table.insert(fs, "set_focus[".."set:"..settingname..";true]")
-                table.insert(fs, "field[1.75,"..(y)..";8,0.8;set:"..settingname..";"..desc..";"..currentval.."]")
+                table.insert(fs, "field[1.75,"..(y)..";3,0.8;set:"..settingname..";"..""..";"..currentval.."]")
+                table.insert(fs, "textarea[4.8,"..(y)..";5.3,0.8;; ;"..desc.."]")
                 table.insert(fs, "field_close_on_enter[set:"..settingname..";false]")
             else
-                table.insert(fs, "button[1.75,"..(y)..";8,0.8;focus:"..settingname..";"..currentval.."]")
+                table.insert(fs, "button[1.75,"..(y)..";3,0.8;focus:"..settingname..";"..currentval.."]")
+                table.insert(fs, "textarea[4.8,"..(y)..";5.3,0.8;; ;"..desc.."]")
                 table.insert(fs, "field_close_on_enter[focus:"..settingname..";false]")
             end
             if pi.last_setting_set == "set:"..def.name then
-                table.insert(fs, "image[9.2,"..(y+0.15)..";0.5,0.5;aom_settings_tick.png]")
+                table.insert(fs, "image[3.8,"..(y+0.17)..";0.5,0.5;aom_settings_tick.png]")
             end
             if not is_default then
-                table.insert(fs, "image_button[9.8,"..(y+0.15)..";0.5,0.5;".."aom_settings_reset.png;".."reset:"..settingname.."; ]")
+                table.insert(fs, "image_button[4.2,"..(y+0.15)..";0.5,0.5;".."aom_settings_reset.png;".."reset:"..settingname.."; ]")
             end
-            y = y + 1.2
+            y = y + item_height
         end
-        y = cat_y -- reset to start of this category again
-        -- labels showing the description of the setting
-        table.insert(fs, "style_type[label;font_size=*1.0;textcolor=#fff;font=normal]")
-        for i, def in ipairs(settinglist) do
-            local settingname = def.name
-            local desc = (technical_names and settingname) or def.desc or settingname
-            if pi.last_setting_focus == settingname then
-            else
-                table.insert(fs, "label[1.75,"..(y-0.2)..";"..desc.."]")
-            end
-            y = y + 1.2
-        end
+        y = y + 0.2
     end
     return fs, y
 end
@@ -206,7 +198,7 @@ function aom_settings.form.handle_settings_page_action(player, pagename, fields)
             refresh = true
         elseif (setting ~= nil) and (value ~= "") then
             if action[1] == "reset" then
-                aom_settings.set_setting(player or "nil", action[2], nil)
+                aom_settings.set_setting(player, action[2], nil)
                 aom_settings.form.show_page(player, pagename)
                 core.sound_play("aom_settings_click", {
                     gain = 1 * aom_settings.get_setting(player, "sound_menu_volume"),
@@ -216,7 +208,8 @@ function aom_settings.form.handle_settings_page_action(player, pagename, fields)
             elseif key == fields.key_enter_field then
                 aom_settings.form.do_sound_click(player, "aom_settings_click")
                 pi.last_setting_set = key
-                aom_settings.set_setting(player or "nil", action[2], value)
+                aom_settings.set_setting(player, action[2], value)
+                pi.last_setting_focus = nil
             end
         end
     until true end

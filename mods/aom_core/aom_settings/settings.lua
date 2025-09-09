@@ -94,7 +94,8 @@ local function sanitise_value(value, val_type)
 end
 
 local function try_set_server_setting(player, settingname, value)
-    if player and not core.check_player_privs(player, "server") then return end
+    if (not player) or not core.is_player(player) then return end
+    if not core.check_player_privs(player, "server") then return end
     local setting = aom_settings.registered_settings[settingname]
     if value ~= nil then
         value = sanitise_value(value, setting.type)
@@ -115,6 +116,7 @@ function aom_settings.set_setting(player, settingname, value)
     if setting.menuname == "server" then
         return try_set_server_setting(player, settingname, value)
     end
+    if not player then return end
     local pi = aom_settings.check_player(player)
     if value ~= nil then
         value = sanitise_value(value, setting.type)

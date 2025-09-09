@@ -50,6 +50,7 @@ end
 
 -- interactions
 core.register_on_player_receive_fields(function(player, formname, fields)
+    if not core.is_player(player) then return end
     if formname:sub(1,12) ~= "aom_settings" then return end
     local pagename = formname:split(":")[2] or ""
     return aom_settings.form.handle_settings_page_action(player, pagename, fields)
