@@ -275,11 +275,7 @@ minetest.register_node("aom_soil:grass", {
     drop = "aom_soil:dirt",
     sounds = aom_sounds.default_soil(),
     on_timer = set_me_to_dirt,
-    -- _on_node_update = check_and_do_suffocate_grass,
-    _on_node_update = function(pos, user, cause, data)
-        core.set_node(pos, {name="aom_soil:forest_grass"})
-        return true, true
-    end,
+    _on_node_update = check_and_do_suffocate_grass,
     on_destruct = stop_timer,
     _scrap = {
         ["aom_scrap:dirt"] = 8,
@@ -357,11 +353,7 @@ minetest.register_node("aom_soil:forest_grass", {
     drop = "aom_soil:dirt",
     sounds = aom_sounds.default_soil(),
     on_timer = set_me_to_dirt,
-    -- _on_node_update = check_and_do_suffocate_grass,
-    _on_node_update = function(pos, user, cause, data)
-        core.set_node(pos, {name="aom_soil:grass"})
-        return true, true
-    end,
+    _on_node_update = check_and_do_suffocate_grass,
     on_destruct = stop_timer,
     _scrap = {
         ["aom_scrap:dirt"] = 8,
