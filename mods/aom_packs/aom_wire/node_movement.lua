@@ -72,11 +72,7 @@ local weld_entity = {
         physical = false,
         textures = {"aom_wire_weld_indicator.png"},
         visual = "mesh",
-		-- mesh = "humanoid.b3d",
 		mesh = "aom_wire_weld_indicator.b3d",
-		-- mesh = "aom_wire_weld_indicator.glb",
-        -- visual_size = {x=10, y=10, z=10},
-        -- collisionbox = {-0.2, -0.2, -0.2, 0.2, 0.2, 0.2,},
         use_texture_alpha = false,
         pointable = false,
         glow = 14,
@@ -392,7 +388,6 @@ function aom_wire.welder.on_step(itemstack, player, dtime)
     local pos = pi.source_pos
     local eyepos = aom_wire.get_eyepos(player)
     local dir = vector.direction(eyepos, pos)
-    local vel = ((vector.distance(eyepos, pos)-1.5)) * dir
     core.add_particle({
         -- pos = eyepos + dir,
         pos = pos,
@@ -534,8 +529,6 @@ local function do_particles(p)
                 },
             }
         },
-        -- texture = "gm_windmills_rocket_smoke.png",
-        -- glow = 0,
         minpos = vector.new(p.x - d, p.y - d, p.z - d),
         maxpos = vector.new(p.x + d, p.y + d, p.z + d),
         minvel = vector.new(-1, -1, -1),
@@ -590,12 +583,6 @@ function aom_wire.node_movement.gather_movable_chain(start_pos, dir, flags)
 			if movable then
 				movable_info.from_positions[tostring(pos)] = true
 				table.insert(movable_info.list, movable)
-				-- do
-				-- 	local p = vector.add(pos, dir)
-				-- 	if movable_info.from_positions[tostring(p)] == nil then
-				-- 		table.insert(to_process, p)
-				-- 	end
-				-- end
 				local dirs = aom_wire.node_movement.get_weld_dir_list(pos)
 				for i, d in pairs(dirs) do
 					local p = vector.add(pos, d)
@@ -615,15 +602,17 @@ function aom_wire.node_movement.move_movable_chain(movable_info, flags)
 	if aom_wire.get_setting(nil, "wire_max_movable_nodes", 1000) < 1 then return false end
 	if not flags then flags = {} end
 	if not aom_wire.node_movement.validate_movable_chain(movable_info, flags) then
-		-- core.log("warning", "[aom_wire.node_movement --> CANNOT VALIDATE movable_info")
 		return false
 	end
+	-- local cl = os.clock()
 	for i, movable in ipairs(movable_info.list) do
 		local pos = movable.pos
 		core.get_node_timer(pos):stop()
 		core.swap_node(pos, {name="air"})
 		core.get_meta(pos):from_table()
 	end
+	-- core.log("      DELETE: " .. tostring((os.clock() - cl) * 1))
+	-- cl = os.clock()
 	for i, movable in ipairs(movable_info.list) do
 		local pos = movable.pos + movable_info.dir
 		if aom_wire.node_movement.place_movable(pos, movable, flags) then
@@ -638,41 +627,44 @@ function aom_wire.node_movement.move_movable_chain(movable_info, flags)
 				end
 				movable_info.objects[object] = true
 			end end
-		else
-			-- local item = movable.node.name
-			-- core.add_item(pos, item)
 		end
 	end
-	-- local cl = os.clock()
+	-- core.log("   PLACEMENT: " .. tostring((os.clock() - cl) * 1))
+	-- cl = os.clock()
 	local pos
 	local p
 	local s = ""
-	local checked = {}
-	local visited = table.copy(movable_info.from_positions)
+	local checked = table.copy(movable_info.from_positions)
 	for i, movable in ipairs(movable_info.list) do
 		pos = movable.pos + movable_info.dir
-		visited[tostring(pos)] = true
-		core.check_for_falling(pos)
-		core.check_for_falling(vector.offset(movable.pos, 0, 1, 0))
+		node_updates.cause_single_update(vector.offset(movable.pos, 0, 1, 0), "falling_node_check", nil, {
+			_cost = 0.1, _delay = 0,
+			_visited_list = checked,
+		})
+		node_updates.cause_single_update(pos, "falling_node_check", nil, {
+			_cost = 0.1, _delay = 0,
+			_visited_list = checked,
+		})
 		if has_node_updates then
 			for k, d in ipairs(adjacent) do
 				p = movable.pos + d
 				s = tostring(p)
 				if (not movable_info.from_positions[s]) then
 					if not checked[s] then
-						checked[s] = true
-						node_updates.cause_single_update(p, "move", nil, {_visited_list = visited, _cost = 0.1})
+						node_updates.cause_single_update(p, "move", nil, {_visited_list = checked, _cost = 0.1})
+						-- checked[s] = true
 					end
 					p = pos + d
 					s = tostring(p)
 					if not checked[s] then
-						checked[s] = true
-						node_updates.cause_single_update(p, "move", nil, {_visited_list = visited, _cost = 0.1})
+						node_updates.cause_single_update(p, "move", nil, {_visited_list = checked, _cost = 0.1})
+						-- checked[s] = true
 					end
 				end
 			end
 		end
 	end
-	-- core.log("   UPDATE TOOK: " .. tostring((os.clock() - cl) * 1))
+	-- core.log(core.colorize("#f0f", "      UPDATE: " .. tostring((os.clock() - cl) * 1)))
+	-- cl = os.clock()
 	return true
 end
