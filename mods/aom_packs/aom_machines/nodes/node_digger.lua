@@ -150,7 +150,7 @@ local function try_dig(pos, digger)
     local list = core.get_node_drops(node, tool_stack:get_name())
     if list then
         core.set_node(to_pos, {name="air"})
-        node_updates.trigger_update(to_pos, digger, "dig")
+        node_updates.cause_single_update(to_pos, "dig", digger)
     else
         return false
     end

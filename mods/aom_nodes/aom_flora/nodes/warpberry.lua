@@ -191,7 +191,7 @@ minetest.register_node("aom_flora:warpberry_stem", {
     on_timer = function(pos, elapsed)
         place_from_stem(pos)
     end,
-    _on_node_update = function(pos, cause, user, count, payload)
+    _on_node_update = function(pos, cause, user, data)
         local nt = minetest.get_node_timer(pos)
         if nt:is_started() then return false end
         nt:start(random_grow_time())
@@ -226,7 +226,7 @@ minetest.register_node("aom_flora:warpberry_bush", {
       },
     },
     sounds = aom_sounds.default_plant(),
-    _on_node_update = function(pos, cause, user, count, payload)
+    _on_node_update = function(pos, cause, user, data)
         if (cause == "dig") and (minetest.get_node(vector.offset(pos, 0, -1, 0)).name ~= "aom_flora:warpberry_stem") then
             minetest.dig_node(pos)
         end
@@ -274,7 +274,7 @@ minetest.register_node("aom_flora:warpberry_bush_fruit", {
             nt:start(random_grow_time(2))
         end
     end,
-    _on_node_update = function(pos, cause, user, count, payload)
+    _on_node_update = function(pos, cause, user, data)
         if (cause == "dig") and (minetest.get_node(vector.offset(pos, 0, -1, 0)).name ~= "aom_flora:warpberry_stem") then
             minetest.dig_node(pos)
         end

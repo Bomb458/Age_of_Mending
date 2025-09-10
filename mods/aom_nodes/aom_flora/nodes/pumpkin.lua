@@ -100,7 +100,7 @@ minetest.register_node("aom_flora:pumpkin_plant", {
         minetest.set_node(pos, {name="aom_flora:pumpkin_plant_inactive"})
         minetest.get_node_timer(pos):start(math.random() * die_time_rand + die_time)
     end,
-    _on_node_update = function(pos, cause, user, count, payload)
+    _on_node_update = function(pos, cause, user, data)
         local timer = minetest.get_node_timer(pos)
         if timer:is_started() then
             return false
@@ -149,7 +149,7 @@ minetest.register_node("aom_flora:pumpkin_plant_dead", {
     backface_culling = true,
     use_texture_alpha = "clip",
     sounds = aom_sounds.default_wood(),
-    _on_node_update = function(pos, cause, user, count, payload)
+    _on_node_update = function(pos, cause, user, data)
         minetest.set_node(pos, {name="air"})
         return true
     end,
@@ -202,7 +202,7 @@ minetest.register_node("aom_flora:pumpkin_1", {
         minetest.set_node(pos, {name="aom_flora:pumpkin_2"})
         minetest.get_node_timer(pos):start(math.random(grow_time.y, grow_time.x) + pumpkin_time)
     end,
-    _on_node_update = function(pos, cause, user, count, payload)
+    _on_node_update = function(pos, cause, user, data)
         local timer = minetest.get_node_timer(pos)
         if timer:is_started() then
             return false
@@ -232,7 +232,7 @@ minetest.register_node("aom_flora:pumpkin_2", {
         minetest.set_node(pos, {name="aom_flora:pumpkin"})
         minetest.get_node_timer(pos):start(math.random() * (grow_time.y - grow_time.x) + pumpkin_time)
     end,
-    _on_node_update = function(pos, cause, user, count, payload)
+    _on_node_update = function(pos, cause, user, data)
         local timer = minetest.get_node_timer(pos)
         if timer:is_started() then
             return false
@@ -268,7 +268,7 @@ minetest.register_node("aom_flora:pumpkin_seeds", {
         minetest.set_node(pos, {name="aom_flora:pumpkin_plant"})
         minetest.get_node_timer(pos):start(math.random(grow_time.y, grow_time.x) + grow_time.x)
     end,
-    _on_node_update = function(pos, cause, user, count, payload)
+    _on_node_update = function(pos, cause, user, data)
         local timer = minetest.get_node_timer(pos)
         if timer:is_started() then
             return false

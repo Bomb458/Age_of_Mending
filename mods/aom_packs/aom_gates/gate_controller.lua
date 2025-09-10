@@ -97,16 +97,27 @@ function aom_gates.gate_controller.activate(pos, node, clicker)
     if minetest.get_item_group(above.name, "aom_gates_open") > 0 then
         local controller_pos_above = aom_gates.get_controller_above(pos)
         if controller_pos_above then
-            node_updates.update_node(
+            node_updates.cause_single_update(
                 controller_pos_above, "use_gate_controller",
-                clicker, 20, 0.0, {start=controller_pos_above}, controller_pos_above
+                clicker, {
+                    start = controller_pos_above,
+                    _delay = 0.0,
+                    _count = 20
+                }
             )
             return
         else
             -- minetest.log("nothing found above")
         end
     end
-    node_updates.update_node(pos, "use_gate_controller", clicker, 40, 0.0, {start=pos}, pos)
+    node_updates.cause_single_update(
+        pos, "use_gate_controller",
+        clicker, {
+            start = pos,
+            _delay = 0.0,
+            _count = 40
+        }
+    )
 end
 
 
@@ -120,12 +131,11 @@ function aom_gates.gate_controller.on_rightclick(pos, node, clicker, itemstack, 
     aom_gates.gate_controller.activate(pos, node, clicker)
 end
 
-function aom_gates.gate_controller._on_node_update(pos, cause, user, count, payload)
+function aom_gates.gate_controller._on_node_update(pos, cause, user, data)
     if cause ~= "use_gate_controller" then return end
-    if not payload then return end
+    if not data then return end
     -- prevent loops / overloads
-    if aom_gates.get_vector_axis_overlap(payload.start, pos) < 2 then return end
-    -- node_updates.update_node_propagate(pos, "use_gate", user, 30, 0.0, {}, pos)
+    if aom_gates.get_vector_axis_overlap(data.start, pos) < 2 then return end
 
     local dir = aom_gates.get_dir_of_gates(pos)
     if dir then
@@ -135,7 +145,7 @@ function aom_gates.gate_controller._on_node_update(pos, cause, user, count, payl
     end
     local nt = minetest.get_node_timer(pos)
     nt:start(2)
-    return payload
+    return data
 end
 
 function aom_gates.register_gate_controller(name, def)

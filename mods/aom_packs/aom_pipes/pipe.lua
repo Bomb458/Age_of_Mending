@@ -122,7 +122,7 @@ minetest.register_node('aom_pipes:pipe', {
     on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
         fix_formspec(pos)
     end,
-    _on_node_update = function(pos)
+    _on_node_update = function(pos, cause, user, data)
         local nt = minetest.get_node_timer(pos)
         if not nt:is_started() then
             nt:start(1.0)

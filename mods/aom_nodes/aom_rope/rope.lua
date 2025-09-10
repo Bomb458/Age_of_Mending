@@ -4,7 +4,7 @@ local S = minetest.get_translator(mod_name)
 
 
 -- make sure the rope isn"t floating
-function aom_rope.rope_update(pos, cause, user, count, payload)
+function aom_rope.rope_update(pos, cause, user, data)
     local node = minetest.get_node(pos)
     local ndef = minetest.registered_nodes[node.name]
     local above_pos = vector.offset(pos, 0, 1, 0)
@@ -124,11 +124,11 @@ minetest.register_node("aom_rope:rope", {
     },
     sounds = aom_sounds.default_fabric(),
     climbable = true,
-    _on_node_update = function(pos, cause, user, count, payload)
-        minetest.after(0.01, aom_rope.rope_update, pos, cause, user, count, payload)
+    _on_node_update = function(pos, cause, user, data)
+        minetest.after(0.01, aom_rope.rope_update, pos, cause, user, data)
     end,
     on_construct = function(pos)
-        aom_rope.rope_update(pos, "place", nil, 15, nil)
+        aom_rope.rope_update(pos, "place", nil, nil)
     end,
     on_place = aom_rope.rope_place,
     on_secondary_use = aom_rope.on_use,
@@ -165,7 +165,7 @@ minetest.register_node("aom_rope:rope_anchor", {
     on_construct = function (pos)
         aom_util.rotate_to_any_walkable(pos)
     end,
-    _on_node_update = function(pos, cause, user, count, payload)
+    _on_node_update = function(pos, cause, user, data)
         if aom_util.has_to_side(pos, "solid") == 0
         or (minetest.get_item_group(minetest.get_node(vector.offset(pos, 0, -1, 0)).name, "rope") <= 0) then
             minetest.set_node(pos, {name="air"})

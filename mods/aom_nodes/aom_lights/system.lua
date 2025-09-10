@@ -102,7 +102,7 @@ function aom_lights.fix_wall_floor_placement(pos, node, dry)
     end
 end
 
-function aom_lights.on_node_update(pos, cause, user, count, payload)
+function aom_lights.on_node_update(pos, cause, user, data)
     if (cause ~= "dig") and (cause ~= "move") then return end
     aom_lights.fix_wall_floor_placement(pos)
 end

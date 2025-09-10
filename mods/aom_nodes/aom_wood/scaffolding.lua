@@ -87,17 +87,6 @@ minetest.register_node("aom_wood:scaffolding", {
             end
         end
     end,
-    -- on_punch = function (pos, node, puncher, pointed_thing)
-    --     local ctrl = (minetest.is_player(puncher) and puncher:get_player_control()) or {}
-    --     if ctrl.sneak then
-    --         if node_updates then
-    --             node_updates.update_node_propagate(pos, "scaffold_collapse", puncher, 30)
-    --         end
-    --     end
-    -- end,
-    -- _on_node_update = function(pos, cause, user, count, payload)
-    --     return scaffold_collapse(pos, cause, user, count, payload)
-    -- end,
 })
 if minetest.get_modpath("aom_tcraft") then
     aom_tcraft.register_craft({
@@ -155,9 +144,9 @@ minetest.register_node('aom_wood:crude_ladder', {
             return minetest.item_place_node(itemstack, placer, pointed_thing)
         end
     end,
-    _on_node_update = function(pos, cause, user, count, payload)
+    _on_node_update = function(pos, cause, user, data)
         local ret = false
-        ret = scaffold_collapse(pos, cause, user, count, payload)
+        ret = scaffold_collapse(pos, cause, user, data)
         local node = minetest.get_node(pos)
         local mountdir = minetest.wallmounted_to_dir(node.param2)
         local mountnode = minetest.get_node(vector.add(pos, mountdir))

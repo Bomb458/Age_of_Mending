@@ -36,47 +36,45 @@ end
 
 local time_max = 600
 local prop_all = true
-local function on_update(pos, cause, user, count, payload)
-
+local function on_update(pos, cause, user, data)
     local timer = minetest.get_node_timer(pos)
-    if timer:is_started() then return false end
-
+    if timer:is_started() then return end
     if cause == "cavein" then
         local node = minetest.get_node(vector.offset(pos, 0, -1, 0))
         local def = minetest.registered_nodes[node.name]
         if def and (def.buildable_to
         or (prop_all and (minetest.get_item_group(node.name, "loose_stone") > 0))) then
-            local offset = pos.y - (payload and (payload.pos or {}).y) or pos.y
+            local offset = pos.y - (data and (data.pos or {}).y) or pos.y
             timer:start(1)
-            timer:set((payload and payload.time or 1) + offset * 0.12, math.random() * 0.1)
-            return payload
+            timer:set((data and data.time or 1) + offset * 0.12, math.random() * 0.1)
+            return true, false
         end
     elseif (cause == "dig" or cause == "place") then
         -- don't start a cave-in check unless there is air below
         local below = vector.offset(pos, 0, -1, 0)
         local supported = (minetest.registered_nodes[minetest.get_node(below).name] or {}).buildable_to
-        if count <= 10 and not supported then
-            return false
+        if (data._count or 0) <= 10 and not supported then
+            return
         end
 
         local time = math.random(time_max)
 
         local spread = math.random(3, 12)
         if supported and math.random() < 0.1 then
-            node_updates.update_node_propagate(pos, "cavein", nil, spread, 0.1, {pos=pos, time=time}, pos)
-            return payload
+	        node_updates.cause_single_update(pos, "cavein", user, {pos=pos, time=time})
+            return true, false
         end
 
-        if (not supported) then return payload end
+        if (not supported) then return true, false end
 
         local adjcountbelow = get_adjacent_count(vector.offset(pos, 0, -1, 0), "full_solid")
         local adjcount = get_adjacent_count(vector.offset(pos, 0, 0, 0), "full_solid")
         if (adjcountbelow == 0) or (adjcount <= 1) then
-            node_updates.update_node_propagate(pos, "cavein", nil, spread + 1, 0.1, {pos=pos, time=time / 2})
-            return false
+	        node_updates.cause_single_update(pos, "cavein", user, {pos=pos, time=time/2})
+            return
         end
 
-        return payload
+        return true, false
     end
 end
 

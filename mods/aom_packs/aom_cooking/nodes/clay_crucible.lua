@@ -22,7 +22,7 @@ minetest.register_node("aom_cooking:clay_crucible", {
     sounds = (aom_sounds and aom_sounds.default and aom_sounds.default()) or {},
         collision_box = pot_size,
         selection_box = pot_size,
-    _on_node_update = function(pos, cause, user, count)
+    _on_node_update = function(pos, cause, user, data)
         minetest.get_node_timer(pos):start(1.0)
     end,
     _on_cook = function(pos, node)

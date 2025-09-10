@@ -88,8 +88,9 @@ function aom_combat.explosions.explode(pos, def)
         end
 
         if def.no_drops then
-            minetest.set_node(p, {name="air"})
-            node_updates.update_node(p, "dig", nil, 15, nil, {}, nil)
+            core.set_node(p, {name="air"})
+            core.check_for_falling(vector.offset(p, 0, 1, 0))
+            node_updates.cause_single_update(p, "dig", nil)
             -- minetest.log("destroying "..node.name)
         else
             minetest.dig_node(p, nil)

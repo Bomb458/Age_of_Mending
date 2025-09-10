@@ -2,7 +2,7 @@ local mod_name = minetest.get_current_modname()
 local S = minetest.get_translator(mod_name)
 
 
-local on_node_update = function(pos, cause, user, count)
+local on_node_update = function(pos, cause, user, data)
     local timer = minetest.get_node_timer(pos)
     if not timer:is_started() then
         timer:start(1.0)

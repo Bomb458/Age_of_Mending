@@ -133,7 +133,7 @@ for i=1, c do
             minetest.swap_node(pos, node, true)
         end,
         light_source = 10,
-        _on_node_update = function(pos, cause, user, count, payload, last_pos)
+        _on_node_update = function(pos, cause, user, data)
             if cause == "dig" or cause == "place" then
                 local node = minetest.get_node_or_nil(vector.offset(pos, 0, 1, 0))
                 if not node then return end
@@ -272,7 +272,7 @@ for i=1, c do
             minetest.swap_node(pos, node, true)
         end,
         light_source = 6,
-        _on_node_update = function(pos, cause, user, count, payload, last_pos)
+        _on_node_update = function(pos, cause, user, data)
             if cause == "dig" or cause == "place" then
                 local below = minetest.get_node(vector.offset(pos, 0, -1, 0))
                 if minetest.get_item_group(below.name, "cave_water") == 0 then

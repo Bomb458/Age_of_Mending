@@ -49,8 +49,7 @@ minetest.register_node("aom_util:temp_air", {
     sunlight_propagates = true,
     floodable = false,
     pointable = is_flat_creative,
-    _on_node_update = is_flat_creative and function(pos, ...)
-        if is_flat_creative then return end
+    _on_node_update = (not is_flat_creative) and function(pos, ...)
         destroy_near(pos)
     end,
     walkable = false,

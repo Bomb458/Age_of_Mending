@@ -65,7 +65,7 @@ local function set_me_to_dirt(pos, elapsed)
     minetest.set_node(pos, node)
 end
 
-local function check_and_do_suffocate_grass(pos, cause)
+local function check_and_do_suffocate_grass(pos, cause, user, data)
     if cause ~= "place" then return end
     local nt = minetest.get_node_timer(pos)
     if not nt:is_started() then
@@ -175,7 +175,7 @@ minetest.register_node("aom_soil:dirt", {
         crumbly = 1, soil = 1, dirt = 1, grass_can_grow = 1, },
     tiles = { "aom_dirt.png" },
     sounds = aom_sounds.default_soil(),
-    _on_node_update = function(pos, cause, user, count, payload)
+    _on_node_update = function(pos, cause, user, data)
         if cause == "place" or cause == "dig" or cause == "liquid" then
             local above = core.get_node(vector.offset(pos, 0, 1, 0))
             if core.get_item_group(above.name, "water_source") > 0 then
@@ -184,7 +184,7 @@ minetest.register_node("aom_soil:dirt", {
                 node.name = "aom_soil:mud" .. (sdef and sdef._shape_name and ("_" .. sdef._shape_name) or "")
                 if not core.registered_nodes[node.name] then return end
                 core.set_node(pos, node)
-                return payload or true
+                return true
             end
         end
         if cause == "place" or cause == "dig" or cause == "aom_grass_spread" then
@@ -214,7 +214,7 @@ minetest.register_node("aom_soil:mud", {
         oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, mud = 1, },
     tiles = { "aom_dirt_mud.png" },
     sounds = aom_sounds.default_soil(),
-    _on_node_update = function(pos, cause, user, count, payload)
+    _on_node_update = function(pos, cause, user, data)
         local nt = core.get_node_timer(pos)
         if nt:is_started() then return false end
         if cause == "place" or cause == "dig" or cause == "liquid" then
@@ -275,7 +275,11 @@ minetest.register_node("aom_soil:grass", {
     drop = "aom_soil:dirt",
     sounds = aom_sounds.default_soil(),
     on_timer = set_me_to_dirt,
-    _on_node_update = check_and_do_suffocate_grass,
+    -- _on_node_update = check_and_do_suffocate_grass,
+    _on_node_update = function(pos, user, cause, data)
+        core.set_node(pos, {name="aom_soil:forest_grass"})
+        return true, true
+    end,
     on_destruct = stop_timer,
     _scrap = {
         ["aom_scrap:dirt"] = 8,
@@ -353,7 +357,11 @@ minetest.register_node("aom_soil:forest_grass", {
     drop = "aom_soil:dirt",
     sounds = aom_sounds.default_soil(),
     on_timer = set_me_to_dirt,
-    _on_node_update = check_and_do_suffocate_grass,
+    -- _on_node_update = check_and_do_suffocate_grass,
+    _on_node_update = function(pos, user, cause, data)
+        core.set_node(pos, {name="aom_soil:grass"})
+        return true, true
+    end,
     on_destruct = stop_timer,
     _scrap = {
         ["aom_scrap:dirt"] = 8,

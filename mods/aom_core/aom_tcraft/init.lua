@@ -368,7 +368,7 @@ minetest.register_node("aom_tcraft:unobtainium", {
     walkable = true,
     buildable_to = false,
     diggable = false,
-    _on_node_update = function(pos, cause, user, count, payload)
+    _on_node_update = function(pos, cause, user, data)
         minetest.set_node(pos, {name="air"})
     end,
     drop = "",

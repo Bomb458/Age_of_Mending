@@ -23,7 +23,7 @@ minetest.register_node("aom_cooking:pot", {
     sounds = (aom_sounds and aom_sounds.default_metal()) or {},
     collision_box = pot_size,
     selection_box = pot_size,
-    _on_node_update = function(pos, cause, user, count)
+    _on_node_update = function(pos, cause, user, data)
         local timer = minetest.get_node_timer(pos)
         if not timer:is_started() then
                 timer:start(1.0)

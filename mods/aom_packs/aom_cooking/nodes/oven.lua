@@ -116,7 +116,7 @@ minetest.register_node("aom_cooking:oven", {
         local ret =  aom_cooking.activate_burner(pos, nil, nil, itemstack, nil)
         return ret
     end,
-    _on_node_update = function(pos, cause, user, count, payload)
+    _on_node_update = function(pos, cause, user, data)
         -- set air if no oven part above
         local above = vector.offset(pos, 0, 1, 0)
         local node = minetest.get_node(above)
@@ -211,7 +211,7 @@ minetest.register_node("aom_cooking:oven_active", {
     _on_input_item = function(pos, itemstack)
         return aom_cooking.activate_burner(pos, nil, nil, itemstack, nil)
     end,
-    _on_node_update = function(pos, cause, user, count, payload)
+    _on_node_update = function(pos, cause, user, data)
         -- set air if no oven part above
         local above = vector.offset(pos, 0, 1, 0)
         local node = minetest.get_node(above)
@@ -242,7 +242,7 @@ minetest.register_node("aom_cooking:oven_top", {
     sounds = (aom_sounds and aom_sounds.default_stone()) or {},
     -- collision_box = pot_size,
     -- selection_box = pot_size,
-    _on_node_update = function(pos, cause, user, count)
+    _on_node_update = function(pos, cause, user, data)
         local timer = minetest.get_node_timer(pos)
         if not timer:is_started() then
             timer:start(1.0)

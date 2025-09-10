@@ -546,7 +546,7 @@ core.register_node("aom_transit:transit_spire", {
 		core.set_node(place_pos, {name = "aom_transit:transit_spire"})
         return itemstack
 	end,
-    _on_node_update = function(pos, cause, user, count, payload)
+    _on_node_update = function(pos, cause, user, data)
         local timer = core.get_node_timer(pos)
         if timer:is_started() then return
         else timer:start(1) end

@@ -123,13 +123,12 @@ local function register_potato(node_name)
                 timer:start(random_grow_time())
             end
         end,
-        _on_node_update = function(pos, cause, user, count, payload)
+        _on_node_update = function(pos, cause, user, data)
             local timer = minetest.get_node_timer(pos)
             if timer:is_started() then
                 return false
             else
                 timer:start(random_grow_time())
-                return count > 12
             end
         end,
         })

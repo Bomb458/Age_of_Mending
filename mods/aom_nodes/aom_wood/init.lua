@@ -11,15 +11,15 @@ local function ends_in(input, ending)
   return false
 end
 
-local function test_for_break_me(pos, cause, user, count, payload)
+local function test_for_break_me(pos, cause, user, data)
   -- if not can_tree_fell then return end
-  if cause == "treefeller" and payload and payload.start_pos then
-    local cpos = vector.new(pos.x, payload.start_pos.y, pos.z)
-    if aom_util.math.dist2(cpos, payload.start_pos) < (6.4)^2 then
+  if cause == "treefeller" and data and data.start_pos then
+    local cpos = vector.new(pos.x, data.start_pos.y, pos.z)
+    if aom_util.math.dist2(cpos, data.start_pos) < (6.4)^2 then
       local node = minetest.get_node(pos)
-      local drops = minetest.get_node_drops(node, payload.tool_name)
+      local drops = minetest.get_node_drops(node, data.tool_name)
       minetest.set_node(pos, {name="air"})
-      minetest.fix_light(pos, pos)
+      -- minetest.fix_light(pos, pos)
       for i, stack in pairs(drops) do
         local p = vector.offset(pos,
           (math.random()*2-1) * 0.5,
@@ -31,18 +31,20 @@ local function test_for_break_me(pos, cause, user, count, payload)
       if ends_in(node.name, "_mesh_leaves") then
         local n = minetest.find_node_near(pos, 3, {"group:mesh_leaves"})
         if n then
-          minetest.after(2, test_for_break_me, n, cause, user, count-1, payload)
+          minetest.after(2, test_for_break_me, n, cause, user, data)
         end
         return end
-      return payload
+      return data
     end
   elseif cause == "treefeller_start" and minetest.is_player(user) then
     local wieldstack = user:get_wielded_item()
     local wieldname = wieldstack:get_name()
     if minetest.get_item_group(wieldname, "treefeller") > 0 then
-      node_updates.update_node_propagate(pos, "treefeller", user, 30, 0.2, {
+      node_updates.cause_adjacent_update(pos, "treefeller", user, {
         start_pos = pos,
-        tool_name = wieldname
+        tool_name = wieldname,
+        _count = 30,
+        _delay = 0.2,
       })
       return
     end
@@ -134,7 +136,7 @@ function aom_wood.register_log(sname, name, tiles)
     on_place = aom_util.rotate_and_place,
     _on_node_update = test_for_break_me,
     after_dig_node = function(pos, oldnode, oldmetadata, digger)
-      test_for_break_me(pos, "treefeller_start", digger, 1)
+      test_for_break_me(pos, "treefeller_start", digger)
     end,
     _scrap = {
       ["aom_scrap:"..node_name] = 8*4,
@@ -181,7 +183,7 @@ function aom_wood.leaf_decay_on_timer(pos, elapsed)
   return leaf_decay(pos, {"group:solid"})
 end
 
-function aom_wood.mesh_leaves_on_update(pos, cause, user, count, payload)
+function aom_wood.mesh_leaves_on_update(pos, cause, user, data)
   local nt = minetest.get_node_timer(pos)
   if nt:is_started() then return end
   nt:start(math.random(1,2))
@@ -192,12 +194,12 @@ function aom_wood.mesh_leaves_on_update(pos, cause, user, count, payload)
   end
 end
 
-function aom_wood.leaves_on_update(pos, cause, user, count, payload)
+function aom_wood.leaves_on_update(pos, cause, user, data)
   local nt = minetest.get_node_timer(pos)
   if nt:is_started() then return end
   nt:start(math.random(1,2))
   if cause == "treefeller" then
-    return test_for_break_me(pos, cause, user, count, payload)
+    return test_for_break_me(pos, cause, user, data)
   else
     return leaf_decay(pos, {"group:solid"})
   end

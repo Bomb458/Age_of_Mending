@@ -13,8 +13,6 @@ minetest.register_node('gm_windmills:windmill', {
     tiles = {"gm_windmills_windmill.png"},
     mesh = "gm_windmills_windmill.obj",
     sounds = (aom_sounds and aom_sounds.default_stone()) or {},
-    -- _on_node_update = function(pos, cause, user, count)
-    -- end,
     on_construct = function(pos)
         local obj = minetest.add_entity(pos, "gm_windmills:windmill_head_ENTITY")
         -- local ent = obj:get_luaentity()

@@ -648,25 +648,26 @@ function aom_wire.node_movement.move_movable_chain(movable_info, flags)
 	local p
 	local s = ""
 	local checked = {}
+	local visited = table.copy(movable_info.from_positions)
 	for i, movable in ipairs(movable_info.list) do
 		pos = movable.pos + movable_info.dir
+		visited[tostring(pos)] = true
 		core.check_for_falling(pos)
+		core.check_for_falling(vector.offset(movable.pos, 0, 1, 0))
 		if has_node_updates then
-			node_updates.update_node(movable.pos, "move", nil, 15, nil, movable)
-			node_updates.update_node(pos, "move", nil, 15, nil, movable)
 			for k, d in ipairs(adjacent) do
 				p = movable.pos + d
 				s = tostring(p)
 				if (not movable_info.from_positions[s]) then
 					if not checked[s] then
 						checked[s] = true
-						node_updates.update_node(p, "move", nil, 15, nil, movable, pos)
+						node_updates.cause_single_update(p, "move", nil, {_visited_list = visited, _cost = 0.1})
 					end
 					p = pos + d
 					s = tostring(p)
 					if not checked[s] then
 						checked[s] = true
-						node_updates.update_node(p, "move", nil, 15, nil, movable, pos)
+						node_updates.cause_single_update(p, "move", nil, {_visited_list = visited, _cost = 0.1})
 					end
 				end
 			end

@@ -118,7 +118,7 @@ for i=0, 3 do
             local timer = minetest.get_node_timer(pos)
             timer:start(random_grow_time())
         end,
-        _on_node_update = function(pos, cause, user, count, payload)
+        _on_node_update = function(pos, cause, user, data)
             local timer = minetest.get_node_timer(pos)
             if timer:is_started() then
                 return false

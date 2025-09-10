@@ -49,7 +49,7 @@ minetest.register_node('aom_storage:chest', {
     on_destruct = function(pos)
         aom_inventory.drop_contents(pos)
     end,
-    _on_node_update = function(pos, cause)
+    _on_node_update = function(pos, cause, user, data)
         if set_up_inventory(pos) then return true end
     end,
     _has_formspec = true,

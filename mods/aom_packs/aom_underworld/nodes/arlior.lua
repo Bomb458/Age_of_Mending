@@ -30,7 +30,7 @@ minetest.register_node("aom_underworld:arlioran", {
         },
     },
     sounds = aom_sounds.default_soil(),
-    _on_node_update = function(pos, cause, user, count, payload)
+    _on_node_update = function(pos, cause, user, data)
         if cause ~= "place" then return end
         local abovenode = minetest.get_node(vector.offset(pos, 0, 1, 0))
         if (abovenode.name ~= "air") and minetest.get_item_group(abovenode.name, 'full_solid') > 0 then

@@ -20,12 +20,13 @@ function aom_doors._on_wire_input(pos, user, source)
     if not node then return end
     aom_doors.open_door(pos, node)
 end
-function aom_doors.on_update(pos, cause, user)
-    if not aom_doors.check_barriers(pos) then
-        return true, true
-    end
+function aom_doors.on_update(pos, cause, user, data)
     if core.get_item_group(core.get_node(vector.offset(pos, 0, -1, 0)).name, "full_solid") == 0 then
         core.dig_node(pos)
+        return true, true
+    end
+    if not aom_doors.check_barriers(pos) then
+        return true, true
     end
 end
 
@@ -93,7 +94,7 @@ core.register_node('aom_doors:blocking_node', {
     pointable = false,
     buildable_to = false,
     walkable = false,
-    _on_node_update = function(pos, cause)
+    _on_node_update = function(pos, cause, user, data)
         local has_door = false
         for i = 1, 2 do
             local p = vector.offset(pos, 0, -i, 0)
