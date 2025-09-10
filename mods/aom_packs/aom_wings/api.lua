@@ -597,3 +597,7 @@ minetest.register_globalstep(function(dtime)
 end)
 
 
+core.register_on_joinplayer(function(player, last_login)
+    playerphysics.remove_physics_factor(player, "gravity", "aom_wings:internal")
+    playerphysics.remove_physics_factor(player, "speed", "aom_wings:internal")
+end)
