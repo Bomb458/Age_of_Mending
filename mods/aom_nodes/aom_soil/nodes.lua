@@ -184,7 +184,7 @@ minetest.register_node("aom_soil:dirt", {
                 node.name = "aom_soil:mud" .. (sdef and sdef._shape_name and ("_" .. sdef._shape_name) or "")
                 if not core.registered_nodes[node.name] then return end
                 core.set_node(pos, node)
-                return true
+                return false, true
             end
         end
         if cause == "place" or cause == "dig" or cause == "aom_grass_spread" then

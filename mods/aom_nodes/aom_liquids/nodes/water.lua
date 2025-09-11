@@ -229,7 +229,7 @@ minetest.register_node("aom_liquids:lava_source", {
     liquid_alternative_source = "aom_liquids:lava_source",
     liquid_alternative_flowing = "aom_liquids:lava_flowing",
     _on_node_update = function(pos, cause, user, data)
-        if not cause == "liquid" then return end
+        if cause ~= "liquid" then return end
         if aom_util.has_adjacent(pos, "water") > 0 then
             minetest.set_node(pos, {name="aom_stone:obsidian"}, true)
             return false
@@ -281,7 +281,7 @@ minetest.register_node("aom_liquids:lava_flowing", {
     liquid_alternative_source = "aom_liquids:lava_source",
     liquid_alternative_flowing = "aom_liquids:lava_flowing",
     _on_node_update = function(pos, cause, user, data)
-        if not cause == "liquid" then return end
+        if cause ~= "liquid" then return end
         if aom_util.has_adjacent(pos, "water") > 0 then
             minetest.set_node(pos, {name="aom_stone:cobble"}, true)
             return false
