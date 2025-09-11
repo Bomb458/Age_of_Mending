@@ -589,10 +589,9 @@ minetest.register_craftitem("aom_animals:wolf_spawn",
 
 
 
-local _biomes = { ["taiga_tall"]=0.7, ["ruined_valley"]=0.3, ["tundra"]=0.8, }
-local _nodes = { ["aom_soil:forest_grass"]=0.7, ["aom_soil:forest_grass_1"]=1, ["aom_soil:forest_grass_2"]=1, ["aom_soil:snow"]=0.7, }
-
 if aom_mob_spawn then
+    local biomes = { ["taiga_tall"]=0.7, ["ruined_valley"]=0.5, ["tundra"]=1.0, }
+    local nodes = { ["aom_soil:forest_grass"]=0.7, ["aom_soil:forest_grass_1"]=1, ["aom_soil:forest_grass_2"]=1, ["aom_soil:snow"]=0.7, }
     aom_mob_spawn.register_mob({
         name = "aom_animals:wolf",
         groups = {"hostile", "nature", "aom_animals_wolf"},
@@ -619,27 +618,22 @@ if aom_mob_spawn then
             -- do cheap tests first
             if not aom_dimensions.is_in("overworld", pos) then return false end
             if not aom_mob_spawn.has_head_room(pos, 2) then
-                -- minetest.log(minetest.colorize("#f00", "no head room"))
                 return false end
             local node_below = minetest.get_node(vector.offset(
                 pos, 0, -1, 0
             ))
             -- only spawn under sky
             if not aom_mob_spawn.has_natural_light(pos, 9, 15) then
-                -- minetest.log(minetest.colorize("#f00", "no nat light"))
                 return false end
             -- don't spawn if lights around
             if aom_mob_spawn.has_light(pos, 5, 15, 0) then
-                -- minetest.log(minetest.colorize("#f00", "too close to torches"))
                 return false end
 
             local spawnable = false
-            if (_biomes[spawn_info.biome_name] ~= nil) and (math.random() < _biomes[spawn_info.biome_name]) then
+            if (math.random() < (biomes[spawn_info.biome_name] or 0)) then
                 spawnable = true
-            elseif (_nodes[node_below.name] ~= nil) and (math.random() < 0.3) then
+            elseif (math.random() < (nodes[node_below.name] or 0)) then
                 spawnable = true
-            else
-                -- minetest.log(minetest.colorize("#f00", "chance failed"))
             end
 
             -- do expensive tests last

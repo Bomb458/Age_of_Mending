@@ -14,10 +14,6 @@ local function debug_particle(pos, color, time)
     })
 end
 
-function me.mob_spawn_step(dtime)
-    -- for each player, find places near them to spawn stuff
-end
-
 function me.is_cap_exceded(mob_name)
     for _, groupname in pairs(aom_mob_spawn.mob[mob_name].groups) do
         if aom_mob_spawn.cap[groupname].cur > aom_mob_spawn.cap[groupname].max then
@@ -37,6 +33,7 @@ function me.get_spawn_mob(pos, choosefrom)
     local spawn_info = {
         biome_name = minetest.get_biome_name(biome_data.biome),
         biome_data = biome_data,
+        node_below = core.get_node(vector.offset(pos, 0, -1, 0))
     }
 
     local i = math.random(1, #test_in)
@@ -232,17 +229,18 @@ minetest.register_abm({
 
 -- despawn mobs and recalculate mob cap manually for now until it can be made better
 local despawn_timer = 1
+local _t = 0
 local on_globalstep = function(dtime)
     if not me.enabled then return false end
     despawn_timer = despawn_timer - dtime
     if despawn_timer < 0 then
         despawn_timer = despawn_timer + 5
-        local t = os.clock()
-        -- me.spawn_by_players()
         me.recalculate_cap()
-        -- minetest.log(minetest.colorize("#f91", (os.clock() - t) * 100))
         me.despawn_all()
-        -- minetest.log(minetest.colorize("#f0f", me.cap.all.cur))
+        -- don't spawn if world is new and slowly ramp up max hostile mobs
+        local time = (core.get_gametime() or 0) / 60
+        local time_factor = math.max(0, time - 20) * 0.01 + math.log(math.max(1, time - 19), 10) * 20
+        aom_mob_spawn.cap.hostile.max = math.min(100, math.floor(time_factor))
     end
 end
 minetest.register_globalstep(on_globalstep)

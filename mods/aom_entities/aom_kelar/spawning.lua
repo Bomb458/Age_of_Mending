@@ -1,12 +1,20 @@
 
 
 if minetest.get_modpath("aom_mob_spawn") then
+    local spawnable_nodes = {
+        ["aom_stone:stone"] = true,
+        ["aom_stone:sandstone"] = true,
+        ["aom_stone:granite"] = true,
+        ["aom_stone:limestone"] = true,
+        ["aom_stone:cobble_moss_1"] = true,
+        ["aom_stone:cobble_moss_2"] = true,
+    }
     aom_mob_spawn.register_mob({
         name = "aom_kelar:kelar",
         groups = {"hostile", "aom_kelar"},
         biomes = {},
         on_spawn = function(self, pos)
-            for i = 0, (math.random(1,4)) do
+            for i = 0, (math.random(0,4)) do
                 local spos = vector.offset(
                     pos,
                     (math.random()*2-1) * 2,
@@ -18,11 +26,12 @@ if minetest.get_modpath("aom_mob_spawn") then
             end
         end,
         can_spawn = function(pos, spawn_info)
+            if not spawnable_nodes[spawn_info.node_below.name] then return false end
             if not aom_dimensions.is_in("overworld", pos) then return false end
             if not aom_mob_spawn.has_head_room(pos, 2) then return false end
-            -- not near artificial light, not in sunlight unless it's nighttime
+            -- not near artificial light, nor sunlight
             if aom_mob_spawn.has_light(pos, 0, 2, nil) then
-                if aom_entity_api.has_mobs_in_radius(pos, 40, {"aom_kelar:kelar"}, 0, 1) then
+                if aom_entity_api.has_mobs_in_radius(pos, 60, {"aom_kelar:kelar"}, 0, 2) then
                     return true
                 end
             end
@@ -45,7 +54,7 @@ if minetest.get_modpath("aom_mob_spawn") then
         on_spawn = function(self, pos)
         end,
         can_spawn = function(pos, spawn_info)
-            if math.random() < 0.90 then return false end
+            if math.random() < 0.5 then return false end
             if not aom_dimensions.is_in("underworld", pos) then return false end
             if not biomes[spawn_info.biome_name or "nil"] then return false end
             local below_node = minetest.get_node(vector.offset(pos, 0, -1, 0))

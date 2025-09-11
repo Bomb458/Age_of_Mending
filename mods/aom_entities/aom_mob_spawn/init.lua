@@ -28,7 +28,7 @@ end
 -- contains all grouped caps
 aom_mob_spawn.cap = {
         all = {max = 100, cur = 0},
-    hostile = {max = 40, cur = 0},
+    hostile = {max = 0, cur = 0}, -- modified on the fly with `core.get_gametime()`
     passive = {max = 20, cur = 0},
 }
 

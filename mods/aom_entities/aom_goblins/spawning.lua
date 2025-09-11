@@ -7,10 +7,6 @@ if minetest.get_modpath("aom_mob_spawn") then
         ["aom_stone:cobble_moss_1"] = true,
         ["aom_stone:cobble_moss_2"] = true,
         ["aom_mirecaves:stone_moss"] = true,
-        ["aom_soil:forest_dirt"] = true,
-        ["aom_soil:forest_grass_1"] = true,
-        ["aom_soil:forest_grass_2"] = true,
-        ["aom_soil:gravel"] = true,
     }
     local biomes = {
         ["boulder_valley"] = true,
@@ -44,16 +40,15 @@ if minetest.get_modpath("aom_mob_spawn") then
             if not aom_dimensions.is_in("overworld", pos) then return false end
             if not aom_mob_spawn.has_head_room(pos, 2) then return false end
             -- not near artificial light, not in sunlight
-            local node = minetest.get_node(vector.offset(pos, 0, -1, 0))
             local is_dark = aom_mob_spawn.has_light(pos, 0, 2, nil)
 
-            if nodes[node.name] then
+            if nodes[spawn_info.node_below.name] then
                 if is_dark then
                     return aom_entity_api.has_mobs_in_radius(pos, 80, {"aom_goblins:goblin"}, 0, 0)
                 end
             end
-            if (is_dark or (math.random() < 0.05)) and biomes[spawn_info.biome_name] then
-                return aom_entity_api.has_mobs_in_radius(pos, 140, {"aom_goblins:goblin"}, 0, 3)
+            if (is_dark or (math.random() < 0.01)) and biomes[spawn_info.biome_name] then
+                return aom_entity_api.has_mobs_in_radius(pos, 240, {"aom_goblins:goblin"}, 0, 3)
             end
             return false
         end,
