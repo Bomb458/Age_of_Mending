@@ -69,9 +69,9 @@ These are the cooker nodes included in the game as is. These convert one item in
 - normal `stone` can be mined too, just slower
 - use those to make `stone tools` in the `inventory`
 - look for `coal`
-- logs burned in a `campfire` sometimes produce `charcoal` too
-- make `torches`
-- `clay balls` and `sand` --> `clay crucible` for smelting
+- logs burned in a `campfire` sometimes produce `charcoal` too which are equivalent to `coal`
+- make `torches` with sticks and `coal` (yes I know... it will be changed eventually)
+- `clay balls` and `sand` --> `clay crucible` for smelting (or `iron ore` for a `cooking pot`)
 - look for ores; iron, copper and tin
 - make a `furnace` with cobblestone
 - put the `crucible` over the top of the furnace
@@ -84,9 +84,12 @@ These are the cooker nodes included in the game as is. These convert one item in
 - use `flint and steel` to burn `wood logs` to convert them into `charcoal`
 - get more `iron bars` and make an `anvil`
 - you can also make the `wrench` with `iron bars` which bulk places nodes
-- use `anvil` to make `metal sheets`, `copper sheets` can be made into pipes, `iron bars` and `sheets` and `flint and steel` can be made into `flintlock mechanisms`, which with `bronze sheets` and more `iron bars` and `planks` can be made into `flintlock pistols`, which with more `iron` can be made into a `rifle`
-- use linen (`flax`) to grow `plant fibre` to turn into `rope` and `canvas` for `airships` and `wings` to glide with
-- either explore for plants (`warpberries` and `glowroot` in particular) and ores or go digging
+- use `anvil` to make `metal sheets`; `copper sheets` can be made into pipes, `iron bars` with `iron sheets` and `bronze sheets` can be made into `flintlock mechanisms`, which with more `iron bars` and `planks` can be made into `flintlock pistols`, which with more `iron` can be made into a `rifle`
+- use linen (`flax`) to grow `plant fibre` to turn into `rope` and `canvas` for `airships` and `wings` to glide with, or to make `compost` to turn into `gunpowder` for `dynamite` to mine with
+- either explore for plants (`warpberries` which teleport you between locations and `glowroot` which can be used to make food that makes you glow in particular) and ores or go digging
+- use `12 gold bars`, `12 tin bars` and `100 cobble` to make tranit spires; place them and interact with them to allow teleportation
+- **side quests**
+- use `iron` and `tin` and `bronze` to make machinery like `pistons`, `detectors` and `placers` and `diggers`, and a `block welder` to join nodes together; these can be used to build flying machines, tunnel bores, elevators and more
 - dig to the `underworld`
 - **more spoilers incoming**
 - find `cortite` in `lava rocks` (black ore) and `mythril` in `obsidian` (blue ore)
@@ -94,6 +97,5 @@ These are the cooker nodes included in the game as is. These convert one item in
 - make `mythril pickaxe`
 - make `cortite sceptre` with `cortite rods` and `glow rock`
 - mine `obsidian` and `mythril`
-- use `12 gold bars`, `12 tin bars` and `100 cobble` to make tranit spires; place them and interact with them to allow teleportation
 - yeah that's about it
 
