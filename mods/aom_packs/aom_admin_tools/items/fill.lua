@@ -138,6 +138,7 @@ minetest.register_tool("aom_admin_tools:fill", {
     range = 10,
     -- liquids_pointable = true,
     on_use = function (itemstack, player, pointed_thing)
+        if not core.is_player(player) then return end
         if not pl[player] then pl[player] = get_shell() end
         local pi = player:get_player_control()
         minetest.sound_play(("aom_admin_tools_click"), {
@@ -158,7 +159,7 @@ minetest.register_tool("aom_admin_tools:fill", {
         end
     end,
     on_place = function(itemstack, player, pointed_thing)
-        if not minetest.is_player(player) then return itemstack end
+        if not core.is_player(player) then return end
         minetest.sound_play(("aom_admin_tools_click"), {
             gain = 0.1,
             pitch = 0.8,
@@ -170,6 +171,7 @@ minetest.register_tool("aom_admin_tools:fill", {
         send_message(player, "#f7f", S("selection set to @1", pl[player].node.name))
     end,
     on_secondary_use = function(itemstack, player)
+        if not core.is_player(player) then return end
         minetest.sound_play(("aom_admin_tools_click"), {
             gain = 0.1,
             pitch = 0.8,

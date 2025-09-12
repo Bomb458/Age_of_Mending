@@ -25,6 +25,7 @@ end
 
 function aom_food.eat(effects, leftover_itemstring, soundspec)
     return function(itemstack, user, pointed_thing)
+        if not core.is_player(user) then return end
         local name = user and user:get_player_name()
         for effect, duration in pairs(effects) do
             aom_statusfx.apply_status(user, effect, duration, {})

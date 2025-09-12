@@ -72,6 +72,7 @@ minetest.register_tool("aom_admin_tools:paint", {
     groups = { admin_tools = 1, not_in_creative_inventory = 1 },
     range = 100,
     on_secondary_use = function(itemstack, player)
+        if not core.is_player(player) then return end
         if not pl[player] then pl[player] = get_shell() end
         pl[player].node = {name="air"}
         send_message(player, "#6af", "selection set to ".. "air")
@@ -90,6 +91,7 @@ minetest.register_tool("aom_admin_tools:paint", {
         return itemstack
     end,
     on_use = function (itemstack, player, pointed_thing)
+        if not core.is_player(player) then return end
         return paint(itemstack, player)
     end,
     _on_step = function(itemstack, player, dtime)

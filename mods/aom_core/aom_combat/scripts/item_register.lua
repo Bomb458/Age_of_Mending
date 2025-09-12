@@ -51,8 +51,7 @@ aom_combat.defaults.sword = {
         })
     end,
     on_secondary_use = function(itemstack, user, pointed_thing)
-        if (not user) or not user:is_player() then return itemstack end
-
+        if not core.is_player(user) then return end
         local mode = aom_combat.cooldown.get_mode(itemstack)
         if mode == "" then
             local duration = itemstack:get_definition()._aom_combat_block_duration or 1
@@ -94,7 +93,7 @@ aom_combat.defaults.sword = {
     end,
 
     on_use = function(itemstack, user, pointed_thing)
-        if (not user) or not user:is_player() then return itemstack end
+        if not core.is_player(user) then return end
         if aom_combat.cooldown.can_use(itemstack) then
             minetest.sound_play(("aom_sword_draw"), {
                 gain = 0.1,
