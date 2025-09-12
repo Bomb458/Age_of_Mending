@@ -6,6 +6,7 @@ function aom_util.dig_and_collect_node(pos, digger)
     local drops = minetest.get_node_drops(node, digger:get_wielded_item():get_name())
     local inv = digger:get_inventory()
     -- use after since otherwise, itemstack will be overwritten by the return value from other functions
+    -- #FIXME
     minetest.after(0.0001, function()
         for i, itemstring in ipairs(drops) do
             drops[i] = inv:add_item("main", ItemStack(itemstring))
@@ -18,16 +19,16 @@ end
 
 
 function aom_util.get_place_pos_from_pointed_thing(pointed_thing)
-    local to_node = minetest.get_node(pointed_thing.under)
-    local to_def = minetest.registered_nodes[to_node.name]
+    local to_node = minetest.get_node_or_nil(pointed_thing.under)
+    local to_def = to_node and minetest.registered_nodes[to_node.name]
     if not to_def then return end
 
     if to_def.buildable_to then
         return pointed_thing.under, to_node, to_def
     else
-        to_node = minetest.get_node(pointed_thing.above)
-        to_def = minetest.registered_nodes[to_node.name]
-        if to_def.buildable_to then
+        to_node = minetest.get_node_or_nil(pointed_thing.above)
+        to_def = to_node and minetest.registered_nodes[to_node.name]
+        if to_def and to_def.buildable_to then
             return pointed_thing.above, to_node, to_def
         else -- can't build here
             return nil, nil, nil
@@ -35,21 +36,36 @@ function aom_util.get_place_pos_from_pointed_thing(pointed_thing)
     end
 end
 
+function aom_util.item_place_node(itemstack, placer, pointed_thing, param2, prevent_after_place)
+    local idef = itemstack:get_definition()
+    if not idef then return end
+    local placed_pos
+    if idef.on_place then
+        -- local pos, node, ndef = aom_util.get_place_pos_from_pointed_thing(pointed_thing)
+        itemstack = idef.on_place(ItemStack(itemstack), placer, pointed_thing) or itemstack
+        -- if pos then placed_pos = pos end
+    else
+        local new_stack
+        new_stack, placed_pos = core.item_place_node(ItemStack(itemstack), placer, pointed_thing, param2, prevent_after_place)
+        if new_stack and placed_pos then
+            itemstack = new_stack
+        end
+    end
+    return itemstack, placed_pos
+end
 
 function aom_util.only_place_above(itemstack, placer, pointed_thing, groups)
     local ret = aom_util.try_rightclick(itemstack, placer, pointed_thing, false)
-    if ret then
-        return ret
-    end
+    if ret then return ret end
     local pos, node, ndef = aom_util.get_place_pos_from_pointed_thing(pointed_thing)
-    if (not pos) then return end
+    if not pos then return end
     if node and node.name ~= "air" then
         aom_util.dig_and_collect_node(pos, placer)
     end
-    local on_node = minetest.get_node(vector.offset(pos, 0, -1, 0))
+    local on_node = core.get_node(vector.offset(pos, 0, -1, 0))
     for _, group in pairs(groups) do
-        if minetest.get_item_group(on_node.name, group) ~= 0 then
-            return minetest.item_place_node(itemstack, placer, pointed_thing)
+        if core.get_item_group(on_node.name, group) ~= 0 then
+            return core.item_place(itemstack, placer, pointed_thing)
         end
     end
     return itemstack
