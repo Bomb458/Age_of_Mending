@@ -3,48 +3,48 @@ local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
 aom_gates.register_gate("aom_machines:iron_gate", {
-    description = S("Iron Gate"),
-    _tt_color = 2,
-    _tt_long_desc = S("Can be toggled open or closed using a gate controller."),
-    groups = { cracky = 2, oddly_breakable_by_hand = 3, solid = 1,
-        mechanisms = 1, aom_gates = 1, },
-    tiles = {"aom_gates_iron.png"},
-    sounds = aom_sounds.default_metal(),
-    _gate_width = 2/16,
-    _gate_open_pointable = false,
+	description = S("Iron Gate"),
+	_tt_color = 2,
+	_tt_long_desc = S("Can be toggled open or closed using a gate controller."),
+	groups = { cracky = 2, oddly_breakable_by_hand = 3, solid = 1,
+		mechanisms = 1, aom_gates = 1, },
+	tiles = {"aom_gates_iron.png"},
+	sounds = aom_sounds.default_metal(),
+	_gate_width = 2/16,
+	_gate_open_pointable = false,
 })
 
 aom_gates.register_gate("aom_machines:drawbridge", {
-    description = S("Drawbridge"),
-    drawtype = "normal",
-    _tt_color = 2,
-    _tt_long_desc = S("Can be toggled open or closed using a gate controller."),
-    groups = { cracky = 2, oddly_breakable_by_hand = 3, solid = 1,
-        mechanisms = 1, aom_gates = 1, },
-    tiles = {"aom_gates_drawbridge_top.png", "aom_gates_drawbridge_top.png", "aom_gates_drawbridge.png"},
-    paramtype2 = "facedir",
-    sounds = aom_sounds.default_wood(),
-    on_place = function(itemstack, placer, pointed_thing)
-        return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true})
-    end,
-    _gate_open_pointable = false,
+	description = S("Drawbridge"),
+	drawtype = "normal",
+	_tt_color = 2,
+	_tt_long_desc = S("Can be toggled open or closed using a gate controller."),
+	groups = { cracky = 2, oddly_breakable_by_hand = 3, solid = 1,
+		mechanisms = 1, aom_gates = 1, },
+	tiles = {"aom_gates_drawbridge_top.png", "aom_gates_drawbridge_top.png", "aom_gates_drawbridge.png"},
+	paramtype2 = "facedir",
+	sounds = aom_sounds.default_wood(),
+	on_place = function(itemstack, placer, pointed_thing)
+		return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true})
+	end,
+	_gate_open_pointable = false,
 })
 
 
 -- CRAFTING
 if aom_machines.has_aom_tcraft then
-    aom_tcraft.register_craft({
-        output = "aom_machines:iron_gate 8",
-        items = {
-            ["aom_items:iron_bar"] = 1,
-        },
-    })
-    aom_tcraft.register_group_craft({
-        output = "aom_machines:drawbridge 8",
-        items = {
-            ["aom_items:iron_bar"] = 1
-        },
-        group = "planks",
-        group_count = 8
-    })
+	aom_tcraft.register_craft({
+		output = "aom_machines:iron_gate 8",
+		items = {
+			["aom_items:iron_bar"] = 1,
+		},
+	})
+	aom_tcraft.register_group_craft({
+		output = "aom_machines:drawbridge 8",
+		items = {
+			["aom_items:iron_bar"] = 1
+		},
+		group = "planks",
+		group_count = 8
+	})
 end
