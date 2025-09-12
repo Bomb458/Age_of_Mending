@@ -50,7 +50,6 @@ end
 
 -- places the node so that the base of the node is attached to the face of the node you're pointing at
 function aom_util.rotate_and_place(itemstack, placer, pointed_thing)
-    if not placer then return itemstack end
     local ret = aom_util.try_rightclick(itemstack, placer, nil, false)
     if ret then
         return ret, nil
@@ -63,7 +62,6 @@ function aom_util.rotate_and_place(itemstack, placer, pointed_thing)
 end
 
 function aom_util.rotate_and_place_against(itemstack, placer, pointed_thing, flags)
-    if not placer then return itemstack end
     if not (flags and flags.no_rightclick) then
         local ret = aom_util.try_rightclick(itemstack, placer, pointed_thing, false)
         if ret then
