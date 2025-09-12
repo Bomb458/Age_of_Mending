@@ -340,8 +340,9 @@ function aom_wire.welder.on_use(itemstack, player, pointed_thing)
 		-- debug_particle(vector.add(pi.source_pos, vector.multiply(face_dir, 0.55)), "#fea", 1, face_dir, 5)
 		-- there are only 6 directions you can weld, we don't need to do a distance check
 		local i = adjacent_map[tostring(face_dir)]
+		local is_welded = aom_wire.node_movement.is_weld_dir_set(pi.source_pos, i)
         if i then
-            success = aom_wire.node_movement.set_weld_dir(pi.source_pos, i, true)
+            success = aom_wire.node_movement.set_weld_dir(pi.source_pos, i, not is_welded)
         end
         if success then
             -- aom_wire.node_movement.show_connections_particles_for_pos(pi.source_pos, pointed_thing.under, player)
@@ -351,7 +352,7 @@ function aom_wire.welder.on_use(itemstack, player, pointed_thing)
                 to_player = player:get_player_name(),
             })
 			local creative = core.is_creative_enabled(player:get_player_name())
-			if not creative then
+			if (not is_welded) and not creative then
 				local idef = itemstack:get_definition()
 				itemstack:add_wear_by_uses(idef._max_wear or 0)
 				return itemstack
@@ -462,6 +463,14 @@ function aom_wire.node_movement.set_weld_dir(pos, i, active)
 	meta:set_string("aom_wire_weld", var)
 	-- core.log(var .. tostring(pos))
 	return true
+end
+
+-- returns true if this index (see `adjacent`) is welded, else false
+function aom_wire.node_movement.is_weld_dir_set(pos, i)
+	local meta = core.get_meta(pos)
+	local t = meta:get_string("aom_wire_weld")
+	if t == "" then return false end
+	return (string.sub(t, i, i) == "1")
 end
 
 -- get info from node such as timer and meta so it can be perfectly replicated
