@@ -44,12 +44,15 @@ minetest.register_tool("aom_admin_tools:camera", {
     wield_image = "aom_admin_tools_camera.png",
     groups = {},
     on_use = function(itemstack, user, pointed_thing)
+        if not core.is_player(user) then return end
         zoom_player(user, 0.7)
     end,
     on_secondary_use = function(itemstack, user, pointed_thing)
+        if not core.is_player(user) then return end
         zoom_player(user, 1.3)
     end,
     on_place = function(itemstack, user, pointed_thing)
+        if not core.is_player(user) then return end
         zoom_player(user, 1.3)
     end,
     _on_select = function(itemstack, player)

@@ -72,17 +72,18 @@ local function do_place_sound(pos, ndef)
 end
 
 local function try_place(pos, placer)
-	local dir = core.facedir_to_dir(core.get_node(pos).param2)
-	local to_pos = vector.add(pos, dir)
-	local node = core.get_node_or_nil(to_pos)
-	if not node then return false end
-	local ndef = core.registered_nodes[node.name]
-	if (not ndef) or (not ndef.buildable_to) then return false end
-	if ndef.buildable_to then core.dig_node(to_pos) end
 	local meta = core.get_meta(pos)
 	local inv = meta:get_inventory()
 	local stack = inv:get_stack("main", 1)
 	if not (stack and stack:get_count() > 0) then return false end
+	local dir = core.facedir_to_dir(core.get_node(pos).param2)
+	local to_pos = vector.add(pos, dir)
+	local node = core.get_node_or_nil(to_pos)
+	if not node then return false end
+	if node.name == stack:get_name() then return false end
+	local ndef = core.registered_nodes[node.name]
+	if (not ndef) or (not ndef.buildable_to) then return false end
+	if ndef.buildable_to then core.dig_node(to_pos) end
 	local pointed_thing = {
 		above = pos,
 		under = to_pos,

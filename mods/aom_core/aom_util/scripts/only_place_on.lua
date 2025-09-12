@@ -3,6 +3,7 @@ function aom_util.dig_and_collect_node(pos, digger)
     local node = minetest.get_node(pos)
     local ndef = minetest.registered_nodes[node.name]
     if not ndef.diggable then return end
+    if not core.is_player(digger) then core.dig_node(pos) end
     local drops = minetest.get_node_drops(node, digger:get_wielded_item():get_name())
     local inv = digger:get_inventory()
     -- use after since otherwise, itemstack will be overwritten by the return value from other functions
@@ -59,12 +60,12 @@ function aom_util.only_place_above(itemstack, placer, pointed_thing, groups)
     if ret then return ret end
     local pos, node, ndef = aom_util.get_place_pos_from_pointed_thing(pointed_thing)
     if not pos then return end
-    if node and node.name ~= "air" then
-        aom_util.dig_and_collect_node(pos, placer)
-    end
     local on_node = core.get_node(vector.offset(pos, 0, -1, 0))
     for _, group in pairs(groups) do
         if core.get_item_group(on_node.name, group) ~= 0 then
+            if node and node.name ~= "air" then
+                aom_util.dig_and_collect_node(pos, placer)
+            end
             return core.item_place(itemstack, placer, pointed_thing)
         end
     end

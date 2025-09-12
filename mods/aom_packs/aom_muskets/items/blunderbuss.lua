@@ -13,7 +13,7 @@ local function on_load(itemstack, user)
 end
 
 local function use_musket(itemstack, user, pointed_thing)
-    if not user:is_player() then return itemstack end
+	if not core.is_player(user) then return end
     local ret = aom_util.try_rightclick(itemstack, user, pointed_thing, false)
     if ret then
         return ret

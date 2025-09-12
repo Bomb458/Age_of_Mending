@@ -42,7 +42,9 @@ minetest.register_node("aom_wood:scaffolding", {
         if ret then
             return ret
         end
-        if not minetest.is_player(placer) then return end
+        if not core.is_player(placer) then
+            minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true})
+        end
         local below_pos = placer:get_pos()
         below_pos.y = below_pos.y - 1
         local is_player = minetest.is_player(placer)

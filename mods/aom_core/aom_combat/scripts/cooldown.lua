@@ -147,6 +147,7 @@ end
 
 
 function aom_combat.cooldown.attempt_to_use(itemstack, player, pointed_thing)
+    if not core.is_player(player) then return end
     if aom_combat.cooldown.can_use(itemstack) then
         aom_combat.cooldown.windup_start(itemstack, player)
     end

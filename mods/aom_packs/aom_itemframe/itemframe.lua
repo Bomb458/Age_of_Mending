@@ -102,9 +102,9 @@ function aom_itemframe.has_itemframe_in_node(pos)
     end
 end
 
-function aom_itemframe.allow_place(itemstack, player, pointed_thing)
+function aom_itemframe.allow_place(itemstack, placer, pointed_thing)
     if has_aom_settings then
-        local max = aom_settings.get_setting(player, "performance_itemframes_max", 2)
+        local max = aom_settings.get_setting(nil, "performance_itemframes_max", 2)
         local pos = pointed_thing.above
         local d = 40
         local objects = minetest.get_objects_in_area(vector.offset(pos,-d,-d,-d), vector.offset(pos, d, d, d))
@@ -113,8 +113,8 @@ function aom_itemframe.allow_place(itemstack, player, pointed_thing)
             local ent = object:get_luaentity()
             if ent and ent._itemframe then
                 total = total + 1
-                if total > max - 1 then
-                    core.chat_send_player(player:get_player_name(), S("[server] Too many itemframes placed, remove some first."))
+                if (total > max - 1) and core.is_player(placer) then
+                    core.chat_send_player(placer:get_player_name(), S("[server] Too many itemframes placed, remove some first."))
                     return false
                 end
             end
@@ -123,12 +123,12 @@ function aom_itemframe.allow_place(itemstack, player, pointed_thing)
     return true
 end
 
-function aom_itemframe.new_itemframe(itemstack, player, pointed_thing)
+function aom_itemframe.new_itemframe(itemstack, placer, pointed_thing)
     if aom_itemframe.has_itemframe_in_node(pointed_thing.above) then return itemstack end
-    if not aom_itemframe.allow_place(itemstack, player, pointed_thing) then return itemstack end
+    if not aom_itemframe.allow_place(itemstack, placer, pointed_thing) then return itemstack end
     itemstack = ItemStack(itemstack)
     local frame_stack = ItemStack(itemstack)
-    if minetest.is_creative_enabled(player:get_player_name()) then
+    if core.is_player(placer) and minetest.is_creative_enabled(placer:get_player_name()) then
         frame_stack = itemstack:peek_item(1)
     else
         frame_stack = itemstack:take_item(1)

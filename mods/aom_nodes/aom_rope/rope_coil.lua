@@ -116,7 +116,7 @@ minetest.register_craftitem("aom_rope:rope_coil", {
     inventory_image = "aom_rope_coil.png",
     groups = { item_rope_coil = 1, craftitem = 1, item_burns = 1, tool = 1, rope_coil = 1, },
     on_secondary_use = function(itemstack, user, pointed_thing)
-        if not user:is_player() then return itemstack end
+	    if not core.is_player(user) then return end
         local dir = user:get_look_dir()
         local pos = user:get_pos()
         local ctrl = core.is_player(user) and user:get_player_control()

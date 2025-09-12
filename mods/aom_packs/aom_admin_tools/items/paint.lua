@@ -78,6 +78,7 @@ minetest.register_tool("aom_admin_tools:paint", {
         return itemstack
     end,
     on_place = function(itemstack, player, pointed_thing)
+        if not core.is_player(player) then return end
         minetest.sound_play(("aom_admin_tools_click"), {
             gain = 0.1,
             pitch = 0.8,

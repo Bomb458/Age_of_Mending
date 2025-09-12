@@ -3,6 +3,7 @@ local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
 local function teleport_forward(itemstack, player, pointed_thing, mult)
+    if not core.is_player(player) then return end
     local dist = 20
     local ctrl = player:get_player_control()
     if ctrl and ctrl.aux1 then dist = 200 end

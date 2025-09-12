@@ -11,12 +11,12 @@ function aom_hammer.get_player_defaults()
 end
 
 function aom_hammer.set_paint_node(player, node_name)
-    if not minetest.is_player(player) then return end
+    if not core.is_player(player) then return end
     pl[player].node = node_name
 end
 
 function aom_hammer.get_paint_node_from_pointed(itemstack, player, pointed_thing)
-    if not minetest.is_player(player) then return itemstack end
+	if not core.is_player(player) then return end
     if (not pointed_thing) or (pointed_thing.type ~= "node") then return end
     local node = minetest.get_node(pointed_thing.under)
     pl[player].node = node.name
@@ -88,6 +88,7 @@ minetest.register_globalstep(function(dtime)
 end)
 
 function aom_hammer.paint_node(itemstack, player, pointed_thing)
+	if not core.is_player(player) then return end
     local pi = pl[player]
     if pi.cooldown > 0 then return end
     if (not pointed_thing) or (pointed_thing.type ~= "node") then

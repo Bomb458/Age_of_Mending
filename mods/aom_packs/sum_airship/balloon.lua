@@ -418,6 +418,7 @@ minetest.register_craftitem("sum_airship:airship", {
     inventory_image = "sum_airship.png",
     groups = { vehicle = 1, airship = 1, transport = 1},
     on_place = function(itemstack, placer, pointed_thing)
+	    if not core.is_player(placer) then return end
         if pointed_thing.type ~= "node" then
             return itemstack
         end

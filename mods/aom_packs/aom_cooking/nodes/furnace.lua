@@ -112,9 +112,6 @@ minetest.register_node("aom_cooking:furnace_active", {
     on_construct = function(pos)
         minetest.get_node_timer(pos):start(1)
     end,
-    on_place = function(itemstack, placer, pointed_thing)
-        return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true})
-    end,
     on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
         aom_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thing)
     end,

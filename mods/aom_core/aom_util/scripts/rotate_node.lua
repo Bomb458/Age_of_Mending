@@ -54,8 +54,8 @@ function aom_util.rotate_and_place(itemstack, placer, pointed_thing)
     if ret then
         return ret, nil
     end
-    local stack = minetest.rotate_and_place(ItemStack(itemstack), placer, pointed_thing, nil, {})
-    if placer and placer:is_player() and minetest.is_creative_enabled(placer:get_player_name()) then
+    local stack = core.rotate_and_place(ItemStack(itemstack), placer, pointed_thing, nil, {})
+    if core.is_player(placer) and core.is_creative_enabled(placer:get_player_name()) then
         return itemstack
     end
     return stack

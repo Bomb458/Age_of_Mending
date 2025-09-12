@@ -15,6 +15,7 @@ end
 
 
 function aom_wire.wirecutters.on_place(itemstack, player, pointed_thing)
+	if not core.is_player(player) then return end
     local ret = aom_util.try_rightclick(itemstack, player, pointed_thing, false)
     if ret then return ret end
     if (not pointed_thing) or (not pointed_thing.under) then return itemstack end
@@ -88,6 +89,7 @@ function aom_wire.wirecutters.show_connections_particles(pos, player)
 end
 
 function aom_wire.wirecutters.on_use(itemstack, player, pointed_thing)
+	if not core.is_player(player) then return end
     local pi = aom_wire.wirecutters.check_player(player)
     local node = minetest.get_node_or_nil(pointed_thing.under)
     if not node then return end
@@ -134,10 +136,9 @@ function aom_wire.wirecutters.on_use(itemstack, player, pointed_thing)
 end
 
 function aom_wire.wirecutters.on_secondary_use(itemstack, player)
+	if not core.is_player(player) then return end
     local pi = aom_wire.wirecutters.check_player(player)
-
     if pi.source then pi.source = nil end
-
     minetest.sound_play("aom_wrench_plip", {
         gain = 0.5,
         to_player = player:get_player_name(),

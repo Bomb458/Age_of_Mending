@@ -212,6 +212,7 @@ local weld_entity = {
 core.register_entity("aom_wire:weld_ENTITY", weld_entity)
 
 function aom_wire.welder.on_place(itemstack, player, pointed_thing)
+	if not core.is_player(player) then return end
     local ret = aom_util.try_rightclick(itemstack, player, pointed_thing, false)
     if ret then return ret end
     if (not pointed_thing) or (not pointed_thing.under) then return itemstack end
@@ -368,10 +369,9 @@ function aom_wire.welder.on_use(itemstack, player, pointed_thing)
 end
 
 function aom_wire.welder.on_secondary_use(itemstack, player)
+	if not core.is_player(player) then return end
     local pi = aom_wire.welder.check_player(player)
-
     if pi.source_pos then pi.source_pos = nil end
-
     core.sound_play("aom_wrench_plip", {
         gain = 0.5,
         to_player = player:get_player_name(),

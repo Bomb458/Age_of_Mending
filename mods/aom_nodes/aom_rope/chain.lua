@@ -27,7 +27,7 @@ minetest.register_node("aom_rope:chain", {
         minetest.after(0.01, aom_rope.rope_update, pos, cause, user, count, payload)
     end,
     on_construct = function(pos)
-        aom_rope.rope_update(pos, "place", nil, 15, nil)
+        aom_rope.rope_update(pos, "place", nil, {})
     end,
     on_place = aom_rope.rope_place,
     -- on_secondary_use = aom_rope.on_use,

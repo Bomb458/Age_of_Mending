@@ -107,7 +107,8 @@ minetest.register_node("aom_cooking:oven", {
         local above_pos = vector.offset(place_pos, 0, 1, 0)
         minetest.dig_node(place_pos)
         minetest.dig_node(above_pos)
-        local facedir = minetest.dir_to_facedir(vector.direction(placer:get_pos(), place_pos))
+        local dir = core.is_player(placer) and vector.direction(placer:get_pos(), place_pos)
+        local facedir = minetest.dir_to_facedir(dir or vector.direction(pointed_thing.above, pointed_thing.under))
         minetest.set_node(place_pos, {name="aom_cooking:oven", param2 = facedir})
         minetest.set_node(above_pos, {name="aom_cooking:oven_top", param2 = facedir})
         return aom_util.take_if_not_creative_player(itemstack, placer)
@@ -186,9 +187,6 @@ minetest.register_node("aom_cooking:oven_active", {
     end,
     after_place_node = function(pos, placer, itemstack, pointed_thing)
         aom_cooking.do_node_sound(pos, "passive")
-    end,
-    on_place = function(itemstack, placer, pointed_thing)
-        return minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true})
     end,
     on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
         local ret = aom_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thing)

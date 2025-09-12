@@ -50,7 +50,7 @@ minetest.register_tool("aom_underworld:mythril_hammer", {
     groups = { hammer = 3 },
     on_place = aom_hammer.get_paint_node_from_pointed,
     on_use = aom_hammer.paint_node,
-    on_step = aom_hammer.paint_node_on_step,
+    _on_step = aom_hammer.paint_node_on_step,
 })
 if true then
     local m = "aom_underworld:cortite_rod"
