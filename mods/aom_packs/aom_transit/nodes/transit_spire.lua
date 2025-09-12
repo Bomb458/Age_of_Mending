@@ -388,7 +388,7 @@ function aom_transit.transit_core.end_teleport_sequence(start_pos, target_pos)
         return
     end
 
-    local has_effects = core.get_modpath("aom_statusfx") ~= nil
+    local has_effects = (core.get_modpath("aom_statusfx") ~= nil)
 
     local has_passenger = false
     local objects = core.get_objects_inside_radius(start_pos, 5)
@@ -396,7 +396,7 @@ function aom_transit.transit_core.end_teleport_sequence(start_pos, target_pos)
         if core.is_player(object) then
             log("teleporting " .. object:get_player_name())
             local offset = object:get_pos() - start_pos
-            if has_effects then
+            if has_effects and not aom_statusfx.player_has_status(object, "blindness") then
                 aom_statusfx.apply_status(object, "blindness", 2, {
                     blend_in = 0,
                     blend_out = 1,
@@ -425,12 +425,30 @@ function aom_transit.transit_core.end_teleport_sequence(start_pos, target_pos)
     })
 end
 
+function aom_transit.transit_core.blind_players(start_pos)
+    local has_effects = (core.get_modpath("aom_statusfx") ~= nil)
+    local objects = core.get_objects_inside_radius(start_pos, 5)
+    for i, object in ipairs(objects) do
+        if core.is_player(object) then
+            if has_effects then
+                aom_statusfx.apply_status(object, "blindness", 3, {
+                    blend_in = 1,
+                    blend_out = 1,
+                })
+            end
+        end
+    end
+end
 
 core.register_globalstep(function(dtime)
     local task
     for i = #t_queue, 1, -1 do
         task = t_queue[i]
         task.time = task.time - dtime
+        if task.time < 1 and not task.has_blinded then
+            task.has_blinded = true
+            aom_transit.transit_core.blind_players(task.start_pos)
+        end
         if task.time <= 0 then
             aom_transit.transit_core.end_teleport_sequence(task.start_pos, task.target_pos)
             table.remove(t_queue, i)
