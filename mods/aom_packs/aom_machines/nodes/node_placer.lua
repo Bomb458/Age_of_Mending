@@ -72,7 +72,8 @@ local function do_place_sound(pos, ndef)
 end
 
 local function try_place(pos, placer)
-    local to_pos = vector.add(pos, core.facedir_to_dir(core.get_node(pos).param2))
+    local dir = core.facedir_to_dir(core.get_node(pos).param2)
+    local to_pos = vector.add(pos, dir)
     local node = core.get_node_or_nil(to_pos)
     if not node then return false end
     local ndef = core.registered_nodes[node.name]
@@ -83,16 +84,18 @@ local function try_place(pos, placer)
     local stack = inv:get_stack("main", 1)
     if not (stack and stack:get_count() > 0) then return false end
     local pointed_thing = {
-        above = to_pos,
+        above = pos,
         under = to_pos,
         type = "node",
     }
     local p
     local idef = stack:get_definition()
-    stack, p = core.item_place_node(stack, placer, pointed_thing, nil)
+    stack, p = aom_util.item_place_node(stack, placer, pointed_thing, nil)
+    if stack then
+        inv:set_stack("main", 1, stack)
+    end
     if not p then return false end
     do_place_sound(pos, idef)
-    inv:set_stack("main", 1, stack)
     return true
 end
 
@@ -130,11 +133,10 @@ core.register_node("aom_machines:node_placer", {
     on_timer = function(pos, elapsed)
         core.get_node_timer(pos):stop()
         local meta = core.get_meta(pos)
-        local nt = core.get_node_timer(pos)
-        if meta:get_string("always_active") ~= "" then
-            nt:start(1)
-        end
         try_place(pos)
+        if meta:get_string("always_active") ~= "" then
+            return true
+        end
     end,
     on_receive_fields = function(pos, formname, fields, sender)
         if fields["toggle_always_active"] then

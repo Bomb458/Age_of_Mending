@@ -140,8 +140,7 @@ core.register_node("aom_machines:node_detector", {
         fix_formspec(pos)
         local nt = core.get_node_timer(pos)
         if not nt:is_started() then
-            -- core.log(":"..core.get_meta(pos):get_string("uid")..":".."   ".."on_construct")
-            -- nt:start(1)
+            nt:start(1)
         end
     end,
     on_destruct = function(pos)
@@ -153,8 +152,6 @@ core.register_node("aom_machines:node_detector", {
         fix_formspec(pos)
     end,
     on_timer = function(pos, elapsed)
-        local nt = core.get_node_timer(pos)
-        nt:start(1)
 	    aom_wire.update_meta_uid(pos)
         -- core.log(":"..core.get_meta(pos):get_string("uid")..":".."   ".."on_timer")
         local uid = aom_wire.update_meta_uid(pos)
@@ -165,6 +162,7 @@ core.register_node("aom_machines:node_detector", {
             observe_node(pos)
             -- aom_climate.debug_particle(pos, "#fff", 1, vector.new(0, math.random() * 8, 0), 5)
         end)
+        return true
     end,
     on_receive_fields = function(pos, formname, fields, sender)
         local changes = false
@@ -200,11 +198,13 @@ core.register_node("aom_machines:node_detector", {
         },
     },
     _on_node_update = function(pos, cause, user, data)
-        if not update_causes[cause] then return end
         local nt = core.get_node_timer(pos)
-        nt:start(1)
-        -- if cause == "move" then return end
-        observe_node(pos)
+        if not nt:is_started() then
+            nt:start(1)
+        end
+        if update_causes[cause] then
+            observe_node(pos)
+        end
     end,
     _has_formspec = true,
 })

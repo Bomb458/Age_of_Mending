@@ -22,7 +22,7 @@ end
 local function get_formspec(meta)
     local fs, size = aom_inventory.player.get_formspec(nil)
     local y = 12-size.y
-    local always_active = (meta and ((meta:get_string("always_active") ~= "")))
+    local always_active = (meta and ((meta:get_string("always_active") == "1")))
     local btn_col = (always_active and "#1a3") or "#a13"
     return table.concat({
         fs,
@@ -104,7 +104,7 @@ local function do_dig_sound(pos, ndef)
     end
     sound = table.copy(sound)
     sound.pos = pos
-    sound.max_hear_distance = 5
+    sound.max_hear_distance = 10
     sound.gain = 0.1
     core.sound_play(sound.name, sound)
 end
@@ -151,6 +151,7 @@ local function try_dig(pos, digger)
     if list then
         core.set_node(to_pos, {name="air"})
         node_updates.cause_single_update(to_pos, "dig", digger)
+        node_updates.cause_adjacent_update(to_pos, "falling_node_check", digger, nil, false)
     else
         return false
     end
@@ -198,24 +199,28 @@ core.register_node("aom_machines:node_digger", {
     end,
     on_timer = function(pos, elapsed)
         move_items(pos)
-        try_dig(pos)
         local meta = core.get_meta(pos)
-        local nt = core.get_node_timer(pos)
-        if meta:get_string("always_active") ~= "" then
-            nt:start(1)
+        local always_active = (meta:get_string("always_active") == "1")
+        if always_active or (meta:get_string("is_digging") == "1") then
+            try_dig(pos)
         end
+        if not always_active then
+            meta:set_string("is_digging", "")
+        end
+        return true
     end,
     on_receive_fields = function(pos, formname, fields, sender)
         if fields["toggle_always_active"] then
             local meta = core.get_meta(pos)
             local nt = core.get_node_timer(pos)
-            if meta:get_string("always_active") ~= "" then
+            if meta:get_string("always_active") == "1" then
                 meta:set_string("always_active", "")
             else
                 meta:set_string("always_active", "1")
+                meta:set_string("is_digging", "1")
                 if not nt:is_started() then
                     nt:start(1)
-                    nt:set(1, 0.9)
+                    nt:set(1, 0.7)
                 end
             end
             fix_formspec(pos)
@@ -224,10 +229,12 @@ core.register_node("aom_machines:node_digger", {
     _on_wire_input = function(pos, user, source)
         local node = core.get_node_or_nil(pos)
         if not node then return end
+        local meta = core.get_meta(pos)
+        local is_digging = (meta:get_string("is_digging") == "1")
+        if is_digging then return end
+        meta:set_string("is_digging", "1")
         local nt = core.get_node_timer(pos)
-        if nt:is_started() then return end
-        nt:start(1)
-        nt:set(1, 0.2)
+        nt:set(1, 0.4)
     end,
     _has_formspec = true,
 })
