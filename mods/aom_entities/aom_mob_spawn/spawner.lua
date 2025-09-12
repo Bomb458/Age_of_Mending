@@ -238,10 +238,12 @@ local on_globalstep = function(dtime)
         me.recalculate_cap()
         me.despawn_all()
         -- don't spawn if world is new and slowly ramp up max hostile mobs
+        local max_cap = aom_mob_spawn.get_setting(nil, "mob_hostile_max", 100)
+        local mob_grace = aom_mob_spawn.get_setting(nil, "mob_hostile_grace_time", 20)
         local time = (core.get_gametime() or 0) / 60
-        local time_factor = math.max(0, time - 20) * 0.01 + math.log(math.max(1, time - 19), 10) * 20
-        aom_mob_spawn.cap.hostile.max = math.min(100, math.floor(time_factor))
+        local time_factor = math.max(0, time - mob_grace) * 0.01 + math.log(math.max(1, time + 1 - mob_grace), 10) * 20
+        aom_mob_spawn.cap.hostile.max = math.min(max_cap, math.floor(time_factor))
     end
 end
-minetest.register_globalstep(on_globalstep)
+core.register_globalstep(on_globalstep)
 
