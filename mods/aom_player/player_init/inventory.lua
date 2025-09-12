@@ -50,11 +50,13 @@ minetest.register_on_joinplayer(function(player)
         color = "#ffffff50",
         bgcolor = "#ffffff00"
     })
-    player:set_armor_groups({
-        pierce=100,
-        slash=100,
-        blunt=100,
-        magic=100,
-        poison=100,
-    })
+    if core.settings:get_bool("enable_damage", true) then
+        player:set_armor_groups({
+            pierce=100,
+            slash=100,
+            blunt=100,
+            magic=100,
+            poison=100,
+        })
+    end
 end)
