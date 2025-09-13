@@ -7,7 +7,7 @@ minetest.register_tool("aom_underworld:mythril_pickaxe", {
     _tt_color = 5,
     -- _tt_uses = 10000,
     inventory_image = "aom_underworld_mythril_pickaxe.png",
-    tool_capabilities = aom_util.register_tool_cap("aom_underworld:mythril_pickaxe", {
+    tool_capabilities = {
         groupcaps = {
             cracky = {
                 max_drop_level = 6,
@@ -38,7 +38,7 @@ minetest.register_tool("aom_underworld:mythril_pickaxe", {
         damage_groups = {
             pierce=4,
         },
-    }),
+    },
     groups = { pickaxe = 5 },
 })
 if true then

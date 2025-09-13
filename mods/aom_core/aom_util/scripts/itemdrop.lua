@@ -1,6 +1,5 @@
 local S = core.get_translator(core.get_current_modname())
 
-aom_util.itemdrop = {}
 aom_util.itemdrop_nodes = {}
 
 local has_aom_settings
@@ -37,12 +36,11 @@ local function get_setting(player, settingname, default)
 end
 
 function aom_util.register_tool_cap(name, param)
-    aom_util.itemdrop[name] = table.copy(param)
     return param
 end
 
 function aom_util.get_tool_caps(name)
-    return aom_util.itemdrop[name]
+    return (core.registered_items[name] or {}).tool_capabilities
 end
 
 function aom_util.register_node_drop(name, param)
@@ -73,7 +71,7 @@ end
 core.register_tool("aom_util:dig_anything", {
     description = "",
     inventory_image = "white.png",
-    tool_capabilities = aom_util.register_tool_cap("aom_util:dig_anything", {
+    tool_capabilities = {
         full_punch_interval = 1,
         groupcaps = {
             oddly_breakable_by_hand = {
@@ -83,7 +81,7 @@ core.register_tool("aom_util:dig_anything", {
                 times = { 0.1, 0.1, 0.1, 0.1 },
             },
         },
-    }),
+    },
     groups = { not_in_creative_inventory = 1, unobtainable = 1 },
 })
 
@@ -122,7 +120,7 @@ function core.handle_node_drops(pos, drops, digger)
     local tool_caps = aom_util.get_tool_caps(tname)
 
     local can_drop = false
-    local hand_caps = aom_util.get_tool_caps("__hand")
+    local hand_caps = aom_util.get_tool_caps("")
 
     local cap_drops = nil
 
