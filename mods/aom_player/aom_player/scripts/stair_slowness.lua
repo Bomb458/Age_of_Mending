@@ -1,7 +1,6 @@
 
-function aom_playerapi.physics.do_stair_slow(player, dtime)
+function aom_player.do_stair_slow(player, dtime, pi)
     if not aom_playerapi.get_setting(nil, "gameplay_stair_slowness", false) then return end
-    local pi = aom_playerapi.check_player(player)
     local info = core.get_player_information(player:get_player_name())
     local checkpos = player:get_pos()
     local vel = vector.copy(pi.avg_vel)
@@ -41,4 +40,4 @@ function aom_playerapi.physics.do_stair_slow(player, dtime)
     end
 end
 
-aom_playerapi.register_on_player_step(aom_playerapi.physics.do_stair_slow)
+aom_playerapi.register_on_player_step(aom_player.do_stair_slow)

@@ -73,7 +73,6 @@ dofile(mod_path .. "/controls.lua")
 dofile(mod_path .. "/head_in_node.lua")
 dofile(mod_path .. "/positions.lua")
 dofile(mod_path .. "/debug.lua")
-dofile(mod_path .. "/damage.lua")
 
 function player_info.get(object)
     if minetest.is_player(object) then
