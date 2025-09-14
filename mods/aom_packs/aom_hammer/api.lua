@@ -72,12 +72,11 @@ function aom_hammer.get_pointed_thing(player, eyepos, liquids)
     return
 end
 
-function aom_hammer.paint_node_on_step(itemstack, player, pointed_thing)
-    if pointed_thing.type ~= "node" then return end
+function aom_hammer.paint_node_on_step(itemstack, player, dtime)
     if not core.is_player(player) then return end
     local ctrl = player:get_player_control()
     if ctrl and ctrl.dig then
-        aom_hammer.paint_node(itemstack, player, pointed_thing)
+        aom_hammer.paint_node(itemstack, player)
     end
 end
 
