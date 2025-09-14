@@ -1,8 +1,19 @@
 local S = minetest.get_translator(core.get_current_modname())
 
-local pl = {}
+local has_settings = minetest.get_modpath("aom_settings") ~= nil
+local function get_setting(player, name, default)
+    if has_settings then return aom_settings.get_setting(player, name) or default
+    else return default end
+end
 
-local _offset = {x=1, y=0}
+local _pl = {}
+local function pl(player)
+    local pi = _pl[player]
+    if not pi then pi = {scroll = 0}; _pl[player] = pi end
+    return pi
+end
+
+local _offset = {x=0, y=0}
 local function p(x,y)
     return tostring(x+_offset.x) .. "," .. tostring(y + _offset.y)
 end
@@ -43,15 +54,16 @@ aom_inventory.tcraft.tabs_index = {
 
 local recipes_per_row = 3
 local recipe_scale = 1
-local recipe_spacing_y = 1.4 -- extra dist per row
-local recipe_spacing_x = 1.7 -- extra dist per column
+local recipe_spacing_y = 1.1 -- extra dist per row
+local recipe_spacing_x = 1.1 -- extra dist per column
 local scroll_per_formspec_unit = 10 -- magic number
 local scroll_per_index = (scroll_per_formspec_unit * recipe_spacing_y) / recipes_per_row
+local spacing_right = 2
 
 local on_globalstep = function(dtime)
     for i, player in ipairs(minetest.get_connected_players()) do
-        if not pl[player] then pl[player] = {scroll = 0, stash = {}} end
-        local pi = pl[player]
+        if not _pl[player] then _pl[player] = {scroll = 0, stash = {}} end
+        local pi = _pl[player]
         if pi.refresh_grace then
             pi.refresh_grace = pi.refresh_grace - dtime
             if pi.refresh_grace < 0 then pi.refresh_grace = nil end
@@ -68,7 +80,7 @@ local function index_to_pos(c)
 end
 
 local function index_to_recipe_uid(player, method, index)
-    return ((pl[player].craftable[method] or {})[index] or {}).uid
+    return ((_pl[player].craftable[method] or {})[index] or {}).uid
 end
 
 local function scroll_position_to_index(scroll)
@@ -97,22 +109,23 @@ end
 
 local function craft_index_to_fsu_y(k)
     return (
-        math.floor((k-1) / recipes_per_row) * (recipe_spacing_y) + 0.3
+        math.floor((k-1) / recipes_per_row) * (recipe_spacing_y) + 0.1
     )
 end
 local function craft_index_to_fsu_x(k)
     return (
-        ((k-1) % recipes_per_row) * (recipe_spacing_x) + 0.2
+        ((k-1) % recipes_per_row) * (recipe_spacing_x)
     )
 end
 
 function aom_inventory.tcraft_get_formspec(player, method, flags)
     if not method then method = "normal" end
     if not flags then flags = {} end
-    if not flags.color then flags.color = "#57b" end
-    if not flags.color_middle then flags.color_middle = "#457" end
-    if not pl[player] then pl[player] = {scroll = 0, stash = {}, craftable = {}} end
-    local pi = pl[player]
+    if not flags.color then flags.color = "#907f71" end
+    if not flags.color_middle then flags.color_middle = "#463f4f" end
+    if not flags.color_right then flags.color_right = "#6d6265" end
+    if not _pl[player] then _pl[player] = {scroll = 0, stash = {}, craftable = {}} end
+    local pi = _pl[player]
 
     if not pi.tab then pi.tab = "blocks" end
     if not pi.stash[method] then
@@ -143,6 +156,7 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
 
     for __, recipe in ipairs(pli.craftable) do repeat
         if recipe.method ~= method and (recipe.method and method ~= "normal") then break end
+        if core.get_item_group(recipe.output, "not_in_creative_inventory") > 0 then break end
         if (table.indexof(recipe.method, method) > 0)
         and ((not recipe.tags) or (table.indexof(recipe.tags, pi.tab) > 0)) then
             -- is craftable
@@ -163,6 +177,7 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
             for __, recipe in ipairs(recipes) do repeat
                 if recipe.hide_if_not_craftable then break end
                 if recipe.items.unobtainable then break end
+                if core.get_item_group(recipe.output, "not_in_creative_inventory") > 0 then break end
                 if recipe.method ~= method and (recipe.method and method ~= "normal") then break end
                 if recipe_log[recipe] then break end
                 if (table.indexof(recipe.method, method) > 0)
@@ -185,53 +200,60 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
     -- so that the scroll doesn't affect the formspec refresh
     -- TODO: stop doing hacky stuff like this
     scroll = leftpad(tostring(math.floor(scroll)), 16, " ")
-    local maxscroll = (math.ceil((#recipe_list / recipes_per_row)) - 7.5) * (recipe_spacing_y) * 10
+    local maxscroll = (math.ceil((#recipe_list / recipes_per_row)) - 9.8) * (recipe_spacing_y) * scroll_per_formspec_unit
     maxscroll = math.max(maxscroll, 0)
 
-    local scrollcontwidth = (craft_index_to_fsu_x(recipes_per_row)) + recipe_spacing_x + 0.3
-    local scrollcontx = -0.5
+    local scrollcontwidth = (craft_index_to_fsu_x(recipes_per_row)) + recipe_spacing_x + 0.3 + spacing_right
+    local scrollcontheight = 11
+    local scrollcontx = 0.5
 
     local t = {}
+    local W; W = function(a) table.insert(t, a) return W end
 
-    table.insert(t, table.concat({
-        -- background
-        "background9[", p(scrollcontx-0.1, 0.0), ";", tostring(scrollcontwidth), ",", tostring(12),
-        ";aom_tcraft_panel.png^[multiply:", (flags.color or "#458"), "^aom_tcraft_panel_overlay.png;false;20]",
-        -- global styles
-        "style_type[item_image_button;bgcolor=#fff;bgcolor_hovered=#fff;bgcolor_pressed=#fff]",
-        "style_type[item_image_button;textcolor=#8c3f5d;border=false]",
-        "scrollbaroptions[arrows=hide;smallstep=", tostring(math.round(scroll_per_index * recipes_per_row)),
-            ";thumbsize=", (maxscroll/4 + 5), ";max=", tostring(maxscroll), "]",
-        "scrollbar[", p(scrollcontx - 0.5, 0.5), ";0.5,10.5;vertical;tcraft_scroll;", tostring(scroll), "]",
-        "background9[",
-            p(scrollcontx-0.1, 0.5), ";", tostring(scrollcontwidth), ",11;",
-            "aom_tcraft_panel_middle.png^[multiply:", (flags.color_middle or "#236"),
-                "^aom_tcraft_panel_overlay_middle.png;false;20]",
-        -- scroll container
-        "scroll_container[", p(scrollcontx, 0.5), ";", tostring(scrollcontwidth), ",11",
-            ";tcraft_scroll;vertical;0.1]",
-    }))
+    -- background
+    W "background9[" (scrollcontx-0.1) "," (0.0) ";" (scrollcontwidth) "," (12)
+    W ";aom_tcraft_panel.png^[multiply:" (flags.color or "#458") "^aom_tcraft_panel_overlay.png;false;20]"
+    -- global styles
+    W "style_type[item_image_button;bgcolor=#fff;bgcolor_hovered=#fff;bgcolor_pressed=#fff]"
+    W "style_type[item_image_button;textcolor=#8c3f5d;border=false]"
+    W "scrollbaroptions[arrows=hide;smallstep=" (math.round(scroll_per_index * recipes_per_row) * 2)
+    W ";thumbsize=" (maxscroll/4 + 5) ";max=" (maxscroll) "]"
+    W "scrollbar[" (scrollcontx - 0.5) ", " (0.5) ";0.5,10.5;vertical;tcraft_scroll;" (scroll) "]"
+    W "background9["
+    W (scrollcontx-0.1) "," (0.5) ";" (scrollcontwidth) ",11;"
+    W "aom_tcraft_panel_middle.png^[multiply:" (flags.color_middle or "#236")
+    W "^aom_tcraft_panel_overlay_middle.png;false;20]"
 
-    table.insert(t, table.concat({
-        "style_type[item_image_button;bgimg=aom_inv_itemslot_bg.png^[multiply:#622",
-            ";bgimg_hovered=aom_inv_itemslot_bg.png^[multiply:#622]",
-    }))
+    -- scroll container
+        -- W"image[" (scrollcontx) "," (0.5) ";" (scrollcontwidth) "," (scrollcontheight)
+        -- W";[fill:1x1:0,0:" ("#fff" or flags.color_middle or "#236") "^[opacity:60]"
+    W "scroll_container[" (scrollcontx + 0.2) ", " (0.5) ";" (scrollcontwidth) "," (scrollcontheight)
+    W ";tcraft_scroll;vertical;0.1]"
+
+    W "style_type[item_image_button;bgimg=aom_inv_itemslot_bg.png^[multiply:#622"
+    W ";bgimg_hovered=aom_inv_itemslot_bg.png^[multiply:#622"
+    W ";bgimg_pressed=aom_inv_itemslot_bg.png^[multiply:#522]"
+
+    local last_selected_recipe
 
     -- non craftable
-    for k, def in ipairs(recipe_list) do if not def.is_craftable then
+    for k, def in ipairs(recipe_list) do
+        if pi.last_selected_id and def.recipe.uid == pi.last_selected_id then
+            last_selected_recipe = def
+            W "style[" "tcraftid_" (pi.last_selected_id) "_1" ";bgimg=aom_inv_itemslot_bg.png^[multiply:#e94"
+            W ";bgimg_hovered=aom_inv_itemslot_bg.png^[multiply:#a73]"
+        end
+        if not def.is_craftable then
         local spl = string.split(def.recipe.output, " ", true, 2)
-        table.insert(t, table.concat({
-            "item_image_button[",
-                tostring(craft_index_to_fsu_x(k)), ",",
-                tostring(craft_index_to_fsu_y(k)), ";", (recipe_scale), ",", (recipe_scale), ";",
-            (spl[1]), ";", "tcraftidnull_", tostring(def.recipe.uid), "_1", "; ]"
-        }))
+        W "item_image_button["
+        W (craft_index_to_fsu_x(k)) ","
+        W (craft_index_to_fsu_y(k)) ";" (recipe_scale) "," (recipe_scale) ";"
+        W (spl[1]) ";" "tcraftid_" (def.recipe.uid) "_1" "; ]"
         if spl[2] and spl[2] ~= "" and spl[2] ~= "1" then
-            table.insert(t, table.concat({"label[",
-                tostring(0.1 + craft_index_to_fsu_x(k)), ",",
-                tostring(1 - 0.2 + craft_index_to_fsu_y(k)), ";",
-                spl[2], "]"
-            }))
+            W "label["
+            W (0.1 + craft_index_to_fsu_x(k)) ","
+            W (1 - 0.2 + craft_index_to_fsu_y(k)) ";"
+            W (spl[2]) "]"
         end
         -- table.insert(t, "image["..
         --     tostring(craft_index_to_fsu_x(k))..","..tostring(craft_index_to_fsu_y(k))..
@@ -239,87 +261,179 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
     end end
 
     -- styles aom_inv_itemslot_bg
-    table.insert(t, "style_type[item_image_button;bgimg=aom_inv_itemslot_bg.png^[multiply:#223")
-    table.insert(t, "^[opacity:170;bgimg_hovered=aom_inv_itemslot_bg.png^[multiply:#987]")
+    W "style_type[item_image_button;bgimg=aom_inv_itemslot_bg.png^[multiply:#334"
+    W ";bgimg_hovered=aom_inv_itemslot_bg.png^[multiply:#445"
+    W ";bgimg_pressed=aom_inv_itemslot_bg.png^[multiply:#334]"
 
     -- visual for item output
     -- craftable
-    table.insert(t, "style_type[label;font_size=*1;textcolor=#fff;font=bold]")
+    W "style_type[label;font_size=*1;textcolor=#fff;font=normal]"
     for k, def in ipairs(recipe_list) do if def.is_craftable then
         local spl = string.split(def.recipe.output, " ", true, 2)
-        table.insert(t, table.concat({
-            "item_image_button[",
-            tostring(craft_index_to_fsu_x(k)), ",",
-            tostring(craft_index_to_fsu_y(k)), ";", recipe_scale, ",", recipe_scale, ";",
-            (spl[1]), ";", "tcraftid_", tostring(def.recipe.uid), "_1", "; ]"
-        }))
+            W "item_image_button["
+            W (craft_index_to_fsu_x(k)) ","
+            W (craft_index_to_fsu_y(k)) ";" (recipe_scale) "," (recipe_scale) ";"
+            W (spl[1]) ";" "tcraftid_" (def.recipe.uid) "_1" "; ]"
         if spl[2] and spl[2] ~= "" and spl[2] ~= "1" then
-            table.insert(t, table.concat({
-                "label[",
-                tostring(0.1 + craft_index_to_fsu_x(k)), ",",
-                tostring(1 - 0.2 + craft_index_to_fsu_y(k)), ";",
-                spl[2], "]"
-            }))
+            W "label["
+            W (0.1 + craft_index_to_fsu_x(k)) ","
+            W (1 - 0.2 + craft_index_to_fsu_y(k)) ";"
+            W (spl[2]) "]"
         end
     end end
 
-    -- visual for recipe ingredients
-    table.insert(t, "style_type[item_image_button;"..
-        "bgimg=aom_tcraft_circle.png^[colorize:#11111100:255;"..
-        "bgimg_hovered=aom_tcraft_circle.png^[colorize:#ffeeaa60:255]")
-    table.insert(t, "style_type[label;font_size=*0.7;textcolor=#fea;font=normal]")
-    local id = 0
-    for k, def in ipairs(recipe_list) do repeat
-        if def.recipe.items.unobtainable then break end
-        local ingredients = {}
-        local oy = 0
-        for name, count in pairs(def.recipe.items) do
-            -- item_image_button[<X>,<Y>;<W>,<H>;<item name>;<name>;<label>]
-            table.insert(t, table.concat({
-                "item_image_button[",
-                tostring(0.0 - 0.05 + 1.0 + craft_index_to_fsu_x(k)), ",",
-                tostring(oy + craft_index_to_fsu_y(k)), ";0.30,0.30;",
-                name, ";tcinf_", tostring(id),  "; ", --tostring(count > 1 and count or ""),
-                "]"
-            }))
-
-            table.insert(t, table.concat({
-                "label[",
-                tostring(0.3 - 0.05 + 1.0 + craft_index_to_fsu_x(k)), ",",
-                tostring(oy + 0.2 + craft_index_to_fsu_y(k)), ";",
-                tostring(tostring(count > 1 and count or "")), "]"
-            }))
-            oy = oy + 0.2
-            id = id + 1
-        end
-        table.insert(t, table.concat(ingredients))
-    until true end
-
-    -- x10 craft button
-    table.insert(t, "style_type[image_button;bgimg=aom_tcraft_x10.png;bgimg_hovered=aom_tcraft_x10_hover.png]")
-    table.insert(t, "style_type[image_button;border=false]")
     for k, def in ipairs(recipe_list) do
     if def.is_craftable then
-        table.insert(t, table.concat({
-            "image_button[",
-            tostring(-0.1 + craft_index_to_fsu_x(k)), ",",
-            tostring(-0.1 + craft_index_to_fsu_y(k)),
-            ";0.3,0.3;", "blank.png;", "tcraftid_", tostring(def.recipe.uid), "_10", "; ]"
-        }))
     else
         -- cover to mark it as noncraftable
-        table.insert(t, table.concat({
-            "image[", tostring(craft_index_to_fsu_x(k)-0.1), ",", tostring(craft_index_to_fsu_y(k)-0.1),
-                ";", (recipe_spacing_x), ",", (recipe_spacing_y), ";[fill:1x1:0,0:", (flags.color_middle or "#236"), "^[opacity:60]"
-        }))
+        W "image[" (craft_index_to_fsu_x(k)-0.1) "," (craft_index_to_fsu_y(k)-0.1)
+        W ";" (recipe_spacing_x) "," (recipe_spacing_y) ";[fill:1x1:0,0:" (flags.color_middle or "#236") "^[opacity:60]"
     end end
 
-    table.insert(t, "scroll_container_end[]")
+    W "scroll_container_end[]"
+
+    do
+        local ox = scrollcontx + craft_index_to_fsu_x(recipes_per_row) + recipe_spacing_x + 0.2
+        local oy = 0.5
+        W "background9["
+        W (ox)","(oy) ";" (spacing_right) ",11;"
+        W "aom_tcraft_panel_right.png^[multiply:" (flags.color_right or "#348")
+        W "^aom_tcraft_panel_overlay_right.png;false;20]"
+        -- tiny shadow bit
+        W "image[" (ox-0.05) "," (oy) ";" (0.05) ",11"
+        W ";[fill:1x1:0,0:" ("#000") "^[opacity:60]"
+        W "image[" (ox) "," (oy) ";" (0.05) ",11"
+        W ";[fill:1x1:0,0:" ("#fea") "^[opacity:60]"
+    end
+
+    if last_selected_recipe then
+        local def = last_selected_recipe or {
+            recipe = {output = "", items = {}},
+            is_craftable = true,
+        }
+        local spl = string.split(def.recipe.output, " ", true, 2)
+        local ox = scrollcontx + craft_index_to_fsu_x(recipes_per_row) + recipe_spacing_x + 0.3
+        local oy = 0.6
+        -- scale of ingredients
+        local iscale = 1
+        local ispacing = 1.1
+
+        local scale = recipe_scale * 1.6
+        W "container["(ox)","(oy)"]"
+
+        if not def.is_craftable then
+            W "style_type[item_image_button;bgimg=aom_inv_itemslot_bg.png^[multiply:#622"
+            W ";bgimg_hovered=aom_inv_itemslot_bg.png^[multiply:#622"
+            W ";bgimg_pressed=aom_inv_itemslot_bg.png^[multiply:#622]"
+        end
+
+        W "container["(0)","(2)"]"
+
+        -- panel for ingredients
+        local recipe_ingredient_count = 0
+
+        for name, count in pairs(def.recipe.items) do if name ~= "unobtainable" then
+            recipe_ingredient_count = recipe_ingredient_count + 1
+        end end
+
+        do
+            -- background for ingredients
+            local pw = scale-0.3
+            local ilen = ispacing * recipe_ingredient_count
+            local col = flags.color_middle or "#334"
+            if not def.is_craftable then
+                col = "#322"
+            end
+            W "container["(scale*0.5 - pw*0.5)","(scale*0.5)"]"
+            W "image[" (0) "," (-scale - pw + 0.05) ";" (pw) "," (pw)
+            W ";aom_inv_panel_end.png^[transformFY^[multiply:" (col) "]"
+            W "image[" (0) "," (-scale) ";" (pw) "," (ilen + scale)
+            W ";[fill:1x1:0,0:" (col) "]"
+            W "image[" (0) "," (ilen-0.1) ";" (pw) "," (pw)
+            W ";aom_inv_panel_end.png^[multiply:" (col) "]"
+            W "container_end[]"
+        end
+
+        -- style x10 and x100 craft button
+        W "style_type[image_button;"
+        W "font_size=*1;textcolor=#ddd;bgimg_middle=10;border=false;"
+        if def.is_craftable then
+            W "bgimg=aom_inv_btn.png^[multiply:" (flags.color_right or "#556") ";"
+            W "bgimg_hovered=aom_inv_btn.png^[multiply:" (flags.color or "#556") ";"
+            W "bgimg_pressed=aom_inv_btn_press.png^[multiply:" (flags.color_middle or "#556") "]"
+        else
+            W "bgimg=aom_inv_btn.png^[multiply:#622;"
+            W "bgimg_hovered=aom_inv_btn.png^[multiply:#622;"
+            W "bgimg_pressed=aom_inv_btn_press.png^[multiply:#622]"
+        end
+        -- add x10 and x100 buttons
+        W "image_button["
+        W (scale/2 - 1.2/2) "," (-1-0.9) ";"
+        W "1.2,0.9;" "blank.png;" "confirmcraft" "_10" ";10]"
+        W "image_button["
+        W (scale/2 - 1.2/2) "," (-1) ";"
+        W "1.2,0.9;" "blank.png;" "confirmcraft" "_100" ";100]"
+        W "style_type[image_button;bgimg_middle=]"
+
+
+        W "item_image_button["(0) ","(0) ";"
+        W (scale) "," (scale) ";"
+        W (spl[1]) ";" "confirmcraft" "_1" "; ]"
+        if spl[2] and spl[2] ~= "" and spl[2] ~= "1" then
+            W "label["
+            W (0.1*scale) ","
+            W (0.8*scale) ";"
+            W (spl[2]) "]"
+        end
+
+        if def.is_craftable then
+            W "style_type[item_image_button;bgimg=aom_inv_itemslot_bg.png^[multiply:#393948"
+            W ";bgimg_hovered=aom_inv_itemslot_bg.png^[multiply:#393948"
+            W ";bgimg_pressed=aom_inv_itemslot_bg.png^[multiply:#393948]"
+        else
+            W "style_type[item_image_button;bgimg=aom_inv_itemslot_bg.png^[multiply:#533"
+            W ";bgimg_hovered=aom_inv_itemslot_bg.png^[multiply:#533"
+            W ";bgimg_pressed=aom_inv_itemslot_bg.png^[multiply:#533]"
+        end
+
+        -- ingredients
+        local id = 0
+        local k = 0
+        local ow = (math.abs(iscale - scale) * 0.5)
+        for name, count in pairs(def.recipe.items) do if name ~= "unobtainable" then
+            local ix, iy = 0, k*(ispacing) + 0.25
+            k = k + 1
+            W "item_image_button["
+            W (ix + ow) ","
+            W (iy + scale) ";" (iscale) "," (iscale) ";"
+            W (name) ";tcinf_" (id) "; " --tostring(count > 1 and count or ""),
+            W "]"
+
+            W "label["
+            W (ix + ow + iscale * 0.1) ","
+            W (iy + scale + iscale * 0.8 + 0.1) ";"
+            W (tostring(count > 1 and count or "")) "]"
+            id = id + 1
+        end end
+        W "container_end[]"
+        if not def.is_craftable then
+            W "image[" (-0.1)","(-0.05) ";" (spacing_right-0.2) "," (11-0.1)
+            W ";[fill:1x1:0,0:" (flags.color_right or "#2d334a") "^[opacity:60" "]"
+        end
+        W "container_end[]"
+    end
+
+    W "style_type[image_button;"
+    W "font_size=;textcolor=;bgimg_middle=;"
+    W "bgimg=;"
+    W "bgimg_hovered=;"
+    W "bgimg_pressed=;border=false]"
 
     -- tabs
     if (method == "normal") then
-        table.insert(t, "style_type[image_button;bgimg=aom_inv_tagbg.png;bgimg_hovered=aom_inv_tagbg_hover.png]")
-        table.insert(t, "style_type[image_button;bgcolor=#fff;bgcolor_hovered=#fff;bgcolor_pressed=#fff]")
+        W "style_type[image_button;bgimg=aom_inv_tagbg.png"
+        W ";bgimg_hovered=aom_inv_tagbg_hover.png;bgimg_pressed=aom_inv_tagbg_hover.png]"
+        W "style_type[image_button;bgcolor=#fff;bgcolor_hovered=#fff;bgcolor_pressed=#fff]"
         local tab_pos_y = 0.3
         for k, tex in ipairs(aom_inventory.tcraft.tabs_index) do
             local tabname = tex[1]
@@ -331,9 +445,9 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
             else
                 texture = "aom_inv_tagbg_sel.png^"..texture
             end
-            table.insert(t, "image_button["..p(scrollcontx + scrollcontwidth - 0.2, tab_pos_y))
-            table.insert(t, ";"..size..","..size..";")
-            table.insert(t, texture..";tab_"..tabname.."; ;false;false;".."]")
+            W "image_button[" (p(scrollcontx + scrollcontwidth - 0.2, tab_pos_y))
+            W ";" (size) "," (size) ";"
+            W (texture) ";tab_" (tabname) "; ;false;false;" "]"
             if is_selected then
                 tab_pos_y = tab_pos_y + 1.0-0.05
             else
@@ -355,38 +469,54 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
     return fs
 end
 
+local function force_recalc(pi)
+    pi.stash["normal"].last_length = 0
+    pi.stash["normal"].time = 0
+    pi.stash["normal"].has_creative_fs = false
+    pi.stash["normal"].last_formspec = nil
+end
+
 function aom_inventory.on_fields_tcraft(player, formname, fields)
-    if not pl[player] then pl[player] = {scroll = 0} end
-    local pi = pl[player]
+    local pi = pl(player)
     for field, val in pairs(fields) do
         local _split = string.split(field, "_", false, 3)
-        if _split and _split[1] == "tab" then
+        if not _split then
+        elseif _split[1] == "tab" then
             local tab = _split[2]
             if pi.tab ~= tab then
                 pi.tab = tab
-                pi.stash["normal"].last_length = 0
-                pi.stash["normal"].time = 0
-                pi.stash["normal"].has_creative_fs = false
-                pi.stash["normal"].last_formspec = nil
+                force_recalc(pi)
                 pi.last_viewed_uid = -1
                 pi.scroll = 0
                 aom_inventory.player.force_update_formspec(player)
+                core.sound_play("aom_igm_click", {
+                    gain = 1 * get_setting(player, "sound_menu_volume", 1),
+                    to_player = player:get_player_name(),
+                })
             end
-        elseif _split and _split[1] == "tcraftid" and (not pi.refresh_grace) then
+        elseif _split[1] == "tcraftid" then
             local uid = tonumber(_split[2] or "-1")
-            local count = tonumber(_split[3] or "1")
-            local success = aom_tcraft.try_to_craft_uid(player, uid, count)
+            -- local count = tonumber(_split[3] or "1")
+            pi.last_selected_id = uid
+            force_recalc(pi)
+            aom_inventory.player.force_update_formspec(player)
+            core.sound_play("aom_igm_click", {
+                gain = 1 * get_setting(player, "sound_menu_volume", 1),
+                to_player = player:get_player_name(),
+            })
+        elseif _split[1] == "confirmcraft" and (pi.last_selected_id ~= nil) then
+            local count = tonumber(_split[2] or "1") or 1
+            local success = aom_tcraft.try_to_craft_uid(player, pi.last_selected_id, count)
             aom_tcraft.delay_recalc(player)
-
             if success then
                 minetest.sound_play("aom_pickup_item", {
-                    gain = 0.3 + math.random() * 0.1,
+                    gain = (0.3 + math.random() * 0.1) * get_setting(player, "sound_menu_volume", 1),
                     to_player = player:get_player_name(),
                     pitch = 0.8 + math.random() * 0.2
                 })
             else
                 minetest.sound_play("aom_not_allowed", {
-                    gain = 0.2,
+                    gain = 0.5 * get_setting(player, "sound_menu_volume", 1),
                     to_player = player:get_player_name(),
                 })
             end
@@ -407,6 +537,7 @@ function aom_inventory.on_fields_tcraft(player, formname, fields)
             local si = scroll_position_to_index(scroll_event.value)
             local sp2 = index_to_scroll_position(si + 1)
             pi.scroll_offset = scroll_event.value - sp2
+            if pi.stash[method] then pi.stash[method].time = 1 end
             aom_tcraft.delay_recalc(player, 0.1)
         end
     end

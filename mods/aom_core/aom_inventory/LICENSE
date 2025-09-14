@@ -28,6 +28,7 @@ aom_inv_hotbar_select.png
 aom_inv_itemslot_bg.png
 aom_inv_legs.png
 aom_inv_necklace.png
+aom_inv_panel_end.png
 aom_inv_ring.png
 aom_inv_tagbg.png
 aom_inv_tagbg_hover.png
@@ -49,6 +50,8 @@ aom_tcraft_panel.png
 aom_tcraft_panel_middle.png
 aom_tcraft_panel_overlay.png
 aom_tcraft_panel_overlay_middle.png
+aom_tcraft_panel_overlay_right.png
+aom_tcraft_panel_right.png
 aom_tcraft_x10.png
 aom_tcraft_x10_hover.png
 ===

@@ -329,10 +329,12 @@ for i=1, 4 do
     register_grass_craft({
         output = "aom_soil:grass_variant_"..i.." 10",
         items = {["aom_soil:grass"] = 10},
+        hide_if_not_craftable = true,
     })
     register_grass_craft({
         output = "aom_soil:dirt 1",
         items = {["aom_soil:grass_variant_"..i] = 1},
+        hide_if_not_craftable = true,
     })
 end
 ---------------
@@ -374,6 +376,7 @@ register_grass_craft({
 register_grass_craft({
     output = "aom_soil:dirt 1",
     items = {["aom_soil:forest_grass"] = 1},
+    hide_if_not_craftable = true,
 })
 
 minetest.register_node("aom_soil:forest_dirt", {
@@ -402,10 +405,12 @@ aom_util.register_stair("aom_soil:forest_dirt", {drop="aom_soil:dirt_stair", off
 register_grass_craft({
     output = "aom_soil:forest_dirt 10",
     items = {["aom_soil:grass"] = 10, ["aom_items:stick"] = 1,},
+    hide_if_not_craftable = true,
 })
 register_grass_craft({
     output = "aom_soil:dirt 1",
     items = {["aom_soil:forest_dirt"] = 1},
+    hide_if_not_craftable = true,
 })
 
 for i = 1, 2 do
@@ -435,10 +440,12 @@ for i = 1, 2 do
     register_grass_craft({
         output = "aom_soil:forest_grass_"..i.." 10",
         items = {["aom_soil:forest_dirt"] = 10,},
+        hide_if_not_craftable = true,
     })
     register_grass_craft({
         output = "aom_soil:dirt 1",
         items = {["aom_soil:forest_grass_"..i] = 1},
+        hide_if_not_craftable = true,
     })
 end
 ---------------
