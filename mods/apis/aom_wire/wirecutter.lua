@@ -90,6 +90,7 @@ end
 
 function aom_wire.wirecutters.on_use(itemstack, player, pointed_thing)
 	if not core.is_player(player) then return end
+    if (not pointed_thing) or pointed_thing.type ~= "node" then return end
     local pi = aom_wire.wirecutters.check_player(player)
     local node = minetest.get_node_or_nil(pointed_thing.under)
     if not node then return end

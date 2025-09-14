@@ -305,7 +305,7 @@ function aom_wire.welder.update_gui(player)
 end
 
 function aom_wire.welder.on_use(itemstack, player, pointed_thing)
-	if (not pointed_thing) or (not pointed_thing.under) then return end
+	if (not pointed_thing) or (pointed_thing.type ~= "node") then return end
 	if not core.is_player(player) then return end
     local pi = aom_wire.welder.check_player(player)
     local node = core.get_node_or_nil(pointed_thing.under)
