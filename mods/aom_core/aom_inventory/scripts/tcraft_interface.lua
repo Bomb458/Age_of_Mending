@@ -118,7 +118,27 @@ local function craft_index_to_fsu_x(k)
     )
 end
 
+local has_aom_tcraft = core.get_modpath("aom_tcraft") ~= nil
+
+if has_aom_tcraft then
+    aom_tcraft.register_on_craftable(function(player, recipe, is_craftable)
+        local pi = _pl[player]
+        if not pi then return end
+        local uid = recipe.uid
+        for method, recipe_list in pairs(pi.craftable) do
+            if ((recipe_list[uid] or {}).is_craftable ~= is_craftable) then
+                pi.stash[method].time = -1
+            end
+        end
+    end)
+end
+
+local function sort(a, b)
+    return (a.recipe.output < b.recipe.output)
+end
+
 function aom_inventory.tcraft_get_formspec(player, method, flags)
+    if not has_aom_tcraft then return end
     if not method then method = "normal" end
     if not flags then flags = {} end
     if not flags.color then flags.color = "#907f71" end
@@ -129,7 +149,7 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
 
     if not pi.tab then pi.tab = "blocks" end
     if not pi.stash[method] then
-        pi.stash[method] = {time = 1}
+        pi.stash[method] = {time = 10}
     end
 
     if pi.stash[method].has_creative_fs then
@@ -139,7 +159,7 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
     if pi.stash[method].time > 0 and pi.stash[method].last_formspec ~= nil then
         return pi.stash[method].last_formspec
     else
-        pi.stash[method].time = 1
+        pi.stash[method].time = 10 + math.random()
     end
 
     local is_creative = core.is_creative_enabled(player:get_player_name())
@@ -149,56 +169,40 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
     local pli = aom_tcraft.get_player_craftable(player)
     pi.craftable[method] = {}
     local recipe_list = pi.craftable[method]
+    -- put non craftable recipes in another table to be appended after all the craftable ones
+    local non_craftable = {}
     local i = 0
-    local all_crafts = aom_tcraft.get_all_craft_recipes()
 
-    local recipe_log = {}
+    local show_non_craftable = aom_settings.get_setting(player, "crafting_show_noncraftable", true)
 
-    for __, recipe in ipairs(pli.craftable) do repeat
-        if recipe.method ~= method and (recipe.method and method ~= "normal") then break end
-        if core.get_item_group(recipe.output, "not_in_creative_inventory") > 0 then break end
-        if (table.indexof(recipe.method, method) > 0)
-        and ((not recipe.tags) or (table.indexof(recipe.tags, pi.tab) > 0)) then
-            -- is craftable
-            recipe_log[recipe] = true
-            table.insert(recipe_list, {is_craftable = true, recipe = recipe})
-            i = i + 1
-            -- this scrolls to the last item you were looking at if it's available
-            if pi.last_viewed_uid == recipe.uid then
-                scroll = index_to_scroll_position(i) + (pi.scroll_offset or 0)
-                -- core.log("scrolling to " .. tostring(def.output) .. " AT " .. tostring(scroll) .. " : " .. tostring(pi.scroll_offset))
-            end
+    -- collect all recipes in order of craftable first
+    for __, def in ipairs(pli.all_recipes) do repeat
+        if not def.is_craftable then
+            if not show_non_craftable then break end
+            if def.recipe.hide_if_not_craftable then break end
+            if def.recipe.items.unobtainable then break end
+        end
+        if core.get_item_group(def.recipe.output, "not_in_creative_inventory") > 0 then break end
+        if table.indexof(def.recipe.method, method) <= 0 then break end
+        if table.indexof(def.recipe.tags, pi.tab) <= 0 then break end
+        table.insert((def.is_craftable and recipe_list) or non_craftable, {
+            is_craftable = is_creative or def.is_craftable,
+            recipe = def.recipe,
+        })
+        i = i + 1
+        -- this scrolls to the last item you were looking at if it's available
+        if pi.last_viewed_uid == def.recipe.uid then
+            scroll = index_to_scroll_position(i) + (pi.scroll_offset or 0)
         end
     until true end
 
-    if (not has_aom_settings) or aom_settings.get_setting(player, "crafting_show_noncraftable", true)
-    and pi.tab ~= "shapes" then
-        for _, recipes in ipairs(all_crafts) do
-            for __, recipe in ipairs(recipes) do repeat
-                if recipe.hide_if_not_craftable then break end
-                if recipe.items.unobtainable then break end
-                if core.get_item_group(recipe.output, "not_in_creative_inventory") > 0 then break end
-                if recipe.method ~= method and (recipe.method and method ~= "normal") then break end
-                if recipe_log[recipe] then break end
-                if (table.indexof(recipe.method, method) > 0)
-                and ((not recipe.tags) or (table.indexof(recipe.tags, pi.tab) > 0)) then
-                    recipe_log[recipe] = true
-                    table.insert(recipe_list, {is_craftable = is_creative, recipe = recipe})
-                    i = i + 1
-                    -- this scrolls to the last item you were looking at if it's available
-                    if pi.last_viewed_uid == recipe.uid then
-                        scroll = index_to_scroll_position(i) + (pi.scroll_offset or 0)
-                        -- core.log("scrolling to " .. tostring(def.output) .. " AT " .. tostring(scroll) .. " : " .. tostring(pi.scroll_offset))
-                    end
-                end
-            until true end
-        end
-    end
+    -- table.sort(recipe_list, sort)
+    -- table.sort(non_craftable, sort)
 
-    recipe_log = nil
+    table.insert_all(recipe_list, non_craftable)
 
     -- so that the scroll doesn't affect the formspec refresh
-    -- TODO: stop doing hacky stuff like this
+    -- #TODO: stop doing hacky stuff like this
     scroll = leftpad(tostring(math.floor(scroll)), 16, " ")
     local maxscroll = (math.ceil((#recipe_list / recipes_per_row)) - 9.8) * (recipe_spacing_y) * scroll_per_formspec_unit
     maxscroll = math.max(maxscroll, 0)
@@ -219,17 +223,17 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
     W "scrollbaroptions[arrows=hide;smallstep=" (math.round(scroll_per_index * recipes_per_row) * 2)
     W ";thumbsize=" (maxscroll/4 + 5) ";max=" (maxscroll) "]"
     W "scrollbar[" (scrollcontx - 0.5) ", " (0.5) ";0.5,10.5;vertical;tcraft_scroll;" (scroll) "]"
+    -- middle, darker background
     W "background9["
     W (scrollcontx-0.1) "," (0.5) ";" (scrollcontwidth) ",11;"
     W "aom_tcraft_panel_middle.png^[multiply:" (flags.color_middle or "#236")
     W "^aom_tcraft_panel_overlay_middle.png;false;20]"
 
     -- scroll container
-        -- W"image[" (scrollcontx) "," (0.5) ";" (scrollcontwidth) "," (scrollcontheight)
-        -- W";[fill:1x1:0,0:" ("#fff" or flags.color_middle or "#236") "^[opacity:60]"
     W "scroll_container[" (scrollcontx + 0.2) ", " (0.5) ";" (scrollcontwidth) "," (scrollcontheight)
     W ";tcraft_scroll;vertical;0.1]"
 
+    -- style for non craftable
     W "style_type[item_image_button;bgimg=aom_inv_itemslot_bg.png^[multiply:#622"
     W ";bgimg_hovered=aom_inv_itemslot_bg.png^[multiply:#622"
     W ";bgimg_pressed=aom_inv_itemslot_bg.png^[multiply:#522]"
@@ -255,12 +259,9 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
             W (1 - 0.2 + craft_index_to_fsu_y(k)) ";"
             W (spl[2]) "]"
         end
-        -- table.insert(t, "image["..
-        --     tostring(craft_index_to_fsu_x(k))..","..tostring(craft_index_to_fsu_y(k))..
-        --     ";"..(recipe_scale)..","..(recipe_scale)..";aom_inv_itemslot_bg.png^[multiply:#333^[opacity:120]")
     end end
 
-    -- styles aom_inv_itemslot_bg
+    -- styles aom_inv_itemslot_bg for craftable
     W "style_type[item_image_button;bgimg=aom_inv_itemslot_bg.png^[multiply:#334"
     W ";bgimg_hovered=aom_inv_itemslot_bg.png^[multiply:#445"
     W ";bgimg_pressed=aom_inv_itemslot_bg.png^[multiply:#334]"
@@ -283,8 +284,7 @@ function aom_inventory.tcraft_get_formspec(player, method, flags)
     end end
 
     for k, def in ipairs(recipe_list) do
-    if def.is_craftable then
-    else
+    if not def.is_craftable then
         -- cover to mark it as noncraftable
         W "image[" (craft_index_to_fsu_x(k)-0.1) "," (craft_index_to_fsu_y(k)-0.1)
         W ";" (recipe_spacing_x) "," (recipe_spacing_y) ";[fill:1x1:0,0:" (flags.color_middle or "#236") "^[opacity:60]"
