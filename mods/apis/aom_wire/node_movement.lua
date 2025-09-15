@@ -342,7 +342,7 @@ function aom_wire.welder.on_use(itemstack, player, pointed_thing)
 		-- debug_particle(vector.add(pi.source_pos, vector.multiply(face_dir, 0.55)), "#fea", 1, face_dir, 5)
 		-- there are only 6 directions you can weld, we don't need to do a distance check
 		local i = adjacent_map[tostring(face_dir)]
-		local is_welded = aom_wire.node_movement.is_weld_dir_set(pi.source_pos, i)
+		local is_welded = i and aom_wire.node_movement.is_weld_dir_set(pi.source_pos, i)
         if i then
             success = aom_wire.node_movement.set_weld_dir(pi.source_pos, i, not is_welded)
         end
