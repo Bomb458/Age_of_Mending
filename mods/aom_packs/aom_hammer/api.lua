@@ -10,6 +10,8 @@ function aom_hammer.get_player_defaults()
     }
 end
 
+local has_aom_materials = (core.get_modpath("aom_materials") ~= nil)
+
 function aom_hammer.set_paint_node(player, node_name)
     if not core.is_player(player) then return end
     pl[player].node = node_name
@@ -129,13 +131,22 @@ function aom_hammer.paint_node(itemstack, player, pointed_thing)
     local inv = player:get_inventory()
     if (is_creative) or use_item_index_in_inventory(inv, stack_index) then
         local stacks = minetest.get_node_drops(node, itemstack:get_name())
-        for i, stack in pairs(stacks) do
-            stack = inv:add_item("main", stack)
-            if stack:get_count() > 0 then
-                minetest.add_item(player:get_pos(), stack)
+        if has_aom_materials then
+            for i, itemstring in ipairs(stacks) do
+                local stack = ItemStack(itemstring)
+                if not stack.get_count then error(dump(stack)) end
+                aom_materials.add_material_by_itemstack(inv, stack, {no_material_check = true})
+            end
+        else
+            for i, itemstring in ipairs(stacks) do
+                local stack = ItemStack(itemstring)
+                stack = inv:add_item("main", stack)
+                if stack:get_count() > 0 then
+                    minetest.add_item(player:get_pos(), stack)
+                end
             end
         end
-        if group then itemstack = wear_tool(itemstack, group) end
+        if group then itemstack = wear_tool(itemstack, group) or itemstack end
         node.name = pi.node
         if not keep_param then
             node.param2 = pi.param2
