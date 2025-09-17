@@ -43,7 +43,7 @@ local function fix_formspec(pos)
     meta:set_string("formspec", formspec)
     meta:set_string("infotext", "Distributor");
     local inv = meta:get_inventory()
-    inv:set_size("main", 5)
+    inv:set_size("main", 1)
     return true
 end
 
