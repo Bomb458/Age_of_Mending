@@ -132,7 +132,17 @@ minetest.register_node("aom_explosives:dynamite", {
             pos = pos,
             max_hear_distance = 10,
         })
-    end
+    end,
+    _on_node_update = function(pos, cause, user, data)
+        if not ({dig=true, set=true})[cause] then return end
+        local p = pos + core.wallmounted_to_dir(core.get_node(pos).param2)
+        local node = core.get_node_or_nil(p)
+        if not node then return end
+        if core.get_item_group(node.name, "solid") <= 0 then
+            core.dig_node(pos, user)
+            return false, true
+        end
+    end,
 })
 
 if minetest.get_modpath("aom_tcraft") then
