@@ -9,7 +9,7 @@ core.register_craftitem("aom_items:stick", {
     groups = { item_stick = 1, craftitem = 1, wood = 1, fuel = 3, stick = 1 },
 })
 
-aom_tcraft.register_craft({
+aom_tcraft.register_group_craft({
     output = "aom_items:stick 4",
     items = {},
     group = "planks",
