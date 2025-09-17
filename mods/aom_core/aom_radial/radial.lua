@@ -232,7 +232,7 @@ end
 
 
 
-local mouse_sensitivity = 140
+local mouse_sensitivity = 240
 function aom_radial.step_player(player, dtime)
     local pi = aom_radial.check_player(player)
     if not pi.menudef then return end
@@ -267,7 +267,7 @@ function aom_radial.step_player(player, dtime)
             pi.look_y = pi.look_y * 0.8
         end
     else
-        pi.grace = 0.5
+        pi.grace = 1
     end
     -- it's cheating sure, but it works
     pi.look_angle = minetest.dir_to_yaw(vector.new(pi.look_y, 0, pi.look_x):normalize())
