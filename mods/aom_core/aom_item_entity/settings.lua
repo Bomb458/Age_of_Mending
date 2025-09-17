@@ -1,8 +1,8 @@
 local S = core.get_translator(core.get_current_modname())
 
-if (minetest.get_modpath("aom_settings") == nil) then return end
+if (core.get_modpath("aom_settings") == nil) then return end
 
-if minetest.get_modpath("age_of_mending") ~= nil then
+if core.get_modpath("age_of_mending") ~= nil then
     -- player
     -- TL: setting description for all following
     aom_settings.register_setting("item_auto_pickup", true, S("Enable auto pickup"))
@@ -18,6 +18,7 @@ if minetest.get_modpath("age_of_mending") ~= nil then
     aom_settings.register_setting("item_sound", 0.2, S("Item move sounds"), "server")
     aom_settings.register_setting("item_merge_dist", 0.6, S("Item merge distance"), "server")
     aom_settings.register_setting("item_pickup_max_dist", 2.5, S("Pickup max distance"), "server")
+    aom_settings.register_setting("item_pickup_update_interval", 0.1, S("Pickup check interval"), "server")
     aom_settings.register_setting("item_lay_flat", true, S("Items lay flat"), "server")
     aom_settings.register_setting("item_float_height", 0.3, S("Item float height on ground"), "server")
     aom_settings.register_setting("item_burn_in_fire", true, S("Items can burn in fire"), "server")
@@ -38,6 +39,8 @@ else -- if it's not Age of Mending, and is being used as a general api
     aom_settings.register_setting("item_water_push_vel", 4, S("Items push vel in water"), "server")
     aom_settings.register_setting("item_sound", 0.2, S("Item move sounds"), "server")
     aom_settings.register_setting("item_merge_dist", 0.6, S("Item merge distance"), "server")
+    aom_settings.register_setting("item_pickup_max_dist", 2.5, S("Pickup max distance"), "server")
+    aom_settings.register_setting("item_pickup_update_interval", 0.1, S("Pickup check interval"), "server")
     aom_settings.register_setting("item_lay_flat", false, S("Items lay flat"), "server")
     aom_settings.register_setting("item_float_height", 0.3, S("Item float height on ground"), "server")
     aom_settings.register_setting("item_burn_in_fire", false, S("Items can burn in fire"), "server")

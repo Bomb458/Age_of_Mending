@@ -15,7 +15,7 @@ aom_item_entity.LISTEN("on_magnet", function(self, dtime)
             local stack = ItemStack(self.itemstring)
             stack:set_count(1)
             if inv:room_for_item("main", stack) then
-                minetest.sound_play("aom_pickup_item", {
+                core.sound_play("aom_pickup_item", {
                     gain = 0.3 + math.random() * 0.1,
                     to_player = player:get_player_name(),
                     pitch = 0.8 + math.random() * 0.2
@@ -68,16 +68,18 @@ function aom_item_entity.process_item_ent(self, player)
 end
 -- actually loop through each player to make them pick up items
 aom_item_entity.on_globalstep = function(dtime)
-    for i, player in pairs(minetest.get_connected_players()) do
-        if not pl[player] then pl[player] = {t=1} end
-        if pl[player].t > 0 then
-            pl[player].t = pl[player].t - dtime
+    for i, player in pairs(core.get_connected_players()) do
+        local pi = pl[player]
+        if not pi then pi = {t=1}; pl[player] = pi end
+        if pi.t > 0 then
+            pi.t = pi.t - dtime
         else repeat
-            pl[player].t = 0.5 + math.random()*0.1
+            local interval = aom_item_entity.get(player, "item_pickup_update_interval", 0.1)
+            pi.t = interval * 0.8 + interval * math.random() * 0.2
             if player:get_meta():get_string("dead") == "true" then break end
 
             local pos = aom_item_entity.get_eyepos(player, -1)
-            local objects = minetest.get_objects_inside_radius(pos, aom_item_entity.get(player, "item_pickup_max_dist", 2.5))
+            local objects = core.get_objects_inside_radius(pos, aom_item_entity.get(player, "item_pickup_max_dist", 2.5))
             for k, obj in pairs(objects) do
                 local ent = obj:get_luaentity()
                 if ent and ent.name == "__builtin:item" then
@@ -87,4 +89,4 @@ aom_item_entity.on_globalstep = function(dtime)
         until true end
     end
 end
-minetest.register_globalstep(aom_item_entity.on_globalstep)
+core.register_globalstep(aom_item_entity.on_globalstep)
