@@ -265,7 +265,7 @@ minetest.register_node("aom_soil:grass", {
     _grass_type = "grass",
     groups = {
         full_solid = 1, nature = 1, material_dirt_grass = 1, solid = 1, suffocates = 2, topsoil = 1, grass_block = 1,
-        oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, grass = 1, silk_touchable = 1, spreads_to_dirt = 1,
+        oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, silk_touchable = 1, spreads_to_dirt = 1,
         dirt = 1, },
     tiles = {
         "aom_grass.png",
@@ -307,7 +307,7 @@ for i=1, 4 do
         _grass_type = "grass_variant_"..i,
         groups = {
             full_solid = 1, nature = 1, material_dirt_grass = 1, solid = 1, suffocates = 2, topsoil = 1, grass_block = 1,
-            oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, grass = 1, silk_touchable = 1, spreads_to_dirt = 1, 
+            oddly_breakable_by_hand = 2, crumbly = 1, soil = 1, silk_touchable = 1, spreads_to_dirt = 1, 
             dirt = 1, },
         tiles = {
             "aom_grass_variant_"..i..".png",
