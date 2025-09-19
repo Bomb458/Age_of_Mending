@@ -75,6 +75,23 @@ local function do_particles(p)
     })
 end
 
+local function is_attached(pos, dir)
+    local p = pos + dir
+    local node = core.get_node_or_nil(p)
+    if not node then return true end
+    if core.get_item_group(node.name, "solid") <= 0 then
+        return false
+    end
+    return true
+end
+
+local function check_attached(pos, user)
+    if not is_attached(pos, core.wallmounted_to_dir(core.get_node(pos).param2)) then
+        core.dig_node(pos, user)
+        return false, true
+    end
+end
+
 minetest.register_node("aom_explosives:dynamite", {
     description = S("Dynamite"),
     _tt_long_desc = S("That's not how you make dynamite..."),
@@ -93,6 +110,21 @@ minetest.register_node("aom_explosives:dynamite", {
     backface_culling = false,
     use_texture_alpha = "clip",
     sounds = aom_sounds.default_wood(),
+    on_place = function(itemstack, placer, pointed_thing)
+        local place_pos
+        local unode = core.get_node_or_nil(pointed_thing.under)
+        if not unode then return end
+        local udef = core.registered_nodes[unode.name]
+        if udef.buildable_to then
+            place_pos = pointed_thing.under
+        else
+            place_pos = pointed_thing.above
+        end
+        if not is_attached(place_pos, (pointed_thing.under - pointed_thing.above)) then
+            return
+        end
+        return core.item_place_node(itemstack, placer, pointed_thing)
+    end,
     on_timer = function(pos, elapsed)
         local node = minetest.get_node(pos)
         minetest.set_node(pos, {name="air"})
@@ -134,14 +166,8 @@ minetest.register_node("aom_explosives:dynamite", {
         })
     end,
     _on_node_update = function(pos, cause, user, data)
-        if not ({dig=true, set=true})[cause] then return end
-        local p = pos + core.wallmounted_to_dir(core.get_node(pos).param2)
-        local node = core.get_node_or_nil(p)
-        if not node then return end
-        if core.get_item_group(node.name, "solid") <= 0 then
-            core.dig_node(pos, user)
-            return false, true
-        end
+        if not ({dig=true, set=true, move=true})[cause] then return end
+        return check_attached(pos, user)
     end,
 })
 

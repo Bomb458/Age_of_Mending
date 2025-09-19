@@ -18,7 +18,6 @@ local wind_check_directions = {
 }
 
 local UP = vector.new(0,1,0)
-local BIAS = vector.new(1, 1, 1)
 
 aom_climate.wind.sound_minimum_wind_strength = 0.2
 
@@ -28,7 +27,6 @@ function aom_climate.wind.get_wind_exposure(pos, wind_dir)
     wind_dir = vector.normalize(wind_dir * (-1))
     local wind_yaw = core.dir_to_yaw(wind_dir)
     for i, dir in ipairs(wind_check_directions) do
-        dir = vector.multiply(dir, BIAS)
         dir = vector.rotate_around_axis(dir, UP, wind_yaw)
         local bias = (i == 1) and 1 or 1
         local len = i<=1 and 20 or 10
