@@ -1,6 +1,8 @@
 
 -- do return end -- debug
 
+aom_climate.wind.particles_minimum_wind_strength = 0.2
+
 local function randf(m, n)
     return (math.random() * (n-m)) + m
 end
@@ -65,7 +67,7 @@ local function add_particles(player, amount)
     local dir = aom_climate.wind.get_wind_or_nil(p)
     if not dir then return end
     local strength = vector.length(dir)
-    if strength < 0.2 then return end
+    if strength < aom_climate.wind.particles_minimum_wind_strength then return end
 
     p = p - dir * 10
 

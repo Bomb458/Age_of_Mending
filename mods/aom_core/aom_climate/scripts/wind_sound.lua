@@ -8,38 +8,58 @@ local function check_player(player)
 end
 
 local wind_check_directions = {
-    vector.new( 1,  1,  1),
-    vector.new( 1,  1, -1),
-    vector.new(-1,  1, -1),
-    vector.new(-1,  1,  1),
+    vector.new(0,  0,  0),
+    vector.new(0, -6,  0),
 
-    vector.new( 1, -1,  1),
-    vector.new( 1, -1, -1),
-    vector.new(-1, -1, -1),
-    vector.new(-1, -1,  1),
+    vector.new( 12,  8,  0),
+    vector.new(-12,  8,  0),
+    vector.new( 22,  30,  22),
+    vector.new(-22,  30,  22),
 }
 
-function aom_climate.wind.get_wind_exposure(pos, dist)
-    local total_light = 0
+local UP = vector.new(0,1,0)
+local BIAS = vector.new(1, 1, 1)
+
+aom_climate.wind.sound_minimum_wind_strength = 0.2
+
+function aom_climate.wind.get_wind_exposure(pos, wind_dir)
+    local total_length = 0
     local total = 0
-    local d = 6
+    wind_dir = vector.normalize(wind_dir * (-1))
+    local wind_yaw = core.dir_to_yaw(wind_dir)
     for i, dir in ipairs(wind_check_directions) do
-        for k = 1, 4 do
-            local p = pos + (dir * (k * d))
-            local light = core.get_natural_light(p, 0.5) or 0
-            total_light = total_light + light / 14
-            total = total + 1
+        dir = vector.multiply(dir, BIAS)
+        dir = vector.rotate_around_axis(dir, UP, wind_yaw)
+        local bias = (i == 1) and 1 or 1
+        local len = i<=1 and 20 or 10
+        local start = pos + dir
+        for l = 1, len do
+            local d = i <= 1 and l or (l*l*0.3 + l*0.7)
+            local p = vector.multiply(wind_dir, d) + start
+            local n = core.get_node(p)
+            if (core.get_item_group(n.name, "solid") > 0) or (core.get_natural_light(p, 0.5) or 0) < 1 then
+                total_length = total_length + l * bias
+                break
+            elseif l == len then
+                total_length = total_length + l * bias
+            end
         end
+        total = total + len * bias
     end
-    return total_light / total
+    return total_length / total
 end
 
 function aom_climate.wind.get_wind_pitch_gain(pos)
-    local exposure = aom_climate.wind.get_wind_exposure(pos, 100)
-    local wind_strength = math.min(1.0, vector.length(aom_climate.wind.get_wind_dir(pos, false)))
     local light = (minetest.get_natural_light(pos, 0.5) or 0) / core.LIGHT_MAX
-    local gain = light * (exposure * 1.2 - 0.2) * wind_strength * 1.3 - 0.3
-    local pitch = (light * exposure * wind_strength) * 0.5 + 0.7
+    if light <= 0 then return 0.7, 0.0000001 end
+    local dir = aom_climate.wind.get_wind_dir(pos)
+    local wind_strength = math.min(1.0, vector.length(dir))
+    if wind_strength < aom_climate.wind.sound_minimum_wind_strength then
+        return 0.7, 0.0000001
+    end
+    local exposure = aom_climate.wind.get_wind_exposure(pos, dir)
+    local gain = light * (exposure * 1.0 - 0.0) * wind_strength * 1.3 - 0.3
+    local pitch = (light * exposure) * 0.5 + 0.7
     if gain < 0.0000001 then gain = 0.0000001 end
     return pitch, gain
 end
