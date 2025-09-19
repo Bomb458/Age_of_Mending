@@ -208,7 +208,7 @@ minetest.register_node('aom_stone:ironstone_brick_right', {
         -- front / south (pointing at player)
         "aom_stone_ironstone_brick_long_end_right.png",
     },
-    inventory_image = "aom_stone_ironstone_brick_long_inv.png^aom_stone_brick_long_inv_L.png",
+    inventory_image = "aom_stone_ironstone_brick_long_inv.png^aom_stone_brick_long_inv_R.png",
     sounds = aom_sounds.default_stone(),
     paramtype2 = "facedir",
     _alternate = "aom_stone:ironstone_brick_left",
