@@ -87,7 +87,7 @@ core.register_tool("aom_util:dig_anything", {
 
 local function test_tcaps(icaps, node)
     local can_drop = false
-    for group, def in pairs(icaps.groupcaps) do
+    for group, def in pairs(icaps.groupcaps or {}) do
         -- if icaps and icaps[group] then def = icaps[group] end
         local gval = core.get_item_group(node.name, group)
         if gval > 0 then
