@@ -1,10 +1,9 @@
 
-# Procedural Event Bus
-## SIGNAL : LISTEN : CONDITIONAL
+# Event Bus
 
-These functions are for signalling and listening for event triggers. Basically it's a way of your code being able to tell the whole game what just happened, such as if a player did some action, or some other event happened. Note that this is more for games than for general modding.
+These functions are for signalling and listening for event triggers. Basically it's a way of your code being able to tell the whole game what just happened, such as if a player did some action, or some other event happened. Note that this is more for games than for general modding, but is a helpful API regardless.
 
-This is a global set of functions that do what they say on the tin mostly. The exception is `CONDITIONAL` which is a bit more involved (see below). Signals and listeners mean not only can you sometimes save on constant checks by using one-off events instead, but you can also allow extending, avoid some dependencies, and generally make things more reactive and less constant polling. Instead of checking constantly whether the player has just died and then come back to life, we use `core.register_on_respawnplayer`. This is no different except it is generalised and you can signal whatever thing you want.
+This is a global set of functions that do what they say on the tin mostly. The exception is `CONDITIONAL` which is a bit more involved (see below). Signals and listeners not only allow you to sometimes save on constant checks by using one-off events instead, but you can also allow extending, avoid some dependencies, and generally make things more reactive and less constant polling. Instead of checking constantly whether the player has just died and then come back to life, we use `core.register_on_respawnplayer`. This is no different except it is generalised and you can signal whatever thing you want.
 
 ## Example Use
 ```lua
@@ -40,7 +39,7 @@ LISTEN(tag, function() end)
 ```
 
 ## CONDITIONAL
-If any signal returns `==false`, it will return `false` immediately. Otherwise, if one or more callback returns `true` it returns true, and if nothing gets returned then it returns `false`. 
+If any signal returns `==false`, it will return `false` immediately. Otherwise, if one or more callback returns `true` it returns true, and if nothing gets returned then it returns `nil`. 
 
 ```lua
 local mybool = CONDITIONAL(tag, ...)
@@ -62,7 +61,6 @@ local is_damaged = CONDITIONAL("can_be_damaged", self)
 ```
 This is good for conditions that need to be able to be extended, such as when an object should enter a "sleep" state, or to test if it is allowed to take some action.
 
-
 ## Things you should be aware of
 Signals are not good for *all* things; generally you should use them only for things that have an outward effect. That means when you `SIGNAL`, that block of code that contains the `SIGNAL` call doesn't care what happens next. Only the `LISTEN`-er cares. This means signals are one-way. You tell the entire world something happened, and whether someone picks that up and does something is entirely up to circumstance, ***whether or not you currently know there is a listener out there who will pick it up!*** This is not like normal procedural code, where you cause the effects *within* the very block of code you're writing. That said, you *could* create an entire game using nothing but signals. It would just be confusing.
 
@@ -76,20 +74,20 @@ Examples of when it makes sense to use them are:
 
 In reality, what it will be useful for is up to your circumstances. If you know you need it, use it. Don't try to shove it into some mod or game that doesn't benefit from it.
 
-Another thing to note is that, used in this way you are essentially polluting the global scope of signal names. If you feel the need  to do something like `on_mymod_thing_happened` instead of `on_thing_happened` then you should seriously question what you're doing, because you probably best not be doing it. Signals are more or less the domain of the game they are within. If you make a mod that expects `on_player_damaged` to give you a player, damage number and an object, but then some other mod expects it to give an entity instead of an object, you're gonna have a bad time. That's why signals are intended to be very non-specific to the event, or be game-domain where it doesn't matter. Don't make mods that use signals in silly ways in other words.
+Another thing to note is that, used in this way you are essentially polluting the global scope of signal names. If you feel the need to do something like `on_mymod_thing_happened` instead of `on_thing_happened` then you should seriously question whether you should be using signals for it. Signals are more or less the domain of the game they are within. If you make a mod that expects `on_player_damaged` to give you a player, damage number and an object, but then some other mod expects it to give an entity instead of an object, you're gonna have a bad time. That's why signals are intended to be very non-specific to the event, or be game-domain where it doesn't matter. Don't make mods that use signals in silly ways in other words. Now that you can extract single signals out and add them to your object piecemeal, you *can* make them specific to your code instead of global, but be aware that this almost invariably *increases* interdependence rather than reducing it. It basically removes all the benefits an event bus has.
 
+## Removing Signals
+You may de-list a callback by having it return `any, true`. Both `SIGNAL` and `CONDITIONAL` will check for this second return value and then remove the callback from the list so it is ignored from then on. However, you absolutely should never rely on this since it means you're probably registering many listeners that potentially might not get removed. For example, never have an entity use `LISTEN`. Instead, use `LISTEN` after defining the entity and have it run on all your entities. Same with players; if you have players hook into callbacks on join, it might lead to a runaway situation in which there are thousands of useless callbacks.
+
+## Performance
+This is fast enough that in non-abuse situations, you never really need to consider it. Particularly with LuaJIT. That said, it is not highly optimised either, so avoid using it for thousands of calls. If you need such a use case, you should roll your own custom solution, and you probably have an X Y problem anyway if you need to signal tens of thousands of times per server step.
 
 ## Getting a standalone copy of event bus
-It is only recommended for internal use where you know a feature / mod will not need to be accessed externally, but it is possible to get your own copy of the eventbus. This is not really necessary since Lua tables are super fast, but you can do it if you really super duper want to. This is not OOP, it returns a full copy of the functions with their own scope, so it is not memory optimised or anything. Don't make 1,000,000 of them please.
+It is only recommended for internal use where you know a feature / mod will not need to be accessed externally, but it is possible to get your own event bus. This is not really necessary since Lua tables are super fast, but you can do it if you really super duper want to.
 
-You can do this by getting a copy:
 ```lua
 local signal_copy = SIGNALS.new()
 signal_copy.SIGNAL("on_something_happen", 38.2, 4)
 ```
-Or you can insert the functions into an existing table (recommended):
-```lua
-my_mod = {}
-SIGNALS.new(my_mod)
-my_mod.SIGNAL("on_something_happen", 38.2, 4)
-```
+
+See the documentation in the code itself more more advanced information, there are plenty of comments explaining how things are used. Many features have extensive hints so just mentioning `SIGNAL` is enough to get example uses.
