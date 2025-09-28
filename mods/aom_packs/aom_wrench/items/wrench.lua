@@ -77,6 +77,7 @@ aom_wrench.prototype = {
         local pt = aom_wrench.get_pointed_thing(player, nil, true)
         if pt then
             pi.node = minetest.get_node(pt.under)
+            aom_wrench.update_hud(player)
             send_selection_message(player, pi)
             return itemstack
         end
