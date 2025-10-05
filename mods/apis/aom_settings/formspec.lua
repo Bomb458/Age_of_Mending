@@ -8,9 +8,6 @@ local type_colors = {
     string = "#2f5",
 }
 
-aom_settings.register_setting("sound_menu_volume", 1, S("Menu volume"))
-aom_settings.register_setting("menu_technical_names", false, S("Use technical names of settings"))
-
 -- store the hashes that get sent through the form fields, to authenticate that
 -- the fields actually came from the player we think it did
 local hashes = {}
