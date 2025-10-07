@@ -260,7 +260,7 @@ end
 function aom_statusfx.remove_all_statuseffects(player)
     check_player_status_effect(player)
     for status_name, status_data in pairs(pl[player]) do
-        aom_statusfx.remove_status(player, status_name, true)
+        aom_statusfx.remove_status(player, status_name, false)
     end
 end
 

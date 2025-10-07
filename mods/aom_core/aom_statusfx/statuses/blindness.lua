@@ -20,6 +20,7 @@ local function update_hud(object, meta)
 end
 
 local function add_hud(object, meta)
+    if aom_hud.has_hud(object, "aom_status_blindness") then return end
     aom_hud.add_hud(object, "aom_status_blindness", {
         type = "image",
         scale = {x=-101, y=-101},
@@ -47,6 +48,7 @@ aom_statusfx.register_status("blindness", {
         meta.blend_out = params.blend_out or 2
         if count == 1 or params.is_reapply then
             add_hud(object, meta) end
+            update_hud(object, meta)
         return false -- true to prevent apply
     end,
     on_remove_player = function(object, count, meta, not_timeout)
