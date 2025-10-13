@@ -162,6 +162,7 @@ function aom_stone.register_ore_node(in_node, oredef, flags)
     def.groups = {
         solid = 1, full_solid = 1, nature = 1, oddly_breakable_by_hand = groups.oddly_breakable_by_hand,
         cracky = groups.cracky, magicky = groups.magicky, snappy = groups.snappy, suffocates = groups.suffocates,
+        crumbly = groups.crumbly,
     }
     if flags and flags.groups then
         for k, v in pairs(groups) do
