@@ -10,7 +10,13 @@ local function teleport_forward(itemstack, player, pointed_thing, mult)
     if not mult then mult = 1 end
     dist = dist * mult
     local dir = player:get_look_dir()
-    player:set_pos(vector.add(player:get_pos(), vector.multiply(dir, dist)))
+    local ppos = vector.add(player:get_pos(), vector.multiply(dir, dist))
+    -- don't allow outside bounds
+    for l = 1, 10000 do if br_spawn.is_position_within_bounds(ppos) then break else
+        ppos.x = ppos.x * 0.8
+        ppos.z = ppos.z * 0.8
+    end end
+    player:set_pos(ppos)
 end
 
 minetest.register_tool("aom_admin_tools:teleport_to", {
