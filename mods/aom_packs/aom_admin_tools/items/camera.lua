@@ -21,7 +21,6 @@ end
 
 local function zoom_player(player, relative)
     check_player(player)
-
     pl[player].zoom = pl[player].zoom * relative
     pl[player].zoom = math.min(math.max(pl[player].zoom, 0.05), 1.5)
     aom_util.set_fov(player, {

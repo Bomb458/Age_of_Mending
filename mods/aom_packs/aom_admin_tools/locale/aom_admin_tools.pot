@@ -10,26 +10,26 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.6\n"
+"X-Generator: Poedit 3.7\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: ;S;PS\n"
 "X-Poedit-Flags-xgettext: --add-comments=TL:\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: .*\n"
 
-#: items/camera.lua:36
+#: items/camera.lua:35
 msgid "Camera"
 msgstr ""
 
-#: items/camera.lua:38
+#: items/camera.lua:37
 msgid "Can change zoom freely."
 msgstr ""
 
-#: items/camera.lua:39
+#: items/camera.lua:38
 msgid "Zoom in: [place]"
 msgstr ""
 
-#: items/camera.lua:39
+#: items/camera.lua:38
 msgid "Zoom out: [dig]"
 msgstr ""
 
@@ -49,11 +49,11 @@ msgstr ""
 msgid "[aux1] to select \"under\" the pointed position"
 msgstr ""
 
-#: items/fill.lua:170 items/fill.lua:183
+#: items/fill.lua:171 items/fill.lua:185
 msgid "selection set to @1"
 msgstr ""
 
-#: items/fill.lua:187
+#: items/fill.lua:189
 msgid "selection set to air"
 msgstr ""
 
@@ -73,23 +73,47 @@ msgstr ""
 msgid "Hold [aux1] to paint \"above\" the pointed position."
 msgstr ""
 
-#: items/teleport_to.lua:16
+#: items/ruler.lua:14
+msgid "[ruler] "
+msgstr ""
+
+#: items/ruler.lua:76
+msgid "Ruler"
+msgstr ""
+
+#: items/ruler.lua:78
+msgid "[place] to select a start position."
+msgstr ""
+
+#: items/ruler.lua:79
+msgid "[dig] to measure from start to the pointed node."
+msgstr ""
+
+#: items/ruler.lua:80
+msgid "[aux1] to select adjacent / facing node instead."
+msgstr ""
+
+#: items/ruler.lua:81
+msgid "Measurements are world-aligned."
+msgstr ""
+
+#: items/teleport_to.lua:23
 msgid "Teleport Rod"
 msgstr ""
 
-#: items/teleport_to.lua:18
+#: items/teleport_to.lua:25
 msgid "Teleports you forward and grants greater speed when holding [aux1]."
 msgstr ""
 
-#: items/teleport_to.lua:19
+#: items/teleport_to.lua:26
 msgid "[dig] teleport 20m forward"
 msgstr ""
 
-#: items/teleport_to.lua:20
+#: items/teleport_to.lua:27
 msgid "[place] teleport 60m forward"
 msgstr ""
 
-#: items/teleport_to.lua:21
+#: items/teleport_to.lua:28
 msgid "[aux1] multiply distance by 10x"
 msgstr ""
 
