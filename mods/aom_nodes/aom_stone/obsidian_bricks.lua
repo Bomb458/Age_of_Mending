@@ -8,17 +8,9 @@ minetest.register_node('aom_stone:obsidian_brick', {
     tiles = {"aom_stone_obsidian_brick.png"},
     sounds = aom_sounds.default_stone(),
 })
-if true then
-    local g = "aom_stone:obsidian"
-    minetest.register_craft({
-        output = "aom_stone:obsidian_brick 4",
-        recipe = {
-        {g, g},
-        {g, g},
-        },
-    })
-end
 aom_util.register_all_shapes("aom_stone:obsidian_brick")
+aom_stone.register_craft({output = "aom_stone:obsidian_brick 4", items = {["aom_stone:obsidian"] = 4}})
+aom_stone.register_craft({output = "aom_stone:obsidian 4", items = {["aom_stone:obsidian_brick"] = 4}})
 
 
 minetest.register_node('aom_stone:obsidian_brick_fine', {
@@ -27,19 +19,8 @@ minetest.register_node('aom_stone:obsidian_brick_fine', {
     tiles = {"aom_stone_obsidian_brick_fine.png"},
     sounds = aom_sounds.default_stone(),
 })
-if true then
-    local s = "aom_stone:obsidian"
-    local g = "aom_stone:obsidian_brick"
-    minetest.register_craft({
-        output = "aom_stone:obsidian_brick_fine 6",
-        recipe = {
-        {s, s},
-        {g, g},
-        {g, g},
-        },
-    })
-end
 aom_util.register_all_shapes("aom_stone:obsidian_brick_fine")
+aom_stone.register_craft({output = "aom_stone:obsidian_brick_fine 4", items = {["aom_stone:obsidian_brick"] = 4}})
 
 
 
@@ -49,17 +30,8 @@ minetest.register_node('aom_stone:obsidian_brick_ornate', {
     tiles = {"aom_stone_obsidian_brick_ornate.png"},
     sounds = aom_sounds.default_stone(),
 })
-if true then
-    local g = "aom_stone:obsidian_brick"
-    minetest.register_craft({
-        output = "aom_stone:obsidian_brick_ornate 4",
-        recipe = {
-        {g, g},
-        {g, g},
-        },
-    })
-end
 aom_util.register_all_shapes("aom_stone:obsidian_brick_ornate")
+aom_stone.register_craft({output = "aom_stone:obsidian_brick_ornate 4", items = {["aom_stone:obsidian_brick"] = 4}})
 
 
 
@@ -71,18 +43,8 @@ minetest.register_node('aom_stone:obsidian_brick_pillar', {
     paramtype2 = "facedir",
     on_place = aom_util.rotate_and_place,
 })
-if true then
-    local g = "aom_stone:obsidian_brick"
-    minetest.register_craft({
-        output = "aom_stone:obsidian_brick_pillar 3",
-        recipe = {
-        {g},
-        {g},
-        {g},
-        },
-    })
-end
 aom_util.register_all_shapes("aom_stone:obsidian_brick_pillar")
+aom_stone.register_craft({output = "aom_stone:obsidian_brick_pillar 4", items = {["aom_stone:obsidian_brick"] = 4}})
 
 
 minetest.register_node('aom_stone:obsidian_brick_lamp', {
@@ -93,19 +55,14 @@ minetest.register_node('aom_stone:obsidian_brick_lamp', {
     light_source = 14,
     paramtype = "light",
 })
-if true then
-    local g = "aom_stone:obsidian_brick"
-    local l = "aom_underworld:glow_rock"
-    minetest.register_craft({
-        output = "aom_stone:obsidian_brick_lamp 8",
-        recipe = {
-        {g, g, g},
-        {g, l, g},
-        {g, g, g},
-        },
-    })
-end
 aom_util.register_all_shapes("aom_stone:obsidian_brick_lamp")
+aom_stone.register_craft({
+    output = "aom_stone:obsidian_brick_lamp 8",
+    items = {
+        ["aom_stone:obsidian_brick_ornate"] = 8,
+        ["aom_lights:glow_rock"] = 1,
+    }
+})
 
 
 local function place_long_brick(itemstack, placer, pointed_thing)
@@ -145,15 +102,8 @@ minetest.register_node('aom_stone:obsidian_brick_left', {
     _alternate = "aom_stone:obsidian_brick_right",
     on_place = place_long_brick,
 })
-if true then
-    local g = "aom_stone:obsidian_brick"
-    minetest.register_craft({
-        output = "aom_stone:obsidian_brick_left 2",
-        recipe = {
-        {g, g},
-        },
-    })
-end
+aom_stone.register_craft({output = "aom_stone:obsidian_brick_left 4", items = {["aom_stone:obsidian_brick"] = 4}})
+
 minetest.register_node('aom_stone:obsidian_brick_right', {
     description = S("Double Obsidian Brick (right)"),
     _tt_long_desc = S("The right side of a long brick."),
@@ -179,15 +129,6 @@ minetest.register_node('aom_stone:obsidian_brick_right', {
     drop = "aom_stone:obsidian_brick_left",
     on_place = place_long_brick,
 })
-minetest.register_craft({
-    output = "aom_stone:obsidian_brick_right",
-    recipe = {
-    {"aom_stone:obsidian_brick_left"},
-    },
-})
-minetest.register_craft({
-    output = "aom_stone:obsidian_brick_left",
-    recipe = {
-    {"aom_stone:obsidian_brick_right"},
-    },
-})
+aom_stone.register_craft({output = "aom_stone:obsidian_brick_left", items = {["aom_stone:obsidian_brick_right"] = 1}})
+aom_stone.register_craft({output = "aom_stone:obsidian_brick_right", items = {["aom_stone:obsidian_brick_left"] = 1}})
+

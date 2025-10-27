@@ -1,6 +1,6 @@
-local mod_name = minetest.get_current_modname()
-local mod_path = minetest.get_modpath(mod_name)
-local S = minetest.get_translator(mod_name)
+local mod_name = core.get_current_modname()
+local mod_path = core.get_modpath(mod_name)
+local S = core.get_translator(mod_name)
 
 
 local drop_rarity = 8
@@ -16,8 +16,8 @@ local adjacent = {
 local function get_adjacent_count(pos, group)
     local count = 0
     for i, p in pairs(adjacent) do
-        local node = minetest.get_node(vector.add(pos, p))
-        if minetest.get_item_group(node.name, group) > 0 then
+        local node = core.get_node(vector.add(pos, p))
+        if core.get_item_group(node.name, group) > 0 then
             count = count + 1
         end
     end
@@ -28,8 +28,8 @@ end
 -- todo: add damage to falling nodes
 local function on_timer(pos, elapsed)
     local below = vector.offset(pos, 0, -1, 0)
-    if (minetest.registered_nodes[minetest.get_node(below).name] or {}).buildable_to then
-        local bool, falling_ent = minetest.spawn_falling_node(pos)
+    if (core.registered_nodes[core.get_node(below).name] or {}).buildable_to then
+        local bool, falling_ent = core.spawn_falling_node(pos)
         return false
     end
 end
@@ -37,13 +37,13 @@ end
 local time_max = 600
 local prop_all = true
 local function on_update(pos, cause, user, data)
-    local timer = minetest.get_node_timer(pos)
+    local timer = core.get_node_timer(pos)
     if timer:is_started() then return end
     if cause == "cavein" then
-        local node = minetest.get_node(vector.offset(pos, 0, -1, 0))
-        local def = minetest.registered_nodes[node.name]
+        local node = core.get_node(vector.offset(pos, 0, -1, 0))
+        local def = core.registered_nodes[node.name]
         if def and (def.buildable_to
-        or (prop_all and (minetest.get_item_group(node.name, "loose_stone") > 0))) then
+        or (prop_all and (core.get_item_group(node.name, "loose_stone") > 0))) then
             local offset = pos.y - (data and (data.pos or {}).y) or pos.y
             timer:start(1)
             timer:set((data and data.time or 1) + offset * 0.12, math.random() * 0.1)
@@ -52,7 +52,7 @@ local function on_update(pos, cause, user, data)
     elseif (cause == "dig" or cause == "place") then
         -- don't start a cave-in check unless there is air below
         local below = vector.offset(pos, 0, -1, 0)
-        local supported = (minetest.registered_nodes[minetest.get_node(below).name] or {}).buildable_to
+        local supported = (core.registered_nodes[core.get_node(below).name] or {}).buildable_to
         if (data._count or 0) <= 10 and not supported then
             return
         end
@@ -78,7 +78,7 @@ local function on_update(pos, cause, user, data)
     end
 end
 
-minetest.register_node("aom_stone:loose_stone", {
+core.register_node("aom_stone:loose_stone", {
     description = S("Loose Stone"),
     _tt_long_desc = S("Geologically unstable."),
     groups = { full_solid = 1, nature = 1, loose_stone = 1, material_stone = 1, oddly_breakable_by_hand = 1, solid = 1,

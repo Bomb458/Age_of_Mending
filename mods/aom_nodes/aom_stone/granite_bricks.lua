@@ -1,66 +1,40 @@
-local mod_name = minetest.get_current_modname()
-local S = minetest.get_translator(mod_name)
+local mod_name = core.get_current_modname()
+local S = core.get_translator(mod_name)
 
 
-minetest.register_node('aom_stone:granite_brick', {
+core.register_node("aom_stone:granite_brick", {
     description = S("Granite Brick"),
     groups = { full_solid = 1, granite = 1, material_stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"aom_stone_granite_brick.png"},
     sounds = aom_sounds.default_stone(),
 })
-if true then
-    local g = "aom_stone:granite"
-    minetest.register_craft({
-        output = "aom_stone:granite_brick 4",
-        recipe = {
-        {g, g},
-        {g, g},
-        },
-    })
-end
 aom_util.register_all_shapes("aom_stone:granite_brick")
+aom_stone.register_craft({output = "aom_stone:granite_brick 4", items = {["aom_stone:granite"] = 4}})
+aom_stone.register_craft({output = "aom_stone:granite 4", items = {["aom_stone:granite_brick"] = 4}})
 
 
-minetest.register_node('aom_stone:granite_cobble', {
+core.register_node("aom_stone:granite_cobble", {
     description = S("Granite Cobble"),
     groups = { full_solid = 1, granite = 1, material_stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"aom_stone_granite_cobble.png"},
     sounds = aom_sounds.default_stone(),
 })
-if true then
-    local g = "aom_stone:granite"
-    minetest.register_craft({
-        output = "aom_stone:granite_cobble 1",
-        recipe = {
-        {g},
-        },
-    })
-end
 aom_util.register_all_shapes("aom_stone:granite_cobble")
+aom_stone.register_craft({output = "aom_stone:granite_cobble 4", items = {["aom_stone:granite"] = 4}})
+aom_stone.register_craft({output = "aom_stone:granite 4", items = {["aom_stone:granite_cobble"] = 4}})
 
 
-minetest.register_node('aom_stone:granite_brick_fine', {
+core.register_node("aom_stone:granite_brick_fine", {
     description = S("Fine Granite Brick"),
     groups = { full_solid = 1, granite = 1, material_stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"aom_stone_granite_brick_fine.png"},
     sounds = aom_sounds.default_stone(),
 })
-if true then
-    local s = "aom_stone:granite"
-    local g = "aom_stone:granite_brick"
-    minetest.register_craft({
-        output = "aom_stone:granite_brick_fine 6",
-        recipe = {
-        {s, s},
-        {g, g},
-        {g, g},
-        },
-    })
-end
 aom_util.register_all_shapes("aom_stone:granite_brick_fine")
+aom_stone.register_craft({output = "aom_stone:granite_brick_fine 4", items = {["aom_stone:granite_brick"] = 4}})
 
 
-minetest.register_node('aom_stone:granite_brick_pillar', {
+core.register_node("aom_stone:granite_brick_pillar", {
     description = S("Granite Brick Pillar"),
     groups = { full_solid = 1, granite = 1, material_stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"aom_stone_granite_brick_pillar_top.png", "aom_stone_granite_brick_pillar_top.png", "aom_stone_granite_brick_pillar.png"},
@@ -68,40 +42,21 @@ minetest.register_node('aom_stone:granite_brick_pillar', {
     paramtype2 = "facedir",
     on_place = aom_util.rotate_and_place,
 })
-if true then
-    local g = "aom_stone:granite_brick"
-    minetest.register_craft({
-        output = "aom_stone:granite_brick_pillar 3",
-        recipe = {
-        {g},
-        {g},
-        {g},
-        },
-    })
-end
 aom_util.register_all_shapes("aom_stone:granite_brick_pillar")
+aom_stone.register_craft({output = "aom_stone:granite_brick_pillar 4", items = {["aom_stone:granite_brick"] = 4}})
 
 
-minetest.register_node('aom_stone:granite_brick_ornate', {
+core.register_node("aom_stone:granite_brick_ornate", {
     description = S("Granite Brick Ornate"),
     groups = { full_solid = 1, granite = 1, material_stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"aom_stone_granite_brick_ornate.png"},
     sounds = aom_sounds.default_stone(),
 })
-if true then
-    local g = "aom_stone:granite_brick"
-    minetest.register_craft({
-        output = "aom_stone:granite_brick_ornate 4",
-        recipe = {
-        {g, g},
-        {g, g},
-        },
-    })
-end
 aom_util.register_all_shapes("aom_stone:granite_brick_ornate")
+aom_stone.register_craft({output = "aom_stone:granite_brick_ornate 4", items = {["aom_stone:granite_brick"] = 4}})
 
 
-minetest.register_node('aom_stone:granite_brick_lamp', {
+core.register_node("aom_stone:granite_brick_lamp", {
     description = S("Granite Brick Lamp"),
     groups = { full_solid = 1, granite = 1, material_stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = aom_util.node_light_unfck("aom_stone_granite_brick_lamp.png"),
@@ -109,34 +64,30 @@ minetest.register_node('aom_stone:granite_brick_lamp', {
     light_source = 14,
     paramtype = "light",
 })
-if true then
-    local g = "aom_stone:granite_brick_ornate"
-    local l = "aom_lights:torch"
-    minetest.register_craft({
-        output = "aom_stone:granite_brick_lamp 1",
-        recipe = {
-        {l},
-        {g},
-        },
-    })
-end
 aom_util.register_all_shapes("aom_stone:granite_brick_lamp")
+aom_stone.register_craft({
+    output = "aom_stone:granite_brick_lamp",
+    items = {
+        ["aom_stone:granite_brick_ornate"] = 1,
+        ["aom_lights:torch"] = 1,
+    }
+})
 
 
 local function place_long_brick(itemstack, placer, pointed_thing)
     local name = itemstack:get_name()
-    local def = minetest.registered_nodes[name]
-    if minetest.get_node(pointed_thing.under).name == name then
+    local def = core.registered_nodes[name]
+    if core.get_node(pointed_thing.under).name == name then
         itemstack:set_name(def._alternate)
-        itemstack = minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true}, nil)
+        itemstack = core.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true}, nil)
         itemstack:set_name(name)
     else
-        itemstack = minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true}, nil)
+        itemstack = core.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true}, nil)
     end
     return itemstack
 end
 
-minetest.register_node('aom_stone:granite_brick_left', {
+core.register_node("aom_stone:granite_brick_left", {
     description = S("Double Granite Brick (left)"),
     _tt_long_desc = S("The Left side of a long brick."),
     groups = { full_solid = 1, granite = 1, material_stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
@@ -160,16 +111,9 @@ minetest.register_node('aom_stone:granite_brick_left', {
     _alternate = "aom_stone:granite_brick_right",
     on_place = place_long_brick,
 })
-if true then
-    local g = "aom_stone:granite_brick"
-    minetest.register_craft({
-        output = "aom_stone:granite_brick_left 2",
-        recipe = {
-        {g, g},
-        },
-    })
-end
-minetest.register_node('aom_stone:granite_brick_right', {
+aom_stone.register_craft({output = "aom_stone:granite_brick_left 4", items = {["aom_stone:granite_brick"] = 4}})
+
+core.register_node("aom_stone:granite_brick_right", {
     description = S("Double Granite Brick (right)"),
     _tt_long_desc = S("The right side of a long brick."),
     groups = { full_solid = 1, granite = 1, material_stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
@@ -194,15 +138,5 @@ minetest.register_node('aom_stone:granite_brick_right', {
     drop = "aom_stone:granite_brick_left",
     on_place = place_long_brick,
 })
-minetest.register_craft({
-    output = "aom_stone:granite_brick_right",
-    recipe = {
-    {"aom_stone:granite_brick_left"},
-    },
-})
-minetest.register_craft({
-    output = "aom_stone:granite_brick_left",
-    recipe = {
-    {"aom_stone:granite_brick_right"},
-    },
-})
+aom_stone.register_craft({output = "aom_stone:granite_brick_left", items = {["aom_stone:granite_brick_right"] = 1}})
+aom_stone.register_craft({output = "aom_stone:granite_brick_right", items = {["aom_stone:granite_brick_left"] = 1}})

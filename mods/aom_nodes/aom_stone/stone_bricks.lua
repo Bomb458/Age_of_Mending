@@ -1,7 +1,7 @@
 local S = core.get_translator(core.get_current_modname())
 
 
-minetest.register_node('aom_stone:stone_brick', {
+core.register_node("aom_stone:stone_brick", {
     description = S("Stone Brick"),
     groups = { full_solid = 1, stone = 1, material_stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     -- tiles = {"aom_stone_brick.png"},
@@ -15,20 +15,12 @@ minetest.register_node('aom_stone:stone_brick', {
         ["aom_scrap:stone"] = 8,
     },
 })
-if true then
-    local g = "aom_stone:cobble"
-    minetest.register_craft({
-        output = "aom_stone:stone_brick 4",
-        recipe = {
-        {g, g},
-        {g, g},
-        },
-    })
-end
 aom_util.register_all_shapes("aom_stone:stone_brick")
+aom_stone.register_craft({output = "aom_stone:stone_brick 4", items = {["aom_stone:cobble"] = 4}})
+aom_stone.register_craft({output = "aom_stone:cobble 4", items = {["aom_stone:stone_brick"] = 4}})
 
 
-minetest.register_node('aom_stone:stone_brick_fine', {
+core.register_node("aom_stone:stone_brick_fine", {
     description = S("Fine Stone Brick"),
     groups = { full_solid = 1, stone = 1, material_stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"aom_stone_brick_fine.png"},
@@ -37,22 +29,11 @@ minetest.register_node('aom_stone:stone_brick_fine', {
         ["aom_scrap:stone"] = 8,
     },
 })
-if true then
-    local s = "aom_stone:cobble"
-    local g = "aom_stone:stone_brick"
-    minetest.register_craft({
-        output = "aom_stone:stone_brick_fine 6",
-        recipe = {
-        {s, s},
-        {g, g},
-        {g, g},
-        },
-    })
-end
 aom_util.register_all_shapes("aom_stone:stone_brick_fine")
+aom_stone.register_craft({output = "aom_stone:stone_brick_fine 4", items = {["aom_stone:cobble"] = 4}})
 
 
-minetest.register_node('aom_stone:stone_brick_ruin', {
+core.register_node("aom_stone:stone_brick_ruin", {
     description = S("Ruined Stone Brick"),
     groups = { full_solid = 1, stone = 1, material_stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {
@@ -65,20 +46,11 @@ minetest.register_node('aom_stone:stone_brick_ruin', {
         ["aom_scrap:stone"] = 8,
     },
 })
-if true then
-    local g = "aom_stone:stone_brick"
-    minetest.register_craft({
-        output = "aom_stone:stone_brick_ruin 4",
-        recipe = {
-        {g, g},
-        {g, g},
-        },
-    })
-end
 aom_util.register_all_shapes("aom_stone:stone_brick_ruin")
+aom_stone.register_craft({output = "aom_stone:stone_brick_ruin 4", items = {["aom_stone:cobble"] = 4}})
 
 
-minetest.register_node('aom_stone:stone_brick_pillar', {
+core.register_node("aom_stone:stone_brick_pillar", {
     description = S("Stone Brick Pillar"),
     groups = { full_solid = 1, stone = 1, material_stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"aom_stone_brick_pillar_top.png", "aom_stone_brick_pillar_top.png", "aom_stone_brick_pillar.png"},
@@ -89,21 +61,11 @@ minetest.register_node('aom_stone:stone_brick_pillar', {
         ["aom_scrap:stone"] = 8,
     },
 })
-if true then
-    local g = "aom_stone:stone_brick"
-    minetest.register_craft({
-        output = "aom_stone:stone_brick_pillar 3",
-        recipe = {
-        {g},
-        {g},
-        {g},
-        },
-    })
-end
 aom_util.register_all_shapes("aom_stone:stone_brick_pillar")
+aom_stone.register_craft({output = "aom_stone:stone_brick_pillar 4", items = {["aom_stone:cobble"] = 4}})
 
 
-minetest.register_node('aom_stone:stone_brick_ornate', {
+core.register_node("aom_stone:stone_brick_ornate", {
     description = S("Stone Brick Ornate"),
     groups = { full_solid = 1, stone = 1, material_stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = {"aom_stone_brick_ornate.png"},
@@ -112,20 +74,11 @@ minetest.register_node('aom_stone:stone_brick_ornate', {
         ["aom_scrap:stone"] = 8,
     },
 })
-if true then
-    local g = "aom_stone:stone_brick"
-    minetest.register_craft({
-        output = "aom_stone:stone_brick_ornate 4",
-        recipe = {
-        {g, g},
-        {g, g},
-        },
-    })
-end
 aom_util.register_all_shapes("aom_stone:stone_brick_ornate")
+aom_stone.register_craft({output = "aom_stone:stone_brick_ornate 4", items = {["aom_stone:cobble"] = 4}})
 
 
-minetest.register_node('aom_stone:stone_brick_lamp', {
+core.register_node("aom_stone:stone_brick_lamp", {
     description = S("Stone Brick Lamp"),
     groups = { full_solid = 1, stone = 1, material_stone_lamp = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
     tiles = aom_util.node_light_unfck("aom_stone_stone_brick_lamp.png"),
@@ -136,34 +89,30 @@ minetest.register_node('aom_stone:stone_brick_lamp', {
         ["aom_scrap:stone"] = 8,
     },
 })
-if true then
-    local g = "aom_stone:stone_brick_ornate"
-    local l = "aom_lights:torch"
-    minetest.register_craft({
-        output = "aom_stone:stone_brick_lamp 1",
-        recipe = {
-        {l},
-        {g},
-        },
-    })
-end
 aom_util.register_all_shapes("aom_stone:stone_brick_lamp")
+aom_stone.register_craft({
+    output = "aom_stone:stone_brick_lamp",
+    items = {
+        ["aom_stone:stone_brick_ornate"] = 1,
+        ["aom_lights:torch"] = 1,
+    }
+})
 
 
 local function place_long_brick(itemstack, placer, pointed_thing)
     local name = itemstack:get_name()
-    local def = minetest.registered_nodes[name]
-    if minetest.get_node(pointed_thing.under).name == name then
+    local def = core.registered_nodes[name]
+    if core.get_node(pointed_thing.under).name == name then
         itemstack:set_name(def._alternate)
-        itemstack = minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true}, nil)
+        itemstack = core.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true}, nil)
         itemstack:set_name(name)
     else
-        itemstack = minetest.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true}, nil)
+        itemstack = core.rotate_and_place(itemstack, placer, pointed_thing, nil, {force_floor=true}, nil)
     end
     return itemstack
 end
 
-minetest.register_node('aom_stone:stone_brick_left', {
+core.register_node("aom_stone:stone_brick_left", {
     description = S("Double Stone Brick (left)"),
     _tt_long_desc = S("The Left side of a long brick."),
     groups = { full_solid = 1, stone = 1, material_stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
@@ -190,16 +139,10 @@ minetest.register_node('aom_stone:stone_brick_left', {
         ["aom_scrap:stone"] = 8,
     },
 })
-if true then
-    local g = "aom_stone:stone_brick"
-    minetest.register_craft({
-        output = "aom_stone:stone_brick_left 2",
-        recipe = {
-        {g, g},
-        },
-    })
-end
-minetest.register_node('aom_stone:stone_brick_right', {
+aom_stone.register_craft({output = "aom_stone:stone_brick_left 4", items = {["aom_stone:stone_brick"] = 4}})
+
+
+core.register_node("aom_stone:stone_brick_right", {
     description = S("Double Stone Brick (right)"),
     _tt_long_desc = S("The right side of a long brick."),
     groups = { full_solid = 1, stone = 1, material_stone = 1, oddly_breakable_by_hand = 3, cracky = 2, solid = 1, suffocates = 2 },
@@ -227,15 +170,5 @@ minetest.register_node('aom_stone:stone_brick_right', {
         ["aom_scrap:stone"] = 8,
     },
 })
-minetest.register_craft({
-    output = "aom_stone:stone_brick_right",
-    recipe = {
-    {"aom_stone:stone_brick_left"},
-    },
-})
-minetest.register_craft({
-    output = "aom_stone:stone_brick_left",
-    recipe = {
-    {"aom_stone:stone_brick_right"},
-    },
-})
+aom_stone.register_craft({output = "aom_stone:stone_brick_left", items = {["aom_stone:stone_brick_right"] = 1}})
+aom_stone.register_craft({output = "aom_stone:stone_brick_right", items = {["aom_stone:stone_brick_left"] = 1}})
