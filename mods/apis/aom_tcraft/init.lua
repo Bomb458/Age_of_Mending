@@ -410,12 +410,16 @@ core.register_node("aom_tcraft:unobtainium", {
 	drop = "",
 })
 
+local function stack_max(itemdef)
+	return itemdef.stack_max or (tonumber(core.settings:get("default_stack_max")) or 1000)
+end
+
 local function add_crafts_for_noncraftable_nodes()
 	for itemname, itemdef in pairs(core.registered_items) do
 		if (core.get_item_group(itemname, "not_in_creative_inventory") == 0)
 		and (not is_item_craftable(itemname)) then
 			aom_tcraft.register_craft({
-				output = itemname .. " 10",
+				output = itemname .. (" " .. math.min(10, stack_max(itemdef))),
 				items = {
 					["unobtainable"] = 1
 				},
@@ -562,6 +566,7 @@ core.register_on_joinplayer(function(player, last_login)
 	if is_changes then
 		inv:set_lists(lists)
 	end
+	iterate_all_registered_crafts(player, true)
 end)
 
 
