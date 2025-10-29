@@ -75,12 +75,12 @@ end
 
 function aom_weather.fix_timeofday(player, factor, force, override)
     local real_time = minetest.get_timeofday()
-    local bullshit_time = 0
-    -- don't ask.
+    -- Don't ask.
+    local bs_time = 0
     if real_time > 0.5 then
-        bullshit_time = 1 - clamp((real_time - 0.7) / 0.1, 0, 1)
+        bs_time = 1 - clamp((real_time - 0.7) / 0.1, 0, 1)
     else
-        bullshit_time = (real_time - 0.15) / 0.1
+        bs_time = (real_time - 0.15) / 0.1
     end
 
     if not force then
@@ -90,15 +90,15 @@ function aom_weather.fix_timeofday(player, factor, force, override)
     end
 
     if override then
-        bullshit_time = override
+        bs_time = override
     else
-        bullshit_time = clamp(bullshit_time, aom_weather.night_brightness, 1) * pl[player].light_factor
-        bullshit_time = clamp(bullshit_time, aom_weather.night_brightness * 0.75, 1)
+        bs_time = clamp(bs_time, aom_weather.night_brightness, 1) * pl[player].light_factor
+        bs_time = clamp(bs_time, aom_weather.night_brightness * 0.75, 1)
     end
 
-    if math.abs(bullshit_time - pl[player].last_bullshit_time) > 0.01 then
-        player:override_day_night_ratio(bullshit_time)
-        pl[player].last_bullshit_time = bullshit_time
+    if math.abs(bs_time - pl[player].last_bs_time) > 0.01 then
+        player:override_day_night_ratio(bs_time)
+        pl[player].last_bs_time = bs_time
     end
 end
 
@@ -124,7 +124,7 @@ local function check_player(player)
             shadow_target = 0.33,
             shadow_update = 0.2,
             light_factor = 0.5,
-            last_bullshit_time = 0.5,
+            last_bs_time = 0.5,
             _enter_weather_delay = 0.0,
         }
         player:set_lighting({ shadows = { intensity = pl[player].shadow_intensity} })
