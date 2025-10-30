@@ -219,7 +219,10 @@ local function do_player_weather(player, dtime)
         pli.time_until_can_change_sky = 2
     end
 
-    if pli.weather_override then return end
+    if pli.weather_override and pli.weather then
+        br_weather.on_player_step_weather(player, regw[pli.weather], dtime)
+        return
+    end
 
     local biome = minetest.get_biome_name((minetest.get_biome_data(player:get_pos()) or {}).biome)
 
