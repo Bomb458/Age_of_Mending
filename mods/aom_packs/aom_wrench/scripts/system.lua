@@ -1,3 +1,6 @@
+local mod_name = core.get_current_modname()
+local mod_path = core.get_modpath(mod_name)
+local S = core.get_translator(mod_name)
 
 aom_wrench.pl = {}
 local pl = aom_wrench.pl
@@ -8,7 +11,7 @@ function aom_wrench.check_player(player)
     return pi
 end
 
-local has_compatlib = minetest.get_modpath("compatlib") ~= nil
+local has_compatlib = core.get_modpath("compatlib") ~= nil
 local function hud_add(player, def)
     if has_compatlib then
         return _G.COMPAT.hud_add(player, def)
@@ -48,9 +51,9 @@ function aom_wrench.get_eyepos(player)
 end
 
 function aom_wrench.get_shell(player)
-    local creative = (player and minetest.is_creative_enabled(player:get_player_name()) or false)
+    local creative = (player and core.is_creative_enabled(player:get_player_name()) or false)
     ---@diagnostic disable-next-line: undefined-global
-    if (not creative) and minetest.get_modpath("aom_gamemodes") then creative = aom_gamemodes.player_has_tag(player, "creative") end
+    if (not creative) and core.get_modpath("aom_gamemodes") then creative = aom_gamemodes.player_has_tag(player, "creative") end
     return {
         name = "",
         node = {name="air"},
@@ -68,10 +71,11 @@ function aom_wrench.remove_all_ents(player)
             pi.ent[i] = nil
         end
     end
+    aom_wrench.update_measurement_hud(player)
 end
 
 function aom_wrench.get_tool_range(player)
-    local hand = minetest.registered_items[""]
+    local hand = core.registered_items[""]
     local wield = player:get_wielded_item():get_definition()
     return math.max(wield.range or 4, hand.range or 4)
 end
@@ -79,7 +83,7 @@ end
 function aom_wrench.get_pointed_thing(player, eyepos, liquids)
     if not eyepos then eyepos = aom_wrench.get_eyepos(player) end
     local range = aom_wrench.get_tool_range(player)
-    local ray = minetest.raycast(eyepos, vector.add(eyepos, vector.multiply(player:get_look_dir(), range)), false, (liquids == true))
+    local ray = core.raycast(eyepos, vector.add(eyepos, vector.multiply(player:get_look_dir(), range)), false, (liquids == true))
     for pointed_thing in ray do
         if pointed_thing.type == "node" then
             return pointed_thing
@@ -127,11 +131,11 @@ local entity = {
         end
     end,
 }
-minetest.register_entity("aom_wrench:wrench_ENTITY", entity)
+core.register_entity("aom_wrench:wrench_ENTITY", entity)
 
 
 function aom_wrench.chat_send_player(player, text)
-    minetest.chat_send_player(player:get_player_name(), minetest.colorize("#fea", "[wrench] ") .. text)
+    core.chat_send_player(player:get_player_name(), core.colorize("#fea", "[wrench] ") .. text)
 end
 
 
@@ -141,7 +145,7 @@ function aom_wrench.add_entity(pos, ent_type, player)
     if existing_ent and existing_ent.object and existing_ent.object:get_pos() then
         return
     end
-    local object = minetest.add_entity(pos, "aom_wrench:wrench_ENTITY")
+    local object = core.add_entity(pos, "aom_wrench:wrench_ENTITY")
     local _tex = aom_wrench.get_entity_texture(ent_type)
     object:set_properties({
         textures = _tex
@@ -189,7 +193,7 @@ end
 
 
 function aom_wrench.get_node_image(name)
-    local def = minetest.registered_nodes[name]
+    local def = core.registered_nodes[name]
     if not def then return "blank.png" end
 
     if def.inventory_image ~= "" and def.name ~= "air" then
@@ -255,8 +259,8 @@ end
 function aom_wrench.do_building_creative(player, dtime, itemstack)
     local pi = aom_wrench.check_player(player)
     if pi.build_list then
-        minetest.bulk_set_node(pi.build_list, pi.node)
-        aom_wrench.chat_send_player(player, minetest.colorize("#aaa", "Finished building!"))
+        core.bulk_set_node(pi.build_list, pi.node)
+        aom_wrench.chat_send_player(player, core.colorize("#aaa", "Finished building!"))
         pi.build_list = nil
     end
 end
@@ -289,7 +293,7 @@ function aom_wrench.do_building(player, dtime, itemstack)
         if not pi.build_index then
             pi.build_index = 0
             pi._timer = 0.6
-            minetest.sound_play(("aom_wrench_clicks"), {
+            core.sound_play(("aom_wrench_clicks"), {
                 gain = 0.8,
                 pitch = 1,
                 object = player,
@@ -308,8 +312,8 @@ function aom_wrench.do_building(player, dtime, itemstack)
         if not build_pos then
             pi.build_list = nil
             pi.build_index = nil
-            aom_wrench.chat_send_player(player, minetest.colorize("#aaa", "Finished building!"))
-            minetest.sound_play(("aom_wrench_plip"), {
+            aom_wrench.chat_send_player(player, core.colorize("#aaa", "Finished building!"))
+            core.sound_play(("aom_wrench_plip"), {
                 gain = 0.2,
                 pitch = 0.4,
                 object = player,
@@ -318,8 +322,8 @@ function aom_wrench.do_building(player, dtime, itemstack)
         end
 
         -- don't overwrite existing nodes, but you are allowed to dig buildable_to nodes
-        local node = minetest.get_node(build_pos)
-        local nd = minetest.registered_nodes[node.name]
+        local node = core.get_node(build_pos)
+        local nd = core.registered_nodes[node.name]
         if (not creative) and not (nd and nd.buildable_to) then
             break
         end
@@ -330,16 +334,16 @@ function aom_wrench.do_building(player, dtime, itemstack)
         if found_item then
             -- don't dig buildable_to node unless in creative
             if (not creative) and (node.name ~= "air") then
-                minetest.dig_node(build_pos)
+                core.dig_node(build_pos)
             end
             -- actually place the node
-            minetest.set_node(build_pos, pi.node)
+            core.set_node(build_pos, pi.node)
 
             -- don't oom
             if (not creative) and core.get_modpath("node_updates") then
                 ---@diagnostic disable-next-line: undefined-global
                 node_updates.cause_adjacent_update(build_pos, "place", player)
-                minetest.sound_play(("aom_wrench_plip"), {
+                core.sound_play(("aom_wrench_plip"), {
                     gain = 0.1,
                     pitch = 0.5,
                     max_hear_distance = 30,
@@ -347,7 +351,7 @@ function aom_wrench.do_building(player, dtime, itemstack)
                 })
             end
         else
-            minetest.sound_play(("aom_wrench_not_allowed"), {
+            core.sound_play(("aom_wrench_not_allowed"), {
                 gain = 0.4,
                 pitch = 0.95,
                 object = player,
@@ -390,6 +394,32 @@ function aom_wrench.get_pointed_position(player)
     return ret, true
 end
 
+function aom_wrench.update_measurement_hud(player)
+    local pi = aom_wrench.check_player(player)
+    local text1 = ""
+    if pi.pos1 and pi.pos2 then
+        local diff = pi.pos2 - pi.pos1
+        local size = vector.multiply(vector.abs(diff) + vector.new(1,1,1), vector.sign(diff))
+        text1 = core.colorize("#fea", string.format("%d  %d  %d", size.x, size.y, size.z))
+    end
+    if pi.node_hud_measure then
+        player:hud_change(pi.node_hud_measure, "text", text1)
+    else
+        pi.node_hud_measure = hud_add(player, {
+            type = "text",
+            style = 0,
+            size = {x=2},
+            alignment = {x=0.5, y=1.0},
+            -- direction = 0,
+            position = {x=0.5, y=0.8},
+            name = "aom_wrench_node_measure",
+            text = text1,
+            z_index = 806,
+            scale = {x=100, y=100},
+            offset = {x=0, y=-200},
+        })
+    end
+end
 
 function aom_wrench.update_position(player, n)
     -- move the end marker
@@ -400,4 +430,5 @@ function aom_wrench.update_position(player, n)
     else
         aom_wrench.add_entity(pos, n, player)
     end
+    aom_wrench.update_measurement_hud(player)
 end

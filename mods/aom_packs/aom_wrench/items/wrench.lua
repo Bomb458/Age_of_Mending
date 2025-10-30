@@ -1,6 +1,6 @@
-local mod_name = minetest.get_current_modname()
-local mod_path = minetest.get_modpath(mod_name)
-local S = minetest.get_translator(mod_name)
+local mod_name = core.get_current_modname()
+local mod_path = core.get_modpath(mod_name)
+local S = core.get_translator(mod_name)
 
 local pl = aom_wrench.pl
 
@@ -21,8 +21,8 @@ local function send_selection_message(player, pi)
     pi = pi or aom_wrench.check_player(player)
     aom_wrench.chat_send_player(player,
         -- TL: @1 is node name ("aom_stone:cobble")
-        minetest.colorize("#aaa", S("Wrench set to @1", pi.node.name),
-        minetest.colorize("#9df", pi.node.name or "air"))
+        core.colorize("#aaa", S("Wrench set to @1", pi.node.name),
+        core.colorize("#9df", pi.node.name or "air"))
     )
 end
 
@@ -30,7 +30,7 @@ aom_wrench.prototype = {
     on_use = function (itemstack, player, pointed_thing)
 	    if not core.is_player(player) then return end
         local pi = aom_wrench.check_player(player)
-        minetest.sound_play(("aom_wrench_plip"), {
+        core.sound_play(("aom_wrench_plip"), {
             gain = 0.1,
             pitch = 0.6,
             object = player,
@@ -53,13 +53,13 @@ aom_wrench.prototype = {
         if not core.is_player(player) then return end
         local pi = aom_wrench.check_player(player)
         if pi.select_grace and pi.select_grace > 0 then return end
-        minetest.sound_play(("aom_wrench_plip"), {
+        core.sound_play(("aom_wrench_plip"), {
             gain = 0.1,
             pitch = 0.8,
             object = player,
         })
         if not pi then pi = aom_wrench.get_shell(player) end
-        pi.node = minetest.get_node(pointed_thing.under)
+        pi.node = core.get_node(pointed_thing.under)
         aom_wrench.update_hud(player)
         pi.build_list = nil
         pi.build_index = nil
@@ -68,7 +68,7 @@ aom_wrench.prototype = {
     -- SELECT AIR
     on_secondary_use = function(itemstack, player)
 	    if not core.is_player(player) then return end
-        minetest.sound_play(("aom_wrench_plip"), {
+        core.sound_play(("aom_wrench_plip"), {
             gain = 0.1,
             pitch = 0.8,
             object = player,
@@ -76,7 +76,7 @@ aom_wrench.prototype = {
         local pi = aom_wrench.check_player(player)
         local pt = aom_wrench.get_pointed_thing(player, nil, true)
         if pt then
-            pi.node = minetest.get_node(pt.under)
+            pi.node = core.get_node(pt.under)
             aom_wrench.update_hud(player)
             send_selection_message(player, pi)
             return itemstack
@@ -114,7 +114,7 @@ aom_wrench.prototype = {
         if pi.place_mode == 1 then
             if ctrl.place then
                 if (not pi.select_grace) or pi.select_grace < 0 then
-                    minetest.sound_play(("aom_wrench_not_allowed"), {
+                    core.sound_play(("aom_wrench_not_allowed"), {
                         gain = 0.4,
                         pitch = 0.95,
                         object = player,
@@ -152,7 +152,7 @@ aom_wrench.prototype = {
             aom_wrench.hide_entity(player, 1)
             aom_wrench.hide_entity(player, 2)
             if (not creative) and not aom_wrench.take_item(player, pi.node.name, nil) then
-                minetest.sound_play(("aom_wrench_not_allowed"), {
+                core.sound_play(("aom_wrench_not_allowed"), {
                     gain = 0.4,
                     pitch = 0.95,
                     object = player,
@@ -192,7 +192,7 @@ aom_wrench.prototype = {
     end,
 }
 
-minetest.register_tool("aom_wrench:wrench", {
+core.register_tool("aom_wrench:wrench", {
     description = S("Wrench"),
     _tt_color = 5,
     _tt_long_desc = S("Fill tool for faster and more convenient building"),
@@ -213,7 +213,7 @@ minetest.register_tool("aom_wrench:wrench", {
     _on_deselect = aom_wrench.prototype._on_deselect,
 })
 
-if minetest.get_modpath("aom_tcraft") then
+if core.get_modpath("aom_tcraft") then
 ---@diagnostic disable: undefined-global
     aom_tcraft.register_craft({
         output = "aom_wrench:wrench",
