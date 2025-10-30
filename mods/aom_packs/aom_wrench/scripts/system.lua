@@ -399,7 +399,12 @@ function aom_wrench.update_measurement_hud(player)
     local text1 = ""
     if pi.pos1 and pi.pos2 then
         local diff = pi.pos2 - pi.pos1
-        local size = vector.multiply(vector.abs(diff) + vector.new(1,1,1), vector.sign(diff))
+        local sign = vector.copy(diff)
+        for i, a in ipairs({"x", "y", "z"}) do
+            if sign[a] >= 0 then sign[a] = 1
+            else sign[a] = -1 end
+        end
+        local size = vector.multiply(vector.abs(diff) + vector.new(1,1,1), sign)
         text1 = core.colorize("#fea", string.format("%d  %d  %d", size.x, size.y, size.z))
     end
     if pi.node_hud_measure then
