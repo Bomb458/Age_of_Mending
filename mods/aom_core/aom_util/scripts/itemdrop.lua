@@ -154,9 +154,8 @@ function core.handle_node_drops(pos, drops, digger)
     if has_aom_settings then
         drop_enabled = (
             aom_settings.get_setting(digger, "gameplay_force_node_drop", true) or
-            aom_settings.get_setting(digger, "gameplay_node_drop", true))
-    else
-        drop_enabled = core.settings:get_bool("aom_node_drops", false)
+            aom_settings.get_setting(digger, "gameplay_node_drop", true)
+        )
     end
 
     if drop_enabled then

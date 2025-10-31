@@ -70,30 +70,28 @@ function aom_settings.form.show_page(player, pagename)
 end
 
 -- command allowing you to open menu
-if not core.settings:get_bool("aom_settings_disable_command", false) then
-    core.register_chatcommand("settings", {
-        params = "",
-        description = S("Opens the in game menu for aom_settings"),
-        privs = {},
-        func = function(name, param)
-            local player = core.get_player_by_name(name)
-            local privs = core.check_player_privs(player, "server")
-            if (not privs) and not aom_settings.get_setting(nil, "menu_commands", false) then
+core.register_chatcommand("settings", {
+    params = "",
+    description = S("Opens the in game menu for aom_settings"),
+    privs = {},
+    func = function(name, param)
+        local player = core.get_player_by_name(name)
+        local privs = core.check_player_privs(player, "server")
+        if (not privs) and not aom_settings.get_setting(nil, "menu_commands", false) then
+            return false, S("Not allowed to view that page, or page doesn't exist.")
+        end
+        if (param == "server") then
+            if not privs then
+                return false, S("Missing privilege: \"server\"")
+            end
+            if not aom_settings.form.show_page(player, "server") then
                 return false, S("Not allowed to view that page, or page doesn't exist.")
             end
-            if (param == "server") then
-                if not privs then
-                    return false, S("Missing privilege: \"server\"")
-                end
-                if not aom_settings.form.show_page(player, "server") then
-                    return false, S("Not allowed to view that page, or page doesn't exist.")
-                end
-            else
-                if not aom_settings.form.show_page(player, "player") then
-                    return false, S("Not allowed to view that page, or page doesn't exist.")
-                end
+        else
+            if not aom_settings.form.show_page(player, "player") then
+                return false, S("Not allowed to view that page, or page doesn't exist.")
             end
-            return true
         end
-    })
-end
+        return true
+    end
+})

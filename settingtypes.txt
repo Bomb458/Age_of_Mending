@@ -3,9 +3,6 @@
 #    1 = stone, 2 = metal, 3 = medieval, 4 = early gunpowder
 aom_technology_level (Technology Setting) int 4
 
-#    If false removes the crafting area from the inventory screen, removing crafting for players
-aom_player_crafting (Disallow Player Crafting) bool true
-
 #    Disabling prevents any node from being destroyed
 aom_digging (Allow Digging) bool true
 

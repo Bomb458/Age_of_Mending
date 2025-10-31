@@ -14,8 +14,6 @@ aom_mob_spawn = {
                version = 1
 }
 
-aom_mob_spawn.enabled = core.settings:get_bool("aom_mob_spawning", true)
-
 local has_aom_settings = (core.get_modpath("aom_settings") ~= nil)
 function aom_mob_spawn.get_setting(p, n, d)
     if has_aom_settings then

@@ -5,12 +5,10 @@ function aom_itemframe.try_give_item(self, stack, user)
     -- drop if set by server or by player
     local drop_enabled
     if minetest.get_modpath("aom_settings") then
-        drop_enabled = aom_settings.get_setting(user, "gameplay_force_node_drop", true)
-        if (drop_enabled == false) then
-            drop_enabled = aom_settings.get_setting(user, "gameplay_node_drop", false)
-        end
-    else
-        drop_enabled = minetest.settings:get_bool("aom_node_drops", false)
+        drop_enabled = (
+            aom_settings.get_setting(user, "gameplay_force_node_drop", true) or
+            aom_settings.get_setting(user, "gameplay_node_drop", true)
+        )
     end
 
     if minetest.is_player(user) and (not drop_enabled) then
