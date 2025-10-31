@@ -413,7 +413,7 @@ function aom_wrench.update_measurement_hud(player)
         pi.node_hud_measure = hud_add(player, {
             type = "text",
             style = 0,
-            size = {x=2},
+            size = {x=2, y=1},
             alignment = {x=0.5, y=1.0},
             -- direction = 0,
             position = {x=0.5, y=0.8},
