@@ -10,8 +10,14 @@ core.register_node("aom_stone:ironstone", {
     tiles = { "aom_stone_ironstone.png" },
     sounds = aom_sounds.default_stone(),
 }) aom_util.register_all_shapes("aom_stone:ironstone", {}, {remove_groups={"natural_stone"}})
-aom_stone.register_craft({output = "aom_stone:ironstone 4", items = {["aom_stone:ironstone_cobble"] = 4}})
-aom_stone.register_craft({output = "aom_stone:ironstone_cobble 4", items = {["aom_stone:ironstone"] = 4}})
+aom_stone.register_craft({
+    output = "aom_stone:ironstone 4", items = {["aom_stone:ironstone_cobble"] = 4},
+    hide_if_not_craftable = true, tags = {"blocks"}
+})
+aom_stone.register_craft({
+    output = "aom_stone:ironstone_cobble 4", items = {["aom_stone:ironstone"] = 4},
+    hide_if_not_craftable = true, tags = {"blocks"}
+})
 
 core.register_node("aom_stone:ironstone_cobble", {
     description = S("Cobbled Ironstone"),
@@ -36,8 +42,11 @@ core.register_node("aom_stone:ironstone_brick", {
     sounds = aom_sounds.default_stone(),
 })
 aom_util.register_all_shapes("aom_stone:ironstone_brick")
-aom_stone.register_craft({output = "aom_stone:ironstone_brick 4", items = {["aom_stone:ironstone"] = 4}})
-aom_stone.register_craft({output = "aom_stone:ironstone 4", items = {["aom_stone:ironstone_brick"] = 4}})
+aom_stone.register_craft({output = "aom_stone:ironstone_brick 4", items = {["aom_stone:ironstone_cobble"] = 4}})
+aom_stone.register_craft({
+    output = "aom_stone:ironstone_cobble 4", items = {["aom_stone:ironstone_brick"] = 4},
+    hide_if_not_craftable = true, tags = {"blocks"}
+})
 
 core.register_node("aom_stone:ironstone_brick_fine", {
     description = S("Fine Ironstone Brick"),
