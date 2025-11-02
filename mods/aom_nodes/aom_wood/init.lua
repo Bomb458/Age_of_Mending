@@ -343,7 +343,7 @@ minetest.register_abm({
 aom_wood.register_log(S("Oak"), "Oak", {'aom_wood_oak_log_top.png', 'aom_wood_oak_log_top.png', 'aom_wood_oak_log_side.png'})
 aom_wood.register_leaves_old(S("Oak"), "Oak", {'aom_wood_oak_leaves.png'}, {'aom_wood_oak_leaves.png'}) -- deprecated, for compat only
 aom_wood.register_leaves(S("Oak"), "Oak", {'aom_wood_oak_leaves.png'}, {'aom_wood_oak_leaves.png^[noalpha'})
-aom_wood.register_planks(S("Oak"), "Oak", {'aom_wood_oak_planks.png'})
+aom_wood.register_planks(S("Oak"), "Oak", {{name='aom_wood_planks_16x4.png', align_style="world", scale=4}})
 aom_wood.register_plank(S("Oak"), "Oak", {'aom_wood_oak_plank.png'})
 minetest.register_alias("aom_wood:oak_beam", "aom_wood:oak_planks_beam")
 
@@ -353,7 +353,7 @@ aom_util.register_all_shapes("aom_wood:oak_planks", {}, {remove_groups={"planks"
 aom_wood.register_log(S("Ash"), "Ash", {'aom_wood_ash_log_top.png', 'aom_wood_ash_log_top.png', 'aom_wood_ash_log_side.png'})
 aom_wood.register_leaves_old(S("Ash"), "Ash", {'aom_wood_ash_leaves.png'}, {'aom_wood_ash_leaves.png'}) -- deprecated, for compat only
 aom_wood.register_leaves(S("Ash"), "Ash", {'aom_wood_ash_leaves.png'}, {'aom_wood_ash_leaves.png^[noalpha'})
-aom_wood.register_planks(S("Ash"), "Ash", {'aom_wood_ash_planks.png'})
+aom_wood.register_planks(S("Ash"), "Ash", {{name='aom_wood_planks_16x4.png^[hsl:6:-20:10', align_style="world", scale=4}})
 aom_wood.register_plank(S("Ash"), "Ash", {'aom_wood_ash_plank.png'})
 minetest.register_alias("aom_wood:ash_beam", "aom_wood:ash_planks_beam")
 
@@ -363,7 +363,7 @@ aom_util.register_all_shapes("aom_wood:ash_planks", {}, {remove_groups={"planks"
 aom_wood.register_log(S("Spruce"), "Spruce", {'aom_wood_spruce_log_top.png', 'aom_wood_spruce_log_top.png', 'aom_wood_spruce_log_side.png'})
 aom_wood.register_leaves_old(S("Spruce"), "Spruce", {'aom_wood_spruce_leaves.png'}, {'aom_wood_spruce_leaves.png'}) -- deprecated, for compat only
 aom_wood.register_leaves(S("Spruce"), "Spruce", {'aom_wood_spruce_leaves.png'}, {'aom_wood_spruce_leaves.png^[noalpha'})
-aom_wood.register_planks(S("Spruce"), "Spruce", {'aom_wood_spruce_planks.png'})
+aom_wood.register_planks(S("Spruce"), "Spruce", {{name='aom_wood_planks_16x4.png^[hsl:-7:-20:-40', align_style="world", scale=4}})
 aom_wood.register_plank(S("Spruce"), "Spruce", {'aom_wood_spruce_plank.png'})
 minetest.register_alias("aom_wood:spruce_beam", "aom_wood:spruce_planks_beam")
 
