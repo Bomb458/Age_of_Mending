@@ -2,7 +2,7 @@ local mod_name = minetest.get_current_modname()
 local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
-minetest.register_alias("aom_nodes_surface:water_source", "aom_liquids:water_source")
+minetest.register_alias("pmb_nodes_surface:water_source", "aom_liquids:water_source")
 minetest.register_node("aom_liquids:water_source", {
     description = S("Water Source"),
     groups = {
@@ -56,7 +56,7 @@ minetest.register_node("aom_liquids:water_source", {
 })
 
 local flowing_selectionbox = { -0.01, -0.01, -0.01, 0.01, 0.01, 0.01 }
-minetest.register_alias("aom_nodes_surface:water_flowing", "aom_liquids:water_flowing")
+minetest.register_alias("pmb_nodes_surface:water_flowing", "aom_liquids:water_flowing")
 minetest.register_node("aom_liquids:water_flowing", {
     description = S("Flowing Water"),
     groups = {
@@ -107,7 +107,7 @@ minetest.register_node("aom_liquids:water_flowing", {
     _liquid_type = "water"
 })
 
-minetest.register_alias("aom_nodes_surface:river_water_source", "aom_liquids:river_water_source")
+minetest.register_alias("pmb_nodes_surface:river_water_source", "aom_liquids:river_water_source")
 minetest.register_node("aom_liquids:river_water_source", {
     description = S("River Water Source"),
     groups = {
@@ -148,7 +148,7 @@ minetest.register_node("aom_liquids:river_water_source", {
     liquid_alternative_flowing = "aom_liquids:river_water_flowing",
 })
 
-minetest.register_alias("aom_nodes_surface:river_water_flowing", "aom_liquids:river_water_flowing")
+minetest.register_alias("pmb_nodes_surface:river_water_flowing", "aom_liquids:river_water_flowing")
 minetest.register_node("aom_liquids:river_water_flowing", {
     description = S("Flowing River Water"),
     groups = {
@@ -199,7 +199,7 @@ minetest.register_node("aom_liquids:river_water_flowing", {
     _liquid_type = "water"
 })
 
-minetest.register_alias("aom_nodes_surface:lava_source", "aom_liquids:lava_source")
+minetest.register_alias("pmb_nodes_surface:lava_source", "aom_liquids:lava_source")
 minetest.register_node("aom_liquids:lava_source", {
     description = S("Lava Source"),
     groups = {
@@ -238,7 +238,7 @@ minetest.register_node("aom_liquids:lava_source", {
     _liquid_type = "lava"
 })
 
-minetest.register_alias("aom_nodes_surface:lava_flowing", "aom_liquids:lava_flowing")
+minetest.register_alias("pmb_nodes_surface:lava_flowing", "aom_liquids:lava_flowing")
 minetest.register_node("aom_liquids:lava_flowing", {
     description = S("Flowing Lava"),
     groups = {

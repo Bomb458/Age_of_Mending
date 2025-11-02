@@ -31,7 +31,7 @@ aom_cooking.register_cooking({
     groups = {"cooker_boil"},
 })
 
-minetest.register_alias("aom_items:baked_potato", "aom_food:baked_potato")
+minetest.register_alias("pmb_items:baked_potato", "aom_food:baked_potato")
 
 
 
@@ -95,4 +95,4 @@ aom_cooking.register_cooking({
   cook_time = 4,
   groups = {"cooker_boil", "cooker_spit"},
 })
-minetest.register_alias("aom_animals:cooked_animal_meat", "aom_food:cooked_animal_meat")
+minetest.register_alias("pmb_animals:cooked_animal_meat", "aom_food:cooked_animal_meat")

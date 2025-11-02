@@ -285,6 +285,7 @@ aom_util.register_slab("aom_soil:grass", {drop="aom_soil:dirt_slab", offset_text
 aom_util.register_stair("aom_soil:grass", {drop="aom_soil:dirt_stair", offset_textures=true})
 
 minetest.register_alias("aom_soil:dirt_with_grass", "aom_soil:grass")
+minetest.register_alias("pmb_soil:dirt_with_grass", "aom_soil:grass")
 
 register_grass_craft({
     output = "aom_soil:grass 20",
@@ -493,8 +494,8 @@ minetest.register_node("aom_soil:snow", {
 })
 
 
-minetest.register_alias("aom_nodes_surface:sand", "aom_soil:sand")
-minetest.register_alias("aom_nodes_surface:dirt", "aom_soil:dirt")
+minetest.register_alias("pmb_nodes_surface:sand", "aom_soil:sand")
+minetest.register_alias("pmb_nodes_surface:dirt", "aom_soil:dirt")
 
 if minetest.get_modpath("aom_stone") then
     aom_stone.register_ores_for_node("aom_soil:sand")

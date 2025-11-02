@@ -43,7 +43,7 @@ aom_tcraft.register_craft({
     }
 })
 
-minetest.register_alias("aom_items:wooden_bowl_mushroom_soup", "aom_food:wooden_bowl_mushroom_soup")
+minetest.register_alias("pmb_items:wooden_bowl_mushroom_soup", "aom_food:wooden_bowl_mushroom_soup")
 
 
 -- pumpkin soup
