@@ -22,7 +22,7 @@ function player_init.safe_set_inventory_list_size(player, list_name, size)
     if difference < 0 then
         for i = #list - math.abs(difference), #list do
             local stack = list[i]
-            if stack:get_count() > 0 then
+            if stack and stack:get_count() > 0 then
                 -- now that the inv is shrunk, try to add the stacks back again
                 stack = inv:add_item(list_name, stack)
                 if stack:get_count() > 0 then
