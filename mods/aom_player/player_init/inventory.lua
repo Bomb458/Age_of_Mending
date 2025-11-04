@@ -44,6 +44,10 @@ minetest.register_on_joinplayer(function(player)
     -- player_init.safe_set_inventory_list_size(player, "main", 4)
     player_init.safe_set_inventory_list_size(player, "armor", 4)
     player_init.safe_set_inventory_list_size(player, "accessories", 1)
+    -- remove builtin lists
+	player_init.safe_set_inventory_list_size(player, "craft", 0)
+	player_init.safe_set_inventory_list_size(player, "craftpreview", 0)
+	player_init.safe_set_inventory_list_size(player, "craftresult", 0)
     aom_inventory.player.init_hotbar(player)
     player:set_nametag_attributes({
         -- text = " ",
