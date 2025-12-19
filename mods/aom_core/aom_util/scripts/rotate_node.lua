@@ -62,6 +62,7 @@ function aom_util.rotate_and_place(itemstack, placer, pointed_thing)
 end
 
 function aom_util.rotate_and_place_against(itemstack, placer, pointed_thing, flags)
+    itemstack = ItemStack(itemstack)
     if not (flags and flags.no_rightclick) then
         local ret = aom_util.try_rightclick(itemstack, placer, pointed_thing, false)
         if ret then

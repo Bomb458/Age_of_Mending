@@ -110,7 +110,7 @@ function core.handle_node_drops(pos, drops, digger)
     local tool
     local tname
     if digger and core.is_player(digger) then
-        tool = digger:get_wielded_item()
+        tool = ItemStack(digger:get_wielded_item())
         tname = tool:get_name()
     else
         tname = "aom_util:dig_anything"

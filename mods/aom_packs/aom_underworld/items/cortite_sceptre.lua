@@ -12,6 +12,7 @@ local function max_orb_check(user)
 end
 
 local function use_sceptre(itemstack, user, pointed_thing)
+    itemstack = ItemStack(itemstack)
     local uses = minetest.registered_items[itemstack:get_name()]._uses
     if itemstack:get_wear() >= 65536 - 1 then return end
     if not user:is_player() then return itemstack end

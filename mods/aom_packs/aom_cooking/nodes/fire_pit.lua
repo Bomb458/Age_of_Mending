@@ -118,7 +118,7 @@ minetest.register_node("aom_cooking:fire_pit_active", {
 
     on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
         local meta = minetest.get_meta(pos)
-        local wielditem = clicker:get_wielded_item():get_name()
+        local wielditem = ItemStack(clicker:get_wielded_item()):get_name()
         if minetest.get_item_group(wielditem, "wood_log") ~= 0 then
             local charcoal = meta:get_int("charcoal")
             meta:set_int("charcoal", charcoal + 1)
@@ -131,6 +131,7 @@ minetest.register_node("aom_cooking:fire_pit_active", {
         return aom_cooking.stop_node_sound(pos)
     end,
     _on_input_item = function(pos, itemstack)
+        itemstack = ItemStack(itemstack)
         local meta = minetest.get_meta(pos)
         local wielditem = itemstack:get_name()
         if minetest.get_item_group(wielditem, "wood_log") ~= 0 then

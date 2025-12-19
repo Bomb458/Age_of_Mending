@@ -6,6 +6,7 @@ aom_muskets.reloader = {}
 local FULLWEAR = 65536
 
 function aom_muskets.get_reload_params(itemstack)
+	itemstack = ItemStack(itemstack)
     return aom_muskets.reloader[itemstack:get_name()]
 end
 
@@ -40,6 +41,7 @@ function aom_muskets.start_reload(player)
 end
 
 function aom_muskets.reload_musket(itemstack, dtime, player)
+	itemstack = ItemStack(itemstack)
     local reloader = aom_muskets.reloader[itemstack:get_name()]
     local wear_take = math.round((65536 / reloader.time) * dtime)
     local wear = itemstack:get_wear()
@@ -72,6 +74,7 @@ function aom_muskets.reload_muskets_in_inventory(player, dtime)
     if not inv then return end
     for i = 1, inv:get_size("main") do
         local stack = inv:get_stack("main", i)
+        stack = ItemStack(stack)
         local name = stack:get_name()
         if aom_muskets.reloader[name]
         and stack:get_wear() > 0 then

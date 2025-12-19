@@ -30,6 +30,7 @@ function aom_hammer.find_item_index_in_inv(player, stack_name)
     local inv = player:get_inventory()
     for i = 1, inv:get_size("main") do
         local stack = inv:get_stack("main", i)
+        stack = ItemStack(stack)
         if stack_name == stack:get_name() and stack:get_count() > 0 then
             return i
         end
@@ -92,6 +93,7 @@ end)
 
 function aom_hammer.paint_node(itemstack, player, pointed_thing)
 	if not core.is_player(player) then return end
+    itemstack = ItemStack(itemstack)
     local pi = pl[player]
     if pi.cooldown > 0 then return end
     if (not pointed_thing) or (pointed_thing.type ~= "node") then

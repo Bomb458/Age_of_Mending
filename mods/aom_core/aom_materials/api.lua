@@ -55,6 +55,7 @@ end
 
 -- true if any `material_[name]` group is shared between stacks
 function aom_materials.is_same_material(stack, other)
+	other = ItemStack(other)
 	local idef = stack:get_definition()
 	for gname, gval in pairs(idef.groups or {}) do
 		if string.sub(gname, 1, 9) == "material_" then
@@ -86,6 +87,8 @@ function aom_materials.use_material_by_itemstack(inventory, itemstack, count, fl
 	if (not flags.no_name_check) then
 		for list_name, list in pairs(lists) do
 			for i, stack in ipairs(list) do
+				itemstack = ItemStack(itemstack)
+				stack = ItemStack(stack)
 				if used_count >= count then break end
 				if (stack:get_name() == itemstack:get_name()) then
 					local stack_count = math.min(stack:get_count(), count - used_count)
@@ -139,6 +142,7 @@ end
 -- priority is same name, shape of same node, same material
 function aom_materials.add_material_by_itemstack(inventory, itemstack, flags)
 	flags = flags or {}
+	itemstack = ItemStack(itemstack)
 	if itemstack:get_count() <= 0 then return itemstack end
 	local old_stack = ItemStack(itemstack)
 	local lists = (
@@ -149,6 +153,7 @@ function aom_materials.add_material_by_itemstack(inventory, itemstack, flags)
 	if (not flags.no_name_check) then
 		for list_name, list in pairs(lists) do
 			for i, stack in ipairs(list) do
+				stack = ItemStack(stack)
 				if itemstack:get_count() <= 0 then break end
 				if (stack:get_name() == itemstack:get_name()) then
 					itemstack = stack:add_item(itemstack)

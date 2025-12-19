@@ -38,6 +38,7 @@ minetest.register_node("aom_wood:scaffolding", {
     use_texture_alpha = "opaque",
     sounds = aom_sounds.default_wood(),
     on_place = function(itemstack, placer, pointed_thing)
+        itemstack = ItemStack(itemstack)
         local ret = aom_util.try_rightclick(itemstack, placer, pointed_thing, false)
         if ret then
             return ret

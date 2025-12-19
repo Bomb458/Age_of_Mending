@@ -148,6 +148,7 @@ function aom_combat.attack.send_attack(itemstack, attacker, victim, flags)
     if (not attacker) or (not victim) then return end
     if not flags then flags = {} end
 
+    itemstack = ItemStack(itemstack)
     -- allow overriding attack
     local atk = {}
     if flags.attack then

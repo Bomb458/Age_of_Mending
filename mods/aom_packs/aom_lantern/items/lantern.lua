@@ -117,6 +117,7 @@ aom_lantern.entity.on_step = function(self, dtime)
     end
     local inv = self._parent:get_inventory()
     self._itemstack = inv:get_stack(self._inv.list, self._inv.index)
+    self._itemstack = ItemStack(self._itemstack)
     if self._itemstack and minetest.get_item_group(self._itemstack:get_name(), "lantern") <= 0 then
         return
     end

@@ -1,6 +1,7 @@
 
 
 function aom_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thing)
+    itemstack = ItemStack(itemstack)
     local item_name = itemstack:get_name()
     if not node then node = minetest.get_node(pos) end
 

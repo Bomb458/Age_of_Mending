@@ -203,7 +203,7 @@ function ship.on_death(self, killer)
 end
 
 function ship.on_rightclick(self, clicker)
-    local item = clicker:get_wielded_item()
+    local item = ItemStack(clicker:get_wielded_item())
     local item_name = item:get_name()
     if clicker and (item and item_name)
     and (string.find(item_name, ":coal")

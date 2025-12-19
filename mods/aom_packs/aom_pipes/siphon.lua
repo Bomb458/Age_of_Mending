@@ -60,6 +60,7 @@ local function get_filter(pos)
     local size = inv:get_size("filter")
     for i=1, size do
         local stack = inv:get_stack("filter", i)
+        stack = ItemStack(stack)
         if not stack:is_empty() then
             out[#out+1] = stack:get_name()
         end

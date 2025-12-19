@@ -6,6 +6,7 @@ aom_item_entity.LISTEN("should_burn", function(self, node)
 end)
 
 aom_item_entity.LISTEN("is_item_flammable", function(self, stack)
+    stack = ItemStack(stack)
     local iname = stack:get_name()
     if (minetest.get_item_group(iname, "flammable") > 0)
     or (minetest.get_item_group(iname, "wood") > 0)

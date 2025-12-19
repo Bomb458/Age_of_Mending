@@ -100,6 +100,7 @@ aom_stone.register_craft({
 
 
 local function place_long_brick(itemstack, placer, pointed_thing)
+    itemstack = ItemStack(itemstack)
     local name = itemstack:get_name()
     local def = core.registered_nodes[name]
     if core.get_node(pointed_thing.under).name == name then

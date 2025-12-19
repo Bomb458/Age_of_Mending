@@ -75,6 +75,7 @@ local function try_place(pos, placer)
 	local meta = core.get_meta(pos)
 	local inv = meta:get_inventory()
 	local stack = inv:get_stack("main", 1)
+	stack = ItemStack(stack)
 	if not (stack and stack:get_count() > 0) then return false end
 	if not core.registered_nodes[stack:get_name()] then return false end
 	local dir = core.facedir_to_dir(core.get_node(pos).param2)

@@ -23,7 +23,7 @@ end
 
 function aom_entity_api.damage.get_puncher_weapon(puncher)
     if not puncher then return false end
-    local stack = puncher:get_wielded_item()
+    local stack = ItemStack(puncher:get_wielded_item())
     if (not stack) or (stack:get_count()<=0) then return false end
     local name = stack:get_name()
     local def = aom_entity_api.damage.weapon[name]

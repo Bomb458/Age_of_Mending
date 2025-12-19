@@ -12,6 +12,7 @@ end
 function aom_pipes.get_first_stack(from_inv, invname, filter)
     for i=1, from_inv:get_size(invname) do
         local istack = from_inv:get_stack(invname, i)
+        istack = ItemStack(istack)
         if (not istack:is_empty())
         and ((not filter) or (filter
             and aom_pipes.is_in_filter(istack:get_name(), filter))) then

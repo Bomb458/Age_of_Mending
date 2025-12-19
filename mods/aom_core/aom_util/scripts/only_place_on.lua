@@ -4,7 +4,7 @@ function aom_util.dig_and_collect_node(pos, digger)
     local ndef = minetest.registered_nodes[node.name]
     if not ndef.diggable then return end
     if not core.is_player(digger) then core.dig_node(pos); return end
-    local drops = minetest.get_node_drops(node, digger:get_wielded_item():get_name())
+    local drops = minetest.get_node_drops(node, ItemStack(digger:get_wielded_item()):get_name())
     local inv = digger:get_inventory()
     -- use after since otherwise, itemstack will be overwritten by the return value from other functions
     -- #FIXME

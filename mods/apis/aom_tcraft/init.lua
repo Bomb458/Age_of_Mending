@@ -86,6 +86,7 @@ end
 ---@return nil
 function aom_tcraft.process_all_recipes_with_ingredient(player, pi, stack)
 	aom_tcraft.get_item_quantities(player)
+	stack = ItemStack(stack)
 	local name = stack:get_name()
 	local list = recipes_by_ingredient[name]
 	if not list then return end
@@ -114,6 +115,7 @@ function aom_tcraft.get_item_quantities(player)
 	for listname, list in pairs(inv:get_lists()) do
 		if aom_tcraft.active_lists[listname] then
 			for i, itemstack in pairs(list) do
+				itemstack = ItemStack(itemstack)
 				local name = itemstack:get_name()
 				pi.item_quantity[name] = (pi.item_quantity[name] or 0) + itemstack:get_count()
 			end
@@ -501,17 +503,12 @@ function aom_tcraft.try_to_craft_uid(player, uid, count)
 		for listname, list in pairs(inv:get_lists()) do
 			if aom_tcraft.active_lists[listname] then
 				for i, stack in ipairs(list) do
-					local old_name = stack:get_name()
-					local name = ItemStack(old_name):get_name()
+					stack = ItemStack(stack)
+					local name = stack:get_name()
 					if to_take[name] and to_take[name] > 0 then
 						local tmp_count = to_take[name]
 						to_take[name] = to_take[name] - stack:get_count()
 						stack:take_item(tmp_count)
-						-- fix any old stacks
-						if old_name ~= name then
-							core.log("warning", "Old stack found: " .. old_name .. " --> " .. name)
-							stack:set_name(name)
-						end
 						inv:set_stack(listname, i, stack)
 					elseif to_take[name] then
 						to_take[name] = nil
@@ -574,6 +571,8 @@ local function on_any_item_changeed(itemstack, player, listname, listindex, olds
 	-- #FIXME dehardcode
 	if not aom_tcraft.active_lists[listname] then return end
 	local pi = aom_tcraft.pi(player) or {}
+	itemstack = ItemStack(itemstack)
+	oldstack = ItemStack(oldstack)
 	if itemstack:get_name() ~= oldstack:get_name() then
 		aom_tcraft.process_all_recipes_with_ingredient(player, pi, oldstack)
 	end
@@ -583,6 +582,8 @@ end
 
 if core.get_modpath("itemextensions") ~= nil then
 	itemextensions.register_on_any_item_changed(function(itemstack, player, listname, listindex, oldstack)
+		itemstack = ItemStack(itemstack)
+		oldstack = ItemStack(oldstack)
 		if (itemstack:get_count() == oldstack:get_count()
 		and itemstack:get_name() == oldstack:get_name()) then return end
 		on_any_item_changeed(itemstack, player, listname, listindex, oldstack)
@@ -602,6 +603,8 @@ else
 			for listname, list in pairs(inv:get_lists()) do
 				for i, itemstack in ipairs(list) do
 					local oldstack = (pi.last_lists[listname] or {})[i] or ItemStack("")
+					itemstack = ItemStack(itemstack)
+					oldstack = ItemStack(oldstack)
 					if (itemstack:get_count() == oldstack:get_count()
 					and itemstack:get_name() == oldstack:get_name()) then return end
 					on_any_item_changeed(itemstack, player, listname, i, oldstack)

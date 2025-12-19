@@ -4,6 +4,7 @@ local S = minetest.get_translator(mod_name)
 
 local function put_fire(itemstack, user, pointed_thing)
   if (not pointed_thing) or not pointed_thing.under then return end
+  itemstack = ItemStack(itemstack)
   local to_node = minetest.registered_nodes[minetest.get_node(pointed_thing.under).name]
   if to_node and to_node.walkable and not to_node.buildable_to then
     local firenode = minetest.get_node(pointed_thing.above)

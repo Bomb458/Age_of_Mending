@@ -27,7 +27,7 @@ end
 function wield3d.update(player, override)
     local pi = wield3d.check_player(player)
     if (not pi.ent) or (not pi.ent.object) then wield3d.init(player) end
-    local wield = player:get_wielded_item()
+    local wield = ItemStack(player:get_wielded_item())
     wield = (wield and wield:get_name()) or "wield3d:empty"
     if (pi.last_wield ~= wield) or (override ~= nil) then
         pi.last_wield = wield

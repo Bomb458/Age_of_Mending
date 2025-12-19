@@ -45,6 +45,7 @@ end
 
 
 function aom_cooking.cook(itemstack, group, count)
+    itemstack = ItemStack(itemstack)
     local recipe = aom_cooking.get_recipe(itemstack:get_name(), group)
     if not recipe then return itemstack, nil end
     local maxcount = math.floor(itemstack:get_count() / math.max(recipe.input_count, 1))
@@ -66,6 +67,7 @@ function aom_cooking.update_infotext(pos)
     local inv = meta:get_inventory()
 
     local instack = inv:get_stack("input", 1)
+    instack = ItemStack(instack)
     r = r .. "  in: " .. instack:get_count() .. " " .. instack:get_name()
     r = r .. "\n"
 

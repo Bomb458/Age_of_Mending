@@ -29,6 +29,7 @@ end
 function aom_picknode.get_picked_list_index(inv, node)
     for listname, list in pairs(inv:get_lists()) do
         for i, stack in ipairs(list) do
+            stack = ItemStack(stack)
             if stack:get_name() == node.name then
                 return listname, i
             end

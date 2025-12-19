@@ -4,6 +4,7 @@ aom_items.bucket = {}
 
 function aom_items.bucket.put_liquid(itemstack, user, pointed_thing, liquid_node_name)
     if not itemstack then return nil end
+    itemstack = ItemStack(itemstack)
 
     -- check to make sure it can be placed here
     local backstack, placepos = minetest.item_place(ItemStack(liquid_node_name), user, pointed_thing)
@@ -55,6 +56,7 @@ end
 
 function aom_items.bucket.get_liquid(itemstack, user, pointed_thing, no_dig)
     if (not minetest.is_player(user)) then return end
+    itemstack = ItemStack(itemstack)
 
     pointed_thing = get_pointed_liquid(user)
 

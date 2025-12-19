@@ -13,6 +13,7 @@ end
 function  aom_cooking.cooker_offer_item(pos, itemstack)
     if not itemstack then
         return itemstack end
+    itemstack = ItemStack(itemstack)
     local timer = minetest.get_node_timer(pos)
     if not timer:is_started() then
         timer:start(1.0)

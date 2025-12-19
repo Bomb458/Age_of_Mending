@@ -133,6 +133,7 @@ local function try_dig(pos, digger)
 	local meta = core.get_meta(pos)
 	local inv = meta:get_inventory()
 	local tool_stack = inv:get_stack("tool", 1)
+	tool_stack = ItemStack(tool_stack)
 	if tool_stack:get_count() <= 0 then
 		tool_stack = ItemStack("aom_tools:stone_pickaxe")
 		-- return false

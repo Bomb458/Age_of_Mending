@@ -97,8 +97,9 @@ local function observe_node(pos)
 		-- core.log("OBSERVER: " .. tostring(pos))
 		return true
 	end
-	for i, stack in ipairs(inv:get_list("filter") or {}) do
-		if (stack:get_name() == node.name) and (is_new_node or always_active) then
+	for i, itemstack in ipairs(inv:get_list("filter") or {}) do
+		itemstack = ItemStack(itemstack)
+		if (itemstack:get_name() == node.name) and (is_new_node or always_active) then
 			-- core.log(tostring(pos) .. " observed " ..node.name)
 			aom_wire.activate(pos, nil)
 			return true

@@ -33,6 +33,7 @@ minetest.register_node("aom_lights:torch", {
         if ret then
             return ret, nil
         end
+        itemstack = ItemStack(itemstack)
         local ndef = itemstack:get_definition()
         local tmpstack = ItemStack(itemstack)
         local dir = vector.subtract(pointed_thing.under, pointed_thing.above)

@@ -74,7 +74,7 @@ local shape_selector = {
     end,
     -- return true to allow selection to finish
     on_step = function(self, player, dtime, selection_name, pi)
-        local stack = player:get_wielded_item()
+        local stack = ItemStack(player:get_wielded_item())
         if pi.meta.start_node_name == nil then pi.meta.start_node_name = stack:get_name() end
         local is_shape_node = is_shape_item(stack)
         if stack:get_name() ~= pi.meta.start_node_name then
@@ -94,7 +94,7 @@ local shape_selector = {
 
 -- global on_step for all players to show and hide the radial menu
 local function system_on_step_player(player, dtime)
-    local stack = player:get_wielded_item()
+    local stack = ItemStack(player:get_wielded_item())
     local is_shape_node = is_shape_item(stack)
     if not is_shape_node then return end
     local pi = aom_shape_selector.check_player(player)
@@ -142,6 +142,7 @@ end)
 -- when a player picks up a stair, it should convert into a slab if they have slabs in their inventory
 local function on_pickup_shape_convert(itemstack, player, pointed_thing, time_from_last_punch, ...)
     local idef = itemstack:get_definition()
+    itemstack = ItemStack(itemstack)
     local full_node_name = idef and idef._full_node_name
     -- if it's not a shape node, skip it
     if (not full_node_name) or (not minetest.is_player(player)) then
@@ -152,6 +153,7 @@ local function on_pickup_shape_convert(itemstack, player, pointed_thing, time_fr
     local list_main = inv:get_list("main")
     -- look for the same shape first
     for i, stack in ipairs(list_main) do
+        stack = ItemStack(stack)
         if stack:get_name() == itemstack:get_name() then
             to_stack = stack
             break

@@ -52,6 +52,7 @@ end
 
 
 function aom_rope.rope_place(itemstack, placer, pointed_thing)
+    itemstack = ItemStack(itemstack)
     local ret = aom_util.try_rightclick(itemstack, placer, pointed_thing, false)
     if ret then
         return ret, nil

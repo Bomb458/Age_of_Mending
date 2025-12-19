@@ -37,7 +37,7 @@ local function test_for_break_me(pos, cause, user, data)
       return data
     end
   elseif cause == "treefeller_start" and minetest.is_player(user) then
-    local wieldstack = user:get_wielded_item()
+    local wieldstack = ItemStack(user:get_wielded_item())
     local wieldname = wieldstack:get_name()
     if minetest.get_item_group(wieldname, "treefeller") > 0 then
       node_updates.cause_adjacent_update(pos, "treefeller", user, {
