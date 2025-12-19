@@ -5,7 +5,7 @@
 	core.register_node("my_mod:node_name", {
 		_on_node_update = function(pos, cause, user, data)
 			return
-				true or false or nil, --> change payload, or bool for whether to propagate
+				true or false or nil, --> bool | nil for whether to propagate to adjacent
 				true or false or nil --> true if this node has changed and should not have more callbacks run
 		end,
 	})
@@ -58,7 +58,7 @@ core.register_globalstep(reset_calls)
 	node_updates.register_on_node_update(
 		function(pos, cause, user, data)
 			return
-				true or false or nil, --> change payload, or bool for whether to propagate
+				true or false or nil, --> bool | nil for whether to propagate to adjacent
 				true or false or nil --> true if this node has changed and should not have more callbacks run
 		end
 	)
