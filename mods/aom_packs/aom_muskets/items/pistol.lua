@@ -99,11 +99,15 @@ minetest.register_tool("aom_muskets:pistol", {
         visual_size = {x=0.12, y=0.12, z=0.12},
     },
 })
-local on_fire = function(itemstack, player)
-	if not core.is_player(player) then return end
-    local ctrl = player:get_player_control()
+local on_fire = function(itemstack, user, pointed_thing)
+	if not core.is_player(user) then return end
+    local ret = aom_util.try_rightclick(itemstack, user, pointed_thing, false)
+    if ret then
+        return ret
+    end
+    local ctrl = user:get_player_control()
     if ctrl and not ctrl.sneak then
-        return use_musket(itemstack, player)
+        return use_musket(itemstack, user)
     end
 end
 minetest.register_tool("aom_muskets:pistol_loaded", {
