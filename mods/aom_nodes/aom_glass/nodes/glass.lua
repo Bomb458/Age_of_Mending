@@ -4,7 +4,8 @@ local S = minetest.get_translator(mod_name)
 minetest.register_node('aom_glass:glass', {
     description = S("Glass"),
     _tt_long_desc = S("Normal glass. Inconspicuously made of sand."),
-    groups = { full_solid = 1, material_glass = 1, oddly_breakable_by_hand = 1, solid = 1, suffocates = 2, glass = 1,  silk_touchable = 1 },
+    groups = { full_solid = 1, material_glass = 1, oddly_breakable_by_hand = 1,
+        cracky = 2, solid = 1, suffocates = 2, glass = 1,  silk_touchable = 1 },
     drawtype = "glasslike",
     sunlight_propagates = true,
     paramtype = "light",
