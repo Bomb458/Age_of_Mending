@@ -16,6 +16,7 @@ if aom_playerapi.has_aom_settings then
             aom_util.set_fov(player, {
                 tag = "player_fov_setting",
                 fov = fov,
+                is_multiplier = true,
                 transition_time = 0.2
             })
         end)
