@@ -190,7 +190,6 @@ minetest.register_node("aom_cooking:oven_active", {
     end,
     on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
         local ret = aom_cooking.activate_burner(pos, node, clicker, itemstack, pointed_thing)
-        node = minetest.get_node(pos)
         return ret
     end,
     on_destruct = function(pos)
