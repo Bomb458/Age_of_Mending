@@ -264,9 +264,6 @@ minetest.register_node("aom_flora:pumpkin_seeds", {
     backface_culling = true,
     use_texture_alpha = "clip",
     sounds = aom_sounds.default_wood(),
-    on_construct  = function(pos)
-        core.get_node_timer(pos):start(math.random(grow_time.y, grow_time.x) + grow_time.x)
-    end,
     on_timer = function(pos, elapsed)
         minetest.set_node(pos, {name="aom_flora:pumpkin_plant"})
         minetest.get_node_timer(pos):start(math.random(grow_time.y, grow_time.x) + grow_time.x)
