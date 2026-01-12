@@ -130,6 +130,7 @@ function aom_hammer.paint_node(itemstack, player, pointed_thing)
         end
     end
     if not can_paint then return end
+    local pos = player:get_pos()
     local inv = player:get_inventory()
     if (is_creative) or use_item_index_in_inventory(inv, stack_index) then
         local stacks = minetest.get_node_drops(node, itemstack:get_name())
@@ -137,7 +138,10 @@ function aom_hammer.paint_node(itemstack, player, pointed_thing)
             for i, itemstring in ipairs(stacks) do
                 local stack = ItemStack(itemstring)
                 if not stack.get_count then error(dump(stack)) end
-                aom_materials.add_material_by_itemstack(inv, stack, {no_material_check = true})
+                stack = aom_materials.add_material_by_itemstack(inv, stack, {no_material_check = true})
+                if stack and (stack:get_count() > 0) then
+                    core.add_item(pos, stack)
+                end
             end
         else
             for i, itemstring in ipairs(stacks) do

@@ -157,6 +157,7 @@ function aom_materials.add_material_by_itemstack(inventory, itemstack, flags)
 				if itemstack:get_count() <= 0 then break end
 				if (stack:get_name() == itemstack:get_name()) then
 					itemstack = stack:add_item(itemstack)
+					list[i] = stack
 					changed_lists[list_name] = list
 				end
 			end
