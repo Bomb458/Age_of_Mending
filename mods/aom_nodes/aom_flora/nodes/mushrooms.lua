@@ -90,6 +90,7 @@ minetest.register_abm({
         local mushrooms = minetest.find_nodes_in_area(sp1, sp2, node.name)
         if #mushrooms > 6 then return end
 
+        sp1.y = sp1.y - 1
         local nodes = minetest.find_nodes_in_area_under_air(sp1, sp2, "group:soil")
         local index = math.random(1, #nodes -1)
         if not nodes[index] then return end
