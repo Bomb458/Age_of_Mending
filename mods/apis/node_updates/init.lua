@@ -213,7 +213,7 @@ function node_updates.cause_single_update(pos, cause, user, data)
 end
 
 core.register_on_dignode(function(pos, old_node, user)
-	node_updates.cause_adjacent_update(pos, "dig", user, nil, false)
+	node_updates.cause_adjacent_update(pos, "dig", user, nil, true)
 end)
 core.register_on_placenode(function(pos, newnode, user, old_node, itemstack, pointed_thing)
 	node_updates.cause_adjacent_update(pos, "place", user, nil, true)
