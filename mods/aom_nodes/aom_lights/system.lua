@@ -13,7 +13,7 @@ local function get_next_adjacent(pos, min_i)
         if i >= (min_i or 0) then
             local pp = pos + p
             local node = minetest.get_node(pp)
-            if minetest.get_item_group(node.name, "full_solid") > 0 then
+            if minetest.get_item_group(node.name, "solid") > 0 then
                 return pp, p
             end
         end
@@ -27,22 +27,22 @@ local function get_adjacent_facedir(pos, node)
 end
 
 function aom_lights.has_wall(pos, node)
-    node = node or minetest.get_node(pos)
-    local dir = minetest.facedir_to_dir(node.param2) or vector.new(0,0,1)
+    node = node or core.get_node(pos)
+    local dir = core.facedir_to_dir(node.param2)
     if dir.y ~= 0 then return false end
-    local solid_wall = aom_util.has_pointable_node_at(pos + (dir * 0.51), "solid")
+    local solid_wall = aom_util.has_pointable_node_at(pos + (dir * 0.501), "solid")
     if solid_wall then return true end
     return false
 end
 
 function aom_lights.has_floor(pos)
-    local solid_below = aom_util.has_pointable_node_at(vector.offset(pos, 0, -0.51, 0), "solid")
+    local solid_below = aom_util.has_pointable_node_at(vector.offset(pos, 0, -0.501, 0), "solid")
     if solid_below then return true end
     return false
 end
 
 function aom_lights.has_ceiling(pos)
-    local solid_above = aom_util.has_pointable_node_at(vector.offset(pos, 0, 0.51, 0), "solid")
+    local solid_above = aom_util.has_pointable_node_at(vector.offset(pos, 0, 0.501, 0), "solid")
     if solid_above then return true end
     return false
 end

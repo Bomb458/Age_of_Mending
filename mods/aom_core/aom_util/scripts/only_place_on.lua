@@ -79,13 +79,14 @@ function aom_util.only_place_above_buildable_to(itemstack, placer, pointed_thing
 end
 
 function aom_util.has_pointable_node_at(pos, group)
-    local ray = minetest.raycast(pos, pos, false, false)
+    local ray = core.raycast(pos, pos, false, false)
     for pointed_thing in ray do
         if pointed_thing.type == "node" then
             if group then
-                return minetest.get_item_group(minetest.get_node(pos).name, group) > 0
+                if core.get_item_group(core.get_node(pointed_thing.under).name, group) > 0 then
+                    return true
+                end
             end
-            return true
         end
     end
     return false
