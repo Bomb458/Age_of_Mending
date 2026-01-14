@@ -2,6 +2,13 @@ local mod_name = minetest.get_current_modname()
 local mod_path = minetest.get_modpath(mod_name)
 local S = minetest.get_translator(mod_name)
 
+local function is_position_within_bounds(p)
+    if math.abs(p.x) >= 32768 then return false end
+    if math.abs(p.y) >= 32768 then return false end
+    if math.abs(p.z) >= 32768 then return false end
+    return true
+end
+
 local function teleport_forward(itemstack, player, pointed_thing, mult)
     if not core.is_player(player) then return end
     local dist = 20
@@ -12,7 +19,7 @@ local function teleport_forward(itemstack, player, pointed_thing, mult)
     local dir = player:get_look_dir()
     local ppos = vector.add(player:get_pos(), vector.multiply(dir, dist))
     -- don't allow outside bounds
-    for l = 1, 10000 do if br_spawn.is_position_within_bounds(ppos) then break else
+    for l = 1, 10000 do if is_position_within_bounds(ppos) then break else
         ppos.x = ppos.x * 0.8
         ppos.z = ppos.z * 0.8
     end end
