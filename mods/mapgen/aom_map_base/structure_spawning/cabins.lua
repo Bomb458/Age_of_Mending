@@ -11,7 +11,7 @@ minetest.register_decoration({
     biomes = aom_biomes.clearing,
     y_min = aom_vars.overworld.alt_min + 20,
     y_max = aom_vars.overworld.sea_level,
-    schematic = sch("buried_house_0"),
+    schematic = sch("aom_buried_house_0"),
     flags = "place_center_x, place_center_z, force_placement, all_floors",
     rotation = "random",
     place_offset_y = -6
@@ -27,7 +27,7 @@ minetest.register_decoration({
     biomes = aom_biomes.clearing,
     y_min = aom_vars.overworld.alt_min + 20,
     y_max = aom_vars.overworld.sea_level,
-    schematic = sch("buried_house_1"),
+    schematic = sch("aom_buried_house_1"),
     flags = "place_center_x, place_center_z, force_placement, all_floors",
     rotation = "random",
     place_offset_y = -6

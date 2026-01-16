@@ -115,7 +115,7 @@ for i = 0, 0 do
             noise_params = np_structure,
             y_max = alt_max,
             y_min = sealevel,
-            schematic = sch("siera_ruin_"..tostring(i)),
+            schematic = sch("aom_siera_ruin_"..tostring(i)),
             flags = "place_center_x, place_center_z, force_placement",
             rotation = "random",
             place_offset_y = -17 + k * 2,
@@ -135,7 +135,7 @@ for i = 0, 1 do
             noise_params = np_structure,
             y_max = alt_max,
             y_min = sealevel,
-            schematic = sch("siera_tower_ruin_"..tostring(i)),
+            schematic = sch("aom_siera_tower_ruin_"..tostring(i)),
             flags = "place_center_x, place_center_z, force_placement",
             rotation = "random",
             place_offset_y = -25 + k * 4,
@@ -156,7 +156,7 @@ for i = 1, 3 do
             noise_params = np_structure,
             y_max = alt_max,
             y_min = sealevel,
-            schematic = sch("siera_tower_"..tostring(i)),
+            schematic = sch("aom_siera_tower_"..tostring(i)),
             flags = "place_center_x, place_center_z, force_placement",
             rotation = "random",
             place_offset_y = -25 + k * 4,
@@ -181,9 +181,10 @@ minetest.register_decoration({
     biomes = these_biomes,
     y_max = alt_max,
     y_min = sealevel,
-    schematic = sch("tree_ash_0"),
+    schematic = sch("aom_tree_ash_h19_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 36,
 })
 
 
@@ -205,7 +206,7 @@ minetest.register_decoration({
     biomes = these_biomes,
     y_max = alt_max,
     y_min = sealevel,
-    schematic = sch("tree_ash_2"),
+    schematic = sch("aom_tree_ash_h18_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
 })
@@ -219,12 +220,16 @@ minetest.register_decoration({
     biomes = these_biomes,
     y_max = alt_max,
     y_min = sealevel,
-    schematic = sch("tree_ash_1"),
+    schematic = sch("aom_tree_ash_h12_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
 })
 
-for i = 0, 2 do
+for i, n in ipairs({
+    "aom_tree_oak_h14_0",
+    "aom_tree_oak_h12_1",
+    "aom_tree_oak_h10_0",
+}) do
     -- also do some OAK trees
     minetest.register_decoration({
         deco_type = "schematic",
@@ -242,14 +247,18 @@ for i = 0, 2 do
         biomes = these_biomes,
         y_max = alt_max,
         y_min = sealevel,
-        schematic = sch("tree_oak_"..tostring(i)),
+        schematic = sch(n),
         flags = "place_center_x, place_center_z",
         rotation = "random",
         place_offset_y = -0
     })
 end
 
-for i = 0, 2 do
+for i, n in ipairs({
+    "aom_tree_oak_h23_0",
+    "aom_tree_oak_h19_0",
+    "aom_tree_oak_h12_1",
+}) do
     -- also do some OAK trees
     minetest.register_decoration({
         deco_type = "schematic",
@@ -267,10 +276,10 @@ for i = 0, 2 do
         biomes = these_biomes,
         y_max = alt_max,
         y_min = sealevel,
-        schematic = sch("tree_oak_huge_"..tostring(i)),
+        schematic = sch(n),
         flags = "place_center_x, place_center_z",
         rotation = "random",
-        place_offset_y = -0
+        place_offset_y = 0,
     })
 end
 
@@ -283,7 +292,7 @@ minetest.register_decoration({
     biomes = these_biomes,
     y_max = alt_max,
     y_min = sealevel,
-    schematic = sch("tree_oak_huge_2"),
+    schematic = sch("aom_tree_oak_h19_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
     place_offset_y = -0
@@ -296,7 +305,7 @@ minetest.register_decoration({
     biomes = these_biomes,
     y_max = alt_max,
     y_min = sealevel,
-    schematic = sch("tree_oak_huge_0"),
+    schematic = sch("aom_tree_oak_h12_1"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
     place_offset_y = -0
@@ -319,7 +328,7 @@ minetest.register_decoration({
     },
     y_max = alt_max,
     y_min = sealevel,
-    schematic = sch("tree_ash_bush_0"),
+    schematic = sch("aom_tree_ash_bush_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
     place_offset_y = 1,
@@ -341,7 +350,7 @@ minetest.register_decoration({
     },
     y_max = alt_max,
     y_min = sealevel,
-    schematic = sch("tree_ash_bush_1"),
+    schematic = sch("aom_tree_ash_bush_1"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
     place_offset_y = 0,

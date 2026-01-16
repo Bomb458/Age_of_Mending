@@ -12,10 +12,11 @@ function aom_biomes.add_boulders(def)
         biomes = def.biomes,
         y_min = -10,
         y_max = 200,
-        schematic = sch("boulder_0"),
+        schematic = sch("aom_boulder_0"),
         flags = "place_center_x, place_center_z, force_placement",
         rotation = "random",
-        place_offset_y = -2 + (def.height_offset or 0)
+        place_offset_y = -2 + (def.height_offset or 0),
+        _layer = 16,
     })
     minetest.register_decoration({
         deco_type = "schematic",
@@ -26,10 +27,11 @@ function aom_biomes.add_boulders(def)
         biomes = def.biomes,
         y_min = -10,
         y_max = 200,
-        schematic = sch("boulder_1"),
+        schematic = sch("aom_boulder_1"),
         flags = "place_center_x, place_center_z, force_placement",
         rotation = "random",
-        place_offset_y = -2 + (def.height_offset or 0)
+        place_offset_y = -2 + (def.height_offset or 0),
+        _layer = 16,
     })
     minetest.register_decoration({
         deco_type = "schematic",
@@ -40,10 +42,11 @@ function aom_biomes.add_boulders(def)
         biomes = def.biomes,
         y_min = -10,
         y_max = 200,
-        schematic = sch("boulder_2"),
+        schematic = sch("aom_boulder_2"),
         flags = "place_center_x, place_center_z, force_placement",
         rotation = "random",
-        place_offset_y = -5 + (def.height_offset or 0)
+        place_offset_y = -5 + (def.height_offset or 0),
+        _layer = 16,
     })
     minetest.register_decoration({
         deco_type = "schematic",
@@ -54,9 +57,10 @@ function aom_biomes.add_boulders(def)
         biomes = def.biomes,
         y_min = -10,
         y_max = 200,
-        schematic = sch("boulder_3"),
+        schematic = sch("aom_boulder_3"),
         flags = "place_center_x, place_center_z, force_placement",
         rotation = "random",
-        place_offset_y = -7 + (def.height_offset or 0)
+        place_offset_y = -7 + (def.height_offset or 0),
+        _layer = 16,
     })
 end

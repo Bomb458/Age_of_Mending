@@ -127,7 +127,7 @@ minetest.register_decoration({
     biomes = {this_biome},
     y_min = -10,
     y_max = 200,
-    schematic = sch("boulder_0"),
+    schematic = sch("aom_boulder_0"),
     flags = "place_center_x, place_center_z, force_placement",
     rotation = "random",
     place_offset_y = -2
@@ -141,7 +141,7 @@ minetest.register_decoration({
     biomes = {this_biome},
     y_min = -10,
     y_max = 200,
-    schematic = sch("boulder_1"),
+    schematic = sch("aom_boulder_1"),
     flags = "place_center_x, place_center_z, force_placement",
     rotation = "random",
     place_offset_y = 0
@@ -154,7 +154,7 @@ minetest.register_decoration({
     biomes = {this_biome},
     y_min = -10,
     y_max = 200,
-    schematic = sch("boulder_2"),
+    schematic = sch("aom_boulder_2"),
     flags = "place_center_x, place_center_z, force_placement",
     rotation = "random",
     place_offset_y = -2
@@ -177,7 +177,7 @@ minetest.register_decoration({
     biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
-    schematic = sch("tree_spruce_giant_0"),
+    schematic = sch("aom_tree_spruce_w2h49_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
 })
@@ -199,7 +199,7 @@ minetest.register_decoration({
     biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
-    schematic = sch("tree_spruce_tall_0"),
+    schematic = sch("aom_tree_spruce_tall_h28_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
 })
@@ -220,7 +220,7 @@ minetest.register_decoration({
     biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
-    schematic = sch("tree_spruce_tall_1"),
+    schematic = sch("aom_tree_spruce_tall_h25_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
 })
@@ -241,7 +241,7 @@ minetest.register_decoration({
     biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
-    schematic = sch("tree_spruce_tall_2"),
+    schematic = sch("aom_tree_spruce_tall_h23_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
 })
@@ -261,7 +261,7 @@ minetest.register_decoration({
     biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
-    schematic = sch("tree_spruce_tall_3"),
+    schematic = sch("aom_tree_spruce_tall_h20_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
 })
@@ -283,7 +283,7 @@ minetest.register_decoration({
     biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
-    schematic = sch("tree_spruce_2"),
+    schematic = sch("aom_tree_spruce_h9_1"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
 })
@@ -304,7 +304,7 @@ minetest.register_decoration({
     biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
-    schematic = sch("tree_spruce_0"),
+    schematic = sch("aom_tree_spruce_h15_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
     place_offset_y = 1
@@ -325,7 +325,7 @@ minetest.register_decoration({
     biomes = {this_biome},
     y_max = alt_max,
     y_min = sealevel,
-    schematic = sch("tree_spruce_1"),
+    schematic = sch("aom_tree_spruce_h9_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
     place_offset_y = 1
@@ -405,7 +405,7 @@ for i = 2, 0, -1 do
         biomes = {this_biome},
         y_max = alt_max,
         y_min = sealevel,
-        schematic = sch("tree_spruce_bush_" .. i),
+        schematic = sch("aom_tree_spruce_bush_" .. i),
         flags = "place_center_x, place_center_z",
         place_offset_y = 1,
         rotation = "random",

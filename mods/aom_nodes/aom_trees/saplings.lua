@@ -56,29 +56,29 @@ function aom_trees.register_tree_schematic(kind, name)
 end
 
 -- OAK
-aom_trees.register_tree_schematic("oak", "tree_oak_0")
-aom_trees.register_tree_schematic("oak", "tree_oak_1")
-aom_trees.register_tree_schematic("oak", "tree_oak_2")
-aom_trees.register_tree_schematic("oak", "tree_oak_huge_0")
-aom_trees.register_tree_schematic("oak", "tree_oak_huge_1")
-aom_trees.register_tree_schematic("oak", "tree_oak_huge_2")
+aom_trees.register_tree_schematic("oak", "aom_tree_oak_h10_0")
+aom_trees.register_tree_schematic("oak", "aom_tree_oak_h12_0")
+aom_trees.register_tree_schematic("oak", "aom_tree_oak_h14_0")
+aom_trees.register_tree_schematic("oak", "aom_tree_oak_h12_1")
+aom_trees.register_tree_schematic("oak", "aom_tree_oak_h19_0")
+aom_trees.register_tree_schematic("oak", "aom_tree_oak_h23_0")
 
 -- ASH
-aom_trees.register_tree_schematic("ash", "tree_ash_0")
-aom_trees.register_tree_schematic("ash", "tree_ash_1")
-aom_trees.register_tree_schematic("ash", "tree_ash_2")
-aom_trees.register_tree_schematic("ash", "tree_ash_3")
-aom_trees.register_tree_schematic("ash", "tree_ash_huge_0")
+aom_trees.register_tree_schematic("ash", "aom_tree_ash_h12_0")
+aom_trees.register_tree_schematic("ash", "aom_tree_ash_h15_0")
+aom_trees.register_tree_schematic("ash", "aom_tree_ash_h18_0")
+aom_trees.register_tree_schematic("ash", "aom_tree_ash_h19_0")
+aom_trees.register_tree_schematic("ash", "aom_tree_ash_h31_0")
 
 -- SPRUCE
-aom_trees.register_tree_schematic("spruce", "tree_spruce_1")
-aom_trees.register_tree_schematic("spruce", "tree_spruce_2")
-aom_trees.register_tree_schematic("spruce", "tree_spruce_3")
-aom_trees.register_tree_schematic("spruce", "tree_spruce_tall_0")
-aom_trees.register_tree_schematic("spruce", "tree_spruce_tall_1")
-aom_trees.register_tree_schematic("spruce", "tree_spruce_tall_2")
-aom_trees.register_tree_schematic("spruce", "tree_spruce_tall_3")
-aom_trees.register_tree_schematic("spruce", "tree_spruce_tall_4")
+aom_trees.register_tree_schematic("spruce", "aom_tree_spruce_h9_0")
+aom_trees.register_tree_schematic("spruce", "aom_tree_spruce_h9_1")
+aom_trees.register_tree_schematic("spruce", "aom_tree_spruce_h9_2")
+aom_trees.register_tree_schematic("spruce", "aom_tree_spruce_tall_h28_0")
+aom_trees.register_tree_schematic("spruce", "aom_tree_spruce_tall_h25_0")
+aom_trees.register_tree_schematic("spruce", "aom_tree_spruce_tall_h23_0")
+aom_trees.register_tree_schematic("spruce", "aom_tree_spruce_tall_h20_0")
+aom_trees.register_tree_schematic("spruce", "aom_tree_spruce_tall_h18_0")
 
 
 function aom_trees.grow_tree.general(pos, name)

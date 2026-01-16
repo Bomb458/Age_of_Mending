@@ -56,7 +56,7 @@ minetest.register_decoration({
     biomes = {this_biome},
     y_min = -10,
     y_max = 200,
-    schematic = sch("boulder_0"),
+    schematic = sch("aom_boulder_0"),
     flags = "place_center_x, place_center_z, force_placement",
     rotation = "random",
     place_offset_y = -2
@@ -78,7 +78,7 @@ minetest.register_decoration({
     biomes = {this_biome},
     y_min = -10,
     y_max = 200,
-    schematic = sch("boulder_1"),
+    schematic = sch("aom_boulder_1"),
     flags = "place_center_x, place_center_z, force_placement",
     rotation = "random",
     place_offset_y = -2
@@ -100,7 +100,7 @@ minetest.register_decoration({
     biomes = {this_biome},
     y_min = -10,
     y_max = 200,
-    schematic = sch("boulder_2"),
+    schematic = sch("aom_boulder_2"),
     flags = "place_center_x, place_center_z, force_placement",
     rotation = "random",
     place_offset_y = -2

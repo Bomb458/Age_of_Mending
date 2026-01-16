@@ -22,7 +22,7 @@ function aom_biomes.add_ruins(biome, ruins_chance_mult)
         biomes = biome,
         y_min = 0,
         y_max = ruins_max_alt,
-        schematic = sch("ruin_bridge_0"),
+        schematic = sch("aom_ruin_bridge_0"),
         flags = "place_center_x, place_center_z",
         rotation = "random",
         place_offset_y = -8
@@ -44,7 +44,7 @@ function aom_biomes.add_ruins(biome, ruins_chance_mult)
         biomes = biome,
         y_min = 0,
         y_max = ruins_max_alt,
-        schematic = sch("ruin_house_1"),
+        schematic = sch("aom_ruin_house_1"),
         flags = "place_center_x, place_center_z, force_placement",
         rotation = "random",
         place_offset_y = -7
@@ -66,7 +66,7 @@ function aom_biomes.add_ruins(biome, ruins_chance_mult)
         biomes = biome,
         y_min = 0,
         y_max = ruins_max_alt,
-        schematic = sch("ruin_house_0"),
+        schematic = sch("aom_ruin_house_0"),
         flags = "place_center_x, place_center_z, force_placement",
         rotation = "random",
         place_offset_y = -6
@@ -88,7 +88,7 @@ function aom_biomes.add_ruins(biome, ruins_chance_mult)
         biomes = biome,
         y_min = 0,
         y_max = ruins_max_alt,
-        schematic = sch("ruin_overgrown_bridge_0"),
+        schematic = sch("aom_ruin_overgrown_bridge_0"),
         flags = "place_center_x, place_center_z, force_placement",
         rotation = "random",
         place_offset_y = -7
@@ -110,7 +110,7 @@ function aom_biomes.add_ruins(biome, ruins_chance_mult)
         biomes = biome,
         y_min = -10,
         y_max = ruins_max_alt,
-        schematic = sch("ruin_overgrown_bridge_1"),
+        schematic = sch("aom_ruin_overgrown_bridge_1"),
         flags = "place_center_x, place_center_z, force_placement",
         rotation = "random",
         place_offset_y = -5
