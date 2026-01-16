@@ -157,7 +157,7 @@ minetest.register_node("aom_soil:gravel", {
     description = S("Gravel"),
     groups = {
         full_solid = 1, nature = 1, material_gravel = 1, solid = 1, suffocates = 2,
-        oddly_breakable_by_hand = 2, crumbly = 1, falling_node = 1, },
+        oddly_breakable_by_hand = 2, crumbly = 1, falling_node = 1, gravel = 1, },
     tiles = { "aom_gravel.png" },
     sounds = aom_sounds.default_soil(),
     _scrap = {
@@ -414,7 +414,7 @@ register_grass_craft({
     hide_if_not_craftable = true,
 })
 
-for i = 1, 2 do
+for i = 1, 4 do
     minetest.register_node("aom_soil:forest_grass_"..i, {
         description = S("Forest Grass"),
         _tt_long_desc = S("Spreads to nearby dirt."),
@@ -431,7 +431,7 @@ for i = 1, 2 do
         sounds = aom_sounds.default_soil(),
         on_timer = set_me_to_dirt,
         _on_node_update = check_and_do_suffocate_grass,
-    on_destruct = stop_timer,
+        on_destruct = stop_timer,
         _scrap = {
             ["aom_scrap:dirt"] = 8,
         },
