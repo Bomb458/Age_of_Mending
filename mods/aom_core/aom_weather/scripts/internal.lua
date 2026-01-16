@@ -317,12 +317,16 @@ local function propagate_biomes()
     end
 end
 
+function aom_weather.save_persistent()
+    aom_weather.mod_storage:set_string("current_weather", core.serialize(current_weather_instance))
+end
+
 -- set weather to something
 function aom_weather.set_weather(weather_name)
     local ins = new_weather_instance(weather_name)
     current_weather_instance = ins
     current_def = regw[weather_name]
-    aom_weather.mod_storage:set_string("current_weather", core.serialize(current_weather_instance))
+    aom_weather.save_persistent()
     propagate_biomes()
 end
 
@@ -510,6 +514,7 @@ minetest.register_chatcommand("weather", {
                 local time = tonumber(splitparam[2])
                 if time and current_weather_instance then
                     current_weather_instance.time = time
+                    aom_weather.save_persistent()
                     -- TL: @1 is weather name ("heavy_rain"), @2 is number ("600")
                     return true, S("Weather set to @1 for @2 seconds", weather_name, tostring(time))
                 end
