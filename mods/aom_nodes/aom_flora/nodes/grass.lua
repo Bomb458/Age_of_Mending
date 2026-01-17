@@ -9,9 +9,22 @@ local grass_box = {
     }
 }
 
+local np = {
+    offset = 0.5,
+    scale = 0.5,
+    spread = {x = 2, y = 2, z = 2},
+    seed = 54256,
+    octaves = 2,
+    persist = 0.01,
+    lacunarity = 2.317,
+}
+
+local iperlin = PerlinNoise(np)
+
+-- aom_flora:grass_0 --> aom_flora:grass_3
 local function register_grass(node_name, tiles)
     local name = string.lower(node_name)
-    minetest.register_node('aom_flora:' .. name, {
+    core.register_node("aom_flora:" .. name, {
         -- TL: ground cover grass plant
         description = S("Grass"),
         drawtype = "plantlike",
@@ -35,9 +48,10 @@ local function register_grass(node_name, tiles)
             return aom_util.only_place_above(itemstack, placer, pointed_thing, {"soil"})
         end,
         after_generated = function(pos)
-            minetest.swap_node(pos, {
-                name = 'aom_flora:' .. name,
-                param2 = 3+8+(math.random(0,1)*16)
+            local f = math.min(0.9999, math.max(0.0001, (iperlin:get_3d(pos))))
+            core.swap_node(pos, {
+                name = "aom_flora:" .. name,
+                param2 = math.floor(f * 3) + 8 + 32 + (math.floor(f * 2)*16)
             })
         end,
     })

@@ -6,8 +6,11 @@ local grassnodelist = {
     "aom_flora:grass_3",
 }
 
-local function get_random_grass()
-    -- do return "aom_underworld:glow_rock" end
+local function get_grass(pos, node)
+    local ndef = core.registered_nodes[node.name]
+    if ndef and ndef._get_grass_decor then
+        return ndef._get_grass_decor(pos, node)
+    end
     return grassnodelist[math.random(1, #grassnodelist)]
 end
 
@@ -39,10 +42,10 @@ if mg_name and (mg_name ~= "flat") and (mg_name ~= "singlenode") then
             if (core.get_node_light(p, 0.5) or 0) < 4 then return end
             local n = core.get_node(p)
             if (n.name ~= "air") then return end
-            local shape = math.random(0,3)
+            local shape = math.floor(f * 3) + 8 + 32 + (math.floor(f * 2)*16)
             core.set_node(p, {
-                name=get_random_grass(),
-                param2=shape+8+(math.random(0,1)*16)
+                name = get_grass(pos, node),
+                param2 = shape
             })
         end
     })
@@ -57,17 +60,6 @@ if mg_name and (mg_name ~= "flat") and (mg_name ~= "singlenode") then
                 core.set_node(pos, {name="air"})
                 return
             end
-            local b = core.get_node(pos)
-            if core.get_item_group(b.name, "full_solid") == 0 then return end
-            local p = vector.new(pos.x, pos.y+1, pos.z)
-            if (core.get_node_light(p, 0.5) or 0) < 4 then return end
-            local n = core.get_node(p)
-            -- if (n.name ~= "air") then return end
-            local shape = math.random(0,3)
-            core.set_node(p, {
-                name=get_random_grass(),
-                param2=shape+8+(math.random(0,1)*16)
-            })
         end
     })
 end
