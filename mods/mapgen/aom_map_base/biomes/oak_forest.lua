@@ -28,7 +28,7 @@ aom_biomes.register_biome({
 
     heat_point = 59,
     humidity_point = 75,
-}, {"forest", "oak", "overworld", "mushrooms"})
+}, {"forest", "oak", "overworld", "mushrooms", "grass"})
 
 -------------------------------
 --------- DECORATIONS ---------

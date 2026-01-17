@@ -28,7 +28,7 @@ aom_biomes.register_biome({
 
     heat_point = 83,
     humidity_point = 78,
-}, {"forest", "oak", "overworld"})
+}, {"forest", "oak", "overworld", "grass"})
 
 -------------------------------
 --------- DECORATIONS ---------
