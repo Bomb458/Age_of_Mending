@@ -17,7 +17,7 @@ local function do_grass_stuff(num, seed, biomes)
             octaves = 1,
             persist = 0.2
         },
-        biomes = biomes or aom_biomes.registered.grass or {"grasslands"},
+        biomes = biomes or aom_biomes.grass or {"grasslands"},
         y_max = alt_max,
         y_min = sealevel,
         decoration = "aom_flora:grass_"..num,

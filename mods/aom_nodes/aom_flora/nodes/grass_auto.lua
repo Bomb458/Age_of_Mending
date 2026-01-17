@@ -15,7 +15,7 @@ local np = {
     offset = 0.4,
     scale = 0.5,
     spread = {x = 2, y = 2, z = 2},
-    seed = 54256 + (core.get_mapgen_setting("seed") or 0),
+    seed = 54256,
     octaves = 2,
     persist = 0.01,
     lacunarity = 2.317,
