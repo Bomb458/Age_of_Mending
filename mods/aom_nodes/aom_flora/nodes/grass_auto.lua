@@ -31,17 +31,19 @@ if mg_name and (mg_name ~= "flat") and (mg_name ~= "singlenode") then
     core.register_abm({
         nodenames = {"group:grass_block"},
         neighbors = {"air"},
-        -- interval = 1.0,
+        interval = 1.0,
         -- chance = 4,
-        interval = 30.0,
+        -- interval = 30.0,
         chance = 300,
         action = function(pos, node, active_object_count, active_object_count_wider)
             local p = vector.offset(pos, 0, 1, 0)
+            local f = iperlin:get_3d(p)
             if iperlin:get_3d(p) < 0.55 then return end
             if core.get_item_group(node.name, "full_solid") == 0 then return end
             if (core.get_node_light(p, 0.5) or 0) < 4 then return end
             local n = core.get_node(p)
             if (n.name ~= "air") then return end
+            f = ((f * 433494437) % 28657) / 28657
             local shape = math.floor(f * 3) + 8 + 32 + (math.floor(f * 2)*16)
             core.set_node(p, {
                 name = get_grass(pos, node),
