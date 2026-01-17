@@ -31,9 +31,9 @@ if mg_name and (mg_name ~= "flat") and (mg_name ~= "singlenode") then
     core.register_abm({
         nodenames = {"group:grass_block"},
         neighbors = {"air"},
-        interval = 1.0,
+        -- interval = 1.0,
         -- chance = 4,
-        -- interval = 30.0,
+        interval = 30.0,
         chance = 300,
         action = function(pos, node, active_object_count, active_object_count_wider)
             local p = vector.offset(pos, 0, 1, 0)
