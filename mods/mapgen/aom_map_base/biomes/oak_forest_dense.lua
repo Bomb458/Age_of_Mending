@@ -37,7 +37,7 @@ aom_biomes.register_biome({
 local sch = aom_sch.get_schematic_path
 
 -- FOREST GRASS
-minetest.register_ore({
+core.register_ore({
     ore_type	= "blob",
     ore		    = "aom_soil:forest_grass",
     wherein		= {"aom_soil:forest_dirt"},
@@ -62,7 +62,7 @@ minetest.register_ore({
 
 if true then
 -- lots of bunched up trees
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -80,11 +80,12 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h14_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 35,
 })
 
 
 -- bushes in large sparse clumps
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -103,10 +104,11 @@ minetest.register_decoration({
     flags = "place_center_x, place_center_z",
     rotation = "random",
     place_offset_y = 1,
+    _layer = 39,
 })
 
 -- GIANT oaks
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -117,9 +119,10 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h23_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 34,
 })
 -- GIANT oaks
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -130,10 +133,11 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h19_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
-    place_offset_y = -0
+    place_offset_y = -0,
+    _layer = 34,
 })
 -- really huge tree
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -144,10 +148,11 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h23_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
-    place_offset_y = -5
+    place_offset_y = -5,
+    _layer = 34,
 })
 -- GIANT oaks
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -158,9 +163,10 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h12_1"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 35,
 })
 -- smaller trees
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -171,10 +177,11 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h10_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
-    place_offset_y = 0
+    place_offset_y = 0,
+    _layer = 36,
 })
 -- smaller trees
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -185,10 +192,11 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_small_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
-    place_offset_y = 0
+    place_offset_y = 0,
+    _layer = 35,
 })
 -- smaller trees
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -199,10 +207,11 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_small_1"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
-    place_offset_y = 0
+    place_offset_y = 0,
+    _layer = 35,
 })
 -- smaller trees
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -213,11 +222,12 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h14_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
-    place_offset_y = 0
+    place_offset_y = 0,
+    _layer = 35,
 })
 
 -- lots of bunched up trees
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -236,6 +246,7 @@ minetest.register_decoration({
     schematic = sch("aom_tree_ash_h12_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 35,
 })
 
 end

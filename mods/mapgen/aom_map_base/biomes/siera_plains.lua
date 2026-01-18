@@ -53,7 +53,7 @@ aom_biomes.register_biome({
     humidity_point = 40,
 }, {"forest", "ash", "overworld"})
 
-if minetest.get_modpath("aom_weather") then
+if core.get_modpath("aom_weather") then
     for i, biome in ipairs(these_biomes) do
         aom_weather.allow_biome_weathers(biome, {
             "light_rain",
@@ -62,7 +62,7 @@ if minetest.get_modpath("aom_weather") then
             "heavy_snow",
         }, false)
     end
-    -- minetest.log("adding weathers")
+    -- core.log("adding weathers")
 end
 
 -------------------------------
@@ -107,7 +107,7 @@ np_structure.offset = -0.0000
 np_structure.scale = 0.0010
 for i = 0, 0 do
     for k = 0, 1 do
-        minetest.register_decoration({
+        core.register_decoration({
             deco_type = "schematic",
             place_on = {"group:soil", "group:stone"},
             sidelen = 16,
@@ -119,6 +119,7 @@ for i = 0, 0 do
             flags = "place_center_x, place_center_z, force_placement",
             rotation = "random",
             place_offset_y = -17 + k * 2,
+            _layer = 25,
         })
     end
 end
@@ -127,7 +128,7 @@ np_structure.offset = -0.000
 np_structure.scale = 0.001
 for i = 0, 1 do
     for k = 1, 3 do
-        minetest.register_decoration({
+        core.register_decoration({
             deco_type = "schematic",
             place_on = {"group:soil", "group:stone"},
             sidelen = 16,
@@ -139,6 +140,7 @@ for i = 0, 1 do
             flags = "place_center_x, place_center_z, force_placement",
             rotation = "random",
             place_offset_y = -25 + k * 4,
+            _layer = 25,
         })
     end
 end
@@ -148,7 +150,7 @@ np_structure.scale = 0.010
 for i = 1, 3 do
     -- np_structure.seed = np_structure.seed + 1
     for k = 1, 3 do
-        minetest.register_decoration({
+        core.register_decoration({
             deco_type = "schematic",
             place_on = {"group:soil", "group:stone"},
             sidelen = 16,
@@ -160,12 +162,13 @@ for i = 1, 3 do
             flags = "place_center_x, place_center_z, force_placement",
             rotation = "random",
             place_offset_y = -25 + k * 4,
+            _layer = 25,
         })
     end
 end
 
 -- GIANT ash
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 8,
@@ -184,12 +187,12 @@ minetest.register_decoration({
     schematic = sch("aom_tree_ash_h19_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
-    _layer = 36,
+    _layer = 34,
 })
 
 
 -- ash 2
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 8,
@@ -209,10 +212,11 @@ minetest.register_decoration({
     schematic = sch("aom_tree_ash_h18_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 34,
 })
 
 -- ash
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -223,15 +227,16 @@ minetest.register_decoration({
     schematic = sch("aom_tree_ash_h12_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 35,
 })
 
-for i, n in ipairs({
-    "aom_tree_oak_h14_0",
-    "aom_tree_oak_h12_1",
-    "aom_tree_oak_h10_0",
+for i, item in ipairs({
+	{name="aom_tree_oak_h14_0", layer=35},
+	{name="aom_tree_oak_h12_1", layer=35},
+	{name="aom_tree_oak_h10_0", layer=36},
 }) do
     -- also do some OAK trees
-    minetest.register_decoration({
+    core.register_decoration({
         deco_type = "schematic",
         place_on = {"group:soil"},
         sidelen = 8,
@@ -247,20 +252,21 @@ for i, n in ipairs({
         biomes = these_biomes,
         y_max = alt_max,
         y_min = sealevel,
-        schematic = sch(n),
+        schematic = sch(item.name),
         flags = "place_center_x, place_center_z",
         rotation = "random",
-        place_offset_y = -0
+        place_offset_y = -0,
+        _layer = item.layer,
     })
 end
 
-for i, n in ipairs({
-    "aom_tree_oak_h23_0",
-    "aom_tree_oak_h19_0",
-    "aom_tree_oak_h12_1",
+for i, item in ipairs({
+    {name="aom_tree_oak_h23_0", layer=34},
+    {name="aom_tree_oak_h19_0", layer=34},
+    {name="aom_tree_oak_h12_1", layer=35},
 }) do
     -- also do some OAK trees
-    minetest.register_decoration({
+    core.register_decoration({
         deco_type = "schematic",
         place_on = {"group:soil"},
         sidelen = 8,
@@ -276,15 +282,16 @@ for i, n in ipairs({
         biomes = these_biomes,
         y_max = alt_max,
         y_min = sealevel,
-        schematic = sch(n),
+        schematic = sch(item.name),
         flags = "place_center_x, place_center_z",
         rotation = "random",
         place_offset_y = 0,
+        _layer = item.layer,
     })
 end
 
 
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -295,9 +302,10 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h19_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
-    place_offset_y = -0
+    place_offset_y = -0,
+    _layer = 34,
 })
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -308,10 +316,11 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h12_1"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
-    place_offset_y = -0
+    place_offset_y = -0,
+    _layer = 35,
 })
 -- bushes
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 8,
@@ -332,8 +341,9 @@ minetest.register_decoration({
     flags = "place_center_x, place_center_z",
     rotation = "random",
     place_offset_y = 1,
+    _layer = 39,
 })
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 8,
@@ -354,11 +364,12 @@ minetest.register_decoration({
     flags = "place_center_x, place_center_z",
     rotation = "random",
     place_offset_y = 0,
+    _layer = 39,
 })
 
 
 local size = 30
-minetest.register_ore({
+core.register_ore({
     ore_type	= "blob",
     ore		    = "aom_stone:cobble",
     wherein		= {"aom_soil:grass", "aom_soil:dirt"},
@@ -379,7 +390,7 @@ minetest.register_ore({
 })
 
 size = 10
-minetest.register_ore({
+core.register_ore({
     ore_type	= "blob",
     ore		    = "aom_stone:stone",
     wherein		= {"aom_stone:cobble"},
@@ -418,7 +429,7 @@ local npt = {
     lacunarity = 2.0,
 }
 
-minetest.register_ore({
+core.register_ore({
     ore_type	= "blob",
     ore		    = "aom_stone:cobble_moss_1",
     wherein		= {"aom_stone:cobble"},
@@ -430,7 +441,7 @@ minetest.register_ore({
     biomes = these_biomes,
 })
 np.seed = 42983
-minetest.register_ore({
+core.register_ore({
     ore_type	= "blob",
     ore		    = "aom_stone:cobble_moss_2",
     wherein		= {"aom_stone:cobble_moss_1"},

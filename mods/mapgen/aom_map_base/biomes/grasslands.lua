@@ -38,7 +38,7 @@ local sch = aom_sch.get_schematic_path
 
 local size = 100
 -- GRASS VAR 4
-minetest.register_ore({
+core.register_ore({
         ore_type	= "stratum",
         ore		    = "aom_soil:grass_variant_4",
         wherein		= {"group:topsoil"},
@@ -77,7 +77,7 @@ local tree_np = {
     lucanarity = 2.78,
 }
 -- huge oak
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 8,
@@ -88,9 +88,10 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h23_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 33,
 })
 -- huge oak
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 8,
@@ -101,8 +102,9 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h12_1"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 35,
 })
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 8,
@@ -113,8 +115,9 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h10_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 36,
 })
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 8,
@@ -125,10 +128,11 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h12_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 35,
 })
 
 -- sparse trees
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 8,
@@ -139,10 +143,11 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h14_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 35,
 })
 
 -- sparse trees
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 8,
@@ -153,6 +158,7 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h10_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 36,
 })
 
 
@@ -166,7 +172,7 @@ local bush_np = {
     lucanarity = 2.78,
 }
 -- bushes in large sparse clumps
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 4,
@@ -178,8 +184,9 @@ minetest.register_decoration({
     flags = "place_center_x, place_center_z",
     rotation = "random",
     place_offset_y = 1,
+    _layer = 39,
 })
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 4,
@@ -191,8 +198,9 @@ minetest.register_decoration({
     flags = "place_center_x, place_center_z",
     rotation = "random",
     place_offset_y = 1,
+    _layer = 39,
 })
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "simple",
     place_on = {"group:soil"},
     sidelen = 4,
@@ -201,9 +209,10 @@ minetest.register_decoration({
     y_max = alt_max,
     y_min = sealevel,
     decoration = "aom_flora:shrub_1",
+    _layer = 44,
 })
 -- huge oak
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 8,
@@ -214,5 +223,6 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h19_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 34,
 })
 

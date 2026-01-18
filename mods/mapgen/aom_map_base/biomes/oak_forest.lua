@@ -38,7 +38,7 @@ local sch = aom_sch.get_schematic_path
 
 
 -- GRASS
-minetest.register_ore({
+core.register_ore({
     ore_type	= "blob",
     ore		    = "aom_soil:grass_variant_1",
     wherein		= {"aom_soil:dirt_with_grass"},
@@ -60,7 +60,7 @@ minetest.register_ore({
 })
 
 -- GRASS
-minetest.register_ore({
+core.register_ore({
     ore_type	= "blob",
     ore		    = "aom_soil:grass_variant_2",
     wherein		= {"aom_soil:grass_variant_1"},
@@ -81,7 +81,7 @@ minetest.register_ore({
     biomes = {this_biome},
 })
 
-minetest.register_ore({
+core.register_ore({
     ore_type	= "scatter",
     ore		    = "aom_soil:grass_variant_3",
     wherein		= {"aom_soil:grass_variant_1"},
@@ -95,7 +95,7 @@ minetest.register_ore({
 
 
 -- huge oak
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:grass_variant_2", "aom_soil:grass_variant_1"},
     sidelen = 80,
@@ -106,9 +106,10 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h19_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 34,
 })
 -- huge oak
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:grass_variant_2", "aom_soil:grass_variant_1"},
     sidelen = 80,
@@ -119,9 +120,10 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h23_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 34,
 })
 -- huge oak
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:grass_variant_2", "aom_soil:grass_variant_1"},
     sidelen = 80,
@@ -132,10 +134,11 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h12_1"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 35,
 })
 
 -- sparse trees
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:grass_variant_2", "aom_soil:grass_variant_1"},
     sidelen = 80,
@@ -146,10 +149,11 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h14_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 35,
 })
 
 -- sparse trees
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:grass_variant_2", "aom_soil:grass_variant_1"},
     sidelen = 80,
@@ -160,10 +164,11 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h12_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 35,
 })
 
 -- sparse trees
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:grass_variant_2", "aom_soil:grass_variant_1"},
     sidelen = 80,
@@ -174,10 +179,11 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h10_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 36,
 })
 
 -- sparse trees
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:grass_variant_2", "aom_soil:grass_variant_1"},
     sidelen = 80,
@@ -188,10 +194,11 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_small_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 35,
 })
 
 -- sparse trees
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:grass_variant_2", "aom_soil:grass_variant_1"},
     sidelen = 80,
@@ -202,10 +209,11 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_small_1"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 35,
 })
 
 -- bushes in large sparse clumps
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -217,13 +225,14 @@ minetest.register_decoration({
     flags = "place_center_x, place_center_z",
     rotation = "random",
     place_offset_y = 1,
+    _layer = 39,
 })
 
 
 
 
 -- GRASS VARIANT (do after trees so there are some spots not under trees)
-minetest.register_ore({
+core.register_ore({
     ore_type	= "blob",
     ore		    = "aom_soil:grass_variant_1",
     wherein		= {"aom_soil:dirt_with_grass"},

@@ -42,7 +42,7 @@ local sch = aom_sch.get_schematic_path
 
 
 local size = 20
-minetest.register_ore({
+core.register_ore({
     ore_type	= "stratum",
     ore		        = "aom_stone:cobble",
     wherein		= {"group:soil"},
@@ -67,7 +67,7 @@ minetest.register_ore({
     stratum_thickness = 20,
     biomes = {this_biome},
 })
-minetest.register_ore({
+core.register_ore({
     ore_type	= "stratum",
     ore		        = "aom_stone:cobble_moss_1",
     wherein		= {"aom_stone:cobble"},
@@ -92,7 +92,7 @@ minetest.register_ore({
     stratum_thickness = 20,
     biomes = {this_biome},
 })
-minetest.register_ore({
+core.register_ore({
     ore_type	= "stratum",
     ore		        = "aom_stone:cobble_moss_2",
     wherein		= {"aom_stone:cobble_moss_1"},
@@ -117,7 +117,7 @@ minetest.register_ore({
     stratum_thickness = 20,
     biomes = {this_biome},
 })
-minetest.register_ore({
+core.register_ore({
     ore_type	= "stratum",
     ore		        = "aom_stone:cobble",
     wherein		= {"aom_stone:cobble_moss_1", "aom_stone:cobble_moss_2"},
@@ -142,7 +142,7 @@ minetest.register_ore({
     stratum_thickness = 20,
     biomes = {this_biome},
 })
-minetest.register_ore({
+core.register_ore({
     ore_type	= "stratum",
     ore		        = "aom_stone:stone",
     wherein		= {"aom_stone:cobble_moss_2"},
@@ -170,7 +170,7 @@ minetest.register_ore({
 
 
 size = 200
-minetest.register_ore({
+core.register_ore({
     ore_type	= "stratum",
     ore		        = "aom_soil:gravel",
     wherein		= {"group:soil"},
@@ -197,7 +197,7 @@ minetest.register_ore({
 })
 
 
-minetest.register_ore({
+core.register_ore({
     ore_type	= "scatter",
     ore		        = "aom_soil:forest_grass",
     wherein		= {"aom_soil:forest_dirt"},
@@ -212,7 +212,7 @@ minetest.register_ore({
 
 if true then
 -- GIANT HUGE DAMN SPRUCE TREES
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -231,8 +231,9 @@ minetest.register_decoration({
     schematic = sch("aom_tree_spruce_w2h49_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 30,
 })
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -251,9 +252,10 @@ minetest.register_decoration({
     schematic = sch("aom_tree_spruce_w2h37_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 31,
 })
 
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -272,9 +274,10 @@ minetest.register_decoration({
     schematic = sch("aom_tree_spruce_tall_h28_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 32,
 })
 
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -293,8 +296,9 @@ minetest.register_decoration({
     schematic = sch("aom_tree_spruce_tall_h25_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 33,
 })
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -305,8 +309,9 @@ minetest.register_decoration({
     schematic = sch("aom_tree_spruce_tall_h23_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 33,
 })
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -317,9 +322,10 @@ minetest.register_decoration({
     schematic = sch("aom_tree_spruce_tall_h20_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 34,
 })
 
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -330,6 +336,7 @@ minetest.register_decoration({
     schematic = sch("aom_tree_spruce_tall_h20_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 34,
 })
 
 end

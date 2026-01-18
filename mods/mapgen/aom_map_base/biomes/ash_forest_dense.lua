@@ -44,7 +44,7 @@ local off = 0
 local sca = 300
 
 
-minetest.register_ore({
+core.register_ore({
     ore_type	= "stratum",
     ore		    = "aom_stone:stone",
     wherein		= {"aom_soil:forest_grass_2"},
@@ -70,7 +70,7 @@ minetest.register_ore({
     biomes = {this_biome},
 })
 
-minetest.register_ore({
+core.register_ore({
     ore_type	= "stratum",
     ore		    = "aom_soil:forest_grass_1",
     wherein		= {"aom_soil:forest_grass_2"},
@@ -95,7 +95,7 @@ minetest.register_ore({
     stratum_thickness = 20,
     biomes = {this_biome},
 })
-minetest.register_ore({
+core.register_ore({
     ore_type	= "stratum",
     ore		    = "aom_soil:forest_dirt",
     wherein		= {"aom_soil:forest_grass_1"},
@@ -121,7 +121,7 @@ minetest.register_ore({
     biomes = {this_biome},
 })
 
-minetest.register_ore({
+core.register_ore({
     ore_type	= "blob",
     ore		    = "aom_soil:forest_grass",
     wherein		= {"aom_soil:forest_dirt"},
@@ -143,7 +143,7 @@ minetest.register_ore({
 })
 
 size = 30
-minetest.register_ore({
+core.register_ore({
     ore_type	= "stratum",
     ore		    = "aom_soil:grass",
     wherein		= {"group:topsoil"},
@@ -174,7 +174,7 @@ minetest.register_ore({
 
 if true then
 -- HUGE ASH
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:forest_grass_2"},
     sidelen = 80,
@@ -193,9 +193,10 @@ minetest.register_decoration({
     schematic = sch("aom_tree_ash_h31_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 32,
 })
 -- GIANT ash
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:forest_grass_2"},
     sidelen = 80,
@@ -214,10 +215,11 @@ minetest.register_decoration({
     schematic = sch("aom_tree_ash_h19_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 34,
 })
 
 
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:forest_grass_2"},
     sidelen = 80,
@@ -228,10 +230,11 @@ minetest.register_decoration({
     schematic = sch("aom_tree_ash_h15_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 35,
 })
 
 
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:forest_grass_2"},
     sidelen = 80,
@@ -250,9 +253,10 @@ minetest.register_decoration({
     schematic = sch("aom_tree_ash_h18_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 34,
 })
 
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:forest_grass_2"},
     sidelen = 80,
@@ -271,9 +275,10 @@ minetest.register_decoration({
     schematic = sch("aom_tree_ash_h12_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 35,
 })
 
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:forest_grass_2"},
     sidelen = 80,
@@ -292,10 +297,11 @@ minetest.register_decoration({
     schematic = sch("aom_tree_ash_h15_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 34,
 })
 
 -- oaks
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:forest_grass_2"},
     sidelen = 80,
@@ -307,11 +313,12 @@ minetest.register_decoration({
     flags = "place_center_x, place_center_z",
     rotation = "random",
     place_offset_y = 1,
+    _layer = 39,
 })
 
 
 
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:dirt_with_grass"},
     sidelen = 80,
@@ -323,8 +330,9 @@ minetest.register_decoration({
     flags = "place_center_x, place_center_z",
     rotation = "random",
     place_offset_y = 1,
+    _layer = 39,
 })
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:dirt_with_grass"},
     sidelen = 80,
@@ -336,6 +344,7 @@ minetest.register_decoration({
     flags = "place_center_x, place_center_z",
     rotation = "random",
     place_offset_y = 0,
+    _layer = 39,
 })
 
 end

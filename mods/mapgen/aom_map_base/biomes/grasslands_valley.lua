@@ -36,7 +36,7 @@ aom_biomes.register_biome({
 
 local sch = aom_sch.get_schematic_path
 
--- minetest.place_schematic(pos, schematic_path, "random", nil, false)
+-- core.place_schematic(pos, schematic_path, "random", nil, false)
 
 aom_biomes.add_boulders({
     biomes = {this_biome},
@@ -46,7 +46,7 @@ aom_biomes.add_boulders({
 })
 
 -- bushes in large sparse clumps
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 8,
@@ -66,11 +66,12 @@ minetest.register_decoration({
     flags = "place_center_x, place_center_z",
     rotation = "random",
     place_offset_y = 1,
+    _layer = 39,
 })
 
 
 -- huge oak
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -81,9 +82,10 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h19_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 33,
 })
 -- huge oak
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -94,9 +96,10 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h23_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 32,
 })
 -- huge oak
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -107,10 +110,11 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h12_1"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 35,
 })
 
 -- sparse trees
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -121,10 +125,11 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h10_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 35,
 })
 
 -- sparse trees
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -135,9 +140,10 @@ minetest.register_decoration({
     schematic = sch("aom_tree_oak_h14_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 35,
 })
 
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "simple",
     place_on = {"group:grass_block"},
     sidelen = 1,
@@ -154,9 +160,10 @@ minetest.register_decoration({
     y_max = alt_max,
     y_min = sealevel,
     decoration = "aom_flora:shrub_1",
+    _layer = 44,
 })
 -- bushes in large sparse clumps
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 1,
@@ -176,11 +183,12 @@ minetest.register_decoration({
     flags = "place_center_x, place_center_z, force_placement",
     rotation = "random",
     place_offset_y = 1,
+    _layer = 39,
 })
 
 
 local size = 10
-minetest.register_ore({
+core.register_ore({
     ore_type       = "stratum",
     ore            = "aom_soil:grass_variant_1",
     wherein        = {"aom_soil:dirt_with_grass"},
@@ -206,7 +214,7 @@ minetest.register_ore({
     biomes = {this_biome,"grasslands"},
 })
 
-minetest.register_ore({
+core.register_ore({
     ore_type	= "stratum",
     ore		    = "aom_soil:grass_variant_2",
     wherein		= {"aom_soil:grass_variant_1"},
@@ -232,7 +240,7 @@ minetest.register_ore({
     biomes = {this_biome,"grasslands"},
 })
 
-minetest.register_ore({
+core.register_ore({
     ore_type	= "scatter",
     ore		    = "aom_soil:grass_variant_3",
     wherein		= {"aom_soil:grass_variant_1"},
@@ -246,7 +254,7 @@ minetest.register_ore({
 
 
 local function do_rush_grass_stuff(num, seed, offset)
-    minetest.register_decoration({
+    core.register_decoration({
         deco_type = "simple",
         place_on = {"group:grass_block"},
         sidelen = 1,
@@ -263,6 +271,7 @@ local function do_rush_grass_stuff(num, seed, offset)
         y_max = alt_max+1,
         y_min = sealevel,
         decoration = "aom_flora:rush_grass_"..num,
+        _layer = 45,
     })
 end
 
@@ -270,7 +279,7 @@ do_rush_grass_stuff(1, 5546)
 do_rush_grass_stuff(0, 5546, 2)
 
 local function do_grass_stuff(num, seed, offset)
-    minetest.register_decoration({
+    core.register_decoration({
         deco_type = "simple",
         place_on = {"group:grass_block"},
         sidelen = 1,
@@ -287,6 +296,7 @@ local function do_grass_stuff(num, seed, offset)
         y_max = alt_max,
         y_min = sealevel,
         decoration = "aom_flora:grass_"..num,
+        _layer = 46,
     })
 end
 

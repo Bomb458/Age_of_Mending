@@ -215,7 +215,7 @@ minetest.register_decoration({
 end
 
 
-local function do_grasses(num, seed)
+local function do_grasses(name, seed)
     minetest.register_decoration({
         deco_type = "simple",
         place_on = {"aom_soil:dirt_with_grass"},
@@ -230,7 +230,8 @@ local function do_grasses(num, seed)
         biomes = {this_biome},
         y_max = alt_max,
         y_min = sealevel,
-        decoration = num,
+        decoration = name,
+        _layer = 46,
     })
 end
 
@@ -261,6 +262,7 @@ minetest.register_decoration({
     y_max = alt_max,
     y_min = sealevel,
     decoration = "aom_flora:potato_2",
+    _layer = 46,
 })
 minetest.register_decoration({
     deco_type = "simple",
@@ -277,6 +279,7 @@ minetest.register_decoration({
     y_max = alt_max,
     y_min = sealevel,
     decoration = "aom_flora:potato_3",
+    _layer = 46,
 })
 
 

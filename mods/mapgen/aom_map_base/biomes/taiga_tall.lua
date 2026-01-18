@@ -43,7 +43,7 @@ local sch = aom_sch.get_schematic_path
 
 local size = 20
 -- FOREST GRASS
-minetest.register_ore({
+core.register_ore({
     ore_type	= "blob",
     ore		    = "aom_soil:forest_grass",
     wherein		= {"aom_soil:forest_dirt"},
@@ -65,7 +65,7 @@ minetest.register_ore({
 })
 
 size = 30
-minetest.register_ore({
+core.register_ore({
     ore_type	= "stratum",
     ore		    = "aom_soil:forest_grass_1",
     wherein		= {"group:topsoil"},
@@ -90,7 +90,7 @@ minetest.register_ore({
     stratum_thickness = 20,
     biomes = {this_biome},
 })
-minetest.register_ore({
+core.register_ore({
     ore_type	= "stratum",
     ore		    = "aom_soil:forest_grass_2",
     wherein		= {"aom_soil:forest_grass_1"},
@@ -119,7 +119,7 @@ minetest.register_ore({
 
 
 
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -130,10 +130,11 @@ minetest.register_decoration({
     schematic = sch("aom_boulder_0"),
     flags = "place_center_x, place_center_z, force_placement",
     rotation = "random",
-    place_offset_y = -2
+    place_offset_y = -2,
+    _layer = 16,
 })
 
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -144,9 +145,10 @@ minetest.register_decoration({
     schematic = sch("aom_boulder_1"),
     flags = "place_center_x, place_center_z, force_placement",
     rotation = "random",
-    place_offset_y = 0
+    place_offset_y = 0,
+    _layer = 16,
 })
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:soil"},
     sidelen = 80,
@@ -157,11 +159,12 @@ minetest.register_decoration({
     schematic = sch("aom_boulder_2"),
     flags = "place_center_x, place_center_z, force_placement",
     rotation = "random",
-    place_offset_y = -2
+    place_offset_y = -2,
+    _layer = 16,
 })
 
 -- lots of bunched up trees
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:forest_grass_2"},
     sidelen = 80,
@@ -180,10 +183,11 @@ minetest.register_decoration({
     schematic = sch("aom_tree_spruce_w2h49_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 30,
 })
 
 -- lots of bunched up trees
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:forest_grass_2"},
     sidelen = 80,
@@ -202,9 +206,10 @@ minetest.register_decoration({
     schematic = sch("aom_tree_spruce_tall_h28_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 33,
 })
 
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:forest_grass_2"},
     sidelen = 80,
@@ -223,9 +228,10 @@ minetest.register_decoration({
     schematic = sch("aom_tree_spruce_tall_h25_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 33,
 })
 
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:forest_grass_2"},
     sidelen = 80,
@@ -244,8 +250,9 @@ minetest.register_decoration({
     schematic = sch("aom_tree_spruce_tall_h23_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 34,
 })
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:forest_grass_2"},
     sidelen = 80,
@@ -264,10 +271,11 @@ minetest.register_decoration({
     schematic = sch("aom_tree_spruce_tall_h20_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 34,
 })
 
 
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:forest_grass_2"},
     sidelen = 80,
@@ -286,9 +294,10 @@ minetest.register_decoration({
     schematic = sch("aom_tree_spruce_h9_1"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
+    _layer = 36,
 })
 
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:forest_grass_1"},
     sidelen = 80,
@@ -307,9 +316,10 @@ minetest.register_decoration({
     schematic = sch("aom_tree_spruce_h15_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
-    place_offset_y = 1
+    place_offset_y = 1,
+    _layer = 35,
 })
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"aom_soil:forest_grass_1"},
     sidelen = 80,
@@ -328,14 +338,15 @@ minetest.register_decoration({
     schematic = sch("aom_tree_spruce_h9_0"),
     flags = "place_center_x, place_center_z",
     rotation = "random",
-    place_offset_y = 1
+    place_offset_y = 1,
+    _layer = 36,
 })
 
 
 
 
 size = 30
-minetest.register_ore({
+core.register_ore({
     ore_type	= "stratum",
     ore		    = "aom_soil:dirt_with_grass",
     wherein		= {"aom_soil:forest_dirt"},
@@ -362,7 +373,7 @@ minetest.register_ore({
 })
 
 local function do_fern_stuff(num, seed)
-    minetest.register_decoration({
+    core.register_decoration({
         deco_type = "simple",
         place_on = {"aom_soil:grass"},
         sidelen = 4,
@@ -389,7 +400,7 @@ do_fern_stuff(1, 6546)
 
 for i = 2, 0, -1 do
     -- bushes in large sparse clumps
-    minetest.register_decoration({
+    core.register_decoration({
         deco_type = "schematic",
         place_on = {"aom_soil:forest_grass_1"},
         sidelen = 1,
@@ -412,7 +423,7 @@ for i = 2, 0, -1 do
     })
 end
 
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "simple",
     place_on = {"aom_soil:forest_grass_1"},
     sidelen = 1,
