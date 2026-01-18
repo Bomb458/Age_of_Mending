@@ -1,5 +1,5 @@
-local mod_name = minetest.get_current_modname()
-local S = minetest.get_translator(mod_name)
+local mod_name = core.get_current_modname()
+local S = core.get_translator(mod_name)
 
 local mushroom_box = {
     type = "fixed",
@@ -11,8 +11,9 @@ local mushroom_box = {
 
 
 function aom_flora.register_mushroom(name, params)
+    if not params then params = {} end
     local node_name = string.lower(name)
-    minetest.register_node('aom_flora:mushroom_'..node_name, {
+    core.register_node('aom_flora:mushroom_'..node_name, {
         -- TL: @1 is type of mushroom ("Brown")
         description = S("@1 Mushroom", name),
         drawtype = "plantlike",
@@ -30,14 +31,13 @@ function aom_flora.register_mushroom(name, params)
         tiles = {"aom_mushroom_"..node_name..".png"},
         sounds = aom_sounds.default_plant(),
         on_place = function(itemstack, placer, pointed_thing)
-            return aom_util.only_place_above(itemstack, placer, pointed_thing, {"soil"})
+            return aom_util.only_place_above(itemstack, placer, pointed_thing, params.placeable_on or {"soil"})
         end,
         on_construct = function(pos)
-            local node = minetest.get_node(pos)
+            local node = core.get_node(pos)
             node.param2 = 8 -- this makes it randomly offset horizontally
-            minetest.swap_node(pos, node, true)
+            core.swap_node(pos, node, true)
         end,
-        on_secondary_use = params and params.on_secondary_use,
     })
 end
 
@@ -74,29 +74,29 @@ aom_util.register_wield_use_delay("aom_flora:mushroom_brown", {
 
 -- grow mushrooms
 local mushroom_searchsize = vector.new(3,2,3)
-minetest.register_abm({
+core.register_abm({
     nodenames = {'group:mushroom'},
     interval = 30.0,
     chance = 50,
     action = function(pos, node, active_object_count, active_object_count_wider)
         aom_util.did_abm("mushroom")
 
-        local light = minetest.get_node_light(pos, 0.5)
+        local light = core.get_node_light(pos, 0.5)
         if light > 8 then return false end
 
         local sp1 = vector.subtract(pos, mushroom_searchsize)
         local sp2 = vector.add(pos, mushroom_searchsize)
 
-        local mushrooms = minetest.find_nodes_in_area(sp1, sp2, node.name)
+        local mushrooms = core.find_nodes_in_area(sp1, sp2, node.name)
         if #mushrooms > 6 then return end
 
         sp1.y = sp1.y - 1
-        local nodes = minetest.find_nodes_in_area_under_air(sp1, sp2, "group:soil")
+        local nodes = core.find_nodes_in_area_under_air(sp1, sp2, "group:soil")
         local index = math.random(1, #nodes -1)
         if not nodes[index] then return end
         local place_pos = vector.offset(nodes[index], 0, 1, 0)
-        if minetest.get_node(place_pos).name == "air" then
-            minetest.set_node(place_pos, {name=node.name})
+        if core.get_node(place_pos).name == "air" then
+            core.set_node(place_pos, {name=node.name})
         end
     end,
 })
