@@ -2,6 +2,7 @@
 aom_playerapi.controls = {}
 
 function aom_playerapi.controls.get_player_control(player)
+    if not core.is_player(player) then return end
     return aom_playerapi.check_player(player).ctrl
 end
 
