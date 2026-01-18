@@ -128,6 +128,16 @@ function aom_entity_api.rotate_to_path(self, amount)
     self.object:set_yaw(yaw)
 end
 
+function aom_entity_api.rotate_to_position(self, tpos, amount)
+    local pos = self.object:get_pos()
+    local dir = vector.direction(pos, tpos)
+    local yaw = core.dir_to_yaw(dir)
+    if amount ~= 1 then
+        yaw = angleLerp(self.object:get_yaw(), yaw, amount)
+    end
+    self.object:set_yaw(yaw)
+end
+
 function aom_entity_api.decelerate(self, amount, y_amount)
     local vel = self.object:get_velocity()
     vel.x = vel.x * amount
