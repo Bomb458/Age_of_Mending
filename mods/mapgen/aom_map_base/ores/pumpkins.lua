@@ -14,7 +14,7 @@ local biomes = {
 }
 
 local function do_pumpkin_stuff(seed)
-    minetest.register_decoration({
+    core.register_decoration({
         deco_type = "simple",
         place_on = {"group:topsoil"}, -- only on grasslike nodes
         sidelen = 2,
@@ -31,8 +31,9 @@ local function do_pumpkin_stuff(seed)
         y_max = alt_max,
         y_min = sealevel + 1,
         decoration = "aom_flora:pumpkin",
+        _layer = 45,
     })
-    minetest.register_decoration({
+    core.register_decoration({
         deco_type = "simple",
         place_on = {"group:topsoil"}, -- only on grasslike nodes
         sidelen = 2,
@@ -49,6 +50,7 @@ local function do_pumpkin_stuff(seed)
         y_max = alt_max,
         y_min = sealevel + 1,
         decoration = "aom_flora:pumpkin_plant_inactive",
+        _layer = 45,
     })
 end
 

@@ -9,7 +9,7 @@ local size = 10
 
 
 local function do_potato_stuff(num, seed)
-    minetest.register_decoration({
+    core.register_decoration({
         -- name = "aom_flora:flax_"..num,
         deco_type = "simple",
         place_on = {"group:soil"}, -- only on grasslike nodes
@@ -26,6 +26,7 @@ local function do_potato_stuff(num, seed)
         y_max = alt_max,
         y_min = sealevel + 1,
         decoration = "aom_flora:potato_"..num,
+        _layer = 46,
     })
 end
 
@@ -38,7 +39,7 @@ do_potato_stuff(2, 7852)
 --mix with grass
 
 local function do_grass_stuff(num, seed)
-    minetest.register_decoration({
+    core.register_decoration({
         -- name = "aom_flora:grass_"..num.."_for_flax",
         deco_type = "simple",
         place_on = {"group:solid"}, -- only on grasslike nodes
@@ -55,6 +56,7 @@ local function do_grass_stuff(num, seed)
         y_max = alt_max,
         y_min = sealevel + 1,
         decoration = "aom_flora:grass_"..num,
+        _layer = 46,
     })
 end
 

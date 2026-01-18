@@ -3,8 +3,7 @@ local sealevel = aom_vars.overworld.sea_level
 local alt_max = aom_vars.overworld.alt_max
 local alt_min = aom_vars.overworld.alt_min
 
-
-minetest.register_decoration({
+core.register_decoration({
     name = "aom_flora:glowroot_plant_1_1",
     deco_type = "simple",
     place_on = {"aom_stone:loose_stone", "aom_stone:granite"},
@@ -26,10 +25,11 @@ minetest.register_decoration({
     y_max = alt_max,
     y_min = sealevel - 10,
     decoration = "aom_flora:glowroot_plant_1",
-    -- flags = "all_floors"
+    -- flags = "all_floors",
+    _layer = 46,
 })
 
-minetest.register_decoration({
+core.register_decoration({
     name = "aom_flora:glowroot_plant_4_1",
     deco_type = "simple",
     place_on = {"aom_stone:loose_stone", "aom_stone:granite"},
@@ -53,9 +53,11 @@ minetest.register_decoration({
     y_max = sealevel + 10,
     y_min = sealevel - 30,
     decoration = "aom_flora:glowroot_plant_4",
-    flags = "all_floors"
+    flags = "all_floors",
+    _layer = 46,
 })
-minetest.register_decoration({
+
+core.register_decoration({
     name = "aom_flora:glowroot_plant_4_2",
     deco_type = "simple",
     place_on = {"aom_stone:loose_stone", "aom_stone:granite"},
@@ -75,5 +77,6 @@ minetest.register_decoration({
     y_max = alt_max,
     y_min = sealevel - 100,
     decoration = "aom_flora:glowroot_plant_4",
-    flags = "all_floors"
+    flags = "all_floors",
+    _layer = 46,
 })

@@ -5,7 +5,7 @@ local alt_min = aom_vars.overworld.alt_min
 
 local sch = aom_sch.get_schematic_path
 
--- minetest.register_decoration({
+-- core.register_decoration({
 --     name = "aom_flora:warpberry_4_1",
 --     deco_type = "simple",
 --     place_on = {"group:topsoil"},
@@ -39,7 +39,7 @@ local np = {
 local biomes = {
 }
 
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:topsoil"},
     sidelen = 8,
@@ -51,8 +51,9 @@ minetest.register_decoration({
     flags = "place_center_x, place_center_z",
     rotation = "random",
     place_offset_y = 1,
+    _layer = 46,
 })
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "schematic",
     place_on = {"group:topsoil"},
     sidelen = 8,
@@ -64,4 +65,5 @@ minetest.register_decoration({
     flags = "place_center_x, place_center_z",
     rotation = "random",
     place_offset_y = 1,
+    _layer = 46,
 })

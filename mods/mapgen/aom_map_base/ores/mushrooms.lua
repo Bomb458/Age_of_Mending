@@ -4,7 +4,7 @@ local alt_max = aom_vars.overworld.alt_max
 local alt_min = aom_vars.overworld.alt_min
 
 
-minetest.register_decoration({
+core.register_decoration({
     -- name = "aom_flora:mushroom_red",
     deco_type = "simple",
     place_on = {"aom_soil:forest_grass"}, -- only on grasslike nodes
@@ -23,7 +23,7 @@ minetest.register_decoration({
     decoration = "aom_flora:mushroom_red",
 })
 
-minetest.register_decoration({
+core.register_decoration({
     -- name = "aom_flora:mushroom_brown",
     deco_type = "simple",
     place_on = {"aom_soil:forest_grass"}, -- only on grasslike nodes
@@ -40,9 +40,10 @@ minetest.register_decoration({
     y_max = alt_max,
     y_min = alt_min,
     decoration = "aom_flora:mushroom_brown",
+    _layer = 46,
 })
 
-minetest.register_decoration({
+core.register_decoration({
     -- name = "aom_flora:mushroom_white",
     deco_type = "simple",
     place_on = {"aom_soil:forest_grass"}, -- only on grasslike nodes
@@ -59,12 +60,13 @@ minetest.register_decoration({
     y_max = alt_max,
     y_min = alt_min,
     decoration = "aom_flora:mushroom_white",
+    _layer = 46,
 })
 
 
--- minetest.log(dump(aom_biomes))
+-- core.log(dump(aom_biomes))
 
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "simple",
     place_on = {"group:topsoil"}, -- only on grasslike nodes
     sidelen = 4,
@@ -80,9 +82,10 @@ minetest.register_decoration({
     y_max = alt_max,
     y_min = alt_min,
     decoration = "aom_flora:mushroom_red",
+    _layer = 46,
 })
 
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "simple",
     place_on = {"group:topsoil"}, -- only on grasslike nodes
     sidelen = 4,
@@ -98,9 +101,10 @@ minetest.register_decoration({
     y_max = alt_max,
     y_min = alt_min,
     decoration = "aom_flora:mushroom_brown",
+    _layer = 46,
 })
 
-minetest.register_decoration({
+core.register_decoration({
     deco_type = "simple",
     place_on = {"group:topsoil"}, -- only on grasslike nodes
     sidelen = 4,
@@ -116,4 +120,5 @@ minetest.register_decoration({
     y_max = alt_max,
     y_min = alt_min,
     decoration = "aom_flora:mushroom_white",
+    _layer = 46,
 })

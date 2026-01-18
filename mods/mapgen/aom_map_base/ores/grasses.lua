@@ -5,9 +5,9 @@ local alt_min = aom_vars.overworld.alt_min
 
 ---@param num number (0 -> 3)
 local function do_grass_stuff(num, seed, biomes)
-    minetest.register_decoration({
+    core.register_decoration({
         deco_type = "simple",
-        place_on = {"aom_soil:grass"},
+        place_on = {"group:grass_block"},
         sidelen = 4,
         noise_params = {
             offset = 0.1,
@@ -21,6 +21,7 @@ local function do_grass_stuff(num, seed, biomes)
         y_max = alt_max,
         y_min = sealevel,
         decoration = "aom_flora:grass_"..num,
+        _layer = 46,
     })
 end
 

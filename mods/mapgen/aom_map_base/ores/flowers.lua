@@ -8,7 +8,7 @@ if aom_biomes.flowers ~= nil then
 local o = 0.02
 local p = 0.1
 
-minetest.register_decoration({
+core.register_decoration({
     name = "aom_flora:flower_red",
     deco_type = "simple",
     place_on = {"group:topsoil"}, -- only on grasslike nodes
@@ -25,9 +25,10 @@ minetest.register_decoration({
     y_max = alt_max,
     y_min = sealevel + 1,
     decoration = "aom_flora:flower_red",
+    _layer = 46,
 })
 
-minetest.register_decoration({
+core.register_decoration({
     name = "aom_flora:flower_white",
     deco_type = "simple",
     place_on = {"group:topsoil"}, -- only on grasslike nodes
@@ -44,9 +45,10 @@ minetest.register_decoration({
     y_max = alt_max,
     y_min = sealevel + 1,
     decoration = "aom_flora:flower_white",
+    _layer = 46,
 })
 
-minetest.register_decoration({
+core.register_decoration({
     name = "aom_flora:flower_yellow",
     deco_type = "simple",
     place_on = {"group:topsoil"}, -- only on grasslike nodes
@@ -63,6 +65,7 @@ minetest.register_decoration({
     y_max = alt_max,
     y_min = sealevel + 1,
     decoration = "aom_flora:flower_yellow",
+    _layer = 46,
 })
 
 end

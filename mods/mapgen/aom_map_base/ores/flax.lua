@@ -1,11 +1,9 @@
 
-
 local sealevel = aom_vars.overworld.sea_level
 local alt_max = aom_vars.overworld.alt_max
 local alt_min = aom_vars.overworld.alt_min
 
 local size = 10
-
 
 local biomes = {"grasslands", "oak_forest", "taiga_tall_dense"}
 local function do_flax_stuff(num, seed)
@@ -27,6 +25,7 @@ local function do_flax_stuff(num, seed)
         y_max = alt_max,
         y_min = sealevel + 1,
         decoration = "aom_flora:flax_"..num,
+        _layer = 46,
     })
 end
 
@@ -57,6 +56,7 @@ local function do_grass_stuff(num, seed)
         y_max = alt_max,
         y_min = sealevel + 1,
         decoration = "aom_flora:grass_"..num,
+        _layer = 46,
     })
 end
 
