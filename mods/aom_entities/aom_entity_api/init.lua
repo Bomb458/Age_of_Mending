@@ -215,8 +215,7 @@ function aom_entity_api.get_target(self, targets, flag, force)
 
     local tpos = (self._aom_target and self._aom_target:get_pos()) or nil
 
-    if not self._aom_target or (not tpos) or (vector.distance(tpos, p) > self._aom_range) then
-        self._aom_target = nil
+    if (not self._aom_target) or (not tpos) or (vector.distance(tpos, p) > self._aom_range) then
         for _, object in ipairs(minetest.get_objects_inside_radius(p, self._aom_range)) do
             if aom_entity_api.is_valid_target(self, object, targets) then
                 if flag.no_los or aom_entity_api.has_los_to_object(self, object, true) then
@@ -371,6 +370,9 @@ end
 
 function aom_entity_api.set_state(self, state)
     self._aom_state_time = 0
+    if self._state and self._states[self._state].on_state_end then
+        self._states[self._state].on_state_end(self)
+    end
     if self._states[state].on_state_start then
         self._states[state].on_state_start(self)
     end
