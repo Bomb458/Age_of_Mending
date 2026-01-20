@@ -40,7 +40,7 @@ local core_regdecor = core.register_decoration
 10-19 = terrain modifying passes (pools/lakes)
     (force_placement, 15 = pools, 10 = mesa and cliffs and chasms, 16 = boulders)
 20-29 = things that might prevent or get in the way of trees and other passes
-    (15 = houses)
+    (25 = houses)
 30-39 = trees and other "delicate" things that need to connect to the ground reliably
     (tallest first, 35 = medium oak, 30 = giant redwood, 39 = bushes)
 40-49 = anything else completely unimportant, small details etc
